@@ -1,0 +1,531 @@
+{
+ "checker": "facts-and-licences",
+ "checked": 325,
+ "findings": [
+  {
+   "repo": "mistralai/Mistral-Small-4-119B-2603",
+   "field": "context_tokens",
+   "current": 1048576,
+   "correct": 262144,
+   "evidence_url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+   "severity": "medium",
+   "note": "Card: '256k context length' (vLLM example --max-model-len 262144); 1,048,576 is only config max_position_embeddings."
+  },
+  {
+   "repo": "mistralai/Mistral-Small-4-119B-2603",
+   "field": "released",
+   "current": "2026-01-23",
+   "correct": "2026-03-16",
+   "evidence_url": "https://simonwillison.net/2026/Mar/16/mistral-small-4/",
+   "severity": "medium",
+   "note": "2026-01-23 is the private HF repo creation date; public launch was 16 Mar 2026 (mistral.ai/news/mistral-small-4, version '2603')."
+  },
+  {
+   "repo": "google/gemma-4-E4B-it",
+   "field": "released",
+   "current": "2026-03-02",
+   "correct": "2026-04-02",
+   "evidence_url": "https://ai.google.dev/gemma/docs/releases?hl=en",
+   "severity": "medium",
+   "note": "03-02 is private repo creation. Google release notes list E2B/E4B/26B A4B/31B on 31 Mar 2026; public blog/press 2 Apr 2026 (blog.google gemma-4, 9to5google 2026-04-02). Use 2026-04-02 (or 03-31)."
+  },
+  {
+   "repo": "google/gemma-4-E2B-it",
+   "field": "released",
+   "current": "2026-03-02",
+   "correct": "2026-04-02",
+   "evidence_url": "https://ai.google.dev/gemma/docs/releases?hl=en",
+   "severity": "medium",
+   "note": "Same as E4B: launched with Gemma 4 on 31 Mar/2 Apr 2026, not 03-02 (private repo creation)."
+  },
+  {
+   "repo": "google/gemma-4-12B-it",
+   "field": "released",
+   "current": "2026-05-23",
+   "correct": "2026-06-03",
+   "evidence_url": "https://ai.google.dev/gemma/docs/releases?hl=en",
+   "severity": "low",
+   "note": "Release notes: 'Gemma 4 12B Unified' released June 3, 2026; 05-23 is repo creation (11 days off)."
+  },
+  {
+   "repo": "Qwen/Qwen3.5-0.8B",
+   "field": "gguf_q4_gb",
+   "current": 1.0,
+   "correct": 0.53,
+   "evidence_url": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF",
+   "severity": "low",
+   "note": "1.0 GB is from Ollama tag qwen3.5:0.8b-q8_0 (Q8, not Q4). Q4_K_M GGUF is 0.533 GB (+0.2 GB mmproj for vision)."
+  },
+  {
+   "repo": "canopylabs/orpheus-3b-0.1-ft",
+   "field": "license_class",
+   "current": "ok",
+   "correct": "cond",
+   "evidence_url": "https://huggingface.co/api/models/canopylabs/orpheus-3b-0.1-ft?expand[]=cardData",
+   "severity": "high",
+   "note": "Card metadata says apache-2.0 but base_model is meta-llama/Llama-3.2-3B-Instruct; Llama 3.2 Community Licence s.1(b) binds derivatives (700M MAU cap, AUP, 'Built with Llama', name must start with 'Llama'). Repo has no LICENSE file. Class cond; license_name 'Apache 2.0 (card) + Llama 3.2 Community Licence (base)'."
+  },
+  {
+   "repo": "dots-studio/dots.ocr",
+   "field": "license_class",
+   "current": "ok",
+   "correct": "cond",
+   "evidence_url": "https://huggingface.co/dots-studio/dots.ocr/blob/main/dots.ocr%20LICENSE%20AGREEMENT",
+   "severity": "high",
+   "note": "HF tag is MIT but the repo's 'dots.ocr LICENSE AGREEMENT' adds an Acceptable Use/Prohibited Uses section (breach auto-terminates the licence; bans bulk digitisation of copyrighted publications, sensitive-data processing without basis) and requires 'Built with dots.ocr' when distributing modified weights. Commercial use allowed -> cond."
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+   "field": "license_class",
+   "current": "cond",
+   "correct": "ok",
+   "evidence_url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/",
+   "severity": "high",
+   "note": "Governed by the NVIDIA Nemotron Open Model License (v. 15 Dec 2025): 'Works are commercially usable', Apache-style notice + patent-suit termination only; NO guardrail-bypass clause, no Trustworthy-AI terms, no caps. The merged note describes the older NVIDIA Open Model License. Fix note and class."
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+   "field": "license_class",
+   "current": "cond",
+   "correct": "ok",
+   "evidence_url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/",
+   "severity": "high",
+   "note": "Same as Nemotron-3-Super: Nemotron Open Model License has no guardrail/AUP clause; permissive (keep notice). Note text is wrong."
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+   "field": "license_class",
+   "current": "cond",
+   "correct": "ok",
+   "evidence_url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/",
+   "severity": "high",
+   "note": "Same as Nemotron-3-Super: Nemotron Open Model License (Dec 2025) is permissive; guardrail clause in merged note belongs to the separate 'NVIDIA Open Model License' (Oct 2025), which correctly stays cond for magpie_tts and nemotron-speech-streaming."
+  },
+  {
+   "repo": "MiniMaxAI/MiniMax-M2.5",
+   "field": "license_note",
+   "current": "Card metadata says modified-mit, but the linked licence file (GitHub) returns 404 and the HF repo has no LICENSE file; Artificial Analysis lists it as MIT. Check before commercial use.",
+   "correct": "MiniMax Model License (HF file LICENSE-MODEL, 2026-02-13): commercial use allowed royalty-free, no user/revenue cap; must ship the licence + 'MiniMax AI model is licensed under the MiniMax Model License' notice file; Prohibited Uses Policy applies (incl. no military use); licence ends on IP suit.",
+   "evidence_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5/blob/main/LICENSE-MODEL",
+   "severity": "medium",
+   "note": "The HF repo DOES contain LICENSE-MODEL. Class cond is right; fix license_name ('MiniMax Model License'), license_url and note (not 'modified MIT', not MIT as AA says)."
+  },
+  {
+   "repo": "MiniMaxAI/MiniMax-M2.5",
+   "field": "license_url",
+   "current": "https://github.com/MiniMax-AI/MiniMax-M2.5/blob/main/LICENSE",
+   "correct": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5/blob/main/LICENSE-MODEL",
+   "evidence_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5/blob/main/LICENSE-MODEL",
+   "severity": "low",
+   "note": "Point to the actual licence file instead of the 404 GitHub link."
+  },
+  {
+   "repo": "KittenML/kitten-tts-2",
+   "field": "license_note",
+   "current": "Free commercial use only under US$1M annual revenue and after registering with Stellon Labs.",
+   "correct": "Free commercial use only while annual revenue < US$1M AND total funding received < US$1M; must register with Stellon Labs and display 'Powered by KittenML'.",
+   "evidence_url": "https://huggingface.co/KittenML/kitten-tts-2/blob/main/LICENSE.md",
+   "severity": "low",
+   "note": "Note omits the US$1M funding cap and the 'Powered by KittenML' display requirement."
+  },
+  {
+   "repo": "stepfun-ai/Step-5-Preview",
+   "field": "license_note",
+   "current": "Commercial use allowed. Products over 100M users or US$20M monthly revenue must display \"Powered by StepFun AI\"; model-as-a-service operators with over US$20M revenue in 12 months need a separate licence.",
+   "correct": "...plus: hardware makers/brand owners (phones, vehicles, glasses, robots, smart-home) need a separate commercial licence before shipping the model as a device feature (no revenue threshold).",
+   "evidence_url": "https://huggingface.co/stepfun-ai/Step-5-Preview/blob/main/LICENSE.txt",
+   "severity": "low",
+   "note": "Missing the device-maker clause 2(c)(i). Class cond correct."
+  },
+  {
+   "repo": "tencent/Hy4",
+   "field": "license_note",
+   "current": "Apache-2.0-derived. Model-as-a-service businesses need a separate licence from Tencent if worldwide revenue exceeds US$50M in 12 months (or other Section 10 cases); otherwise Apache-like.",
+   "correct": "Apache-2.0-derived. MaaS operators need a separate licence if group revenue > US$50M in 12 months, or before using it in any product with >100M MAU; internal use exempt.",
+   "evidence_url": "https://huggingface.co/tencent/Hy4/blob/main/LICENSE",
+   "severity": "low",
+   "note": "Spell out the 100M MAU trigger (s.10.2(b)); same for tencent/Hy4-flash."
+  },
+  {
+   "repo": "ibm-granite/granite-embedding-311m-multilingual-r2",
+   "field": "license_note",
+   "current": "Permissive; commercial use allowed.",
+   "correct": "Apache 2.0; card states the tokenizer is derived from the Gemma 3 tokenizer and 'Use of the Gemma tokenizer is subject to the Gemma Terms of Use'.",
+   "evidence_url": "https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2",
+   "severity": "low",
+   "note": "Add the Gemma-tokenizer caveat to the note; class ok can stay (tokenizer only) but flag it."
+  },
+  {
+   "repo": "google/gemma-3-4b-it",
+   "field": "released",
+   "current": "2025-02-20",
+   "correct": "2025-03-12",
+   "evidence_url": "https://blog.google/technology/developers/gemma-3/",
+   "severity": "medium",
+   "note": "02-20 is private HF repo creation; Gemma 3 launched 12 Mar 2025 (gemma-3-27b-it in the same file already uses 2025-03-12)."
+  },
+  {
+   "repo": "mistralai/Ministral-3-14B-Instruct-2512",
+   "field": "released",
+   "current": "2025-10-31",
+   "correct": "2025-12-02",
+   "evidence_url": "https://mistral.ai/news/mistral-3",
+   "severity": "medium",
+   "note": "Mistral 3 / Ministral 3 family launched 2 Dec 2025 (Simon Willison 2025/Dec/2, The Register 2025/12/02); 10-31 is private repo creation."
+  },
+  {
+   "repo": "mistralai/Ministral-3-8B-Instruct-2512",
+   "field": "released",
+   "current": "2025-10-31",
+   "correct": "2025-12-02",
+   "evidence_url": "https://mistral.ai/news/mistral-3",
+   "severity": "medium",
+   "note": "Same as Ministral-3-14B."
+  },
+  {
+   "repo": "mistralai/Ministral-3-3B-Instruct-2512",
+   "field": "released",
+   "current": "2025-10-31",
+   "correct": "2025-12-02",
+   "evidence_url": "https://mistral.ai/news/mistral-3",
+   "severity": "medium",
+   "note": "Same as Ministral-3-14B."
+  },
+  {
+   "repo": "google/embeddinggemma-300m",
+   "field": "released",
+   "current": "2025-07-17",
+   "correct": "2025-09-04",
+   "evidence_url": "https://developers.googleblog.com/en/introducing-embeddinggemma/",
+   "severity": "medium",
+   "note": "EmbeddingGemma was announced Sep 2025 (Google Developers Blog; InfoQ 2025/09); 07-17 is private repo creation."
+  },
+  {
+   "repo": "mistralai/Voxtral-4B-TTS-2603",
+   "field": "released",
+   "current": "2025-11-17",
+   "correct": "2026-03-26",
+   "evidence_url": "https://siliconangle.com/2026/03/26/mistral-releases-open-weights-speaking-ai-model-voxtral-tts/",
+   "severity": "medium",
+   "note": "Voxtral TTS (version 26.03) launched 26 Mar 2026 (mistral.ai/news/voxtral-tts, TechCrunch 2026-03-26); merged date is 4 months early."
+  },
+  {
+   "repo": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+   "field": "released",
+   "current": "2026-01-21",
+   "correct": "2026-02-04",
+   "evidence_url": "https://simonwillison.net/2026/Feb/4/voxtral-2/",
+   "severity": "low",
+   "note": "Voxtral Transcribe 2 / Realtime announced 4 Feb 2026 (14 days after the repo-creation date used)."
+  },
+  {
+   "repo": "google/gemma-3-270m-it",
+   "field": "released",
+   "current": "2025-07-30",
+   "correct": "2025-08-14",
+   "evidence_url": "https://developers.googleblog.com/en/introducing-gemma-3-270m/",
+   "severity": "low",
+   "note": "Gemma 3 270M announced 14 Aug 2025; 07-30 is repo creation (15 days)."
+  },
+  {
+   "repo": "moonshotai/Kimi-K3.1-Pro",
+   "field": "released",
+   "current": "2026-10-23",
+   "correct": "2026-11-04",
+   "evidence_url": "https://technode.com/2026/11/05/moonshot-ai-releases-kimi-k3-1-pro-model-weights/",
+   "severity": "low",
+   "note": "10-23 (Epoch) is the API launch; open weights were published ~4 Nov 2026 (HF repo created 11-02). For an open-weights page use the weights date or note both."
+  },
+  {
+   "repo": "deepseek-ai/DeepSeek-V4-Flash-0731",
+   "field": "params_active_b",
+   "current": null,
+   "correct": 13,
+   "evidence_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
+   "severity": "medium",
+   "note": "DeepSeek-V4-Flash card: '284B parameters (13B activated)'; 0731 has the same structure. Missing active count on an MoE entry."
+  },
+  {
+   "repo": "zai-org/GLM-4.7-Flash",
+   "field": "params_active_b",
+   "current": null,
+   "correct": 3,
+   "evidence_url": "https://huggingface.co/zai-org/GLM-4.7-Flash",
+   "severity": "medium",
+   "note": "Card: 'GLM-4.7-Flash is a 30B-A3B MoE model'."
+  },
+  {
+   "repo": "MiniMaxAI/MiniMax-M2.7",
+   "field": "params_active_b",
+   "current": null,
+   "correct": 10,
+   "evidence_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7/blob/main/config.json",
+   "severity": "medium",
+   "note": "config.json is identical to MiniMax-M2.5 (62 layers, 256 experts, 8/token, hidden 3072) which the file lists as 10B active; computed ~10.4B."
+  },
+  {
+   "repo": "MiniMaxAI/MiniMax-M3.1-Flash",
+   "field": "notes",
+   "current": "Card states ~428B total / 23B activated, but HF safetensors total is 220B; treat total size as uncertain.",
+   "correct": "428B total confirmed: HF count of 220.5B treats 206.6B U8 elements as params, but they hold packed FP4 weights (2 per byte): 2x206.6 + 10.6 FP8 + 3.3 BF16 = ~427B.",
+   "evidence_url": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M3.1-Flash?expand[]=safetensors",
+   "severity": "low",
+   "note": "Remove the 'uncertain' wording; same packed-FP4 explanation applies to sarvamai/sarvam-105b-1711 (HF 56.1B vs card 105B)."
+  },
+  {
+   "repo": "dots-studio/dots.ocr",
+   "field": "gguf_q4_gb",
+   "current": 1.12,
+   "correct": 2.46,
+   "evidence_url": "https://huggingface.co/mradermacher/dots.ocr-GGUF",
+   "severity": "low",
+   "note": "1.12 GB is only the Q4_K_M language-model file; the required vision projector (mmproj Q8_0) adds 1.34 GB because the vision encoder is ~1.2B of the 3B. Show ~2.5 GB or label 'LM only'."
+  },
+  {
+   "repo": "hf-audio/omniasr-llm-7b-v2",
+   "field": "hf_repo",
+   "current": "hf-audio/omniasr-llm-7b-v2",
+   "correct": null,
+   "evidence_url": "https://huggingface.co/hf-audio",
+   "severity": "high",
+   "note": "Not the developer's repo: hf-audio is Hugging Face's audio team publishing a Transformers port of Meta's Omnilingual ASR (official checkpoints are facebook/omniASR-*; v2 LLM-7B not on facebook org). Either relabel as an approved port exception or point to facebook/omniASR-LLM-7B."
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+   "field": "license_id",
+   "current": "other",
+   "correct": "openmdw-1.1",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+   "severity": "low",
+   "note": "Conflict resolved: card license_name openmdw-1.1; class ok is right. Use one id ('openmdw-1.1') for all 17 OpenMDW entries (currently mix of 'other' and 'openmdw-1.1')."
+  }
+ ],
+ "missing_models": [],
+ "summary": "33 real problems (6 high, 14 medium, 13 low) plus 8 conflicts where the merged value is already right. High: 3 Nemotron-3 models (Super/Nano-30B/Nano-4B) are classed cond with a guardrail-termination note copied from the older NVIDIA Open Model License, but they use the Dec-2025 Nemotron Open Model License, which is permissive (ok). Orpheus 3B is tagged Apache but is a Llama-3.2-3B derivative, so Llama terms apply (cond). dots.ocr is tagged MIT but its own licence agreement adds an acceptable-use policy and 'Built with dots.ocr' (cond). hf-audio/omniasr-llm-7b-v2 is Hugging Face's Transformers port, not Meta's repo. Medium: release dates for Mistral Small 4, Ministral 3 x3, Voxtral TTS, Gemma 4 E2B/E4B, Gemma 3 4B and EmbeddingGemma use private HF repo-creation dates, 3 weeks to 4 months too early. This is systemic: 275 of 325 entries have 'released' equal to the HF createdAt date, so other early dates are likely. Mistral Small 4 context is 256K, not 1M. Active params are missing for DeepSeek-V4-Flash-0731 (13B), GLM-4.7-Flash (3B) and MiniMax-M2.7 (~10B). The MiniMax-M2.5 licence note is wrong: LICENSE-MODEL exists in the repo (MiniMax Model License). Confirmed correct: DeepSeek-V4.1-Flash-1017 763B and Qwen3.8-Flash-Next 180B (both include n-gram/Engram embedding tables; the cores are 552B and 125B); Inkling-2-Mini 3.4B active; zerank-2 is Apache (relicensed 2026-07-24); Kimi K3 is cond, not non-commercial; M2.7 no; jina-v4 no (Qwen Research); Nanonets no; OpenMDW and CC-BY-4.0 ok. Downloads, gated flags and Ollama tags in the sample all match today's data. All other orgs are official or HF-redirected successors (rednote-hilab -> dots-studio, AIDC-AI -> ATH-MaaS).",
+ "conflict_resolutions_current_value_correct": [
+  {
+   "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "field": "params_total_b",
+   "current": 763.21,
+   "correct": 763.21,
+   "evidence_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+   "note": "Conflict resolved: 763.2B is the safetensors total = 552B backbone + 196B Engram memory (+ vision/MTP). Keep 763.2 but state '552B backbone + 196B Engram' in notes; 552 alone understates the download/memory size."
+  },
+  {
+   "repo": "Qwen/Qwen3.8-Flash-Next",
+   "field": "params_total_b",
+   "current": 180.0,
+   "correct": 180.0,
+   "evidence_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+   "note": "Conflict resolved: card says '125B with 6B activated, plus 51B n-gram embedding and 4B MTP' = 180B safetensors total. Keep 180, add the 125B core figure to notes."
+  },
+  {
+   "repo": "Qwen/Qwen3.8-Flash-Next",
+   "field": "gated",
+   "current": true,
+   "correct": true,
+   "evidence_url": "https://huggingface.co/api/models/Qwen/Qwen3.8-Flash-Next",
+   "note": "HF API gated='auto' = click-through, auto-approved. Boolean true is right; say 'click-through (auto-approved)' if the page distinguishes."
+  },
+  {
+   "repo": "Qwen/Qwen3.8-Flash-Next",
+   "field": "license_class",
+   "current": "cond",
+   "correct": "cond",
+   "evidence_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE",
+   "note": "Verified Qwen Community License 1.0: MIT-style + name display above 100M MAU/US$20M monthly revenue; ANY licensee running Model-as-a-Service or an 'AI Work Assistant' (AI coding/office productivity product) business needs a separate licence for commercial use (no revenue threshold). cond correct; license_id could be 'qwen-community-1.0'."
+  },
+  {
+   "repo": "thinkingmachines/Inkling-2-Mini",
+   "field": "params_active_b",
+   "current": 3.4,
+   "correct": 3.4,
+   "evidence_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+   "note": "Conflict resolved: card '26.4B, 3.4B active'; 5.4B is 'effective active' with 3 looped passes. Keep 3.4, note 5.4B effective."
+  },
+  {
+   "repo": "google/gemma-4-26B-A4B-it",
+   "field": "params_active_b",
+   "current": 3.8,
+   "correct": 3.8,
+   "evidence_url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+   "note": "Conflict resolved: card table 'Active Parameters 3.8B'. Keep 3.8."
+  },
+  {
+   "repo": "zai-org/GLM-5.3-Flash",
+   "field": "gguf_q4_gb",
+   "current": 199.7,
+   "correct": 199.7,
+   "evidence_url": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF/tree/main/UD-Q4_K_XL",
+   "note": "Conflict resolved: unsloth UD-Q4_K_XL folder = 199.71 GB (6 files); 181.37 matches no Q4 folder (UD-IQ4_XS is 156.8). Keep 199.7 (0.62 GB/B)."
+  },
+  {
+   "repo": "meta-models/Muse-Spark-Open-816B-A42B",
+   "field": "gated",
+   "current": true,
+   "correct": true,
+   "evidence_url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B",
+   "note": "Conflict resolved: HF gated='manual' (form: name, DOB, country, affiliation; manual approval). true is right; page could say 'manual approval'. Release 2026-10-15 confirmed by research.meta.ai/blog/muse-spark-open."
+  }
+ ],
+ "verified_ok": [
+  {
+   "repo": "zeroentropy/zerank-2-reranker",
+   "field": "license_class",
+   "value": "ok",
+   "evidence_url": "https://huggingface.co/zeroentropy/zerank-2-reranker/blob/main/LICENSE",
+   "note": "LICENSE file is Apache 2.0; commit 'Relicense model under Apache 2.0 (#10)' on 2026-07-24 (was CC-BY-NC). Agentset board listing is stale. Same relicence for zerank-1-small and zembed-1. Update the merged note to remove 'LICENCE CONFLICT'."
+  },
+  {
+   "repo": "jinaai/jina-embeddings-v4",
+   "field": "license_class",
+   "value": "no",
+   "evidence_url": "https://huggingface.co/jinaai/jina-embeddings-v4/blob/main/LICENSE",
+   "note": "LICENSE = Qwen Research License (non-commercial; commercial needs licence from Alibaba). Card: initially cc-by-nc-4.0 'due to an error'. HF metadata licence field is empty."
+  },
+  {
+   "repo": "moonshotai/Kimi-K3",
+   "field": "license_class",
+   "value": "cond",
+   "evidence_url": "https://huggingface.co/moonshotai/Kimi-K3/blob/main/LICENSE",
+   "note": "Kimi K3 License is MIT-style: commercial use allowed; MaaS operators >US$20M/12mo need agreement; 'Kimi K3' display above 100M MAU/US$20M monthly revenue. Epoch's 'non-commercial' label is wrong."
+  },
+  {
+   "repo": "MiniMaxAI/MiniMax-M2.7",
+   "field": "license_class",
+   "value": "no",
+   "evidence_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7/blob/main/LICENSE",
+   "note": "'NON-COMMERCIAL LICENSE': any commercial use needs prior written authorization; free for personal, non-profit, academic use."
+  },
+  {
+   "repo": "meta-models/Muse-Spark-Open-816B-A42B",
+   "field": "license_class",
+   "value": "cond",
+   "evidence_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+   "note": "Muse Model License (gated prompt text): MIT-style + Usage Policy, 'Built with Muse Spark Open' display, MaaS >US$20M/12mo needs agreement. meta-models is HF-verified 'Meta Inc.'."
+  },
+  {
+   "repo": "nanonets/Nanonets-OCR2-3B",
+   "field": "license_class",
+   "value": "no",
+   "evidence_url": "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/blob/main/LICENSE",
+   "note": "No licence in repo; base Qwen2.5-VL-3B-Instruct is qwen-research (non-commercial). 'no' is the right conservative class."
+  },
+  {
+   "repo": "(17 OpenMDW-1.1 models: nvidia Nemotron-3/3.5 Ultra/Super-VL/Bolt/Lightning/Transcribe/asr-streaming/Embed/Rerank/Parse, poolside Laguna-*-2.1, arcee Trinity-Large-Thinking)",
+   "field": "license_class",
+   "value": "ok",
+   "evidence_url": "https://huggingface.co/poolside/Laguna-S-2.1/blob/main/LICENSE.md",
+   "note": "OpenMDW-1.1 text: unrestricted use; keep licence + notices; patent/copyright-suit termination; no output restrictions. Bases (Ministral-3 Apache, Gemma 4 Apache) add only Apache NOTICE duties."
+  },
+  {
+   "repo": "(CC-BY-4.0 speech: nvidia parakeet-tdt v2/v3, canary-1b-v2, canary-qwen-2.5b, kyutai stt-2.6b-en, stt-1b-en_fr, tts-1.6b-en_fr, pocket-tts)",
+   "field": "license_class",
+   "value": "ok",
+   "evidence_url": "https://huggingface.co/nvidia/canary-qwen-2.5b/blob/main/LICENSES",
+   "note": "HF metadata and LICENSES file are CC BY 4.0 (commercial allowed with credit). canary-qwen base Qwen3-1.7B is Apache. ok is consistent with treating Apache/MIT notice duties as ok."
+  },
+  {
+   "repo": "(NVIDIA Open Model License: magpie_tts_multilingual_357m, nemotron-speech-streaming-en-0.6b)",
+   "field": "license_class",
+   "value": "cond",
+   "evidence_url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/",
+   "note": "Oct-2025 NVIDIA Open Model License: guardrail-bypass termination (s.2.1) and Trustworthy AI terms (s.2.3) -> cond correct (unlike the Nemotron Open Model License, see findings)."
+  },
+  {
+   "repo": "Qwen/Qwen3.8-2.4T-A95B",
+   "field": "license_note",
+   "value": "verified",
+   "evidence_url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/main/LICENSE",
+   "note": "Qwen3.8-Max License: MaaS/AI Work Assistant separate licence only above US$50M/12mo (unlike Qwen3.8-Flash-Next's Community License, which has no threshold). Notes are accurate."
+  },
+  {
+   "repo": "(other cond/no licences read)",
+   "field": "license_class",
+   "value": "verified",
+   "evidence_url": "https://huggingface.co/",
+   "note": "Read LICENSE/card for all 74 cond/no models; classes and notes match for: LFM Open License (US$10M), Mistral Modified MIT (US$20M monthly revenue -> no rights), Mistral Ecosystem (MaaS), Kimi K2.6/K2.7-Code/K3.1-Pro, GLM-5.3 (US$10bn MaaS review), MiniMax-M3/M3.1-Flash, Step-5, Hy4/Hy4-flash, HunyuanOCR (EU/UK/KR excluded), KaLM (EU), Solar (name prefix + 'Built with Solar'), Fish drama-3 (US$500k, no hosted service), fish s2-pro/s1-mini, IndexTTS-2/2.5 (100M MAU / RMB1bn), FunASR (attribution), chandra-ocr-2 (US$2M), EXAONE-4.5 NC, BreezeBlue NC, Boson Higgs NC, Coqui CPML NC, Codestral MNPL, jina CC-BY-NC, OmniVoice CC-BY-NC (card), llama-embed-nemotron NC, Llama 3.x/4, Gemma 3, DeepSeek License, Falcon, piper-voices."
+  }
+ ],
+ "checked_breakdown": {
+  "all_325_automated_vs_HF_API": "params_total (safetensors), gated, license_id vs cardData, author/org, renames, quant/port names, MoE active-param gaps",
+  "licences_read": 141,
+  "conflicts_resolved": 16,
+  "random_sample_seed7": 71,
+  "orgs_checked": 106,
+  "ollama_tags_checked_in_sample": 16
+ },
+ "sample_repos_seed7": [
+  "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+  "MiniMaxAI/MiniMax-M3.1-Flash",
+  "zeroentropy/zembed-1-embedding",
+  "deepseek-ai/DeepSeek-V3.2",
+  "meta-models/Muse-Spark-Open-816B-A42B",
+  "hf-audio/omniasr-llm-7b-v2",
+  "mistralai/Ministral-3-8B-Instruct-2512",
+  "opendatalab/MinerU2.5-Pro-2605-1.2B",
+  "kyutai/pocket-tts",
+  "google/gemma-4-31B-it",
+  "mistralai/Voxtral-Mini-3B-2507",
+  "IFM/K2-Horizon-MoVA-36B-A4B",
+  "Qwen/Qwen3-235B-A22B-Instruct-2507",
+  "mistralai/Mistral-Large-4-1T-A52B",
+  "Qwen/Qwen3-VL-Embedding-2B",
+  "jinaai/jina-embeddings-v5-text-small",
+  "google/gemma-3-4b-it",
+  "swiss-ai/Apertus-v1.5-70B",
+  "mistralai/Mistral-Small-4-119B-2603",
+  "hexgrad/Kokoro-82M",
+  "BAAI/bge-small-en-v1.5",
+  "google/gemma-4-26B-A4B-it",
+  "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+  "ibm-granite/granite-4.2-30b",
+  "Nanbeige/Nanbeige4.2-3B",
+  "KittenML/kitten-tts-2",
+  "maya-research/maya2-native",
+  "google/gemma-4-12B-it",
+  "Zyphra/ZONOS3-Mini",
+  "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+  "google/embeddinggemma-300m",
+  "deepseek-ai/DeepSeek-R1-0528",
+  "Nanbeige/Nanbeige4.3-33B",
+  "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "coqui/XTTS-v2",
+  "moonshotai/Kimi-K3.1-Pro",
+  "JetBrains/Mellum2.1-12B-A2.5B-Thinking",
+  "zai-org/GLM-5.2",
+  "OpenMOSS-Team/MOSS-Transcribe-Diarize",
+  "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+  "microsoft/VibeVoice-1.5B",
+  "Qwen/Qwen3-VL-8B-Instruct",
+  "SWivid/F5-TTS",
+  "CohereLabs/command-a-plus-05-2026-bf16",
+  "microsoft/Aion-1.0-Instruct-2.3B",
+  "kyutai/tts-1.6b-en_fr",
+  "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+  "Qwen/Qwen3-Embedding-4B",
+  "mistralai/Ministral-3-3B-Instruct-2512",
+  "facebook/seamless-m4t-v2-large",
+  "google/gemma-4-E4B-it",
+  "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "SparkAudio/Spark-TTS-0.5B",
+  "inclusionAI/Ling-3.2-air",
+  "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+  "FunAudioLLM/SenseVoiceSmall",
+  "BAAI/bge-large-en-v1.5",
+  "openbmb/MiniCPM-V-4.7-35B-A3B",
+  "jinaai/jina-reranker-v3.5",
+  "Qwen/Qwen3-VL-Reranker-8B",
+  "openbmb/MiniCPM-OCR-1.0",
+  "CohereLabs/North-Mini-Code-1.0",
+  "arcee-ai/Trinity-Large-Thinking",
+  "swiss-ai/Apertus-v1.5-8B",
+  "meta-llama/Llama-3.2-3B-Instruct",
+  "dots-studio/dots.ocr",
+  "deepseek-ai/DeepSeek-OCR-2",
+  "nanonets/Nanonets-OCR2-3B",
+  "mixedbread-ai/mxbai-rerank-large-v2",
+  "Qwen/Qwen3-Reranker-0.6B",
+  "Qwen/Qwen3-Reranker-4B"
+ ]
+}

@@ -142,6 +142,10 @@ KEYWORDS = {
         title="LLM Leaderboard: Compare AI Models by Score and Cost | Chmltech",
         h1="LLM leaderboard: compare AI models by score and cost",
         desc=None),
+    "open-source-llm-leaderboard.html": dict(
+        title="Open-Source LLM Leaderboard: Hugging Face Models You Can Run | Chmltech",
+        h1="Open-source LLM leaderboard: Hugging Face models you can run yourself",
+        desc=None),
     "contact.html": dict(
         title="Contact Chmltech | Business Consultant in Vancouver, BC",
         h1="Contact our Vancouver consulting team",

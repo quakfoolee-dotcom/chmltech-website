@@ -1,0 +1,566 @@
+{
+ "checker": "SCORES",
+ "checked": 958,
+ "findings": [
+  {
+   "repo": "deepseek-ai/DeepSeek-V4-Pro-0813",
+   "field": "scores.aa_hle",
+   "current": 41.5,
+   "correct": 41.0,
+   "evidence_url": "https://artificialanalysis.ai/leaderboards/models",
+   "severity": "medium",
+   "note": "aa_index and aa_gpqa use the '(Max)' variant but aa_hle uses '(High)' 41.5; AA's (Max) HLE is 41.0. Variant cherry-picked per benchmark; use one variant per model."
+  },
+  {
+   "repo": "google/gemma-4-E4B-it",
+   "field": "scores.aa_hle",
+   "current": 4.8,
+   "correct": 3.8,
+   "evidence_url": "https://artificialanalysis.ai/leaderboards/models",
+   "severity": "medium",
+   "note": "aa_index/aa_gpqa use 'Gemma 4 E4B (Reasoning)' but aa_hle uses '(Non-reasoning)' 4.8; the Reasoning row is 3.75. Inconsistent variant mixing."
+  },
+  {
+   "repo": "Qwen/Qwen3.5-2B",
+   "field": "scores.aa_hle",
+   "current": 5.0,
+   "correct": 2.6,
+   "evidence_url": "https://artificialanalysis.ai/leaderboards/models",
+   "severity": "medium",
+   "note": "aa_gpqa uses 'Qwen3.5 2B (Reasoning)' (45.6) but aa_hle uses '(Non-reasoning)' 5.0; Reasoning HLE is 2.59. Pick one variant (or label both)."
+  },
+  {
+   "repo": "(benchmark) aa_hle",
+   "field": "benchmarks.aa_hle",
+   "current": "Humanity's Last Exam (Artificial Analysis run) - presented as active",
+   "correct": "mark as Legacy on AA (AA now uses 'HLE Diamond' / hle-diamond in Index v5)",
+   "evidence_url": "https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+   "severity": "medium",
+   "note": "AA's own HLE evaluation page carries the 'Legacy' tag; values are still correct but it should not be used as a current ranking."
+  },
+  {
+   "repo": "(benchmark) aa_tb21 / aa_tbhard / aa_lcb",
+   "field": "benchmarks",
+   "current": "presented as active AA evaluations",
+   "correct": "flag as Legacy evaluations on AA",
+   "evidence_url": "https://artificialanalysis.ai/evaluations/terminalbench-2-1",
+   "severity": "medium",
+   "note": "AA tags Terminal-Bench 2.1, Terminal-Bench Hard and LiveCodeBench pages 'Legacy'; Terminal-Bench 4.1 is the current index component. Many aa_lcb/aa_tbhard rows come from AA-deprecated models (Devstral 2, Qwen3 Coder 480B/30B, Qwen2.5 Coder, DeepSeek Coder V2 Lite)."
+  },
+  {
+   "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "field": "scores.arena_text",
+   "current": 1474.4,
+   "correct": null,
+   "evidence_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+   "severity": "high",
+   "note": "Arena text_style_control row is 'DeepSeek-V4.1-Flash-20260910 (Max)' = the separate official repo deepseek-ai/DeepSeek-V4.1-Flash (created 2026-09-10); no 1017 row on the text board. Model note admits it, but the page shows it beside 1017 webdev/AA scores; move to the 0910 repo or drop."
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+   "field": "scores.arena_text",
+   "current": 1351.7,
+   "correct": 1351.7,
+   "evidence_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+   "severity": "medium",
+   "note": "Arena row is 'NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)' (separate official repo ...-NVFP4) but the model note does not say so (Ultra and Super VL entries do). Add the NVFP4 note."
+  },
+  {
+   "repo": "stepfun-ai/Step-5-Preview",
+   "field": "scores.arena_webdev",
+   "current": 1570.2,
+   "correct": 1570.2,
+   "evidence_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+   "severity": "low",
+   "note": "Value correct; Arena labels the row licence 'Proprietary' (API build) - noted in the model. Inconsistent coverage: text board also has 'Step 5 Preview' 1449.1 (style control) but no arena_text score was added."
+  },
+  {
+   "repo": "mistralai/Mistral-Large-4-1T-A52B",
+   "field": "scores.lb_overall",
+   "current": 40.9,
+   "correct": 60.3,
+   "evidence_url": "https://livebench.ai/data/20261106/table.csv",
+   "severity": "high",
+   "note": "Wrong LiveBench row: merged uses 'mistral-large-4' (no HF link, not flagged open-weight in LiveBench's model metadata). The open-weight release is row 'mistral-large-4-0' = 'Mistral Large 4 1029', which LiveBench links to huggingface.co/mistralai/Mistral-Large-4-1T-A52B. Recomputed weighted overall (Long Agentic x2, Coding x1.5, Design x1.5) = 60.27."
+  },
+  {
+   "repo": "mistralai/Mistral-Large-4-1T-A52B",
+   "field": "scores.lb_reasoning",
+   "current": 83.9,
+   "correct": 85.2,
+   "evidence_url": "https://livebench.ai/data/20261106/table.csv",
+   "severity": "high",
+   "note": "Same wrong row (mistral-large-4 vs mistral-large-4-0)."
+  },
+  {
+   "repo": "mistralai/Mistral-Large-4-1T-A52B",
+   "field": "scores.lb_data",
+   "current": 76.5,
+   "correct": 76.6,
+   "evidence_url": "https://livebench.ai/data/20261106/table.csv",
+   "severity": "high",
+   "note": "Same wrong row."
+  },
+  {
+   "repo": "mistralai/Mistral-Large-4-1T-A52B",
+   "field": "scores.lb_research",
+   "current": 30.8,
+   "correct": 80.3,
+   "evidence_url": "https://livebench.ai/data/20261106/table.csv",
+   "severity": "high",
+   "note": "Same wrong row."
+  },
+  {
+   "repo": "mistralai/Mistral-Large-4-1T-A52B",
+   "field": "scores.lb_long",
+   "current": 9.2,
+   "correct": 24.7,
+   "evidence_url": "https://livebench.ai/data/20261106/table.csv",
+   "severity": "high",
+   "note": "Same wrong row. Also lb_coding for the 1029 row is 79.4 (not in merged)."
+  },
+  {
+   "repo": "Qwen/Qwen3.8-2.4T-A95B",
+   "field": "scores.lb_overall",
+   "current": null,
+   "correct": 60.9,
+   "evidence_url": "https://livebench.ai/data/20261106/table.csv",
+   "severity": "low",
+   "note": "Missing: LiveBench row 'qwen3.8-max' (display 'Qwen3.8 Max') is linked by LiveBench to huggingface.co/Qwen/Qwen3.8-2.4T-A95B (overall 60.92; reasoning 88.2, coding 60.9, data 78.4, research 72.8, long 26.6). Not in merged."
+  },
+  {
+   "repo": "MiniMaxAI/MiniMax-M3.1-Flash",
+   "field": "scores.lb_*",
+   "current": "row minimax-m3.1-flash",
+   "correct": "keep, but note",
+   "evidence_url": "https://livebench.ai/data/20261106/table.csv",
+   "severity": "low",
+   "note": "LiveBench marks the row open-weight but gives no HF link (links the MiniMax API docs); mapping plausible but unconfirmed by the maintainer."
+  },
+  {
+   "repo": "Qwen/Qwen3-4B-Instruct-2507",
+   "field": "scores.vectara_halluc",
+   "current": 5.7,
+   "correct": null,
+   "evidence_url": "https://github.com/vectara/hallucination-leaderboard",
+   "severity": "medium",
+   "note": "Vectara row is 'qwen/qwen3-4b' = separate official repo Qwen/Qwen3-4B (2025-04 hybrid model), not the 2507 Instruct. Noted in notes, but it is this entry's only score; move it to Qwen/Qwen3-4B or drop."
+  },
+  {
+   "repo": "deepseek-ai/DeepSeek-V4-Pro-0813",
+   "field": "scores.vectara_halluc",
+   "current": 8.6,
+   "correct": null,
+   "evidence_url": "https://github.com/vectara/hallucination-leaderboard",
+   "severity": "medium",
+   "note": "Vectara row 'deepseek-ai/DeepSeek-V4-Pro' = separate official repo (created 2026-04-22), not the 0813 checkpoint. Noted in notes; should not sit in the 0813 entry's scores (or label clearly on the page)."
+  },
+  {
+   "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "field": "scores.vectara_halluc",
+   "current": 4.2,
+   "correct": null,
+   "evidence_url": "https://github.com/vectara/hallucination-leaderboard",
+   "severity": "medium",
+   "note": "Vectara row 'deepseek-ai/DeepSeek-V4.1-Flash' = separate official repo (0910 checkpoint, created 2026-09-10). Noted in notes; same issue as arena_text for this entry."
+  },
+  {
+   "repo": "mistralai/Mistral-Large-4-1T-A52B",
+   "field": "scores.tbench",
+   "current": 27.58,
+   "correct": null,
+   "evidence_url": "https://www.tbench.ai/",
+   "severity": "medium",
+   "note": "Terminal-Bench row 'Mistral Large 4 (max)' carries release date Oct 6, 2026 - that is the Mistral Large 4 Preview (AA lists 'Mistral Large 4 Preview' released 2026-10-06, deprecated); the open-weight HF repo is the 1029 release (repo created 2026-10-29). Likely a different checkpoint; drop or label 'preview build'."
+  },
+  {
+   "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "field": "scores.swebench_verified",
+   "current": 51.6,
+   "correct": 51.6,
+   "evidence_url": "https://www.swebench.com/",
+   "severity": "low",
+   "note": "Value matches, but the row 'OpenHands + Qwen3-Coder-30B-A3B-Instruct' lists Org: Qwen (developer co-submitted) and checked=False (not verified by the SWE-bench team) - effectively a developer-submitted number; label as unverified or prefer a checked run."
+  },
+  {
+   "repo": "(benchmark) tbench",
+   "field": "scores.tbench.*.submitted",
+   "current": "'submitted' dates",
+   "correct": "rename to 'model release date'",
+   "evidence_url": "https://www.tbench.ai/",
+   "severity": "low",
+   "note": "The dates stored as 'submitted' are the board's RELEASE DATE column, not submission dates. Also board omits low scorers in merged: Beam 1.0 (6.4), Hy4 Flash (11.8), Inkling Small (0.9), Inkling (0.0), Nemotron 3.5 Super VL (0.3) exist on the board but were not added - selective coverage."
+  },
+  {
+   "repo": "(benchmark) omnidocbench",
+   "field": "benchmarks.omnidocbench / coverage",
+   "current": "top open entry OvisOCR3 96.69",
+   "correct": "add tencent/Youtu-Parsing(-Omni) 97.11, SoMarkAI/OXR-1.0 97.03, XingChen-AGI/TeleOCR 96.91, ATH-MaaS/OvisOCR2 96.47",
+   "evidence_url": "https://github.com/opendatalab/OmniDocBench",
+   "severity": "medium",
+   "note": "README v1.6_full table (updated 2026/11/26) ranks several HF-published models above the page's #1 (Sangfor-OCR 97.12 has no HF repo). The 'best OCR' card is therefore wrong unless these are excluded for a stated reason. Also README log says v1.6 -> v1.7 on 2026/04/30 while the table caption says v1.6_full; label carefully."
+  },
+  {
+   "repo": "Qwen/Qwen3-Embedding-0.6B",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 64.73,
+   "correct": 64.65,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 64.65 (merged off by +0.08). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "Qwen/Qwen3-Embedding-4B",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 69.82,
+   "correct": 69.6,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 69.6 (merged off by +0.22). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "Qwen/Qwen3-Embedding-8B",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 71.03,
+   "correct": 70.88,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 70.88 (merged off by +0.15). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "microsoft/harrier-oss-v1-270m",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 66.43,
+   "correct": 66.38,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 66.38 (merged off by +0.05). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "microsoft/harrier-oss-v1-0.6b",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 70.9,
+   "correct": 70.75,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 70.75 (merged off by +0.15). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "microsoft/harrier-oss-v1-27b",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 78.46,
+   "correct": 78.27,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 78.27 (merged off by +0.19). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "tencent/KaLM-Embedding-Gemma3-12B-2511",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 75.8,
+   "correct": 75.66,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 75.66 (merged off by +0.14). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "nvidia/llama-embed-nemotron-8b",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 68.76,
+   "correct": 68.69,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 68.69 (merged off by +0.07). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "codefuse-ai/F2LLM-v2-4B",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 64.98,
+   "correct": 64.84,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 64.84 (merged off by +0.14). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "zeroentropy/zembed-1-embedding",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 63.54,
+   "correct": 63.35,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 63.35 (merged off by +0.19). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "google/embeddinggemma-300m",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 62.56,
+   "correct": 62.49,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 62.49 (merged off by +0.07). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "BAAI/bge-m3",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 54.71,
+   "correct": 54.59,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 54.59 (merged off by +0.12). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "intfloat/multilingual-e5-large-instruct",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 57.18,
+   "correct": 57.11,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 57.11 (merged off by +0.07). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "Snowflake/snowflake-arctic-embed-l-v2.0",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 58.45,
+   "correct": 58.36,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 58.36 (merged off by +0.09). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "ibm-granite/granite-embedding-311m-multilingual-r2",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 65.06,
+   "correct": 65.21,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 65.21 (merged off by -0.15). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "jinaai/jina-embeddings-v5-text-small",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 64.98,
+   "correct": 64.88,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 64.88 (merged off by +0.1). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "jinaai/jina-embeddings-v5-text-nano",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 63.4,
+   "correct": 63.26,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 63.26 (merged off by +0.14). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 36.78,
+   "correct": 36.61,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 36.61 (merged off by +0.17). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "jinaai/jina-embeddings-v5-omni-small",
+   "field": "scores.mteb_multi_v2_retrieval",
+   "current": 64.98,
+   "correct": 64.88,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "low",
+   "note": "Recomputed with mteb 2.27.27's own leaderboard aggregation (_build_valid_triples + _create_summary_table) on mteb/results: 64.88 (merged off by +0.1). Agent's per-task weighting differs from the board for multi-subset tasks; MTEB(eng, v2) values all match exactly."
+  },
+  {
+   "repo": "BAAI/bge-m3",
+   "field": "scores.mteb_multi_v2",
+   "current": 59.57,
+   "correct": null,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28Multilingual%2C+v2%29",
+   "severity": "medium",
+   "note": "Board shows no Mean(Task) for bge-m3: BibleNLPBitextMining has only 4 of 1,656 required subsets, so the leaderboard code nulls that task and the mean. 59.57 is an agent-side average over an incomplete task; drop it (retrieval mean 54.59 is valid)."
+  },
+  {
+   "repo": "jinaai/jina-embeddings-v4",
+   "field": "scores.vidore_v3_1",
+   "current": 52.44,
+   "correct": null,
+   "evidence_url": "https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=ViDoRe%28v3.1%29",
+   "severity": "high",
+   "note": "Board has no ViDoRe(v3.1) mean for jina-embeddings-v4 (both default and late-interaction runs are incomplete: e.g. Vidore3FinanceEn 2/6, Telecom 2/6, Industrial 5/6 subsets; HR 1/6 for multi-vector). Partial means are 48.33 (default) / 55.79 (multi-vector); 52.44 matches neither and is not a board number. Delete."
+  },
+  {
+   "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+   "field": "scores.aa_speech_arena_elo",
+   "current": 931,
+   "correct": null,
+   "evidence_url": "https://artificialanalysis.ai/text-to-speech/leaderboard",
+   "severity": "high",
+   "note": "AA's own record for 'Qwen3 TTS' has openWeights:false, no openWeightsUrl and an API price ($13.79/1M chars) - AA tested Alibaba's hosted Qwen3-TTS API, not this open checkpoint. Notes hedge it, but it should not be a score of this repo."
+  },
+  {
+   "repo": "ResembleAI/chatterbox",
+   "field": "scores.tts_arena_v2_elo",
+   "current": 1488,
+   "correct": 1488,
+   "evidence_url": "https://tts-agi-tts-arena-v2.hf.space/api/leaderboard",
+   "severity": "medium",
+   "note": "Value correct, but TTS Arena V2's own API flags the 'Chatterbox' entry open:false (Kokoro/CosyVoice are open:true) - it is likely Resemble's hosted Chatterbox endpoint. This is the top open TTS on the page's card; label 'hosted build' or prefer Kokoro v1.0 (1476, open:true)."
+  },
+  {
+   "repo": "(benchmark) tts_arena_v2_elo",
+   "field": "benchmarks.tts_arena_v2_elo",
+   "current": "presented as active ranking",
+   "correct": "note that 5 of the 6 mapped entries are inactive",
+   "evidence_url": "https://tts-agi-tts-arena-v2.hf.space/api/leaderboard",
+   "severity": "medium",
+   "note": "Board API shows active:false for Kokoro v1.0, CosyVoice 2.0, Spark TTS, Magpie Multilingual and Maya 1 (frozen ratings; Spark also preliminary with 154 votes). Only Chatterbox is active. Not a good primary TTS ranking."
+  },
+  {
+   "repo": "(benchmark) aa_speech_arena_elo",
+   "field": "scores.aa_speech_arena_elo (10 rows)",
+   "current": "truncated ELOs (e.g. Kokoro 1060, Chatterbox 1022, XTTS 917, Qwen3 TTS 931, Breeze 1230, Ming 1178, S2 Pro 1104, S1 Mini 1043, Maya1 1049)",
+   "correct": "board-rounded: 1061, 1023, 918, 932, 1231, 1179, 1105, 1044, 1050",
+   "evidence_url": "https://artificialanalysis.ai/text-to-speech/leaderboard",
+   "severity": "low",
+   "note": "Agent truncated AA's fractional ELO instead of rounding; AA displays the rounded value. OpenVoice v2 is 955 in merged vs 956.77 (957) live - minor drift."
+  },
+  {
+   "repo": "hf-audio/omniasr-llm-7b-v2",
+   "field": "hf_repo / scores.oasr_*",
+   "current": "hf-audio/omniasr-llm-7b-v2",
+   "correct": "official facebook/omniASR-* repo, or keep with a 'maintainer-port' flag",
+   "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+   "severity": "medium",
+   "note": "Scores match the board, but the listed repo is Hugging Face's own Transformers port (hf-audio = the board maintainer), not Meta's official repo (facebook/omniASR-LLM-7B etc.). Breaks the 'official developer repo' rule and is a maintainer-evaluates-own-upload case; notes mention the port but not the self-run aspect."
+  },
+  {
+   "repo": "distil-whisper/distil-large-v3.5",
+   "field": "scores.oasr_longform_wer",
+   "current": 13.31,
+   "correct": 13.31,
+   "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+   "severity": "low",
+   "note": "Value correct, but distil-whisper is Hugging Face's own project and the Open ASR Leaderboard is run by Hugging Face (hf-audio) - developer-run board not flagged in notes."
+  }
+ ],
+ "missing_models": [],
+ "summary": "Re-fetched every one of the 48 boards from the maintainer (AA flight data + model/eval pages, lmarena-ai HF dataset, Epoch CSV, LiveBench data/20261106, Vals, Vectara README, tbench.ai, swebench.com JSON, Aider YAML, OpenCompass CDN files, OCRBench v2 page, olmOCR and OmniDocBench READMEs, mteb/results parquet recomputed with mteb 2.27.27's leaderboard code, Agentset, live Open ASR/Open TTS Gradio configs/API, TTS Arena V2 API, AA TTS leaderboard) and checked ALL 958 score rows (no sampling needed). Raw values are overwhelmingly right: AA, Arena (style control consistent; webdev has no SC split), Epoch, Vals, Vectara, OCRBench, OpenCompass, OmniDocBench, SWE-bench, Aider, Open ASR, Open TTS and TTS Arena all match exactly. LiveBench overall recomputed for all 15 models with the site's weights (LA x2, Coding x1.5, Design x1.5). Main problems are mapping/selection, not transcription: (1) Mistral Large 4 LiveBench scores come from the wrong row ('mistral-large-4' instead of the open-weight 'mistral-large-4-0' = 1029; overall 40.9 vs correct 60.3) and its Terminal-Bench row is dated to the Oct-6 preview; (2) DeepSeek V4.1 Flash 1017 carries Arena-text and Vectara scores of the separate 0910 repo deepseek-ai/DeepSeek-V4.1-Flash, and V4-Pro-0813 / Qwen3-4B-Instruct-2507 carry Vectara rows of other official repos; (3) AA 'Qwen3 TTS' is an API model (AA openWeights:false) mapped to an open checkpoint; (4) jina-embeddings-v4 ViDoRe 52.44 and bge-m3 multilingual mean are not shown by the MTEB board (incomplete tasks); MTEB(Multilingual) means/retrieval are systematically 0.02-0.22 high from the agent's aggregation (eng v2 and ViDoRe exact); (5) per-benchmark variant cherry-picking on AA HLE (DeepSeek V4 Pro, Gemma 4 E4B, Qwen3.5 2B); (6) AA tags HLE, TB 2.1, TB Hard and LiveCodeBench as Legacy; TTS Arena V2 entries mostly inactive and its top 'Chatterbox' entry is flagged not-open; OmniDocBench top open models (Youtu-Parsing, OXR-1.0, TeleOCR) missing. No duplicate model+bench rows and no developer self-reported numbers found in scores; self-run boards (MinerU/OmniDocBench, olmOCR) are flagged, but hf-audio's own omniASR port and distil-whisper on HF's ASR board are not. Nemotron 3.5 Lightning's Arena score is the NVFP4 checkpoint without a note.",
+ "bench_checks": [
+  {
+   "bench": "aa_index/aa_gpqa/aa_hle/aa_tb41/aa_tb21/aa_tbhard/aa_lcb/aa_mmmu_pro",
+   "checked_rows": 287,
+   "result": "all values match AA live flight data (leaderboard + model pages) within rounding; Index v5.0.2 confirmed"
+  },
+  {
+   "bench": "arena_text/arena_webdev/arena_vision/arena_vision_ocr/arena_document",
+   "checked_rows": 125,
+   "result": "All 125 rows match lmarena-ai/leaderboard-dataset latest split: text/vision/document = *_style_control (consistent), webdev = raw overall (no style-control split exists for webdev). Publish dates: text 2026-11-22, webdev 2026-11-23, vision 2026-11-25, document 2026-11-09 - all match merged as_of."
+  },
+  {
+   "bench": "lb_overall/lb_reasoning/lb_data/lb_research/lb_long/lb_coding",
+   "checked_rows": 87,
+   "result": "Release 20261106 is the latest in the site's release list (site 'Last updated 11 November 2026'). All 87 values match the table.csv; lb_overall recomputed for all 15 models with the site's weights (Long Agentic 2, Coding 1.5, Design 1.5, others 1; missing suites skipped) and matches. One wrong row mapping (Mistral Large 4)."
+  },
+  {
+   "bench": "eci",
+   "checked_rows": 40,
+   "result": "All 40 match epoch.ai/data/eci_scores.csv exactly."
+  },
+  {
+   "bench": "aa_coding",
+   "checked_rows": 6,
+   "result": "All 6 match AA coding-agents page (best scaffold per model; GLM-5.3-Flash uses Claude Code run, other_runs listed)."
+  },
+  {
+   "bench": "vectara_halluc",
+   "checked_rows": 31,
+   "result": "README 'Last updated on November 24, 2026' confirmed; lower-is-better confirmed; all 31 hallucination-rate values match. Checkpoint notes present for Llama-3.3 Turbo (FP8) and GLM-4.5-Air FP8 (acceptable)."
+  },
+  {
+   "bench": "vals_index",
+   "checked_rows": 19,
+   "result": "Board 'Updated 11/21/2026', Vals Index v2.2 (released 10/19/2026); all 19 accuracy+stderr values match; slug mapping OK (inkling-mini-1117 is displayed by Vals as 'Inkling 2 Mini')."
+  },
+  {
+   "bench": "tbench",
+   "checked_rows": 12,
+   "result": "tbench.ai board (Terminal-Bench 4.1) updated_at 2026-11-26T08:11 confirmed; all 12 values match to 1 dp."
+  },
+  {
+   "bench": "swebench_verified",
+   "checked_rows": 7,
+   "result": "All 7 match the Verified board JSON; newest Verified submission 2026-02-26 (board effectively stale for 2026 models)."
+  },
+  {
+   "bench": "aider_polyglot",
+   "checked_rows": 2,
+   "result": "Both values match polyglot_leaderboard.yml (gpt-oss-120b high 41.8, Qwen2.5-Coder-32B whole 16.4); newest entry dated 2025-10-03 - stale board, should not be a current ranking."
+  },
+  {
+   "bench": "omnidocbench",
+   "checked_rows": 11,
+   "result": "All 11 Overall values match README v1.6_full table (latest update 2026/11/26). MinerU self-run flagged in notes (good)."
+  },
+  {
+   "bench": "ocrbench_v2_en/ocrbench_v2_cn",
+   "checked_rows": 14,
+   "result": "All 14 match the 2026.09 English/Chinese private-set tables; 2026.09 is the newest period."
+  },
+  {
+   "bench": "oc_vlm_official/oc_vlm_academic",
+   "checked_rows": 11,
+   "result": "All 11 match cdn.opencompass.org.cn data files; official board 'Updated 2026-06-01', open-source board 'Updated 2026-09-03' (as_of correct). OpenCompass board is maintained by Shanghai AI Lab (InternVL developer) - no InternVL scores used, so no self-run issue."
+  },
+  {
+   "bench": "olmocr_bench",
+   "checked_rows": 3,
+   "result": "All 3 match (olmOCR v0.4.0 82.4 self-run flagged; DeepSeek-OCR 75.7; Nanonets-OCR2-3B 69.5); author-reported * rows correctly excluded. Board static since v0.4.0 (2025-10-21) - stale."
+  },
+  {
+   "bench": "mteb_multi_v2/mteb_multi_v2_retrieval/mteb_eng_v2/mteb_eng_v2_retrieval/vidore_v3_1/vidore_v3_1_rerank",
+   "checked_rows": 106,
+   "result": "ALL 106 recomputed independently (pandas) and again with mteb 2.27.27's leaderboard code on the mteb/results parquet. Task sets: Multilingual v2 = 131 tasks (18 Retrieval), eng v2 = 41 (10 Retrieval), ViDoRe v3.1 = 10, ViDoRe v3.1 reranking = 40 - membership confirmed. eng v2 and ViDoRe values match exactly; Multilingual Mean(Task) off by up to 0.04 and Retrieval by up to 0.22 (systematically high) due to aggregation; two values (bge-m3 multi mean, jina-v4 ViDoRe) are not shown by the board at all."
+  },
+  {
+   "bench": "agentset_rerank_elo",
+   "checked_rows": 5,
+   "result": "All 5 ELOs match (zerank-2 1638, zerank-1-small 1539, Qwen3-Reranker-8B 1473, bge-reranker-v2-m3 1327, jina-reranker-v2 1327 - the tie is real). 'Last updated: February 15, 2026' - stale 9 months; Agentset lists zerank-2 licence as cc-by-nc-4.0 while HF card now says apache-2.0 (licence checker should confirm)."
+  },
+  {
+   "bench": "oasr_en_wer/oasr_en_rtfx/oasr_multi_er/oasr_longform_wer",
+   "checked_rows": 68,
+   "result": "All 68 match the live Gradio config of hf-audio/open_asr_leaderboard; init.py confirms v1.17.0 dated 26-11-2026. All multilingual rows have 8/8 coverage. -hf twin repos (Qwen3-ASR, VibeVoice-ASR-HF, Fun-ASR-Nano-hf) are disclosed in notes."
+  },
+  {
+   "bench": "otts_en_wer/otts_en_utmos/otts_en_clone_sim",
+   "checked_rows": 53,
+   "result": "All 53 match the live gradio API (_refresh_leaderboard, defaults: English, all 5 datasets, 35.3B cap); 'Last updated on 28 November 2026 (v1.8.1)' confirmed. Error rate correctly lower-is-better."
+  },
+  {
+   "bench": "tts_arena_v2_elo",
+   "checked_rows": 6,
+   "result": "All 6 ELOs match the live /api/leaderboard."
+  },
+  {
+   "bench": "aa_speech_arena_elo",
+   "checked_rows": 17,
+   "result": "7 exact, 10 off by 1 (truncation), OpenVoice off by 2; Higgs repo redirect (higgs-audio-v3-tts-4b -> higgs-tts-3-4b) fine; Zonos-v0.1 sits at exactly 1000 (AA's anchor) in every view."
+  }
+ ],
+ "severity_counts": {
+  "medium": 15,
+  "high": 8,
+  "low": 26
+ },
+ "primary_recommendation": {
+  "chat": "arena_text (Arena Text, style control, lmarena-ai/leaderboard-dataset) - 58 open models scored, published 2026-11-22, maintainer-run human preference; AA Intelligence Index v5.0.2 (44) as the secondary capability index. Do not use aa_hle (AA tags it Legacy).",
+  "code": "arena_webdev (26 models, published 2026-11-23, maintainer-run, wide spread of ratings); Terminal-Bench 4.1 (tbench.ai, 12, updated 2026-11-26) as agentic secondary. aa_tb41 has 9 of 28 models at 0% (floor effect); aa_tb21/aa_tbhard/aa_lcb are AA Legacy; SWE-bench Verified and Aider are stale.",
+  "embed": "mteb_multi_v2 (MTEB(Multilingual, v2) Mean(Task), 26 models, mteb/results 2026-11-26) - recompute with mteb's own leaderboard code; mteb_eng_v2 for English-only.",
+  "rerank": "vidore_v3_1_rerank (ViDoRe(v3.1, reranking) via MTEB, active, 2026-11-26) for visual-document reranking; Agentset ELO (5 models) is the only text-reranker board but frozen since 2026-02-15 - show as secondary with its date.",
+  "vision": "aa_mmmu_pro (34 models, AA run, not Legacy); arena_vision (19, style control, 2026-11-25) as preference secondary. OpenCompass official board is frozen at 2026-06-01.",
+  "ocr": "omnidocbench (OmniDocBench v1.6_full Overall, updated 2026-11-26) for document parsing - flag that OpenDataLab also builds MinerU and add the missing higher-ranked open models; ocrbench_v2_en (2026.09) for OCR ability of general VLMs.",
+  "speech_asr": "oasr_en_wer (Open ASR Leaderboard v1.17.0 English short-form Average WER, 25 models, 2026-11-26); oasr_multi_er for multilingual.",
+  "speech_tts": "otts_en_utmos / otts_en_wer (Open TTS Leaderboard v1.8.1, 20 models, updated 2026-11-28, maintainer-run); aa_speech_arena_elo (17) as human-preference secondary (but Qwen3 TTS row is an API model). TTS Arena V2 should not be primary: 5 of 6 mapped entries are inactive."
+ }
+}

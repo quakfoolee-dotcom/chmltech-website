@@ -1,0 +1,114 @@
+<section class="page-hero dark course-hero gr-hero ll-hero"><div class="container os-hero-grid">
+  <div class="stack-lg">
+    <p class="crumbs"><a href="./">Home</a> / Open-source LLM leaderboard</p>
+    <p class="eyebrow">Open-source models</p>
+    <h1 class="h-xl" style="font-size:clamp(32px,4vw,52px)" data-kw="1">Open-source LLM leaderboard: Hugging Face models you can run yourself</h1>
+    <p class="hero-slogan">Which open model fits your job, your hardware and your licence?</p>
+    <p class="lead">A searchable database of {{N_MODELS}} open-weight models on Hugging Face from {{N_DEV}} developers: chat and reasoning, coding, embeddings and rerankers for document search, vision and document OCR, speech to text and text to speech. Compare them on independent benchmarks, see how much memory each needs, and check whether its licence allows commercial use. Every score links to the board it came from.</p>
+    <div class="stat-row"><div><strong>{{N_MODELS}}</strong><span>models</span></div><div><strong>{{N_BENCH}}</strong><span>benchmarks</span></div><div><strong>{{N_OK}}</strong><span>free for commercial use</span></div><div><strong class="ll-stat-sm">{{DATE}}</strong><span>data as of</span></div></div>
+    <div class="btn-row"><a class="btn" href="#explorer">Search the models</a><a class="btn btn-ghost-dark" href="#usecases">Best by use case</a><a class="btn btn-ghost-dark" href="llm-leaderboard">Hosted AI models</a></div>
+  </div>
+  <aside class="os-run" id="run" aria-labelledby="run-h">
+    <h2 id="run-h">Can I run it?</h2>
+    <p class="sub">Pick your machine. See the strongest model of each type that fits in its memory.</p>
+    <div class="os-ctl">
+      <label>Your hardware<select id="hw"></select></label>
+      <label>Precision<select id="qz">
+        <option value="4">4-bit (Q4_K_M, the Ollama default)</option>
+        <option value="8">8-bit (Q8_0, near full quality)</option>
+        <option value="16">16-bit (full weights)</option>
+      </select></label>
+    </div>
+    <p class="os-runsum" id="runsum"></p>
+    <ul class="os-best" id="runbest" aria-live="polite"></ul>
+    <button type="button" class="btn os-runbtn" id="runall">Show every model that fits</button>
+    <p class="os-note os-note-dark">Estimate: the 4-bit file size where published (otherwise parameters × 0.6 GB per billion), plus about 1.5 GB for an 8,000-token conversation. Mixture-of-experts models must load all their weights, even though only some work on each word. Longer documents need more memory.</p>
+  </aside>
+</div></section>
+
+<div class="ll-update" role="note"><div class="container ll-update-row">
+  <span class="ll-update-tag">First edition</span>
+  <span class="ll-update-text"><strong>{{N_MODELS}} models and {{N_SCORES}} benchmark results</strong> · snapshot of {{DATE}}</span>
+  <a class="ll-update-link" href="#method">How it is built <span aria-hidden="true">&darr;</span></a>
+</div></div>
+
+<section class="section" id="usecases" style="scroll-margin-top:84px"><div class="container">
+  <div class="section-head"><div class="stack"><p class="eyebrow">Best by use case</p><h2 class="h-lg">The strongest open models for each job.</h2></div>
+  <p>Each card ranks models on the independent benchmark closest to that job. Below the top five: the best one that fits a single 24 GB graphics card at 4-bit, and the best one free for commercial use without conditions.</p></div>
+  <div class="ll-types os-cards" id="cards"></div>
+</div></section>
+
+<section class="section sand" id="explorer" style="scroll-margin-top:84px"><div class="container">
+  <div class="section-head"><div class="stack"><p class="eyebrow">Model explorer</p><h2 class="h-lg">Search, filter and rank {{N_MODELS}} open models.</h2></div>
+  <p>Pick a model type, then the benchmark to rank by. Each type has its own benchmarks, because a chat score says nothing about a speech model. Select a row for details and every score with its source.</p></div>
+  <div class="os-tasks" id="tasks" role="tablist" aria-label="Model type"></div>
+  <div class="os-toolbar">
+    <label class="search gr-search os-search"><span class="visually-hidden">Search models</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="Search model, developer or licence" autocomplete="off"></label>
+    <label class="gr-sort"><span>Rank by</span><select id="bench"></select></label>
+  </div>
+  <div class="os-bdesc" id="bdesc" aria-live="polite"></div>
+  <div class="os-filters">
+    <label>Licence<select id="f-lic"><option value="">Any licence</option><option value="ok">Free for commercial use</option><option value="okc">Commercial use, with or without conditions</option><option value="no">Non-commercial only</option></select></label>
+    <label>Size<select id="f-size"><option value="">Any size</option><option value="0-4">Under 4B parameters</option><option value="4-16">4B to 16B</option><option value="16-40">16B to 40B</option><option value="40-150">40B to 150B</option><option value="150-">Over 150B</option></select></label>
+    <label>Developer<select id="f-dev"><option value="">All developers</option></select></label>
+    <label>Region<select id="f-rg"><option value="">All regions</option><option>North America</option><option>China</option><option>Europe</option><option>Other</option></select></label>
+    <label class="os-chk"><input type="checkbox" id="f-fit"> Fits my hardware</label>
+    <label class="os-chk"><input type="checkbox" id="f-ol"> In Ollama</label>
+    <label class="os-chk"><input type="checkbox" id="f-leg"> Hide older models</label>
+    <label class="os-chk"><input type="checkbox" id="f-sc" checked> Only models with a result</label>
+    <button type="button" class="gr-link" id="f-clear">Clear filters</button>
+  </div>
+  <p class="gr-count" id="count" role="status" aria-live="polite"></p>
+  <div class="ll-tablewrap"><table class="ll-table os-table stack"><thead><tr>
+    <th scope="col">#</th>
+    <th scope="col"><button type="button" class="ll-th" data-sort="n">Model</button></th>
+    <th scope="col" class="num"><button type="button" class="ll-th" data-sort="score" id="th-score">Score</button></th>
+    <th scope="col" class="num"><button type="button" class="ll-th" data-sort="p">Parameters</button></th>
+    <th scope="col">Licence</th>
+    <th scope="col" class="num"><button type="button" class="ll-th" data-sort="mem" id="th-mem">Memory</button></th>
+    <th scope="col" class="num"><button type="button" class="ll-th" data-sort="dl">Downloads, 30 days</button></th>
+    <th scope="col">Run it</th>
+  </tr></thead><tbody id="tb"></tbody></table></div>
+  <button type="button" class="btn btn-ghost os-more" id="more" hidden>Show more</button>
+  <p class="os-note">Downloads are Hugging Face's count for the official repository over the last 30 days; copies and quantised versions are counted separately. Hosted price is the lowest listed on OpenRouter, in US dollars per million input / output tokens.</p>
+</div></section>
+
+<section class="section" id="charts" style="scroll-margin-top:84px"><div class="container">
+  <div class="section-head"><div class="stack"><p class="eyebrow">Charts</p><h2 class="h-lg" id="ch-title">What each step up in memory buys.</h2></div>
+  <p id="ch-desc"></p></div>
+  <div class="ll-tabs os-chtabs" role="tablist" aria-label="Chart"><button type="button" class="ll-tab" role="tab" data-ch="mem" aria-selected="true">Score vs memory</button><button type="button" class="ll-tab" role="tab" data-ch="dl" aria-selected="false">Score vs downloads</button><button type="button" class="ll-tab" role="tab" data-ch="lic" aria-selected="false">Licences by developer</button></div>
+  <p class="os-chnote" id="ch-note"></p>
+  <div class="fig" id="fig"><svg id="sv" role="img" aria-labelledby="ch-title"></svg></div>
+  <div class="os-licbars" id="licbars" hidden></div>
+  <ul class="ll-legend os-legend" id="legend"></ul>
+</div></section>
+
+<section class="section sand" id="method" style="scroll-margin-top:84px"><div class="container">
+  <div class="section-head"><div class="stack"><p class="eyebrow">Methodology</p><h2 class="h-lg">How this database is built and checked.</h2></div>
+  <p>Data as of {{DATE}}. {{N_SCORES}} benchmark results across {{N_BENCH}} benchmarks, each linked to the board it came from.</p></div>
+  <div class="os-cols">
+    <article class="card"><h3>Find the models</h3><p>Five research agents, one per model type, pulled Hugging Face's own lists of the most downloaded and trending models, checked every major developer's releases, and cross-checked the benchmark boards for open models we had missed. Only the developer's official repository is listed; fine-tunes, merges and re-uploads are not.</p></article>
+    <article class="card"><h3>Facts from the source</h3><p>Parameters, context length, licence, gated access and 30-day downloads come from Hugging Face's public data for each repository. Ollama tags and file sizes come from the Ollama library; hosted prices from OpenRouter. Release dates come from Epoch AI or Artificial Analysis where they list the model; otherwise the date the Hugging Face repository was created is shown as a month, since it can come a few weeks before the public launch.</p></article>
+    <article class="card"><h3>Scores from benchmark maintainers</h3><p>Rankings use results each benchmark publishes on its own board or data file. Scores developers report about their own models are not used. Where a board is run by a model's own developer, the details say so.</p></article>
+    <article class="card"><h3>Checked by a red team</h3><p>Three separate agents re-checked the data against the original sources: every score (958 results on 48 boards), every conditional or non-commercial licence plus the most downloaded ones, a random sample of model facts, and models that were missing. Their 105 findings were fixed before publishing, and 49 models were added.</p></article>
+    <article class="card"><h3>Memory is an estimate</h3><p>Memory needed is the published 4-bit file size where one exists, otherwise parameters × 0.6 GB per billion at 4-bit, × 1.07 at 8-bit and × 2 at 16-bit, plus room for the conversation. Real use depends on context length and software.</p></article>
+    <article class="card"><h3>Open weights is not open source</h3><p>Most models here publish their weights but not their training data, and many licences carry conditions such as user or revenue caps, use policies or regional limits. Each licence is summarised in plain words with a link to the full text. This is not legal advice; read the licence before building on a model.</p></article>
+  </div>
+  <div class="ll-gloss"><h3>The benchmarks</h3><div class="ll-tablewrap"><table class="ll-table stack"><thead><tr><th scope="col">Benchmark</th><th scope="col">Model type</th><th scope="col">What it measures</th><th scope="col" class="num">Models</th><th scope="col">Source</th></tr></thead><tbody id="btable"></tbody></table></div></div>
+  <div class="card gr-disclaimer" role="note" aria-label="Disclaimer" style="margin-top:28px">
+    <h3>Read the numbers with care</h3>
+    <p>Benchmarks measure narrow tasks under one set of conditions, and gaps of a few points are often within the margin of error. Many open models are tested on only some boards, so a missing score means "not tested", not "weak". Hugging Face's own Open LLM Leaderboard has not been updated since March 2025 and is not used. SWE-bench Verified has added no new results since February 2026, so it cannot rank this year's models. A model that ranks first here may not be the best on your own documents and data. This page is general information, not purchasing or legal advice. Chmltech has no commercial relationship with any listed developer or benchmark.</p>
+    <p>Spotted an error or a model we missed? <a href="contact">Let us know</a> and we will review it.</p>
+  </div>
+</div></section>
+
+<section class="section dark" id="next" style="scroll-margin-top:84px"><div class="container feature-split gr-cta">
+  <div class="stack-lg"><p class="eyebrow">Work with us</p><h2 class="h-lg">Keep your data in-house with a model you run yourself.</h2>
+  <p class="lead">Open models let you run AI on your own computers, so documents and customer data never leave the building. Chmltech helps Canadian businesses pick the model, size the hardware and set up private assistants and document search.</p>
+  <div class="btn-row"><a class="btn" href="book">Book a Strategy Call</a><a class="btn btn-ghost-dark" href="ai-operating-system">AI Operating System</a></div></div>
+  <div class="card card-dark gr-cta-card"><h3 style="font-size:20px">Where we can help</h3><ul class="list-check">
+    <li>Short-list open models and test them on your own documents</li>
+    <li>Size a workstation or server, and compare it with hosted API cost</li>
+    <li>Check licences before you build on a model</li>
+    <li>Set up private document search (RAG), speech and AI agents</li></ul></div>
+</div></section>

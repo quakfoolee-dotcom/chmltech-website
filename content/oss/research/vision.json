@@ -1,0 +1,4512 @@
+{
+ "task": "vision",
+ "retrieved": "2026-11-28",
+ "benchmarks": [
+  {
+   "id": "arena_vision",
+   "name": "Arena Vision (overall, style control)",
+   "maintainer": "LMArena (arena.ai)",
+   "measures": "Elo-style rating from blind human votes comparing two models answering the same image prompt.",
+   "higher_better": true,
+   "unit": "Elo",
+   "url": "https://arena.ai/leaderboard/vision",
+   "as_of": "2026-11-25",
+   "data_file": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (vision_style_control/latest)",
+   "notes": "Style-control rating is the board default (matches arena.ai). 95% CI and vote count kept per score."
+  },
+  {
+   "id": "arena_vision_ocr",
+   "name": "Arena Vision - OCR category (style control)",
+   "maintainer": "LMArena (arena.ai)",
+   "measures": "Same human-vote rating, restricted to prompts that need reading text in images.",
+   "higher_better": true,
+   "unit": "Elo",
+   "url": "https://arena.ai/leaderboard/vision",
+   "as_of": "2026-11-25",
+   "data_file": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (vision_style_control/latest, category=ocr)",
+   "notes": ""
+  },
+  {
+   "id": "arena_document",
+   "name": "Arena Document (style control)",
+   "maintainer": "LMArena (arena.ai)",
+   "measures": "Human-vote rating for answering questions about uploaded documents (PDFs).",
+   "higher_better": true,
+   "unit": "Elo",
+   "url": "https://arena.ai/leaderboard/document",
+   "as_of": "2026-11-09",
+   "data_file": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (document_style_control/latest)",
+   "notes": "Only four open-weight models are on this board."
+  },
+  {
+   "id": "aa_mmmu_pro",
+   "name": "MMMU-Pro (Artificial Analysis run)",
+   "maintainer": "Artificial Analysis",
+   "measures": "College-level multimodal questions across 30 subjects with shortcut-resistant options; run independently by Artificial Analysis.",
+   "higher_better": true,
+   "unit": "%",
+   "url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+   "as_of": "2026-11-28 (retrieved; board shows no date)",
+   "notes": "AA scores each model at a named reasoning setting; the setting is given per score."
+  },
+  {
+   "id": "oc_vlm_official",
+   "name": "OpenCompass Multimodal Official Leaderboard (avg. w/o agent)",
+   "maintainer": "OpenCompass (Shanghai AI Laboratory)",
+   "measures": "Average over OpenCompass private multimodal tests of general perception, spatial perception, infographic understanding, reasoning and creation.",
+   "higher_better": true,
+   "unit": "points",
+   "url": "https://rank.opencompass.org.cn/leaderboard/image-vlm",
+   "as_of": "2026-06-01",
+   "data_file": "https://cdn.opencompass.org.cn/assets/image-vlm/data-image-vlm-ability_official.json",
+   "notes": "Shanghai AI Lab also develops InternVL (self-run for InternVL entries). Board last updated Jun 1, 2026 - newer models missing."
+  },
+  {
+   "id": "oc_vlm_academic",
+   "name": "OpenCompass Open-Source VLM Leaderboard (OpenVLM, avg. of 8 benchmarks)",
+   "maintainer": "OpenCompass (Shanghai AI Laboratory)",
+   "measures": "Average of MMBench v1.1, MMStar, MMMU-val, MathVista, HallusionBench, AI2D, OCRBench and MM-Vet, run with VLMEvalKit.",
+   "higher_better": true,
+   "unit": "points",
+   "url": "https://rank.opencompass.org.cn/leaderboard/image-vlm",
+   "as_of": "2026-09-03",
+   "data_file": "https://cdn.opencompass.org.cn/assets/image-vlm/data-image-vlm-ability_open_source.json",
+   "notes": "Public academic benchmarks (saturating); mostly 2025 models. The older HF Space data file (OpenVLM.json) stopped updating in Sep 2025."
+  },
+  {
+   "id": "ocrbench_v2_en",
+   "name": "OCRBench v2 - English, private set (2026.09)",
+   "maintainer": "OCRBench team (Yuliang Liu et al., HUST)",
+   "measures": "Average over 8 text-in-image skills: recognition, referring, spotting, extraction, parsing, calculation, understanding, reasoning.",
+   "higher_better": true,
+   "unit": "%",
+   "url": "https://99franklin.github.io/ocrbench_v2/",
+   "as_of": "2026-09 (quarterly release)",
+   "notes": "Private held-out data, updated quarterly."
+  },
+  {
+   "id": "ocrbench_v2_cn",
+   "name": "OCRBench v2 - Chinese, private set (2026.09)",
+   "maintainer": "OCRBench team (Yuliang Liu et al., HUST)",
+   "measures": "Average over 5 Chinese text-in-image skills: recognition, extraction, parsing, understanding, reasoning.",
+   "higher_better": true,
+   "unit": "%",
+   "url": "https://99franklin.github.io/ocrbench_v2/",
+   "as_of": "2026-09 (quarterly release)",
+   "notes": ""
+  },
+  {
+   "id": "olmocr_bench",
+   "name": "olmOCR-Bench (overall)",
+   "maintainer": "Ai2 (AllenAI) - also the developer of olmOCR",
+   "measures": "Share of ~7,000 pass/fail unit tests over 1,400 PDF pages (math, tables, old scans, headers/footers, multi-column, tiny text) that a converter gets right.",
+   "higher_better": true,
+   "unit": "%",
+   "url": "https://github.com/allenai/olmocr/tree/main/olmocr/bench",
+   "as_of": "2025-10-21 (table last changed with olmOCR v0.4.0; retrieved 2026-11-28)",
+   "notes": "Only rows reproduced in-house by AllenAI are used; rows marked * (reported by model authors) are excluded. AllenAI scoring its own olmOCR is self-run. Board has not added models since Oct 2025."
+  },
+  {
+   "id": "omnidocbench",
+   "name": "OmniDocBench v1.6 (full) - Overall",
+   "maintainer": "OpenDataLab (Shanghai AI Laboratory) - also the developer of MinerU",
+   "measures": "End-to-end PDF page parsing quality: ((1 - text edit distance) x 100 + table TEDS + formula CDM) / 3.",
+   "higher_better": true,
+   "unit": "points",
+   "url": "https://github.com/opendatalab/OmniDocBench",
+   "as_of": "2026-11-26",
+   "notes": "README table caption says v1.6_full although the code moved to v1.7 on 2026-04-30. Several rows were \"added\" after developers submitted results; the README does not say which were re-run in-house. MinerU rows are self-run."
+  }
+ ],
+ "models": [
+  {
+   "id": "qwen3-8-27b",
+   "name": "Qwen3.8 27B",
+   "hf_repo": "Qwen/Qwen3.8-27B",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-08-14",
+   "params_total_b": 27.78,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+   "gated": false,
+   "hf_downloads_30d": 5595700,
+   "hf_likes": 21985,
+   "ollama": "qwen3.8:27b-q4_K_M",
+   "gguf_q4_gb": 18,
+   "gguf_q4_source": "Ollama qwen3.8:27b-q4_K_M",
+   "hosted_price_in": 0.06,
+   "hosted_price_out": 1.96,
+   "hosted_provider": "OpenRouter Wafer [qwen/qwen3.8-27b]",
+   "scores": [
+    {
+     "value": 1246.9,
+     "ci95": [
+      1239.9,
+      1253.9
+     ],
+     "votes": 11516,
+     "board_name": "Qwen3.8-27B",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1263.0,
+     "ci95": [
+      1255.5,
+      1270.6
+     ],
+     "votes": 7804,
+     "board_name": "Qwen3.8-27B",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 76.3,
+     "setting": "Qwen3.8 27B (xhigh)",
+     "board_name": "Qwen3.8 27B (xhigh)",
+     "note": "AA also lists Qwen3.8 27B (non-reasoning): 69.9%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    },
+    {
+     "value": 63.5,
+     "board_name": "Qwen3.8-27B",
+     "bench": "ocrbench_v2_en",
+     "source_url": "https://99franklin.github.io/ocrbench_v2/",
+     "as_of": "2026-09 (quarterly release)"
+    },
+    {
+     "value": 56.9,
+     "board_name": "Qwen3.8-27B",
+     "bench": "ocrbench_v2_cn",
+     "source_url": "https://99franklin.github.io/ocrbench_v2/",
+     "as_of": "2026-09 (quarterly release)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Native image and video input (per card). Default Ollama tag qwen3.8:27b is Q4_K_M.",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "https://ollama.com/library/qwen3.8/tags",
+    "https://openrouter.ai/qwen/qwen3.8-27b"
+   ]
+  },
+  {
+   "id": "qwen3-8-flash-next",
+   "name": "Qwen3.8-Flash-Next",
+   "hf_repo": "Qwen/Qwen3.8-Flash-Next",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-08-26",
+   "params_total_b": 180.0,
+   "params_active_b": 6,
+   "arch": "moe",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "qwen-community-1.0",
+   "license_name": "Qwen Community License 1.0",
+   "license_class": "cond",
+   "license_note": "Commercial use allowed; products above 100M monthly users or US$20M monthly revenue must display the model name, and running a model-as-a-service or AI work-assistant business needs a separate licence from Qwen.",
+   "license_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE",
+   "gated": true,
+   "hf_downloads_30d": 886446,
+   "hf_likes": 7635,
+   "ollama": "qwen3.8-flash-next:125b-a6b-q4_K_M",
+   "gguf_q4_gb": 120,
+   "gguf_q4_source": "Ollama qwen3.8-flash-next:125b-a6b-q4_K_M",
+   "hosted_price_in": 0.15,
+   "hosted_price_out": 0.47,
+   "hosted_provider": "OpenRouter Alibaba [qwen/qwen3.8-flash]",
+   "scores": [
+    {
+     "value": 78.6,
+     "setting": "Qwen3.8-Flash-Next",
+     "board_name": "Qwen3.8-Flash-Next",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "125B total / 6B active core per Qwen (safetensors total 180B includes ~51B n-gram embedding and MTP weights). OpenRouter lists it as Qwen3.8-Flash (the hosted production version).",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+    "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE",
+    "https://ollama.com/library/qwen3.8-flash-next/tags",
+    "https://openrouter.ai/qwen/qwen3.8-flash"
+   ]
+  },
+  {
+   "id": "qwen3-6-35b-a3b",
+   "name": "Qwen3.6 35B-A3B",
+   "hf_repo": "Qwen/Qwen3.6-35B-A3B",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-04-16",
+   "params_total_b": 35.95,
+   "params_active_b": 3,
+   "arch": "moe",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+   "gated": false,
+   "hf_downloads_30d": 2897708,
+   "hf_likes": 3194,
+   "ollama": "qwen3.6:35b-a3b-q4_K_M",
+   "gguf_q4_gb": 24,
+   "gguf_q4_source": "Ollama qwen3.6:35b-a3b-q4_K_M",
+   "hosted_price_in": 0.1,
+   "hosted_price_out": 0.89,
+   "hosted_provider": "OpenRouter CoreWeave [qwen/qwen3.6-35b-a3b]",
+   "scores": [
+    {
+     "value": 75.0,
+     "setting": "Qwen3.6 35B A3B",
+     "board_name": "Qwen3.6 35B A3B",
+     "note": "AA also lists Qwen3.6 35B A3B (non-reasoning): 71.0%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    },
+    {
+     "value": 65.5,
+     "board_name": "Qwen3.6-35B-A3B",
+     "bench": "ocrbench_v2_en",
+     "source_url": "https://99franklin.github.io/ocrbench_v2/",
+     "as_of": "2026-09 (quarterly release)"
+    },
+    {
+     "value": 60.8,
+     "board_name": "Qwen3.6-35B-A3B",
+     "bench": "ocrbench_v2_cn",
+     "source_url": "https://99franklin.github.io/ocrbench_v2/",
+     "as_of": "2026-09 (quarterly release)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Card reports video benchmarks (VideoMME) - video input supported.",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+    "https://ollama.com/library/qwen3.6/tags",
+    "https://openrouter.ai/qwen/qwen3.6-35b-a3b"
+   ]
+  },
+  {
+   "id": "qwen3-6-27b",
+   "name": "Qwen3.6 27B",
+   "hf_repo": "Qwen/Qwen3.6-27B",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-04-22",
+   "params_total_b": 27.78,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+   "gated": false,
+   "hf_downloads_30d": 2211039,
+   "hf_likes": 2366,
+   "ollama": "qwen3.6:27b-q4_K_M",
+   "gguf_q4_gb": 17,
+   "gguf_q4_source": "Ollama qwen3.6:27b-q4_K_M",
+   "hosted_price_in": 0.32,
+   "hosted_price_out": 3.2,
+   "hosted_provider": "OpenRouter DeepInfra [qwen/qwen3.6-27b]",
+   "scores": [
+    {
+     "value": 74.6,
+     "setting": "Qwen3.6 27B",
+     "board_name": "Qwen3.6 27B",
+     "note": "AA also lists Qwen3.6 27B (non-reasoning): 71.7%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    },
+    {
+     "value": 68.3,
+     "board_name": "Qwen3.6-27B",
+     "bench": "ocrbench_v2_en",
+     "source_url": "https://99franklin.github.io/ocrbench_v2/",
+     "as_of": "2026-09 (quarterly release)"
+    },
+    {
+     "value": 58.7,
+     "board_name": "Qwen3.6-27B",
+     "bench": "ocrbench_v2_cn",
+     "source_url": "https://99franklin.github.io/ocrbench_v2/",
+     "as_of": "2026-09 (quarterly release)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Highest open model on the OCRBench v2 (EN, 2026.09) board.",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.6-27B",
+    "https://ollama.com/library/qwen3.6/tags",
+    "https://openrouter.ai/qwen/qwen3.6-27b"
+   ]
+  },
+  {
+   "id": "qwen3-5-397b-a17b",
+   "name": "Qwen3.5 397B-A17B",
+   "hf_repo": "Qwen/Qwen3.5-397B-A17B",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-02-16",
+   "params_total_b": 403.4,
+   "params_active_b": 17,
+   "arch": "moe",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+   "gated": false,
+   "hf_downloads_30d": 171354,
+   "hf_likes": 1586,
+   "ollama": null,
+   "gguf_q4_gb": 244.09,
+   "gguf_q4_source": "unsloth/Qwen3.5-397B-A17B-GGUF (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": 0.5,
+   "hosted_price_out": 3.6,
+   "hosted_provider": "OpenRouter Parasail [qwen/qwen3.5-397b-a17b]",
+   "scores": [
+    {
+     "value": 1245.2,
+     "ci95": [
+      1240.1,
+      1250.4
+     ],
+     "votes": 33444,
+     "board_name": "Qwen3.5-397B-A17B",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1259.8,
+     "ci95": [
+      1254.6,
+      1264.9
+     ],
+     "votes": 23244,
+     "board_name": "Qwen3.5-397B-A17B",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 77.3,
+     "setting": "Qwen3.5 397B A17B",
+     "board_name": "Qwen3.5 397B A17B",
+     "note": "AA also lists Qwen3.5 397B A17B (non-reasoning): 52.7%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    },
+    {
+     "value": 72.26,
+     "board_name": "Qwen3.5-397B-A17B",
+     "bench": "oc_vlm_official",
+     "source_url": "https://rank.opencompass.org.cn/leaderboard/image-vlm",
+     "as_of": "2026-06-01"
+    }
+   ],
+   "legacy": false,
+   "notes": "Top open model on the OpenCompass multimodal official board (Jun 2026). Too large for a single workstation (~244 GB at Q4).",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+    "https://huggingface.co/unsloth/Qwen3.5-397B-A17B-GGUF",
+    "https://openrouter.ai/qwen/qwen3.5-397b-a17b"
+   ]
+  },
+  {
+   "id": "qwen3-5-122b-a10b",
+   "name": "Qwen3.5 122B-A10B",
+   "hf_repo": "Qwen/Qwen3.5-122B-A10B",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-02-24",
+   "params_total_b": 125.09,
+   "params_active_b": 10,
+   "arch": "moe",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B",
+   "gated": false,
+   "hf_downloads_30d": 220898,
+   "hf_likes": 660,
+   "ollama": "qwen3.5:122b-a10b-q4_K_M",
+   "gguf_q4_gb": 81,
+   "gguf_q4_source": "Ollama qwen3.5:122b-a10b-q4_K_M",
+   "hosted_price_in": 0.26,
+   "hosted_price_out": 2.08,
+   "hosted_provider": "OpenRouter Alibaba [qwen/qwen3.5-122b-a10b]",
+   "scores": [
+    {
+     "value": 1225.4,
+     "ci95": [
+      1218.7,
+      1232.1
+     ],
+     "votes": 13148,
+     "board_name": "Qwen3.5-122B-A10B",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1238.1,
+     "ci95": [
+      1231.0,
+      1245.3
+     ],
+     "votes": 9123,
+     "board_name": "Qwen3.5-122B-A10B",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 75.0,
+     "setting": "Qwen3.5 122B A10B",
+     "board_name": "Qwen3.5 122B A10B",
+     "note": "AA also lists Qwen3.5 122B A10B (non-reasoning): 70.3%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.5-122B-A10B",
+    "https://ollama.com/library/qwen3.5/tags",
+    "https://openrouter.ai/qwen/qwen3.5-122b-a10b"
+   ]
+  },
+  {
+   "id": "qwen3-5-27b",
+   "name": "Qwen3.5 27B",
+   "hf_repo": "Qwen/Qwen3.5-27B",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-02-24",
+   "params_total_b": 27.78,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/Qwen/Qwen3.5-27B",
+   "gated": false,
+   "hf_downloads_30d": 1370511,
+   "hf_likes": 1099,
+   "ollama": "qwen3.5:27b-q4_K_M",
+   "gguf_q4_gb": 17,
+   "gguf_q4_source": "Ollama qwen3.5:27b-q4_K_M",
+   "hosted_price_in": 0.26,
+   "hosted_price_out": 2.6,
+   "hosted_provider": "OpenRouter DeepInfra [qwen/qwen3.5-27b]",
+   "scores": [
+    {
+     "value": 1215.0,
+     "ci95": [
+      1209.6,
+      1220.4
+     ],
+     "votes": 31162,
+     "board_name": "Qwen3.5-27B",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1226.4,
+     "ci95": [
+      1221.1,
+      1231.8
+     ],
+     "votes": 21970,
+     "board_name": "Qwen3.5-27B",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 75.0,
+     "setting": "Qwen3.5 27B",
+     "board_name": "Qwen3.5 27B",
+     "note": "AA also lists Qwen3.5 27B (non-reasoning): 70.0%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Superseded by Qwen3.6/3.8 27B but still heavily downloaded.",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.5-27B",
+    "https://ollama.com/library/qwen3.5/tags",
+    "https://openrouter.ai/qwen/qwen3.5-27b"
+   ]
+  },
+  {
+   "id": "qwen3-5-9b",
+   "name": "Qwen3.5 9B",
+   "hf_repo": "Qwen/Qwen3.5-9B",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-03-02",
+   "params_total_b": 9.65,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+   "gated": false,
+   "hf_downloads_30d": 5478357,
+   "hf_likes": 2462,
+   "ollama": "qwen3.5:9b-q4_K_M",
+   "gguf_q4_gb": 6.6,
+   "gguf_q4_source": "Ollama qwen3.5:9b-q4_K_M",
+   "hosted_price_in": 0.085,
+   "hosted_price_out": 0.125,
+   "hosted_provider": "OpenRouter PrimeIntellect [qwen/qwen3.5-9b]",
+   "scores": [
+    {
+     "value": 69.2,
+     "setting": "Qwen3.5 9B",
+     "board_name": "Qwen3.5 9B",
+     "note": "AA also lists Qwen3.5 9B (non-reasoning): 66.8%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    },
+    {
+     "value": 58.7,
+     "board_name": "Qwen3.5-9B",
+     "bench": "ocrbench_v2_en",
+     "source_url": "https://99franklin.github.io/ocrbench_v2/",
+     "as_of": "2026-09 (quarterly release)"
+    },
+    {
+     "value": 64.1,
+     "board_name": "Qwen3.5-9B",
+     "bench": "ocrbench_v2_cn",
+     "source_url": "https://99franklin.github.io/ocrbench_v2/",
+     "as_of": "2026-09 (quarterly release)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Best open model on OCRBench v2 Chinese (2026.09). One of the most downloaded VLMs on Hugging Face.",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.5-9B",
+    "https://ollama.com/library/qwen3.5/tags",
+    "https://openrouter.ai/qwen/qwen3.5-9b"
+   ]
+  },
+  {
+   "id": "qwen3-5-4b",
+   "name": "Qwen3.5 4B",
+   "hf_repo": "Qwen/Qwen3.5-4B",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-03-02",
+   "params_total_b": 4.66,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+   "gated": false,
+   "hf_downloads_30d": 3261704,
+   "hf_likes": 1294,
+   "ollama": "qwen3.5:4b-q4_K_M",
+   "gguf_q4_gb": 3.3,
+   "gguf_q4_source": "Ollama qwen3.5:4b-q4_K_M",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 65.4,
+     "setting": "Qwen3.5 4B",
+     "board_name": "Qwen3.5 4B",
+     "note": "AA also lists Qwen3.5 4B (non-reasoning): 62.1%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.5-4B",
+    "https://ollama.com/library/qwen3.5/tags"
+   ]
+  },
+  {
+   "id": "qwen3-5-2b",
+   "name": "Qwen3.5 2B",
+   "hf_repo": "Qwen/Qwen3.5-2B",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-03-02",
+   "params_total_b": 2.27,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+   "gated": false,
+   "hf_downloads_30d": 4810475,
+   "hf_likes": 505,
+   "ollama": "qwen3.5:2b-q4_K_M",
+   "gguf_q4_gb": 1.9,
+   "gguf_q4_source": "Ollama qwen3.5:2b-q4_K_M",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 43.0,
+     "setting": "Qwen3.5 2B",
+     "board_name": "Qwen3.5 2B",
+     "note": "AA also lists Qwen3.5 2B (non-reasoning): 42.7%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Card positions it for prototyping and fine-tuning.",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.5-2B",
+    "https://ollama.com/library/qwen3.5/tags"
+   ]
+  },
+  {
+   "id": "qwen3-5-0-8b",
+   "name": "Qwen3.5 0.8B",
+   "hf_repo": "Qwen/Qwen3.5-0.8B",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-03-02",
+   "params_total_b": 0.87,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+   "gated": false,
+   "hf_downloads_30d": 1728997,
+   "hf_likes": 867,
+   "ollama": "qwen3.5:0.8b",
+   "gguf_q4_gb": 0.56,
+   "gguf_q4_source": "ggml-org/Qwen3.5-0.8B-GGUF (Q4_0; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 25.8,
+     "setting": "Qwen3.5 0.8B",
+     "board_name": "Qwen3.5 0.8B",
+     "note": "AA also lists Qwen3.5 0.8B (non-reasoning): 25.7%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Ollama offers 0.8B only at Q8/BF16 (default tag ~1.2 GB); Q4 size from ggml-org GGUF (+0.21 GB mmproj).",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+    "https://ollama.com/library/qwen3.5/tags",
+    "https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF"
+   ]
+  },
+  {
+   "id": "qwen3-vl-235b-a22b-instruct",
+   "name": "Qwen3-VL 235B-A22B Instruct",
+   "hf_repo": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2025-09-23",
+   "params_total_b": 235.67,
+   "params_active_b": 22,
+   "arch": "moe",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "no",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct",
+   "gated": false,
+   "hf_downloads_30d": 295682,
+   "hf_likes": 431,
+   "ollama": "qwen3-vl:235b-a22b-instruct-q4_K_M",
+   "gguf_q4_gb": 143,
+   "gguf_q4_source": "Ollama qwen3-vl:235b-a22b-instruct-q4_K_M",
+   "hosted_price_in": 0.21,
+   "hosted_price_out": 1.9,
+   "hosted_provider": "OpenRouter Venice [qwen/qwen3-vl-235b-a22b-instruct]",
+   "scores": [
+    {
+     "value": 1214.2,
+     "ci95": [
+      1207.2,
+      1221.1
+     ],
+     "votes": 12638,
+     "board_name": "Qwen3-VL-235B-A22B-Instruct",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1226.8,
+     "ci95": [
+      1218.9,
+      1234.8
+     ],
+     "votes": 7691,
+     "board_name": "Qwen3-VL-235B-A22B-Instruct",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 67.6,
+     "setting": "Qwen3 VL 235B A22B",
+     "board_name": "Qwen3 VL 235B A22B",
+     "note": "AA page for the Instruct model labels it \"Qwen3 VL 235B A22B\".",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    },
+    {
+     "value": 89.78,
+     "board_name": "Qwen3-VL-235B",
+     "note": "Board label \"Qwen3-VL-235B\"; the Instruct variant is assumed (update log says Qwen3-VL-235B-A22B-Instruct).",
+     "bench": "omnidocbench",
+     "source_url": "https://github.com/opendatalab/OmniDocBench",
+     "as_of": "2026-11-26"
+    }
+   ],
+   "legacy": true,
+   "notes": "Separate -Thinking checkpoint exists. Self-reported (listed on the MMMU board): MMMU val 78.7, MMMU-Pro 68.1.",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct",
+    "https://ollama.com/library/qwen3-vl/tags",
+    "https://openrouter.ai/qwen/qwen3-vl-235b-a22b-instruct"
+   ]
+  },
+  {
+   "id": "qwen3-vl-30b-a3b-instruct",
+   "name": "Qwen3-VL 30B-A3B Instruct",
+   "hf_repo": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2025-10-03",
+   "params_total_b": 31.07,
+   "params_active_b": 3,
+   "arch": "moe",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "no",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct",
+   "gated": false,
+   "hf_downloads_30d": 311575,
+   "hf_likes": 632,
+   "ollama": "qwen3-vl:30b-a3b-instruct-q4_K_M",
+   "gguf_q4_gb": 20,
+   "gguf_q4_source": "Ollama qwen3-vl:30b-a3b-instruct-q4_K_M",
+   "hosted_price_in": 0.15,
+   "hosted_price_out": 0.6,
+   "hosted_provider": "OpenRouter DeepInfra [qwen/qwen3-vl-30b-a3b-instruct]",
+   "scores": [
+    {
+     "value": 62.1,
+     "setting": "Qwen3 VL 30B A3B",
+     "board_name": "Qwen3 VL 30B A3B",
+     "note": "AA page for the Instruct model labels it \"Qwen3 VL 30B A3B\".",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": true,
+   "notes": "",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct",
+    "https://ollama.com/library/qwen3-vl/tags",
+    "https://openrouter.ai/qwen/qwen3-vl-30b-a3b-instruct"
+   ]
+  },
+  {
+   "id": "qwen3-vl-8b-instruct",
+   "name": "Qwen3-VL 8B Instruct",
+   "hf_repo": "Qwen/Qwen3-VL-8B-Instruct",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2025-10-14",
+   "params_total_b": 8.77,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "no",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
+   "gated": false,
+   "hf_downloads_30d": 4258681,
+   "hf_likes": 1283,
+   "ollama": "qwen3-vl:8b-instruct-q4_K_M",
+   "gguf_q4_gb": 6.2,
+   "gguf_q4_source": "Ollama qwen3-vl:8b-instruct-q4_K_M",
+   "hosted_price_in": 0.25,
+   "hosted_price_out": 0.75,
+   "hosted_provider": "OpenRouter Parasail [qwen/qwen3-vl-8b-instruct]",
+   "scores": [
+    {
+     "value": 47.3,
+     "setting": "Qwen3 VL 8B",
+     "board_name": "Qwen3 VL 8B",
+     "note": "AA page for the Instruct model labels it \"Qwen3 VL 8B\".",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": true,
+   "notes": "Still among the most downloaded VLMs (4.3M/30d). Official GGUF at Qwen/Qwen3-VL-8B-Instruct-GGUF.",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
+    "https://ollama.com/library/qwen3-vl/tags",
+    "https://openrouter.ai/qwen/qwen3-vl-8b-instruct"
+   ]
+  },
+  {
+   "id": "qwen2-5-vl-7b-instruct",
+   "name": "Qwen2.5-VL 7B Instruct",
+   "hf_repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "developer": "Alibaba (Qwen)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2025-01-26",
+   "params_total_b": 8.29,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 128000,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "no",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
+   "gated": false,
+   "hf_downloads_30d": 4278232,
+   "hf_likes": 1783,
+   "ollama": "qwen2.5vl:7b-q4_K_M",
+   "gguf_q4_gb": 6.0,
+   "gguf_q4_source": "Ollama qwen2.5vl:7b-q4_K_M",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 70.9,
+     "board_name": "Qwen2.5-VL-7B",
+     "bench": "oc_vlm_academic",
+     "source_url": "https://rank.opencompass.org.cn/leaderboard/image-vlm",
+     "as_of": "2026-09-03"
+    }
+   ],
+   "legacy": true,
+   "notes": "Common base for OCR fine-tunes (olmOCR, Nanonets). Self-reported (listed on MMMU board): MMMU val 58.6, MMMU-Pro 38.3.",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
+    "https://ollama.com/library/qwen2.5vl/tags"
+   ]
+  },
+  {
+   "id": "gemma-4-31b-it",
+   "name": "Gemma 4 31B",
+   "hf_repo": "google/gemma-4-31B-it",
+   "developer": "Google DeepMind",
+   "country": "US",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-04-02",
+   "params_total_b": 31.27,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "Gemma 4 is released under Apache 2.0.",
+   "license_url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+   "gated": false,
+   "hf_downloads_30d": 5011502,
+   "hf_likes": 4469,
+   "ollama": "gemma4:31b-it-q4_K_M",
+   "gguf_q4_gb": 20,
+   "gguf_q4_source": "Ollama gemma4:31b-it-q4_K_M",
+   "hosted_price_in": 0.2,
+   "hosted_price_out": 0.4,
+   "hosted_provider": "OpenRouter DeepInfra [google/gemma-4-31b-it]",
+   "scores": [
+    {
+     "value": 1264.5,
+     "ci95": [
+      1259.1,
+      1270.0
+     ],
+     "votes": 42173,
+     "board_name": "Gemma 4 31B",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1276.6,
+     "ci95": [
+      1271.1,
+      1282.1
+     ],
+     "votes": 29373,
+     "board_name": "Gemma 4 31B",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1452.0,
+     "ci95": [
+      1445.2,
+      1458.9
+     ],
+     "votes": 15431,
+     "board_name": "Gemma 4 31B",
+     "bench": "arena_document",
+     "source_url": "https://arena.ai/leaderboard/document",
+     "as_of": "2026-11-09"
+    },
+    {
+     "value": 73.4,
+     "setting": "Gemma 4 31B",
+     "board_name": "Gemma 4 31B",
+     "note": "AA also lists Gemma 4 31B (non-reasoning): 70.3%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    },
+    {
+     "value": 56.27,
+     "board_name": "Gemma-4-31B-it",
+     "bench": "oc_vlm_official",
+     "source_url": "https://rank.opencompass.org.cn/leaderboard/image-vlm",
+     "as_of": "2026-06-01"
+    }
+   ],
+   "legacy": false,
+   "notes": "Video handled as frame sequences (card). Strongest open model on Arena Document (Nov 9, 2026). Self-reported (listed on MMMU board): MMMU-Pro 76.9. Official QAT Q4_0 GGUF: google/gemma-4-31B-it-qat-q4_0-gguf.",
+   "sources": [
+    "https://huggingface.co/google/gemma-4-31B-it",
+    "https://ai.google.dev/gemma/docs/gemma_4_license",
+    "https://ollama.com/library/gemma4/tags",
+    "https://openrouter.ai/google/gemma-4-31b-it"
+   ]
+  },
+  {
+   "id": "gemma-4-26b-a4b-it",
+   "name": "Gemma 4 26B A4B",
+   "hf_repo": "google/gemma-4-26B-A4B-it",
+   "developer": "Google DeepMind",
+   "country": "US",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-04-02",
+   "params_total_b": 25.81,
+   "params_active_b": 4,
+   "arch": "moe",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "Gemma 4 is released under Apache 2.0.",
+   "license_url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+   "gated": false,
+   "hf_downloads_30d": 4282541,
+   "hf_likes": 1832,
+   "ollama": "gemma4:26b-a4b-it-q4_K_M",
+   "gguf_q4_gb": 18,
+   "gguf_q4_source": "Ollama gemma4:26b-a4b-it-q4_K_M",
+   "hosted_price_in": 0.0675,
+   "hosted_price_out": 0.225,
+   "hosted_provider": "OpenRouter NextBit [google/gemma-4-26b-a4b-it]",
+   "scores": [
+    {
+     "value": 1241.0,
+     "ci95": [
+      1234.6,
+      1247.4
+     ],
+     "votes": 23662,
+     "board_name": "Gemma 4 26B A4B",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1256.7,
+     "ci95": [
+      1250.2,
+      1263.3
+     ],
+     "votes": 16699,
+     "board_name": "Gemma 4 26B A4B",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 69.2,
+     "setting": "Gemma 4 26B A4B",
+     "board_name": "Gemma 4 26B A4B",
+     "note": "AA also lists Gemma 4 26B A4B (non-reasoning): 66.7%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Self-reported (listed on MMMU board): MMMU-Pro 73.8.",
+   "sources": [
+    "https://huggingface.co/google/gemma-4-26B-A4B-it",
+    "https://ai.google.dev/gemma/docs/gemma_4_license",
+    "https://ollama.com/library/gemma4/tags",
+    "https://openrouter.ai/google/gemma-4-26b-a4b-it"
+   ]
+  },
+  {
+   "id": "gemma-4-12b-it",
+   "name": "Gemma 4 12B (Unified)",
+   "hf_repo": "google/gemma-4-12B-it",
+   "developer": "Google DeepMind",
+   "country": "US",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-06-03",
+   "params_total_b": 11.96,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "Gemma 4 is released under Apache 2.0.",
+   "license_url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+   "gated": false,
+   "hf_downloads_30d": 1560904,
+   "hf_likes": 1771,
+   "ollama": "gemma4:12b-it-q4_K_M",
+   "gguf_q4_gb": 8.0,
+   "gguf_q4_source": "Ollama gemma4:12b-it-q4_K_M",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 69.7,
+     "setting": "Gemma 4 12B",
+     "board_name": "Gemma 4 12B",
+     "note": "AA also lists Gemma 4 12B (non-reasoning): 62.0%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Unified model with native audio and vision.",
+   "sources": [
+    "https://huggingface.co/google/gemma-4-12B-it",
+    "https://ai.google.dev/gemma/docs/gemma_4_license",
+    "https://ollama.com/library/gemma4/tags"
+   ]
+  },
+  {
+   "id": "gemma-4-e4b-it",
+   "name": "Gemma 4 E4B",
+   "hf_repo": "google/gemma-4-E4B-it",
+   "developer": "Google DeepMind",
+   "country": "US",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-04-03",
+   "params_total_b": 8.0,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 131072,
+   "modalities_in": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "Gemma 4 is released under Apache 2.0.",
+   "license_url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+   "gated": false,
+   "hf_downloads_30d": 3923390,
+   "hf_likes": 1990,
+   "ollama": "gemma4:e4b-it-q4_K_M",
+   "gguf_q4_gb": 6.6,
+   "gguf_q4_source": "Ollama gemma4:e4b-it-q4_K_M",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 51.4,
+     "setting": "Gemma 4 E4B",
+     "board_name": "Gemma 4 E4B",
+     "note": "AA also lists Gemma 4 E4B (non-reasoning): 51.2%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "\"Effective 4B\" on-device model (8.0B stored parameters incl. per-layer embeddings). Self-reported (listed on MMMU board): MMMU-Pro 52.6.",
+   "sources": [
+    "https://huggingface.co/google/gemma-4-E4B-it",
+    "https://ai.google.dev/gemma/docs/gemma_4_license",
+    "https://ollama.com/library/gemma4/tags"
+   ]
+  },
+  {
+   "id": "gemma-4-e2b-it",
+   "name": "Gemma 4 E2B",
+   "hf_repo": "google/gemma-4-E2B-it",
+   "developer": "Google DeepMind",
+   "country": "US",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-04-02",
+   "params_total_b": 5.12,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 131072,
+   "modalities_in": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "Gemma 4 is released under Apache 2.0.",
+   "license_url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+   "gated": false,
+   "hf_downloads_30d": 2369174,
+   "hf_likes": 1184,
+   "ollama": "gemma4:e2b-it-q4_K_M",
+   "gguf_q4_gb": 4.6,
+   "gguf_q4_source": "Ollama gemma4:e2b-it-q4_K_M",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 44.6,
+     "setting": "Gemma 4 E2B",
+     "board_name": "Gemma 4 E2B",
+     "note": "AA also lists Gemma 4 E2B (non-reasoning): 41.8%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "\"Effective 2B\" on-device model (5.1B stored parameters). Self-reported (listed on MMMU board): MMMU-Pro 44.2.",
+   "sources": [
+    "https://huggingface.co/google/gemma-4-E2B-it",
+    "https://ai.google.dev/gemma/docs/gemma_4_license",
+    "https://ollama.com/library/gemma4/tags"
+   ]
+  },
+  {
+   "id": "gemma-3-27b-it",
+   "name": "Gemma 3 27B",
+   "hf_repo": "google/gemma-3-27b-it",
+   "developer": "Google DeepMind",
+   "country": "US",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2025-03-12",
+   "params_total_b": 27.43,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 131072,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "no",
+   "license_id": "gemma",
+   "license_name": "Gemma Terms of Use",
+   "license_class": "cond",
+   "license_note": "Commercial use allowed under Google's Gemma Terms of Use and Prohibited Use Policy; weights are gated (accept terms on Hugging Face).",
+   "license_url": "https://ai.google.dev/gemma/terms",
+   "gated": true,
+   "hf_downloads_30d": 241794,
+   "hf_likes": 2078,
+   "ollama": "gemma3:27b-it-q4_K_M",
+   "gguf_q4_gb": 17,
+   "gguf_q4_source": "Ollama gemma3:27b-it-q4_K_M",
+   "hosted_price_in": 0.08,
+   "hosted_price_out": 0.16,
+   "hosted_provider": "OpenRouter DeepInfra [google/gemma-3-27b-it]",
+   "scores": [
+    {
+     "value": 1160.2,
+     "ci95": [
+      1152.1,
+      1168.4
+     ],
+     "votes": 16925,
+     "board_name": "Gemma 3 27B IT",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1162.3,
+     "ci95": [
+      1152.2,
+      1172.4
+     ],
+     "votes": 6174,
+     "board_name": "Gemma 3 27B IT",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 48.0,
+     "setting": "Gemma 3 27B",
+     "board_name": "Gemma 3 27B",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    },
+    {
+     "value": 67.4,
+     "board_name": "Gemma3-27B",
+     "bench": "oc_vlm_academic",
+     "source_url": "https://rank.opencompass.org.cn/leaderboard/image-vlm",
+     "as_of": "2026-09-03"
+    }
+   ],
+   "legacy": true,
+   "notes": "Self-reported (listed on MMMU board): MMMU val 64.9.",
+   "sources": [
+    "https://huggingface.co/google/gemma-3-27b-it",
+    "https://ai.google.dev/gemma/terms",
+    "https://ollama.com/library/gemma3/tags",
+    "https://openrouter.ai/google/gemma-3-27b-it"
+   ]
+  },
+  {
+   "id": "gemma-3-4b-it",
+   "name": "Gemma 3 4B",
+   "hf_repo": "google/gemma-3-4b-it",
+   "developer": "Google DeepMind",
+   "country": "US",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2025-03-12",
+   "params_total_b": 4.3,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 131072,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "no",
+   "license_id": "gemma",
+   "license_name": "Gemma Terms of Use",
+   "license_class": "cond",
+   "license_note": "Commercial use allowed under Google's Gemma Terms of Use and Prohibited Use Policy; weights are gated (accept terms on Hugging Face).",
+   "license_url": "https://ai.google.dev/gemma/terms",
+   "gated": true,
+   "hf_downloads_30d": 1127791,
+   "hf_likes": 1720,
+   "ollama": "gemma3:4b-it-q4_K_M",
+   "gguf_q4_gb": 3.4,
+   "gguf_q4_source": "Ollama gemma3:4b-it-q4_K_M",
+   "hosted_price_in": 0.04,
+   "hosted_price_out": 0.05,
+   "hosted_provider": "OpenRouter Parasail [google/gemma-3-4b-it]",
+   "scores": [
+    {
+     "value": 29.9,
+     "setting": "Gemma 3 4B",
+     "board_name": "Gemma 3 4B",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    },
+    {
+     "value": 55.4,
+     "board_name": "Gemma3-4B",
+     "bench": "oc_vlm_academic",
+     "source_url": "https://rank.opencompass.org.cn/leaderboard/image-vlm",
+     "as_of": "2026-09-03"
+    }
+   ],
+   "legacy": true,
+   "notes": "Self-reported (listed on MMMU board): MMMU val 48.8.",
+   "sources": [
+    "https://huggingface.co/google/gemma-3-4b-it",
+    "https://ai.google.dev/gemma/terms",
+    "https://ollama.com/library/gemma3/tags",
+    "https://openrouter.ai/google/gemma-3-4b-it"
+   ]
+  },
+  {
+   "id": "glm-5-3-flash",
+   "name": "GLM-5.3-Flash",
+   "hf_repo": "zai-org/GLM-5.3-Flash",
+   "developer": "Z.ai (Zhipu)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-08-26",
+   "params_total_b": 321.32,
+   "params_active_b": 18,
+   "arch": "moe",
+   "context_tokens": 1048576,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "yes",
+   "license_id": "mit",
+   "license_name": "MIT",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+   "gated": false,
+   "hf_downloads_30d": 5971792,
+   "hf_likes": 3368,
+   "ollama": null,
+   "gguf_q4_gb": 181.37,
+   "gguf_q4_source": "ggml-org/GLM-5.3-Flash-GGUF (Q4_K; language-model file, vision projector extra)",
+   "hosted_price_in": 0.15,
+   "hosted_price_out": 0.5,
+   "hosted_provider": "OpenRouter Baidu [z-ai/glm-5.3-flash]",
+   "scores": [
+    {
+     "value": 1273.8,
+     "ci95": [
+      1268.6,
+      1279.1
+     ],
+     "votes": 38935,
+     "board_name": "GLM-5.3-Flash",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1289.9,
+     "ci95": [
+      1284.7,
+      1295.0
+     ],
+     "votes": 26343,
+     "board_name": "GLM-5.3-Flash",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    }
+   ],
+   "legacy": false,
+   "notes": "Highest open-weight model on Arena Vision and its OCR category (Nov 25, 2026). Reasoning effort low/high/max (default max). OpenRouter lists video input, but the model card does not document it. Ollama: cloud only (glm-5.3-flash:cloud).",
+   "sources": [
+    "https://huggingface.co/zai-org/GLM-5.3-Flash",
+    "https://huggingface.co/ggml-org/GLM-5.3-Flash-GGUF",
+    "https://openrouter.ai/z-ai/glm-5.3-flash"
+   ]
+  },
+  {
+   "id": "glm-4-6v-flash",
+   "name": "GLM-4.6V-Flash",
+   "hf_repo": "zai-org/GLM-4.6V-Flash",
+   "developer": "Z.ai (Zhipu)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2025-12-08",
+   "params_total_b": 10.29,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 131072,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "yes",
+   "license_id": "mit",
+   "license_name": "MIT",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/zai-org/GLM-4.6V-Flash",
+   "gated": false,
+   "hf_downloads_30d": 69355,
+   "hf_likes": 635,
+   "ollama": null,
+   "gguf_q4_gb": 6.17,
+   "gguf_q4_source": "ggml-org/GLM-4.6V-Flash-GGUF (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 59.0,
+     "board_name": "GLM-4.6V-Flash",
+     "bench": "ocrbench_v2_en",
+     "source_url": "https://99franklin.github.io/ocrbench_v2/",
+     "as_of": "2026-09 (quarterly release)"
+    },
+    {
+     "value": 59.5,
+     "board_name": "GLM-4.6V-Flash",
+     "bench": "ocrbench_v2_cn",
+     "source_url": "https://99franklin.github.io/ocrbench_v2/",
+     "as_of": "2026-09 (quarterly release)"
+    }
+   ],
+   "legacy": false,
+   "notes": "9B (10.3B incl. vision). Card mentions video tasks (SGLang). The larger GLM-4.6V (106B) is on Arena Vision at 1160.5 (not listed separately).",
+   "sources": [
+    "https://huggingface.co/zai-org/GLM-4.6V-Flash",
+    "https://huggingface.co/ggml-org/GLM-4.6V-Flash-GGUF"
+   ]
+  },
+  {
+   "id": "kimi-k3-1-pro",
+   "name": "Kimi K3.1 Pro",
+   "hf_repo": "moonshotai/Kimi-K3.1-Pro",
+   "developer": "Moonshot AI",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-10-23",
+   "params_total_b": 2780.11,
+   "params_active_b": 104,
+   "arch": "moe",
+   "context_tokens": 1048576,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "yes",
+   "license_id": "other",
+   "license_name": "Kimi K3.1-Pro License (modified MIT)",
+   "license_class": "cond",
+   "license_note": "Commercial use allowed; model-as-a-service businesses with over US$20M revenue in 12 months need a separate agreement; products above 100M MAU or US$20M monthly revenue must display \"Kimi K3.1-Pro\". Internal use is exempt.",
+   "license_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE",
+   "gated": false,
+   "hf_downloads_30d": 119872,
+   "hf_likes": 2593,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": 0.2403,
+   "hosted_price_out": 8.4023,
+   "hosted_provider": "OpenRouter Relace [moonshotai/kimi-k3.1-pro]",
+   "scores": [
+    {
+     "value": 83.9,
+     "setting": "Kimi K3.1 Pro",
+     "board_name": "Kimi K3.1 Pro",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "~2.8T parameters - datacentre only; no reputable Q4 GGUF found. Highest open-weight score on Artificial Analysis MMMU-Pro. Not yet on Arena Vision. Ollama: cloud only.",
+   "sources": [
+    "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+    "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE",
+    "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
+   ]
+  },
+  {
+   "id": "kimi-k2-6",
+   "name": "Kimi K2.6",
+   "hf_repo": "moonshotai/Kimi-K2.6",
+   "developer": "Moonshot AI",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-04-20",
+   "params_total_b": 1026.88,
+   "params_active_b": 32,
+   "arch": "moe",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "other",
+   "license_name": "Modified MIT (Kimi K2.6)",
+   "license_class": "cond",
+   "license_note": "MIT terms plus: products above 100M MAU or US$20M monthly revenue must display \"Kimi K2.6\".",
+   "license_url": "https://huggingface.co/moonshotai/Kimi-K2.6/blob/main/LICENSE",
+   "gated": false,
+   "hf_downloads_30d": 144108,
+   "hf_likes": 1649,
+   "ollama": null,
+   "gguf_q4_gb": 583.71,
+   "gguf_q4_source": "unsloth/Kimi-K2.6-GGUF (UD-Q4_K_XL; language-model file, vision projector extra)",
+   "hosted_price_in": 0.65,
+   "hosted_price_out": 3.41,
+   "hosted_provider": "OpenRouter CoreWeave [moonshotai/kimi-k2.6]",
+   "scores": [
+    {
+     "value": 1264.5,
+     "ci95": [
+      1257.8,
+      1271.2
+     ],
+     "votes": 16226,
+     "board_name": "Kimi K2.6",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1279.7,
+     "ci95": [
+      1272.5,
+      1286.8
+     ],
+     "votes": 11657,
+     "board_name": "Kimi K2.6",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1450.4,
+     "ci95": [
+      1442.8,
+      1458.0
+     ],
+     "votes": 11809,
+     "board_name": "Kimi K2.6",
+     "bench": "arena_document",
+     "source_url": "https://arena.ai/leaderboard/document",
+     "as_of": "2026-11-09"
+    },
+    {
+     "value": 79.4,
+     "setting": "Kimi K2.6",
+     "board_name": "Kimi K2.6",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    },
+    {
+     "value": 70.6,
+     "board_name": "Kimi-K2.6",
+     "bench": "oc_vlm_official",
+     "source_url": "https://rank.opencompass.org.cn/leaderboard/image-vlm",
+     "as_of": "2026-06-01"
+    }
+   ],
+   "legacy": false,
+   "notes": "Native INT4 weights (1T total). Thinking and Instant modes. Ollama: cloud only.",
+   "sources": [
+    "https://huggingface.co/moonshotai/Kimi-K2.6",
+    "https://huggingface.co/moonshotai/Kimi-K2.6/blob/main/LICENSE",
+    "https://huggingface.co/unsloth/Kimi-K2.6-GGUF",
+    "https://openrouter.ai/moonshotai/kimi-k2.6"
+   ]
+  },
+  {
+   "id": "inkling-2-mini",
+   "name": "Inkling 2 Mini",
+   "hf_repo": "thinkingmachines/Inkling-2-Mini",
+   "developer": "Thinking Machines Lab",
+   "country": "US",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-11-20",
+   "params_total_b": 26.39,
+   "params_active_b": 3.4,
+   "arch": "moe",
+   "context_tokens": 1048576,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "yes",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+   "gated": false,
+   "hf_downloads_30d": 177012,
+   "hf_likes": 6584,
+   "ollama": "inkling-2-mini:26b-a5b-iq4_NL",
+   "gguf_q4_gb": 19,
+   "gguf_q4_source": "Ollama inkling-2-mini:26b-a5b-iq4_NL",
+   "hosted_price_in": 0.06,
+   "hosted_price_out": 0.24,
+   "hosted_provider": "OpenRouter PrimeIntellect [thinkingmachines/inkling-2-mini]",
+   "scores": [
+    {
+     "value": 1172.1,
+     "ci95": [
+      1155.8,
+      1188.4
+     ],
+     "votes": 1509,
+     "board_name": "Inkling 2 Mini",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1184.1,
+     "ci95": [
+      1164.6,
+      1203.6
+     ],
+     "votes": 1029,
+     "board_name": "Inkling 2 Mini",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    }
+   ],
+   "legacy": false,
+   "notes": "26.4B total, 3.4B active (5.4B effective with three looped passes). Trending #1 on Hugging Face image-text-to-text. Trained on video but card documents text+image input only. Acceptable use policy applies on top of Apache 2.0.",
+   "sources": [
+    "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+    "https://ollama.com/library/inkling-2-mini/tags",
+    "https://openrouter.ai/thinkingmachines/inkling-2-mini"
+   ]
+  },
+  {
+   "id": "inkling-2-small",
+   "name": "Inkling 2 Small",
+   "hf_repo": "thinkingmachines/Inkling-2-Small",
+   "developer": "Thinking Machines Lab",
+   "country": "US",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-11-05",
+   "params_total_b": 594.05,
+   "params_active_b": 17,
+   "arch": "moe",
+   "context_tokens": 1048576,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "yes",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+   "gated": false,
+   "hf_downloads_30d": 111424,
+   "hf_likes": 1599,
+   "ollama": null,
+   "gguf_q4_gb": 354.15,
+   "gguf_q4_source": "unsloth/Inkling-2-Small-GGUF (UD-Q4_K_XL; language-model file, vision projector extra)",
+   "hosted_price_in": 0.15,
+   "hosted_price_out": 0.5,
+   "hosted_provider": "OpenRouter PrimeIntellect [thinkingmachines/inkling-2-small]",
+   "scores": [
+    {
+     "value": 1222.4,
+     "ci95": [
+      1206.6,
+      1238.1
+     ],
+     "votes": 1572,
+     "board_name": "Inkling 2 Small",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1243.6,
+     "ci95": [
+      1225.4,
+      1261.9
+     ],
+     "votes": 1120,
+     "board_name": "Inkling 2 Small",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 81.6,
+     "setting": "Inkling 2 Small",
+     "board_name": "Inkling 2 Small",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Ollama: cloud only.",
+   "sources": [
+    "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+    "https://huggingface.co/unsloth/Inkling-2-Small-GGUF",
+    "https://openrouter.ai/thinkingmachines/inkling-2-small"
+   ]
+  },
+  {
+   "id": "minicpm-v-4-7-35b-a3b",
+   "name": "MiniCPM-V 4.7 35B-A3B",
+   "hf_repo": "openbmb/MiniCPM-V-4.7-35B-A3B",
+   "developer": "OpenBMB (ModelBest / Tsinghua)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-10-07",
+   "params_total_b": 35.21,
+   "params_active_b": 3,
+   "arch": "moe",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+   "gated": false,
+   "hf_downloads_30d": 858477,
+   "hf_likes": 1129,
+   "ollama": null,
+   "gguf_q4_gb": 21.17,
+   "gguf_q4_source": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [],
+   "legacy": false,
+   "notes": "First MoE in the MiniCPM-V line; single/multi-image and video. Official GGUF (thinking variants in subfolder). Not yet on maintainer boards.",
+   "sources": [
+    "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+    "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf"
+   ]
+  },
+  {
+   "id": "minicpm-v-4-7-1b",
+   "name": "MiniCPM-V 4.7 1B",
+   "hf_repo": "openbmb/MiniCPM-V-4.7-1B",
+   "developer": "OpenBMB (ModelBest / Tsinghua)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-10-06",
+   "params_total_b": 1.55,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
+   "gated": false,
+   "hf_downloads_30d": 484429,
+   "hf_likes": 422,
+   "ollama": null,
+   "gguf_q4_gb": 0.67,
+   "gguf_q4_source": "openbmb/MiniCPM-V-4.7-1B-gguf (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [],
+   "legacy": false,
+   "notes": "Edge model. Predecessor MiniCPM-V 4.6 scored 68.1 on the OpenCompass open-source board.",
+   "sources": [
+    "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
+    "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf"
+   ]
+  },
+  {
+   "id": "muse-glimmer-30b",
+   "name": "Muse Glimmer 30B",
+   "hf_repo": "meta-models/Muse-Glimmer-30B",
+   "developer": "Meta (Superintelligence Labs)",
+   "country": "US",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-08-10",
+   "params_total_b": 29.78,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 131072,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "yes",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+   "gated": false,
+   "hf_downloads_30d": 144523,
+   "hf_likes": 2179,
+   "ollama": "muse-glimmer:30b-q4_K_M",
+   "gguf_q4_gb": 18,
+   "gguf_q4_source": "Ollama muse-glimmer:30b-q4_K_M",
+   "hosted_price_in": 0.3,
+   "hosted_price_out": 1.2,
+   "hosted_provider": "OpenRouter ModelRun [meta/muse-glimmer-30b]",
+   "scores": [
+    {
+     "value": 74.3,
+     "setting": "Muse Glimmer (high)",
+     "board_name": "Muse Glimmer (high)",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    },
+    {
+     "value": 56.9,
+     "board_name": "Muse-Glimmer-30B",
+     "bench": "ocrbench_v2_en",
+     "source_url": "https://99franklin.github.io/ocrbench_v2/",
+     "as_of": "2026-09 (quarterly release)"
+    },
+    {
+     "value": 56.8,
+     "board_name": "Muse-Glimmer-30B",
+     "bench": "ocrbench_v2_cn",
+     "source_url": "https://99franklin.github.io/ocrbench_v2/",
+     "as_of": "2026-09 (quarterly release)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Card: not optimised for video (frames processed individually). Reasoning strength set via system prompt.",
+   "sources": [
+    "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+    "https://ollama.com/library/muse-glimmer/tags",
+    "https://openrouter.ai/meta/muse-glimmer-30b"
+   ]
+  },
+  {
+   "id": "llama-4-scout",
+   "name": "Llama 4 Scout 17B-16E",
+   "hf_repo": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+   "developer": "Meta",
+   "country": "US",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2025-04-05",
+   "params_total_b": 108.64,
+   "params_active_b": 17,
+   "arch": "moe",
+   "context_tokens": 10000000,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "no",
+   "license_id": "other",
+   "license_name": "Llama 4 Community License",
+   "license_class": "cond",
+   "license_note": "Commercial use allowed below 700M monthly active users; \"Built with Llama\" attribution and Meta's acceptable use policy apply; weights gated.",
+   "license_url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct/blob/main/LICENSE",
+   "gated": true,
+   "hf_downloads_30d": 108098,
+   "hf_likes": 1403,
+   "ollama": "llama4:17b-scout-16e-instruct-q4_K_M",
+   "gguf_q4_gb": 67,
+   "gguf_q4_source": "Ollama llama4:17b-scout-16e-instruct-q4_K_M",
+   "hosted_price_in": 0.1,
+   "hosted_price_out": 0.3,
+   "hosted_provider": "OpenRouter DeepInfra [meta-llama/llama-4-scout]",
+   "scores": [
+    {
+     "value": 1127.9,
+     "ci95": [
+      1118.3,
+      1137.4
+     ],
+     "votes": 6433,
+     "board_name": "Llama 4 Scout 17B 16E Instruct",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1131.4,
+     "ci95": [
+      1118.8,
+      1144.0
+     ],
+     "votes": 2779,
+     "board_name": "Llama 4 Scout 17B 16E Instruct",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 52.9,
+     "setting": "Llama 4 Scout",
+     "board_name": "Llama 4 Scout",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    },
+    {
+     "value": 36.14,
+     "board_name": "Llama-4-Scout-17B-16E-Instruct",
+     "bench": "oc_vlm_official",
+     "source_url": "https://rank.opencompass.org.cn/leaderboard/image-vlm",
+     "as_of": "2026-06-01"
+    }
+   ],
+   "legacy": true,
+   "notes": "Context per Meta: 10M tokens (config does not state it). Self-reported (listed on MMMU board): MMMU val 69.4.",
+   "sources": [
+    "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct/blob/main/LICENSE",
+    "https://ollama.com/library/llama4/tags",
+    "https://openrouter.ai/meta-llama/llama-4-scout"
+   ]
+  },
+  {
+   "id": "mistral-large-4",
+   "name": "Mistral Large 4",
+   "hf_repo": "mistralai/Mistral-Large-4-1T-A52B",
+   "developer": "Mistral AI",
+   "country": "FR",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-10-29",
+   "params_total_b": 1050,
+   "params_active_b": 52,
+   "arch": "moe",
+   "context_tokens": 1048576,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "other",
+   "license_name": "Mistral Ecosystem Open-Weight License",
+   "license_class": "cond",
+   "license_note": "Modified MIT; companies running a model-as-a-service business need a separate commercial licence from Mistral.",
+   "license_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE",
+   "gated": false,
+   "hf_downloads_30d": 23968,
+   "hf_likes": 1687,
+   "ollama": null,
+   "gguf_q4_gb": 634.8,
+   "gguf_q4_source": "ggml-org/Mistral-Large-4-1T-A52B-GGUF (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": 0.7,
+   "hosted_price_out": 2.1,
+   "hosted_provider": "OpenRouter Mistral [mistralai/mistral-large-4-0]",
+   "scores": [
+    {
+     "value": 1232.2,
+     "ci95": [
+      1221.6,
+      1242.8
+     ],
+     "votes": 4410,
+     "board_name": "Mistral Large 4",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1250.4,
+     "ci95": [
+      1238.2,
+      1262.6
+     ],
+     "votes": 2917,
+     "board_name": "Mistral Large 4",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    }
+   ],
+   "legacy": false,
+   "notes": "~1.05T total (HF safetensors size not reported). Arena labels its licence \"Modified MIT\". Ollama: cloud only.",
+   "sources": [
+    "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+    "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE",
+    "https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF",
+    "https://openrouter.ai/mistralai/mistral-large-4-0"
+   ]
+  },
+  {
+   "id": "mistral-medium-3-5",
+   "name": "Mistral Medium 3.5 128B",
+   "hf_repo": "mistralai/Mistral-Medium-3.5-128B",
+   "developer": "Mistral AI",
+   "country": "FR",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-04-29",
+   "params_total_b": 127.7,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "other",
+   "license_name": "Modified MIT (Mistral Medium 3.5)",
+   "license_class": "cond",
+   "license_note": "No rights at all if your company (or employer) had global monthly revenue over US$20M in the previous month; such companies need a commercial licence from Mistral.",
+   "license_url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/blob/main/LICENSE",
+   "gated": false,
+   "hf_downloads_30d": 13734,
+   "hf_likes": 498,
+   "ollama": "mistral-medium-3.5:128b-q4_K_M",
+   "gguf_q4_gb": 80,
+   "gguf_q4_source": "Ollama mistral-medium-3.5:128b-q4_K_M",
+   "hosted_price_in": 1.5,
+   "hosted_price_out": 7.5,
+   "hosted_provider": "OpenRouter Mistral [mistralai/mistral-medium-3-5]",
+   "scores": [
+    {
+     "value": 1198.5,
+     "ci95": [
+      1189.0,
+      1208.1
+     ],
+     "votes": 5311,
+     "board_name": "Mistral Medium 3.5",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1213.8,
+     "ci95": [
+      1203.3,
+      1224.4
+     ],
+     "votes": 3861,
+     "board_name": "Mistral Medium 3.5",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 64.9,
+     "setting": "Mistral Medium 3.5",
+     "board_name": "Mistral Medium 3.5",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    },
+    {
+     "value": 53.63,
+     "board_name": "Mistral-Medium-3.5-128B",
+     "bench": "oc_vlm_official",
+     "source_url": "https://rank.opencompass.org.cn/leaderboard/image-vlm",
+     "as_of": "2026-06-01"
+    }
+   ],
+   "legacy": false,
+   "notes": "Vision encoder trained from scratch (card).",
+   "sources": [
+    "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
+    "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/blob/main/LICENSE",
+    "https://ollama.com/library/mistral-medium-3.5/tags",
+    "https://openrouter.ai/mistralai/mistral-medium-3-5"
+   ]
+  },
+  {
+   "id": "mistral-small-4",
+   "name": "Mistral Small 4 (119B-A6.5B)",
+   "hf_repo": "mistralai/Mistral-Small-4-119B-2603",
+   "developer": "Mistral AI",
+   "country": "FR",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-03-16",
+   "params_total_b": 119.4,
+   "params_active_b": 6.5,
+   "arch": "moe",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+   "gated": false,
+   "hf_downloads_30d": 24346,
+   "hf_likes": 491,
+   "ollama": null,
+   "gguf_q4_gb": 73.76,
+   "gguf_q4_source": "unsloth/Mistral-Small-4-119B-2603-GGUF (UD-Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": 0.15,
+   "hosted_price_out": 0.6,
+   "hosted_provider": "OpenRouter Mistral [mistralai/mistral-small-2603]",
+   "scores": [
+    {
+     "value": 56.8,
+     "setting": "Mistral Small 4",
+     "board_name": "Mistral Small 4",
+     "note": "AA also lists Mistral Small 4 (non-reasoning): 46.5%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Card: 256k context.",
+   "sources": [
+    "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+    "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF",
+    "https://openrouter.ai/mistralai/mistral-small-2603"
+   ]
+  },
+  {
+   "id": "ministral-3-14b",
+   "name": "Ministral 3 14B Instruct",
+   "hf_repo": "mistralai/Ministral-3-14B-Instruct-2512",
+   "developer": "Mistral AI",
+   "country": "FR",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2025-12-02",
+   "params_total_b": 13.95,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "no",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512",
+   "gated": false,
+   "hf_downloads_30d": 234946,
+   "hf_likes": 360,
+   "ollama": "ministral-3:14b-instruct-2512-q4_K_M",
+   "gguf_q4_gb": 9.1,
+   "gguf_q4_source": "Ollama ministral-3:14b-instruct-2512-q4_K_M",
+   "hosted_price_in": 0.2,
+   "hosted_price_out": 0.2,
+   "hosted_provider": "OpenRouter Mistral [mistralai/ministral-14b-2512]",
+   "scores": [
+    {
+     "value": 49.8,
+     "setting": "Ministral 3 14B",
+     "board_name": "Ministral 3 14B",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "3B and 8B siblings and a -Reasoning variant exist.",
+   "sources": [
+    "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512",
+    "https://ollama.com/library/ministral-3/tags",
+    "https://openrouter.ai/mistralai/ministral-14b-2512"
+   ]
+  },
+  {
+   "id": "molmo2-8b",
+   "name": "Molmo 2 8B",
+   "hf_repo": "allenai/Molmo2-8B",
+   "developer": "Ai2 (Allen Institute for AI)",
+   "country": "US",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2025-12-11",
+   "params_total_b": 8.66,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 36864,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "no",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/allenai/Molmo2-8B",
+   "gated": false,
+   "hf_downloads_30d": 57297,
+   "hf_likes": 201,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 1112.5,
+     "ci95": [
+      1092.7,
+      1132.3
+     ],
+     "votes": 1182,
+     "board_name": "Molmo 2 8B",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1094.0,
+     "ci95": [
+      1069.4,
+      1118.6
+     ],
+     "votes": 791,
+     "board_name": "Molmo 2 8B",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 37.5,
+     "setting": "Molmo2-8B",
+     "board_name": "Molmo2-8B",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Fully open (data released); strong at pointing/grounding and video QA. No reputable Q4 GGUF found.",
+   "sources": [
+    "https://huggingface.co/allenai/Molmo2-8B"
+   ]
+  },
+  {
+   "id": "phi-4-reasoning-vision-15b",
+   "name": "Phi-4-reasoning-vision 15B",
+   "hf_repo": "microsoft/Phi-4-reasoning-vision-15B",
+   "developer": "Microsoft",
+   "country": "US",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-03-04",
+   "params_total_b": 15.12,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 16384,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "yes",
+   "license_id": "mit",
+   "license_name": "MIT",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B",
+   "gated": false,
+   "hf_downloads_30d": 9687,
+   "hf_likes": 184,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [],
+   "legacy": false,
+   "notes": "Card: 16,384-token context (config max_position_embeddings 32768). No official/major GGUF.",
+   "sources": [
+    "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B"
+   ]
+  },
+  {
+   "id": "smolvlm2-2-2b",
+   "name": "SmolVLM2 2.2B Instruct",
+   "hf_repo": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+   "developer": "Hugging Face",
+   "country": "US",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2025-02-08",
+   "params_total_b": 2.25,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 8192,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "no",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+   "gated": false,
+   "hf_downloads_30d": 195543,
+   "hf_likes": 343,
+   "ollama": null,
+   "gguf_q4_gb": 1.11,
+   "gguf_q4_source": "ggml-org/SmolVLM2-2.2B-Instruct-GGUF (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 52.2,
+     "board_name": "SmolVLM2",
+     "bench": "oc_vlm_academic",
+     "source_url": "https://rank.opencompass.org.cn/leaderboard/image-vlm",
+     "as_of": "2026-09-03"
+    }
+   ],
+   "legacy": true,
+   "notes": "",
+   "sources": [
+    "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "https://huggingface.co/ggml-org/SmolVLM2-2.2B-Instruct-GGUF"
+   ]
+  },
+  {
+   "id": "smolvlm2-500m-video",
+   "name": "SmolVLM2 500M Video Instruct",
+   "hf_repo": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+   "developer": "Hugging Face",
+   "country": "US",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2025-02-11",
+   "params_total_b": 0.51,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 8192,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "no",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+   "gated": false,
+   "hf_downloads_30d": 1735551,
+   "hf_likes": 212,
+   "ollama": null,
+   "gguf_q4_gb": 0.3,
+   "gguf_q4_source": "mradermacher/SmolVLM2-500M-Video-Instruct-i1-GGUF (i1-Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 40.9,
+     "board_name": "SmolVLM2-500M",
+     "bench": "oc_vlm_academic",
+     "source_url": "https://rank.opencompass.org.cn/leaderboard/image-vlm",
+     "as_of": "2026-09-03"
+    }
+   ],
+   "legacy": true,
+   "notes": "Tiny on-device video model; 1.7M downloads/30d.",
+   "sources": [
+    "https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "https://huggingface.co/mradermacher/SmolVLM2-500M-Video-Instruct-i1-GGUF"
+   ]
+  },
+  {
+   "id": "lfm3-vl-2b",
+   "name": "LFM3-VL 2B",
+   "hf_repo": "LiquidAI/LFM3-VL-2B",
+   "developer": "Liquid AI",
+   "country": "US",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-10-27",
+   "params_total_b": 1.92,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 128000,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "yes",
+   "license_id": "other",
+   "license_name": "LFM Open License v1.0",
+   "license_class": "cond",
+   "license_note": "Apache-style licence; commercial use is limited for organisations with annual revenue of US$10M or more (non-profits excepted) - check the threshold clause.",
+   "license_url": "https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/main/LICENSE",
+   "gated": false,
+   "hf_downloads_30d": 31205,
+   "hf_likes": 301,
+   "ollama": "lfm3-vl:2b-q4_K_M",
+   "gguf_q4_gb": 1.5,
+   "gguf_q4_source": "Ollama lfm3-vl:2b-q4_K_M",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 47.5,
+     "setting": "LFM3-VL-2B",
+     "board_name": "LFM3-VL-2B",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "First Liquid VLM with video input; thinks in <think> blocks. Predecessor LFM2.5-VL-3B scored 42.6 on OCRBench v2 EN.",
+   "sources": [
+    "https://huggingface.co/LiquidAI/LFM3-VL-2B",
+    "https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/main/LICENSE",
+    "https://ollama.com/library/lfm3-vl/tags"
+   ]
+  },
+  {
+   "id": "nemotron-3-5-super-vl",
+   "name": "Nemotron 3.5 Super VL 120B-A12B",
+   "hf_repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+   "developer": "NVIDIA",
+   "country": "US",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-10-15",
+   "params_total_b": 124.45,
+   "params_active_b": 12,
+   "arch": "moe",
+   "context_tokens": 1048576,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "openmdw-1.1",
+   "license_name": "OpenMDW License 1.1",
+   "license_class": "ok",
+   "license_note": "Permissive open model licence (OpenMDW 1.1); the tokenizer may carry its own terms.",
+   "license_url": "https://openmdw.ai/license/1-1/",
+   "gated": false,
+   "hf_downloads_30d": 78954,
+   "hf_likes": 146,
+   "ollama": "nemotron-3.5-super:120b-a12b-q4_K_M",
+   "gguf_q4_gb": 90,
+   "gguf_q4_source": "Ollama nemotron-3.5-super:120b-a12b-q4_K_M",
+   "hosted_price_in": 0.15,
+   "hosted_price_out": 0.45,
+   "hosted_provider": "OpenRouter PrimeIntellect [nvidia/nemotron-3.5-super-vl]",
+   "scores": [
+    {
+     "value": 1209.5,
+     "ci95": [
+      1201.1,
+      1217.9
+     ],
+     "votes": 7737,
+     "board_name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1224.2,
+     "ci95": [
+      1214.8,
+      1233.5
+     ],
+     "votes": 5264,
+     "board_name": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 67.4,
+     "board_name": "NVIDIA Nemotron 3.5 Super VL",
+     "bench": "ocrbench_v2_en",
+     "source_url": "https://99franklin.github.io/ocrbench_v2/",
+     "as_of": "2026-09 (quarterly release)"
+    },
+    {
+     "value": 56.6,
+     "board_name": "NVIDIA Nemotron 3.5 Super VL",
+     "bench": "ocrbench_v2_cn",
+     "source_url": "https://99franklin.github.io/ocrbench_v2/",
+     "as_of": "2026-09 (quarterly release)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Arena tested the NVFP4 checkpoint (nvidia/...-NVFP4) of the same model. Ollama nemotron-3.5-super lists Text+Image input.",
+   "sources": [
+    "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+    "https://openmdw.ai/license/1-1/",
+    "https://ollama.com/library/nemotron-3.5-super/tags",
+    "https://openrouter.ai/nvidia/nemotron-3.5-super-vl"
+   ]
+  },
+  {
+   "id": "internvl3-5-8b",
+   "name": "InternVL3.5 8B",
+   "hf_repo": "OpenGVLab/InternVL3_5-8B",
+   "developer": "Shanghai AI Laboratory (OpenGVLab)",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2025-08-25",
+   "params_total_b": 8.53,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 40960,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/OpenGVLab/InternVL3_5-8B",
+   "gated": false,
+   "hf_downloads_30d": 136681,
+   "hf_likes": 109,
+   "ollama": null,
+   "gguf_q4_gb": 5.03,
+   "gguf_q4_source": "bartowski/OpenGVLab_InternVL3_5-8B-GGUF (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [],
+   "legacy": true,
+   "notes": "No newer InternVL release found on HF since Sep 2025. OpenCompass (same lab) has not posted InternVL3.5 on its current boards.",
+   "sources": [
+    "https://huggingface.co/OpenGVLab/InternVL3_5-8B",
+    "https://huggingface.co/bartowski/OpenGVLab_InternVL3_5-8B-GGUF"
+   ]
+  },
+  {
+   "id": "moondream2",
+   "name": "Moondream 2",
+   "hf_repo": "vikhyatk/moondream2",
+   "developer": "Moondream (M87 Labs)",
+   "country": "US",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2024-03-04",
+   "params_total_b": 1.93,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 2048,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "no",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/vikhyatk/moondream2",
+   "gated": false,
+   "hf_downloads_30d": 2381354,
+   "hf_likes": 1455,
+   "ollama": "moondream:1.8b-v2-q4_K_M",
+   "gguf_q4_gb": 1.8,
+   "gguf_q4_source": "Ollama moondream:1.8b-v2-q4_K_M",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [],
+   "legacy": true,
+   "notes": "Repo is continuously revised (latest dated revisions); the Ollama build is an older 2024 revision. Successor moondream3.1-9B-A2B uses a non-Apache licence.",
+   "sources": [
+    "https://huggingface.co/vikhyatk/moondream2",
+    "https://ollama.com/library/moondream/tags"
+   ]
+  },
+  {
+   "id": "florence-2-base",
+   "name": "Florence-2 base",
+   "hf_repo": "microsoft/Florence-2-base",
+   "developer": "Microsoft",
+   "country": "US",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision"
+   ],
+   "released": "2024-06-15",
+   "params_total_b": 0.23,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 1024,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "mit",
+   "license_name": "MIT",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/microsoft/Florence-2-base",
+   "gated": false,
+   "hf_downloads_30d": 24133070,
+   "hf_likes": 446,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [],
+   "legacy": true,
+   "notes": "0.23B prompt-based vision model (captioning, detection, OCR, grounding) - not a chat model. Most downloaded image-text-to-text repo (24M/30d), mostly pipeline use. Large variant: microsoft/Florence-2-large (0.77B).",
+   "sources": [
+    "https://huggingface.co/microsoft/Florence-2-base"
+   ]
+  },
+  {
+   "id": "deepseek-v4-1-flash-1017",
+   "name": "DeepSeek V4.1 Flash (1017)",
+   "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "developer": "DeepSeek",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-10-17",
+   "params_total_b": 763.21,
+   "params_active_b": null,
+   "arch": "moe",
+   "context_tokens": 1048576,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "hybrid",
+   "license_id": "mit",
+   "license_name": "MIT",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "gated": false,
+   "hf_downloads_30d": 552769,
+   "hf_likes": 6858,
+   "ollama": null,
+   "gguf_q4_gb": 500.71,
+   "gguf_q4_source": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF (UD-Q4_K_XL; language-model file, vision projector extra)",
+   "hosted_price_in": 0.15,
+   "hosted_price_out": 0.6,
+   "hosted_provider": "OpenRouter Fireworks [deepseek/deepseek-v4.1-flash-1017]",
+   "scores": [
+    {
+     "value": 80.6,
+     "setting": "DeepSeek V4.1 Flash 1017 (max)",
+     "board_name": "DeepSeek V4.1 Flash 1017 (max)",
+     "note": "AA also lists DeepSeek V4.1 Flash 1017 (non-reasoning): 69.2%.",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Arena Vision lists the earlier 0910 build (DeepSeek-V4.1-Flash-20260910 Max: 1262.1 overall, 1273.7 OCR) - not attached here because it is a different checkpoint (deepseek-ai/DeepSeek-V4.1-Flash). Active parameter count not stated on the card. Ollama: cloud only.",
+   "sources": [
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+    "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"
+   ]
+  },
+  {
+   "id": "minimax-m3",
+   "name": "MiniMax-M3",
+   "hf_repo": "MiniMaxAI/MiniMax-M3",
+   "developer": "MiniMax",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-06-01",
+   "params_total_b": 427.04,
+   "params_active_b": 23,
+   "arch": "moe",
+   "context_tokens": 1048576,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "yes",
+   "license_id": "other",
+   "license_name": "MiniMax Community License",
+   "license_class": "cond",
+   "license_note": "Commercial use requires displaying \"Built with MiniMax M3\" and a one-time notice to MiniMax; products over US$20M yearly revenue need prior written authorisation.",
+   "license_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/LICENSE",
+   "gated": false,
+   "hf_downloads_30d": 370616,
+   "hf_likes": 1609,
+   "ollama": null,
+   "gguf_q4_gb": 264.93,
+   "gguf_q4_source": "unsloth/MiniMax-M3-GGUF (UD-Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": 0.3,
+   "hosted_price_out": 1.2,
+   "hosted_provider": "OpenRouter Venice [minimax/minimax-m3]",
+   "scores": [
+    {
+     "value": 1230.8,
+     "ci95": [
+      1224.6,
+      1237.1
+     ],
+     "votes": 21024,
+     "board_name": "MiniMax-M3",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1243.3,
+     "ci95": [
+      1236.9,
+      1249.6
+     ],
+     "votes": 14759,
+     "board_name": "MiniMax-M3",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1435.0,
+     "ci95": [
+      1426.8,
+      1443.1
+     ],
+     "votes": 6617,
+     "board_name": "MiniMax-M3",
+     "bench": "arena_document",
+     "source_url": "https://arena.ai/leaderboard/document",
+     "as_of": "2026-11-09"
+    },
+    {
+     "value": 78.6,
+     "setting": "MiniMax-M3",
+     "board_name": "MiniMax-M3",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    },
+    {
+     "value": 51.59,
+     "board_name": "MiniMax-M3",
+     "bench": "oc_vlm_official",
+     "source_url": "https://rank.opencompass.org.cn/leaderboard/image-vlm",
+     "as_of": "2026-06-01"
+    }
+   ],
+   "legacy": false,
+   "notes": "OpenCompass lists it as not open-source, but weights are on Hugging Face under the MiniMax Community License. Ollama: cloud only.",
+   "sources": [
+    "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+    "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/LICENSE",
+    "https://huggingface.co/unsloth/MiniMax-M3-GGUF",
+    "https://openrouter.ai/minimax/minimax-m3"
+   ]
+  },
+  {
+   "id": "mimo-v2-6-pro",
+   "name": "MiMo-V2.6-Pro",
+   "hf_repo": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+   "developer": "Xiaomi",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-09-21",
+   "params_total_b": 1024.22,
+   "params_active_b": 42,
+   "arch": "moe",
+   "context_tokens": 1048576,
+   "modalities_in": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "yes",
+   "license_id": "mit",
+   "license_name": "MIT",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+   "gated": false,
+   "hf_downloads_30d": 33969,
+   "hf_likes": 837,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": 0.435,
+   "hosted_price_out": 0.87,
+   "hosted_provider": "OpenRouter Xiaomi [xiaomi/mimo-v2.6-pro]",
+   "scores": [
+    {
+     "value": 1246.9,
+     "ci95": [
+      1232.2,
+      1261.6
+     ],
+     "votes": 1802,
+     "board_name": "MiMo-V2.6-Pro",
+     "bench": "arena_vision",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    },
+    {
+     "value": 1258.5,
+     "ci95": [
+      1241.1,
+      1275.8
+     ],
+     "votes": 1229,
+     "board_name": "MiMo-V2.6-Pro",
+     "bench": "arena_vision_ocr",
+     "source_url": "https://arena.ai/leaderboard/vision",
+     "as_of": "2026-11-25"
+    }
+   ],
+   "legacy": false,
+   "notes": "Omni-modal (text, image, video, audio). ggml-org GGUF offers MXFP4 (554 GB) and Q2_K only. Ollama mimo-v2.6 is the 9B distill, not this model.",
+   "sources": [
+    "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "https://openrouter.ai/xiaomi/mimo-v2.6-pro"
+   ]
+  },
+  {
+   "id": "step-5-preview",
+   "name": "Step 5 Preview",
+   "hf_repo": "stepfun-ai/Step-5-Preview",
+   "developer": "StepFun",
+   "country": "CN",
+   "type": "general-vlm",
+   "video": true,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-09-18",
+   "params_total_b": 604.34,
+   "params_active_b": 27,
+   "arch": "moe",
+   "context_tokens": 1048576,
+   "modalities_in": [
+    "text",
+    "image",
+    "video"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "yes",
+   "license_id": "other",
+   "license_name": "StepFun Model License 1.0",
+   "license_class": "cond",
+   "license_note": "Commercial use allowed; products above 100M active users or US$20M monthly revenue must display \"Powered by StepFun AI\".",
+   "license_url": "https://huggingface.co/stepfun-ai/Step-5-Preview/blob/main/LICENSE.txt",
+   "gated": false,
+   "hf_downloads_30d": 11061,
+   "hf_likes": 149,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": 1.0,
+   "hosted_price_out": 2.7,
+   "hosted_provider": "OpenRouter Featherless [stepfun/step-5-preview]",
+   "scores": [
+    {
+     "value": 76.4,
+     "setting": "Step 5 Preview",
+     "board_name": "Step 5 Preview",
+     "bench": "aa_mmmu_pro",
+     "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+     "as_of": "2026-11-28 (retrieved; board shows no date)"
+    }
+   ],
+   "legacy": false,
+   "notes": "600B total / 27B active. Card: analyses documents, charts, screenshots, images and video. No reputable Q4 GGUF.",
+   "sources": [
+    "https://huggingface.co/stepfun-ai/Step-5-Preview",
+    "https://huggingface.co/stepfun-ai/Step-5-Preview/blob/main/LICENSE.txt",
+    "https://openrouter.ai/stepfun/step-5-preview"
+   ]
+  },
+  {
+   "id": "granite-vision-4-1-4b",
+   "name": "Granite Vision 4.1 4B",
+   "hf_repo": "ibm-granite/granite-vision-4.1-4b",
+   "developer": "IBM",
+   "country": "US",
+   "type": "general-vlm",
+   "video": false,
+   "tasks": [
+    "vision",
+    "chat"
+   ],
+   "released": "2026-04-16",
+   "params_total_b": 4.0,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 131072,
+   "modalities_in": [
+    "text",
+    "image"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "no",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/ibm-granite/granite-vision-4.1-4b",
+   "gated": false,
+   "hf_downloads_30d": 49358,
+   "hf_likes": 115,
+   "ollama": null,
+   "gguf_q4_gb": 2.1,
+   "gguf_q4_source": "ibm-granite/granite-vision-4.1-4b-GGUF (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [],
+   "legacy": false,
+   "notes": "Document- and chart-focused compact VLM; official GGUF. Ollama only carries the older granite3.2-vision.",
+   "sources": [
+    "https://huggingface.co/ibm-granite/granite-vision-4.1-4b",
+    "https://huggingface.co/ibm-granite/granite-vision-4.1-4b-GGUF"
+   ]
+  },
+  {
+   "id": "unlimited-ocr-2",
+   "name": "Unlimited-OCR 2",
+   "hf_repo": "baidu/Unlimited-OCR-2",
+   "developer": "Baidu",
+   "country": "CN",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2026-10-26",
+   "params_total_b": 3.34,
+   "params_active_b": 0.57,
+   "arch": "moe",
+   "context_tokens": 131072,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "mit",
+   "license_name": "MIT",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/baidu/Unlimited-OCR-2",
+   "gated": false,
+   "hf_downloads_30d": 672079,
+   "hf_likes": 747,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [],
+   "legacy": false,
+   "notes": "3.3B MoE decoder (DeepSeek-OCR-style architecture; ~0.57B active assumed from that design - unverified). Not yet on OmniDocBench (v1 is). No official GGUF.",
+   "sources": [
+    "https://huggingface.co/baidu/Unlimited-OCR-2"
+   ]
+  },
+  {
+   "id": "unlimited-ocr",
+   "name": "Unlimited-OCR",
+   "hf_repo": "baidu/Unlimited-OCR",
+   "developer": "Baidu",
+   "country": "CN",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2026-06-19",
+   "params_total_b": 3.34,
+   "params_active_b": 0.57,
+   "arch": "moe",
+   "context_tokens": 32768,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "mit",
+   "license_name": "MIT",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/baidu/Unlimited-OCR",
+   "gated": false,
+   "hf_downloads_30d": 5198482,
+   "hf_likes": 5088,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 94.0,
+     "board_name": "Unlimited-OCR",
+     "bench": "omnidocbench",
+     "source_url": "https://github.com/opendatalab/OmniDocBench",
+     "as_of": "2026-11-26"
+    }
+   ],
+   "legacy": false,
+   "notes": "5.2M downloads/30d - the most downloaded dedicated OCR model. Same parameter count as DeepSeek-OCR (likely derived architecture).",
+   "sources": [
+    "https://huggingface.co/baidu/Unlimited-OCR"
+   ]
+  },
+  {
+   "id": "deepseek-ocr-2",
+   "name": "DeepSeek-OCR 2",
+   "hf_repo": "deepseek-ai/DeepSeek-OCR-2",
+   "developer": "DeepSeek",
+   "country": "CN",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2026-01-27",
+   "params_total_b": 3.39,
+   "params_active_b": 0.57,
+   "arch": "moe",
+   "context_tokens": 8192,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2",
+   "gated": false,
+   "hf_downloads_30d": 143392,
+   "hf_likes": 1163,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 90.25,
+     "board_name": "DeepSeek-OCR 2",
+     "bench": "omnidocbench",
+     "source_url": "https://github.com/opendatalab/OmniDocBench",
+     "as_of": "2026-11-26"
+    }
+   ],
+   "legacy": false,
+   "notes": "Note licence changed to Apache 2.0 (v1 was MIT).",
+   "sources": [
+    "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2"
+   ]
+  },
+  {
+   "id": "deepseek-ocr",
+   "name": "DeepSeek-OCR",
+   "hf_repo": "deepseek-ai/DeepSeek-OCR",
+   "developer": "DeepSeek",
+   "country": "CN",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2025-10-17",
+   "params_total_b": 3.34,
+   "params_active_b": 0.57,
+   "arch": "moe",
+   "context_tokens": 8192,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "mit",
+   "license_name": "MIT",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/deepseek-ai/DeepSeek-OCR",
+   "gated": false,
+   "hf_downloads_30d": 1749322,
+   "hf_likes": 3470,
+   "ollama": "deepseek-ocr:3b",
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 75.7,
+     "ci95_pm": 1.0,
+     "board_name": "DeepSeek-OCR",
+     "bench": "olmocr_bench",
+     "source_url": "https://github.com/allenai/olmocr/tree/main/olmocr/bench",
+     "as_of": "2025-10-21 (table last changed with olmOCR v0.4.0; retrieved 2026-11-28)"
+    }
+   ],
+   "legacy": true,
+   "notes": "\"Contexts optical compression\" model: 3B MoE decoder, ~570M active. Ollama ships BF16 only (6.7 GB); ggml-org GGUF is Q8_0 (3.1 GB + 0.45 GB mmproj).",
+   "sources": [
+    "https://huggingface.co/deepseek-ai/DeepSeek-OCR",
+    "https://ollama.com/library/deepseek-ocr/tags"
+   ]
+  },
+  {
+   "id": "glm-ocr",
+   "name": "GLM-OCR",
+   "hf_repo": "zai-org/GLM-OCR",
+   "developer": "Z.ai (Zhipu)",
+   "country": "CN",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2026-01-30",
+   "params_total_b": 1.33,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 131072,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "mit",
+   "license_name": "MIT",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/zai-org/GLM-OCR",
+   "gated": false,
+   "hf_downloads_30d": 2374969,
+   "hf_likes": 2253,
+   "ollama": "glm-ocr:q8_0",
+   "gguf_q4_gb": 0.55,
+   "gguf_q4_source": "mradermacher/GLM-OCR-GGUF (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 95.22,
+     "board_name": "GLM-OCR",
+     "bench": "omnidocbench",
+     "source_url": "https://github.com/opendatalab/OmniDocBench",
+     "as_of": "2026-11-26"
+    }
+   ],
+   "legacy": false,
+   "notes": "0.9B. Ollama offers Q8_0 (1.8 GB) and BF16 only.",
+   "sources": [
+    "https://huggingface.co/zai-org/GLM-OCR",
+    "https://ollama.com/library/glm-ocr/tags",
+    "https://huggingface.co/mradermacher/GLM-OCR-GGUF"
+   ]
+  },
+  {
+   "id": "chandra-ocr-2",
+   "name": "Chandra OCR 2",
+   "hf_repo": "datalab-to/chandra-ocr-2",
+   "developer": "Datalab",
+   "country": "US",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2026-03-16",
+   "params_total_b": 5.3,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "openrail",
+   "license_name": "OpenRAIL-M (modified, Datalab)",
+   "license_class": "cond",
+   "license_note": "Free for research, personal use and small companies; commercial use is not permitted if your organisation had over US$2M gross revenue in the prior year or raised over US$2M (a paid licence is offered); OpenRAIL use restrictions apply.",
+   "license_url": "https://huggingface.co/datalab-to/chandra-ocr-2/blob/main/LICENSE",
+   "gated": false,
+   "hf_downloads_30d": 1175059,
+   "hf_likes": 624,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [],
+   "legacy": false,
+   "notes": "Self-reported: Chandra OCR 0.1.0 (v1) 83.1 on olmOCR-Bench (marked * = reported by authors on AllenAI's board, not reproduced). v2 not on maintainer boards yet.",
+   "sources": [
+    "https://huggingface.co/datalab-to/chandra-ocr-2",
+    "https://huggingface.co/datalab-to/chandra-ocr-2/blob/main/LICENSE"
+   ]
+  },
+  {
+   "id": "nanonets-ocr2-3b",
+   "name": "Nanonets-OCR2 3B",
+   "hf_repo": "nanonets/Nanonets-OCR2-3B",
+   "developer": "Nanonets",
+   "country": "US",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2025-10-13",
+   "params_total_b": 3.75,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 128000,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": null,
+   "license_name": "No licence stated",
+   "license_class": "no",
+   "license_note": "The repository declares no licence (fine-tuned from Qwen2.5-VL-3B-Instruct, which uses the Qwen Research License). Treat as not cleared for commercial use until Nanonets confirms terms.",
+   "license_url": null,
+   "gated": false,
+   "hf_downloads_30d": 767007,
+   "hf_likes": 518,
+   "ollama": null,
+   "gguf_q4_gb": 1.93,
+   "gguf_q4_source": "mradermacher/Nanonets-OCR2-3B-GGUF (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 69.5,
+     "ci95_pm": 1.1,
+     "board_name": "Nanonets-OCR2-3B",
+     "bench": "olmocr_bench",
+     "source_url": "https://github.com/allenai/olmocr/tree/main/olmocr/bench",
+     "as_of": "2025-10-21 (table last changed with olmOCR v0.4.0; retrieved 2026-11-28)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Image-to-markdown with tables, LaTeX, signatures, watermarks, checkboxes. Fine-tuned from Qwen2.5-VL-3B.",
+   "sources": [
+    "https://huggingface.co/nanonets/Nanonets-OCR2-3B",
+    "https://huggingface.co/mradermacher/Nanonets-OCR2-3B-GGUF"
+   ]
+  },
+  {
+   "id": "paddleocr-vl-1-6",
+   "name": "PaddleOCR-VL 1.6",
+   "hf_repo": "PaddlePaddle/PaddleOCR-VL-1.6",
+   "developer": "Baidu (PaddlePaddle)",
+   "country": "CN",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2026-05-27",
+   "params_total_b": 0.96,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 131072,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6",
+   "gated": false,
+   "hf_downloads_30d": 97036,
+   "hf_likes": 603,
+   "ollama": null,
+   "gguf_q4_gb": 0.3,
+   "gguf_q4_source": "mradermacher/PaddleOCR-VL-1.6-GGUF (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 96.34,
+     "board_name": "PaddleOCR-VL-1.6",
+     "bench": "omnidocbench",
+     "source_url": "https://github.com/opendatalab/OmniDocBench",
+     "as_of": "2026-11-26"
+    }
+   ],
+   "legacy": false,
+   "notes": "0.9B; usually run inside the PaddleOCR pipeline with layout detection. Self-reported: PaddleOCR-VL (v1) 80.0 on olmOCR-Bench (author-reported, marked *).",
+   "sources": [
+    "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6",
+    "https://huggingface.co/mradermacher/PaddleOCR-VL-1.6-GGUF"
+   ]
+  },
+  {
+   "id": "olmocr-2-7b",
+   "name": "olmOCR 2 7B (1025)",
+   "hf_repo": "allenai/olmOCR-2-7B-1025",
+   "developer": "Ai2 (Allen Institute for AI)",
+   "country": "US",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2025-10-21",
+   "params_total_b": 8.29,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 128000,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/allenai/olmOCR-2-7B-1025",
+   "gated": false,
+   "hf_downloads_30d": 84826,
+   "hf_likes": 163,
+   "ollama": null,
+   "gguf_q4_gb": 4.68,
+   "gguf_q4_source": "bartowski/allenai_olmOCR-2-7B-1025-GGUF (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 82.4,
+     "ci95_pm": 1.1,
+     "board_name": "olmOCR v0.4.0",
+     "note": "Self-run: AllenAI maintains the benchmark and develops olmOCR. Score is for the full olmOCR v0.4.0 pipeline using this model.",
+     "bench": "olmocr_bench",
+     "source_url": "https://github.com/allenai/olmocr/tree/main/olmocr/bench",
+     "as_of": "2025-10-21 (table last changed with olmOCR v0.4.0; retrieved 2026-11-28)"
+    }
+   ],
+   "legacy": false,
+   "notes": "Qwen2.5-VL-7B fine-tune for PDF-to-text. FP8 repo allenai/olmOCR-2-7B-1025-FP8 is the recommended (and more downloaded) build. Hosted by DeepInfra/Parasail/Cirrascale (~$0.07-0.10 in / $0.15-0.20 out per 1M, per AllenAI README).",
+   "sources": [
+    "https://huggingface.co/allenai/olmOCR-2-7B-1025",
+    "https://huggingface.co/bartowski/allenai_olmOCR-2-7B-1025-GGUF"
+   ]
+  },
+  {
+   "id": "granite-docling-258m",
+   "name": "Granite-Docling 258M",
+   "hf_repo": "ibm-granite/granite-docling-258M",
+   "developer": "IBM",
+   "country": "US",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2025-05-19",
+   "params_total_b": 0.26,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 8192,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/ibm-granite/granite-docling-258M",
+   "gated": false,
+   "hf_downloads_30d": 520968,
+   "hf_likes": 1307,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [],
+   "legacy": false,
+   "notes": "Release date is the HF repo creation date. Tiny end-to-end document converter (DocTags output) for the Docling toolkit. Official GGUF is BF16 only (0.33 GB + 0.19 GB mmproj).",
+   "sources": [
+    "https://huggingface.co/ibm-granite/granite-docling-258M"
+   ]
+  },
+  {
+   "id": "dots-ocr",
+   "name": "dots.ocr",
+   "hf_repo": "dots-studio/dots.ocr",
+   "developer": "rednote hi lab (dots studio)",
+   "country": "CN",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2025-07-30",
+   "params_total_b": 3.04,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 131072,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "mit",
+   "license_name": "MIT",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/dots-studio/dots.ocr",
+   "gated": false,
+   "hf_downloads_30d": 198828,
+   "hf_likes": 1350,
+   "ollama": null,
+   "gguf_q4_gb": 1.12,
+   "gguf_q4_source": "mradermacher/dots.ocr-GGUF (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 90.77,
+     "board_name": "dots.ocr",
+     "bench": "omnidocbench",
+     "source_url": "https://github.com/opendatalab/OmniDocBench",
+     "as_of": "2026-11-26"
+    }
+   ],
+   "legacy": false,
+   "notes": "Repo moved from rednote-hilab to the dots-studio organisation (same team; org not HF-verified).",
+   "sources": [
+    "https://huggingface.co/dots-studio/dots.ocr",
+    "https://huggingface.co/mradermacher/dots.ocr-GGUF"
+   ]
+  },
+  {
+   "id": "lightonocr-2-1b",
+   "name": "LightOnOCR 2 1B",
+   "hf_repo": "lightonai/LightOnOCR-2-1B",
+   "developer": "LightOn",
+   "country": "FR",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2026-01-16",
+   "params_total_b": 1.01,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 16384,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/lightonai/LightOnOCR-2-1B",
+   "gated": false,
+   "hf_downloads_30d": 505459,
+   "hf_likes": 853,
+   "ollama": null,
+   "gguf_q4_gb": 0.4,
+   "gguf_q4_source": "mradermacher/LightOnOCR-2-1B-i1-GGUF (i1-Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [],
+   "legacy": false,
+   "notes": "Newer LightOnOCR-3-4B (Oct 2026) also available.",
+   "sources": [
+    "https://huggingface.co/lightonai/LightOnOCR-2-1B",
+    "https://huggingface.co/mradermacher/LightOnOCR-2-1B-i1-GGUF"
+   ]
+  },
+  {
+   "id": "hunyuanocr",
+   "name": "HunyuanOCR",
+   "hf_repo": "tencent/HunyuanOCR",
+   "developer": "Tencent",
+   "country": "CN",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2025-11-25",
+   "params_total_b": 1.12,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 131072,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "other",
+   "license_name": "Tencent Hunyuan Community License",
+   "license_class": "cond",
+   "license_note": "Not licensed in the EU, UK or South Korea; companies above 100M MAU need a licence from Tencent; acceptable use policy applies.",
+   "license_url": "https://huggingface.co/tencent/HunyuanOCR/blob/main/LICENSE",
+   "gated": false,
+   "hf_downloads_30d": 605133,
+   "hf_likes": 850,
+   "ollama": null,
+   "gguf_q4_gb": 0.35,
+   "gguf_q4_source": "mradermacher/HunyuanOCR-GGUF (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 89.95,
+     "board_name": "HunyuanOCR",
+     "bench": "omnidocbench",
+     "source_url": "https://github.com/opendatalab/OmniDocBench",
+     "as_of": "2026-11-26"
+    }
+   ],
+   "legacy": false,
+   "notes": "1B end-to-end OCR (parsing, extraction, translation).",
+   "sources": [
+    "https://huggingface.co/tencent/HunyuanOCR",
+    "https://huggingface.co/tencent/HunyuanOCR/blob/main/LICENSE",
+    "https://huggingface.co/mradermacher/HunyuanOCR-GGUF"
+   ]
+  },
+  {
+   "id": "nemotron-parse-2",
+   "name": "Nemotron Parse 2.0",
+   "hf_repo": "nvidia/NVIDIA-Nemotron-Parse-2.0",
+   "developer": "NVIDIA",
+   "country": "US",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2026-06-30",
+   "params_total_b": 0.9,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 9000,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "openmdw-1.1",
+   "license_name": "OpenMDW License 1.1",
+   "license_class": "ok",
+   "license_note": "Permissive open model licence (OpenMDW 1.1); the tokenizer may carry its own terms.",
+   "license_url": "https://openmdw.ai/license/1-1/",
+   "gated": false,
+   "hf_downloads_30d": 902462,
+   "hf_likes": 163,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [],
+   "legacy": false,
+   "notes": "0.9B document parser with layout boxes and reading order; context is max sequence length 9,000. Not on maintainer boards.",
+   "sources": [
+    "https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0",
+    "https://openmdw.ai/license/1-1/"
+   ]
+  },
+  {
+   "id": "minicpm-ocr-1",
+   "name": "MiniCPM-OCR 1.0",
+   "hf_repo": "openbmb/MiniCPM-OCR-1.0",
+   "developer": "OpenBMB (ModelBest / Tsinghua)",
+   "country": "CN",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2026-10-21",
+   "params_total_b": 1.3,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
+   "gated": false,
+   "hf_downloads_30d": 400748,
+   "hf_likes": 450,
+   "ollama": null,
+   "gguf_q4_gb": 0.53,
+   "gguf_q4_source": "openbmb/MiniCPM-OCR-1.0-gguf (Q4_K_M; language-model file, vision projector extra)",
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 96.44,
+     "board_name": "MiniCPM-OCR 1.0",
+     "bench": "omnidocbench",
+     "source_url": "https://github.com/opendatalab/OmniDocBench",
+     "as_of": "2026-11-26"
+    }
+   ],
+   "legacy": false,
+   "notes": "1.3B; official GGUF.",
+   "sources": [
+    "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
+    "https://huggingface.co/openbmb/MiniCPM-OCR-1.0-gguf"
+   ]
+  },
+  {
+   "id": "ovisocr3",
+   "name": "OvisOCR3",
+   "hf_repo": "ATH-MaaS/OvisOCR3",
+   "developer": "Alibaba (AIDC / Ovis team)",
+   "country": "CN",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2026-10-21",
+   "params_total_b": 0.85,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 262144,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/ATH-MaaS/OvisOCR3",
+   "gated": false,
+   "hf_downloads_30d": 606992,
+   "hf_likes": 140,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 96.69,
+     "board_name": "OvisOCR3",
+     "bench": "omnidocbench",
+     "source_url": "https://github.com/opendatalab/OmniDocBench",
+     "as_of": "2026-11-26"
+    }
+   ],
+   "legacy": false,
+   "notes": "0.85B. Published under the ATH-MaaS organisation (Ovis models moved there from AIDC-AI). Highest open model with weights on OmniDocBench v1.6 among those listed here.",
+   "sources": [
+    "https://huggingface.co/ATH-MaaS/OvisOCR3"
+   ]
+  },
+  {
+   "id": "mineru2-5-pro",
+   "name": "MinerU2.5-Pro 1.2B (2605)",
+   "hf_repo": "opendatalab/MinerU2.5-Pro-2605-1.2B",
+   "developer": "OpenDataLab (Shanghai AI Laboratory)",
+   "country": "CN",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2026-05-20",
+   "params_total_b": 1.16,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 8192,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B",
+   "gated": false,
+   "hf_downloads_30d": 32606,
+   "hf_likes": 121,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 95.75,
+     "board_name": "MinerU2.5-Pro",
+     "note": "Self-run: OpenDataLab maintains OmniDocBench and develops MinerU. Board does not say which MinerU2.5-Pro build (2604 or 2605).",
+     "bench": "omnidocbench",
+     "source_url": "https://github.com/opendatalab/OmniDocBench",
+     "as_of": "2026-11-26"
+    }
+   ],
+   "legacy": false,
+   "notes": "Engine of the MinerU PDF toolkit. An earlier 2604 build exists; OmniDocBench does not say which build it scored.",
+   "sources": [
+    "https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B"
+   ]
+  },
+  {
+   "id": "qianfan-ocr",
+   "name": "Qianfan-OCR",
+   "hf_repo": "baidu/Qianfan-OCR",
+   "developer": "Baidu (Qianfan)",
+   "country": "CN",
+   "type": "document-ocr",
+   "video": false,
+   "tasks": [
+    "vision",
+    "ocr"
+   ],
+   "released": "2026-03-18",
+   "params_total_b": 4.74,
+   "params_active_b": null,
+   "arch": "dense",
+   "context_tokens": 32768,
+   "modalities_in": [
+    "image",
+    "text"
+   ],
+   "modalities_out": [
+    "text"
+   ],
+   "reasoning": "n/a",
+   "license_id": "apache-2.0",
+   "license_name": "Apache 2.0",
+   "license_class": "ok",
+   "license_note": "",
+   "license_url": "https://huggingface.co/baidu/Qianfan-OCR",
+   "gated": false,
+   "hf_downloads_30d": 15564,
+   "hf_likes": 1217,
+   "ollama": null,
+   "gguf_q4_gb": null,
+   "gguf_q4_source": null,
+   "hosted_price_in": null,
+   "hosted_price_out": null,
+   "hosted_provider": null,
+   "scores": [
+    {
+     "value": 93.9,
+     "board_name": "Qianfan-OCR",
+     "bench": "omnidocbench",
+     "source_url": "https://github.com/opendatalab/OmniDocBench",
+     "as_of": "2026-11-26"
+    }
+   ],
+   "legacy": false,
+   "notes": "4.7B.",
+   "sources": [
+    "https://huggingface.co/baidu/Qianfan-OCR"
+   ]
+  }
+ ]
+}
