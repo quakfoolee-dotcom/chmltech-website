@@ -229,7 +229,7 @@ def build():
   <h1 class="h-xl" style="font-size:clamp(34px,4.4vw,56px)">Which AI model fits the job, and what does it cost?</h1>
   <p class="lead">A searchable database of current large language models from {n_dev} developers. Compare them on independent benchmarks, find the strongest model for each kind of AI agent, and see which models give the most capability for the money. Every score and price links to the page it came from.</p>
   <div class="stat-row"><div><strong>{n}</strong><span>models</span></div><div><strong>{len(B)}</strong><span>benchmarks</span></div><div><strong>{n_open}</strong><span>open-weight models</span></div><div><strong class="ll-stat-sm">{asof}</strong><span>data as of</span></div></div>
-  <div class="btn-row"><a class="btn" href="#explorer">Search the models</a><a class="btn btn-ghost-dark" href="#agents">Best by agent type</a><a class="btn btn-ghost-dark" href="ai-tools">AI tools landscape</a></div>
+  <div class="btn-row"><a class="btn" href="#explorer">Search the models</a><a class="btn btn-ghost-dark" href="#agents">Best by agent type</a><a class="btn btn-ghost-dark" href="open-source-llm-leaderboard">Open-source models</a><a class="btn btn-ghost-dark" href="ai-tools">AI tools landscape</a></div>
 </div></div></section>
 
 {update_banner(D, M)}

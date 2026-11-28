@@ -1,0 +1,21 @@
+# Open-Source LLM Leaderboard — page changelog
+
+## Site V5.86 (page draft V2) — 2026-11-28, published
+- Real data replaces the V1 placeholders: 373 open-weight models from Hugging Face, 964 benchmark results on 48 maintainer-run boards, snapshot of Nov 28, 2026.
+- Eight model types: chat and reasoning, coding, embeddings, rerankers, vision, document OCR, speech to text, text to speech.
+- Research: five agents (one per type) using the Hugging Face API, the Ollama library, OpenRouter and each benchmark maintainer's board or data file.
+- Red team: three independent agents (facts and licences, scores, coverage) — 105 findings, all applied:
+  - 11 scores removed (attached to the wrong checkpoint or to a hosted API build), 27 corrected (e.g. Mistral Large 4 LiveBench), 10 Elo values rounded as the board shows them.
+  - Licence classes corrected: Nemotron 3 (to free for commercial use), Orpheus TTS and dots.ocr (to with conditions).
+  - Release dates, context length, active parameters and Q4 sizes corrected for 20+ models; dates that come from the Hugging Face repository are shown as a month.
+  - 49 models added (e.g. DeepSeek R1 and V4 originals, MiMo-V2.5-Pro, Qwen3-Omni, Youtu-Parsing Omni, OXR 1.0, TeleOCR); 1 fine-tune removed; Omnilingual ASR moved to Meta's official repository.
+  - Benchmarks that Artificial Analysis now labels Legacy, and boards run by a model's own developer, are flagged on the page.
+- Primary ranking per type follows the scores red team: Arena Text, Arena WebDev, MTEB Multilingual v2, ViDoRe v3.1 reranking, AA MMMU-Pro, OmniDocBench v1.6, Open ASR English WER, AA Speech Arena.
+- "Can I run it?" panel with 29 hardware presets (laptop GPUs to 8-GPU servers, Macs, AMD Strix Halo, DGX Spark, CPU-only), 4/8/16-bit.
+- Twelve best-by-use-case cards, each with the best model on one 24 GB GPU and the best free for commercial use.
+- Explorer with filters (licence, size, developer, region, fits hardware, Ollama, hide older), row details with every score and source.
+- Charts: score vs memory (with best-for-size line), score vs downloads, licences by developer.
+- AI dropdown gains "Open-Source Models" (between AI Models and AI Tools Landscape).
+
+## V1 — 2026-11-28
+- Layout sample with placeholder data.
