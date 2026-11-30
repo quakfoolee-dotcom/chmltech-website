@@ -1,5 +1,22 @@
 # Changelog
 
+## V5.87 — 2026-11-29
+- **Open-source LLM leaderboard: table headers lined up with their columns.** The explorer and benchmark tables carried the class `stack`, which `styles.css` already uses as a flex column, so each table rendered as a flex box and the header row sized its columns separately from the rows. Renamed to `os-stack`; header and body edges now match within 1px at every width from 1001 to 1920px. The phone card layout now applies at 1000px and below (it was 600px, which left the table wider than its box between 601 and 1024px), every value is labelled with its column name (the labelling script was missing from the published page), and a "Sort by" select replaces the hidden header buttons there.
+- **Open-source LLM leaderboard: numbers that no longer read as contradicting each other** (reported: "180 of 373 fit" next to a table of 4).
+  - The "Can I run it?" panel says the total is across all eight types, shows how many models of each type fit, and ranks each type's pick on the same benchmark as the explorer, named under the pick. Each row opens the explorer on that type and benchmark with "Fits my hardware" on.
+  - "Show every model that fits" clears the other filters and also shows models without a result.
+  - Tab badges and "Rank by" counts follow the active filters. The count line says how many matching models have no result on the chosen benchmark, with a "Show them too" link, and the empty table says the same.
+  - Memory is rounded the same way for display and for the fit test. Use-case cards follow the chosen precision. The developer filter is kept across tabs.
+  - Hardware presets state the memory usable for models; shorter preset and precision labels fit on phones; the memory note lists every multiplier and overhead.
+- **Site-wide layout fixes found by the red team:**
+  - AI Models page: the chart "Benchmark" select no longer makes the page scroll sideways on phones (`llm.css`).
+  - Long display equations and unbroken spreadsheet formulas no longer widen the page on phones; KaTeX's hidden MathML is contained and equation boxes get a little vertical padding so glyphs are not clipped (`styles.css`, `journal.css`).
+  - `oee.css`: the full-width table body now applies only to tables without a header row, so a header row added later cannot be misaligned.
+  - Process Analysis Case Study exams I–V: the progress bar matches the phone padding; Commercial Scale-Up Calculations exam: the long section tag wraps.
+  - All 476 pages fit a 390px screen with no sideways scroll.
+- **Checks:** two red-team agents — one for table and layout alignment (all tables on the site, 14 widths, every tab and benchmark, three rounds), one recomputing every count from the data (18 hardware × precision combinations, all panel buttons, 70 random filter combinations, two rounds). All findings fixed.
+- **Repo:** `content/oss/__pycache__/` removed from the repository (ignored from now on).
+
 ## V5.86 — 2026-11-28
 - **New page: Open-Source LLM Leaderboard (`/open-source-llm-leaderboard`, menu: AI ▸ Open-Source Models).** 373 open-weight models on Hugging Face from 94 developers, with 964 benchmark results from 48 maintainer-run boards, snapshot of November 28, 2026. Eight model types: chat and reasoning, coding, embeddings, rerankers, vision, document OCR, speech to text, text to speech.
   - **Can I run it?** 29 hardware presets (6 GB laptop GPU to 8 × H200 server, Macs from 16 to 512 GB, AMD Ryzen AI Max+ 395, DGX Spark, CPU-only) at 4, 8 or 16-bit: how many models fit and the strongest of each type that fits. Memory is the published 4-bit file size where there is one, otherwise parameters × 0.6 / 1.07 / 2 GB per billion, plus room for an 8,000-token conversation.

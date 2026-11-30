@@ -14,15 +14,15 @@
     <div class="os-ctl">
       <label>Your hardware<select id="hw"></select></label>
       <label>Precision<select id="qz">
-        <option value="4">4-bit (Q4_K_M, the Ollama default)</option>
-        <option value="8">8-bit (Q8_0, near full quality)</option>
+        <option value="4">4-bit (Ollama default)</option>
+        <option value="8">8-bit (near full quality)</option>
         <option value="16">16-bit (full weights)</option>
       </select></label>
     </div>
     <p class="os-runsum" id="runsum"></p>
     <ul class="os-best" id="runbest" aria-live="polite"></ul>
     <button type="button" class="btn os-runbtn" id="runall">Show every model that fits</button>
-    <p class="os-note os-note-dark">Estimate: the 4-bit file size where published (otherwise parameters × 0.6 GB per billion), plus about 1.5 GB for an 8,000-token conversation. Mixture-of-experts models must load all their weights, even though only some work on each word. Longer documents need more memory.</p>
+    <p class="os-note os-note-dark">Estimate: at 4-bit, the published file size where there is one, otherwise parameters × 0.6 GB per billion; at 8-bit × 1.07; at 16-bit × 2 (where only a 4-bit file size is known, that size × 1.75 at 8-bit and × 3.3 at 16-bit). Then about 1.5 GB is added for an 8,000-token conversation (0.6 GB for models under 2B, 0.4 GB for embedding, reranker and speech models). Mixture-of-experts models must load all their weights, even though only some work on each word. Longer documents need more memory. Some models count under more than one type, such as chat and vision, so the type counts add up to more than the total. Select a type to see its models in the explorer.</p>
   </aside>
 </div></section>
 
@@ -45,6 +45,7 @@
   <div class="os-toolbar">
     <label class="search gr-search os-search"><span class="visually-hidden">Search models</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="Search model, developer or licence" autocomplete="off"></label>
     <label class="gr-sort"><span>Rank by</span><select id="bench"></select></label>
+    <label class="gr-sort os-sortm"><span>Sort by</span><select id="sortm"><option value="score">Score</option><option value="n">Model name</option><option value="p">Parameters</option><option value="mem">Memory needed</option><option value="dl">Downloads</option></select></label>
   </div>
   <div class="os-bdesc" id="bdesc" aria-live="polite"></div>
   <div class="os-filters">
@@ -55,11 +56,11 @@
     <label class="os-chk"><input type="checkbox" id="f-fit"> Fits my hardware</label>
     <label class="os-chk"><input type="checkbox" id="f-ol"> In Ollama</label>
     <label class="os-chk"><input type="checkbox" id="f-leg"> Hide older models</label>
-    <label class="os-chk"><input type="checkbox" id="f-sc" checked> Only models with a result</label>
+    <label class="os-chk"><input type="checkbox" id="f-sc" checked> Only models with a result on the chosen benchmark</label>
     <button type="button" class="gr-link" id="f-clear">Clear filters</button>
   </div>
   <p class="gr-count" id="count" role="status" aria-live="polite"></p>
-  <div class="ll-tablewrap"><table class="ll-table os-table stack"><thead><tr>
+  <div class="ll-tablewrap"><table class="ll-table os-table os-stack"><thead><tr>
     <th scope="col">#</th>
     <th scope="col"><button type="button" class="ll-th" data-sort="n">Model</button></th>
     <th scope="col" class="num"><button type="button" class="ll-th" data-sort="score" id="th-score">Score</button></th>
@@ -94,7 +95,7 @@
     <article class="card"><h3>Memory is an estimate</h3><p>Memory needed is the published 4-bit file size where one exists, otherwise parameters × 0.6 GB per billion at 4-bit, × 1.07 at 8-bit and × 2 at 16-bit, plus room for the conversation. Real use depends on context length and software.</p></article>
     <article class="card"><h3>Open weights is not open source</h3><p>Most models here publish their weights but not their training data, and many licences carry conditions such as user or revenue caps, use policies or regional limits. Each licence is summarised in plain words with a link to the full text. This is not legal advice; read the licence before building on a model.</p></article>
   </div>
-  <div class="ll-gloss"><h3>The benchmarks</h3><div class="ll-tablewrap"><table class="ll-table stack"><thead><tr><th scope="col">Benchmark</th><th scope="col">Model type</th><th scope="col">What it measures</th><th scope="col" class="num">Models</th><th scope="col">Source</th></tr></thead><tbody id="btable"></tbody></table></div></div>
+  <div class="ll-gloss"><h3>The benchmarks</h3><div class="ll-tablewrap"><table class="ll-table os-stack"><thead><tr><th scope="col">Benchmark</th><th scope="col">Model type</th><th scope="col">What it measures</th><th scope="col" class="num">Models</th><th scope="col">Source</th></tr></thead><tbody id="btable"></tbody></table></div></div>
   <div class="card gr-disclaimer" role="note" aria-label="Disclaimer" style="margin-top:28px">
     <h3>Read the numbers with care</h3>
     <p>Benchmarks measure narrow tasks under one set of conditions, and gaps of a few points are often within the margin of error. Many open models are tested on only some boards, so a missing score means "not tested", not "weak". Hugging Face's own Open LLM Leaderboard has not been updated since March 2025 and is not used. SWE-bench Verified has added no new results since February 2026, so it cannot rank this year's models. A model that ranks first here may not be the best on your own documents and data. This page is general information, not purchasing or legal advice. Chmltech has no commercial relationship with any listed developer or benchmark.</p>
