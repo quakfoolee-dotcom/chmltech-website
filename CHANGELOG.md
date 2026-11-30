@@ -1,5 +1,9 @@
 # Changelog
 
+## V5.90 — 2026-11-30
+- **Cyber Readiness Assessment wording:** an area mapped to one control now reads "Baseline control 7" (singular) on the results screen, in the emailed report and in the "What it checks" cards; areas with several controls keep "Baseline controls 4, 8, 9, 13".
+- **Report worker:** V29 deployed, with the `RL` rate limiter binding (2 requests per 60 seconds per IP and email) added in the Cloudflare dashboard.
+
 ## V5.89 — 2026-11-30
 - **New Insights series: "Cybersecurity series", eight parts (Digital Technology), for owners and managers of Canadian small businesses.** Every figure is cited to its source (numbered citations, sources checked November 2026); worked examples are illustrative.
   - **Part 1, "Why Attackers Target Small Businesses, and What One Bad Week Costs"** (`post/why-attackers-target-small-businesses-and-what-an-incident-costs`): Statistics Canada 2025 survey, Cyber Centre ransomware outlook, Verizon and Sophos figures; six-stage attack chain with the control that breaks each stage; payment fraud; incident cost example and calculator (`assets/js/cyber1.js`).
