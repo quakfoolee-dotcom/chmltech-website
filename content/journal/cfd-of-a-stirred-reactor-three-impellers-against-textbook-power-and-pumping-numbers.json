@@ -1,0 +1,696 @@
+{
+ "slug": "cfd-of-a-stirred-reactor-three-impellers-against-textbook-power-and-pumping-numbers",
+ "volume": 106,
+ "issue": 24,
+ "published": "2026-11-30",
+ "revised": "2026-11-30",
+ "title": "CFD of a Stirred Reactor: Three Impellers Against Textbook Power and Pumping Numbers",
+ "short_title": "CFD of a Stirred Reactor: Three Impellers",
+ "meta": "Steady MRF CFD of a 10 m³ baffled reactor with Rushton, pitched blade and hydrofoil impellers: power numbers 5.07, 1.18 and 0.29 against textbook values.",
+ "author": {
+  "name": "Quak Foo Lee",
+  "role": "Chief Technology Officer",
+  "org": "Chmltech Ltd.",
+  "division": "Division of Clean Energy Technology Innovation",
+  "location": "Vancouver, BC, Canada"
+ },
+ "abstract": "Agitators in small plants are sized with handbook power and pumping numbers; computational fluid dynamics (CFD) is often offered as the better way. This paper tests what a modest CFD study adds. Reactor R-101 of the Chmltech equipment sizing series, a 10 m³ baffled tank 2.34 m across, was solved with three impellers of 0.88 m diameter at 84 rpm: a Rushton turbine, a 45° pitched blade turbine and a generic four-blade hydrofoil. The steady multiple-reference-frame k–ε model ran in OpenFOAM on periodic sectors of 194,879 to 426,298 cells, 29 to 46 minutes of one processor core each. Power numbers from the impeller torque were 5.07, 1.18 and 0.29, matched by the reaction torque on the tank walls within 0.2%; pumping numbers were 0.78, 0.83 and 0.55. The pitched blade value is 9% below a published measurement for similar geometry. The Rushton value matches the textbook 5, but thin-disc turbines at this scale measure 5.7 to 6.5, so the model reads low and the match is partly fortuitous. The dissipation integral recovered only 62% to 68% of the shaft power, so power should be taken from torque. A three-mesh study of the pitched blade turbine showed the power number still rising with refinement (1.14, 1.18, 1.20), with a grid convergence index of 8.0% on the finest mesh, so a mesh uncertainty of that order remains. For R-101 the post's textbook values hold within about 10%, and the motor is unchanged. The solved flow fields are published.",
+ "keywords": [
+  "computational fluid dynamics",
+  "stirred tank",
+  "power number",
+  "pumping number",
+  "Rushton turbine",
+  "pitched blade turbine",
+  "hydrofoil impeller",
+  "multiple reference frame"
+ ],
+ "sections": [
+  {
+   "num": "1",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "p": "The agitator of reactor R-101 was sized in an earlier Insights post the way most agitators in small plants are sized: a power number and a pumping number for each impeller type were taken from published tables, and the power, the impeller flow and the blend time followed from them [1]. The post showed the circulation of each impeller in an interactive 3D model, but the flow field in that model was schematic, drawn to look right rather than solved. The CFD series on the same site then argued that a simulation is worth paying for only when it can be trusted, and that trust comes from checks against hand calculations, published data and a finer mesh [2, 3]."
+    },
+    {
+     "p": "This paper applies those checks to R-101 itself. It asks three questions. Does a steady CFD model of the kind a small engineering team can run reproduce the published power and pumping numbers of three common impellers? Which of the several ways of extracting power from a CFD result can be relied on? And do the numbers used in the Insights post survive the comparison?"
+    },
+    {
+     "p": "Stirred tanks are among the most studied applications of CFD. The multiple-reference-frame (MRF) method, which solves the flow around the impeller in a rotating frame and the rest of the tank in a stationary one, was introduced for mixing vessels by Luo and co-workers [4]; Brucato et al. compared empirical impeller boundary conditions with two methods that solve the impeller flow, the steady inner–outer method (a close relative of MRF) and the transient sliding mesh, and found that both of the latter gave satisfactory mean flows without empirical input [5]. Later work showed how strongly the results depend on mesh, discretization and turbulence model [6, 7], and long reviews compared turbulence models for radial and axial impellers against laser measurements [8, 9]. A recent open-source study of a Rushton turbine with OpenFOAM reached similar conclusions and noted that power estimated from the dissipation rate falls well short of power from torque [10]. Most of this work is on laboratory tanks of 0.2 to 0.5 m. This paper solves a production-scale reactor with the same open-source tools, on the modest computing power a small company would have, and reports the cost alongside the results."
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "The Reactor and the Impellers",
+   "blocks": [
+    {
+     "p": "R-101 is the 10 m³ batch reactor of the equipment sizing series: a flat-bottomed cylinder with the liquid depth equal to the diameter, four flat baffles a twelfth of the diameter wide, and a thin, water-like batch liquid [1]. All of these values, the impeller diameter and the speed are imported into the model from the source of the Insights post, so that the paper and the post describe the same vessel. Three choices the post did not make are made here: the impeller sits one third of the tank diameter off the bottom, the usual position; the baffles are flush with the wall; and blades, disc and baffles are treated as surfaces of zero thickness. Table 1 lists the geometry and Figure 1 shows it."
+    },
+    {
+     "fig": {
+      "n": 1,
+      "id": "fig1-geometry",
+      "caption": "Geometry of R-101: (a) side view with the dimensions and the rotating zone of the model (the dashed lines below the shaft mark the frictionless core on the axis); (b)–(d) the three impellers seen from above, with the four baffles and the periodic sector solved for each (shaded).",
+      "alt": "Side view of the flat-bottomed tank, 2.34 m wide and as deep, with two baffles, the shaft, a Rushton turbine 0.88 m across at one third of the depth and the dashed rotating zone around it; three plan views show the Rushton turbine with its disc in a 180-degree sector, and the pitched blade turbine and the four-blade hydrofoil in 90-degree sectors, all with four baffles.",
+      "source": ""
+     }
+    },
+    {
+     "table": {
+      "n": 1,
+      "caption": "Geometry and operating conditions of R-101 as modelled.",
+      "head": [
+       "Item",
+       "Value",
+       "Source"
+      ],
+      "rows": [
+       [
+        "Vessel",
+        "Flat-bottomed cylinder, T = 2.34 m, liquid depth H = T, 10 m³",
+        "Insights post [1]"
+       ],
+       [
+        "Baffles",
+        "Four, width T/12 = 195 mm, flush with the wall, zero thickness",
+        "Post; flush mounting chosen here"
+       ],
+       [
+        "Liquid",
+        "Density 1,000 kg/m³, viscosity 1 mPa·s",
+        "Post"
+       ],
+       [
+        "Impeller",
+        "D = 0.88 m (D/T = 0.377), clearance C = T/3 = 0.78 m, 84 rpm, tip speed 3.87 m/s",
+        "Post; clearance chosen here"
+       ],
+       [
+        "Reynolds number",
+        "ρND²/μ = 1.08 × 10⁶, fully turbulent",
+        "Computed"
+       ],
+       [
+        "Shaft",
+        "90 mm diameter, rotating, from the liquid surface to 0.15 m below the impeller; below it a frictionless core of the same diameter runs to the bottom (the axis of the mesh)",
+        "Chosen here"
+       ],
+       [
+        "Rushton turbine",
+        "Six flat blades, length D/4, height D/5; disc 3D/4",
+        "Standard proportions"
+       ],
+       [
+        "Pitched blade turbine",
+        "Four flat blades at 45°, width D/5, from r = 0.09 m with no hub, pumping down",
+        "Standard proportions; no hub chosen here"
+       ],
+       [
+        "Hydrofoil",
+        "Four twisted blades of constant pitch, tip angle 20°, chord 0.16 m at the root to 0.10 m at the tip, from r = 0.09 m with no hub, pumping down",
+        "Generic design, chosen here"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The hydrofoil needs a word of explanation. The best-known hydrofoil, the three-blade Lightnin A310, has a power number near 0.3 [11], but three blades and four baffles share no common angle smaller than a full turn, so its model would need the whole tank. A four-blade hydrofoil shares a 90° period with the baffles and can be solved on a quarter of the tank, like the pitched blade turbine. The blades here are twisted flat plates of constant pitch, steep near the hub and shallow at the tip, without the camber of a commercial profile. Its results describe that generic shape and should be compared with commercial hydrofoils only as a class."
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "Method",
+   "blocks": [
+    {
+     "h3": "3.1 Mesh"
+    },
+    {
+     "p": "Each case was meshed in three steps. A structured mesh of the periodic sector was built first, in cylindrical layers from the shaft to the wall and from the bottom to the liquid surface, with a radial line at each baffle position. The impeller was then cut in with snappyHexMesh as a set of internal faces snapped to the blade surfaces and turned into walls on both sides, with the cells near the blades refined twice and those in a cylinder around the impeller once. Finally the mesh faces on the baffle planes were split into walls. The rotating zone is a cylinder of radius 0.71 m, halfway between the blade tips and the baffle edges, extending 0.26 m above and below the impeller."
+    },
+    {
+     "p": "The sector is the smallest angle that holds a whole number of blades and of baffles: 180° for the six-blade Rushton turbine and 90° for the two four-blade impellers. Its two cut faces are joined by a cyclic condition, so the solution repeats around the tank. Table 2 gives the cell counts; for the whole tank they are equivalent to 852,596 cells for the Rushton turbine and 792,788 for the others. The mesh check flagged 106 of 1,330,589 faces in the Rushton mesh, where the disc meets the fine cells near the shaft, 196 in the hydrofoil mesh and 4 in the pitched blade mesh as highly skewed (maximum skewness 19.9, 9.6 and 4.5). The axial-impeller meshes also have 277 (pitched blade) and 302 (hydrofoil) faces above 70° non-orthogonality, up to 81°, all where the cells are snapped to the blade surfaces; the Rushton mesh has none above 65°. These are warnings rather than failures, and they were handled with one non-orthogonal corrector and limited gradient and Laplacian schemes, but they are one more reason the near-blade solution is approximate."
+    },
+    {
+     "h3": "3.2 Model and solution"
+    },
+    {
+     "p": "The steady Reynolds-averaged equations were solved with the simpleFoam solver of OpenFOAM v1912 [12], using the standard k–ε model [13] with standard wall functions on every wall. In the rotating zone the equations include the Coriolis and centrifugal terms of the MRF method, and the blades are held in one position relative to the baffles, a so-called frozen rotor [4]: the four blades of the axial impellers 22.5° from a baffle, and the six Rushton blades 15° or 45° from the nearest baffle. The liquid surface is flat and frictionless, which is reasonable in a baffled tank at this speed. Convection of momentum used a bounded second-order upwind scheme and convection of k and ε a first-order one; pressure and velocity were coupled by SIMPLE with under-relaxation of 0.3 and 0.6. Each case ran in segments of 250 iterations, and after each segment the power number from the impeller, the power number from the tank walls and the pumping number were recorded. A case was taken as converged when all three had changed by less than 0.5% over the last 750 iterations; every equation was forced to solve at least once in every iteration, so no field could stop updating unnoticed [14]. The first-cell y⁺ on the blades, from the near-wall turbulence energy, had a median of 372 on the pitched blade turbine (10th to 90th percentile 133 to 785), 323 on the hydrofoil and 620 on the Rushton turbine. That is above the range of about 30 to 300 usually recommended for wall functions, so the wall shear on the blades is only roughly represented. Because pressure carries more than 99% of the impeller torque (Section 5), this matters little for the power number, but it is one reason the mesh study below still shows change."
+    },
+    {
+     "table": {
+      "n": 2,
+      "caption": "Runs on the medium mesh with the standard k–ε model.",
+      "head": [
+       "Impeller",
+       "Sector",
+       "Cells",
+       "Iterations",
+       "CPU time, one core (min)",
+       "Largest final residual",
+       "Wall torque against impeller torque"
+      ],
+      "rows": [
+       [
+        "Rushton turbine",
+        "180°",
+        "426,298",
+        "2,000",
+        "46",
+        "2 × 10⁻⁴",
+        "within 0.01%"
+       ],
+       [
+        "Pitched blade turbine",
+        "90°",
+        "198,197",
+        "2,750",
+        "29",
+        "3 × 10⁻⁵",
+        "within 0.20%"
+       ],
+       [
+        "Hydrofoil",
+        "90°",
+        "194,879",
+        "3,250",
+        "38",
+        "2 × 10⁻⁵",
+        "within 0.06%"
+       ]
+      ]
+     }
+    },
+    {
+     "h3": "3.3 Quantities extracted"
+    },
+    {
+     "p": "The power drawn by the impeller is the torque the liquid exerts on its blades, from pressure and wall shear on both faces of every blade, times the angular speed; the power number follows from Eq. (1):"
+    },
+    {
+     "tex": "N_p = \\frac{P}{\\rho N^3 D^5} = \\frac{2\\pi N\\,\\Gamma}{\\rho N^3 D^5}",
+     "n": 1
+    },
+    {
+     "p": "where Γ is the torque and N the speed in revolutions per second. In a steady state the same torque must be taken by the baffles, wall and bottom, so the torque on the stationary walls gives a second, independent power number. A third comes from the energy balance: in steady operation all the power is dissipated in the liquid, and the integral of the turbulent dissipation rate ε over the volume should equal it, Eq. (2):"
+    },
+    {
+     "tex": "P_\\varepsilon = \\rho \\int_V \\varepsilon \\, dV",
+     "n": 2
+    },
+    {
+     "p": "The pumping number is the flow discharged by the impeller divided by ND³, Eq. (3). For the Rushton turbine the discharge is the outward radial flow through a cylinder just outside the blade tips, over the blade height; for the two axial impellers it is the downward flow through a disc of the impeller diameter just below the blades. The result depends on where the surface is drawn, so each value is given on a second surface as well: one and a half times the blade height for the Rushton turbine, and 5 cm lower for the axial impellers."
+    },
+    {
+     "tex": "N_q = \\frac{Q}{N D^3}",
+     "n": 3
+    },
+    {
+     "p": "The blend time, the time for an addition to reach 95% uniformity, follows from the turbulent correlation of Eq. (4), which holds for a single impeller in a baffled tank with H = T within about ±10% [15]:"
+    },
+    {
+     "tex": "N\\,t_{95} = \\frac{5.2}{N_p^{1/3}} \\left(\\frac{T}{D}\\right)^2",
+     "n": 4
+    },
+    {
+     "p": "OpenFOAM's built-in function objects for forces and fluxes did not run in the build used, so torques, fluxes, volumes and the dissipation integral were computed from the written fields by a Python script, which is part of the downloadable model. The volume it computes is 10.0 m³ less the shaft, a check on the geometry code."
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "Results: Flow Patterns",
+   "blocks": [
+    {
+     "p": "Figure 2 shows the solved mean flow in a vertical plane midway between two baffles. The Rushton turbine throws a radial jet to the wall, where it divides into two loops, one above and one below the impeller: the classic two-loop pattern of a radial-flow impeller. The two axial impellers drive a single loop, down from the impeller, out across the bottom, up the wall and back down near the shaft. With the impeller at one third of the depth and D/T near 0.38, the discharge of both axial impellers leaves at an angle and reaches the bottom about halfway to the wall rather than straight below, a known feature of pitched blade turbines at this clearance [16]. The hydrofoil's stream is more nearly vertical and slower near the impeller than that of the pitched blade turbine at the same speed."
+    },
+    {
+     "fig": {
+      "n": 2,
+      "id": "fig2-flow-patterns",
+      "caption": "Solved mean flow in a vertical plane midway between baffles at 84 rpm: in-plane speed as a fraction of the tip speed (3.87 m/s), with streamlines. The coloured bar marks the impeller.",
+      "alt": "Three panels of the right half of the tank: the Rushton turbine sends a radial jet to the wall that splits into loops above and below the impeller; the pitched blade turbine and the hydrofoil drive one loop, down from the impeller, along the bottom, up the wall and down near the shaft, with the hydrofoil's flow weaker near the impeller.",
+      "source": ""
+     }
+    },
+    {
+     "p": "These are the patterns the Insights post drew by hand, which is some reassurance about the post's 3D model. The upper loop of the Rushton turbine and the single loop of the axial impellers fill the whole depth. The slowest liquid is in the eyes of the circulation loops, about 0.7 m out and 1.3–1.6 m up, and in the layer under the liquid surface, both by the shaft (4–15% of the tip speed) and in the corner by the wall (4–11%), against plane averages of 10–19%; for the two axial impellers the bottom under the impeller is also slow (8%)."
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "Results: Power",
+   "blocks": [
+    {
+     "p": "Table 3 and Figure 3 give the power numbers. The torque on the impeller and the reaction torque on the tank walls agree within 0.20% for the pitched blade turbine, 0.01% for the Rushton turbine and 0.06% for the hydrofoil, which shows that each solution is close to a steady state and that the torque calculation closes. Pressure on the blade faces provides 99.3% of the impeller torque of the pitched blade turbine and 99.9% of that of the Rushton turbine; wall shear is a small correction, as expected at this Reynolds number."
+    },
+    {
+     "table": {
+      "n": 3,
+      "caption": "Power numbers from three CFD routes, against published values and the values used in the Insights post.",
+      "head": [
+       "Impeller",
+       "Impeller torque",
+       "Wall torque",
+       "Dissipation integral",
+       "Published",
+       "Insights post"
+      ],
+      "rows": [
+       [
+        "Rushton turbine",
+        "5.07",
+        "5.07",
+        "3.13 (62% of the power)",
+        "about 5 [11]",
+        "5.00"
+       ],
+       [
+        "Pitched blade turbine",
+        "1.18",
+        "1.18",
+        "0.81 (68%)",
+        "1.29 at D/T = 1/3 [17]",
+        "1.27"
+       ],
+       [
+        "Hydrofoil (generic, four blades)",
+        "0.29",
+        "0.29",
+        "0.19 (64%)",
+        "about 0.3 for a three-blade A310 [11]",
+        "0.30"
+       ]
+      ]
+     }
+    },
+    {
+     "fig": {
+      "n": 3,
+      "id": "fig3-power-numbers",
+      "caption": "Power numbers of the three impellers from the impeller torque, the torque on the tank walls and the dissipation integral, against the published values (for the hydrofoil, a three-blade A310) and those used in the Insights post (log scale).",
+      "alt": "Grouped bar chart on a log scale: for each impeller the two torque routes agree closely; the dissipation integral is well below them; published and post values are close to the torque results.",
+      "source": ""
+     }
+    },
+    {
+     "p": "The Rushton turbine's 5.07 is +1% from the value of about 5 usually quoted for standard proportions [11, 18]. That value is not a constant: the power number of a Rushton turbine falls as its disc and blades get thicker, and differs from one size of turbine to another for that reason [19, 20]. Blades of zero thickness, as modelled here, are the thin end of that range. Measured power numbers for thin-disc turbines at the scale of R-101 are nearer 5.7 to 6.5 (Bujalski's fit for disc thickness ratios of 0.01 to 0.02 [19]), so a zero-thickness model would be expected to read above 5, and the 5.07 found here is, if anything, low against like-for-like data. Part of the agreement with 5.0 is fortuitous. An independent OpenFOAM study of a 0.27 m laboratory Rushton turbine with MRF and the k–ω SST model found 5.4 to 5.5 on three meshes [10]; why the model here reads lower is not established, though the coarse near-blade cells and the k–ε model are candidates."
+    },
+    {
+     "p": "The pitched blade turbine's 1.18 is −9% from the 1.29 that Fořt and Jirout measured for a four-blade 45° turbine at D/T = 1/3 [17]. The power number of pitched blade turbines depends on the ratio of impeller to tank diameter and on the off-bottom clearance, but not on blade thickness [21], so the zero-thickness blades matter less here than for the Rushton turbine; R-101 has a larger impeller and a different clearance from the tests, so a difference of this size is within the spread of the published data. The mesh study in Section 7 shows that this impeller's power number also rises with mesh refinement."
+    },
+    {
+     "p": "The generic hydrofoil's 0.29 is −2% from the value of about 0.3 quoted for the three-blade A310 [11]. A hydrofoil's power number depends on its blade number, angle and camber, all of which differ from the A310's, so the closeness is partly coincidence. The result confirms the order of magnitude of the post's value but cannot test the value of any particular commercial impeller."
+    },
+    {
+     "p": "The dissipation integral recovers only 62% of the Rushton turbine's shaft power, 68% of the pitched blade turbine's and 64% of the hydrofoil's. This shortfall is a known property of RANS models in stirred tanks [8–10]: the k–ε model under-predicts dissipation in the impeller stream, and the first-order scheme for ε and the coarse resolution of the trailing vortices add to it. About 47% of the Rushton turbine's computed dissipation is in the rotating zone, which holds 8% of the volume; Wu and Patterson's laser measurements put 60% of the power into the impeller region [22]. The practical point is simple."
+    },
+    {
+     "callout": "Take power from the torque on the impeller, and check it against the torque on the tank walls. Power estimated by integrating the turbulent dissipation of a k–ε model fell 32% to 38% short on the medium meshes here, and 24% short on the finest."
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "Results: Pumping",
+   "blocks": [
+    {
+     "p": "The pumping numbers are in Table 4 and Figure 4. On the surfaces described in Section 3.3, the Rushton turbine discharges at Nq = 0.78, the pitched blade turbine at 0.83 and the hydrofoil at 0.55. Against the values used in the Insights post these are +9%, +6% and −1%."
+    },
+    {
+     "table": {
+      "n": 4,
+      "caption": "Pumping numbers on the discharge surface and on an alternative surface, against the values used in the Insights post.",
+      "head": [
+       "Impeller",
+       "Discharge surface",
+       "Nq",
+       "Alternative surface",
+       "Nq",
+       "Insights post"
+      ],
+      "rows": [
+       [
+        "Rushton turbine",
+        "Cylinder just outside the tips, blade height",
+        "0.78",
+        "1.5 × blade height",
+        "0.87",
+        "0.72"
+       ],
+       [
+        "Pitched blade turbine",
+        "Disc of diameter D just below the blades",
+        "0.83",
+        "5 cm lower",
+        "0.84",
+        "0.79"
+       ],
+       [
+        "Hydrofoil",
+        "Disc of diameter D just below the blades",
+        "0.55",
+        "5 cm lower",
+        "0.56",
+        "0.56"
+       ]
+      ]
+     }
+    },
+    {
+     "fig": {
+      "n": 4,
+      "id": "fig4-pumping-numbers",
+      "caption": "Pumping numbers from the CFD on two discharge surfaces, against the values used in the Insights post.",
+      "alt": "Grouped bar chart: Rushton turbine 0.78 on the discharge surface and 0.87 on the taller surface, against 0.72 in the post; pitched blade turbine 0.83 and 0.84 against 0.79; hydrofoil 0.55 and 0.56 against 0.56.",
+      "source": ""
+     }
+    },
+    {
+     "p": "A pumping number is less precise than a power number, measured or computed. It depends on the surface, on whether only the outward flow is counted, and, in experiments, on how the velocity profile is integrated; published values for the Rushton turbine run from about 0.7 to 0.8 depending on such choices [11, 18]. For the two axial impellers the value changes little between the two surfaces (+1% and +1%); for the Rushton turbine the taller cylinder catches 11% more flow, because it also takes in liquid entrained into the jet above and below the blades. On the main surfaces all three are within about 10% of the post's values, close enough that the post's flows and turnover times stand."
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Mesh and Model Sensitivity",
+   "blocks": [
+    {
+     "p": "The pitched blade turbine was solved on three meshes, with 2.7 and then 2.5 times the cells of the last (Table 5 and Figure 5). From coarse to medium the power number changed by +3.4% and from medium to fine by +2.3%; the pumping number changed by +0.7% and +1.2%. The power number is still moving on the finest mesh, and the change is monotonic. Following the procedure of Celik et al. [23], the observed order is 1.0, the extrapolated power number 1.28 and the grid convergence index on the fine mesh 8.0%; for the pumping number the change grew with refinement (+0.7%, then +1.2%), so no order or extrapolation can be defined and the fine-mesh value carries an uncertainty of at least the last change. An observed order near 1, well below the formal second order of the scheme, means the meshes are not yet in the range where Richardson extrapolation is reliable. The extrapolated value happens to fall close to the 1.29 measured by Fořt and Jirout [17], but it should be read as a sign that the fine mesh is still a few percent low, not as a prediction. The iterative error on the fine mesh is not small against the mesh change, as the procedure assumes, so the index should be read as approximate. The fine-mesh run had not fully stopped moving: when it met the 0.5% convergence test the impeller-torque power number was still falling by about 0.16% per 250 iterations, and the wall-torque value was 1.20, about 0.5% lower; the coarse mesh's two torques differ by 0.8%. The share of power recovered by the dissipation integral rose from 60% to 76% with refinement, as the impeller stream was resolved better, but stayed well short of 100%."
+    },
+    {
+     "table": {
+      "n": 5,
+      "caption": "Mesh study of the pitched blade turbine (standard k–ε).",
+      "head": [
+       "Mesh",
+       "Cells in the 90° sector",
+       "Np, impeller torque",
+       "Nq",
+       "Dissipation integral, share of power"
+      ],
+      "rows": [
+       [
+        "Coarse",
+        "72,891",
+        "1.14",
+        "0.83",
+        "60%"
+       ],
+       [
+        "Medium",
+        "198,197",
+        "1.18",
+        "0.83",
+        "68%"
+       ],
+       [
+        "Fine",
+        "503,510",
+        "1.20",
+        "0.84",
+        "76%"
+       ]
+      ]
+     }
+    },
+    {
+     "fig": {
+      "n": 5,
+      "id": "fig5-mesh-study",
+      "caption": "Power number and pumping number of the pitched blade turbine on three meshes.",
+      "alt": "Two line charts against cells on a log scale: the power number rises from coarse to medium to fine; the pumping number changes less.",
+      "source": ""
+     }
+    },
+    {
+     "p": "The medium mesh, used for all three impellers, therefore carries a mesh uncertainty in the power number of the order of the medium-to-fine change. The same refinement on the 180° Rushton sector would have needed over a million cells, beyond the budget set for this study; its uncertainty is taken to be of the same order. Mesh studies of laboratory Rushton turbines with OpenFOAM have found smaller changes, about 1% between the two finest of three meshes [10], on meshes that resolve the blades more finely relative to the tank than the ones here."
+    },
+    {
+     "p": "The pitched blade and Rushton cases were also solved with the realizable k–ε model, which limits the eddy viscosity in strongly strained flow. On the pitched blade turbine its wall torque was 1.4% above its impeller torque, so that run is less settled than the others. It changed the power number by +2.2% and +0.3%, no more than the medium-to-fine mesh change, and the pumping number by +6.2% and −2.4%; for the pitched blade turbine's pumping number the choice of turbulence model mattered more than the mesh. It recovered 67% and 66% of the power in the dissipation integral. Figure 6 shows how the monitors settled; the wall torque, which depends on the whole tank's flow, takes longer to settle than the impeller torque, and both must be watched."
+    },
+    {
+     "fig": {
+      "n": 6,
+      "id": "fig6-convergence",
+      "caption": "Convergence on the medium mesh from iteration 500: power number from the impeller torque (solid) and the tank walls (dashed), each divided by the final impeller value, and the pumping number divided by its final value as monitored during the run.",
+      "alt": "Two line charts against iteration: for each impeller the impeller and wall power numbers settle to the same value, the wall value more slowly; the pumping numbers level off within about 1,500 to 2,000 iterations.",
+      "source": ""
+     }
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "What It Means for R-101",
+   "blocks": [
+    {
+     "p": "Table 6 repeats the duty calculation of the Insights post with the solved numbers in place of the published ones. At the post's speed of 84 rpm the pitched blade turbine draws 1.71 kW against the post's 1.84 kW. For the post's comparison at equal power, 1.84 kW, the solved power numbers give speeds of 53, 86 and 137 rpm against the post's 53, 84 and 136 rpm, and impeller flows within about 10% of the post's. At a given power and diameter, Eq. (4) gives the same blend time for every impeller whatever its power number, so the post's 24 s stands by construction; the CFD tests only the inputs to Eq. (4), not the correlation itself. At the post's speed of 84 rpm, where the power differs, the blend times are 15, 25 and 39 s."
+    },
+    {
+     "table": {
+      "n": 6,
+      "caption": "R-101 at the post's equal power, with the solved and the post's power and pumping numbers; the last column is at 84 rpm.",
+      "head": [
+       "Impeller",
+       "Speed (rpm), CFD / post",
+       "Impeller flow (m³/s), CFD / post",
+       "Turnover (s), CFD",
+       "Blend time t₉₅ at 84 rpm (s), CFD"
+      ],
+      "rows": [
+       [
+        "Rushton turbine",
+        "53 / 53",
+        "0.47 / 0.44",
+        "21.2",
+        "15"
+       ],
+       [
+        "Pitched blade turbine",
+        "86 / 84",
+        "0.82 / 0.75",
+        "12.3",
+        "25"
+       ],
+       [
+        "Hydrofoil",
+        "137 / 136",
+        "0.86 / 0.86",
+        "11.7",
+        "39"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The conclusions of the post therefore stand. The impeller choice, the speed range and the motor do not change: with a 20% margin and 85% drive efficiency, as in the post, the solved power of the pitched blade turbine at 84 rpm still calls for the same motor size, 3.0 kW. The differences that remain, a few percent in power and up to about 10% in flow, are of the same order as the spread of the published values and the mesh uncertainty of the simulation."
+    },
+    {
+     "callout": "For a standard baffled tank and a standard impeller, a CFD study is unlikely to change an agitator selection made from published power and pumping numbers. Its value lies in the flow field: where the liquid is slow, where an addition should go, and how a non-standard vessel or impeller behaves."
+    }
+   ]
+  },
+  {
+   "num": "9",
+   "title": "Limits of the Study",
+   "blocks": [
+    {
+     "p": "The study has limits a reader should weigh. The MRF model is steady and freezes the blades in one position relative to the baffles; it does not capture the interaction of blade and baffle over a revolution, which sliding-mesh or large eddy simulation would [5, 9]. The k–ε model under-predicts both the turbulence energy and its dissipation in the impeller stream, and the volume integral of ε falls short of the power input [8, 9]. Blades, disc and baffles have no thickness, which should raise the Rushton power number relative to a real turbine [20], yet the model reads below thin-disc measurements. The axial impellers have no hub, and a frictionless core replaces the shaft below the impeller. The hydrofoil is a generic shape. The tank is flat-bottomed with a flat liquid surface. The near-blade cells are coarse for the wall functions, and the mesh study shows that the power number of the pitched blade turbine is not yet mesh-independent at the medium mesh. No measurements were made on R-101; the comparison is with published measurements on similar, mostly smaller, tanks."
+    }
+   ]
+  },
+  {
+   "num": "10",
+   "title": "Conclusions",
+   "blocks": [
+    {
+     "list": [
+      "A steady MRF k–ε model of R-101 on 194,879 to 426,298 cells per periodic sector, run on one processor core in 29 to 46 minutes per case, gave power numbers of 5.07 for the Rushton turbine, 1.18 for the pitched blade turbine and 0.29 for a generic four-blade hydrofoil, and pumping numbers of 0.78, 0.83 and 0.55.",
+      "The pitched blade power number is 9% below a published measurement, within the spread of clearance and impeller-size effects. The Rushton value matches the textbook 5 but is low against thin-disc measurements at this scale (5.7 to 6.5), so that agreement is partly fortuitous.",
+      "Power should be taken from torque and checked against the torque on the tank walls, which agreed within 0.2% in the three main runs and within 0.5% to 1.4% in the mesh-study and realizable k–ε runs. The integral of the k–ε dissipation recovered only 62% to 68% of the power.",
+      "The pitched blade turbine's power number rose by +3.4% and +2.3% over two refinements: with a grid convergence index of 8.0%, a mesh study is needed before any CFD power number is quoted to better than about 10%.",
+      "The textbook values used in the Insights post hold for R-101 within about 10% in power and flow, and the motor size is unchanged. The solved flow fields are published with the paper (chmltech-stirred-reactor-solved-fields.zip) for reuse in the post's 3D model."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "11",
+   "title": "Appendix: Using the Solved Numbers for Your Own Reactor",
+   "blocks": [
+    {
+     "p": "Table 7 lists the steps of the method with this paper's choices. The appendix script below takes a power number and a pumping number, from this paper, a measurement or a handbook, and gives the power at a speed, the speed for a target power, the impeller flow, the turnover time and the blend time of Eq. (4). The full model, with the case generator, mesh and run scripts, post-processing, solver logs and results, can be downloaded with the paper."
+    },
+    {
+     "table": {
+      "n": 7,
+      "caption": "Steps of the method, with this paper's choices and the script that does each.",
+      "head": [
+       "Step",
+       "This paper",
+       "Script"
+      ],
+      "rows": [
+       [
+        "Geometry",
+        "Tank, baffles and impeller from the Insights post; blades as zero-thickness surfaces",
+        "reactor.py, geometry.py"
+       ],
+       [
+        "Sector and mesh",
+        "Smallest common period of blades and baffles; cylindrical layers, impeller cut in by snappyHexMesh, baffles from mesh faces",
+        "case.py, mesh.py"
+       ],
+       [
+        "Model",
+        "Steady MRF, standard k–ε, wall functions; realizable k–ε as a check",
+        "case.py"
+       ],
+       [
+        "Solve",
+        "Segments of 250 iterations, every equation solved each iteration; stop when Np (impeller and walls) and Nq change < 0.5% over 750 iterations",
+        "run.py, runqueue.py"
+       ],
+       [
+        "Extract",
+        "Torque on impeller and walls, discharge flow, dissipation integral, y⁺",
+        "post.py"
+       ],
+       [
+        "Check",
+        "Wall torque against impeller torque; three meshes; second model; published values",
+        "summarise.py"
+       ],
+       [
+        "Use",
+        "Power, speed, flow, turnover and blend time",
+        "stirred_appendix.py"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "\"\"\"Appendix to Chmltech Online Journal Vol. 106, Issue 24:\nwhat the solved power and pumping numbers mean for a reactor.\n\nGiven a tank, an impeller and its power number Np and pumping\nnumber Nq (from CFD, a test or a handbook), print the power at a\nspeed, the speed that draws a target power, the impeller flow, the\nturnover time and the 95% blend time from the turbulent correlation\nN t95 = 5.2 Np^(-1/3) (T/D)^2 (Grenville and Nienow, 2004;\nH = T, baffled, turbulent). The defaults are R-101 of the paper\nand its solved values. Python 3, no other packages.\n\"\"\"\nimport math\n\nRHO, MU = 1000.0, 0.001       # kg/m3, Pa.s\nT, D, V = 2.335, 0.88, 10.0   # tank, impeller (m); batch (m3)\n# (Np, Nq) from the paper's medium-mesh k-epsilon runs\nSOLVED = {\n    \"Rushton turbine\": (5.07337, 0.78490),\n    \"Pitched blade turbine\": (1.17741, 0.83374),\n    \"Hydrofoil (generic, 4 blades)\": (0.29410, 0.55222),\n}\n\n\ndef duty(np_, nq, rpm):\n    n = rpm / 60\n    p = np_ * RHO * n ** 3 * D ** 5                     # W\n    q = nq * n * D ** 3                                 # m3/s\n    re = RHO * n * D ** 2 / MU\n    t95 = 5.2 / np_ ** (1 / 3) * (T / D) ** 2 / n       # s\n    return dict(rpm=rpm, Re=re, P_kW=p / 1000, P_per_m3=p / V,\n                Q_m3s=q, turnover_s=V / q, t95_s=t95,\n                tip_m_s=math.pi * D * n)\n\n\ndef speed_for_power(np_, p_kW):\n    return 60 * (p_kW * 1000 / (np_ * RHO * D ** 5)) ** (1 / 3)\n\n\nif __name__ == \"__main__\":\n    print(f\"Tank T = {T} m, impeller D = {D} m, batch {V} m3\")\n    for name, (np_, nq) in SOLVED.items():\n        a = duty(np_, nq, 84.0)\n        n_eq = speed_for_power(np_, 1.84)\n        b = duty(np_, nq, n_eq)\n        print(f\"\\n{name}: Np = {np_:.2f}, Nq = {nq:.2f}\")\n        print(f\"  at 84 rpm: P = {a['P_kW']:.2f} kW, \"\n              f\"Q = {a['Q_m3s']:.3f} m3/s,\")\n        print(f\"    turnover {a['turnover_s']:.1f} s, \"\n              f\"blend time {a['t95_s']:.0f} s, Re = {a['Re']:.2e}\")\n        print(f\"  at 1.84 kW: {n_eq:.0f} rpm, \"\n              f\"Q = {b['Q_m3s']:.3f} m3/s,\")\n        print(f\"    turnover {b['turnover_s']:.1f} s, \"\n              f\"blend time {b['t95_s']:.0f} s\")",
+     "caption": "Power, speed for a target power, impeller flow, turnover time and blend time from solved power and pumping numbers (Python 3, standard library only)."
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Lee, Q. F. (2026). Sizing an agitator: Impeller types, flow patterns and power. <em>Chmltech Insights</em>.",
+   "url": "https://www.chmltech.com/post/sizing-an-agitator-impeller-types-flow-patterns-and-power.html"
+  },
+  {
+   "text": "Lee, Q. F. (2026). What CFD is, and when it is worth paying for. <em>Chmltech Insights</em> (CFD series, Part 1).",
+   "url": "https://www.chmltech.com/post/what-cfd-is-and-when-it-is-worth-paying-for.html"
+  },
+  {
+   "text": "Lee, Q. F. (2026). The mesh: Why the same problem gives different answers. <em>Chmltech Insights</em> (CFD series, Part 3).",
+   "url": "https://www.chmltech.com/post/the-cfd-mesh-why-the-same-problem-gives-different-answers.html"
+  },
+  {
+   "text": "Luo, J. Y., Issa, R. I., &amp; Gosman, A. D. (1994). Prediction of impeller induced flows in mixing vessels using multiple frames of reference. <em>IChemE Symposium Series, 136</em>, 549–556.",
+   "url": ""
+  },
+  {
+   "text": "Brucato, A., Ciofalo, M., Grisafi, F., &amp; Micale, G. (1998). Numerical prediction of flow fields in baffled stirred vessels: A comparison of alternative modelling approaches. <em>Chemical Engineering Science, 53</em>(21), 3653–3684.",
+   "url": "https://doi.org/10.1016/S0009-2509(98)00149-3"
+  },
+  {
+   "text": "Deglon, D. A., &amp; Meyer, C. J. (2006). CFD modelling of stirred tanks: Numerical considerations. <em>Minerals Engineering, 19</em>(10), 1059–1068.",
+   "url": "https://doi.org/10.1016/j.mineng.2006.04.001"
+  },
+  {
+   "text": "Coroneo, M., Montante, G., Paglianti, A., &amp; Magelli, F. (2011). CFD prediction of fluid flow and mixing in stirred tanks: Numerical issues about the RANS simulations. <em>Computers &amp; Chemical Engineering, 35</em>(10), 1959–1968.",
+   "url": "https://doi.org/10.1016/j.compchemeng.2010.12.007"
+  },
+  {
+   "text": "Joshi, J. B., Nere, N. K., Rane, C. V., Murthy, B. N., Mathpati, C. S., Patwardhan, A. W., &amp; Ranade, V. V. (2011). CFD simulation of stirred tanks: Comparison of turbulence models. Part I: Radial flow impellers. <em>The Canadian Journal of Chemical Engineering, 89</em>(1), 23–82.",
+   "url": "https://doi.org/10.1002/cjce.20446"
+  },
+  {
+   "text": "Murthy, B. N., &amp; Joshi, J. B. (2008). Assessment of standard k–ε, RSM and LES turbulence models in a baffled stirred vessel agitated by various impeller designs. <em>Chemical Engineering Science, 63</em>(22), 5468–5495.",
+   "url": "https://doi.org/10.1016/j.ces.2008.06.019"
+  },
+  {
+   "text": "Reid, A., Rossi, R., Cottini, C., &amp; Benassi, A. (2025). CFD simulation of a Rushton turbine stirred-tank using open-source software with critical evaluation of MRF-based rotation modeling. <em>arXiv</em>, 2508.03176.",
+   "url": "https://arxiv.org/abs/2508.03176"
+  },
+  {
+   "text": "Hemrajani, R. R., &amp; Tatterson, G. B. (2004). Mechanically stirred vessels. In E. L. Paul, V. A. Atiemo-Obeng, &amp; S. M. Kresta (Eds.), <em>Handbook of industrial mixing: Science and practice</em> (pp. 345–390). Wiley.",
+   "url": "https://doi.org/10.1002/0471451452.ch6"
+  },
+  {
+   "text": "OpenCFD Ltd. (2019). <em>OpenFOAM v1912 release notes</em>. OpenCFD.",
+   "url": "https://www.openfoam.com/news/main-news/openfoam-v1912"
+  },
+  {
+   "text": "Launder, B. E., &amp; Spalding, D. B. (1974). The numerical computation of turbulent flows. <em>Computer Methods in Applied Mechanics and Engineering, 3</em>(2), 269–289.",
+   "url": "https://doi.org/10.1016/0045-7825(74)90029-2"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Turbulence models in plain language. <em>Chmltech Insights</em> (CFD series, Part 4).",
+   "url": "https://www.chmltech.com/post/turbulence-models-in-plain-language.html"
+  },
+  {
+   "text": "Grenville, R. K., &amp; Nienow, A. W. (2004). Blending of miscible liquids. In E. L. Paul, V. A. Atiemo-Obeng, &amp; S. M. Kresta (Eds.), <em>Handbook of industrial mixing: Science and practice</em> (pp. 507–542). Wiley.",
+   "url": "https://doi.org/10.1002/0471451452.ch9"
+  },
+  {
+   "text": "Kresta, S. M., &amp; Wood, P. E. (1993). The mean flow field produced by a 45° pitched blade turbine: Changes in the circulation pattern due to off bottom clearance. <em>The Canadian Journal of Chemical Engineering, 71</em>(1), 42–53.",
+   "url": ""
+  },
+  {
+   "text": "Fořt, I., &amp; Jirout, T. (2011). A study on blending characteristics of axial flow impellers. <em>Chemical and Process Engineering, 32</em>(4), 311–319.",
+   "url": "https://doi.org/10.2478/v10176-011-0025-3"
+  },
+  {
+   "text": "Nienow, A. W. (1997). On impeller circulation and mixing effectiveness in the turbulent flow regime. <em>Chemical Engineering Science, 52</em>(15), 2557–2565.",
+   "url": "https://doi.org/10.1016/S0009-2509(97)00072-9"
+  },
+  {
+   "text": "Bujalski, W., Nienow, A. W., Chatwin, S., &amp; Cooke, M. (1987). The dependency on scale of power numbers of Rushton disc turbines. <em>Chemical Engineering Science, 42</em>(2), 317–326.",
+   "url": "https://doi.org/10.1016/0009-2509(87)85061-3"
+  },
+  {
+   "text": "Rutherford, K., Mahmoudi, S. M. S., Lee, K. C., &amp; Yianneskis, M. (1996). The influence of Rushton impeller blade and disk thickness on the mixing characteristics of stirred vessels. <em>Chemical Engineering Research and Design, 74</em>(A3), 369–378.",
+   "url": ""
+  },
+  {
+   "text": "Chapple, D., Kresta, S. M., Wall, A., &amp; Afacan, A. (2002). The effect of impeller and tank geometry on power number for a pitched blade turbine. <em>Chemical Engineering Research and Design, 80</em>(4), 364–372.",
+   "url": "https://doi.org/10.1205/026387602317446407"
+  },
+  {
+   "text": "Wu, H., &amp; Patterson, G. K. (1989). Laser-Doppler measurements of turbulent-flow parameters in a stirred mixer. <em>Chemical Engineering Science, 44</em>(10), 2207–2221.",
+   "url": "https://doi.org/10.1016/0009-2509(89)85155-3"
+  },
+  {
+   "text": "Celik, I. B., Ghia, U., Roache, P. J., Freitas, C. J., Coleman, H., &amp; Raad, P. E. (2008). Procedure for estimation and reporting of uncertainty due to discretization in CFD applications. <em>Journal of Fluids Engineering, 130</em>(7), 078001.",
+   "url": "https://doi.org/10.1115/1.2960953"
+  }
+ ],
+ "corrections": [],
+ "downloads": [
+  {
+   "file": "stirred_appendix.py",
+   "label": "Appendix script",
+   "note": "Power, speed for a target power, impeller flow, turnover and blend time from power and pumping numbers (Python 3)"
+  },
+  {
+   "file": "chmltech-stirred-reactor-cfd-model.zip",
+   "label": "Full model",
+   "note": "OpenFOAM v1912 case generator, meshing, segmented run and Python post-processing scripts, case set-ups, convergence monitors, solver logs, results and README"
+  },
+  {
+   "file": "chmltech-stirred-reactor-solved-fields.zip",
+   "label": "Solved flow fields",
+   "note": "Mean velocity and turbulence energy of each impeller at 84 rpm (JSON): two vertical planes, through a baffle and midway between baffles, and a coarse 3D field of the whole tank"
+  }
+ ]
+}
