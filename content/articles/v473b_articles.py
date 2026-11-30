@@ -228,9 +228,9 @@ def seo():
 
 # ═════════════════════════ 3. Cybersecurity ═════════════════════════
 CONTROLS = [
-    ("Plan", BLUE, PALE, ["1. Incident response plan", "8. Secure mobile devices", "10. Secure cloud and", "outsourced IT"]),
+    ("Plan", BLUE, PALE, ["1. Incident response plan", "10. Secure cloud and", "outsourced IT"]),
     ("Protect", GREEND, GREENF, ["2. Automatic patching", "3. Security software", "4. Secure device settings", "5. Strong authentication (MFA)",
-                                  "9. Basic perimeter defences", "11. Secure websites", "12. Access control", "13. Secure portable media"]),
+                                  "8. Secure mobile devices", "9. Basic perimeter defences", "11. Secure websites", "12. Access control", "13. Secure portable media"]),
     ("People", PURPLE, "#E7E7F8", ["6. Employee", "awareness training"]),
     ("Recover", ORANGE, ORANGEF, ["7. Back up and", "encrypt data"]),
 ]
@@ -241,13 +241,13 @@ def fig_cyber():
     xs = [(14, 168), (196, 230), (440, 140), (594, 140)]
     for (name, c, f, items), (x, w) in zip(CONTROLS, xs):
         s += f'<rect x="{x}" y="14" width="{w}" height="34" rx="8" fill="{c}"/>' + txt(x + w / 2, 36, name, "middle", "#fff", 13.5, True)
-        s += f'<rect x="{x}" y="54" width="{w}" height="166" rx="8" fill="{f}" stroke="{c}"/>'
+        s += f'<rect x="{x}" y="54" width="{w}" height="186" rx="8" fill="{f}" stroke="{c}"/>'
         for k, it in enumerate(items): s += txt(x + (26 if it[0].isalpha() else 10), 76 + k * 18.5, it, "start", NAVY, 12)
     return svg("The 13 baseline cyber security controls of the Canadian Centre for Cyber Security, grouped. Plan: 1 incident response "
-               "plan, 8 secure mobile devices, 10 secure cloud and outsourced IT. Protect: 2 automatic patching, 3 security software, 4 "
-               "secure device settings, 5 strong authentication with multi-factor, 9 basic perimeter defences, 11 secure websites, 12 "
+               "plan, 10 secure cloud and outsourced IT. Protect: 2 automatic patching, 3 security software, 4 "
+               "secure device settings, 5 strong authentication with multi-factor, 8 secure mobile devices, 9 basic perimeter defences, 11 secure websites, 12 "
                "access control, 13 secure portable media. People: 6 employee awareness training. Recover: 7 back up and encrypt data.",
-               748, 232, s, 600)
+               748, 252, s, 600)
 
 
 def cyb():

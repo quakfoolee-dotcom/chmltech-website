@@ -49,7 +49,7 @@ def body():
 <p>Cyber insurance can pay for the experts, the rebuild and the lost income after an attack, which for a small business can be the difference between a bad month and closing. It is not a substitute for the controls in the earlier parts of this series: insurers now ask about those controls before they offer cover, and the answers on the application matter if you ever claim. This part explains what a policy usually covers, what underwriters ask and how to buy well.</p>
 
 <h2>Who has it</h2>
-<p>Most small businesses in Canada do not have cyber insurance. The Insurance Bureau of Canada (IBC) reports that in 2025 only 22% of small and medium-sized enterprises carried cyber insurance, and only 12% had stand-alone cyber coverage, so many of those with some cover relied on limited cover added to another policy.{C.cite("ibc26")} Statistics Canada, counting businesses of all sizes, found 34% had cyber risk insurance in 2025, up from 22% in 2023, but only 6% of insured businesses that had an incident tried to make a claim.{C.cite("sc25")} An IBC survey in 2025 found fewer than half (48%) of small and medium business owners believed their business was vulnerable to a cyber attack or data breach.{C.cite("ibcsur")}</p>
+<p>Most small businesses in Canada do not have cyber insurance. The Insurance Bureau of Canada (IBC) reports that in 2025 only 22% of small and medium-sized enterprises carried cyber insurance, and only 12% had stand-alone cyber coverage, so many of those with some cover relied on limited cover added to another policy.{C.cite("ibc26")} Statistics Canada, surveying businesses with 10 or more employees (large firms included), found 34% had cyber risk insurance in 2025, up from 22% in 2023, but only 6% of insured businesses that had an incident tried to make a claim.{C.cite("sc25")} An IBC survey in 2025 found fewer than half (48%) of small and medium business owners believed their business was vulnerable to a cyber attack or data breach.{C.cite("ibcsur")}</p>
 
 <h2>What a policy usually covers</h2>
 <p>Wordings differ a lot between insurers, so treat Table 1 as a checklist of what to look for, not a promise of what any policy includes.</p>
@@ -83,7 +83,7 @@ def body():
 <ul>
 <li><strong>Check each answer with your IT provider</strong>, in writing. &ldquo;Mostly&rdquo; is not &ldquo;yes&rdquo;.</li>
 <li><strong>Keep evidence</strong>: the multi-factor report, the last restore test, the training records, the incident plan.</li>
-<li><strong>If a control is only partly in place, say so</strong> and give a date to finish it. It may cost a little more; it will not void the policy.</li>
+<li><strong>If a control is only partly in place, say so</strong> and give a date to finish it. It may cost more or come with conditions, but an honest answer protects your claim; a wrong one can put the whole policy at risk.</li>
 <li><strong>Tell the insurer about changes</strong> during the policy term if your policy requires it.</li>
 </ul>
 

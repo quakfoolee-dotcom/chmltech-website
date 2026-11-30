@@ -23,24 +23,24 @@ title = 'Free Cyber Readiness Assessment for Canadian SMEs | Chmltech'
 descr = ('Check your business against the Government of Canada baseline cyber security controls for SMEs and the 13 CPCSC '
          'Level 1 controls. Free score, priorities and 90-day plan.')
 AREAS = [
-    ('Leadership and planning', 'A named leader and budget, a list of your systems and data, and a simple risk assessment.', 'organizational controls'),
+    ('Leadership and planning', 'A named leader and budget, a written policy, a list of your systems and data, a simple risk assessment, scope, threats and an improvement plan.', 'organizational controls'),
     ('Accounts and access', 'Multi-factor authentication, admin rights, leavers and passwords.', '5, 12'),
     ('Updates and malware protection', 'Automatic updates, internet-facing devices, end-of-support devices and endpoint protection.', '2, 3'),
-    ('Network, devices and media', 'Firewall, DNS filtering and guest Wi-Fi, card terminals, managed devices, encryption, USB drives, disposal and physical access.', '4, 8, 9, 13'),
+    ('Network, devices and media', 'Firewall, DNS filtering and guest Wi-Fi, default passwords, card and finance systems, managed devices, mobile rules, encryption, USB drives, disposal and physical access.', '4, 8, 9, 13'),
     ('Backups and recovery', 'What is backed up, an offline or immutable copy, restore tests and restore time.', '7'),
     ('Email and payment fraud', 'Bank-detail changes, payment approvals, email filtering and DMARC.', '6, 9'),
     ('People and training', 'Training, practice phishing and how staff report problems.', '6'),
     ('Incident readiness', 'A written response plan, cyber insurance and breach reporting.', '1'),
     ('Suppliers, cloud and AI', 'Cloud apps, IT provider access, AI use rules, your website and what you publish.', '10, 11'),
-    ('Plant and control systems', 'Network separation, vendor remote access and copies of PLC programs. Asked only if you run networked production equipment.', '4, 9, 12')]
+    ('Plant and control systems', 'Network separation, vendor remote access and copies of PLC programs. Asked only if you run networked production equipment.', '7, 9, 12')]
 cards = ''.join(f'<div class="cy-card"><h3>{n}</h3><p>{d}</p><p class="cy-ctl">{("Baseline controls " + c) if c[0].isdigit() else c.capitalize()}</p></div>' for n, d, c in AREAS)
 FAQ = [
-    ('Who is this for?', 'Owners and managers of Canadian businesses with up to about 500 employees, with or without an IT department. You do not need technical knowledge; where you are not sure, choose &ldquo;Not sure&rdquo; and find out later.'),
-    ('Which Canadian standards is it based on?', 'Every question is mapped to the Government of Canada&rsquo;s <a href="https://cyber.gc.ca/en/guidance/baseline-cyber-security-controls-small-and-medium-organizations" rel="noopener" target="_blank">Baseline Cyber Security Controls for Small and Medium Organizations</a> from the Canadian Centre for Cyber Security: the organizational controls and all 13 baseline controls. These are the basis of CAN/DGSI 104, the National Standard of Canada used for CyberSecure Canada certification. The questions also cover the 13 controls of <a href="https://www.canada.ca/en/public-services-procurement/services/industrial-security/security-requirements-contracting/cyber-security-certification-defence-suppliers-canada/program-overview.html" rel="noopener" target="_blank">CPCSC Level 1</a>, the certification for defence suppliers, drawn from the Cyber Centre&rsquo;s ITSP.10.171. A few questions go beyond the baseline, on payment fraud and AI use.'),
-    ('Is it the official CPCSC self-assessment or a CyberSecure Canada audit?', 'No. The official CPCSC Level 1 self-assessment is completed through the Government of Canada, and CyberSecure Canada certification is granted only by an accredited certification body against CAN/DGSI 104. This assessment is a free readiness check to prepare for either.'),
+    ('Who is this for?', 'Owners and managers of Canadian businesses with fewer than 500 employees (the Cyber Centre&rsquo;s definition of small and medium), with or without an IT department. You do not need technical knowledge; where you are not sure, choose &ldquo;Not sure&rdquo; and find out later.'),
+    ('Which Canadian standards is it based on?', 'Questions are mapped to the Government of Canada&rsquo;s <a href="https://cyber.gc.ca/en/guidance/baseline-cyber-security-controls-small-and-medium-organizations" rel="noopener" target="_blank">Baseline Cyber Security Controls for Small and Medium Organizations</a> (V1.2) from the Canadian Centre for Cyber Security, covering the organizational controls and all 13 baseline controls, and to the 13 controls of <a href="https://www.canada.ca/en/public-services-procurement/services/industrial-security/security-requirements-contracting/cyber-security-certification-defence-suppliers-canada/program-overview.html" rel="noopener" target="_blank">CPCSC Level 1</a>, the certification for defence suppliers, drawn from the Cyber Centre&rsquo;s ITSP.10.171. The assessment checks the key requirements of each control, not every sub-requirement. It also gives an indicative check of areas that CAN/DGSI 104, the National Standard of Canada used for CyberSecure Canada certification, adds to the baseline. A few questions (payment approvals, AI use) go beyond these standards.'),
+    ('Is it the official CPCSC self-assessment or a CyberSecure Canada audit?', 'No. CPCSC Level 1 is an annual self-assessment: suppliers confirm the 13 controls, usually with the government&rsquo;s online tool, and record it in their CanadaBuys supplier profile. CyberSecure Canada certification is granted only by a certification body accredited through the Standards Council of Canada, against CAN/DGSI 104. This assessment is a free readiness check to prepare for either.'),
     ('How is the score worked out?', 'Each answer scores 0 to 3 points. &ldquo;Not sure&rdquo; scores zero and is listed as something to find out; &ldquo;does not apply&rdquo; is left out. Each area is scored out of 100, and the overall score weights the areas that stop the most attacks (accounts and backups) highest. Separately, each baseline control is shown as in place, partly in place or a gap, and each CPCSC Level 1 control as in place only when every related answer shows it fully implemented.'),
     ('Is it an audit or a certification?', 'No. It is a self-assessment based on your answers. It cannot find technical weaknesses you do not know about. Use it to decide what to fix first and what to ask your IT provider.'),
-    ('What happens to my answers?', 'Your results are worked out in your browser and are not stored. They are sent only if you ask for the PDF report, which goes to your email and to Chmltech so we can follow up if you want a review.'),
+    ('What happens to my answers?', 'Your results are worked out in your browser and are not stored by this page. The site uses Microsoft Clarity analytics, and the assessment area is masked so your answers are not recorded. Your answers leave your browser only if you ask for the PDF report: it goes to your email and to Chmltech so we can follow up if you want a review. If our report service is unavailable, the form falls back to our form provider, Web3Forms, so we can send the report by hand.'),
     ('Does it replace an IT provider?', 'No. It tells you what to ask for. Most of the top priorities are settings or habits that cost little, but someone needs to switch them on and check them.')]
 faq = ''.join(f'<details class="cy-faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
 
@@ -80,13 +80,13 @@ page = f'''<!doctype html>
   <p class="eyebrow">Cyber readiness assessment</p>
   <h1 class="h-xl" style="font-size:clamp(34px,4.4vw,56px)">Free cyber readiness assessment for Canadian SMEs</h1>
   <p class="hero-slogan">See where an attack would hurt, and what to fix first.</p>
-  <p class="lead">Answer about 45 plain-language questions mapped to the Government of Canada&rsquo;s baseline cyber security controls for small and medium organizations. Get a score for each area, a control-by-control check against the baseline and CPCSC Level 1, your top priorities, a 90-day plan, the controls insurers ask about and the obligations to check.</p>
-  <div class="stat-row"><div><strong>13 + OC</strong><span>Cyber Centre baseline controls</span></div><div><strong>13</strong><span>CPCSC Level 1 controls</span></div><div><strong>12 min</strong><span>free, no sign-up</span></div></div>
+  <p class="lead">Answer about 55 plain-language questions mapped to the Government of Canada&rsquo;s baseline cyber security controls for small and medium organizations. Get a score for each area, a control-by-control check against the baseline and CPCSC Level 1, your top priorities, a 90-day plan, the controls insurers ask about and the obligations to check.</p>
+  <div class="stat-row"><div><strong>13 + OC</strong><span>Cyber Centre baseline controls</span></div><div><strong>13</strong><span>CPCSC Level 1 controls</span></div><div><strong>15 min</strong><span>free, no sign-up</span></div></div>
   <div class="btn-row as-hero-cta"><a class="btn" href="#assess" data-cy="start">Start the free assessment</a><a class="as-textlink" href="#what">or see what it checks →</a></div>
 </div></div></section>
 
 <section class="section finder-section" id="assess" style="scroll-margin-top:84px;padding-top:72px"><div class="container">
-  <div class="panel finder stack" id="cy">
+  <div class="panel finder stack" id="cy" data-clarity-mask="true">
     <div class="finder-intro" id="cy-intro">
       <div class="stack"><p class="eyebrow">How it works</p><h2 class="h-lg">Short steps to your cyber readiness score.</h2>
       <ol class="as-stepline"><li>Your business</li><li>Leadership</li><li>Accounts</li><li>Updates</li><li>Network</li><li>Backups</li><li>Payments</li><li>People</li><li>Readiness</li><li>Suppliers and AI</li></ol>
@@ -96,9 +96,9 @@ page = f'''<!doctype html>
     <div class="finder-quiz" id="cy-quiz" hidden>
       <ol class="as-steps" id="cy-steps"></ol>
       <div class="finder-progress"><div class="finder-bar"><span id="cy-bar"></span></div></div>
-      <p class="as-qcount muted" id="cy-qcount" aria-live="polite"></p>
+      <p class="as-qcount muted" id="cy-qcount"></p>
       <div class="cy-qbox" id="cy-qbox"></div>
-      <div class="finder-nav"><button type="button" class="btn btn-ghost" id="cy-back">← Back</button><span class="cy-left muted" id="cy-left" aria-live="polite"></span><button type="button" class="btn" id="cy-next" disabled>Next →</button></div>
+      <div class="finder-nav"><button type="button" class="btn btn-ghost" id="cy-back">← Back</button><span class="cy-left muted" id="cy-left"></span><button type="button" class="btn" id="cy-next" disabled>Next →</button></div>
     </div>
     <div class="stack" id="cy-result" hidden tabindex="-1" aria-labelledby="cy-res-h" style="gap:30px">
       <div class="finder-intro"><div class="stack"><p class="eyebrow">Your results</p><h2 class="h-lg" id="cy-res-h">Your cyber readiness</h2><p class="fm-jump"><a href="#cy-report">Get this as a PDF in your inbox →</a></p></div>

@@ -17,6 +17,7 @@
     });
     if (!n) return;
     var sc = max ? Math.round(pts / max * 100) : 0;
+    if (!max) { $('cy5-score').textContent = '–'; $('cy5-n').textContent = n < rows.length ? 'Based on ' + n + ' of ' + rows.length + ' answered' : 'No systems marked as in use'; $('cy5-none').textContent = 0; $('cy5-pr').textContent = 0; $('cy5-next').innerHTML = ''; return; }
     $('cy5-score').textContent = max ? sc + '%' : '–';
     $('cy5-n').textContent = n < rows.length ? 'Based on ' + n + ' of ' + rows.length + ' answered' : sc >= 85 ? 'Strong coverage' : sc >= 60 ? 'Good, with gaps to close' : 'Important accounts are exposed';
     $('cy5-none').textContent = none.length; $('cy5-pr').textContent = pr;

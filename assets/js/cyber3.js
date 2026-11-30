@@ -21,7 +21,7 @@
       { n: 'Backups attacked', live: 'g', nas: 'r', sync: 'g', imm: 's', off: 'x', atk: 2, flow: 'hunt',
         cap: 'Before encrypting anything, the attacker deletes the network drive backup using the admin password. They try to delete the immutable cloud copy, but it is locked until its retention date. The weekly USB drive is not connected, so they cannot reach it.' },
       { n: 'Encryption', live: 'r', nas: 'r', sync: 'r', imm: 's', off: 'x', atk: 3, flow: 'enc',
-        cap: 'The attacker encrypts the server and leaves a ransom note. Within minutes the sync service copies the encrypted files to the cloud, replacing the good versions. Two of the four copies are now useless.' },
+        cap: 'The attacker encrypts the server and leaves a ransom note. Within minutes the sync service copies the encrypted files to the cloud over the current versions. Two of the four copies can no longer be relied on.' },
       { n: 'Recovery', live: 'g', nas: 'r', sync: 'r', imm: 'g', off: 'g', atk: 0, flow: 'restore',
         cap: 'The business does not pay. With the attacker locked out and passwords reset, the IT provider restores the server from the immutable cloud copy, and last week’s drive fills a gap. Copies the attacker could not reach or change are the ones that saved the business.' }];
     var NODES = {
@@ -41,7 +41,7 @@
       o += '<text x="' + (n.x + n.w / 2) + '" y="' + cy + '" text-anchor="middle" font-weight="600" fill="' + NAVY + '">' + n.t[0] + '</text>';
       o += '<text x="' + (n.x + n.w / 2) + '" y="' + (cy + 17) + '" text-anchor="middle" font-size="12" fill="' + MUT + '">' + n.t[1] + '</text>';
       o += '<text x="' + (n.x + n.w / 2) + '" y="' + (cy + (n.h > 70 ? 42 : 35)) + '" text-anchor="middle" font-size="12" font-weight="600" fill="' + c[1] + '">' + label(st) + '</text>';
-      if (st === 's') o += shield(n.x + 16, n.y + 9);
+      if (st === 's') o += shield(n.x + 16, n.y + n.h - 26);
       if (st === 'r') o += '<path d="M' + (n.x + 10) + ',' + (n.y + 10) + ' l14,14 M' + (n.x + 24) + ',' + (n.y + 10) + ' l-14,14" stroke="' + RED + '" stroke-width="2.4"/>';
       return o;
     }
@@ -52,21 +52,26 @@
     function draw(i) {
       var s = STAGES[i], o = '<defs>' + ['r', 'g', 'n'].map(function (k) { var c = k === 'r' ? RED : k === 'g' ? GREEN : MUT; return '<marker id="cy3a-' + k + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="' + c + '"/></marker>'; }).join('') + '</defs>';
       var L = NODES.live, rx = L.x + L.w, my = L.y + L.h / 2;
-      // flows
-      if (s.flow === 'backup' || s.flow === 'in' || s.flow === 'hunt') {
-        o += line(rx, my - 20, NODES.nas.x - 4, NODES.nas.y + 32, MUT, '5 4', s.flow === 'backup');
-        o += line(rx, my, NODES.sync.x - 4, NODES.sync.y + 32, MUT, '5 4', s.flow === 'backup');
-        o += line(rx, my + 20, NODES.imm.x - 4, NODES.imm.y + 32, MUT, '5 4', s.flow === 'backup');
+      function path(d, c, dash, anim) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="2"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linejoin="round" marker-end="url(#cy3a-' + (c === RED ? 'r' : c === GREEN ? 'g' : 'n') + ')"' + (anim && !reduce ? ' class="cy3-flow"' : '') + '/>'; }
+      var cx = NODES.nas.x - 4, ny = NODES.nas.y + 32, sy = NODES.sync.y + 32, iy = NODES.imm.y + 32;
+      // flows: right-angle lines from the server's right face to each copy's left face (normal day only)
+      if (s.flow === 'backup') {
+        o += path('M' + rx + ',' + (my - 20) + ' H240 V' + ny + ' H' + cx, MUT, '5 4', true);
+        o += path('M' + rx + ',' + my + ' H260 V' + sy + ' H' + cx, MUT, '5 4', true);
+        o += path('M' + rx + ',' + (my + 20) + ' H280 V' + iy + ' H' + cx, MUT, '5 4', true);
+      }
+      if (s.flow !== 'restore') {
         o += '<line x1="' + (NODES.imm.x + NODES.imm.w) + '" y1="240" x2="' + (NODES.off.x - 4) + '" y2="240" stroke="#8794A1" stroke-width="1.6" stroke-dasharray="2 5"/>';
         o += '<text x="' + ((NODES.imm.x + NODES.imm.w + NODES.off.x) / 2) + '" y="256" text-anchor="middle" font-size="11.5" fill="' + MUT + '">plugged in weekly</text>';
       }
-      if (s.flow === 'enc') o += line(rx, my, NODES.sync.x - 4, NODES.sync.y + 32, RED, '5 4', true);
+      if (s.flow === 'enc') o += path('M' + rx + ',' + my + ' H260 V' + sy + ' H' + cx, RED, '5 4', true);
       if (s.flow === 'restore') {
-        o += line(NODES.imm.x - 4, NODES.imm.y + 32, rx + 4, my + 20, GREEN, '8 5', true);
-        o += '<path d="M' + NODES.off.x + ',' + (NODES.off.y + NODES.off.h) + ' C' + (NODES.off.x - 120) + ',310 ' + (L.x + 120) + ',310 ' + (L.x + L.w / 2) + ',' + (L.y + L.h + 4) + '" stroke="' + GREEN + '" stroke-width="2" stroke-dasharray="8 5" fill="none" marker-end="url(#cy3a-g)"' + (reduce ? '' : ' class="cy3-flow"') + '/>';
-        o += '<text x="420" y="274" text-anchor="middle" font-size="12" font-weight="600" fill="' + GREEN + '">restore from the copies that survived</text>';
+        // into the server's bottom face, running below it
+        o += path('M' + (NODES.imm.x) + ',' + (iy + 10) + ' H' + (L.x + 110) + ' V' + (L.y + L.h + 4), GREEN, '8 5', true);
+        o += path('M' + (NODES.off.x + 40) + ',' + (NODES.off.y + NODES.off.h) + ' V300 H' + (L.x + 60) + ' V' + (L.y + L.h + 4), GREEN, '8 5', true);
+        o += '<text x="420" y="292" text-anchor="middle" font-size="12" font-weight="600" fill="' + GREEN + '">restore from the copies that survived</text>';
       }
-      // attacker: top left, above the server; lines run in straight, right-angled paths around the boxes
+      // attacker: top left above the server; lines run at right angles and enter the left or top face of a box
       if (s.atk) {
         var ax = L.x + L.w / 2, ay = 34;
         o += '<g><circle cx="' + ax + '" cy="' + (ay - 12) + '" r="10" fill="' + RED + '"/><path d="M' + (ax - 16) + ',' + (ay + 16) + ' c0,-15 32,-15 32,0 z" fill="' + RED + '"/></g>';
@@ -76,18 +81,17 @@
           o += '<text x="' + (ax + 10) + '" y="' + (ay + 52) + '" font-size="12" font-weight="600" fill="' + RED + '">' + (s.atk === 1 ? 'logs in with a stolen password' : 'encrypts') + '</text>';
         }
         if (s.atk === 2) {
-          o += line(ax + 22, ay + 8, NODES.nas.x - 4, ay + 8, RED, '6 4', true);
-          o += '<text x="' + ((ax + 22 + NODES.nas.x) / 2) + '" y="' + (ay + 1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="' + RED + '">deletes</text>';
-          var rx2 = NODES.nas.x + NODES.nas.w + 46, iy = NODES.imm.y + 14;
-          o += '<path d="M' + (ax + 16) + ',' + (ay - 22) + ' H' + rx2 + ' V' + iy + ' H' + (NODES.imm.x + NODES.imm.w + 4) + '" fill="none" stroke="' + RED + '" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#cy3a-r)"' + (reduce ? '' : ' class="cy3-flow"') + '/>';
-          o += '<text x="' + (rx2 + 8) + '" y="' + (NODES.sync.y + 30) + '" font-size="12" font-weight="600" fill="' + RED + '">tries to delete:</text>';
-          o += '<text x="' + (rx2 + 8) + '" y="' + (NODES.sync.y + 46) + '" font-size="12" font-weight="600" fill="' + GREEN + '">refused, locked</text>';
+          o += path('M' + (ax + 22) + ',' + (ay + 6) + ' H' + cx, RED, '6 4', true);
+          o += '<text x="' + ((ax + 22 + cx) / 2) + '" y="' + (ay - 1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="' + RED + '">deletes</text>';
+          o += path('M' + (ax + 22) + ',' + (ay + 24) + ' H290 V' + iy + ' H' + cx, RED, '6 4', true);
+          o += '<text x="282" y="' + (NODES.sync.y + 26) + '" text-anchor="end" font-size="12" font-weight="600" fill="' + RED + '">tries to</text><text x="282" y="' + (NODES.sync.y + 41) + '" text-anchor="end" font-size="12" font-weight="600" fill="' + RED + '">delete</text>';
+          o += '<text x="' + (NODES.imm.x + NODES.imm.w + 10) + '" y="' + (NODES.imm.y + 20) + '" font-size="12" font-weight="600" fill="' + GREEN + '">refused, locked</text>';
         }
       }
       ['live', 'nas', 'sync', 'imm', 'off'].forEach(function (k) { o += node(k, s[k]); });
       if (s.live === 'r') o += '<rect x="' + (L.x + 30) + '" y="' + (L.y + L.h + 10) + '" width="110" height="26" rx="5" fill="' + RED + '"/><text x="' + (L.x + 85) + '" y="' + (L.y + L.h + 28) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Ransom note</text>';
       var saved = ['nas', 'sync', 'imm', 'off'].filter(function (k) { return s[k] !== 'r'; }).length;
-      o += '<text x="830" y="300" text-anchor="end" font-size="12.5" font-weight="600" fill="' + (saved < 4 && s.flow !== 'restore' ? RED : GREEN) + '">Backups usable: ' + saved + ' of 4</text>';
+      o += '<text x="830" y="24" text-anchor="end" font-size="12.5" font-weight="600" fill="' + (saved < 4 && s.flow !== 'restore' ? RED : GREEN) + '">Backups usable: ' + saved + ' of 4</text>';
       svg.innerHTML = o;
       cap.textContent = (i + 1) + '. ' + s.n + '. ' + s.cap;
       Array.prototype.forEach.call(chips.children, function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
@@ -115,7 +119,7 @@
   if (!$('c3-gb')) return;
   function hm(h) { return h < 1 ? Math.round(h * 60) + ' min' : h < 48 ? h.toFixed(h < 10 ? 1 : 0) + ' hours' : (h / 24).toFixed(1) + ' days'; }
   function gb(v) { return v >= 1000 ? (v / 1000).toFixed(v % 1000 ? 1 : 0) + ' TB' : v + ' GB'; }
-  function sp(v) { return v >= 1000 ? (v / 1000).toFixed(v % 1000 ? 1 : 0) + ' Gbps' : v + ' Mbps'; }
+  function sp(v) { return v >= 1000 ? (+(v / 1000).toFixed(2)) + ' Gbps' : v + ' Mbps'; }
   function calc() {
     var g = +$('c3-gb').value, m = +$('c3-mbps').value, l = +$('c3-local').value, e = +$('c3-eff').value / 100, r = +$('c3-rebuild').value, t = +$('c3-target').value;
     $('c3-gb-o').textContent = gb(g); $('c3-mbps-o').textContent = sp(m); $('c3-local-o').textContent = sp(l); $('c3-eff-o').textContent = Math.round(e * 100) + '%';

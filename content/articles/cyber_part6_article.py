@@ -60,14 +60,14 @@ def body():
     priv = [("Federal (PIPEDA): most provinces and territories, and federally regulated businesses",
              "Report to the Privacy Commissioner of Canada and notify affected people as soon as feasible when a breach creates a real risk of significant harm; keep a record of every breach for 24 months.", C.cite("opc")),
             ("Alberta (PIPA)", "Report to the Information and Privacy Commissioner of Alberta without unreasonable delay when there is a real risk of significant harm; the Commissioner can require you to notify the people affected.", C.cite("bdp") + C.cite("mcc26")),
-            ("British Columbia (PIPA)", "No mandatory breach notification for private organizations; the B.C. Commissioner encourages voluntary reporting and notifying people when there is a risk of significant harm.", C.cite("mcc26") + C.cite("bdp")),
+            ("British Columbia (PIPA)", "No mandatory breach notification for private organizations; the B.C. Commissioner encourages voluntary reporting and notifying people when there is a risk of significant harm. The federal law can still apply to a B.C. business, for example to personal information that crosses provincial or national borders; ask your lawyer.", C.cite("mcc26") + C.cite("bdp")),
             ("Quebec (private sector act, as amended by Law 25)", "Promptly notify the Commission d&rsquo;acc&egrave;s &agrave; l&rsquo;information and the people affected when a confidentiality incident presents a risk of serious injury; keep a register of all confidentiality incidents.", C.cite("bdp") + C.cite("mcc26"))]
     priv_rows = "".join(f'<tr><td>{a}</td><td>{b}{c}</td></tr>' for a, b, c in priv)
     return f"""{F.CSS}<link rel="stylesheet" href="../assets/css/cyber.css">
 <p>When ransomware locks the server or money goes to a fraudster, the first hours decide how bad it gets. People who have agreed in advance who decides, who to call and what not to touch recover faster and spend less. This part turns that into a plan that fits on one page, with a builder that prints your own. It is control 1 of the Cyber Centre&rsquo;s baseline controls, which asks for a written plan, named people and an up-to-date printed copy.{C.cite("base")}</p>
 
 <h2>Why one page</h2>
-<p>A Cyber Centre survey of small and medium organizations found that 87% had no written policy to manage or report cyber security incidents.{C.cite("irpsme")} A 40-page plan nobody has read does not help. One page that names people, phone numbers and the first decisions, printed and kept where people can find it, does. During an attack your files, contact lists and even email may be locked, so the plan has to work on paper.</p>
+<p>A Statistics Canada survey quoted by the Cyber Centre found that 87% of Canadian businesses had no written policy to manage or report cyber security incidents (data for 2017).{C.cite("irpsme")} A 40-page plan nobody has read does not help. One page that names people, phone numbers and the first decisions, printed and kept where people can find it, does. During an attack your files, contact lists and even email may be locked, so the plan has to work on paper.</p>
 
 <h2>What the plan needs</h2>
 <p>The Cyber Centre&rsquo;s guidance on incident response plans says to start by identifying the information and systems that matter most, to name the people who respond and their back-ups, to set out a communications plan with one central point of contact for staff to report problems, and to train people on the plan.{C.cite("irp")} For a small business that comes down to five things:</p>
@@ -83,7 +83,7 @@ def body():
 {fig(fig_steps(), 1, "The first hours of an incident. Steps 2 and 3 are the ones people get wrong under pressure: isolate without wiping, and call before trying fixes.")}
 <p>Three rules that save the most trouble:</p>
 <ul>
-<li><strong>Disconnect, do not destroy.</strong> Unplug the network cable or turn off Wi-Fi on affected machines, but do not wipe or rebuild them before the evidence is saved. It shows how the attacker got in, which you need to stop them coming back and may need for insurance and reporting.</li>
+<li><strong>Disconnect, do not destroy.</strong> Unplug the network cable or turn off Wi-Fi on affected machines, but leave them switched on and do not wipe or rebuild them before the evidence is saved. It shows how the attacker got in, which you need to stop them coming back and may need for insurance and reporting.</li>
 <li><strong>If you have cyber insurance, call the hotline early.</strong> Many policies expect you to use the insurer&rsquo;s response firms and lawyers, and may not pay for work arranged without them. Check your policy now, not during the incident (see Part&nbsp;7).</li>
 <li><strong>Assume email is watched.</strong> If an attacker may be in your systems, coordinate by phone or a separate channel, not by company email.</li>
 </ul>
@@ -115,6 +115,7 @@ def body():
 <p class="oee-hint">Type your own names and numbers. Nothing you type leaves this page or is saved; print the page and keep copies at the office and at home.</p>
 <div class="cy6-grid">{fields}</div>
 <div class="btn-row"><button type="button" class="btn" id="cy6-print">Print my one-page plan</button></div>
+<p class="oee-hint">Use this button to print the plan; your browser&rsquo;s own Print command prints the whole article.</p>
 </div>
 <div class="cy6-sheet" id="cy6-sheet" aria-hidden="true"></div>
 

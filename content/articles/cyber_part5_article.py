@@ -32,7 +32,7 @@ def fig_ladder():
     steps = [("Password only", "Stolen or guessed", "passwords work alone", "#B43E3E", "#F8E1E1"),
              ("Code by text", "Better; codes can be", "phished or SIM-swapped", ORANGE, "#FFF6EC"),
              ("Code from an app", "Good; a fake page can", "still ask for the code", "#B78A1E", "#FBF3DD"),
-             ("Push with number", "Good; stops approving", "prompts by mistake", BLUE, PALE),
+             ("Push with number", "Good; stops people", "approving by mistake", BLUE, PALE),
              ("Passkey or key", "Phishing-resistant:", "won\u2019t sign in to fakes", GREEND, GREENF)]
     w, gap, base = 162, 10, 230
     for i, (t, a, b, c, f) in enumerate(steps):
@@ -65,9 +65,9 @@ def body():
 <p>In Sophos&rsquo;s 2025 survey of organizations hit by ransomware, stolen credentials were the second most common way in, used in 23% of attacks, after unpatched weaknesses.{C.cite("sophos")} A Microsoft study of business accounts found that multi-factor authentication cut the risk of account compromise by more than 99%, and that authenticator apps did better than text-message codes.{C.cite("mfa")} No other single control removes so much risk for so little money.</p>
 
 <h2>Not all multi-factor is equal</h2>
-<p>Multi-factor authentication asks for something beyond the password: a code, a tap on a phone, a fingerprint or a security key. The Cyber Centre&rsquo;s guidance is that all forms improve security, but it strongly recommends phishing-resistant methods such as those based on the FIDO standard (passkeys and security keys).{C.cite("mfaguide")}</p>
+<p>Multi-factor authentication asks for something beyond the password: a code, a tap on a phone, a fingerprint or a security key. All forms improve security, and the Cyber Centre strongly recommends phishing-resistant methods based on the FIDO standard (passkeys and security keys).{C.cite("mfaguide")}</p>
 {fig(fig_ladder(), 1, "Sign-in methods from weaker to stronger. Any step up from a password alone is a large gain; passkeys and security keys also defeat fake sign-in pages.")}
-<p>Why phishing resistance matters: criminals now run fake sign-in pages that sit between the user and the real site, pass on the password and the code as the user types them, and steal the signed-in session. The Cyber Centre has published findings from more than 100 such &ldquo;adversary-in-the-middle&rdquo; campaigns it detected, and calls phishing-resistant MFA critical for cloud accounts.{C.cite("aitm")} The Government of Canada requires that at least one authenticator used for its own enterprise systems be phishing resistant.{C.cite("gcmfa")} A small business does not have to match that everywhere at once, but it is the direction to move in, starting with administrators and finance.</p>
+<p>Why phishing resistance matters: criminals now run fake sign-in pages that sit between the user and the real site, pass on the password and the code as the user types them, and steal the signed-in session. The Cyber Centre has published findings from more than 100 such &ldquo;adversary-in-the-middle&rdquo; campaigns it detected, and calls phishing-resistant MFA critical for cloud accounts.{C.cite("aitm")} For its own systems, the Government of Canada requires a phishing-resistant authenticator for highly privileged and high-profile users, and strongly recommends one for everyone else.{C.cite("gcmfa")} A small business does not have to match that everywhere at once, but it is the direction to move in, starting with administrators and finance.</p>
 
 <h2>Where to turn it on first</h2>
 <p>Start with the accounts that would hurt most if taken over, then work down the list. Use the checker to see your own coverage.</p>
@@ -89,7 +89,7 @@ def body():
 <li><strong>Use a business password manager</strong> so everyone can have a different, long password for every system, and share team logins without sticky notes. The Cyber Centre advises protecting the password manager itself with a strong password and multi-factor.{C.cite("pass")}</li>
 <li><strong>Prefer passphrases</strong>, several random words, for the few passwords people must remember, such as the computer login and the password manager.</li>
 <li><strong>Change passwords when there is reason to</strong>, such as a suspected compromise or a leaver who knew a shared password, rather than on a fixed schedule. The baseline controls take the same approach.{C.cite("base")}</li>
-<li><strong>Multi-factor changes the arithmetic.</strong> The Cyber Centre notes that with multi-factor in place, a shorter password can be acceptable, because the extra factor adds the protection.{C.cite("pass")}</li>
+<li><strong>Multi-factor changes the arithmetic.</strong> The Cyber Centre notes that with multi-factor in place, a shorter password can be acceptable, because the extra factor adds the protection.{C.cite("pass")} That is still no excuse for reusing passwords, and the password manager and computer logins should stay long.</li>
 </ul>
 
 <h2>Administrator rights: few people, separate accounts</h2>

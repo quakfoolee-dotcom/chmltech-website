@@ -46,8 +46,8 @@ def swim(standalone=False):
             s += txt(10 + (X0 - 20) / 2, y + LH / 2 + 5 - (len(words) - 1) * 8 + j * 16, wd, "middle", "#fff", 12.5, True)
     cy = lambda lane: 14 + lane * LH + LH / 2
     nodes = {1: (0, col(0), ["1. Email asks to", "change bank details"]), 2: (1, col(1), ["2. Freeze: no change,", "no payment; log it"]),
-             4: (2, col(3), ["4. Supplier confirms", "the change on a", "number on file"]), 5: (3, col(4), ["5. Checks the call note;", "approves the change"]),
-             6: (1, col(5), ["6. Change made; next", "payment confirmed"]), 7: (1, col(3), ["Not confirmed: stop,", "report as fraud"])}
+             4: (2, col(3), ["4. Supplier states", "the account details", "themselves"]), 5: (3, col(4), ["5. Checks the call note;", "approves the change"]),
+             6: (1, col(5), ["6. Change made; next", "payment confirmed"]), 7: (0, col(3), ["Stop: report the", "email as fraud"])}
     DX, DY = 64, 36
     for k, (lane, x, lines) in nodes.items():
         c = ORANGE if k == 7 else LANE_C[lane][0]
@@ -60,12 +60,12 @@ def swim(standalone=False):
     left = lambda k: nodes[k][1] - 2
     s += elbow(right(1), cy(0), left(2), cy(1))                                    # 1 -> 2
     s += f'<line x1="{right(2)}" y1="{cy(1)}" x2="{mx - DX - 2}" y2="{cy(1)}" stroke="{NAVY}" stroke-width="1.6" marker-end="url(#ah)"/>'   # 2 -> 3
-    # Yes: from the bottom vertex down to the supplier lane, then right into step 4's left face
-    s += f'<path d="M{mx},{my + DY} V{cy(2)} H{left(4)}" fill="none" stroke="{GREEND}" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah)"/>'
-    s += txt(mx + 6, my + DY + 16, "Confirmed", "start", GREEND, 11, True)
-    # No: straight right from the right vertex into the fraud box
-    s += f'<line x1="{mx + DX}" y1="{cy(1)}" x2="{left(7)}" y2="{cy(1)}" stroke="{ORANGE}" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ah)"/>'
-    s += txt(mx + DX + 6, cy(1) - 8, "No", "start", ORANGE, 11, True)
+    # Confirmed: from the right vertex, a right-angle connector into step 4's left face (supplier lane)
+    s += elbow(mx + DX, cy(1), left(4), cy(2), GREEND)
+    s += txt(mx + DX + 6, cy(1) - 8, "Confirmed", "start", GREEND, 11, True)
+    # Not confirmed: up from the top vertex to the email lane, then right into the fraud box's left face
+    s += f'<path d="M{mx},{my - DY} V{cy(0)} H{left(7)}" fill="none" stroke="{ORANGE}" stroke-width="1.6" stroke-dasharray="5 3" stroke-linejoin="round" marker-end="url(#ah)"/>'
+    s += txt(mx + 6, cy(0) - 8, "Not confirmed", "start", ORANGE, 11, True)
     s += elbow(right(4), cy(2), left(5), cy(3))                                    # 4 -> 5
     s += elbow(right(5), cy(3), left(6), cy(1))                                    # 5 -> 6
     s += txt(W - 14, LH * 4 + 42, "Never use a phone number, link or contact from the email itself", "end", MUTED, 12)
@@ -156,7 +156,7 @@ def body():
 <tr><td class="nw">Vendor master change log</td><td>Every change to a supplier&rsquo;s bank details is logged with the call note and both names, and reviewed monthly.</td></tr>
 <tr><td class="nw">Bank fraud services</td><td>Ask your bank what payee verification, payment alerts or payment approval services it offers for business accounts.</td></tr>
 <tr><td class="nw">Multi-factor authentication</td><td>On every mailbox, so a stolen password does not hand over your email. See Part&nbsp;5.</td></tr>
-<tr><td class="nw">DMARC on your domain</td><td>Stops criminals sending email that pretends to come from your own domain; part of the Cyber Centre&rsquo;s baseline perimeter controls.{C.cite("base")}</td></tr>
+<tr><td class="nw">DMARC on your domain</td><td>Once set to quarantine or reject, stops criminals sending email that pretends to come from your exact domain; part of the Cyber Centre&rsquo;s baseline perimeter controls.{C.cite("base")} It does not stop look-alike domains such as the one in the example below, which is why the call-back rule still matters.</td></tr>
 <tr><td class="nw">External email tag</td><td>Mark messages from outside the company, so a fake &ldquo;owner&rdquo; email stands out.</td></tr>
 <tr><td class="nw">Block automatic forwarding</td><td>Stop mailboxes forwarding mail to outside addresses, and alert on new inbox rules, the usual sign of a taken-over mailbox.</td></tr>
 </table>
@@ -173,7 +173,7 @@ def body():
 <h2>If money has already gone: the first hour</h2>
 <ol>
 <li><strong>Call your bank&rsquo;s fraud line immediately</strong> and ask them to recall or freeze the transfer. Speed matters most.</li>
-<li><strong>Report it</strong> to your local police and the Canadian Anti-Fraud Centre. The CAFC says reporting quickly may improve the chance of recovering funds; in May 2026 it helped a Canadian bank recover about $3.5 million from a payment redirection fraud against a Quebec business.{C.cite("cafcrec")}</li>
+<li><strong>Report it</strong> to your local police and the Canadian Anti-Fraud Centre. The CAFC says reporting quickly may improve the chance of recovering funds; in May 2026 it worked with a Canadian financial institution to help recover about $3.5 million from a payment redirection fraud against a Quebec business.{C.cite("cafcrec")}</li>
 <li><strong>Keep the evidence.</strong> Do not delete the emails; save them with their full headers, and the invoices and bank records.</li>
 <li><strong>Check your own mailboxes.</strong> Reset the password, sign out all sessions, check for forwarding and inbox rules, and confirm multi-factor is on. If a mailbox was taken over, report it to the Cyber Centre as well; the RCMP points businesses to the Cyber Centre when a technical compromise may have occurred.{C.cite("rcmpbec")}</li>
 <li><strong>Warn the real supplier and your customers</strong> if your mailbox may have been used to send requests.</li>

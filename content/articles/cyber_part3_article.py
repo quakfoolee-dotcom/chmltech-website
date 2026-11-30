@@ -125,7 +125,7 @@ def body():
 <h2>What happens to each copy in an attack</h2>
 <p>Figure 2 replays a typical attack on a small business with four copies of its data: a network drive in the office, files synced to the cloud, an immutable cloud backup and a drive that is plugged in once a week and then disconnected.</p>
 {anim}
-<p>The lesson of the replay: a network drive and a synced folder are convenient copies, but they are not protection against ransomware. Sync in particular copies the damage: when the files on the server are encrypted, the encrypted versions are synced to the cloud. Only the copies the attacker cannot reach or cannot change survive.</p>
+<p>The lesson of the replay: a network drive and a synced folder are convenient copies, but they are not protection against ransomware. Sync in particular copies the damage: when the files on the server are encrypted, the encrypted versions are synced to the cloud. Some sync services keep earlier versions for a while, but restoring thousands of files that way is slow, and an attacker with your admin password can delete them too. Only the copies the attacker cannot reach or cannot change survive.</p>
 
 <h2>Offline, immutable and air-gapped</h2>
 <p class="oee-cap">Table 2. Three ways to keep a copy out of an attacker&rsquo;s reach</p>
@@ -152,7 +152,7 @@ def body():
 <tr><th>System</th><th>Most work it can lose</th><th>Back within</th></tr>
 {rto_rows}
 </table>
-<p>Now check whether the backup can meet those targets. Say the fabricator has about {EX['gb']:,} GB to restore, an office internet connection of {EX['mbps']} Mbps and a local network of {EX['local']:,} Mbps, and needs about {EX['rebuild']} hours to rebuild and check the systems. At {EX['eff']}% of the rated speed, restoring everything from the cloud takes about {hm(H_CLOUD)}. From a local copy it takes about {hm(H_LOCAL)}. The target for the ERP was 24 hours: the local copy meets it, the cloud alone does not.</p>
+<p>Now check whether the backup can meet those targets. Say the fabricator has about {EX['gb']:,} GB to restore, an office internet connection of {EX['mbps']} Mbps and a local network of {EX['local']:,} Mbps, and needs about {EX['rebuild']} hours to rebuild and check the systems. At {EX['eff']}% of the rated speed, restoring everything from the cloud takes about {hm(H_CLOUD)}. From a local copy it takes about {hm(H_LOCAL)}. Table 4 sets 24 hours for the ERP. Restoring everything from the local copy would fit inside that; restoring from the cloud alone would not.</p>
 {calc}
 <p>If the cloud-only figure is longer than you can afford to be down, you need a local copy (an immutable backup appliance, for example), a faster connection for the restore, or a provider who can ship your data on a drive. Restore the most important systems first; the archive of old projects can wait.</p>
 

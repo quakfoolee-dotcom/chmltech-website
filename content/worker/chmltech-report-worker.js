@@ -1,7 +1,7 @@
 /**
  * chmltech-report — Cloudflare Worker (V28)
  * Receives Digital Assessment, Funding Match and Cyber Readiness reports (PDF + text; report_kind=funding for Funding Match,
- * report_kind=cyber for the Cyber Readiness Assessment, added in V28)
+ * report_kind=cyber for the Cyber Readiness Assessment, added in V28; V28 also checks the Turnstile hostname)
  * from www.chmltech.com and emails them via Resend:
  *   1) to the visitor (PDF attached), reply-to info@chmltech.com
  *   2) a copy to Chmltech (full text report + PDF), reply-to the visitor
@@ -68,6 +68,9 @@ export default {
       body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(token), remoteip: request.headers.get('CF-Connecting-IP') || '' }),
     }).then(r => r.json()).catch(() => ({ success: false }));
     if (!tv.success) return json({ ok: false, error: 'verification failed' }, 403, ch);
+    // V28: the Turnstile token must have been issued on one of our own pages
+    const hosts = cfg(env, 'ALLOWED_ORIGINS').split(',').map(o => o.trim().replace(/^https?:\/\//, ''));
+    if (tv.hostname && !hosts.includes(tv.hostname)) return json({ ok: false, error: 'verification failed' }, 403, ch);
 
     // fields
     const name = clean(fd.get('name'), 120), email = clean(fd.get('email'), 254), company = clean(fd.get('company'), 160);

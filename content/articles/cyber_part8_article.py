@@ -19,11 +19,11 @@ JS = '<script src="../assets/js/cyber8.js" defer></script>'
 L1 = [("03.01.01", "Account management", "Create, change and remove accounts in a controlled way; remove leavers", "12", 5),
       ("03.01.02", "Access enforcement", "People can reach only what their role needs", "12", 5),
       ("03.01.20", "Use of external systems", "Rules for personal devices and outside systems that handle the information", "8, 10", 5),
-      ("03.01.22", "Publicly accessible content", "Check that nothing sensitive is posted on the website or social media", "11", 8),
+      ("03.01.22", "Publicly accessible content", "Check that nothing sensitive is posted on the website or social media", "11 (partly)", 8),
       ("03.05.01", "User identification and authentication", "Everyone signs in with their own account", "5, 12", 5),
-      ("03.05.02", "Device identification and authentication", "Only known, managed devices connect", "4, 8", 5),
-      ("03.05.03", "Multi-factor authentication", "A second factor beyond the password", "5", 5),
-      ("03.08.03", "Media sanitization", "Wipe or destroy drives and devices before disposal", "13", 3),
+      ("03.05.02", "Device identification and authentication", "Only known, managed devices connect", "4, 8 (partly)", 5),
+      ("03.05.03", "Multifactor authentication", "A second factor beyond the password", "5", 5),
+      ("03.08.03", "Media sanitization", "Wipe or destroy drives and devices before disposal", "13 (partly)", 3),
       ("03.10.01", "Physical access authorizations", "A list of who may enter areas with the systems", "&ndash;", 8),
       ("03.10.07", "Physical access control", "Locks and visitor control for those areas", "&ndash;", 8),
       ("03.13.01", "Boundary protection", "Firewall at the internet edge; control what goes in and out", "9", 2),
@@ -59,19 +59,19 @@ def body():
 <p>CyberSecure Canada is the national certification program designed for small and medium-sized organizations. It is voluntary.{C.cite("isedinfo")} Two things have changed since it launched in 2019, and many guides are out of date:</p>
 <ul>
 <li><strong>The program authority.</strong> Since March 31, 2023, Innovation, Science and Economic Development Canada is no longer the program authority; information on the program is now on the Standards Council of Canada&rsquo;s site.{C.cite("ised")}</li>
-<li><strong>The standard.</strong> Certification is now against CAN/DGSI 104, <em>Baseline Cyber Security Controls for Small and Medium Organizations</em>, a National Standard of Canada maintained by the Digital Governance Standards Institute, which lists its latest revision in July 2026.{C.cite("dgsi")} It builds on the Cyber Centre&rsquo;s baseline controls described in {C.series_link(2)}, with criteria in areas such as governance, risk management, access control, patching, incident response and secure configuration.{C.cite("lexpert")}</li>
+<li><strong>The standard.</strong> Certification is now against CAN/DGSI 104, <em>Baseline Cyber Security Controls for Small and Medium Organizations</em>, a National Standard of Canada maintained by the Digital Governance Standards Institute, first published in 2021 (as CAN/CIOSC 104), reaffirmed in 2024 and revised in 2026.{C.cite("dgsi")} It builds on the Cyber Centre&rsquo;s baseline controls described in {C.series_link(2)}, with criteria in areas such as governance, risk management, access control, patching, incident response and secure configuration.{C.cite("lexpert")}</li>
 </ul>
-<p>An accredited certification body checks that you have put the controls in place.{C.cite("isedinfo")} When the program launched, certification was granted for two years.{C.cite("blg19")} Ask a certification body for the current terms, scope and price before you start. CyberSecure Canada is the most direct answer for a small business whose customers want proof of good basic security without the cost of ISO 27001.</p>
+<p>An accredited certification body checks that you have put the controls in place.{C.cite("isedinfo")} When the program launched, certification was granted for two years.{C.cite("blg19")}{C.cite("isedinfo")} Ask a certification body for the current terms, scope and price before you start. For a small business whose customers want independent proof of good basic security, CyberSecure Canada is usually a lighter undertaking than ISO 27001.</p>
 
 <h2>The Canadian Program for Cyber Security Certification (CPCSC)</h2>
-<p>The CPCSC is the mandatory certification for suppliers on Government of Canada defence contracts that require it, managed by Public Services and Procurement Canada. It has three levels: Level 1 is an annual self-assessment of 13 controls; Level 2 is an external assessment by an accredited certification body covering 98 controls, with an annual affirmation; Level 3 is an assessment by National Defence covering more than 130 controls. Level 1 became available in April 2026; Levels 2 and 3 are still being developed.{C.cite("cpcscov")} Level 1 requirements began appearing in select defence contracts in summer 2026.{C.cite("cpcsc1")}</p>
-<p>A few practical points from the government&rsquo;s guidance: the Level 1 self-assessment is required at contract award, not during bidding; you can complete it with the government&rsquo;s online tool or attest without it; and suppliers certified under the U.S. Cybersecurity Maturity Model Certification (CMMC) can send proof for verification.{C.cite("cpcscl1")} The controls come from the Cyber Centre&rsquo;s standard ITSP.10.171 for protecting specified information outside government systems.{C.cite("itsp171")}</p>
+<p>The CPCSC is the mandatory certification for suppliers on Government of Canada defence contracts that require it, managed by Public Services and Procurement Canada. It has three levels: Level 1 is an annual self-assessment of 13 controls; Level 2 is an external assessment by an accredited certification body covering 98 controls, with an annual affirmation; Level 3 is an assessment by National Defence covering more than 130 controls. Level 1 became available in April 2026; Levels 2 and 3 are still being developed.{C.cite("cpcscov")} Level 1 is to be required in select defence contracts from summer 2026, and Level 2 will require an external assessment every three years.{C.cite("cpcscnews")}</p>
+<p>A few practical points from the government&rsquo;s guidance: the Level 1 self-assessment is required at contract award, not during bidding; you can complete it with the government&rsquo;s online tool or attest without it; and the government may accept a valid U.S. Cybersecurity Maturity Model Certification (CMMC) case by case, once it confirms the assessment covers the required scope.{C.cite("cpcscl1")} The guidance also asks you to record the self-assessment and its expiry date in your CanadaBuys supplier profile, so complete it before bidding on a contract that requires it. The controls come from the Cyber Centre&rsquo;s standard ITSP.10.171 for protecting specified information outside government systems.{C.cite("itsp171")}</p>
 <p class="oee-cap">Table 1. The 13 CPCSC Level 1 controls in plain words</p>
 <table>
 <tr><th>ID</th><th>Control</th><th>What it means for a small supplier</th><th>Baseline control</th></tr>
 {l1_rows}
 </table>
-<p>Source: control IDs and names from Public Services and Procurement Canada;{C.cite("cpcscov")} plain-word summaries and the mapping to the Cyber Centre baseline controls are ours. Two Level 1 controls, physical access authorizations and physical access control, have no equivalent in the baseline controls: lock the office and any server or network cupboard, keep a list of who has keys or codes, and sign visitors in.</p>
+<p>Source: control IDs and names from Public Services and Procurement Canada;{C.cite("cpcscov")} plain-word summaries and the mapping to the Cyber Centre baseline controls are ours; &ldquo;partly&rdquo; means the baseline control covers only some of the CPCSC requirement. Two Level 1 controls, physical access authorizations and physical access control, have no equivalent in the baseline controls: lock the office and any server or network cupboard, keep a list of who has keys or codes, and sign visitors in.</p>
 <p>A business that has the baseline controls in place has most of CPCSC Level 1 covered. The Digital Governance Council has published a guide relating CAN/DGSI 104 to CPCSC Level 1 for exactly this reason.{C.cite("dgcguide")}</p>
 
 <h2>Other frameworks customers mention</h2>
@@ -89,7 +89,7 @@ def body():
 <li><strong>Keep a master answer sheet</strong> mapped to the baseline controls, with the date each answer was checked and who checked it.</li>
 <li><strong>Answer truthfully and precisely.</strong> &ldquo;Multi-factor is enforced for all users of Microsoft 365, checked monthly&rdquo; is better than &ldquo;yes&rdquo;. If something is in progress, give the date it will be done.</li>
 <li><strong>Do not overclaim.</strong> The answers can become contract terms, and a false answer is a bigger problem than a gap with a plan.</li>
-<li><strong>Use a certificate where it fits.</strong> Many customers accept CyberSecure Canada or another certificate in place of all or part of the questionnaire.</li>
+<li><strong>Use a certificate where it fits.</strong> Some customers accept CyberSecure Canada or another certificate in place of part of the questionnaire; ask.</li>
 </ol>
 <p>The <a href="{C.ASSESS}">Cyber Readiness Assessment</a> scores you against the Cyber Centre&rsquo;s baseline controls and shows your readiness for the 13 CPCSC Level 1 controls, which makes a good first draft of the evidence pack.</p>
 

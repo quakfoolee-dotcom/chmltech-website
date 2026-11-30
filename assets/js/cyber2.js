@@ -24,7 +24,9 @@
     if (!n) return;
     var sc = Math.round(pts / (2 * n) * 100);
     $('cy2-score').textContent = sc + '%';
-    $('cy2-scoren').textContent = n < rows.length ? 'Based on ' + n + ' of ' + rows.length + ' answered' :
+    var key = rows.filter(function (r) { var c = r.querySelector('input:checked'); return c && c.value === '0' && ['5', '2', '7'].indexOf(r.dataset.c) >= 0; })
+      .map(function (r) { return { 5: 'multi-factor', 2: 'updates', 7: 'backups' }[r.dataset.c]; });
+    $('cy2-scoren').textContent = key.length ? 'Exposed: ' + key.join(', ') + ' missing' : n < rows.length ? 'Based on ' + n + ' of ' + rows.length + ' answered' :
       sc >= 85 ? 'Strong baseline. Keep testing it.' : sc >= 60 ? 'A good start with clear gaps' : sc >= 35 ? 'Exposed in several areas' : 'Highly exposed';
     $('cy2-yes').textContent = y; $('cy2-part').textContent = p; $('cy2-no').textContent = no;
     todo.sort(function (a, b) { return a.v - b.v || a.p - b.p; });

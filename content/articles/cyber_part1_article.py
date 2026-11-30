@@ -96,7 +96,7 @@ def fig_cost():
         s += f'<rect x="{cx}" y="{cy - 11}" width="14" height="14" rx="2" fill="{c}"/>' + txt(cx + 22, cy, f"{n}: {m(round(v, -2))}", "start", NAVY, 12.5)
     return svg(f"A stacked bar of the example's incident cost, {m(round(TOTAL, -2))} in total: " +
                "; ".join(f"{n.lower()} {m(round(v, -2))}" for n, v in B) +
-               ". Wages paid while work is stopped and customers lost afterwards are the largest parts.", 860, 170, s, 620)
+               ". Wages paid while work is stopped are the largest part, followed by incident response and rebuild, then customers lost afterwards.", 860, 170, s, 620)
 
 
 def body():
@@ -131,7 +131,7 @@ def body():
 <p class="oee-hint" id="c1-read" aria-live="polite"></p>
 </div>"""
     return f"""{F.CSS}<link rel="stylesheet" href="../assets/css/cyber.css">
-<p>Most owners of small businesses think of cyber attacks as something that happens to banks, hospitals and big retailers. The numbers say otherwise. About one Canadian business in six is hit by a cyber security incident each year, and small firms are now almost as likely to be affected as large ones. The difference is that a large company has a security team and a budget to recover. A 30-person manufacturer or distributor usually has neither.</p>
+<p>Most owners of small businesses think of cyber attacks as something that happens to banks, hospitals and big retailers. The numbers say otherwise. About one Canadian business in six is hit by a cyber security incident in a year, and the gap between small and large firms has been narrowing. The difference is that a large company has a security team and a budget to recover. A 30-person manufacturer or distributor usually has neither.</p>
 <p>This is the first part of an eight-part series for owners and operations managers of small and mid-sized businesses. It does not assume an IT background. This part explains who is attacking small businesses and why, how a typical attack unfolds, and what one bad week would cost your business, with a calculator for your own figures. The later parts cover the controls that stop most attacks, backups that survive ransomware, payment fraud, access, incident response, insurance and certification.</p>
 
 <h2>The threat in numbers</h2>
@@ -153,9 +153,9 @@ def body():
 <p>Source: Statistics Canada, Canadian Survey of Cyber Security and Cybercrime, released October 2026.{C.cite("sc25")}</p>
 <p>Three other sources fill in the picture:</p>
 <ul>
-<li><strong>Ransomware is growing in Canada.</strong> The Canadian Centre for Cyber Security (the Cyber Centre) counts ransomware incidents rising by an average of 26% a year from 2021 to 2024, and expects the trend to continue. Total recovery costs reported by Canadian businesses doubled to about CA$1.2 billion in 2023. Only about 22% of businesses gave formal cyber security training to staff outside IT.{C.cite("rto")}</li>
+<li><strong>Ransomware is growing in Canada.</strong> The Canadian Centre for Cyber Security (the Cyber Centre) counts ransomware incidents rising by an average of 26% a year from 2021 to 2024, and expects the trend to continue. Total recovery costs reported by Canadian businesses doubled to about CA$1.2 billion in 2023. In 2023 only about 22% of businesses gave formal cyber security training to staff outside IT.{C.cite("rto")}</li>
 <li><strong>When small businesses are breached, ransomware is usually involved.</strong> Verizon&rsquo;s 2025 Data Breach Investigations Report found ransomware in 88% of breaches at small and medium-sized businesses, against 39% at larger organizations.{C.cite("dbir25")}</li>
-<li><strong>Most attacks start with a known weakness.</strong> In Sophos&rsquo;s 2025 survey of organizations hit by ransomware, the most common way in was an unpatched software weakness (32% of attacks), followed by stolen passwords (23%) and malicious or phishing emails.{C.cite("sophos")}</li>
+<li><strong>The most common way in is a known weakness.</strong> In Sophos&rsquo;s 2025 survey of organizations hit by ransomware, the most common way in was an unpatched software weakness (32% of attacks), followed by stolen passwords (23%) and malicious or phishing emails.{C.cite("sophos")}</li>
 </ul>
 <p>The survey figures are what businesses report. The Cyber Centre judges that the real numbers of incidents and payments are almost certainly higher.{C.cite("rto")}</p>
 
@@ -198,13 +198,13 @@ def body():
 {rows}
 <tr><td class="nw"><strong>Total</strong></td><td></td><td class="num"><strong>{m(round(TOTAL, -2))}</strong></td></tr>
 </table>
-{fig(fig_cost(), 2, "Where the money goes in the example. Most of the cost is not the IT bill: it is paying people who cannot work and losing customers afterwards.")}
+{fig(fig_cost(), 2, "Where the money goes in the example. Most of the cost is not the IT bill: the largest part is paying people who cannot work.")}
 <p>Four things stand out:</p>
 <ul>
-<li><strong>The IT bill is less than a third of the total.</strong> The larger costs are wages paid while people cannot work and customers who quietly move to a competitor afterwards.</li>
+<li><strong>The IT bill is about a quarter of the total.</strong> Wages paid while people cannot work are the largest single cost, and customers who quietly move to a competitor afterwards cost almost as much as the IT bill.</li>
 <li><strong>Every day counts.</strong> In this example each disrupted day costs about {m(round(PERDAY, -2))}. Anything that shortens recovery, such as a tested backup and a written response plan, pays back quickly.</li>
 <li><strong>Some costs are not in the table.</strong> Late-delivery penalties, a higher insurance premium at renewal, staff overtime to catch up and management time all add to it.</li>
-<li><strong>The ransom is not a shortcut.</strong> Paying does not guarantee you get your data back, the attacker may come back for more, and your data may still be published.{C.cite("rto")} In 2025, 84% of affected Canadian businesses did not pay a ransom.{C.cite("sc25")}</li>
+<li><strong>The ransom is not a shortcut.</strong> Paying does not guarantee you get your data back, the attacker may come back for more, and your data may still be published.{C.cite("rto")}</li>
 </ul>
 {calc}
 <p>For context, Canadian businesses spent an average of about $54,800 on cyber security prevention in 2025, with staff time and security software the largest items.{C.cite("sc25")} That average includes large companies; a small business can cover the basics for much less, as {C.series_link(2)} shows.</p>
@@ -213,7 +213,7 @@ def body():
 <p class="oee-cap">Table 3. Common beliefs and what is actually true</p>
 <table>
 <tr><th>Belief</th><th>What is actually true</th></tr>
-<tr><td>&ldquo;We are too small to be a target.&rdquo;</td><td>Most attacks are automated and opportunistic. Small businesses are affected almost as often as large ones.</td></tr>
+<tr><td>&ldquo;We are too small to be a target.&rdquo;</td><td>Most attacks are automated and opportunistic. In 2025, 15% of small Canadian businesses were affected, against 25% of large ones, and the gap has been narrowing.</td></tr>
 <tr><td>&ldquo;Our IT person or provider handles it.&rdquo;</td><td>Many providers fix problems but are not contracted to monitor for attacks or test restores. Ask what is in your agreement.</td></tr>
 <tr><td>&ldquo;We have antivirus.&rdquo;</td><td>Antivirus does not stop a stolen password, a fake invoice or an attacker using normal admin tools.</td></tr>
 <tr><td>&ldquo;Everything is in the cloud, so it is backed up.&rdquo;</td><td>Cloud services keep running, but deleted or encrypted files can be lost. Most providers expect you to keep your own backup. See {C.series_link(3)}.</td></tr>
