@@ -16,8 +16,10 @@
 
   /* ---------- areas ---------- */
   var AREAS = [
+    { k: 'gov', n: 'Leadership and planning', w: 8, ctl: 'organizational controls' },
     { k: 'acc', n: 'Accounts and access', w: 20, ctl: '5, 12' },
-    { k: 'dev', n: 'Devices and updates', w: 15, ctl: '2, 3, 4, 8' },
+    { k: 'dev', n: 'Updates and malware protection', w: 15, ctl: '2, 3' },
+    { k: 'net', n: 'Network, devices and media', w: 10, ctl: '4, 8, 9, 13' },
     { k: 'bak', n: 'Backups and recovery', w: 20, ctl: '7' },
     { k: 'pay', n: 'Email and payment fraud', w: 12, ctl: '6, 9' },
     { k: 'ppl', n: 'People and training', w: 8, ctl: '6' },
@@ -40,83 +42,105 @@
     ot: { q: 'Do you run production equipment controlled by PLCs, SCADA or robots on a network?', o: [['y', 'Yes'], ['n', 'No'], ['u', 'Not sure']], cols: 3 },
     cust: { q: 'Do customers ask you about your cyber security?', o: [['def', 'Yes, we supply or want to supply defence or government'], ['often', 'Yes, larger customers send questionnaires'], ['some', 'Occasionally'], ['no', 'No']], cols: 1 },
 
-    a1: { a: 'acc', w: 3, q: 'Is multi-factor authentication on for everyone’s email?', hint: 'A code from an app or a security key, as well as the password.', o: [['all', 'Yes, every account, including mine', 3], ['most', 'Most accounts', 2], ['some', 'Only some, or only admins', 1], ['no', 'No', 0], NS],
+    o1: { a: 'gov', w: 2, bc: ['OC'], q: 'Is one named person in leadership responsible for cyber security, with a yearly budget for it?', o: [['both', 'Yes, a named person and a budget', 3], ['name', 'A named person, but no set budget', 2], ['inf', 'Informally; whoever has time', 1], ['no', 'No', 0], NS],
+      act: { t: 'Name a leader for cyber security and set a yearly budget', y: 'The Cyber Centre\u2019s baseline starts here: someone in leadership owns the risk and the spending is known.', h: 'Name one person in leadership, record yearly IT and security spending, and review progress against this assessment twice a year.', e: 'Low', c: '$', l: [P2, 'Baseline controls'] } },
+    o2: { a: 'gov', w: 2, bc: ['OC', 10], q: 'Do you keep an up-to-date list of the computers, devices, cloud services and data you rely on?', o: [['yes', 'Yes, kept up to date', 3], ['part', 'Partly, or out of date', 1], ['no', 'No', 0], NS],
+      act: { t: 'Keep a list of your systems, devices and data', y: 'You cannot protect, update or back up what nobody knows about.', h: 'List every computer, phone, server, network device and cloud service, who owns it, what data it holds and how important it is; review it every quarter.', e: 'Low', c: '$', l: [P2, 'Baseline controls'] } },
+    o3: { a: 'gov', w: 2, bc: ['OC'], q: 'In the last year, have you worked out which systems and information matter most and what could go wrong?', hint: 'A simple risk assessment: what would hurt most if it were stolen, changed or unavailable.', o: [['yes', 'Yes, written down', 3], ['inf', 'Roughly, not written down', 1], ['no', 'No', 0], NS],
+      act: { t: 'Do a simple cyber risk assessment', y: 'Knowing what matters most tells you what to protect and restore first.', h: 'For each important system or data set, note the harm if it were stolen, changed or unavailable, and who would be affected; use it to set restore order and priorities.', e: 'Low', c: '$', l: [P3, 'How much can you lose'] } },
+    a1: { a: 'acc', w: 3, bc: [5], cp: ['03.05.03'], q: 'Is multi-factor authentication on for everyone’s email?', hint: 'A code from an app or a security key, as well as the password.', o: [['all', 'Yes, every account, including mine', 3], ['most', 'Most accounts', 2], ['some', 'Only some, or only admins', 1], ['no', 'No', 0], NS],
       act: { t: 'Turn on multi-factor authentication for every email account', y: 'Stolen passwords are one of the commonest ways in; multi-factor stops almost all of them.', h: 'Enable it in the Microsoft 365 or Google admin page, enrol every account including shared mailboxes, and block older sign-in methods that skip it.', e: 'Low', c: '$', l: [P2, 'Baseline controls'] } },
-    a2: { a: 'acc', w: 3, q: 'Is multi-factor on for remote access, banking and administrator accounts?', o: [['all', 'Yes, all of them', 3], ['some', 'Some of them', 1], ['no', 'No', 0], ['na', 'We have no remote access or admin accounts', null], NS],
+    a2: { a: 'acc', w: 3, bc: [5, 9], cp: ['03.05.03'], q: 'Is multi-factor on for remote access, banking and administrator accounts?', o: [['all', 'Yes, all of them', 3], ['some', 'Some of them', 1], ['no', 'No', 0], ['na', 'We have no remote access or admin accounts', null], NS],
       act: { t: 'Add multi-factor to remote access, banking and admin accounts', y: 'These are the accounts attackers want most; one stolen admin password can hand over the whole network.', h: 'List every way in from outside (VPN, remote desktop, remote support tools) and every admin login, and require multi-factor on each. Turn off remote desktop that faces the internet.', e: 'Low', c: '$', l: [P1, 'How attacks unfold'] } },
-    a3: { a: 'acc', w: 2, q: 'Who has administrator rights?', o: [['sep', 'Two or three named people, using separate admin accounts', 3], ['few', 'A few people, on their everyday accounts', 1], ['many', 'Most staff can install software or change settings', 0], NS],
+    a3: { a: 'acc', w: 2, bc: [12], cp: ['03.01.02'], q: 'Who has administrator rights?', o: [['sep', 'Two or three named people, using separate admin accounts', 3], ['few', 'A few people, on their everyday accounts', 1], ['many', 'Most staff can install software or change settings', 0], NS],
       act: { t: 'Separate admin accounts and remove admin rights from everyday use', y: 'If everyday accounts are admins, one phishing click gives the attacker control.', h: 'Give two or three named people a separate admin account used only for admin work, and remove local admin rights from staff computers.', e: 'Medium', c: '$', l: [P2, 'Baseline controls'] } },
-    a4: { a: 'acc', w: 2, q: 'When someone leaves, how quickly is their access removed?', o: [['day', 'The same day, everywhere', 3], ['week', 'Within a week', 2], ['late', 'When someone remembers', 0], NS],
+    a4: { a: 'acc', w: 2, bc: [12], cp: ['03.01.01'], q: 'When someone leaves, how quickly is their access removed?', o: [['day', 'The same day, everywhere', 3], ['week', 'Within a week', 2], ['late', 'When someone remembers', 0], NS],
       act: { t: 'Remove leavers’ access on their last day', y: 'Old accounts are unwatched doors, and their passwords may already be for sale.', h: 'Use a leaver checklist covering email, cloud apps, remote access, building access and shared passwords; compare the user list with payroll every quarter.', e: 'Low', c: '$', l: [P2, 'Baseline controls'] } },
-    a5: { a: 'acc', w: 1, q: 'How are passwords kept?', o: [['pm', 'A password manager for everyone', 3], ['some', 'Some people use one', 1], ['reuse', 'People reuse passwords, or keep them in a file or notebook', 0], NS],
+    a5: { a: 'acc', w: 1, bc: [5], q: 'How are passwords kept?', o: [['pm', 'A password manager for everyone', 3], ['some', 'Some people use one', 1], ['reuse', 'People reuse passwords, or keep them in a file or notebook', 0], NS],
       act: { t: 'Give everyone a business password manager', y: 'Reused passwords let one breach on another website open your systems.', h: 'Roll out a business password manager with shared vaults for team logins, and remove password files and spreadsheets.', e: 'Low', c: '$', l: [COURSE, 'Free course'] } },
 
-    b1: { a: 'dev', w: 3, q: 'Do updates install automatically on computers and phones?', o: [['chk', 'Yes, and someone checks they install', 3], ['auto', 'Yes, but nobody checks', 2], ['man', 'Updates are manual or irregular', 0], NS],
+    b1: { a: 'dev', w: 3, bc: [2], cp: ['03.14.01'], q: 'Do updates install automatically on computers and phones?', o: [['chk', 'Yes, and someone checks they install', 3], ['auto', 'Yes, but nobody checks', 2], ['man', 'Updates are manual or irregular', 0], NS],
       act: { t: 'Make updates automatic and check them monthly', y: 'Unpatched software is the most common way ransomware gets in.', h: 'Turn on automatic updates on every computer and phone, and have your IT provider report devices more than 30 days behind each month.', e: 'Low', c: '$', l: [P2, 'Baseline controls'] } },
-    b2: { a: 'dev', w: 3, q: 'Are the firewall, VPN and servers on supported versions and updated?', hint: 'These face the internet, so they matter most.', o: [['yes', 'Yes, updated within a month', 3], ['some', 'Sometimes', 1], ['no', 'We do not know how old they are', 0], NS],
+    b2: { a: 'dev', w: 3, bc: [2, 9], cp: ['03.14.01', '03.13.01'], q: 'Are the firewall, VPN and servers on supported versions and updated?', hint: 'These face the internet, so they matter most.', o: [['yes', 'Yes, updated within a month', 3], ['some', 'Sometimes', 1], ['no', 'We do not know how old they are', 0], NS],
       act: { t: 'Update or replace the firewall, VPN and servers', y: 'Internet-facing devices are scanned by attackers constantly; a missed update is an open door.', h: 'Ask your IT provider for the model, version and end-of-support date of the firewall, VPN and servers, apply updates, and budget to replace anything past support.', e: 'Medium', c: '$$', l: [P1, 'How attacks unfold'] } },
-    b3: { a: 'dev', w: 2, q: 'Is any computer or device past its end of support?', hint: 'For example PCs still on Windows 10, old servers, or an old firewall.', o: [['none', 'None', 3], ['iso', 'A few, kept off the network or isolated', 1], ['use', 'Several, in everyday use', 0], NS],
+    b3: { a: 'dev', w: 2, bc: [2], cp: ['03.14.01'], q: 'Is any computer or device past its end of support?', hint: 'For example PCs still on Windows 10, old servers, or an old firewall.', o: [['none', 'None', 3], ['iso', 'A few, kept off the network or isolated', 1], ['use', 'Several, in everyday use', 0], NS],
       act: { t: 'Replace or isolate devices past end of support', y: 'Devices that no longer get security updates cannot be fixed when a weakness is found.', h: 'List them, replace what you can this year, and isolate the rest on a separate network with no internet access.', e: 'Medium', c: '$$', l: [P2, 'Baseline controls'] } },
-    b4: { a: 'dev', w: 2, q: 'What protects computers and servers from malware?', o: [['edr', 'Endpoint detection with alerts that someone watches', 3], ['av', 'Antivirus on every device', 2], ['some', 'Antivirus on some devices', 1], ['none', 'Nothing in particular', 0], NS],
+    b4: { a: 'dev', w: 2, bc: [3], cp: ['03.14.02'], q: 'What protects computers and servers from malware?', o: [['edr', 'Endpoint detection with alerts that someone watches', 3], ['av', 'Antivirus on every device', 2], ['some', 'Antivirus on some devices', 1], ['none', 'Nothing in particular', 0], NS],
       act: { t: 'Upgrade to endpoint detection that someone watches', y: 'Attackers use normal admin tools that antivirus does not flag; detection with alerts catches them while they look around.', h: 'Use an endpoint detection product (often included in business plans you already pay for) on every computer and server, and agree who responds to alerts, day and night.', e: 'Medium', c: '$$', l: [P1, 'How attacks unfold'] } },
-    b5: { a: 'dev', w: 1, q: 'Are laptops and phones encrypted, with remote wipe if lost?', o: [['yes', 'Yes', 3], ['part', 'Some of them', 1], ['no', 'No', 0], NS],
+    b5: { a: 'net', w: 1, bc: [8, 7], q: 'Are laptops and phones encrypted, with remote wipe if lost?', o: [['yes', 'Yes', 3], ['part', 'Some of them', 1], ['no', 'No', 0], NS],
       act: { t: 'Encrypt laptops and phones and set up remote wipe', y: 'A lost laptop with customer data is a reportable breach unless the data is encrypted.', h: 'Turn on disk encryption and manage devices centrally so a lost one can be locked and wiped.', e: 'Low', c: '$', l: [P2, 'Baseline controls'] } },
 
-    c1: { a: 'bak', w: 2, q: 'What is backed up regularly?', o: [['all', 'Servers, Microsoft 365 or Google, laptops and our cloud apps', 3], ['srv', 'Servers and shared files only', 2], ['some', 'Some files', 1], ['none', 'Nothing regular', 0], NS],
+    a6: { a: 'acc', w: 2, bc: [12], cp: ['03.05.01'], q: 'Does everyone sign in with their own account?', o: [['own', 'Yes, no shared logins', 3], ['some', 'A few shared logins remain', 1], ['shared', 'Shared logins are common', 0], NS],
+      act: { t: 'Give everyone their own login and retire shared accounts', y: 'With shared logins you cannot tell who did what, or remove one person without disrupting everyone.', h: 'Create a named account for each person; move shared passwords into a password manager vault; disable the shared logins.', e: 'Low', c: '$', l: [P2, 'Baseline controls'] } },
+    b6: { a: 'net', w: 2, bc: [4, 8], cp: ['03.05.02', '03.01.20'], q: 'Can only company-managed devices connect to your systems and network?', o: [['yes', 'Yes, it is enforced', 3], ['rules', 'Personal devices are allowed, with some rules', 1], ['any', 'Any device can connect', 0], NS],
+      act: { t: 'Allow only managed devices, or set clear rules for personal ones', y: 'An unmanaged laptop or phone can bring malware in or take data out without anyone knowing.', h: 'Manage company devices centrally; for personal phones, use app protection that separates work data; keep personal devices off the office network.', e: 'Medium', c: '$', l: [P2, 'Baseline controls'] } },
+    p1: { a: 'net', w: 2, bc: [9], cp: ['03.13.01'], q: 'How is your network protected where it meets the internet?', o: [['full', 'A business firewall, DNS filtering and separate guest Wi-Fi', 3], ['fw', 'A business firewall', 2], ['isp', 'Only the router from the internet provider', 0], NS],
+      act: { t: 'Strengthen the network edge', y: 'The Cyber Centre\u2019s perimeter controls ask for a dedicated firewall, DNS filtering, secure Wi-Fi and guest Wi-Fi kept apart from the office network.', h: 'Install a supported business firewall, turn on DNS filtering, put guests on a separate Wi-Fi network and use WPA2 or WPA3 security.', e: 'Medium', c: '$$', l: [P2, 'Baseline controls'] } },
+    p2: { a: 'net', w: 1, bc: [9], q: 'If you take card payments on site, are the terminals or point-of-sale system kept separate from the office network?', o: [['yes', 'Yes, on a separate network', 3], ['no', 'No, on the same network', 0], ['na', 'We do not take card payments on site', null], NS],
+      act: { t: 'Separate card terminals and point of sale from the office network', y: 'Card systems are a target, and the baseline controls ask for them to be isolated by a firewall.', h: 'Put payment terminals and point-of-sale systems on their own network segment, follow your card processor\u2019s PCI DSS requirements, and prefer terminals that keep card data off your systems.', e: 'Medium', c: '$', l: [P2, 'Baseline controls'] } },
+    m1: { a: 'net', w: 1, bc: [13], cp: ['03.08.03'], q: 'How are USB drives and old devices handled?', o: [['both', 'Only encrypted company drives; old devices wiped or destroyed before disposal', 3], ['disp', 'Old devices are wiped, but any USB drive can be used', 1], ['none', 'No rules', 0], NS],
+      act: { t: 'Control USB drives and wipe devices before disposal', y: 'Lost USB drives and old computers sold or recycled with data still on them are common, avoidable breaches.', h: 'Allow only company-owned encrypted drives, keep a list of them, and wipe or destroy drives, computers and phones before disposal, keeping a record.', e: 'Low', c: '$', l: [P2, 'Baseline controls'] } },
+    ph1: { a: 'net', w: 1, cp: ['03.10.01', '03.10.07'], q: 'Are the office and any server or network cupboard locked, with a list of who has keys or codes?', o: [['yes', 'Yes, and visitors are signed in', 3], ['lock', 'Locked, but no list or visitor sign-in', 1], ['no', 'Not really', 0], NS],
+      act: { t: 'Lock up the equipment and know who has access', y: 'Physical access to a server or network cupboard can undo every other control; CPCSC Level 1 includes two physical access controls.', h: 'Lock the server or network cupboard, keep a list of who has keys or codes, change codes when people leave, and sign visitors in.', e: 'Low', c: '$', l: ['post/' + 'cybersecure-canada-and-cpcsc-certification-for-small-businesses', 'CPCSC Level 1'] } },
+    c1: { a: 'bak', w: 2, bc: [7], q: 'What is backed up regularly?', o: [['all', 'Servers, Microsoft 365 or Google, laptops and our cloud apps', 3], ['srv', 'Servers and shared files only', 2], ['some', 'Some files', 1], ['none', 'Nothing regular', 0], NS],
       act: { t: 'Back up everything you would need to restart', y: 'Gaps are found on the worst possible day: mail, laptops, cloud apps, network settings, plant programs.', h: 'Use the checklist in Part 3 of the series and add a separate backup for Microsoft 365 or Google Workspace if you rely on them.', e: 'Medium', c: '$$', l: [P3, 'Backups that survive ransomware'] } },
-    c2: { a: 'bak', w: 3, q: 'Is one copy offline or immutable, out of an attacker’s reach?', hint: 'Immutable means locked so nobody can change or delete it until a set date.', o: [['sep', 'Yes, with its own login and multi-factor', 3], ['yes', 'Yes', 2], ['no', 'No, only a network drive, a synced folder or the same system', 0], NS],
+    c2: { a: 'bak', w: 3, bc: [7], q: 'Is one copy offline or immutable, out of an attacker’s reach?', hint: 'Immutable means locked so nobody can change or delete it until a set date.', o: [['sep', 'Yes, with its own login and multi-factor', 3], ['yes', 'Yes', 2], ['no', 'No, only a network drive, a synced folder or the same system', 0], NS],
       act: { t: 'Keep one backup copy offline or immutable', y: 'Attackers delete reachable backups before they encrypt; this copy is what lets you recover without paying.', h: 'Add an immutable cloud or appliance backup with its own login and multi-factor, plus a weekly offline copy kept off site.', e: 'Medium', c: '$$', l: [P3, 'Backups that survive ransomware'] } },
-    c3: { a: 'bak', w: 3, q: 'When did you last restore a whole system from backup, as a test?', o: [['q', 'In the last three months', 3], ['y', 'In the last year', 2], ['never', 'Never, or I do not know', 0], NS],
+    c3: { a: 'bak', w: 3, bc: [7], q: 'When did you last restore a whole system from backup, as a test?', o: [['q', 'In the last three months', 3], ['y', 'In the last year', 2], ['never', 'Never, or I do not know', 0], NS],
       act: { t: 'Test a full restore every quarter', y: 'Backups that have never been restored often fail when they are needed.', h: 'Restore one system to a test machine each quarter, time it, check it as a user would, and write down the result.', e: 'Low', c: '$', l: [P3, 'How to test a restore'] } },
-    c4: { a: 'bak', w: 2, q: 'Do you know how long a full restore would take, compared with how long you can be down?', o: [['yes', 'Yes, and it meets our needs', 3], ['est', 'We have a rough idea', 1], ['no', 'No', 0], NS],
+    c4: { a: 'bak', w: 2, bc: [7], q: 'Do you know how long a full restore would take, compared with how long you can be down?', o: [['yes', 'Yes, and it meets our needs', 3], ['est', 'We have a rough idea', 1], ['no', 'No', 0], NS],
       act: { t: 'Work out restore times against how long you can be down', y: 'Restoring terabytes from the cloud over office internet can take days.', h: 'Set a target for each important system with the people who use it, and check it with the restore-time calculator in Part 3.', e: 'Low', c: '$', l: [P3, 'Restore-time calculator'] } },
 
-    d1: { a: 'pay', w: 3, q: 'If a supplier emails new bank details, what happens?', o: [['call', 'We always call them on a number we already have', 3], ['usu', 'Usually checked, but there is no written rule', 1], ['none', 'Accounts staff update the details', 0], NS],
+    d1: { a: 'pay', w: 3, bc: [6], q: 'If a supplier emails new bank details, what happens?', o: [['call', 'We always call them on a number we already have', 3], ['usu', 'Usually checked, but there is no written rule', 1], ['none', 'Accounts staff update the details', 0], NS],
       act: { t: 'Adopt a call-back rule for any change of bank details', y: 'Fake bank-change emails are the most common fraud against small businesses, and the money is rarely recovered.', h: 'Write the rule down: every change is confirmed by phone to a number already on file, by a second person, before any payment.', e: 'Low', c: '$', l: [P1, 'Payment fraud'] } },
     d2: { a: 'pay', w: 2, q: 'How are large payments approved?', o: [['two', 'Two people approve payments above a set amount', 3], ['own', 'The owner approves every payment', 2], ['one', 'One person can set up and release a payment', 0], NS],
       act: { t: 'Require two people for large payments', y: 'One person who can both set up and release a payment is the single point a fraudster needs to fool.', h: 'Set an amount above which a second person approves in the banking portal, and keep set-up and release with different people.', e: 'Low', c: '$', l: [P1, 'Payment fraud'] } },
-    d3: { a: 'pay', w: 2, q: 'How is your email protected against fake and phishing messages?', o: [['dmarc', 'Filtering, plus DMARC set up on our domain', 3], ['filt', 'Filtering only', 2], ['none', 'Nothing beyond the basics', 0], NS],
+    d3: { a: 'pay', w: 2, bc: [9], q: 'How is your email protected against fake and phishing messages?', o: [['dmarc', 'Filtering, plus DMARC set up on our domain', 3], ['filt', 'Filtering only', 2], ['none', 'Nothing beyond the basics', 0], NS],
       act: { t: 'Set up email filtering and DMARC on your domain', y: 'DMARC stops others sending email that pretends to come from you; filtering removes most phishing.', h: 'Ask your IT provider to set SPF, DKIM and DMARC records and turn on advanced phishing protection in your email system.', e: 'Low', c: '$', l: [P2, 'Baseline controls'] } },
 
-    e1: { a: 'ppl', w: 2, q: 'How often do staff get cyber security training?', o: [['yr', 'At least yearly, with practice phishing emails', 3], ['once', 'Once, when they start', 1], ['never', 'Never', 0], NS],
+    e1: { a: 'ppl', w: 2, bc: [6], q: 'How often do staff get cyber security training?', o: [['yr', 'At least yearly, with practice phishing emails', 3], ['once', 'Once, when they start', 1], ['never', 'Never', 0], NS],
       act: { t: 'Run short training at least yearly, with practice phishing', y: 'Most fraud and many attacks start with one person clicking or paying.', h: 'Use short lessons on phishing, payment fraud and AI-made fakes, with practice emails a few times a year; the free Chmltech course is a start.', e: 'Low', c: '$', l: [COURSE, 'Free course'] } },
-    e2: { a: 'ppl', w: 1, q: 'Do staff know how to report a suspicious email or a mistake?', o: [['yes', 'Yes, there is a report button or a named person', 3], ['inf', 'Informally', 1], ['no', 'No', 0], NS],
+    e2: { a: 'ppl', w: 1, bc: [6], q: 'Do staff know how to report a suspicious email or a mistake?', o: [['yes', 'Yes, there is a report button or a named person', 3], ['inf', 'Informally', 1], ['no', 'No', 0], NS],
       act: { t: 'Make reporting easy and blame-free', y: 'An early report turns a breach into a near miss.', h: 'Add a report-phishing button, name one person to contact, and thank people who report, including their own mistakes.', e: 'Low', c: '$', l: [COURSE, 'Free course'] } },
 
-    f1: { a: 'ir', w: 3, q: 'Is there a written incident response plan with phone numbers, kept on paper?', o: [['test', 'Yes, and we have practised it', 3], ['yes', 'Yes', 2], ['no', 'No, it is in someone’s head', 0], NS],
+    f1: { a: 'ir', w: 3, bc: [1], q: 'Is there a written incident response plan with phone numbers, kept on paper?', o: [['test', 'Yes, and we have practised it', 3], ['yes', 'Yes', 2], ['no', 'No, it is in someone’s head', 0], NS],
       act: { t: 'Write a one-page incident plan and print it', y: 'In an attack your systems and contact lists may be locked; decisions made in advance save days.', h: 'Name who decides, list numbers for your IT provider, bank, insurer, lawyer and the Cyber Centre, say how to isolate a device, and keep printed copies.', e: 'Low', c: '$', l: [P2, 'If something goes wrong'] } },
-    f2: { a: 'ir', w: 1, q: 'Do you have cyber insurance?', o: [['yes', 'Yes, and we know what the policy requires', 3], ['unsure', 'Yes, but I am not sure what it requires', 1], ['dec', 'No, we decided against it', 2], ['no', 'No, never considered it', 0], NS],
+    f2: { a: 'ir', w: 1, bc: [1], q: 'Do you have cyber insurance?', o: [['yes', 'Yes, and we know what the policy requires', 3], ['unsure', 'Yes, but I am not sure what it requires', 1], ['dec', 'No, we decided against it', 2], ['no', 'No, never considered it', 0], NS],
       act: { t: 'Review cyber insurance and what the policy requires', y: 'Policies can refuse a claim when required controls such as multi-factor or backups were not in place.', h: 'Ask your broker for the policy’s security requirements and the incident hotline, check each requirement, or record why you chose not to insure.', e: 'Low', c: '$', l: [P1, 'Five beliefs'] } },
-    f3: { a: 'ir', w: 2, q: 'Do you know when a breach must be reported, and to whom?', o: [['yes', 'Yes', 3], ['rough', 'Roughly', 1], ['no', 'No', 0], NS],
+    f3: { a: 'ir', w: 2, bc: [1], q: 'Do you know when a breach must be reported, and to whom?', o: [['yes', 'Yes', 3], ['rough', 'Roughly', 1], ['no', 'No', 0], NS],
       act: { t: 'Learn your breach reporting duties', y: 'Privacy law can require you to report some breaches to the regulator and the people affected, and to keep a record.', h: 'Check which privacy law applies in your province and sector, and add the reporting steps and the regulator’s contact to your incident plan.', e: 'Low', c: '$', l: [P2, 'If something goes wrong'] } },
 
-    g1: { a: 'sup', w: 2, q: 'Do you have a list of your cloud apps and who has admin access to each?', o: [['yes', 'Yes, kept up to date', 3], ['part', 'Partly', 1], ['no', 'No', 0], NS],
+    g1: { a: 'sup', w: 2, bc: [10, 'OC'], q: 'Do you have a list of your cloud apps and who has admin access to each?', o: [['yes', 'Yes, kept up to date', 3], ['part', 'Partly', 1], ['no', 'No', 0], NS],
       act: { t: 'List your cloud apps and their admins', y: 'You cannot protect, back up or remove access to systems nobody knows about.', h: 'List every cloud service (accounting, CRM, payroll, file sharing, e-commerce), who owns it, who is admin, whether multi-factor is on and where the data is kept.', e: 'Low', c: '$', l: [P2, 'Baseline controls'] } },
-    g2: { a: 'sup', w: 2, q: 'How does your IT provider or software vendor get into your systems?', o: [['own', 'Named accounts with multi-factor, and access is logged', 3], ['shared', 'A shared login or always-on remote tool', 0], ['na', 'We have no outside IT provider', null], NS],
+    g2: { a: 'sup', w: 2, bc: [10, 12], cp: ['03.01.20'], q: 'How does your IT provider or software vendor get into your systems?', o: [['own', 'Named accounts with multi-factor, and access is logged', 3], ['shared', 'A shared login or always-on remote tool', 0], ['na', 'We have no outside IT provider', null], NS],
       act: { t: 'Control how your IT provider and vendors get in', y: 'Attackers target IT providers to reach all their clients at once.', h: 'Require named accounts with multi-factor for every outside technician, remove always-on remote tools, and ask for a log of access.', e: 'Low', c: '$', l: [P1, 'Why small businesses are targeted'] } },
     g3: { a: 'sup', w: 2, q: 'Are there rules for using AI tools such as chatbots at work?', o: [['pol', 'Yes, a written policy and approved tools', 3], ['inf', 'Informal guidance', 1], ['none', 'No rules; staff use free tools', 0], NS],
       act: { t: 'Write a one-page AI use policy', y: 'Staff pasting customer or company data into free AI tools can expose it outside your control.', h: 'Name the approved AI tools, what must never be pasted in (personal, customer and confidential data), and who to ask; prefer business accounts with data protection.', e: 'Low', c: '$', l: ['post/agent-security-and-identity-prompt-injection-least-privilege-credentials-audit', 'AI agent security'] } },
-    g4: { a: 'sup', w: 1, q: 'Is your website or online store kept updated and secure?', o: [['yes', 'Yes, it is in our contract with the developer or host', 3], ['unsure', 'I am not sure who looks after it', 0], ['na', 'We have no website, or it holds no data or logins', null], NS],
+    g4: { a: 'sup', w: 1, bc: [11], q: 'Is your website or online store kept updated and secure?', o: [['yes', 'Yes, it is in our contract with the developer or host', 3], ['unsure', 'I am not sure who looks after it', 0], ['na', 'We have no website, or it holds no data or logins', null], NS],
       act: { t: 'Put website security and updates into a contract', y: 'Out-of-date website plugins are a common way in, and an online store holds customer data.', h: 'Ask your developer or host who applies updates, how often, and how the site is backed up, and write it into the agreement.', e: 'Low', c: '$', l: [P2, 'Baseline controls'] } },
 
-    h1: { a: 'ot', w: 3, q: 'Is the plant network separated from the office network?', o: [['yes', 'Yes, with a firewall between them', 3], ['part', 'Partly', 1], ['no', 'No', 0], NS],
+    w1: { a: 'sup', w: 1, bc: [11], cp: ['03.01.22'], q: 'Does someone check what is posted on your website and social media, so nothing confidential is published?', o: [['yes', 'Yes, posts are reviewed', 3], ['inf', 'Informally', 1], ['no', 'No', 0], ['na', 'We have no website or social media', null], NS],
+      act: { t: 'Review what goes on your website and social media', y: 'Photos, documents and posts can expose drawings, customer names, floor plans or system details.', h: 'Name who approves public posts, check photos and documents before publishing, and remove anything sensitive already online.', e: 'Low', c: '$', l: ['post/' + 'cybersecure-canada-and-cpcsc-certification-for-small-businesses', 'CPCSC Level 1'] } },
+    h1: { a: 'ot', w: 3, bc: [9], q: 'Is the plant network separated from the office network?', o: [['yes', 'Yes, with a firewall between them', 3], ['part', 'Partly', 1], ['no', 'No', 0], NS],
       act: { t: 'Separate the plant network from the office network', y: 'Ransomware that spreads from an office PC to the control network can stop production.', h: 'Put a firewall between office and plant, allow only the connections production needs, and keep plant machines off email and web browsing.', e: 'High', c: '$$', l: [P2, 'Plants and operational technology'] } },
-    h2: { a: 'ot', w: 2, q: 'How do equipment vendors reach PLCs and HMIs remotely?', o: [['ctl', 'Only on request, with multi-factor, and logged', 3], ['on', 'An always-on connection or modem', 0], ['na', 'Vendors never connect remotely', null], NS],
+    h2: { a: 'ot', w: 2, bc: [9, 12], q: 'How do equipment vendors reach PLCs and HMIs remotely?', o: [['ctl', 'Only on request, with multi-factor, and logged', 3], ['on', 'An always-on connection or modem', 0], ['na', 'Vendors never connect remotely', null], NS],
       act: { t: 'Control vendor remote access to plant equipment', y: 'Always-on vendor connections are a known way into control systems.', h: 'Switch remote access on only when needed, with multi-factor and a named person watching, and log every session.', e: 'Medium', c: '$', l: ['post/management-of-change-for-small-plants', 'Management of change'] } },
-    h3: { a: 'ot', w: 2, q: 'Are there offline copies of PLC, HMI and robot programs?', o: [['yes', 'Yes, updated after every change', 3], ['some', 'For some equipment', 1], ['no', 'No', 0], NS],
+    h3: { a: 'ot', w: 2, bc: [7], q: 'Are there offline copies of PLC, HMI and robot programs?', o: [['yes', 'Yes, updated after every change', 3], ['some', 'For some equipment', 1], ['no', 'No', 0], NS],
       act: { t: 'Keep offline copies of control programs', y: 'Without the current program, a wiped controller can take days or weeks to rebuild.', h: 'Save every PLC, HMI and robot program after each change to an offline, labelled location, as part of your management of change.', e: 'Low', c: '$', l: [P3, 'What to back up'] } }
   };
 
   var SCREENS = [
     { n: 'Your business', qs: ['prov', 'ind', 'emp'] },
     { n: 'Your IT', qs: ['it', 'suite', 'data', 'ot', 'cust'] },
-    { n: 'Accounts and access', qs: ['a1', 'a2', 'a3', 'a4', 'a5'] },
-    { n: 'Devices and updates', qs: ['b1', 'b2', 'b3', 'b4', 'b5'] },
+    { n: 'Leadership', qs: ['o1', 'o2', 'o3'] },
+    { n: 'Accounts and access', qs: ['a1', 'a2', 'a3', 'a4', 'a5', 'a6'] },
+    { n: 'Updates and malware', qs: ['b1', 'b2', 'b3', 'b4'] },
+    { n: 'Network and devices', qs: ['p1', 'p2', 'b6', 'b5', 'm1', 'ph1'] },
     { n: 'Backups', qs: ['c1', 'c2', 'c3', 'c4'] },
     { n: 'Email and payments', qs: ['d1', 'd2', 'd3'] },
     { n: 'People', qs: ['e1', 'e2'] },
     { n: 'Readiness', qs: ['f1', 'f2', 'f3'] },
-    { n: 'Suppliers, cloud and AI', qs: ['g1', 'g2', 'g3', 'g4'] },
+    { n: 'Suppliers, cloud and AI', qs: ['g1', 'g2', 'g3', 'g4', 'w1'] },
     { n: 'Plant', qs: ['h1', 'h2', 'h3'], when: function () { return ans.ot === 'y'; } }];
 
   var ans = {}, idx = 0, RES = null, REP = null;
@@ -195,7 +219,9 @@
     AREAS.forEach(function (A) { var x = areas[A.k]; x.score = x.max ? Math.round(x.pts / x.max * 100) : null; if (x.score !== null) { tw += A.w; ts += A.w * x.score; } });
     var overall = tw ? Math.round(ts / tw) : 0;
     acts.sort(function (a, b) { return b.pr - a.pr; });
-    return { areas: areas, overall: overall, acts: acts, unknown: unknown, level: level(overall) };
+    var R0 = { areas: areas, overall: overall, acts: acts, unknown: unknown, level: level(overall) };
+    R0.std = standards();
+    return R0;
   }
   function level(s) {
     return s >= 80 ? { n: 'Strong', c: 'good', d: 'Most of the baseline is in place. Keep testing it and close the remaining gaps.' } :
@@ -229,6 +255,41 @@
     return out;
   }
 
+
+  /* ---------- Government of Canada standards ----------
+     BC: the Cyber Centre's Baseline Cyber Security Controls for Small and Medium Organizations (organizational controls
+     plus 13 baseline controls), on which CAN/DGSI 104, the National Standard of Canada used for CyberSecure Canada, is built.
+     CP: the 13 CPCSC Level 1 controls from ITSP.10.171 (Public Services and Procurement Canada). */
+  var BC = [['OC', 'Organizational controls: leader, scope, value of systems, threat, investment'], [1, 'Incident response plan'], [2, 'Automatic patching'], [3, 'Security software'], [4, 'Secure device configuration'],
+    [5, 'Strong user authentication'], [6, 'Employee awareness training'], [7, 'Back up and encrypt data'], [8, 'Secure mobility'], [9, 'Basic perimeter defences'],
+    [10, 'Secure cloud and outsourced IT'], [11, 'Secure websites'], [12, 'Access control and authorization'], [13, 'Secure portable media']];
+  var CP = [['03.01.01', 'Account management'], ['03.01.02', 'Access enforcement'], ['03.01.20', 'Use of external systems'], ['03.01.22', 'Publicly accessible content'],
+    ['03.05.01', 'User identification and authentication'], ['03.05.02', 'Device identification and authentication'], ['03.05.03', 'Multi-factor authentication'],
+    ['03.08.03', 'Media sanitization'], ['03.10.01', 'Physical access authorizations'], ['03.10.07', 'Physical access control'], ['03.13.01', 'Boundary protection'],
+    ['03.14.01', 'Flaw remediation'], ['03.14.02', 'Malicious code protection']];
+  function standards() {
+    function look(field, id) {
+      var pts = 0, max = 0, unk = 0, n = 0, all3 = true;
+      Object.keys(Q).forEach(function (k) {
+        var q = Q[k]; if (!q.a || !q[field] || q[field].indexOf(id) < 0) return;
+        if (q.a === 'ot' && ans.ot !== 'y') return;
+        var v = ans[k]; if (!v) return; var o = opt(k, v); if (o[2] === null) return;
+        n++; pts += o[2]; max += 3; if (v === 'u') unk++; if (o[2] < 3) all3 = false;
+      });
+      return { n: n, r: max ? pts / max : null, unk: unk, all3: all3 };
+    }
+    var bc = BC.map(function (c) {
+      var x = look('bc', c[0]), st = x.n === 0 ? 'na' : x.unk === x.n ? 'unk' : x.r >= 0.85 && !x.unk ? 'met' : x.r >= 0.34 ? 'part' : 'gap';
+      return { id: c[0], n: c[1], st: st, r: x.r };
+    });
+    var cp = CP.map(function (c) {
+      var x = look('cp', c[0]), st = x.n === 0 ? 'na' : x.unk ? 'unk' : x.all3 ? 'met' : 'gap';
+      return { id: c[0], n: c[1], st: st };
+    });
+    return { bc: bc, cp: cp, bcMet: bc.filter(function (x) { return x.st === 'met'; }).length, cpMet: cp.filter(function (x) { return x.st === 'met'; }).length };
+  }
+  var STL = { met: 'In place', part: 'Partly in place', gap: 'Gap', unk: 'Not sure', na: 'Not assessed' };
+
   /* ---------- results ---------- */
   function bar(s, cls) { return '<span class="cy-meter ' + (cls || '') + '"><span style="width:' + (s || 0) + '%"></span></span>'; }
   function cls(s) { return s >= 80 ? 'good' : s >= 60 ? 'ok' : s >= 40 ? 'warn' : 'bad'; }
@@ -241,6 +302,12 @@
     $('#cy-areas').innerHTML = '<h3 class="h-md" style="font-size:22px">Score by area</h3><div class="cy-arealist">' + AREAS.filter(function (A) { return R.areas[A.k].score !== null; }).map(function (A) {
       var s = R.areas[A.k].score; return '<div class="cy-area"><span class="cy-an">' + esc(A.n) + '<small>Baseline controls ' + A.ctl + '</small></span>' + bar(s, cls(s)) + '<span class="cy-as">' + s + '%</span></div>';
     }).join('') + '</div>';
+    var S = R.std;
+    $('#cy-std').innerHTML = '<h3 class="h-md" style="font-size:22px">Government of Canada baseline controls</h3><p class="cy-small" style="margin-top:6px">Your answers against the Canadian Centre for Cyber Security&rsquo;s baseline controls for small and medium organizations, the basis of CAN/DGSI 104 and CyberSecure Canada certification. <strong>' + S.bcMet + ' of 14</strong> in place (organizational controls plus 13 baseline controls).</p>' +
+      '<table class="cy-std"><thead><tr><th>Control</th><th>Status</th></tr></thead><tbody>' + S.bc.map(function (c) { return '<tr><td>' + (c.id === 'OC' ? '' : '<b>' + c.id + '.</b> ') + esc(c.n) + '</td><td><span class="cy-st ' + c.st + '">' + STL[c.st] + '</span></td></tr>'; }).join('') + '</tbody></table>' +
+      '<details class="cy-cpcsc"' + (ans.cust === 'def' ? ' open' : '') + '><summary>CPCSC Level 1 readiness: ' + S.cpMet + ' of 13 controls look fully in place' + (ans.cust === 'def' ? '' : ' (for defence suppliers)') + '</summary>' +
+      '<p class="cy-small">The 13 controls of the Canadian Program for Cyber Security Certification, Level 1 (from ITSP.10.171). A self-assessment attests that each is fully implemented, so anything less than full shows as a gap. This is a readiness check, not the official self-assessment.</p>' +
+      '<table class="cy-std"><thead><tr><th>Control</th><th>Status</th></tr></thead><tbody>' + S.cp.map(function (c) { return '<tr><td><b>' + c.id + '</b> ' + esc(c.n) + '</td><td><span class="cy-st ' + c.st + '">' + STL[c.st] + '</span></td></tr>'; }).join('') + '</tbody></table></details>';
     var top = R.acts.slice(0, 6);
     $('#cy-top').innerHTML = '<h3 class="h-md" style="font-size:22px">Your top priorities</h3>' + (top.length ? '<ol class="cy-acts">' + top.map(function (x) {
       var a = x.q.act;
@@ -272,10 +339,15 @@
       'Sensitive information: ' + lab('data'), 'Networked production equipment: ' + lab('ot'), 'Customers ask about security: ' + lab('cust')].join('\n')]);
     secs.push(['2. Your score', 'Overall readiness: ' + R.overall + ' out of 100 (' + R.level.n + ')\n' + R.level.d + '\n\n' + AREAS.filter(function (A) { return R.areas[A.k].score !== null; }).map(function (A) {
       return '- ' + A.n + ': ' + R.areas[A.k].score + '% (baseline controls ' + A.ctl + ')'; }).join('\n') + (R.unknown.length ? '\n\nYou answered "Not sure" to ' + R.unknown.length + ' questions; they score zero until you find out.' : '')]);
-    secs.push(['3. Your top priorities', R.acts.slice(0, 6).map(function (x, i) {
+    secs.push(['5. Your top priorities', R.acts.slice(0, 6).map(function (x, i) {
       var a = x.q.act; return (i + 1) + '. ' + (x.unsure ? 'Find out, then: ' : '') + a.t + ' (' + area(x.q.a).n + '; effort ' + a.e.toLowerCase() + ', cost ' + a.c + ')\n   Why: ' + a.y + '\n   How: ' + a.h + '\n   ' + SITE + a.l[0];
     }).join('\n\n') || 'No gaps found in your answers.']);
-    var n = 4;
+    var S = R.std;
+    secs.push(['3. Government of Canada baseline controls', S.bcMet + ' of 14 in place (Canadian Centre for Cyber Security baseline controls for small and medium organizations: organizational controls plus 13 baseline controls; the basis of CAN/DGSI 104 and CyberSecure Canada).\n' +
+      S.bc.map(function (c) { return '- ' + (c.id === 'OC' ? '' : c.id + '. ') + c.n + ': ' + STL[c.st]; }).join('\n')]);
+    secs.push(['4. CPCSC Level 1 readiness', S.cpMet + ' of 13 controls look fully in place (Canadian Program for Cyber Security Certification, Level 1, from ITSP.10.171). Readiness check only, not the official self-assessment.\n' +
+      S.cp.map(function (c) { return '- ' + c.id + ' ' + c.n + ': ' + STL[c.st]; }).join('\n')]);
+    var n = 6;
     if (R.acts.length > 6) secs.push([(n++) + '. Also on your list', R.acts.slice(6).map(function (x) { return '- ' + x.q.act.t; }).join('\n')]);
     if (R.unknown.length) secs.push([(n++) + '. Things to find out', R.unknown.map(function (k) { return '- ' + Q[k].q; }).join('\n') + '\nAsk your IT provider, then take the assessment again.']);
     var P = plan(R), when = ['Weeks 1 to 2', 'Weeks 3 to 6', 'Months 2 to 3'];
@@ -283,8 +355,9 @@
     secs.push([(n++) + '. Controls cyber insurers commonly ask about', INS.map(function (x) { var v = ans[x[0]], o = v && opt(x[0], v), ok = o && o[2] !== null && o[2] >= x[1]; return '- ' + (ok ? 'In place: ' : 'Not in place: ') + x[2]; }).join('\n') + '\nApplications differ by insurer; ask your broker for the requirements of your policy.']);
     var D = duties(); if (D.length) secs.push([(n++) + '. Obligations to check', D.map(function (t) { return '- ' + t; }).join('\n') + '\nGeneral information, not legal advice.']);
     secs.push([(n++) + '. Further reading', ['- Part 1: Why attackers target small businesses, and what one bad week costs ' + SITE + P1, '- Part 2: The baseline controls that stop most attacks ' + SITE + P2,
-      '- Part 3: Backups that survive ransomware ' + SITE + P3, '- Free course: Cybersecurity and Ransomware Basics for SMEs ' + SITE + COURSE, '- Canadian Centre for Cyber Security, baseline controls https://cyber.gc.ca/en/guidance/baseline-cyber-security-controls-small-and-medium-organizations'].join('\n')]);
-    secs.push([(n++) + '. Important', 'This assessment is a self-assessment based on your answers and the Canadian Centre for Cyber Security’s baseline controls for small and medium organizations. It is not an audit, a certification or legal advice, and it cannot find technical weaknesses you are not aware of. Chmltech is not affiliated with the Cyber Centre.']);
+      '- Part 3: Backups that survive ransomware ' + SITE + P3, '- Part 8: CyberSecure Canada, CPCSC and customer questionnaires ' + SITE + 'post/cybersecure-canada-and-cpcsc-certification-for-small-businesses', '- Free course: Cybersecurity and Ransomware Basics for SMEs ' + SITE + COURSE, '- Canadian Centre for Cyber Security, baseline controls https://cyber.gc.ca/en/guidance/baseline-cyber-security-controls-small-and-medium-organizations'].join('\n')]);
+    secs.push([(n++) + '. Important', 'This is a self-assessment based on your answers, built on the Canadian Centre for Cyber Security’s baseline controls for small and medium organizations and mapped to the 13 CPCSC Level 1 controls. It is not a CyberSecure Canada audit, not the official CPCSC self-assessment, not a certification and not legal advice, and it cannot find technical weaknesses you are not aware of. Chmltech is not affiliated with the Government of Canada.']);
+    secs.sort(function (a, b) { return parseInt(a[0], 10) - parseInt(b[0], 10); });
     return { secs: secs };
   }
   function loadJsPDF() {

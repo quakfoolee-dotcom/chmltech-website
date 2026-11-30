@@ -9,7 +9,12 @@ SER_NAME = "Cybersecurity series"
 OF = 8
 SLUGS = {1: "why-attackers-target-small-businesses-and-what-an-incident-costs",
          2: "cybersecurity-for-small-businesses-tips-and-best-practices",          # existing address, reworked as Part 2
-         3: "ransomware-proof-backups-for-small-businesses"}
+         3: "ransomware-proof-backups-for-small-businesses",
+         4: "business-email-compromise-and-payment-fraud-for-small-businesses",
+         5: "identity-and-access-mfa-passwords-and-leavers",
+         6: "one-page-cyber-incident-response-plan-for-small-businesses",
+         7: "cyber-insurance-for-small-businesses-in-canada",
+         8: "cybersecure-canada-and-cpcsc-certification-for-small-businesses"}
 PARTS = [(1, "Why attackers target small businesses, and what one bad week costs"),
          (2, "The baseline controls that stop most attacks"),
          (3, "Backups that survive ransomware"),
@@ -53,6 +58,30 @@ SOURCES = {
     "veeam": ("Veeam: 2024 Ransomware Trends Report", "https://www.veeam.com/analyst-reports/2024-ransomware-trends-report_wp.pdf"),
     "ms": ("Microsoft Canada: Microsoft security pricing for small and medium businesses (prices checked November 2026)",
            "https://microsoft.com/en-ca/security/small-medium-business/pricing"),
+    "cafc25": ("Canadian Anti-Fraud Centre: Top 10 frauds in 2025", "https://antifraudcentre-centreantifraude.ca/features-vedette/2026/02/top-fraud-2025-fraudes-plus-courantes-eng.htm"),
+    "cafc26": ("Canadian Anti-Fraud Centre: Fraud trends, first 6 months of 2026", "https://antifraudcentre-centreantifraude.ca/features-vedette/2026/08/fraud-trends-tendances-matiere-fraude-eng.htm"),
+    "cafcrec": ("Canadian Anti-Fraud Centre: partners assist in $3.5M recovery linked to payment redirection fraud (May 2026)", "https://antifraudcentre-centreantifraude.ca/news-nouvelles/2026/2026-05-13-eng.htm"),
+    "rcmpbec": ("RCMP: Business email compromise (BEC)", "https://rcmp-grc.gc.ca/en/business-email-compromise-bec"),
+    "mfaguide": ("Canadian Centre for Cyber Security: Secure your accounts and devices with multi-factor authentication (ITSAP.30.030)", "https://cyber.gc.ca/en/guidance/secure-your-accounts-and-devices-multi-factor-authentication-itsap30030"),
+    "pass": ("Canadian Centre for Cyber Security: Best practices for passphrases and passwords (ITSAP.30.032)", "https://cyber.gc.ca/en/guidance/best-practices-passphrases-and-passwords-itsap30032"),
+    "aitm": ("Canadian Centre for Cyber Security: adversary-in-the-middle phishing and phishing-resistant MFA (ITSM.30.031)", "https://www.cyber.gc.ca/sites/default/files/itsm.30.031-e.pdf"),
+    "gcmfa": ("Government of Canada: Guideline on multi-factor authentication", "https://www.canada.ca/en/government/system/digital-government/guideline-multi-factor-authentication.html"),
+    "irp": ("Canadian Centre for Cyber Security: Developing your incident response plan (ITSAP.40.003)", "https://cyber.gc.ca/en/guidance/developing-your-incident-response-plan-itsap40003"),
+    "irpsme": ("Canadian Centre for Cyber Security: Small and medium organizations, develop an incident response plan", "https://www.cyber.gc.ca/en/develop-incident-response-plan"),
+    "mcc26": ("McCarthy T\u00e9trault: Navigating the legislative landscape on data breaches, 2026 data breach insights part 3", "https://www.mccarthy.ca/en/insights/publications/navigating-the-legislative-landscape-on-data-breaches-2026-data-breach-insights-part-3"),
+    "bdp": ("Burnet, Duckworth & Palmer LLP: How to handle mandatory breach notifications under Canadian privacy law", "https://www.bdplaw.com/insights/how-to-handle-mandatory-breach-notifications-under-canadian-privacy-law"),
+    "ibc26": ("Insurance Bureau of Canada: The Canadian Cyber Insurance Market (October 2026)", "https://a.storyblok.com/f/339220/x/18b488bdaf/the-canadian-cyber-insurance-market-2026.pdf"),
+    "ibcsur": ("Insurance Bureau of Canada: Canadian small businesses are underprepared for cyber attacks, survey shows (2025)", "https://www.ibc.ca/news-insights/news/canadian-small-businesses-are-underprepared-for-cyber-attacks-survey-shows"),
+    "mccins": ("McCarthy T\u00e9trault: Cyber insurance trends, 2026 privacy breach insights part 5", "https://www.mccarthy.ca/en/insights/publications/cyber-insurance-trends-2026-privacy-breach-insights-part-5"),
+    "ised": ("Innovation, Science and Economic Development Canada: CyberSecure Canada (program authority moved to the Standards Council of Canada)", "https://ised-isde.canada.ca/site/cybersecure-canada/"),
+    "dgsi": ("Digital Governance Standards Institute: standards work program (CAN/DGSI 104)", "https://dgc-cgn.org/digital-standards/work-program/"),
+    "dgcguide": ("Digital Governance Council: Practical guide to navigating CAN/DGSI 104 and CPCSC Level 1", "https://dgc-cgn.org/product/practical-guide-to-navigating-can-dgsi-104-and-cpcsc-level-1/"),
+    "cpcscov": ("Public Services and Procurement Canada: CPCSC program overview and the 13 Level 1 controls", "https://www.canada.ca/en/public-services-procurement/services/industrial-security/security-requirements-contracting/cyber-security-certification-defence-suppliers-canada/program-overview.html"),
+    "cpcscl1": ("Public Services and Procurement Canada: How to meet Level 1 cyber security certification requirements", "https://www.canada.ca/en/public-services-procurement/services/industrial-security/security-requirements-contracting/cyber-security-certification-defence-suppliers-canada/meet-level1-certification-requirements.html"),
+    "itsp171": ("Canadian Centre for Cyber Security: Protecting specified information in non-Government of Canada systems and organizations (ITSP.10.171)", "https://www.cyber.gc.ca/en/guidance/protecting-specified-information-non-government-canada-systems-and-organizations-itsp10171"),
+    "isedinfo": ("Innovation, Science and Economic Development Canada: CyberSecure Canada information sheet", "https://ised-isde.canada.ca/site/cybersecure-canada/en/node/13"),
+    "blg19": ("BLG: Ready, set, certify: Canada's new CyberSecure Canada certification program (2019)", "https://www.blg.com/en/insights/2019/08/ready-set-certify-canadas-new-cybersecure-canada-certification-program"),
+    "lexpert": ("Lexpert: Digital Governance Council rolls out practical guide on cybersecurity", "https://www.lexpert.ca/news/technology-law/digital-governance-council-rolls-out-practical-guide-on-cybersecurity/394619"),
     "playbook": ("Canadian Centre for Cyber Security: Ransomware playbook (ITSM.00.099)",
                  "https://www.cyber.gc.ca/en/guidance/ransomware-playbook-itsm00099"),
 }
@@ -68,7 +97,12 @@ def cite(key):
 
 
 def finalize(body):
-    """Number the citations in order of first use. Returns (body, ordered keys)."""
+    """Number the citations in order of first use, and link plain "Part&nbsp;N" mentions to the other parts.
+    Returns (body, ordered keys)."""
+    m = re.search(r"<strong>Part (\d): [^<]*</strong> \(this article\)", body)
+    cur = int(m.group(1)) if m else 0
+    body = re.sub(r'(?<![>"])Part&nbsp;([1-8])(?!</a>)',
+                  lambda mo: mo.group(0) if int(mo.group(1)) == cur else series_link(int(mo.group(1))), body)
     order = []
     def rep(mo):
         k = mo.group(1)
@@ -85,7 +119,7 @@ def sources_html(order):
 
 
 def related_html(items):
-    titles = {SLUGS[n]: t for n, t in PARTS if n in SLUGS}
+    titles = {SLUGS[n]: f"Part {n}: {t}" for n, t in PARTS if n in SLUGS}
     titles["agent-security-and-identity-prompt-injection-least-privilege-credentials-audit"] = "Agent security and identity: prompt injection, least privilege and credentials"
     titles["management-of-change-for-small-plants"] = "Management of change for small plants"
     return "<h2>Related reading</h2><ul>" + "".join(f'<li><a href="../post/{s}.html">{titles.get(s, s)}</a></li>' for s in items) + "</ul>"

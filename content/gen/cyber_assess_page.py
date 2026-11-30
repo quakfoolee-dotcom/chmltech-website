@@ -20,22 +20,25 @@ clarity = re.search(r'<script>\(function\(c,l,a,r,i,t,y\).*?</script>', SRC, re.
 mainjs = re.search(r'<script src="assets/js/main\.js[^"]*" defer></script>', SRC).group(0)
 
 title = 'Free Cyber Readiness Assessment for Canadian SMEs | Chmltech'
-descr = ('Check your cyber security in 10 minutes against the Canadian Centre for Cyber Security baseline controls. '
-         'Get a score by area, your top priorities and a 90-day plan.')
+descr = ('Check your business against the Government of Canada baseline cyber security controls for SMEs and the 13 CPCSC '
+         'Level 1 controls. Free score, priorities and 90-day plan.')
 AREAS = [
+    ('Leadership and planning', 'A named leader and budget, a list of your systems and data, and a simple risk assessment.', 'organizational controls'),
     ('Accounts and access', 'Multi-factor authentication, admin rights, leavers and passwords.', '5, 12'),
-    ('Devices and updates', 'Automatic updates, end-of-support devices, malware protection and encryption.', '2, 3, 4, 8'),
+    ('Updates and malware protection', 'Automatic updates, internet-facing devices, end-of-support devices and endpoint protection.', '2, 3'),
+    ('Network, devices and media', 'Firewall, DNS filtering and guest Wi-Fi, card terminals, managed devices, encryption, USB drives, disposal and physical access.', '4, 8, 9, 13'),
     ('Backups and recovery', 'What is backed up, an offline or immutable copy, restore tests and restore time.', '7'),
     ('Email and payment fraud', 'Bank-detail changes, payment approvals, email filtering and DMARC.', '6, 9'),
     ('People and training', 'Training, practice phishing and how staff report problems.', '6'),
     ('Incident readiness', 'A written response plan, cyber insurance and breach reporting.', '1'),
-    ('Suppliers, cloud and AI', 'Cloud apps, IT provider access, AI use rules and your website.', '10, 11'),
+    ('Suppliers, cloud and AI', 'Cloud apps, IT provider access, AI use rules, your website and what you publish.', '10, 11'),
     ('Plant and control systems', 'Network separation, vendor remote access and copies of PLC programs. Asked only if you run networked production equipment.', '4, 9, 12')]
-cards = ''.join(f'<div class="cy-card"><h3>{n}</h3><p>{d}</p><p class="cy-ctl">Baseline controls {c}</p></div>' for n, d, c in AREAS)
+cards = ''.join(f'<div class="cy-card"><h3>{n}</h3><p>{d}</p><p class="cy-ctl">{("Baseline controls " + c) if c[0].isdigit() else c.capitalize()}</p></div>' for n, d, c in AREAS)
 FAQ = [
     ('Who is this for?', 'Owners and managers of Canadian businesses with up to about 500 employees, with or without an IT department. You do not need technical knowledge; where you are not sure, choose &ldquo;Not sure&rdquo; and find out later.'),
-    ('What is it based on?', 'The Canadian Centre for Cyber Security&rsquo;s <a href="https://cyber.gc.ca/en/guidance/baseline-cyber-security-controls-small-and-medium-organizations" rel="noopener" target="_blank">Baseline Cyber Security Controls for Small and Medium Organizations</a>, the same controls used by the federal CyberSecure Canada certification, plus questions on payment fraud and AI use.'),
-    ('How is the score worked out?', 'Each answer scores 0 to 3 points. &ldquo;Not sure&rdquo; scores zero and is listed as something to find out; &ldquo;does not apply&rdquo; is left out. Each area is scored out of 100, and the overall score weights the areas that stop the most attacks (accounts and backups) highest.'),
+    ('Which Canadian standards is it based on?', 'Every question is mapped to the Government of Canada&rsquo;s <a href="https://cyber.gc.ca/en/guidance/baseline-cyber-security-controls-small-and-medium-organizations" rel="noopener" target="_blank">Baseline Cyber Security Controls for Small and Medium Organizations</a> from the Canadian Centre for Cyber Security: the organizational controls and all 13 baseline controls. These are the basis of CAN/DGSI 104, the National Standard of Canada used for CyberSecure Canada certification. The questions also cover the 13 controls of <a href="https://www.canada.ca/en/public-services-procurement/services/industrial-security/security-requirements-contracting/cyber-security-certification-defence-suppliers-canada/program-overview.html" rel="noopener" target="_blank">CPCSC Level 1</a>, the certification for defence suppliers, drawn from the Cyber Centre&rsquo;s ITSP.10.171. A few questions go beyond the baseline, on payment fraud and AI use.'),
+    ('Is it the official CPCSC self-assessment or a CyberSecure Canada audit?', 'No. The official CPCSC Level 1 self-assessment is completed through the Government of Canada, and CyberSecure Canada certification is granted only by an accredited certification body against CAN/DGSI 104. This assessment is a free readiness check to prepare for either.'),
+    ('How is the score worked out?', 'Each answer scores 0 to 3 points. &ldquo;Not sure&rdquo; scores zero and is listed as something to find out; &ldquo;does not apply&rdquo; is left out. Each area is scored out of 100, and the overall score weights the areas that stop the most attacks (accounts and backups) highest. Separately, each baseline control is shown as in place, partly in place or a gap, and each CPCSC Level 1 control as in place only when every related answer shows it fully implemented.'),
     ('Is it an audit or a certification?', 'No. It is a self-assessment based on your answers. It cannot find technical weaknesses you do not know about. Use it to decide what to fix first and what to ask your IT provider.'),
     ('What happens to my answers?', 'Your results are worked out in your browser and are not stored. They are sent only if you ask for the PDF report, which goes to your email and to Chmltech so we can follow up if you want a review.'),
     ('Does it replace an IT provider?', 'No. It tells you what to ask for. Most of the top priorities are settings or habits that cost little, but someone needs to switch them on and check them.')]
@@ -77,16 +80,16 @@ page = f'''<!doctype html>
   <p class="eyebrow">Cyber readiness assessment</p>
   <h1 class="h-xl" style="font-size:clamp(34px,4.4vw,56px)">Free cyber readiness assessment for Canadian SMEs</h1>
   <p class="hero-slogan">See where an attack would hurt, and what to fix first.</p>
-  <p class="lead">Answer about 30 plain-language questions. Get a score for each area, your top priorities with how to fix them, a 90-day plan, the controls insurers ask about and the obligations to check. Built on the Canadian Centre for Cyber Security&rsquo;s baseline controls for small and medium organizations.</p>
-  <div class="stat-row"><div><strong>8</strong><span>areas checked</span></div><div><strong>13</strong><span>baseline controls covered</span></div><div><strong>10 min</strong><span>free, no sign-up</span></div></div>
+  <p class="lead">Answer about 45 plain-language questions mapped to the Government of Canada&rsquo;s baseline cyber security controls for small and medium organizations. Get a score for each area, a control-by-control check against the baseline and CPCSC Level 1, your top priorities, a 90-day plan, the controls insurers ask about and the obligations to check.</p>
+  <div class="stat-row"><div><strong>13 + OC</strong><span>Cyber Centre baseline controls</span></div><div><strong>13</strong><span>CPCSC Level 1 controls</span></div><div><strong>12 min</strong><span>free, no sign-up</span></div></div>
   <div class="btn-row as-hero-cta"><a class="btn" href="#assess" data-cy="start">Start the free assessment</a><a class="as-textlink" href="#what">or see what it checks →</a></div>
 </div></div></section>
 
 <section class="section finder-section" id="assess" style="scroll-margin-top:84px;padding-top:72px"><div class="container">
   <div class="panel finder stack" id="cy">
     <div class="finder-intro" id="cy-intro">
-      <div class="stack"><p class="eyebrow">How it works</p><h2 class="h-lg">Nine short steps to your cyber readiness score.</h2>
-      <ol class="as-stepline"><li>Your business</li><li>Accounts</li><li>Devices</li><li>Backups</li><li>Email and payments</li><li>People</li><li>Readiness</li><li>Suppliers and AI</li></ol>
+      <div class="stack"><p class="eyebrow">How it works</p><h2 class="h-lg">Short steps to your cyber readiness score.</h2>
+      <ol class="as-stepline"><li>Your business</li><li>Leadership</li><li>Accounts</li><li>Updates</li><li>Network</li><li>Backups</li><li>Payments</li><li>People</li><li>Readiness</li><li>Suppliers and AI</li></ol>
       <p class="muted">Your results appear straight away and are not stored. Not sure of an answer? Choose &ldquo;Not sure&rdquo; and it goes on your list of things to find out.</p></div>
       <div class="btn-row"><button type="button" class="btn" data-cy="start">Start</button></div>
     </div>
@@ -102,6 +105,7 @@ page = f'''<!doctype html>
         <div class="btn-row"><button type="button" class="btn btn-ghost" data-cy="restart">Start again</button></div></div>
       <div class="cy-score" id="cy-score"></div>
       <div id="cy-areas"></div>
+      <div id="cy-std"></div>
       <div id="cy-top"></div>
       <div id="cy-unknown"></div>
       <div id="cy-plan"></div>
@@ -130,13 +134,13 @@ page = f'''<!doctype html>
           <div class="btn-row"><a class="btn" href="book">Book my free 30-minute review</a></div>
         </div>
       </div>
-      <p class="fm-note">This is a self-assessment based on your answers and the Canadian Centre for Cyber Security&rsquo;s baseline controls for small and medium organizations. It is not an audit, a certification or legal advice, and it cannot find technical weaknesses you are not aware of. Chmltech is not affiliated with the Cyber Centre. Questions checked November 2026.</p>
+      <p class="fm-note">This is a self-assessment based on your answers, built on the Canadian Centre for Cyber Security&rsquo;s baseline controls for small and medium organizations and mapped to the 13 CPCSC Level 1 controls. It is not a CyberSecure Canada audit, not the official CPCSC self-assessment, not a certification and not legal advice, and it cannot find technical weaknesses you are not aware of. Chmltech is not affiliated with the Government of Canada. Questions checked November 2026.</p>
     </div>
   </div>
 </div></section>
 
 <section class="section" id="what" style="scroll-margin-top:84px"><div class="container stack-lg">
-  <div class="section-head"><div class="stack"><p class="eyebrow">What it checks</p><h2 class="h-lg">Eight areas, mapped to the Cyber Centre&rsquo;s 13 baseline controls</h2></div></div>
+  <div class="section-head"><div class="stack"><p class="eyebrow">What it checks</p><h2 class="h-lg">Ten areas, mapped to the Government of Canada&rsquo;s baseline controls</h2></div></div>
   <div class="cy-cards">{cards}</div>
 </div></section>
 
@@ -146,6 +150,11 @@ page = f'''<!doctype html>
     <a href="post/why-attackers-target-small-businesses-and-what-an-incident-costs.html">Part 1: Why attackers target small businesses, and what one bad week costs<span aria-hidden="true">→</span></a>
     <a href="post/cybersecurity-for-small-businesses-tips-and-best-practices.html">Part 2: The baseline controls that stop most attacks<span aria-hidden="true">→</span></a>
     <a href="post/ransomware-proof-backups-for-small-businesses.html">Part 3: Backups that survive ransomware<span aria-hidden="true">→</span></a>
+    <a href="post/business-email-compromise-and-payment-fraud-for-small-businesses.html">Part 4: Business email compromise and payment fraud<span aria-hidden="true">→</span></a>
+    <a href="post/identity-and-access-mfa-passwords-and-leavers.html">Part 5: Identity and access<span aria-hidden="true">→</span></a>
+    <a href="post/one-page-cyber-incident-response-plan-for-small-businesses.html">Part 6: A one-page incident response plan<span aria-hidden="true">→</span></a>
+    <a href="post/cyber-insurance-for-small-businesses-in-canada.html">Part 7: Cyber insurance<span aria-hidden="true">→</span></a>
+    <a href="post/cybersecure-canada-and-cpcsc-certification-for-small-businesses.html">Part 8: CyberSecure Canada, CPCSC and questionnaires<span aria-hidden="true">→</span></a>
     <a href="challenge-page/cybersecurity-and-ransomware-basics-for-smes.html"><strong>Free course: Cybersecurity and Ransomware Basics for SMEs</strong><span aria-hidden="true">→</span></a>
   </div>
 </div></section>
