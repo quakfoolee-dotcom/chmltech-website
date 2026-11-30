@@ -572,7 +572,7 @@ def kpi():
 
 if __name__ == "__main__":
     check_kpis()
-    for a in (inv(), seo(), cyb(), doc(), kpi()):
+    for a in (inv(), seo(), doc(), kpi()):   # cyb() superseded by cyber_part2_article.py (V5.89)
         json.dump(a, open(os.path.join(HERE, a["slug"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(a["slug"][:50], len(re.sub(r"<svg.*?</svg>|<[^>]+>", " ", a["body"], flags=re.S).split()), "words")
     s, W, H = swim_svg(True)

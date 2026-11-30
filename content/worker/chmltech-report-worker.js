@@ -1,6 +1,7 @@
 /**
- * chmltech-report — Cloudflare Worker (V27)
- * Receives Digital Assessment and Funding Match reports (PDF + text; report_kind=funding for Funding Match)
+ * chmltech-report — Cloudflare Worker (V28)
+ * Receives Digital Assessment, Funding Match and Cyber Readiness reports (PDF + text; report_kind=funding for Funding Match,
+ * report_kind=cyber for the Cyber Readiness Assessment, added in V28)
  * from www.chmltech.com and emails them via Resend:
  *   1) to the visitor (PDF attached), reply-to info@chmltech.com
  *   2) a copy to Chmltech (full text report + PDF), reply-to the visitor
@@ -73,10 +74,13 @@ export default {
     if (!name || !EMAIL_RE.test(email) || fd.get('consent') !== 'yes') return json({ ok: false, error: 'invalid fields' }, 400, ch);
     const text = String(fd.get('report_text') || '').slice(0, MAX_TEXT);
     const industry = clean(fd.get('industry'), 120);
-    const kind = clean(fd.get('report_kind'), 20) === 'funding' ? 'funding' : 'digital';
-    const K = kind === 'funding'
-      ? { tool: 'Funding Match', doc: 'Funding Match', covers: 'best-fit grants, tax credits and loans for your project, a funding stack to explore, near misses to plan for and a readiness checklist', review: 'funding review', subj: 'Your Funding Match from Chmltech', owner: 'Funding match report', def: 'Chmltech_Funding_Match.pdf', note: 'Results are a starting point, not a decision on eligibility; confirm each program on its official page.' }
-      : { tool: 'Digital Needs Assessment', doc: 'Digital Roadmap', covers: 'your technology priorities, a first project, software options with demo questions, a 90-day action plan, AI tools to try and funding', review: 'roadmap review', subj: 'Your Digital Roadmap from Chmltech', owner: 'Digital Assessment report', def: 'Chmltech_Digital_Roadmap.pdf', note: 'Scores are our analyst rating from vendor information; confirm them in a demo.' };
+    const rk = clean(fd.get('report_kind'), 20);
+    const kind = rk === 'funding' || rk === 'cyber' ? rk : 'digital';
+    const KINDS = {
+      funding: { tool: 'Funding Match', doc: 'Funding Match', covers: 'best-fit grants, tax credits and loans for your project, a funding stack to explore, near misses to plan for and a readiness checklist', review: 'funding review', subj: 'Your Funding Match from Chmltech', owner: 'Funding match report', def: 'Chmltech_Funding_Match.pdf', note: 'Results are a starting point, not a decision on eligibility; confirm each program on its official page.' },
+      cyber: { tool: 'Cyber Readiness Assessment', doc: 'Cyber Readiness Report', covers: 'your score by area, your top priorities with how to fix them, a 90-day plan, the controls insurers commonly ask about and the obligations to check', review: 'cyber readiness review', subj: 'Your Cyber Readiness Report from Chmltech', owner: 'Cyber readiness report', def: 'Chmltech_Cyber_Readiness.pdf', note: 'This is a self-assessment based on your answers, not an audit, a certification or legal advice.' },
+      digital: { tool: 'Digital Needs Assessment', doc: 'Digital Roadmap', covers: 'your technology priorities, a first project, software options with demo questions, a 90-day action plan, AI tools to try and funding', review: 'roadmap review', subj: 'Your Digital Roadmap from Chmltech', owner: 'Digital Assessment report', def: 'Chmltech_Digital_Roadmap.pdf', note: 'Scores are our analyst rating from vendor information; confirm them in a demo.' } };
+    const K = KINDS[kind];
 
     // PDF
     const pdf = fd.get('report_pdf');
