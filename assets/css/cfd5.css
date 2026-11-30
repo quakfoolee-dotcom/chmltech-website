@@ -1,0 +1,55 @@
+/* CFD series Part 5: trust-check figure (script: assets/js/cfd5.js) */
+.prose .cfd5{margin:1.8em 0}
+.cfd5-box{background:var(--navy-deep,#061833);border:1px solid #1E3D6E;border-radius:14px;overflow:hidden;color:#F6F5F1}
+.cfd5-stage{position:relative;aspect-ratio:1/.6;background:radial-gradient(ellipse 65% 60% at 50% 50%,rgba(22,104,170,.30),rgba(22,104,170,0) 75%);overflow:hidden}
+.cfd5-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cfd5-chip{position:absolute;right:14px;top:10px;padding:5px 12px;border-radius:999px;font:600 12px/1.2 var(--font-head,sans-serif);letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#DCE7F5}
+.cfd5-chip.is-interp{background:rgba(250,210,60,.16);border-color:#FAD23C;color:#fff}
+.cfd5-tour{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
+.cfd5-tour i{display:block;height:100%;width:0;background:var(--green,#8DC63F)}
+.cfd5-tour.is-off{visibility:hidden}
+.prose .cfd5-wait{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:15px;color:#B4C2D6}
+.prose .cfd5-wait[hidden]{display:none}
+.cfd5-panel{display:flex;flex-direction:column;gap:16px;padding:18px 20px;border-top:1px solid #1E3D6E;background:rgba(255,255,255,.04)}
+.cfd5-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:16px 24px;align-items:center}
+.cfd5-ctrl{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cfd5-chart svg{display:block;width:100%;height:auto}
+.cfd5-chart text{font-family:var(--font-body,sans-serif);font-size:10px;fill:#B4C2D6}
+.cfd5-sl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cfd5-sl.is-off{opacity:.35;pointer-events:none}
+.cfd5-sl label,.cfd5-lab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;line-height:1.3;color:#DCE7F5}
+.cfd5-sl output{font:600 14.5px/1.2 var(--font-head,sans-serif);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cfd5-sl input{width:100%;margin:0;accent-color:var(--green,#8DC63F)}
+.cfd5-hint{font-size:12px;line-height:1.4;color:#9FB2CC}
+.cfd5-sl input:focus-visible,.cfd5-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cfd5-seg{display:flex;gap:8px;flex-wrap:wrap}
+.cfd5-btn{flex:1 1 auto;font:600 13.5px/1.2 var(--font-body,sans-serif);padding:8px 12px;border-radius:8px;border:1px solid #5E7AA6;background:transparent;color:#E6EEF8;cursor:pointer;white-space:nowrap}
+.cfd5-btn:hover{border-color:#fff}
+.cfd5-btn[aria-pressed="true"]{background:rgba(141,198,63,.2);border-color:var(--green,#8DC63F);color:#fff}
+.cfd5-cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 14px}
+.cfd5-cell{border-top:2px solid #2D5FA0;padding-top:9px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0}
+.cfd5-cell.cfd5-key{border-top-color:var(--green,#8DC63F)}
+.cfd5-cell.cfd5-diff{border-top-color:#FAD23C}
+.cfd5-cell .k{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#9FB2CC;line-height:1.3}
+.cfd5-cell strong{font:600 17px/1.1 var(--font-head,sans-serif);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cfd5-foot{display:flex}
+.prose .cfd5-say{flex:1 1 auto;margin:0;font-size:15px;line-height:1.55;color:#DCE7F5;min-height:3.1em}
+.prose ul.cfd5-legend{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid #1E3D6E;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12.5px;line-height:1.4;color:#B4C2D6}
+.prose .cfd5-legend li{display:flex;align-items:center;gap:7px;margin:0;padding:0}
+.cfd5-legend li::before{content:none!important}
+.cfd5-legend i{width:10px;height:10px;border-radius:2px}
+.cfd5-legend i.grad{width:64px;background:linear-gradient(90deg,#2846C8,#28BEE6 25%,#5AD26E 50%,#FAD23C 75%,#F04632)}
+.cfd5-legend i.bub{border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.cfd5-legend i.ln{width:22px;height:0;border-top:2px solid #fff;border-radius:0}
+.cfd5-legend i.ln.dash{border-top:2px dashed #FAD23C}
+/* Figure 1: wide row on desktop, vertical stack on phones */
+.cfd5-f1n{display:none}
+@media (max-width:560px){.cfd5-f1w{display:none}.cfd5-f1n{display:block}}
+@media (max-width:640px){
+  .cfd5-stage{aspect-ratio:1/.9}
+  .cfd5-top{grid-template-columns:minmax(0,1fr)}
+  .cfd5-cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cfd5-cell strong{font-size:15px}
+  .prose .cfd5-say{min-height:6.2em}
+  .cfd5-btn{padding:7px 9px;font-size:13px}
+}

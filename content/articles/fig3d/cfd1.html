@@ -1,0 +1,40 @@
+<p>Figure 2 is a real flow solver running in your browser: the lattice Boltzmann method on a grid of 26,000 points, solving the flow past an object in a channel continuously while you watch. It starts with the flow switched on around a cylinder. Watch the wake grow, then, above a Reynolds number of about 47, start to swing from side to side and shed vortices. The figure tours the four shapes on its own, staying on each until its wake has developed; pick a shape, change the Reynolds number, or compare all four at once.</p>
+<figure class="cfd1" id="cfd1">
+<div class="cfd1-box">
+<div class="cfd1-stage" id="cfd1-stage">
+<canvas id="cfd1-cv" role="img" aria-label="Live two-dimensional simulation of liquid flowing from left to right along a channel past an object near the left end. Colours show the local speed, from dark blue for still liquid to red for the fastest. Light tracer streaks are carried by the flow. Behind the object a wake of slow liquid forms; at higher Reynolds numbers it swings from side to side and sheds a row of alternating vortices downstream."></canvas>
+<div class="cfd1-grid" id="cfd1-grid" hidden></div>
+<span class="cfd1-chip" id="cfd1-chip">Wake forming</span>
+<span class="cfd1-tour" id="cfd1-tour" aria-hidden="true"><i></i></span>
+</div>
+<div class="cfd1-panel">
+<div class="cfd1-top">
+<div class="cfd1-ctl">
+<span class="cfd1-lab" id="cfd1-shape-l">Object in the flow</span>
+<div class="cfd1-seg" role="group" aria-labelledby="cfd1-shape-l"><button type="button" class="cfd1-btn" data-shape="cylinder" aria-pressed="true">Cylinder</button><button type="button" class="cfd1-btn" data-shape="square" aria-pressed="false">Square bar</button><button type="button" class="cfd1-btn" data-shape="plate" aria-pressed="false">Flat plate</button><button type="button" class="cfd1-btn" data-shape="airfoil" aria-pressed="false">Airfoil</button><button type="button" class="cfd1-btn" data-shape="all" aria-pressed="false">Compare all</button></div>
+</div>
+<div class="cfd1-ctl">
+<label for="cfd1-re">Reynolds number <output id="cfd1-re-o" for="cfd1-re">100</output></label>
+<input type="range" id="cfd1-re" min="10" max="160" step="5" value="100">
+</div>
+<div class="cfd1-ctl">
+<span class="cfd1-lab" id="cfd1-view-l">Colour by</span>
+<div class="cfd1-seg" role="group" aria-labelledby="cfd1-view-l"><button type="button" class="cfd1-btn" data-view="speed" aria-pressed="true">Speed</button><button type="button" class="cfd1-btn" data-view="vort" aria-pressed="false">Vorticity (spin)</button></div>
+</div>
+</div>
+<div class="cfd1-cells">
+<div class="cfd1-cell cfd1-key"><span class="k">Flow state</span><strong id="cfd1-state">Starting</strong></div>
+<div class="cfd1-cell"><span class="k" id="cfd1-wl">Water past a 10&nbsp;mm rod</span><strong id="cfd1-w">10 mm/s</strong></div>
+<div class="cfd1-cell"><span class="k">Shedding, Strouhal number</span><strong id="cfd1-st">–</strong></div>
+<div class="cfd1-cell"><span class="k">Drag coefficient</span><strong id="cfd1-cd">–</strong></div>
+<div class="cfd1-cell"><span class="k">Time steps solved</span><strong id="cfd1-t">0</strong></div>
+</div>
+<div class="cfd1-foot">
+<p class="cfd1-say" id="cfd1-say" aria-live="polite">A cylinder at a Reynolds number of 100. The flow has just been switched on: watch the wake grow behind the cylinder, then start to swing.</p>
+<button type="button" class="cfd1-btn" id="cfd1-restart">Restart the flow</button>
+</div>
+<ul class="cfd1-legend" aria-hidden="true"><li><i class="grad" id="cfd1-grad"></i><span id="cfd1-leg">Local speed, still to 1.6 × inlet speed</span></li><li><i class="trc"></i>Tracers carried by the flow</li></ul>
+</div>
+</div>
+<figcaption>Figure 2. A live lattice Boltzmann simulation (D2Q9 lattice, two-relaxation-time collision) of two-dimensional flow past an object in a channel 100 grid points high and 260 long. The object is 12 points across, so it blocks 12% of the channel; the walls are frictionless, the inlet speed is fixed and the outlet is open. The Reynolds number is based on the object's size across the flow (the chord for the airfoil, set at 8° to the flow); it stops at 160 because this grid cannot resolve faster flows. "Compare all" runs four smaller channels, 208 by 80 points. The Strouhal number and drag coefficient are measured live from the force on the object; the blockage makes both a little higher than for an object in open water. The motion is shown at the solver's own pace, not in real time.</figcaption>
+</figure>

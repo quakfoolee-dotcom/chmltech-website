@@ -1,0 +1,31 @@
+<figure class="cfd3" id="cfd3" data-src="../assets/data/cfd/part3/">
+<div class="cfd3-box">
+<div class="cfd3-pick" role="group" aria-label="Choose a mesh">
+<button type="button" class="cfd3-btn" data-mesh="u20" aria-pressed="true">20 × 20</button><button type="button" class="cfd3-btn" data-mesh="u40" aria-pressed="false">40 × 40</button><button type="button" class="cfd3-btn" data-mesh="u80" aria-pressed="false">80 × 80</button><button type="button" class="cfd3-btn" data-mesh="u160" aria-pressed="false">160 × 160</button><button type="button" class="cfd3-btn" data-mesh="g40w" aria-pressed="false">40 × 40, fine at walls</button><button type="button" class="cfd3-btn" data-mesh="g40c" aria-pressed="false">40 × 40, fine in middle</button><button type="button" class="cfd3-btn cfd3-all" data-mesh="all" aria-pressed="false">Compare all</button>
+</div>
+<div class="cfd3-tour" aria-hidden="true"><i id="cfd3-bar"></i></div>
+<div class="cfd3-main">
+<div class="cfd3-stage" id="cfd3-stage">
+<canvas id="cfd3-cv" role="img" aria-label="Square cavity of liquid with its top wall, the lid, sliding to the right at 1 metre per second. Colours show the solved speed in each mesh cell, from dark blue for still liquid to red for fast. White streaks are tracers carried round by the solved flow: one large clockwise vortex fills the cavity, with small slow eddies in the two bottom corners. Thin lines show the mesh. On a coarse mesh the cells are large and blocky and the vortex is too weak; on finer meshes the cells shrink and the answer stops changing."></canvas>
+<span class="cfd3-chip" id="cfd3-chip">20 × 20 · 400 cells</span>
+</div>
+<div class="cfd3-grid" id="cfd3-grid" hidden></div>
+<div class="cfd3-side">
+<div class="cfd3-tabs" role="group" aria-label="Chart"><button type="button" class="cfd3-btn cfd3-sm" data-chart="conv" aria-pressed="true">Answer vs cells</button><button type="button" class="cfd3-btn cfd3-sm" data-chart="prof" aria-pressed="false">Centreline profile</button></div>
+<svg id="cfd3-svg" viewBox="0 0 320 258" role="img" aria-label="Chart of the strongest backward velocity on the vertical centreline against the number of cells on a log scale. The uniform meshes climb from 0.319 toward the benchmark value of 0.3886 metres per second and level off at 0.3872 on the finest mesh. The finest mesh carries its grid convergence index band of plus or minus 0.0019, which contains the benchmark. The extrapolated value, 0.3887, is plotted as a separate ring and sits on the benchmark. The mesh fine at the walls, 0.3768, sits above the uniform mesh with the same cells; the mesh fine in the middle, 0.3497, sits well below it."></svg>
+<label class="cfd3-chk"><input type="checkbox" id="cfd3-lines" checked> Show mesh lines</label>
+</div>
+</div>
+<p class="cfd3-for" id="cfd3-for" hidden>Readouts below: the finest mesh, 160 × 160</p>
+<div class="cfd3-cells">
+<div class="cfd3-cell"><span class="k">Cells</span><strong id="cfd3-n">400</strong></div>
+<div class="cfd3-cell"><span class="k">Iterations</span><strong id="cfd3-it">606</strong></div>
+<div class="cfd3-cell"><span class="k">CPU time, 1 core</span><strong id="cfd3-t">0.25 s</strong></div>
+<div class="cfd3-cell cfd3-key"><span class="k">Strongest backflow</span><strong id="cfd3-u">0.319 m/s</strong></div>
+<div class="cfd3-cell"><span class="k">Off the benchmark</span><strong id="cfd3-e">−17.9%</strong></div>
+</div>
+<p class="cfd3-say" id="cfd3-say" aria-live="polite">20 × 20 mesh: 400 cells. The vortex is there, but the strongest backward flow on the centreline is 0.319 m/s, 17.9% short of the benchmark.</p>
+<ul class="cfd3-legend" aria-hidden="true"><li><i class="grad"></i>Solved speed, 0 to 0.8 m/s and over</li><li><i class="trc"></i>Tracers carried by the solved flow</li><li><i class="ml"></i>Mesh lines</li><li><i class="pt"></i>Strongest backflow on the centreline</li></ul>
+</div>
+<figcaption>Figure 2. The same lid-driven cavity (Reynolds number 1,000) solved in OpenFOAM v1912 on six meshes. Each colour block is one cell of the solved field, and the tracers move with the solved velocity, slowed down. The chart compares the strongest backward velocity on the vertical centreline with the published benchmark of Botella and Peyret (1998), −0.3886 m/s, and shows the grid convergence index band on the finest mesh and the extrapolated value. Times are the solver's CPU time on one core of the computer used for this article; yours will differ, but the ratios between meshes are what matter.</figcaption>
+</figure>
