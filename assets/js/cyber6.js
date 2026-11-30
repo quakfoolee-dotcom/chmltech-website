@@ -12,7 +12,7 @@
     }).join('');
     sheet.innerHTML = '<h2>Cyber incident response plan</h2><p class="sub">Keep printed copies at the office and at home. Review every year. Date: ' + new Date().toLocaleDateString('en-CA') + '</p>' +
       '<table>' + rows + '</table>' +
-      '<h3>First steps</h3><ol><li><b>Report</b> anything suspicious to the incident lead at once. No blame.</li><li><b>Isolate</b>: unplug affected devices from the network. Do not wipe or rebuild them.</li>' +
+      '<h3>First steps</h3><ol><li><b>Report</b> anything suspicious to the incident lead at once. No blame.</li><li><b>Isolate</b>: unplug affected devices from the network but leave them switched on. Do not wipe or rebuild them.</li>' +
       '<li><b>Call</b> the IT provider or response firm and the insurer hotline; the bank fraud line if money moved.</li><li><b>Assess</b>: what is affected, is personal information involved, is it still spreading?</li>' +
       '<li><b>Recover</b>: clean rebuild, restore from the offline or immutable copy, reset passwords, check mailbox rules.</li>' +
       '<li><b>Report</b>: Canadian Centre for Cyber Security, local police, Canadian Anti-Fraud Centre; the privacy regulator and affected people if the law requires it.</li>' +

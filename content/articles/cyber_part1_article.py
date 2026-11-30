@@ -201,7 +201,7 @@ def body():
 {fig(fig_cost(), 2, "Where the money goes in the example. Most of the cost is not the IT bill: the largest part is paying people who cannot work.")}
 <p>Four things stand out:</p>
 <ul>
-<li><strong>The IT bill is about a quarter of the total.</strong> Wages paid while people cannot work are the largest single cost, and customers who quietly move to a competitor afterwards cost almost as much as the IT bill.</li>
+<li><strong>The IT bill is about a quarter of the total</strong> (a third with legal costs). Wages paid while people cannot work are the largest single cost, and customers who quietly move to a competitor afterwards cost almost as much as the IT bill.</li>
 <li><strong>Every day counts.</strong> In this example each disrupted day costs about {m(round(PERDAY, -2))}. Anything that shortens recovery, such as a tested backup and a written response plan, pays back quickly.</li>
 <li><strong>Some costs are not in the table.</strong> Late-delivery penalties, a higher insurance premium at renewal, staff overtime to catch up and management time all add to it.</li>
 <li><strong>The ransom is not a shortcut.</strong> Paying does not guarantee you get your data back, the attacker may come back for more, and your data may still be published.{C.cite("rto")}</li>

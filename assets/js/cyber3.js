@@ -53,7 +53,7 @@
       var s = STAGES[i], o = '<defs>' + ['r', 'g', 'n'].map(function (k) { var c = k === 'r' ? RED : k === 'g' ? GREEN : MUT; return '<marker id="cy3a-' + k + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="' + c + '"/></marker>'; }).join('') + '</defs>';
       var L = NODES.live, rx = L.x + L.w, my = L.y + L.h / 2;
       function path(d, c, dash, anim) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="2"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linejoin="round" marker-end="url(#cy3a-' + (c === RED ? 'r' : c === GREEN ? 'g' : 'n') + ')"' + (anim && !reduce ? ' class="cy3-flow"' : '') + '/>'; }
-      var cx = NODES.nas.x - 4, ny = NODES.nas.y + 32, sy = NODES.sync.y + 32, iy = NODES.imm.y + 32;
+      var cx = NODES.nas.x - 1, ny = NODES.nas.y + 32, sy = NODES.sync.y + 32, iy = NODES.imm.y + 32;
       // flows: right-angle lines from the server's right face to each copy's left face (normal day only)
       if (s.flow === 'backup') {
         o += path('M' + rx + ',' + (my - 20) + ' H240 V' + ny + ' H' + cx, MUT, '5 4', true);
@@ -67,8 +67,8 @@
       if (s.flow === 'enc') o += path('M' + rx + ',' + my + ' H260 V' + sy + ' H' + cx, RED, '5 4', true);
       if (s.flow === 'restore') {
         // into the server's bottom face, running below it
-        o += path('M' + (NODES.imm.x) + ',' + (iy + 10) + ' H' + (L.x + 110) + ' V' + (L.y + L.h + 4), GREEN, '8 5', true);
-        o += path('M' + (NODES.off.x + 40) + ',' + (NODES.off.y + NODES.off.h) + ' V300 H' + (L.x + 60) + ' V' + (L.y + L.h + 4), GREEN, '8 5', true);
+        o += path('M' + (NODES.imm.x) + ',' + (iy + 10) + ' H' + (L.x + 110) + ' V' + (L.y + L.h + 1), GREEN, '8 5', true);
+        o += path('M' + (NODES.off.x + 40) + ',' + (NODES.off.y + NODES.off.h) + ' V300 H' + (L.x + 60) + ' V' + (L.y + L.h + 1), GREEN, '8 5', true);
         o += '<text x="420" y="292" text-anchor="middle" font-size="12" font-weight="600" fill="' + GREEN + '">restore from the copies that survived</text>';
       }
       // attacker: top left above the server; lines run at right angles and enter the left or top face of a box

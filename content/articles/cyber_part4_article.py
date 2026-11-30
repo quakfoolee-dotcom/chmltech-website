@@ -78,7 +78,7 @@ def fig_swim():
     return svg("Swim lane map of the call-back rule with four lanes: email inbox, accounts payable, the supplier on a known number, "
                "and a second approver. 1, an email asks to change a supplier's bank details. 2, accounts payable freezes: no change "
                "and no payment, and logs the request. 3, accounts payable calls the supplier on a number already on file. If the "
-               "supplier does not confirm, stop and report it as fraud. If confirmed, 4, the supplier confirms the change by phone. "
+               "supplier does not confirm, stop and report the email as fraud. If confirmed, 4, the supplier states the account details themselves on the call. "
                "5, a second approver checks the call note and approves the change. 6, accounts payable makes the change and confirms "
                "the next payment. Never use a phone number, link or contact from the email itself.", W, H, s, 680)
 

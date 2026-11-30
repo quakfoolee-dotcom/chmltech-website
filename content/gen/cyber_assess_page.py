@@ -24,20 +24,20 @@ descr = ('Check your business against the Government of Canada baseline cyber se
          'Level 1 controls. Free score, priorities and 90-day plan.')
 AREAS = [
     ('Leadership and planning', 'A named leader and budget, a written policy, a list of your systems and data, a simple risk assessment, scope, threats and an improvement plan.', 'organizational controls'),
-    ('Accounts and access', 'Multi-factor authentication, admin rights, leavers and passwords.', '5, 12'),
+    ('Accounts and access', 'Multi-factor authentication, admin rights, leavers and passwords.', '5, 9, 12'),
     ('Updates and malware protection', 'Automatic updates, internet-facing devices, end-of-support devices and endpoint protection.', '2, 3'),
     ('Network, devices and media', 'Firewall, DNS filtering and guest Wi-Fi, default passwords, card and finance systems, managed devices, mobile rules, encryption, USB drives, disposal and physical access.', '4, 8, 9, 13'),
     ('Backups and recovery', 'What is backed up, an offline or immutable copy, restore tests and restore time.', '7'),
-    ('Email and payment fraud', 'Bank-detail changes, payment approvals, email filtering and DMARC.', '6, 9'),
+    ('Email and payment fraud', 'Bank-detail changes, payment approvals, email filtering and DMARC.', '9'),
     ('People and training', 'Training, practice phishing and how staff report problems.', '6'),
     ('Incident readiness', 'A written response plan, cyber insurance and breach reporting.', '1'),
-    ('Suppliers, cloud and AI', 'Cloud apps, IT provider access, AI use rules, your website and what you publish.', '10, 11'),
+    ('Suppliers, cloud and AI', 'Cloud apps, IT provider access, AI use rules, your website and what you publish.', '5, 10, 11, 12'),
     ('Plant and control systems', 'Network separation, vendor remote access and copies of PLC programs. Asked only if you run networked production equipment.', '7, 9, 12')]
 cards = ''.join(f'<div class="cy-card"><h3>{n}</h3><p>{d}</p><p class="cy-ctl">{("Baseline controls " + c) if c[0].isdigit() else c.capitalize()}</p></div>' for n, d, c in AREAS)
 FAQ = [
     ('Who is this for?', 'Owners and managers of Canadian businesses with fewer than 500 employees (the Cyber Centre&rsquo;s definition of small and medium), with or without an IT department. You do not need technical knowledge; where you are not sure, choose &ldquo;Not sure&rdquo; and find out later.'),
     ('Which Canadian standards is it based on?', 'Questions are mapped to the Government of Canada&rsquo;s <a href="https://cyber.gc.ca/en/guidance/baseline-cyber-security-controls-small-and-medium-organizations" rel="noopener" target="_blank">Baseline Cyber Security Controls for Small and Medium Organizations</a> (V1.2) from the Canadian Centre for Cyber Security, covering the organizational controls and all 13 baseline controls, and to the 13 controls of <a href="https://www.canada.ca/en/public-services-procurement/services/industrial-security/security-requirements-contracting/cyber-security-certification-defence-suppliers-canada/program-overview.html" rel="noopener" target="_blank">CPCSC Level 1</a>, the certification for defence suppliers, drawn from the Cyber Centre&rsquo;s ITSP.10.171. The assessment checks the key requirements of each control, not every sub-requirement. It also gives an indicative check of areas that CAN/DGSI 104, the National Standard of Canada used for CyberSecure Canada certification, adds to the baseline. A few questions (payment approvals, AI use) go beyond these standards.'),
-    ('Is it the official CPCSC self-assessment or a CyberSecure Canada audit?', 'No. CPCSC Level 1 is an annual self-assessment: suppliers confirm the 13 controls, usually with the government&rsquo;s online tool, and record it in their CanadaBuys supplier profile. CyberSecure Canada certification is granted only by a certification body accredited through the Standards Council of Canada, against CAN/DGSI 104. This assessment is a free readiness check to prepare for either.'),
+    ('Is it the official CPCSC self-assessment or a CyberSecure Canada audit?', 'No. CPCSC Level 1 is an annual self-assessment: suppliers attest that they meet all 13 controls (PSPC&rsquo;s online self-assessment tool is optional but encouraged) and add the proof and expiry date to their CanadaBuys supplier profile. CyberSecure Canada certification is granted only by a certification body accredited through the Standards Council of Canada, against CAN/DGSI 104. This assessment is a free readiness check to prepare for either.'),
     ('How is the score worked out?', 'Each answer scores 0 to 3 points. &ldquo;Not sure&rdquo; scores zero and is listed as something to find out; &ldquo;does not apply&rdquo; is left out. Each area is scored out of 100, and the overall score weights the areas that stop the most attacks (accounts and backups) highest. Separately, each baseline control is shown as in place, partly in place or a gap, and each CPCSC Level 1 control as in place only when every related answer shows it fully implemented.'),
     ('Is it an audit or a certification?', 'No. It is a self-assessment based on your answers. It cannot find technical weaknesses you do not know about. Use it to decide what to fix first and what to ask your IT provider.'),
     ('What happens to my answers?', 'Your results are worked out in your browser and are not stored by this page. The site uses Microsoft Clarity analytics, and the assessment area is masked so your answers are not recorded. Your answers leave your browser only if you ask for the PDF report: it goes to your email and to Chmltech so we can follow up if you want a review. If our report service is unavailable, the form falls back to our form provider, Web3Forms, so we can send the report by hand.'),
@@ -89,8 +89,8 @@ page = f'''<!doctype html>
   <div class="panel finder stack" id="cy" data-clarity-mask="true">
     <div class="finder-intro" id="cy-intro">
       <div class="stack"><p class="eyebrow">How it works</p><h2 class="h-lg">Short steps to your cyber readiness score.</h2>
-      <ol class="as-stepline"><li>Your business</li><li>Leadership</li><li>Accounts</li><li>Updates</li><li>Network</li><li>Backups</li><li>Payments</li><li>People</li><li>Readiness</li><li>Suppliers and AI</li></ol>
-      <p class="muted">Your results appear straight away and are not stored. Not sure of an answer? Choose &ldquo;Not sure&rdquo; and it goes on your list of things to find out.</p></div>
+      <ol class="as-stepline"><li>Your business</li><li>Your IT</li><li>Leadership</li><li>Accounts</li><li>Updates</li><li>Network</li><li>Media and premises</li><li>Backups</li><li>Payments</li><li>People</li><li>Readiness</li><li>Suppliers and AI</li></ol>
+      <p class="muted">Your results appear straight away; your answers are scored in your browser and not saved by us. Not sure of an answer? Choose &ldquo;Not sure&rdquo; and it goes on your list of things to find out.</p></div>
       <div class="btn-row"><button type="button" class="btn" data-cy="start">Start</button></div>
     </div>
     <div class="finder-quiz" id="cy-quiz" hidden>

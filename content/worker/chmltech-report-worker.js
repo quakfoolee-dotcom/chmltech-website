@@ -1,7 +1,7 @@
 /**
- * chmltech-report — Cloudflare Worker (V28)
+ * chmltech-report — Cloudflare Worker (V29)
  * Receives Digital Assessment, Funding Match and Cyber Readiness reports (PDF + text; report_kind=funding for Funding Match,
- * report_kind=cyber for the Cyber Readiness Assessment, added in V28; V28 also checks the Turnstile hostname)
+ * report_kind=cyber for the Cyber Readiness Assessment, added in V28; V28 also checks the Turnstile hostname; V29 fails closed on a missing hostname, rate-limits by IP and email when an RL binding exists, and rejects PDFs with active content)
  * from www.chmltech.com and emails them via Resend:
  *   1) to the visitor (PDF attached), reply-to info@chmltech.com
  *   2) a copy to Chmltech (full text report + PDF), reply-to the visitor
@@ -70,7 +70,7 @@ export default {
     if (!tv.success) return json({ ok: false, error: 'verification failed' }, 403, ch);
     // V28: the Turnstile token must have been issued on one of our own pages
     const hosts = cfg(env, 'ALLOWED_ORIGINS').split(',').map(o => o.trim().replace(/^https?:\/\//, ''));
-    if (tv.hostname && !hosts.includes(tv.hostname)) return json({ ok: false, error: 'verification failed' }, 403, ch);
+    if (!tv.hostname || !hosts.includes(tv.hostname)) return json({ ok: false, error: 'verification failed' }, 403, ch);
 
     // fields
     const name = clean(fd.get('name'), 120), email = clean(fd.get('email'), 254), company = clean(fd.get('company'), 160);
@@ -91,6 +91,15 @@ export default {
     const buf = await pdf.arrayBuffer();
     const head = new TextDecoder().decode(buf.slice(0, 5));
     if (head !== '%PDF-') return json({ ok: false, error: 'pdf' }, 400, ch);
+    // V29: our jsPDF reports never contain scripts, launch actions or embedded files (jsPDF does add a harmless /OpenAction zoom)
+    const body = new TextDecoder('latin1').decode(new Uint8Array(buf));
+    if (/\/(JavaScript|JS|Launch|EmbeddedFile|AA)\b/.test(body)) return json({ ok: false, error: 'pdf' }, 400, ch);
+    // V29: optional Cloudflare Rate Limiting binding "RL" (e.g. 3 requests per hour per IP and email)
+    if (env.RL && typeof env.RL.limit === 'function') {
+      const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+      const { success } = await env.RL.limit({ key: ip + '|' + email.toLowerCase() });
+      if (!success) return json({ ok: false, error: 'rate' }, 429, ch);
+    }
     const fileName = clean(pdf.name, 80).replace(/[^A-Za-z0-9_.-]/g, '_') || K.def;
     const attachment = [{ filename: fileName.endsWith('.pdf') ? fileName : fileName + '.pdf', content: toBase64(buf) }];
 
