@@ -1,0 +1,51 @@
+<figure class="cfd2" id="cfd2" data-src="../assets/data/cfd/part2/bfs.json">
+<div class="cfd2-box">
+<div class="cfd2-tabs" role="group" aria-label="How to show the result">
+<button type="button" class="cfd2-btn" data-view="contour" aria-pressed="true">Contours</button><button type="button" class="cfd2-btn" data-view="vector" aria-pressed="false">Vectors</button><button type="button" class="cfd2-btn" data-view="stream" aria-pressed="false">Streamlines</button><button type="button" class="cfd2-btn" data-view="line" aria-pressed="false">Line plot</button><button type="button" class="cfd2-btn" data-view="all" aria-pressed="false">Compare all</button>
+</div>
+<div class="cfd2-tour" id="cfd2-tour"><i></i><span>Touring the four views</span></div>
+<div class="cfd2-one" id="cfd2-one">
+<div class="cfd2-stage"><canvas id="cfd2-cv" role="img" aria-label="Solved laminar flow over a backward-facing step at a Reynolds number of 800. Liquid enters along the upper half of a channel on the left and the channel suddenly doubles in height. The fast jet bends down and meets the lower wall about six channel heights downstream. Behind the step a slow bubble of liquid turns over. A second, thinner bubble forms on the upper wall between about five and ten and a half channel heights. The picture can be drawn as colour contours, velocity arrows, streamlines with moving tracers, or a line plot along a probe line."></canvas></div>
+<div class="cfd2-bar" id="cfd2-cbar"><canvas id="cfd2-cbcv" aria-hidden="true"></canvas><span class="lo" id="cfd2-cblo"></span><span class="mid" id="cfd2-cbname"></span><span class="hi" id="cfd2-cbhi"></span></div>
+<div class="cfd2-plot" id="cfd2-plot" hidden><svg id="cfd2-psvg" viewBox="0 0 640 220" role="img" aria-label="Line plot of the axial velocity along the probe line."></svg></div>
+</div>
+<div class="cfd2-all" id="cfd2-all" hidden>
+<div class="cfd2-cell"><span class="cfd2-tag">Contours: speed</span><canvas aria-hidden="true"></canvas></div>
+<div class="cfd2-cell"><span class="cfd2-tag">Vectors</span><canvas aria-hidden="true"></canvas></div>
+<div class="cfd2-cell"><span class="cfd2-tag">Streamlines</span><canvas aria-hidden="true"></canvas></div>
+<div class="cfd2-cell"><span class="cfd2-tag">Line plot: u at x = 3 H</span><svg viewBox="0 0 640 220" aria-hidden="true"></svg></div>
+</div>
+<div class="cfd2-ctrl">
+<div class="cfd2-grp" data-for="contour">
+<div class="cfd2-sl"><span class="cfd2-lab" id="cfd2-q-l">Quantity</span><div class="cfd2-seg" role="group" aria-labelledby="cfd2-q-l"><button type="button" class="cfd2-btn" data-q="speed" aria-pressed="true">Speed</button><button type="button" class="cfd2-btn" data-q="u" aria-pressed="false">Axial velocity u</button><button type="button" class="cfd2-btn" data-q="p" aria-pressed="false">Pressure</button></div></div>
+<div class="cfd2-sl"><span class="cfd2-lab" id="cfd2-m-l">Colour scale</span><div class="cfd2-seg" role="group" aria-labelledby="cfd2-m-l"><button type="button" class="cfd2-btn" data-map="seq" aria-pressed="true">Sequential</button><button type="button" class="cfd2-btn" data-map="div" aria-pressed="false">Diverging</button><button type="button" class="cfd2-btn" data-map="rain" aria-pressed="false">Rainbow</button><button type="button" class="cfd2-btn" id="cfd2-band" aria-pressed="false">Bands</button><button type="button" class="cfd2-btn" id="cfd2-log" aria-pressed="false">Log</button></div></div>
+<div class="cfd2-sl"><label for="cfd2-top">Top of the colour range <output id="cfd2-top-o" for="cfd2-top">100% of the maximum</output></label><input type="range" id="cfd2-top" min="10" max="100" step="5" value="100"></div>
+</div>
+<div class="cfd2-grp" data-for="vector" hidden>
+<div class="cfd2-sl"><label for="cfd2-dens">Arrow spacing <output id="cfd2-dens-o" for="cfd2-dens">0.25 H</output></label><input type="range" id="cfd2-dens" min="0" max="6" step="1" value="3"></div>
+<div class="cfd2-sl"><span class="cfd2-lab" id="cfd2-len-l">Arrow length</span><div class="cfd2-seg" role="group" aria-labelledby="cfd2-len-l"><button type="button" class="cfd2-btn" data-len="scale" aria-pressed="true">To scale</button><button type="button" class="cfd2-btn" data-len="same" aria-pressed="false">All the same</button></div></div>
+</div>
+<div class="cfd2-grp" data-for="stream" hidden>
+<div class="cfd2-sl"><span class="cfd2-lab" id="cfd2-seed-l">Where the lines start</span><div class="cfd2-seg" role="group" aria-labelledby="cfd2-seed-l"><button type="button" class="cfd2-btn" data-seed="inlet" aria-pressed="false">Inlet only</button><button type="button" class="cfd2-btn" data-seed="all" aria-pressed="true">Across the whole channel</button></div></div>
+<div class="cfd2-sl"><label for="cfd2-ns">Number of lines <output id="cfd2-ns-o" for="cfd2-ns">24</output></label><input type="range" id="cfd2-ns" min="4" max="60" step="2" value="24"></div>
+</div>
+<div class="cfd2-grp" data-for="line" hidden>
+<div class="cfd2-sl"><span class="cfd2-lab" id="cfd2-pr-l">Probe line</span><div class="cfd2-seg" role="group" aria-labelledby="cfd2-pr-l"><button type="button" class="cfd2-btn" data-probe="v" aria-pressed="true">Across the channel</button><button type="button" class="cfd2-btn" data-probe="h" aria-pressed="false">Along the channel</button></div></div>
+<div class="cfd2-sl"><label for="cfd2-pos" id="cfd2-pos-l">Probe position (or drag the line) <output id="cfd2-pos-o" for="cfd2-pos">x = 3.0 H</output></label><input type="range" id="cfd2-pos" min="0" max="1000" step="1" value="150"></div>
+</div>
+<div class="cfd2-grp cfd2-view" data-for="any">
+<div class="cfd2-sl"><span class="cfd2-lab" id="cfd2-win-l">Window</span><div class="cfd2-seg" role="group" aria-labelledby="cfd2-win-l"><button type="button" class="cfd2-btn" data-win="10" aria-pressed="true">x = 0 to 10 H</button><button type="button" class="cfd2-btn" data-win="20" aria-pressed="false">0 to 20 H</button></div></div>
+<div class="cfd2-sl"><span class="cfd2-lab" id="cfd2-st-l">Height drawn</span><div class="cfd2-seg" role="group" aria-labelledby="cfd2-st-l"><button type="button" class="cfd2-btn" data-st="3" aria-pressed="true">Stretched 3×</button><button type="button" class="cfd2-btn" data-st="1" aria-pressed="false">True shape</button></div></div>
+</div>
+</div>
+<div class="cfd2-cells">
+<div class="cfd2-cell2 cfd2-key"><span class="k">Lower bubble reattaches</span><strong id="cfd2-r1">x = 6.09 H</strong><em>benchmark 6.10 H</em></div>
+<div class="cfd2-cell2"><span class="k">Upper-wall bubble</span><strong id="cfd2-r2">4.77 to 10.51 H</strong><em>benchmark 4.85 to 10.48 H</em></div>
+<div class="cfd2-cell2"><span class="k">Fastest reverse flow</span><strong id="cfd2-r3">0.20 U</strong><em>near the lower wall</em></div>
+<div class="cfd2-cell2"><span class="k" id="cfd2-r4k">Mesh</span><strong id="cfd2-r4">96,000 cells</strong><em id="cfd2-r4e">velocity residuals below 10⁻⁸</em></div>
+</div>
+<p class="cfd2-say" id="cfd2-say" aria-live="polite"></p>
+<p class="cfd2-nojs" id="cfd2-nojs">Loading the solved flow field…</p>
+</div>
+<figcaption>Figure 2. One solved result drawn four ways: laminar flow over a backward-facing step at a Reynolds number of 800, solved in OpenFOAM v1912 with simpleFoam on a 1,200 × 80 cell mesh (96,000 cells) and converged until the velocity residuals fell below 10<sup>−8</sup>. Lengths are in channel heights H (the downstream channel), velocities in the mean inlet velocity U and pressure in ρU², relative to the section at x = 20 H. The figure tours the four views on its own; pick a view, a quantity or a colour scale to stay on it, and the tour resumes after a minute without clicks. The height is stretched three times by default so the thin channel can be read; switch to the true shape to see what the stretch does to arrows and streamlines. The moving tracers in the streamline view travel at the solved local speed, slowed down. Left of x = 0 the imposed inlet profile is drawn; the solved domain starts at the step.</figcaption>
+</figure>
