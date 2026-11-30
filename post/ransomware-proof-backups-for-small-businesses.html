@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Backups That Survive Ransomware: The 3-2-1-1-0 Rule for Small Businesses</title>
+<meta name="description" content="Why backups fail when ransomware hits, the 3-2-1-1-0 rule, offline versus immutable copies, what to back up, a restore-time calculator and a test plan.">
+<link rel="canonical" href="https://www.chmltech.com/post/ransomware-proof-backups-for-small-businesses">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chmltech Ltd.">
+<meta property="og:title" content="Backups That Survive Ransomware: The 3-2-1-1-0 Rule for Small Businesses">
+<meta property="og:description" content="Why backups fail when ransomware hits, the 3-2-1-1-0 rule, offline versus immutable copies, what to back up, a restore-time calculator and a test plan.">
+<meta property="og:image" content="https://www.chmltech.com/assets/media/covers/ransomware-proof-backups-for-small-businesses.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/styles.css?v=f8474436">
+<meta property="og:url" content="https://www.chmltech.com/post/ransomware-proof-backups-for-small-businesses">
+<meta property="og:locale" content="en_CA">
+<meta property="article:published_time" content="2026-11-30">
+<meta property="article:modified_time" content="2026-11-30">
+<meta property="article:author" content="https://www.chmltech.com/about">
+<script type="application/ld+json" data-seo="v1">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.chmltech.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://www.chmltech.com/insights"},{"@type":"ListItem","position":3,"name":"Backups That Survive Ransomware: The 3-2-1-1-0 Rule for Small Businesses","item":"https://www.chmltech.com/post/ransomware-proof-backups-for-small-businesses"}]}]}</script>
+<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)chmltech\.com$/.test(l.location.hostname))return;try{var q=new URLSearchParams(l.location.search).get("notrack");if(q==="on")localStorage.setItem("chm_notrack","1");if(q==="off")localStorage.removeItem("chm_notrack");if(q)alert("Chmltech analytics "+(q==="on"?"OFF":"ON")+" for this browser.");if(localStorage.getItem("chm_notrack")==="1")return;}catch(e){}c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zcd5uqw2cz");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../"><img src="../assets/img/chmltech-logo.png" alt="Chmltech" width="85" height="62"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Primary">
+      <a href="../">Home</a>
+      <a href="../industries">Industries</a>
+      <a href="../solutions">Solutions</a>
+      <a href="../training">Training</a>
+      <a href="../insights">Insights</a>
+      <a href="../courses">Courses</a>
+      <div class="nav-dd" data-nav-dd><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-ai">AI<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-dd-menu" id="nav-dd-ai"><a href="../llm-leaderboard"><strong>AI Models</strong><span>LLM leaderboard: scores and cost</span></a><a href="../open-source-llm-leaderboard"><strong>Open-Source Models</strong><span>Hugging Face models you can run yourself</span></a><a href="../ai-tools"><strong>AI Tools Landscape</strong><span>988 tools mapped, with cost per output</span></a></div></div>
+      <a href="../digital-assessment">Digital Assessment</a>
+      <a href="../funding">Funding</a>
+      <a href="../contact">Contact</a>
+      <a class="btn" href="../book">Book Online</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark" style="padding-bottom:72px">
+  <div class="container stack-lg">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../insights">Insights</a></p>
+    <div class="tags"><a href="../insights#cat=digital-technology">Digital Technology</a></div>
+    <p class="series" style="margin:0;font-size:15px;font-weight:600;letter-spacing:.03em;color:var(--green)">Cybersecurity series · Part 3 of 8</p>
+    <h1 class="h-xl" style="font-size:clamp(34px,4.4vw,54px)">Backups That Survive Ransomware: The 3-2-1-1-0 Rule for Small Businesses</h1>
+    <p class="post-meta"><span>Quak Foo Lee</span><span>Nov 30, 2026</span><span>11 min read</span></p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px"><div class="container layout-aside">
+  <article class="prose"><details class="a-toc-m" data-toc><summary>Contents</summary><ol><li><a href="#why-backups-fail-when-you-need-them">Why backups fail when you need them</a></li><li><a href="#the-3-2-1-1-0-rule">The 3-2-1-1-0 rule</a></li><li><a href="#what-happens-to-each-copy-in-an-attack">What happens to each copy in an attack</a></li><li><a href="#offline-immutable-and-air-gapped">Offline, immutable and air-gapped</a></li><li><a href="#what-to-back-up">What to back up</a></li><li><a href="#how-much-can-you-lose-and-how-fast-must-you-be-back">How much can you lose, and how fast must you be back?</a></li><li><a href="#test-it-every-quarter">Test it every quarter</a></li><li><a href="#questions-to-ask-your-it-provider">Questions to ask your IT provider</a></li><li><a href="#the-series">The series</a></li><li><a href="#sources">Sources</a></li></ol></details>
+
+<link rel="stylesheet" href="../assets/css/oee.css?v=8348a6da"><link rel="stylesheet" href="../assets/css/cyber.css?v=1ac96fc2">
+<p>Almost every small business has a backup. Far fewer have one that would get them running again after ransomware. <a href="why-attackers-target-small-businesses-and-what-an-incident-costs">Part&nbsp;1</a> of this series showed that attackers go after the backups before they encrypt anything, so that paying looks like the only way out. This part explains why backups fail when they are needed, the simple rule that fixes most of it, what to back up, how to work out how long a restore would really take, and how to test it.</p>
+
+<h2 id="why-backups-fail-when-you-need-them">Why backups fail when you need them</h2>
+<p>Backups are the first thing attackers look for once they are inside. In Veeam&rsquo;s 2024 survey of organizations hit by ransomware, attackers tried to get at the backup repositories in 96% of attacks.<sup class="cite"><a href="#src-1" aria-label="Source 1">[1]</a></sup> Sophos reported in 2025 that recovery of encrypted data from backups had fallen to its lowest level in six years.<sup class="cite"><a href="#src-2" aria-label="Source 2">[2]</a></sup> Five failures account for most of the problems.</p>
+<p class="oee-cap">Table 1. Five ways backups fail</p>
+<table>
+<tr><th class="nw">Failure</th><th>What happens</th></tr>
+<tr><td class="nw">Connected and reachable</td><td>The backup sits on a network drive or server the attacker can reach with the same admin password, so it is deleted or encrypted with everything else.</td></tr><tr><td class="nw">Never tested</td><td>Jobs report &ldquo;success&rdquo; but files are missing, corrupt or cannot be restored in a usable order. Nobody finds out until the day it matters.</td></tr><tr><td class="nw">Incomplete</td><td>The server is backed up but not Microsoft 365 or Google mail, laptops, the line-of-business cloud app, the firewall settings or the plant&rsquo;s PLC programs.</td></tr><tr><td class="nw">Too slow</td><td>The only copy is in the cloud and restoring several terabytes over the office internet takes days, while the business is stopped.</td></tr><tr><td class="nw">Kept too short</td><td>Attackers can be inside for weeks before they strike. If you keep only 14 days of versions, every copy may already contain their tools or damaged files.</td></tr>
+</table>
+<p>There is a sixth limit that no backup fixes. Most ransomware groups now copy data before encrypting it and threaten to publish it. The Cyber Centre points out that backups alone are therefore not enough: they get you running again, but they do not stop a leak.<sup class="cite"><a href="#src-3" aria-label="Source 3">[3]</a></sup> That is why backups sit alongside the other controls in <a href="cybersecurity-for-small-businesses-tips-and-best-practices">Part&nbsp;2</a>, and why the response plan in <a href="one-page-cyber-incident-response-plan-for-small-businesses">Part&nbsp;6</a> covers privacy reporting.</p>
+
+<h2 id="the-3-2-1-1-0-rule">The 3-2-1-1-0 rule</h2>
+<p>The classic 3-2-1 rule (three copies, two kinds of storage, one off site) was written for fires and failed disks. Ransomware adds two numbers to it.</p>
+<figure>
+<div style="overflow-x:auto"><svg role="img" aria-label="The 3-2-1-1-0 backup rule: 3 copies of your data, the live data plus two backups; on 2 kinds of storage, for example a local appliance and the cloud; 1 copy off site, which survives fire, flood or theft; 1 copy offline or immutable, which cannot be reached or changed by an attacker; and 0 errors when restores are tested. The offline or immutable copy is highlighted as the one that matters against ransomware." viewBox="0 0 830 186" style="width:100%;height:auto;display:block;min-width:640px" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" font-size="13"><rect x="6" y="8" width="150" height="170" rx="10" fill="#E6F0F7" stroke="#9AB0C8" stroke-width="1"/><text x="81.0" y="70" text-anchor="middle" font-size="48" fill="#0B2A5A" font-weight="600">3</text><text x="81.0" y="100" text-anchor="middle" font-size="13.5" fill="#0B2A5A" font-weight="600">copies</text><text x="81.0" y="150" text-anchor="middle" font-size="12" fill="#5A6475">The live data</text><text x="81.0" y="166" text-anchor="middle" font-size="12" fill="#5A6475">plus two backups</text><rect x="170" y="8" width="150" height="170" rx="10" fill="#E6F0F7" stroke="#9AB0C8" stroke-width="1"/><text x="245.0" y="70" text-anchor="middle" font-size="48" fill="#0B2A5A" font-weight="600">2</text><text x="245.0" y="100" text-anchor="middle" font-size="13.5" fill="#0B2A5A" font-weight="600">kinds of storage</text><text x="245.0" y="150" text-anchor="middle" font-size="12" fill="#5A6475">For example a local</text><text x="245.0" y="166" text-anchor="middle" font-size="12" fill="#5A6475">appliance and the cloud</text><rect x="334" y="8" width="150" height="170" rx="10" fill="#E6F0F7" stroke="#9AB0C8" stroke-width="1"/><text x="409.0" y="70" text-anchor="middle" font-size="48" fill="#0B2A5A" font-weight="600">1</text><text x="409.0" y="100" text-anchor="middle" font-size="13.5" fill="#0B2A5A" font-weight="600">copy off site</text><text x="409.0" y="150" text-anchor="middle" font-size="12" fill="#5A6475">Survives fire, flood</text><text x="409.0" y="166" text-anchor="middle" font-size="12" fill="#5A6475">or theft</text><rect x="498" y="8" width="150" height="170" rx="10" fill="#E4F1D3" stroke="#4D7F12" stroke-width="2"/><text x="573.0" y="70" text-anchor="middle" font-size="48" fill="#4D7F12" font-weight="600">1</text><text x="573.0" y="100" text-anchor="middle" font-size="13.5" fill="#0B2A5A" font-weight="600">copy offline</text><text x="573.0" y="117" text-anchor="middle" font-size="13.5" fill="#0B2A5A" font-weight="600">or immutable</text><text x="573.0" y="154" text-anchor="middle" font-size="12" fill="#5A6475">Attackers cannot</text><text x="573.0" y="170" text-anchor="middle" font-size="12" fill="#5A6475">reach or change it</text><rect x="662" y="8" width="150" height="170" rx="10" fill="#E6F0F7" stroke="#9AB0C8" stroke-width="1"/><text x="737.0" y="70" text-anchor="middle" font-size="48" fill="#0B2A5A" font-weight="600">0</text><text x="737.0" y="100" text-anchor="middle" font-size="13.5" fill="#0B2A5A" font-weight="600">errors on</text><text x="737.0" y="117" text-anchor="middle" font-size="13.5" fill="#0B2A5A" font-weight="600">test restore</text><text x="737.0" y="154" text-anchor="middle" font-size="12" fill="#5A6475">Restores are tested,</text><text x="737.0" y="170" text-anchor="middle" font-size="12" fill="#5A6475">not assumed</text></svg></div>
+<figcaption>Figure 1. The 3-2-1-1-0 rule. The fourth number, one copy that is offline or immutable, is the one that defeats ransomware.</figcaption>
+</figure>
+<p>The Cyber Centre&rsquo;s baseline controls ask for the same thing in their own words: back up essential data, test that you can restore it, keep backups encrypted with access restricted, and keep long-term backups (for example weekly ones) offline.<sup class="cite"><a href="#src-4" aria-label="Source 4">[4]</a></sup> Its backup guidance recommends keeping a backup offline.<sup class="cite"><a href="#src-5" aria-label="Source 5">[5]</a></sup></p>
+
+<h2 id="what-happens-to-each-copy-in-an-attack">What happens to each copy in an attack</h2>
+<p>Figure 2 replays a typical attack on a small business with four copies of its data: a network drive in the office, files synced to the cloud, an immutable cloud backup and a drive that is plugged in once a week and then disconnected.</p>
+<figure class="cy3-fig" id="cy3">
+<div class="cy3-chips" role="tablist" aria-label="Stages of the attack"></div>
+<div class="cy3-bar" aria-hidden="true"><span></span></div>
+<div class="cy3-stage" style="overflow-x:auto"><svg id="cy3-svg" viewBox="0 0 860 330" role="img" aria-labelledby="cy3-cap" style="width:100%;height:auto;display:block;min-width:640px" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" font-size="13"></svg></div>
+<p class="cy3-cap" id="cy3-cap" aria-live="polite"></p>
+<noscript><p>Normal day: the server is backed up to a network drive, synced to the cloud, copied to an immutable cloud backup and, weekly, to a drive that is then disconnected. The attacker gets in with a stolen password, deletes the network backup, cannot delete the immutable copy or reach the offline drive, then encrypts the server; the cloud sync copies the encrypted files. Recovery comes from the immutable copy and the offline drive.</p></noscript>
+<figcaption>Figure 2. What happens to each copy in a ransomware attack. The replay plays on its own; pick a stage to stop on it.</figcaption>
+</figure>
+<p>The lesson of the replay: a network drive and a synced folder are convenient copies, but they are not protection against ransomware. Sync in particular copies the damage: when the files on the server are encrypted, the encrypted versions are synced to the cloud. Some sync services keep earlier versions for a while, but restoring thousands of files that way is slow, and an attacker with your admin password can delete them too. Only the copies the attacker cannot reach or cannot change survive.</p>
+
+<h2 id="offline-immutable-and-air-gapped">Offline, immutable and air-gapped</h2>
+<p class="oee-cap">Table 2. Three ways to keep a copy out of an attacker&rsquo;s reach</p>
+<table>
+<tr><th>Term</th><th>What it means</th><th>Typical small-business form</th><th>Watch out for</th></tr>
+<tr><td class="nw">Offline</td><td>Not connected to any network when not in use</td><td>A USB drive or tape swapped weekly and stored off site</td><td>Someone has to swap it; a drive left plugged in is not offline</td></tr>
+<tr><td class="nw">Immutable</td><td>Connected, but locked so nobody can change or delete it until a set date</td><td>A cloud backup service or appliance with object lock or a retention lock</td><td>The lock must not be removable from the same admin account the attacker may steal</td></tr>
+<tr><td class="nw">Air-gapped</td><td>Kept on a separate system with no shared accounts or network path</td><td>A backup service run by a provider, with separate logins and multi-factor</td><td>&ldquo;Air-gapped&rdquo; in a sales brochure needs checking: ask how it is separated</td></tr>
+</table>
+<p>For most small businesses the practical answer is an immutable cloud or appliance backup for daily copies, plus an offline copy weekly or monthly. The backup console should have its own login with multi-factor authentication, not the everyday Windows or Microsoft 365 admin account.</p>
+
+<h2 id="what-to-back-up">What to back up</h2>
+<p class="oee-cap">Table 3. A backup checklist</p>
+<table>
+<tr><th class="nw">What</th><th>How often</th><th>Why it matters</th></tr>
+<tr><td class="nw">Server and ERP database</td><td>Daily or more often, plus a full image</td><td>Your orders, stock and accounts; the hardest to rebuild</td></tr><tr><td class="nw">File shares</td><td>Daily</td><td>Drawings, quotes, procedures</td></tr><tr><td class="nw">Microsoft 365 or Google Workspace</td><td>Daily, with a separate backup service</td><td>Mail, OneDrive, SharePoint and Teams files can be deleted or encrypted through a synced device</td></tr><tr><td class="nw">Laptops</td><td>Daily, or keep work files only in backed-up locations</td><td>Files saved on the desktop are often missed</td></tr><tr><td class="nw">Cloud business apps</td><td>Weekly export, if the app has no backup</td><td>CRM, payroll, e-commerce: check what the vendor restores and for how long</td></tr><tr><td class="nw">Firewall, switch and Wi-Fi settings</td><td>After every change</td><td>Rebuilding a network from memory takes days</td></tr><tr><td class="nw">PLC, HMI and robot programs</td><td>After every change, kept offline</td><td>For plants: the only copy is often on one engineer&rsquo;s laptop</td></tr><tr><td class="nw">Keys, licences and the backup console login</td><td>Kept on paper or in a separate vault</td><td>Without them you cannot open your own backups</td></tr><tr><td class="nw">The incident response plan</td><td>Printed</td><td>You will not be able to open it on a locked server</td></tr>
+</table>
+<p>A common surprise: Microsoft 365 and Google Workspace keep your services running, but they are not a full backup of your data against deletion or encryption. Check what your plan restores and for how long, and add a separate backup service if it falls short.</p>
+
+<h2 id="how-much-can-you-lose-and-how-fast-must-you-be-back">How much can you lose, and how fast must you be back?</h2>
+<p>Two questions set the design of any backup. How much recent work can you afford to lose? That sets how often you back up (IT people call it the recovery point objective). How long can you be without the system? That sets how quickly you must be able to restore (the recovery time objective). Answer them for each important system with the people who use it, not only with IT.</p>
+<p class="oee-cap">Table 4. Example targets for an illustrative 40-person fabricator in Vancouver</p>
+<table>
+<tr><th class="nw">System</th><th>Most work it can lose</th><th>Back within</th></tr>
+<tr><td class="nw">ERP and order processing</td><td class="nw">4 hours</td><td class="nw">24 hours</td></tr><tr><td class="nw">Email</td><td class="nw">1 day</td><td class="nw">4 hours</td></tr><tr><td class="nw">Engineering file share</td><td class="nw">1 day</td><td class="nw">2 working days</td></tr><tr><td class="nw">Accounting</td><td class="nw">1 day</td><td class="nw">3 working days</td></tr><tr><td class="nw">Archive of old projects</td><td class="nw">1 week</td><td class="nw">2 weeks</td></tr>
+</table>
+<p>Now check whether the backup can meet those targets. Say the fabricator has about 1,500 GB to restore, an office internet connection of 100 Mbps and a local network of 1,000 Mbps, and needs about 12 hours to rebuild and check the systems. At 70% of the rated speed, restoring everything from the cloud takes about 2.5 days. From a local copy it takes about 17 hours. Table 4 sets 24 hours for the ERP. Restoring everything from the local copy would fit inside that; restoring from the cloud alone would not.</p>
+<div class="oee-calc" role="group" aria-labelledby="c3h">
+<h3 id="c3h">Try it: how long would a full restore take?</h3>
+<p class="oee-hint">The starting values are the example above. A restore from the cloud is limited by your internet connection; a restore from a local copy by your network. Rebuild time covers reinstalling systems and checking them before people go back to work.</p>
+<div class="oee-sliders">
+<div class="oee-sl"><label for="c3-gb">Data to restore <output id="c3-gb-o"></output></label><input type="range" id="c3-gb" min="50" max="20000" step="50" value="1500"></div>
+<div class="oee-sl"><label for="c3-mbps">Internet download speed <output id="c3-mbps-o"></output></label><input type="range" id="c3-mbps" min="10" max="2000" step="10" value="100"></div>
+<div class="oee-sl"><label for="c3-local">Local network speed <output id="c3-local-o"></output></label><input type="range" id="c3-local" min="100" max="10000" step="100" value="1000"></div>
+<div class="oee-sl"><label for="c3-eff">Share of the speed you really get <output id="c3-eff-o"></output></label><input type="range" id="c3-eff" min="20" max="90" step="5" value="70"></div>
+<div class="oee-sl"><label for="c3-rebuild">Rebuild and checks <output id="c3-rebuild-o"></output></label><input type="range" id="c3-rebuild" min="0" max="120" step="2" value="12"></div>
+<div class="oee-sl"><label for="c3-target">Your target: back in <output id="c3-target-o"></output></label><input type="range" id="c3-target" min="4" max="240" step="4" value="24"></div>
+</div>
+<div class="oee-tiles">
+<div class="oee-tile"><span class="k">From the cloud only</span><span class="v" id="c3-cloud"></span><span class="n" id="c3-cloudn"></span></div>
+<div class="oee-tile key"><span class="k">From a local copy</span><span class="v" id="c3-loc"></span><span class="n" id="c3-locn"></span></div>
+<div class="oee-tile"><span class="k">Data moved per hour</span><span class="v" id="c3-rate"></span><span class="n">from the cloud</span></div>
+</div>
+<p class="oee-hint" id="c3-read" aria-live="polite"></p>
+</div>
+<p>If the cloud-only figure is longer than you can afford to be down, you need a local copy (an immutable backup appliance, for example), a faster connection for the restore, or a provider who can ship your data on a drive. Restore the most important systems first; the archive of old projects can wait.</p>
+
+<h2 id="test-it-every-quarter">Test it every quarter</h2>
+<p>A backup that has never been restored is a hope, not a plan. A simple quarterly test:</p>
+<ol>
+<li><strong>Pick a system</strong>, rotating through the list in Table 3 so each one is tested at least once a year.</li>
+<li><strong>Restore it somewhere safe</strong>, such as a test machine or a separate folder, not over the live system.</li>
+<li><strong>Time it</strong> from the moment you start to the moment a user confirms it works.</li>
+<li><strong>Check it as a user would</strong>: open the ERP and look up yesterday&rsquo;s orders, open a drawing, search an old email.</li>
+<li><strong>Write down the result</strong>: date, system, time taken, problems found and who fixed them. Compare the time with the target in Table 4.</li>
+</ol>
+<p>Once a year, also practise restoring from the offline or immutable copy alone, as if everything connected to the network were gone.</p>
+
+<h2 id="questions-to-ask-your-it-provider">Questions to ask your IT provider</h2>
+<ol>
+<li>Which of our systems are backed up, how often, and for how long are versions kept?</li>
+<li>Which copy can an attacker with our admin password not delete? How is it protected?</li>
+<li>Does the backup console have its own login with multi-factor authentication?</li>
+<li>Are Microsoft 365 or Google Workspace, laptops and our cloud apps included?</li>
+<li>When did you last restore a whole system for us, and how long did it take?</li>
+<li>How long would a full restore take from each copy, and in what order would you restore our systems?</li>
+<li>Will you alert us if a backup job fails, and who checks the alerts?</li>
+<li>Is any of this outside our current agreement?</li>
+</ol>
+<p>If the answers are vague, the <a href="../cyber-readiness-assessment">Cyber Readiness Assessment</a> turns them into a list of priorities and a 90-day plan you can take to your provider. The Cyber Centre&rsquo;s ransomware playbook has more detail on preparing for and recovering from an attack.<sup class="cite"><a href="#src-6" aria-label="Source 6">[6]</a></sup></p>
+
+<h2 id="the-series">The series</h2>
+<ol class="cy-series" style="list-style:none;padding-left:0"><li><a href="why-attackers-target-small-businesses-and-what-an-incident-costs">Part 1: Why attackers target small businesses, and what one bad week costs</a></li><li><a href="cybersecurity-for-small-businesses-tips-and-best-practices">Part 2: The baseline controls that stop most attacks</a></li><li><strong>Part 3: Backups that survive ransomware</strong> (this article)</li><li><a href="business-email-compromise-and-payment-fraud-for-small-businesses">Part 4: Business email compromise and payment fraud</a></li><li><a href="identity-and-access-mfa-passwords-and-leavers">Part 5: Identity and access: MFA, passwords and leavers</a></li><li><a href="one-page-cyber-incident-response-plan-for-small-businesses">Part 6: Incident response on one page</a></li><li><a href="cyber-insurance-for-small-businesses-in-canada">Part 7: Cyber insurance: what underwriters now ask for</a></li><li><a href="cybersecure-canada-and-cpcsc-certification-for-small-businesses">Part 8: Certification and pressure from customers</a></li></ol>
+
+<div class="oee-takeaway"><p><strong>Takeaway.</strong> A backup only protects you against ransomware if the attacker cannot reach it or change it, if it covers everything you need, if it can be restored fast enough, and if you have proved that by restoring it. Follow the 3-2-1-1-0 rule, keep at least one copy offline or immutable with its own login, keep versions long enough to go back before the attacker arrived, and test a restore every quarter.</p></div>
+<p class="oee-note"><em>The businesses, figures and costs in the worked examples are illustrative, with round-number inputs. They do not describe any real company. Survey figures are the publishers&rsquo; own. This series is general guidance, not legal advice; check privacy and reporting duties for your province and sector.</em></p><script src="../assets/js/cyber3.js?v=9243ab12" defer></script><h2 id="sources">Sources</h2>
+<p>Figures checked November 2026.</p>
+<ol class="cy-src"><li id="src-1"><a href="https://www.scworld.com/news/ransomware-report-finds-43-of-data-unrecoverable-after-attack" rel="noopener" target="_blank">SC Media: Ransomware report finds 43% of data unrecoverable after attack (on Veeam's 2024 Ransomware Trends Report)</a></li><li id="src-2"><a href="https://www.sophos.com/en-us/blog/the-state-of-ransomware-2025" rel="noopener" target="_blank">Sophos: The State of Ransomware 2025</a></li><li id="src-3"><a href="https://www.cyber.gc.ca/en/guidance/ransomware-threat-outlook-2025-2027" rel="noopener" target="_blank">Canadian Centre for Cyber Security: Ransomware Threat Outlook 2025 to 2027</a></li><li id="src-4"><a href="https://cyber.gc.ca/en/guidance/baseline-cyber-security-controls-small-and-medium-organizations" rel="noopener" target="_blank">Canadian Centre for Cyber Security: Baseline cyber security controls for small and medium organizations (V1.2)</a></li><li id="src-5"><a href="https://www.cyber.gc.ca/en/guidance/tips-backing-your-information-itsap40002" rel="noopener" target="_blank">Canadian Centre for Cyber Security: Tips for backing up your information (ITSAP.40.002, June 2024)</a></li><li id="src-6"><a href="https://www.cyber.gc.ca/en/guidance/ransomware-playbook-itsm00099" rel="noopener" target="_blank">Canadian Centre for Cyber Security: Ransomware playbook (ITSM.00.099)</a></li></ol><h2>Related reading</h2><ul><li><a href="../post/why-attackers-target-small-businesses-and-what-an-incident-costs">Part 1: Why attackers target small businesses, and what one bad week costs</a></li><li><a href="../post/cybersecurity-for-small-businesses-tips-and-best-practices">Part 2: The baseline controls that stop most attacks</a></li><li><a href="../post/management-of-change-for-small-plants">Management of change for small plants</a></li></ul>
+  </article>
+  <aside class="aside-sticky">
+    <div class="card a-toc" data-toc aria-label="Contents"><p class="eyebrow">Contents</p><ol><li><a href="#why-backups-fail-when-you-need-them">Why backups fail when you need them</a></li><li><a href="#the-3-2-1-1-0-rule">The 3-2-1-1-0 rule</a></li><li><a href="#what-happens-to-each-copy-in-an-attack">What happens to each copy in an attack</a></li><li><a href="#offline-immutable-and-air-gapped">Offline, immutable and air-gapped</a></li><li><a href="#what-to-back-up">What to back up</a></li><li><a href="#how-much-can-you-lose-and-how-fast-must-you-be-back">How much can you lose, and how fast must you be back?</a></li><li><a href="#test-it-every-quarter">Test it every quarter</a></li><li><a href="#questions-to-ask-your-it-provider">Questions to ask your IT provider</a></li><li><a href="#the-series">The series</a></li><li><a href="#sources">Sources</a></li></ol></div>
+    <div class="card card-dark" style="padding:28px"><p class="eyebrow">Work with Chmltech</p><h3 style="font-size:22px">Want help applying this?</h3><p>Book a strategy call to talk through your goals and where to start.</p><a class="btn" href="../book" style="align-self:flex-start">Book a Strategy Call</a></div>
+    <div class="card" style="padding:24px"><p class="eyebrow">Tags</p><div class="tags"><span>backup</span><span>ransomware</span><span>immutable backup</span><span>3-2-1 rule</span><span>disaster recovery</span><span>RTO</span><span>RPO</span><span>small business</span></div></div>
+  </aside>
+</div></section>
+<!--exam-hub:post--><section class="section"><div class="container stack"><p class="eyebrow">Test what you have read</p><h2 class="h-md">Free Cybersecurity practice exams</h2><p class="muted">Interactive exams with an explanation for every answer. No sign-up.</p><div class="index"><a href="../exams/cybersecurity/Cybersecurity_Case_Study_Exam_100Q_Part2_V1">Cybersecurity Case Study Exam Part 2<span aria-hidden="true">→</span></a><a href="../exams/cybersecurity/Ransomware_Risk_Management_Exam_100Q_V1">Ransomware Risk Management Exam<span aria-hidden="true">→</span></a><a href="../exams/cybersecurity/Cybersecurity_Fundamentals_Exam_100Q_V1">Cybersecurity Fundamentals Exam<span aria-hidden="true">→</span></a><a href="../cybersecurity-practice-exams"><strong>All 6 Cybersecurity practice exams</strong><span aria-hidden="true">→</span></a></div></div></section>
+<!--/exam-hub:post-->
+<section class="section sand"><div class="container">
+  <div class="section-head"><div class="stack"><p class="eyebrow">Keep reading</p><h2 class="h-lg">Related articles</h2></div><a class="btn btn-ghost" href="../insights">All 212 articles</a></div>
+  <div class="grid grid-3"><article class="article" data-cats="digital-technology" data-search="why attackers target small businesses, and what one bad week costs why canadian smes are targeted, how a ransomware attack unfolds and where to stop it, and what a week of downtime costs, with a calculator. cybersecurity ransomware small business sme cyber attack cost business email compromise canada"><div class="thumb"><img src="../assets/media/covers/thumbs/why-attackers-target-small-businesses-and-what-an-incident-costs.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Digital Technology</p><p class="series" style="margin:0;font-size:13px;font-weight:600;color:var(--green-dark)">Cybersecurity series · Part 1 of 8</p><h3><a href="../post/why-attackers-target-small-businesses-and-what-an-incident-costs">Why Attackers Target Small Businesses, and What One Bad Week Costs</a></h3><p class="muted">Why Canadian SMEs are targeted, how a ransomware attack unfolds and where to stop it, and what a week of downtime costs, with a calculator.</p><p class="meta">Nov 30, 2026 · 11 min read</p></div></article><article class="article" data-cats="digital-technology" data-search="cybersecurity for small businesses in canada: the 13 baseline controls that stop most attacks the cyber centre&#x27;s 13 baseline controls in plain language, the five to do first, a self-check, what the basics cost and a 90-day plan. cybersecurity small business baseline controls canadian centre for cyber security cybersecure canada cpcsc mfa ransomware"><div class="thumb"><img src="../assets/media/covers/thumbs/cybersecurity-for-small-businesses-tips-and-best-practices.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Digital Technology</p><p class="series" style="margin:0;font-size:13px;font-weight:600;color:var(--green-dark)">Cybersecurity series · Part 2 of 8</p><h3><a href="../post/cybersecurity-for-small-businesses-tips-and-best-practices">Cybersecurity for Small Businesses in Canada: The 13 Baseline Controls That Stop Most Attacks</a></h3><p class="muted">The Cyber Centre&#x27;s 13 baseline controls in plain language, the five to do first, a self-check, what the basics cost and a 90-day plan.</p><p class="meta">Mar 16, 2023 · 10 min read</p></div></article></div>
+</div></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Backups That Survive Ransomware: The 3-2-1-1-0 Rule for Small Businesses", "datePublished": "2026-11-30", "author": {"@type": "Person", "@id": "https://www.chmltech.com/about#quak-foo-lee", "name": "Quak Foo Lee", "url": "https://www.chmltech.com/about"}, "publisher": {"@type": "Organization", "@id": "https://www.chmltech.com/#organization", "name": "Chmltech Ltd.", "logo": {"@type": "ImageObject", "url": "https://www.chmltech.com/assets/img/chmltech-logo.png"}}, "mainEntityOfPage": "https://www.chmltech.com/post/ransomware-proof-backups-for-small-businesses", "description": "Why backups fail when ransomware hits, the 3-2-1-1-0 rule, offline versus immutable copies, what to back up, a restore-time calculator and a test plan.", "image": "https://www.chmltech.com/assets/media/covers/ransomware-proof-backups-for-small-businesses.jpg", "dateModified": "2026-11-30"}</script>
+<section class="cta">
+  <div class="container">
+    <div class="stack">
+      <h2 class="h-lg">Ready to find your next improvement?</h2>
+      <p>Book a strategy call. We will talk through your goals, pain points and where AI, systems or process work can make the biggest difference.</p>
+    </div>
+    <div class="stack" style="align-items:flex-start">
+      <a class="btn btn-navy" href="../book">Book a Strategy Call</a>
+      <p style="font-size:15px">Or email <a href="mailto:info@chmltech.com">info@chmltech.com</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container top">
+    <div class="col">
+      <span class="brandline"><img src="../assets/img/chmltech-mark.png" alt="" width="44" height="44"><span>Chmltech</span></span>
+      <span>AI, Digital Transformation &amp; Operational Excellence for Canadian SMEs.</span>
+    </div>
+    <div class="col">
+      <span class="title">Explore</span>
+      <a href="../industries">Industries</a>
+      <a href="../solutions">Solutions</a>
+      <a href="../training">Training</a>
+      <a href="../courses">Free courses</a>
+      <a href="../training">Free practice exams</a>
+      <a href="../insights">Insights</a>
+      <a href="../funding">Funding finder</a>
+      <a href="../ai-tools">AI tools landscape</a>
+      <a href="../open-source-llm-leaderboard">Open-source models</a>
+      <a href="../projects">Projects</a>
+      <a href="../about">About Chmltech</a>
+    </div>
+    <div class="col">
+      <span class="title">Contact</span>
+      <span>Chmltech Ltd.</span>
+      <span>Vancouver, British Columbia, Canada</span>
+      <a href="mailto:info@chmltech.com">info@chmltech.com</a>
+      <a href="../book">Book a strategy call</a>
+    </div>
+    <div class="col">
+      <span class="title">Follow</span>
+      <!-- TODO: replace with Chmltech profile URLs -->
+      <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
+      <a href="https://twitter.com/" rel="noopener">X (Twitter)</a>
+    </div>
+  </div>
+  <div class="container bottom">
+    <span>© <span data-year>2026</span> Chmltech Ltd. All rights reserved. · <a href="../privacy">Privacy</a></span>
+    <span>Advisory Services · Business Consulting · Executive Coaching</span>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=60d2bb4b" defer></script>
+</body>
+</html>
