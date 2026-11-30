@@ -339,7 +339,7 @@
       '<div class="stack" style="gap:8px"><p class="eyebrow">Overall readiness</p><h3 class="h-md cy-lvl ' + R.level.c + '">' + R.level.n + '</h3><p>' + esc(R.level.d) + '</p>' +
       (R.unknown.length ? '<p class="cy-unk">You answered &ldquo;Not sure&rdquo; to ' + R.unknown.length + (R.unknown.length === 1 ? ' question' : ' questions') + '. They score zero until you find out.</p>' : '') + '</div>';
     $('#cy-areas').innerHTML = '<h3 class="h-md" style="font-size:22px">Score by area</h3><div class="cy-arealist">' + AREAS.filter(function (A) { return R.areas[A.k].score !== null; }).map(function (A) {
-      var s = R.areas[A.k].score; return '<div class="cy-area"><span class="cy-an">' + esc(A.n) + '<small>' + (A.k === 'gov' ? 'Organizational controls' : 'Baseline controls ' + A.ctl) + '</small></span>' + bar(s, cls(s)) + '<span class="cy-as">' + s + '%</span></div>';
+      var s = R.areas[A.k].score; return '<div class="cy-area"><span class="cy-an">' + esc(A.n) + '<small>' + (A.k === 'gov' ? 'Organizational controls' : 'Baseline control' + (A.ctl.indexOf(',') >= 0 ? 's ' : ' ') + A.ctl) + '</small></span>' + bar(s, cls(s)) + '<span class="cy-as">' + s + '%</span></div>';
     }).join('') + '</div>';
     var S = R.std;
     $('#cy-std').innerHTML = '<h3 class="h-md" style="font-size:22px">Government of Canada baseline controls</h3><p class="cy-small" style="margin-top:6px">Your answers against the Canadian Centre for Cyber Security&rsquo;s <em>Baseline Cyber Security Controls for Small and Medium Organizations</em> (V1.2), the controls on which CAN/DGSI 104 and CyberSecure Canada certification were built. <strong>' + S.bcMet + ' of ' + S.bc.filter(function (c) { return c.st !== 'na'; }).length + '</strong> that apply in place (organizational controls plus the 13 baseline controls). Each control shows whether your answers meet its key requirements; the assessment does not test every sub-requirement.</p>' +
@@ -379,7 +379,7 @@
     secs.push(['1. About your business', ['Location: ' + lab('prov'), 'Industry: ' + lab('ind'), 'Employees: ' + lab('emp'), 'IT looked after by: ' + lab('it'), 'Email and office system: ' + lab('suite'),
       'Sensitive information: ' + lab('data'), 'Networked production equipment: ' + lab('ot'), 'Customers ask about security: ' + lab('cust')].join('\n')]);
     secs.push(['2. Your score', 'Overall readiness: ' + R.overall + ' out of 100 (' + R.level.n + ')\n' + R.level.d + '\n\n' + AREAS.filter(function (A) { return R.areas[A.k].score !== null; }).map(function (A) {
-      return '- ' + A.n + ': ' + R.areas[A.k].score + '% (' + (A.k === 'gov' ? 'Organizational controls' : 'baseline controls ' + A.ctl) + ')'; }).join('\n') + (R.unknown.length ? '\n\nYou answered "Not sure" to ' + R.unknown.length + ' questions; they score zero until you find out.' : '')]);
+      return '- ' + A.n + ': ' + R.areas[A.k].score + '% (' + (A.k === 'gov' ? 'Organizational controls' : 'baseline control' + (A.ctl.indexOf(',') >= 0 ? 's ' : ' ') + A.ctl) + ')'; }).join('\n') + (R.unknown.length ? '\n\nYou answered "Not sure" to ' + R.unknown.length + ' questions; they score zero until you find out.' : '')]);
     secs.push(['5. Your top priorities', R.acts.slice(0, 6).map(function (x, i) {
       var a = x.q.act; return (i + 1) + '. ' + (x.unsure ? 'Find out, then: ' : '') + a.t + ' (' + area(x.q.a).n + '; effort ' + a.e.toLowerCase() + ', cost ' + a.c + ')\n   Why: ' + a.y + '\n   How: ' + a.h + '\n   ' + SITE + a.l[0];
     }).join('\n\n') || 'No gaps found in your answers.']);
