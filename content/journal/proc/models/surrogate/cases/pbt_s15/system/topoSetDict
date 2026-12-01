@@ -1,0 +1,37 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      topoSetDict;
+}
+
+actions
+(
+    {
+        name mrfCells;
+        type cellSet;
+        action new;
+        source cylinderToCell;
+        sourceInfo
+        {
+            p1 (0 0 0.377946);
+            p2 (0 0 0.897946);
+            radius 0.670190;
+        }
+    }
+    {
+        name mrf;
+        type cellZoneSet;
+        action new;
+        source setToCellZone;
+        sourceInfo { set mrfCells; }
+    }
+    {
+        name baffleZone;
+        type faceZoneSet;
+        action new;
+        source setToFaceZone;
+        sourceInfo { faceSet baffleFaces; }
+    }
+);

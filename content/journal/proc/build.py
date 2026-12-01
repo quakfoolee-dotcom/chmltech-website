@@ -1,10 +1,12 @@
-"""Write and check Vol. 106, Issues 19-23 (process and operations papers under uncertainty, Nov 27 2026) and Issue 24 (Nov 30 2026).
+"""Write and check Vol. 106, Issues 19-23 (process and operations papers under uncertainty, Nov 27 2026), Issue 24 (Nov 30 2026)
+and Issue 25 (Dec 1 2026).
 
 Usage: python3 -I content/journal/proc/build.py [paper_v106_i19 ...]
 Reuses the operations builder (content/journal/ops/build.py: TEX equations, CODE listings, DOWNLOADS) and the agentic checks.
   i19 Critical spare parts            i20 Cost contingency by Monte Carlo     i21 Feed preheater under fouling
   i22 AI agent calculation benchmark  i23 Hybrid digital twins for fouling
   i24 CFD of a stirred reactor (V5.91; sets PUBLISHED = "2026-11-30", which overrides DATE)
+  i25 AI surrogate models for CFD (V5.92; PUBLISHED = "2026-12-01"; LIVE = {fig id: live markup name} marks interactive figures)
 Models and downloadable code in content/journal/proc/models/<name>/.
 """
 import importlib.util, json, os, sys
@@ -14,7 +16,7 @@ import jmark, build
 spec = importlib.util.spec_from_file_location("opsbuild", os.path.join(HERE, "..", "ops", "build.py"))
 ops = importlib.util.module_from_spec(spec); spec.loader.exec_module(ops)
 
-PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24"]
+PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25"]
 DATE = "2026-11-27"
 AUTHOR = dict(build.AUTHOR, division="Division of Clean Energy Technology Innovation")
 ASSETS = os.path.join(HERE, "..", "..", "..", "assets", "journal", "code")
@@ -26,6 +28,10 @@ def main(names):
         sp = importlib.util.spec_from_file_location(name, os.path.join(HERE, name + ".py"))
         mod = importlib.util.module_from_spec(sp); sp.loader.exec_module(mod)
         sections = ops.parse(mod.BODY, getattr(mod, "CODE", {}))
+        live = getattr(mod, "LIVE", {})   # i25: interactive figures, markup content/journal/live/<name>.html
+        for s in sections:
+            for b in s["blocks"]:
+                if "fig" in b and b["fig"]["id"] in live: b["fig"]["live"] = live[b["fig"]["id"]]
         refs = jmark.number_refs(sections, {k: {"text": t, "url": u} for k, (t, u) in mod.REFS.items()})
         pub = getattr(mod, "PUBLISHED", DATE)   # i24: per-paper date; i19-i23 keep DATE
         d = dict(slug=mod.SLUG, **mod.META, published=pub, revised=pub,
