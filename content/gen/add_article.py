@@ -60,7 +60,7 @@ def card(a, prefix=""):
 
 
 def existing_card(slug, listing):
-    m = re.search(r'<article class="article"(?:(?!</article>).)*?href="post/' + re.escape(slug) + r'\.html".*?</article>', listing, re.S)
+    m = re.search(r'<article class="article"(?:(?!</article>).)*?href="post/' + re.escape(slug) + r'(?:\.html)?".*?</article>', listing, re.S)
     return m.group(0).replace('src="assets/', 'src="../assets/').replace('href="post/', 'href="../post/') if m else ""
 
 
@@ -132,7 +132,7 @@ def bump(s, pat, n=1):
 
 def listing_page(a):
     s = rd("insights.html")
-    if f'href="post/{a["slug"]}.html"' in s:
+    if re.search(r'href="post/' + re.escape(a["slug"]) + r'(?:\.html)?"', s):  # V5.94: seo_pass strips .html
         return s, total_of(s), False
     s = bump(s, r"(>All \()(\d+)(\)<)")
     s = bump(s, r'(data-ifl data-total=")(\d+)(")')
@@ -176,7 +176,7 @@ def main():
     cover(a, fonts)
     if added:
         wr("insights.html", listing)
-        for f in glob.glob(os.path.join(ROOT, "post", "*.html")):   # "All N articles" button on every article
+        for f in glob.glob(os.path.join(ROOT, "post", "*.html")) + [os.path.join(ROOT, "index.html")]:   # "All N articles" button on every article
             s = open(f, encoding="utf-8").read(); t = re.sub(r"All \d+ articles", f"All {total} articles", s)
             if t != s: open(f, "w", encoding="utf-8").write(t)
         sm = rd("sitemap.xml"); loc = f"  <url><loc>{SITE}/post/{slug}</loc></url>\n"

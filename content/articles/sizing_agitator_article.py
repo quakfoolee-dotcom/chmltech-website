@@ -40,6 +40,20 @@ for name, np_, nq in IMP:
 PBT, HYD, RUS = ROWS
 P_DOUBLE = (1.2 ** 3 - 1) * 100
 MOTOR = next(m for m in (1.5, 2.2, 3.0, 4.0, 5.5) if m >= BASE["p"] / 0.85 * 1.2)
+# V5.94: the solved flow of R-101 from Journal Vol. 106, Issue 24 (stirred-reactor CFD); numbers read from its results
+_CFDR = json.load(open(os.path.join(HERE, "..", "journal", "proc", "models", "stirred", "results.json"), encoding="utf-8"))
+CFD = {k: _CFDR["comparison"][k] for k in ("pbt", "hydrofoil", "rushton")}
+CFDD = _CFDR["duty"]
+CFD_NP_X = _CFDR["mesh_study"]["gci"]["Np"]["extrapolated"]
+CFD_CELLS = sorted(_CFDR["runs"][k]["cells"] for k in ("pbt", "hydrofoil", "rushton"))
+JI24 = "cfd-of-a-stirred-reactor-three-impellers-against-textbook-power-and-pumping-numbers"
+UPDATED = "2026-12-01"
+
+
+def fig3d_agitator():
+    """Figure 2 markup with the paper's cell counts filled in (V5.94)."""
+    return (fig3d("agitator").replace("{{JI24}}", JI24)
+            .replace("{{CELLS}}", f"{CFD_CELLS[0] / 1000:.0f},000 to {CFD_CELLS[-1] / 1000:.0f},000"))
 
 
 def fig_patterns():
@@ -112,6 +126,7 @@ def part7():
 {eq(r"P = %s \times %s \times %s^{3} \times %s^{5} = %s\ \text{W} \approx %s\ \text{kW}" % (IMP[0][1], tn(f0(RHO)), f1(N), f2(D_I), tn(f0(round(BASE["p"] * 1000, -1))), f2(BASE["p"])))}
 {eq(r"Q = %s \times %s \times %s^{3} = %s\ \text{m}^3/\text{s}" % (IMP[0][2], f1(N), f2(D_I), f2(BASE["q"])))}
 <p>The power is {f2(BASE["pv"])}&nbsp;kW for each cubic metre, a moderate level of agitation. The impeller pumps the whole {f0(V_B)}&nbsp;m³ batch through itself every {f0(BASE["turn"])}&nbsp;seconds. The blade tips move at {f1(BASE["tip"])}&nbsp;m/s. Allowing for the gearbox and seal and a margin, a {MOTOR:g}&nbsp;kW motor is a reasonable selection.</p>
+<p><strong>A CFD check.</strong> The flow in R-101 with this impeller has since been solved in <a href="{JI24}.html">Chmltech Online Journal Vol.&nbsp;106, Issue&nbsp;24</a>. The simulation gives a power number of {f2(CFD["pbt"]["Np_torque"])}, which is {f2(CFDD["pbt"]["P84_kW"])}&nbsp;kW at {f0(RPM)}&nbsp;rpm against the {f2(BASE["p"])}&nbsp;kW here, and a flow number of {f2(CFD["pbt"]["Nq_cfd"])}, which is {f2(CFDD["pbt"]["Q84"])}&nbsp;m³/s against {f2(BASE["q"])}&nbsp;m³/s. The paper's finer meshes push the power number towards about {f2(CFD_NP_X)}, so the {IMP[0][1]} used here is a sound design value and the {MOTOR:g}&nbsp;kW motor stands.</p>
 <p>The exponents carry the warnings. Power goes with the cube of speed and the fifth power of diameter. Running 20% faster needs {f0(P_DOUBLE)}% more power. That is why agitators are usually tuned by changing the diameter a little, not by fitting a bigger motor.</p>
 <h2>Step 6: estimate the blend time</h2>
 <p>For a thin liquid in a baffled tank, the time to blend an addition to within 5% of uniform is well described by one correlation, with {im("T")} the tank diameter:</p>
@@ -123,12 +138,13 @@ def part7():
 <tr><th>Impeller</th><th class="num">Np</th><th class="num">rpm</th><th class="num">Tip, m/s</th><th class="num">Pumping, m³/s</th><th class="num">Turnover, s</th><th class="num">Blend, s</th></tr>
 {rows}
 </table>
+<p>The same paper solved all three impellers in R-101. Its power numbers are {f2(CFD["pbt"]["Np_torque"])}, {f2(CFD["hydrofoil"]["Np_torque"])} and {f2(CFD["rushton"]["Np_torque"])}, and its flow numbers {f2(CFD["pbt"]["Nq_cfd"])}, {f2(CFD["hydrofoil"]["Nq_cfd"])} and {f2(CFD["rushton"]["Nq_cfd"])}, against the textbook values in the table. Its hydrofoil is a generic four-blade one, and its Rushton figure is low against data for thin discs at this scale, so the textbook values remain the ones to design with.</p>
 <p>Three things stand out. The hydrofoil pumps about twice what the Rushton turbine does for the same power, which is why it is the modern choice for blending and solids suspension. The Rushton turbine spends its power in a slow, wide blade that tears at the liquid, which is why it is used for gas dispersion. And the blend time is the same for all three. In turbulent flow, at the same power and the same diameter, the impeller type does not change how long blending takes. It changes where the energy goes on the way.</p>
 <p>For R-101 the pitched blade turbine is a sound choice: good flow down the centre and up the wall, where the jacket is, at a modest tip speed. A hydrofoil would do the same job at a higher speed and lower torque, which means a smaller gearbox.</p>
 <h2>Step 8: when the liquid is thick</h2>
 <p>Everything above assumes a thin liquid. As viscosity rises the Reynolds number falls, and below a few hundred a turbine stops reaching the wall. It stirs a pocket of liquid around itself, called a cavern, while the rest of the batch sits still. More speed makes the cavern a little larger and the power bill much larger.</p>
 <p>The answer is a different impeller. An <strong>anchor</strong> sweeps close to the wall, which keeps the heat transfer surface moving, but it mixes poorly from top to bottom. A <strong>helical ribbon</strong> also lifts the liquid at the wall and returns it down the centre, and is the standard for thick liquids. Both turn slowly and nearly fill the tank. A process whose viscosity climbs during the batch, such as a polymerisation, has to be designed for the end of the batch, not the start.</p>
-{fig3d("agitator")}<h2>The data sheet</h2>
+{fig3d_agitator()}<h2>The data sheet</h2>
 <table>
 <tr><th>Item</th><th>R-101 agitator</th></tr>
 <tr><td>Vessel</td><td>{f0(V_B * 1000)}&nbsp;L batch, {f2(T_D)}&nbsp;m diameter, liquid depth {f2(T_D)}&nbsp;m, four baffles {f0(T_D / 12 * 1000)}&nbsp;mm wide</td></tr>
@@ -141,6 +157,7 @@ def part7():
 <tr><td>Pumping rate / turnover</td><td>{f2(BASE["q"])}&nbsp;m³/s / {f0(BASE["turn"])}&nbsp;s</td></tr>
 <tr><td>Blend time</td><td>About {f0(BASE["blend"])}&nbsp;s</td></tr>
 <tr><td>Motor</td><td>{MOTOR:g}&nbsp;kW</td></tr>
+<tr><td>CFD check</td><td>Power number {f2(CFD["pbt"]["Np_torque"])}, {f2(CFDD["pbt"]["P84_kW"])}&nbsp;kW at {f0(RPM)}&nbsp;rpm; flow number {f2(CFD["pbt"]["Nq_cfd"])} (<a href="{JI24}.html">Journal Vol.&nbsp;106, Issue&nbsp;24</a>)</td></tr>
 </table>
 <h2>Common mistakes</h2>
 <ul>
@@ -164,7 +181,7 @@ def part7():
     return dict(slug=Z7, title="Sizing an Agitator: Impeller Types, Flow Patterns and Power",
                 desc="How a reactor agitator is chosen and sized: axial, radial and tangential flow, baffles, Reynolds number, power, pumping and blend time.",
                 cats=["process-engineering"], tags=["agitator sizing", "impeller types", "flow pattern", "power number", "blend time", "process design"],
-                body=body, date=DATE, author="Quak Foo Lee", read="10 min read", series=SER7, cover_label="Equipment sizing",
+                body=body, date=DATE, updated=UPDATED, author="Quak Foo Lee", read="10 min read", series=SER7, cover_label="Equipment sizing",
                 related=[Z6, U1, RUN])
 
 

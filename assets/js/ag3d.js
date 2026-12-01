@@ -2,7 +2,11 @@
    (needs three.js r128+ as window.THREE). The numbers repeat the article's worked example: 10 m3 batch, 2.34 m
    across, 1,000 kg/m3, a 0.88 m pitched blade turbine at 84 rpm drawing 1.84 kW. Turbulent power numbers 1.27,
    0.30, 5.0 and 0.35 and flow numbers 0.79, 0.56 and 0.72 are typical values. Illustrative: the laminar constants,
-   the anchor's figures, the tank without baffles and the size of the cavern in a thick liquid. */
+   the anchor's figures, the tank without baffles and the size of the cavern in a thick liquid.
+   V5.94: with baffles fitted and turbulent flow, the three turbines use the flow solved with OpenFOAM in Journal
+   Vol. 106, Issue 24 (steady MRF, standard k-epsilon): assets/data/cfd/stirred/post/agitator.json, written by
+   content/cfd/agitator/make_post_field.py, loaded when the model first scrolls into view. The anchor, the tank without
+   baffles and a thick liquid keep the schematic field below. */
 (function () {
   'use strict';
   var fig = document.getElementById('ag3d');
@@ -34,9 +38,37 @@
   ];
   var VMAX = 3, vout = [0, 0, 0, 0];
   function inLiquid(x, y) { var ax = Math.abs(x); return ax < R && y < surfY(ax) && y > -HD * Math.sqrt(Math.max(0, 1 - ax * ax / (R * R))); }
+  /* ----- the solved field (V5.94). Each turbine's r-z field is the average of the paper's plane through a baffle
+     and its plane midway between baffles, at 84 rpm; speeds scale in proportion to agitator speed, which holds in
+     turbulent flow. The paper's tank has a flat bottom: in this model's dished bottom head the lowest solved layer is
+     carried down and faded to rest at the head. ----- */
+  var CFD = null, cfdWanted = false;
+  function solved() { return !!CFD && S.imp < 3 && S.baf && S.re >= 1e4; }
+  function loadCFD() {
+    if (cfdWanted || !fig.getAttribute('data-cfd') || !window.fetch) return; cfdWanted = true;
+    fetch(fig.getAttribute('data-cfd')).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { CFD = d; calc(); })
+      .catch(function (e) { if (window.console) console.warn('ag3d: solved field not loaded, schematic kept', e); });
+  }
+  function bil(a, i, j, fr, fz) { return a[i][j] * (1 - fr) * (1 - fz) + a[i + 1][j] * fr * (1 - fz) + a[i][j + 1] * (1 - fr) * fz + a[i + 1][j + 1] * fr * fz; }
+  function velCFD(x, y, out) {
+    var d = CFD.imp[S.imp], rg = d.r, zg = d.z, nr = rg.length, nz = zg.length, ax = Math.abs(x), sc = S.rpm / CFD.rpm;
+    var rr = Math.min(Math.max(ax, rg[0]), rg[nr - 1]), zz = Math.min(Math.max(y, zg[0]), zg[nz - 1]), i = 0, j = 0;
+    while (i < nr - 2 && rg[i + 1] < rr) i++;
+    while (j < nz - 2 && zg[j + 1] < zz) j++;
+    var fr = (rr - rg[i]) / (rg[i + 1] - rg[i]), fz = (zz - zg[j]) / (zg[j + 1] - zg[j]);
+    var ur = bil(d.ur, i, j, fr, fz), uz = bil(d.uz, i, j, fr, fz), ut = bil(d.ut, i, j, fr, fz);
+    if (ax < rg[0]) { ur *= ax / rg[0]; ut *= ax / rg[0]; }            /* inside the first grid radius: to zero at the axis */
+    var f = 1;
+    if (y < 0) f = Math.max(0, 1 - y / (-HD * Math.sqrt(Math.max(1e-6, 1 - ax * ax / (R * R)))));   /* dished head */
+    out[0] = (x < 0 ? -1 : 1) * ur * sc * f; out[1] = uz * sc * f; out[2] = ut * sc * f;
+    out[3] = Math.hypot(out[0], out[1], out[2]);
+    return out;
+  }
   function vel(x, y, out) { /* out: in-plane x and y components, the component round the shaft, and the total speed */
     out[0] = out[1] = out[2] = out[3] = 0;
     if (!inLiquid(x, y)) return out;
+    if (solved()) return velCFD(x, y, out);
     var ax = Math.abs(x), n = S.rpm / 60, fams = FAMS[S.imp], c = S.cav, xm = ax / c, ym = YI + (y - YI) / c, best = 9, bf = null, i, f, X, Y, q;
     for (i = 0; i < fams.length; i++) {
       f = fams[i]; X = (xm - f.cx) / f.a; Y = (ym - f.cy) / f.b; var pw = 2 / f.e; q = Math.pow(Math.pow(Math.abs(X), pw) + Math.pow(Math.abs(Y), pw), 1 / pw);
@@ -103,7 +135,7 @@
     $('ag3d-q').textContent = S.q.toFixed(2) + ' m³/s'; $('ag3d-tn').textContent = im.kind === 'tangential' ? 'Not applicable' : cavern ? 'Cavern only' : secs(VOL / S.q);
     var fastTip = S.tip > 8, chip = $('ag3d-chip');
     var regime = re > 1e4 ? 'Turbulent' : re > 10 ? 'Transitional' : 'Laminar', patt = { axial: 'axial flow', radial: 'radial flow', tangential: 'tangential flow', swirl: 'swirl and vortex', cavern: 'cavern' }[S.mode];
-    chip.textContent = regime + ' · ' + patt; chip.classList.toggle('is-bad', S.mode === 'cavern' || S.mode === 'swirl' || fastTip);
+    chip.textContent = regime + ' · ' + patt + (solved() ? ' · solved CFD' : ' · schematic'); chip.classList.toggle('is-bad', S.mode === 'cavern' || S.mode === 'swirl' || fastTip);
     var design = S.imp === 0 && S.baf && S.rpm === 84 && parseFloat(inVisc.value) === 0, key = lastKey, thick = parseFloat(inVisc.value) > 0;
     if (design) key = 'design';
     else if (cavern) key = 'cavern';
@@ -114,7 +146,7 @@
     else if (changed === 'visc') key = !thick ? key : turb ? 'thick' : 'anchorthick';
     if ((key === 'design' && !design) || (key === 'cavern' && !cavern) || (key === 'tip' && !fastTip) || (key === 'nobaf' && (S.baf || !turb)) || ((key === 'thick' || key === 'anchorthick') && !thick))
       key = !S.baf && turb ? 'nobaf' : thick ? (turb ? 'thick' : 'anchorthick') : 'imp' + S.imp;
-    lastKey = key; $('ag3d-say').textContent = say(key);
+    lastKey = key; $('ag3d-say').textContent = say(key) + cfdSay(key);
     btnBaf.textContent = S.baf ? 'Baffles fitted' : 'No baffles';
     var narrow = !wideNow;
     tags.imp.el.textContent = narrow ? 'Np ' + np.toFixed(2) : im.name + ' · power number ' + np.toFixed(2);
@@ -122,6 +154,12 @@
     tags.bl.el.textContent = (narrow ? 'Blend ' : 'Blend time ') + (isFinite(S.blend) ? secs(S.blend) : 'never');
     measured = false; chart();
     if (ok) { if (builtImp !== S.imp) impeller(); paint(); if (!running) render(0); }
+  }
+  function cfdSay(key) {   /* the paper's numbers, read from the data file */
+    if (!CFD || S.imp > 2 || !(key === 'design' || key === 'imp' + S.imp)) return '';
+    var c = CFD.imp[S.imp].cfd;
+    if (key === 'design') return ' CFD (Journal Vol. 106, Issue 24): ' + c.P84_kW.toFixed(2) + ' kW at 84 rpm.';
+    return ' CFD (Journal Vol. 106, Issue 24): power number ' + c.Np.toFixed(2) + ' against ' + c.Np_post.toFixed(2) + ' here, pumping number ' + c.Nq.toFixed(2) + ' against ' + c.Nq_post.toFixed(2) + '.';
   }
   /* small live chart: power number against Reynolds number for this impeller */
   function chart() {
@@ -250,6 +288,10 @@
   function spow(v, e) { return (v < 0 ? -1 : 1) * Math.pow(Math.abs(v), e); }
   function layout() {
     var L = [], Rg = [], kind = IMP[S.imp].kind, c = S.cav, k, sg, th;
+    if (solved()) {   /* streamlines of the solved mean flow (stream-function contours), mirrored to both sides of the shaft */
+      [-1, 1].forEach(function (s2) { CFD.imp[S.imp].loops.forEach(function (lp) { L.push({ p: lp.p.map(function (q) { return [s2 * q[0], q[1]]; }), w: 1, v: lp.v }); }); });
+      return { L: L.slice(0, MAXL), R: Rg };
+    }
     function add(fn, w) { var p = []; for (k = 0; k <= NLP; k++) { th = k / NLP * Math.PI * 2; var q = fn(th); p.push([q[0] * c, YI + (q[1] - YI) * c]); } L.push({ p: p, w: w == null ? 1 : w }); }
     if (kind !== 'tangential') {
       var qs = S.swirl > 0.5 ? [0.5, 0.85] : (kind === 'axial' ? [0.3, 0.52, 0.74, 0.94] : [0.4, 0.68, 0.94]);
@@ -279,7 +321,7 @@
       for (k = 0; k <= NLP; k++) { arr[k * 3] = l.p[k][0]; arr[k * 3 + 1] = l.p[k][1]; arr[k * 3 + 2] = -0.03 - 0.012 * (i % 4); if (k) len.push(len[k - 1] + Math.hypot(l.p[k][0] - l.p[k - 1][0], l.p[k][1] - l.p[k - 1][1])); }
       ln.geometry.attributes.position.needsUpdate = true;
       var tr = old[i] && old[i].tr; if (!tr) { tr = []; for (k = 0; k < NTRL; k++) tr.push((k + ((i * 7 + k * 3) % 10) / 16) / NTRL); }
-      loops.push({ arr: arr, len: len, total: len[NLP], tr: tr, w: l.w });
+      loops.push({ arr: arr, len: len, total: len[NLP], tr: tr, w: l.w, v: l.v });
       for (k = 0; k < 2; k++) { /* two arrowheads on each loop show which way the liquid goes */
         var kk = Math.round(NLP * (0.12 + 0.5 * k)), a0 = arrows[i * 2 + k];
         a0.visible = true; a0.position.set(arr[kk * 3], arr[kk * 3 + 1], arr[kk * 3 + 2] + 0.006);
@@ -398,7 +440,7 @@
       for (j = 0; j < NDYE; j++) {
         var q = dyes[j]; k = j * 3;
         if (q.kind === 1 && loops[q.i]) {
-          l = loops[q.i]; q.u += dt * vl * l.w * q.sp / l.total; if (q.u >= 1) q.u -= 1;
+          l = loops[q.i]; q.u += dt * (l.v != null ? l.v * S.rpm / CFD.rpm : vl * l.w) * q.sp / l.total; if (q.u >= 1) q.u -= 1;   /* solved loops: their mean solved speed */
           var kk = Math.floor(q.u * NLP); q.x = l.arr[kk * 3] + q.ox; q.y = l.arr[kk * 3 + 1] + q.oy; q.z = l.arr[kk * 3 + 2] + q.oz;
           if (Math.random() < hop) {                      /* turbulence moves it to a neighbouring path, sometimes across the tank */
             if (Math.random() < 0.25) { var nq = nearestLoop(-q.x, q.y); if (nq.i >= 0) { q.i = nq.i; q.u = nq.u; } }
@@ -524,10 +566,12 @@
   }
   if (ok) { build(); stage.classList.add('is-live'); }
   resize(); calc(); render(0);
+  if (reduce) loadCFD();
   window.addEventListener('resize', function () { resize(); calc(); if (!running) render(0); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measured = false; if (!running) render(0); });
   if (!reduce) {
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; setRun(visible && !document.hidden); }).observe(stage);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) loadCFD(); setRun(visible && !document.hidden); }, { rootMargin: '300px 0px' }).observe(stage);
+    else loadCFD();
     document.addEventListener('visibilitychange', function () { setRun(visible && !document.hidden); });
     setRun(true);
   }
