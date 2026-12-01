@@ -1,0 +1,62 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+dimensions [0 1 -1 0 0 0 0];
+internalField uniform (0 0 0);
+boundaryField
+{
+    outerWall
+    {
+        type noSlip;
+    }
+    bottom
+    {
+        type noSlip;
+    }
+    baffles
+    {
+        type noSlip;
+    }
+    baffles_slave
+    {
+        type noSlip;
+    }
+    impeller
+    {
+        type fixedValue;
+        value uniform (0 0 0);
+    }
+    impeller_slave
+    {
+        type fixedValue;
+        value uniform (0 0 0);
+    }
+    shaft
+    {
+        type rotatingWallVelocity;
+        origin (0 0 0);
+        axis (0 0 1);
+        omega 8.79645943;
+        value uniform (0 0 0);
+    }
+    core
+    {
+        type slip;
+    }
+    top
+    {
+        type slip;
+    }
+    cyc0
+    {
+        type cyclic;
+    }
+    cyc1
+    {
+        type cyclic;
+    }
+}

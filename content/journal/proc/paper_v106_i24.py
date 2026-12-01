@@ -91,7 +91,7 @@ REFS = {
     'chapple': ('Chapple, D., Kresta, S. M., Wall, A., &amp; Afacan, A. (2002). The effect of impeller and tank geometry on power number for a pitched blade turbine. <em>Chemical Engineering Research and Design, 80</em>(4), 364–372.',
         'https://doi.org/10.1205/026387602317446407'),
     'kresta': ('Kresta, S. M., &amp; Wood, P. E. (1993). The mean flow field produced by a 45° pitched blade turbine: Changes in the circulation pattern due to off bottom clearance. <em>The Canadian Journal of Chemical Engineering, 71</em>(1), 42–53.',
-        ''),
+        'https://doi.org/10.1002/cjce.5450710107'),
     'fort': ('Fořt, I., &amp; Jirout, T. (2011). A study on blending characteristics of axial flow impellers. <em>Chemical and Process Engineering, 32</em>(4), 311–319.',
         'https://doi.org/10.2478/v10176-011-0025-3'),
     'luo': ('Luo, J. Y., Issa, R. I., &amp; Gosman, A. D. (1994). Prediction of impeller induced flows in mixing vessels using multiple frames of reference. <em>IChemE Symposium Series, 136</em>, 549–556.',
