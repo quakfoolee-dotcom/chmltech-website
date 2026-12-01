@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.93 — 2026-12-01
+- **Journal Vol. 106, Issue 25, Figure 2 (live surrogate figure):** clicking "Compare all models" or "Gaussian process with 95% band" no longer stops the animation. Choosing a view now keeps the automatic sweep running in that view, and the view stays as chosen instead of alternating every 24 s; only moving a slider pauses the sweep (resumes after 60 s idle), as before. `assets/js/sur25.js`; asset version stamp refreshed by `seo_pass.py`. Checked in headless Chromium: the inputs keep moving after each view click, the slider pauses them, no console errors.
+
 ## V5.92 — 2026-12-01
 - **New Chmltech Online Journal paper: Vol. 106, Issue 25, "AI Surrogate Models for CFD: Answers in Milliseconds and Where They Fail"** (Division of Artificial Intelligence and Machine Learning; Artificial Intelligence, also Process Engineering; `post/ai-surrogate-models-for-cfd-answers-in-milliseconds-and-where-they-fail`). Paper 6 of the CFD plan, built on Issue 24.
   - Dataset: 54 OpenFOAM cases of the Issue 24 reactor R-101 at its coarse mesh level (steady MRF, k–ε, 90° sector), varying the pitched blade turbine's blade angle (30–60°), D/T (0.25–0.50) and C/T (0.20–0.50): 32 Sobol training points, 8 held-out, an anchor, 4 extrapolations, 8 active-learning picks and an optimum check; 47 settled, 7 rejected and described one by one; 9.7 core-hours.

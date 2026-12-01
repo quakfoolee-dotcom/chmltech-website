@@ -16,7 +16,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var LO = D.lo, HI = D.hi;
   var state = { angle: 45, d_t: D.base.d_t, c_t: D.base.c_t, mode: 'gp' };
-  var auto = true, idleT = null, t0 = performance.now(), raf = null, visible = true;
+  var auto = true, idleT = null, t0 = performance.now(), raf = null, visible = true, pinned = null;  // pinned: view the reader chose (V5.93)
 
   function sc(x) { return [(x[0] - LO[0]) / (HI[0] - LO[0]), (x[1] - LO[1]) / (HI[1] - LO[1]), (x[2] - LO[2]) / (HI[2] - LO[2])]; }
 
@@ -142,9 +142,11 @@
   });
   [].forEach.call(root.querySelectorAll('.s25-tab'), function (b) {
     b.addEventListener('click', function () {
-      touch(); state.mode = b.getAttribute('data-m');
+      // V5.93: choosing a view keeps the sweep running in that view (only the sliders pause it)
+      pinned = state.mode = b.getAttribute('data-m');
       [].forEach.call(root.querySelectorAll('.s25-tab'), function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
       root.classList.toggle('s25-all', state.mode === 'all'); draw();
+      if (auto) loop();
     });
   });
   // automatic tour: D/T and C/T trace a slow loop that runs a little outside the training range, the angle sweeps
@@ -155,7 +157,7 @@
     state.d_t = 0.375 + 0.15 * Math.sin(s * 0.21);
     state.c_t = 0.35 + 0.16 * Math.sin(s * 0.13 + 1.0);
     state.angle = 50 + 32 * Math.sin(s * 0.37);
-    var mm = Math.floor(s / 24) % 2; state.mode = mm ? 'all' : 'gp';
+    var mm = Math.floor(s / 24) % 2; state.mode = pinned || (mm ? 'all' : 'gp');
     [].forEach.call(root.querySelectorAll('.s25-tab'), function (o) { o.setAttribute('aria-pressed', o.getAttribute('data-m') === state.mode ? 'true' : 'false'); });
     root.classList.toggle('s25-all', state.mode === 'all');
     draw();
