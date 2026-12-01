@@ -220,7 +220,7 @@ def part1():
 <tr><th>Part</th><th>Topic</th><th>The question it answers</th></tr>
 {series}
 </table>
-<p>A note on two earlier articles. The 3D models in the <a href="{Z6}.html">reactor jacket</a> and <a href="{Z7}.html">agitator</a> articles show velocity and temperature fields drawn in the style of a CFD plot, but they are schematic, not solved. Solved versions of both will follow in Chmltech Online Journal papers that use the methods of this series.</p>
+<p>A note on two earlier articles. The 3D model in the <a href="{Z7}.html">agitator</a> article now shows the flow solved in <a href="cfd-of-a-stirred-reactor-three-impellers-against-textbook-power-and-pumping-numbers.html">Chmltech Online Journal Vol.&nbsp;106, Issue&nbsp;24</a>, which uses the methods of this series. The model in the <a href="{Z6}.html">reactor jacket</a> article still shows velocity and temperature fields drawn in the style of a CFD plot that are schematic, not solved; a solved version will follow in a journal paper on jacket heat transfer.</p>
 <h2>Key points</h2>
 <ul>
 <li>CFD solves the conservation equations for mass, momentum and energy on a mesh of small cells. It needs a geometry, a mesh, physics models, boundary conditions and a converged solution, and its answer must be checked.</li>
@@ -244,7 +244,7 @@ def part1():
     return dict(slug=SLUG, title="What CFD Is, and When It Is Worth Paying For",
                 desc="What computational fluid dynamics solves, a live flow solver in the page, and where CFD pays in a process plant and where a hand calculation is better.",
                 cats=["process-engineering"], tags=["CFD", "computational fluid dynamics", "lattice Boltzmann", "vortex shedding", "Reynolds number", "process design"],
-                body=body, date=DATE, author="Quak Foo Lee", read="12 min read", series=SER, cover_label="CFD for process engineers",
+                body=body, date=DATE, updated="2026-12-01", author="Quak Foo Lee", read="12 min read", series=SER, cover_label="CFD for process engineers",
                 related=[P[2], Z7, Z5])
 
 
