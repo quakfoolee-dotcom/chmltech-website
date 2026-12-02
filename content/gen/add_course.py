@@ -48,6 +48,8 @@ CARDS = {
                             icon='<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/>'),
     "erp-selection": dict(after="data-and-dashboards-for-smes",
                           icon='<rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/>'),
+    "agent-containment": dict(after="multi-agent-systems-for-business",
+                              icon='<rect x="3" y="3" width="18" height="18" rx="3"/><rect x="8" y="8" width="8" height="8" rx="2"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>'),
     "payment-fraud": dict(after="cybersecurity-and-ransomware-basics-for-smes",
                           icon='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M14 15l2 2 4-4"/>'),
     "cyber-certification": dict(after="payment-fraud-and-business-email-compromise",
