@@ -1,5 +1,9 @@
 # Changelog
 
+## V5.96 — 2026-12-01
+- **Homepage figures updated:** "Insights articles and journal papers" 140+ → 210+ (215 on the Insights page) and "Free practice exam questions" 16,800+ → 17,400+ (about 17,420–17,440 across the 147 exams in `exams/`, counted from each exam's question list; the count matches the stated size in 127 of 128 exams that state one). "300+ Digital Adoption Plans" and "8 industries" (the eight on the Industries page) unchanged.
+- `add_article.py` and `add_journal_paper.py` now also keep the homepage's articles figure current (total rounded down to the nearest 10, with "+").
+
 ## V5.95 — 2026-12-02
 - **New Chmltech Online Journal paper: Vol. 106, Issue 26, "Heat Transfer in Plain, Dimple and Half-Pipe Jackets: CFD Against the Correlations"** (Process Engineering; `post/heat-transfer-in-plain-dimple-and-half-pipe-jackets-cfd-against-the-correlations`). Paper 2 of the CFD plan. Reactor R-101's jacket duty from equipment sizing Part 6 (values imported from `sizing_jacket_article.py`); the coolant side of each jacket solved in OpenFOAM v1912 (k–ω SST, walls resolved to y⁺ ≤ 0.43 on the heated wall) on periodic sections: spiral-baffled plain jacket channel, half-pipe channel and a dimple-jacket unit cell, with temperature solved on the frozen flow; laminar and turbulent-pipe checks.
   - Coolant-side h, finest mesh: plain 1,488 W/m²K (Gnielinski 1,447, +3%), half-pipe 5,801 (5,986, −3%), dimple 5,823 (smooth-channel Gnielinski 4,673, +25%, at 2.8 times the smooth-channel friction). The post assumed 1,000 / 5,000 / 2,500 W/m²K, so it is on the safe side; overall U and cooling capacity (168 / 193 / 195 kW against 154 / 194 / 182 kW) move at most 9% because the vessel side limits U. Unbaffled plain jacket (Lehrer): 762 W/m²K, so the baffle is what makes the post's 1,000 attainable.
