@@ -89,7 +89,7 @@ FAMILIES = {
     "ops": (m_gauge, ["operational-efficiency", "process-improvement", "lean", "six-sigma"]),
     "quality": (m_target, ["iso", "change-management", "project-management"]),
     "digital": (m_network, ["digital-technology", "erp"]),
-    "business": (m_bars, ["strategy", "marketing", "case-study", "book-review", "agile"]),
+    "business": (m_bars, ["strategy", "marketing", "case-study", "book-review", "agile", "financial-management"]),
 }
 CAT_FAMILY = {c: f for f, (_, cats) in FAMILIES.items() for c in cats}
 

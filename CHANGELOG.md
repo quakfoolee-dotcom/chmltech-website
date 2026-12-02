@@ -1,5 +1,18 @@
 # Changelog
 
+## V5.99 — 2026-12-02
+- **New Insights series: Working capital series (5 parts)**, in a new category, **Financial Management** (also tagged Operational Efficiency). One worked example runs through all five: Fraser Precision Fabricators ($10M make-to-order steel fabricator) and Pacific Harbour Supply ($20M MRO distributor), illustrative Vancouver companies.
+  - Part 1 `post/operating-working-capital-for-smes`: operating versus accounting working capital, day counts, the cash cost of growth.
+  - Part 2 `post/receivable-days-dso-for-smes`: DSO, best possible DSO and average days delinquent, aging, where the days go.
+  - Part 3 `post/inventory-days-and-turnover-for-smes`: DIO, turnover, GMROI, carrying cost, inventory by stage.
+  - Part 4 `post/payable-days-dpo-for-smes`: DPO, paying on the due date, negotiated terms, early-payment discount decision.
+  - Part 5 `post/cash-conversion-cycle-for-smes`: CCC valued lever by lever, 90-day plan, monthly scorecard.
+  - Each part has LaTeX equations (KaTeX), SVG figures, tables and a slider calculator with manufacturer and distributor presets.
+  - Sources: `content/articles/wc_articles.py` with `content/articles/wc/` (`model.py` holds every number; `p1.py` … `p5.py`; `wccommon.py`). Styles `assets/css/wc.css`; scripts `assets/js/wc.js` (shared) and `wc1.js` … `wc5.js` (written by the build). Series changelog: `content/articles/wc/CHANGELOG_Working_Capital.md`.
+  - Independent red team review before publication (finance and numbers; pages and calculators). All findings fixed, including DSO scope of invoicing delays, purchases-based DPO within agreed terms, BC GST/PST in receivables and payables, no property tax on inventory, carrying cost saving shown as an upper limit, equation overflow, contrast and mobile figures.
+- **New category "Financial Management"**: `add_article.py` (`CAT_NAMES`), Insights topic filter under Strategy & Growth (`assets/js/insights-filter.js`), cover family "business" (`covers.py`), exam hub mapping to Business and Finance (`exam_hubs.py`).
+- **Insights "Start here"**: the series is on the series shelf after the Quote-to-cash series and leads the "Improve cash flow and get paid sooner" reading list (`content/insights/finder.json`).
+
 ## V5.98 — 2026-12-02
 - **Courses page: new "Cyber Security" topic filter** (after "Digital & automation"). Cybersecurity and Ransomware Basics, Payment Fraud and Business Email Compromise, and CyberSecure Canada and CPCSC Certification move to it from "Digital & automation" (now 5 courses). Running AI Agents Safely stays under AI. Data: `content/courses/finder.json` (`topics.cyber`); rebuilt with `content/gen/course_finder.py`.
 
