@@ -7,7 +7,9 @@ content/gen/add_article.py <slug> for each one (see CHANGELOG V4.30).
 All figures are computed here from the example data, so tables, charts and text stay in step
 with the companion workbook in assets/downloads/.
 """
-import html, json, math, os, re
+import html, json, math, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gen"))
+import reorder_calc_links  # V5.101: links to the Reorder Point & Safety Stock Calculator
 from statistics import NormalDist
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -617,7 +619,7 @@ def main():
         body = a["body"]()
         words = len(re.sub(r"<svg.*?</svg>", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<svg.*?</svg>|<dialog.*?</dialog>", " ", body, flags=re.S))).split())
         out = dict(slug=a["slug"], title=a["title"], desc=a["desc"], cats=["operational-efficiency", "process-improvement", "inventory-management"], tags=a["tags"],
-                   body=body, date="2026-11-11", author="Quak Foo Lee", read=f"{max(1, round(words / 230))} min read", order=a["order"],
+                   body=reorder_calc_links.add_to_article(body, a["slug"]), date="2026-11-11", author="Quak Foo Lee", read=f"{max(1, round(words / 230))} min read", order=a["order"],
                    cover_label=a["cover_label"], related=a["related"],
                    series=dict(name="Inventory series", part=ARTICLES.index(a) + 1, of=SERIES_OF))
         assert len(a["desc"]) <= 165, (a["slug"], len(a["desc"]))
