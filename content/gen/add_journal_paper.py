@@ -82,7 +82,7 @@ def main():
     if added:
         wr("insights.html", new_listing)
         for f in glob.glob(os.path.join(ROOT, "post", "*.html")) + [os.path.join(ROOT, "index.html")]:
-            x = open(f, encoding="utf-8").read(); y = re.sub(r"All \d+ articles", f"All {total} articles", x)
+            x = open(f, encoding="utf-8").read(); y = re.sub(r"All \d+ articles", f"All {total} articles", x); y = re.sub(r"<dt>\d+\+</dt><dd>Insights articles and journal papers", f"<dt>{total // 10 * 10}+</dt><dd>Insights articles and journal papers", y)   # V5.96: homepage stat too
             if y != x: open(f, "w", encoding="utf-8").write(y)
         sm = rd("sitemap.xml"); loc = f"  <url><loc>{SITE}/post/{slug}</loc></url>\n"
         if loc not in sm:

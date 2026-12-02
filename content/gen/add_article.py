@@ -177,7 +177,7 @@ def main():
     if added:
         wr("insights.html", listing)
         for f in glob.glob(os.path.join(ROOT, "post", "*.html")) + [os.path.join(ROOT, "index.html")]:   # "All N articles" button on every article
-            s = open(f, encoding="utf-8").read(); t = re.sub(r"All \d+ articles", f"All {total} articles", s)
+            s = open(f, encoding="utf-8").read(); t = re.sub(r"All \d+ articles", f"All {total} articles", s); t = re.sub(r"<dt>\d+\+</dt><dd>Insights articles and journal papers", f"<dt>{total // 10 * 10}+</dt><dd>Insights articles and journal papers", t)   # V5.96: homepage stat too
             if t != s: open(f, "w", encoding="utf-8").write(t)
         sm = rd("sitemap.xml"); loc = f"  <url><loc>{SITE}/post/{slug}</loc></url>\n"
         if loc not in sm:
