@@ -27,9 +27,37 @@ def balance_checks(course):
             i += 1
 
 
-def write(course, name, src_file, balance=False):
+def balance_exam(course):
+    """Move each exam question's correct option so answers cycle evenly through positions 0-3."""
+    for i, q in enumerate(course["exam"]):
+        if len(q["opts"]) == 4:
+            correct = q["opts"].pop(q["a"])
+            t = (i * 3 + 1) % 4
+            q["opts"].insert(t, correct)
+            q["a"] = t
+
+
+def check_lengths(course, slack=12):
+    """Fail the build if any correct option is clearly longer than every distractor (a give-away)."""
+    bad = []
+    items = [("check " + st["title"], st["check"]) for m in course["modules"] for st in m["steps"]] + \
+            [("exam " + q["q"][:50], q) for q in course["exam"]]
+    for where, q in items:
+        others = [len(o) for i, o in enumerate(q["opts"]) if i != q["a"]]
+        if len(q["opts"][q["a"]]) > max(others) + slack:
+            bad.append(where)
+    assert not bad, "correct option is the longest by a clear margin in: " + "; ".join(bad)
+    longest = sum(1 for _, q in items if len(q["opts"][q["a"]]) >= max(len(o) for o in q["opts"]))
+    assert longest <= 0.4 * len(items), f"correct option is the longest in {longest} of {len(items)} questions"
+
+
+def write(course, name, src_file, balance=False, balance_ex=False, lengths=False):
+    if lengths:
+        check_lengths(course)
     if balance:
         balance_checks(course)
+    if balance_ex:
+        balance_exam(course)
     here = os.path.dirname(os.path.abspath(src_file))
     out = os.path.join(os.path.dirname(here), name + ".json")
     json.dump(course, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

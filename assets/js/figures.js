@@ -196,7 +196,7 @@
       if (e.target.closest('.fig-replay')) { var st = host.querySelector('.fig-stack'); st.classList.remove('play'); void st.offsetWidth; st.classList.add('play'); }
     });
     host.querySelector('.fig-stack').classList.add('play');
-    show('Layer 1: ' + L[0].label, L[0].text + ' Each layer depends on the one beneath it. Click a layer for details.');
+    show('Layer 1: ' + L[0].label, L[0].text + ' ' + (c.hint || 'Each layer depends on the one beneath it.') + ' Click a layer for details.');
   }
 
   /* ---------------- compare ---------------- */
@@ -236,9 +236,9 @@
     var h = '<div class="fig-bars">';
     c.items.forEach(function (x, i) {
       var w = (x.value / max * 100).toFixed(1);
-      h += '<div class="bar-row' + (x.highlight ? ' is-hl' : '') + '"><span class="bar-label">' + esc(x.label) + '</span><span class="bar-track"><span class="bar-fill" style="--w:' + w + '%;--d:' + (i * 0.12) + 's"></span></span><span class="bar-val">' + esc(fmt(x.value)) + ' ' + esc(c.unit) + '</span></div>';
+      h += '<div class="bar-row' + (x.highlight ? ' is-hl' : '') + '"><span class="bar-label">' + esc(x.label) + '</span><span class="bar-track"><span class="bar-fill" style="--w:' + w + '%;--d:' + (i * 0.12) + 's"></span></span><span class="bar-val">' + esc(fmt(x.value)) + ' ' + esc(x.value === 1 && c.unit_one ? c.unit_one : c.unit) + '</span></div>';
     });
-    h += '</div><div class="btn-row" style="margin-top:12px;align-items:center"><button type="button" class="btn btn-ghost fig-replay">Replay</button><span class="muted" style="font-size:14px">Total: ' + esc(fmt(total)) + ' ' + esc(c.unit) + '</span></div>';
+    h += '</div><div class="btn-row" style="margin-top:12px;align-items:center"><button type="button" class="btn btn-ghost fig-replay">Replay</button>' + (c.total === false ? '' : '<span class="muted" style="font-size:14px">Total: ' + esc(fmt(total)) + ' ' + esc(c.unit) + '</span>') + '</div>';
     if (c.note) h += '<p class="fig-note">' + esc(c.note) + '</p>';
     host.innerHTML = h;
     host.querySelector('.fig-bars').classList.add('play');
