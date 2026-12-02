@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.98 — 2026-12-02
+- **Courses page: new "Cyber Security" topic filter** (after "Digital & automation"). Cybersecurity and Ransomware Basics, Payment Fraud and Business Email Compromise, and CyberSecure Canada and CPCSC Certification move to it from "Digital & automation" (now 5 courses). Running AI Agents Safely stays under AI. Data: `content/courses/finder.json` (`topics.cyber`); rebuilt with `content/gen/course_finder.py`.
+
 ## V5.97 — 2026-12-02
 - **Three new free courses (27 in total):**
   - *Payment Fraud and Business Email Compromise for SMEs* (`challenge-page/payment-fraud-and-business-email-compromise.html`; source `content/courses/src/payment_fraud.py`): 16 lessons in 4 modules, 3 labs (classify: normal / call back / fraud; calculator: cost of controls against one loss; self-assessment), 6 figures, 20-question exam.
