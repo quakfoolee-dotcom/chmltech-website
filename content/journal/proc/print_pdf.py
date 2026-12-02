@@ -33,6 +33,10 @@ def main(root, slug, volume, issue, out=None):
             pg.goto(f"http://127.0.0.1:{httpd.server_address[1]}/post/{slug}.html", wait_until="networkidle")
             pg.wait_for_timeout(2500)                      # KaTeX and figures
             pg.emulate_media(media="print")
+            # V5.95: the site-wide "Test what you have read" exam promo is not part of the paper
+            pg.evaluate("""() => document.querySelectorAll('section.section').forEach(s => {
+                const e = s.querySelector('.eyebrow');
+                if (e && /Test what you have read/i.test(e.textContent)) s.remove(); })""")
             pg.pdf(path=out, format="Letter", print_background=True, display_header_footer=True,
                    header_template="<span></span>", footer_template=footer(volume, issue),
                    margin={"top": "0.6in", "bottom": "0.7in", "left": "0.6in", "right": "0.6in"})

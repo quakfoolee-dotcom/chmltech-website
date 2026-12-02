@@ -1,0 +1,19 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      createPatchDict;
+}
+pointSync false;
+patches
+(
+    { name inlet; patchInfo { type cyclic; neighbourPatch outlet; transform translational; separationVector (0 0 0.12); matchTolerance 1e-4; }
+      constructFrom patches; patches (inlet0); }
+    { name outlet; patchInfo { type cyclic; neighbourPatch inlet; transform translational; separationVector (0 0 -0.12); matchTolerance 1e-4; }
+      constructFrom patches; patches (outlet0); }
+    { name side0; patchInfo { type cyclic; neighbourPatch side1; transform translational; separationVector (0.1039230485 0 0); matchTolerance 1e-4; }
+      constructFrom patches; patches (side0p); }
+    { name side1; patchInfo { type cyclic; neighbourPatch side0; transform translational; separationVector (-0.1039230485 0 0); matchTolerance 1e-4; }
+      constructFrom patches; patches (side1p); }
+);

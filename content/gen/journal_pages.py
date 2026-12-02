@@ -96,6 +96,7 @@ TOPIC = {
     "choosing-the-pump-arrangement-under-uncertainty-monte-carlo-comparison-of-single-parallel-and-variable-speed-options": ["process-engineering", "operational-efficiency"],  # V5.56
     "cfd-of-a-stirred-reactor-three-impellers-against-textbook-power-and-pumping-numbers": ["process-engineering"],  # V5.91
     "ai-surrogate-models-for-cfd-answers-in-milliseconds-and-where-they-fail": ["artificial-intelligence", "process-engineering"],  # V5.92
+    "heat-transfer-in-plain-dimple-and-half-pipe-jackets-cfd-against-the-correlations": ["process-engineering"],  # V5.95
 }
 
 
