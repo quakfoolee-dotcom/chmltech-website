@@ -169,7 +169,8 @@
   for (const id of ['rc-lt', 'rc-dm', 'rc-sA', 'rc-sB', 'rc-sC', 'rc-cA', 'rc-cB']) $(id).addEventListener('input', () => { run(); ev('rc_whatif', true); });
   $('rc-reset').addEventListener('click', () => { $('rc-lt').value = 1; $('rc-dm').value = 1; $('rc-sA').value = 98; $('rc-sB').value = 95; $('rc-sC').value = 90; $('rc-cA').value = 80; $('rc-cB').value = 95; run(); });
   async function loadSample(track) {
-    try { sampleText = sampleText || await (await fetch(SAMPLE_URL)).text(); load(sampleText, 'Northshore Supply sample', true); if (track) ev('rc_sample'); }
+    try { const inline = document.getElementById('rc-sample-data'); // embedded copy (offline or sandboxed previews)
+      sampleText = sampleText || (inline ? inline.textContent.trim() : await (await fetch(SAMPLE_URL)).text()); load(sampleText, 'Northshore Supply sample', true); if (track) ev('rc_sample'); }
     catch (e) { say('The sample file could not be loaded. Please refresh the page.', true); }
   }
   $('rc-sample').addEventListener('click', () => loadSample(true));
