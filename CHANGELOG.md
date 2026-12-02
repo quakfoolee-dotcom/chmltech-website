@@ -1,5 +1,20 @@
 # Changelog
 
+## V5.101 — 2026-12-02
+- **New free tool: Reorder Point & Safety Stock Calculator** (`reorder-point-safety-stock-calculator`; generator `content/gen/reorder_calc_page.py`). Upload a sales and stock CSV (or load the fictional Northshore Supply sample) to get ABC classes, safety stock, reorder points, order quantities rounded to pack sizes, draft purchase orders by supplier and the reason for every line. What-if sliders for lead time and demand, service level and ABC cut-offs by class, copy PO / copy list / copy ABC ranking (CSV), English/French toggle. Files are read in the browser and never uploaded.
+  - Method matches the Inventory series template: ABC at 80/95% of annual value; service levels A 98% / B 95% / C 90%; safety stock z·√(LT·σd² + d²·σLT²); Poisson reorder point for lumpy items with lead-time demand of 20 or fewer; review periods A 2 / B 4 / C 8 weeks; overstock above ROP + 26 weeks of demand.
+  - **ABC review tab** (the depth of the Excel ABC Review sheet, computed by `abcReview()` in the engine): six headline figures; plain-language key findings; an SVG 80/20 (Pareto) plot (20 bands of 5% of items stacked by class, cumulative line labelled at 20% and 50%, A cut-off line); concentration tables (top 1–50% of items → share of value and leverage; items needed for 50–99% of value); class profile (counts, value, cumulative shares, lowest/median/highest value per item, leverage, service level and review cycle); classes by supplier; long tail (under $100/$500/$1,000/$2,500 a year, no sales); cut-off sensitivity (five A/B splits using the same class rule); cycle-counting effort versus value with editable count frequencies.
+  - Engine source `content/tools/reorder/engine.mjs` (10 unit tests in `engine.test.mjs`, including the ABC review totals and sensitivity rule); the page script `assets/js/reorder-engine.js` is generated from it. UI `assets/js/reorder-calculator.js`, styles `assets/css/reorder-calculator.css`. Downloads: `assets/downloads/reorder-calculator-sample.csv` and `reorder-calculator-template.csv`.
+  - Indexable page: intro, the calculator, how it works (4 steps with formulas), file format table, "planning estimates" disclaimer, book-a-call section, related reading (safety stock and reorder point posts, Inventory Management course, WMS demo) and FAQ. SoftwareApplication and FAQPage JSON-LD; social image `assets/media/reorder-calculator/reorder-calculator-og.jpg`; keyword entry in `seo_keywords.py`.
+  - Microsoft Clarity events: `rc_sample`, `rc_upload`, `rc_upload_error`, `rc_line_open`, `rc_whatif`, `rc_tab_po`, `rc_tab_abc`, `rc_copy_po`, `rc_copy_list`, `rc_copy_abc`, `rc_abc_counts`, `rc_lang_fr`, `rc_book_call`. Results and file messages are masked (`data-clarity-mask`).
+- **Links to the calculator** (`content/gen/reorder_calc_links.py`, idempotent `apply()`; boxes reuse the `.wms-cta` styles):
+  - Inventory series Parts 1–4: a box right after the template download box.
+  - Part 5 (reorder point and EOQ): a box before "Setting the rules in your system".
+  - Solutions: a "Free tool" section before All solutions (`build_v3.py`).
+  - WMS demo page: a box after "More on running a better warehouse" (`wms_demo_page.py`).
+  - Wired into `inventory_articles.py` and `inventory2_articles.py` so regenerated posts keep the links (read times unchanged).
+- **Checks:** `scripts/reorder-calculator.test.mjs` (engine bundle in sync with the source, sample regression, page contents, one link per placement); site-checks workflow now also runs it and the engine tests.
+
 ## V5.100 — 2026-12-02
 - **Working capital series: "Related articles" now shows the other four parts of the series**, in series order, on every part (was only the previous and next part, so Part 1 and Part 5 had a single full-width card). Source: `related` in `content/articles/wc_articles.py`; the five posts rebuilt with `add_article.py`, then `seo_pass.py`.
 

@@ -10,6 +10,10 @@ characters so they show in full; descriptions under ~155.
 """
 
 KEYWORDS = {
+    "reorder-point-safety-stock-calculator.html": dict(  # V5.101 free calculator (content/gen/reorder_calc_page.py)
+        title="Free Reorder Point & Safety Stock Calculator | Chmltech",
+        h1="Reorder Point & Safety Stock Calculator",
+        desc="Free reorder point and safety stock calculator. Upload a sales and stock CSV for an ABC review, reorder points and draft POs. Your file stays in your browser."),
     "wms-demo.html": dict(  # V5.73 Chmltech WMS demo showcase (content/gen/wms_demo_page.py)
         title="Free WMS Demo: Try a Warehouse Management System | Chmltech",
         h1="Try a warehouse management system (WMS) demo in your browser",

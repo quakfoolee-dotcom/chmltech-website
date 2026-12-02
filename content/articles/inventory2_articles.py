@@ -6,6 +6,8 @@ Usage:  python3 content/articles/inventory2_articles.py
         python3 content/gen/series_labels.py
 """
 import json, math, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gen"))
+import reorder_calc_links  # V5.101: links to the Reorder Point & Safety Stock Calculator
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from inventory_articles import S1, S2, S3, S4, S5, S6, T5, T6, CLOSE, part
@@ -252,6 +254,7 @@ def post6():
 
 if __name__ == "__main__":
     for a in (post5(), post6()):
+        a["body"] = reorder_calc_links.add_to_article(a["body"], a["slug"])  # V5.101
         json.dump(a, open(os.path.join(HERE, a["slug"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("wrote", a["slug"], len(a["desc"]))
     print(f"Q1={Q1:.0f} Q8={Q8:.0f} save={SAVE:.0f} cap={CAP_H:.0f} dem={[round(x) for x in DEM_H]} prod={[round(x) for x in PROD]} inv={[round(x) for x in INV]}")

@@ -10,7 +10,7 @@ ai-operating-system.html (as about_page.py does), so rerun it after menu or foot
 Screenshots: assets/media/wms-demo/ (taken from the demo at 1440x900 and 390x844).
 """
 import html, json, os, re
-import assetver
+import assetver, reorder_calc_links
 
 site = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..") + os.sep
 TITLE = "Free WMS Demo: Try a Warehouse Management System | Chmltech"
@@ -157,7 +157,7 @@ def page():
   <div class="faq">{faq}</div>
 </div></section>
 '''
-    out = head + main + tail
+    out = reorder_calc_links.add_to_wms(head + main + tail)  # V5.101: calculator box
     open(site + "wms-demo.html", "w", encoding="utf-8").write(out)
     print("wrote wms-demo.html", len(out))
 
