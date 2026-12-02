@@ -1,5 +1,14 @@
 # Changelog
 
+## V5.97 — 2026-12-02 (draft, not yet published)
+- **Two new free courses (26 in total):**
+  - *Payment Fraud and Business Email Compromise for SMEs* (`challenge-page/payment-fraud-and-business-email-compromise.html`; source `content/courses/src/payment_fraud.py`): 16 lessons in 4 modules, 3 labs (classify: normal / call back / fraud; calculator: cost of controls against one loss; self-assessment), 6 figures, 20-question exam.
+  - *CyberSecure Canada and CPCSC Certification for SMEs* (`challenge-page/cybersecure-canada-and-cpcsc-certification.html`; source `content/courses/src/cyber_certification.py`): 16 lessons in 4 modules, 3 labs (effort/assurance matrix; classify tasks by Level 1 control group; readiness self-assessment), 6 figures, 20-question exam.
+- **Course player:** new `fraud_controls` calculator in `assets/js/course.js`.
+- **Course finder:** both courses added (Beginner and Intermediate, Digital & automation); the "Cyber Safe Business" path is now Cybersecurity basics → Payment fraud → Certification.
+- **Course sources:** `_common.py` gains `balance_exam()` so exam answers cycle evenly through positions.
+- Hero art: `content/courses/art/payment-fraud.svg`, `content/courses/art/cyber-certification.svg`.
+
 ## V5.96 — 2026-12-01
 - **Homepage figures updated:** "Insights articles and journal papers" 140+ → 210+ (215 on the Insights page) and "Free practice exam questions" 16,800+ → 17,400+ (about 17,420–17,440 across the 147 exams in `exams/`, counted from each exam's question list; the count matches the stated size in 127 of 128 exams that state one). "300+ Digital Adoption Plans" and "8 industries" (the eight on the Industries page) unchanged.
 - `add_article.py` and `add_journal_paper.py` now also keep the homepage's articles figure current (total rounded down to the nearest 10, with "+").

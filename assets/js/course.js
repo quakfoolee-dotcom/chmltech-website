@@ -345,6 +345,13 @@
         return [['Lost gross margin', money(margin)], ['Cost of staff unable to work', money(idle)], ['Response and recovery', money(v.rec)], ['Total estimated cost', money(tot)], ['Cost per day of downtime', money(v.down > 0 ? tot / v.down : 0)]];
       }
     },
+    fraud_controls: {
+      inputs: [['chg', 'Bank-detail change requests per year', 24, 1], ['big', 'Payments per year above your approval threshold', 150, 1], ['cbm', 'Minutes per call-back, including the note', 15, 1], ['apm', 'Minutes per second approval', 3, 1], ['rate', 'Loaded staff cost per hour (CA$)', 55, 1], ['inv', 'Typical large invoice you pay (CA$)', 48600, 100]],
+      calc: function (v) {
+        var cb = v.chg * v.cbm / 60 * v.rate, ap = v.big * v.apm / 60 * v.rate, tot = cb + ap;
+        return [['Yearly cost of call-backs', money(cb)], ['Yearly cost of second approvals', money(ap)], ['Total yearly cost of the controls', money(tot)], ['One fraudulent payment of a typical large invoice', money(v.inv)], ['Years of controls paid for by avoiding one loss', tot > 0 ? (v.inv / tot).toFixed(1) : 'n/a']];
+      }
+    },
     break_even: {
       inputs: [['fixed', 'Fixed costs per month (CA$)', 40000, 100], ['price', 'Average selling price per unit (CA$)', 120, 0.01], ['var', 'Variable cost per unit (CA$)', 72, 0.01], ['target', 'Target profit per month (CA$)', 10000, 100]],
       calc: function (v) {

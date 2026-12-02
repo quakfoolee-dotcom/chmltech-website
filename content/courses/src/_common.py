@@ -27,9 +27,21 @@ def balance_checks(course):
             i += 1
 
 
-def write(course, name, src_file, balance=False):
+def balance_exam(course):
+    """Move each exam question's correct option so answers cycle evenly through positions 0-3."""
+    for i, q in enumerate(course["exam"]):
+        if len(q["opts"]) == 4:
+            correct = q["opts"].pop(q["a"])
+            t = (i * 3 + 1) % 4
+            q["opts"].insert(t, correct)
+            q["a"] = t
+
+
+def write(course, name, src_file, balance=False, balance_ex=False):
     if balance:
         balance_checks(course)
+    if balance_ex:
+        balance_exam(course)
     here = os.path.dirname(os.path.abspath(src_file))
     out = os.path.join(os.path.dirname(here), name + ".json")
     json.dump(course, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
