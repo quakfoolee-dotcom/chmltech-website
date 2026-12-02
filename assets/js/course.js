@@ -417,7 +417,7 @@
     });
     host.appendChild(form); host.appendChild(out);
     function render() {
-      var v = {}; Array.prototype.forEach.call(form.querySelectorAll('input'), function (i) { v[i.getAttribute('data-k')] = parseFloat(i.value) || 0; });
+      var v = {}; Array.prototype.forEach.call(form.querySelectorAll('input'), function (i) { v[i.getAttribute('data-k')] = Math.max(0, parseFloat(i.value) || 0); });
       var res = C.calc(v);
       out.innerHTML = '<div class="metric-grid">' + res.map(function (r, i) { return '<div class="metric' + (i === res.length - 1 ? ' metric-key' : '') + '"><span>' + esc(r[0]) + '</span><strong>' + esc(r[1]) + '</strong></div>'; }).join('') + '</div>' +
         (L.config.note ? '<p class="lab-note">' + esc(L.config.note) + '</p>' : '');
@@ -549,6 +549,10 @@
     view.querySelector('[data-print]').onclick = function () { preparePrint(); window.print(); };
   }
 
+  // V5.97: lesson tables can scroll sideways on phones; make them keyboard-focusable regions
+  Array.prototype.forEach.call(root.querySelectorAll('[data-view^="step-"] table'), function (t) {
+    t.setAttribute('tabindex', '0');
+  });
   refreshProgress();
   show(location.hash.slice(1) || 'overview');
   root.classList.add('ready');

@@ -7,15 +7,25 @@ M1 = [
 step("What business email compromise is", 6, """
 <p><strong>Business email compromise (BEC)</strong> is fraud in which a criminal uses email, or another message channel, to trick someone into sending money or sensitive information to the wrong place. It usually needs no malware. The criminal relies on a believable message, a sense of urgency and a payment process that trusts what arrives in the inbox.</p>
 <h3>Why it matters to a small business</h3>
-<p>Statistics Canada found that 55% of Canadian businesses affected by a cyber incident in 2025 were hit by scams and fraud, more than by any other type of incident. The Canadian Anti-Fraud Centre (CAFC) received 813 reports of spear phishing in 2025, the category that covers business email compromise, with $67.9 million in reported losses. In the first six months of 2026 alone, reported spear phishing losses were about $57.7 million. These are reported losses only; many businesses never report, so the real figures are higher.</p>
+<p>Statistics Canada found that scams and fraud were a method of attack for 55% of Canadian businesses affected by a cyber incident in 2025, the most widespread method. The Canadian Anti-Fraud Centre (CAFC) received 813 reports of spear phishing in 2025, the category that covers business email compromise, with $67.9 million in reported losses. In the first six months of 2026 alone, reported spear phishing losses were about $57.7 million. These are reported losses only; the CAFC estimates that only 5% to 10% of fraud is reported, so the real figures are much higher.</p>
 <h3>Why antivirus does not stop it</h3>
 <p>Ransomware needs software to run on your computers, so endpoint protection can catch it. BEC usually does not. A perfectly normal-looking email asks a person to do something they do every week: pay an invoice, update a supplier record, change an employee's deposit account. The only thing that stops it reliably is a <strong>process</strong> that does not depend on the email being genuine.</p>
 <h3>What this course covers</h3>
-<p>You will learn the common forms of BEC, how criminals research and time their attacks, and why generative AI makes the messages harder to spot. Then you will put in place the controls that stop most losses: the call-back rule, two-person approval, a protected vendor master file, bank fraud services, and email security such as multi-factor authentication and DMARC. The last module covers what to do in the first hour after money has gone, and how to keep the controls working.</p>
+<p>You will learn the common forms of BEC, how criminals research and time their attacks, and why generative AI makes the messages harder to spot. Then you will put in place the controls that block the most common routes to a loss: the call-back rule, two-person approval, a protected vendor master file, bank fraud services, and email security such as multi-factor authentication and DMARC. The last module covers what to do in the first hour after money has gone, and how to keep the controls working.</p>
 <p>This is practical guidance for owners, finance staff and managers, not legal advice. For a specific incident, call your bank, the police and the CAFC, and your insurer if you have cover.</p>
-""", ["BEC tricks a person into sending money to the wrong account; usually no malware is involved.", "Scams and fraud were the most common cyber incident at Canadian businesses in 2025.", "A payment process that does not trust the email is the main defence."],
+<h3>Sources</h3>
+<ul class="sources">
+<li>Statistics Canada, <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/261021/dq261021b-eng.htm" rel="noopener">Canadian Survey of Cyber Security and Cybercrime, 2025</a> (The Daily, October 21, 2026)</li>
+<li>Canadian Anti-Fraud Centre, <a href="https://antifraudcentre-centreantifraude.ca/features-vedette/2026/02/top-fraud-2025-fraudes-plus-courantes-eng.htm" rel="noopener">Top frauds of 2025</a> and <a href="https://antifraudcentre-centreantifraude.ca/features-vedette/2026/08/fraud-trends-tendances-matiere-fraude-eng.htm" rel="noopener">fraud trends, first half of 2026</a></li>
+<li>Canadian Anti-Fraud Centre, <a href="https://antifraudcentre-centreantifraude.ca/news-nouvelles/2026/2026-05-13-eng.htm" rel="noopener">recovery of about $3.5 million in a payment redirection fraud</a> (May 13, 2026)</li>
+<li>RCMP, <a href="https://rcmp.ca/en/federal-policing/cybercrime/cyber-features/business-email-compromise" rel="noopener">Business email compromise</a></li>
+<li>Canadian Centre for Cyber Security, <a href="https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2025-2026" rel="noopener">National Cyber Threat Assessment 2025–2026</a> and <a href="https://cyber.gc.ca/en/guidance/baseline-cyber-security-controls-small-and-medium-organizations" rel="noopener">Baseline cyber security controls for small and medium organizations</a></li>
+<li>Verizon, <a href="https://www.verizon.com/business/resources/infographics/2026-dbir-bis-smb-revenue-losses.pdf" rel="noopener">2026 Data Breach Investigations Report, small business findings</a></li>
+<li>Office of the Privacy Commissioner of Canada, <a href="https://www.priv.gc.ca/en/privacy-topics/business-privacy/breaches-and-safeguards/privacy-breaches-at-your-business/gd_pb_201810/" rel="noopener">What you need to know about mandatory reporting of breaches of security safeguards</a></li>
+</ul>
+""", ["BEC tricks a person into sending money to the wrong account; usually no malware is involved.", "Scams and fraud were the most widespread method of attack on affected Canadian businesses in 2025.", "A payment process that does not trust the email is the main defence."],
  "Write down every person in your business who can change a supplier's bank details or release a payment. This list is the audience for the rest of this course.",
- "Why does antivirus software usually not stop business email compromise?", ["Antivirus is illegal in Canada", "BEC usually relies on a convincing message and a payment process, not malicious software", "Criminals always use encrypted email", "BEC only happens on mobile phones"], 1,
+ "Why does antivirus software usually not stop business email compromise?", ["BEC messages are encrypted, so antivirus cannot read them", "BEC relies on a convincing message and a process, not malware", "Antivirus only scans files saved to the disk and never checks email", "BEC attacks switch off antivirus before they send email"], 1,
  "Most BEC involves no malware at all; a person is persuaded to make a normal-looking payment."),
 step("Five forms it takes", 7, """
 <p>BEC comes in a handful of recurring forms. Knowing them helps staff recognize the pattern even when the details are new.</p>
@@ -30,10 +40,10 @@ step("Five forms it takes", 7, """
 <p>For most small businesses the supplier bank change does the most damage. The amount is a real invoice amount, often large, and the request frequently arrives inside a genuine email thread about a genuine order, because the criminal has access to the supplier's mailbox or to yours. Nothing about the message looks wrong.</p>
 <h3>You can be the victim twice</h3>
 <p>If one of your mailboxes is taken over, your customers can be defrauded in your name. They pay "you" into the criminal's account, and you may lose the payment, the customer's trust, or both. That is why email security is part of fraud prevention, not just an IT matter.</p>
-<p>The lab after the next lesson asks you to sort realistic requests into normal, call back first, or report as fraud.</p>
+<p>The lab after lesson 4 asks you to sort realistic requests into normal, call back first, or report as fraud.</p>
 """, ["The five common forms are supplier bank change, executive impersonation, fake invoice, payroll diversion and mailbox takeover.", "Supplier bank changes usually cost the most because the amounts and threads are real.", "A taken-over mailbox lets criminals defraud your customers in your name."],
  "Check your records for the last bank-detail change requests from suppliers or staff. For each, note how it arrived and how it was verified.",
- "Why is the supplier bank change often the most costly form of BEC for a small business?", ["It always involves gift cards", "The amount is a real invoice and the request often arrives in a genuine order thread", "It only affects payroll", "Banks never allow refunds for supplier payments"], 1,
+ "Why is the supplier bank change often the most costly form of BEC for a small business?", ["Banks cannot recall payments once they reach an account at another bank", "It uses real invoice amounts, often in a genuine order thread", "It is usually sent to the owner, who approves larger amounts", "Suppliers are legally liable, so businesses report it late"], 1,
  "Real amounts in real threads look completely normal, so they are paid without question."),
 step("How criminals prepare and why AI makes it harder", 7, """
 <p>BEC is rarely random. Criminals prepare, and their preparation explains why the messages feel so genuine.</p>
@@ -44,13 +54,13 @@ step("How criminals prepare and why AI makes it harder", 7, """
 <h3>Timing</h3>
 <p>Requests are timed to land when checking is hardest: just before a payment run, late on a Friday, at month end, or while the person who would normally confirm is away. Urgency ("the old account closes at 3 pm") is designed to stop you from checking.</p>
 <h3>Generative AI</h3>
-<p>The Canadian Centre for Cyber Security (the Cyber Centre) reports that criminals use generative AI to write convincing messages, design social engineering campaigns and create deepfakes. In practice that means fluent emails with no spelling mistakes, written in the style of the person they imitate, and cloned voices that can leave a voicemail or join a call sounding like the owner. Verizon's 2026 Data Breach Investigations Report found that phishing by phone and text had a median click rate 40% higher than phishing by email.</p>
+<p>The Canadian Centre for Cyber Security (the Cyber Centre) reports that criminals use generative AI to write convincing messages, design social engineering campaigns and create deepfakes. In practice that means fluent emails with no spelling mistakes, written in the style of the person they imitate, and cloned voices that can leave a voicemail or join a call sounding like the owner. Verizon's 2026 Data Breach Investigations Report found that, in phishing simulations, attacks by phone and text had a 40% higher median click rate than attacks by email.</p>
 <h3>What this means for your defence</h3>
 <p>Training people to spot better and better fakes is a losing race. The reliable answer is to make every payment decision depend on something the criminal does not control: <strong>a phone number you already had before the request arrived</strong>, and a second person who checks. The next module turns that into a rule.</p>
 """, ["Criminals research public information and read stolen mailboxes before they strike.", "Requests are timed for payment runs, Fridays, month end and absences.", "AI removes spelling mistakes and can clone voices, so decisions must rest on independent checks, not on spotting fakes."],
  "Look at your website and LinkedIn pages as a criminal would. Note what they reveal about who approves payments and who your suppliers are.",
- "Why is relying on staff to spot poor spelling no longer an effective defence?", ["Spelling is not taught any more", "Generative AI lets criminals write fluent, well-styled messages and even clone voices", "Email systems correct all spelling automatically", "Criminals only use video calls"], 1,
- "AI-written messages are fluent and personalised, so verification must not depend on how the message looks."),
+ "Why is relying on staff to spot poor spelling no longer an effective defence?", ["Email filters now remove most incoming messages with spelling errors", "AI writes fluent, well-styled messages and can clone voices", "Criminals now mostly use phone calls instead of email", "Staff are told to ignore spelling in supplier emails"], 1,
+ "AI-written messages are fluent and personalized, so verification must not depend on how the message looks."),
 step("Red flags in a payment request", 7, """
 <p>Red flags help people notice a suspicious request. They are useful, but a well-made fraud may show none of them, which is why the rule in the next module applies to every request that changes where money goes.</p>
 <table><thead><tr><th>Red flag</th><th>Examples</th></tr></thead><tbody>
@@ -69,7 +79,7 @@ step("Red flags in a payment request", 7, """
 <p>Now try the lab: sort twelve requests into normal, call back first, or report as fraud.</p>
 """, ["Any request that changes where money goes gets a call-back, regardless of other signs.", "Urgency, look-alike domains, odd reply-to addresses and reasons not to check are warning signs.", "Read the full sender and reply-to address, not just the display name."],
  "Pick three recent supplier emails and open the full sender details on each. Check the domain and reply-to address against your vendor file.",
- "An email from a long-standing supplier, in a real order thread, asks you to pay the next invoice to a new account. It shows no other warning signs. What should you do?", ["Pay as requested because it is in a real thread", "Reply to the email asking them to confirm", "Call the supplier on a number already in your records before changing anything", "Ignore it permanently"], 2,
+ "An email from a long-standing supplier, in a real order thread, asks you to pay the next invoice to a new account. It shows no other warning signs. What should you do?", ["Reply in the same thread asking them to confirm the change", "Call a number already in your records before changing anything", "Pay it, since a real order thread means the email is genuine", "Ask them to send the new details on company letterhead"], 1,
  "A change to where money goes always gets a call-back to a known number; a real thread can come from a compromised mailbox."),
 ]
 
@@ -88,10 +98,10 @@ step("The call-back rule", 8, """
 <p>Step 2 is the heart of the rule. A criminal who controls the email can also control any phone number, link or "colleague" named in it. A number from your own records reaches the real supplier. Open questions in step 3 stop a nervous or friendly person on the other end from simply agreeing. The second person in step 5 catches the clerk who was rushed, tired or persuaded.</p>
 <h3>Payroll and the owner</h3>
 <p>Apply the same rule to payroll changes: call the employee on the number in their HR file, or confirm in person. For an urgent request that appears to come from the owner or a director, call them on their own number, or ask a question only the real person would know. Owners should tell staff, in writing, that they will never be upset by a call-back, and that they will never ask anyone to skip it.</p>
-<p>The figure shows the rule as a process. The lab after the next lesson estimates what the rule costs in staff time compared with a single loss.</p>
+<p>The figure shows the rule as a process. The lab after lesson 7 estimates what the rule costs in staff time compared with a single loss.</p>
 """, ["No bank-detail change or unusual payment without a call to a number already on file and a second approval.", "The number must come from your records, never from the request.", "Apply the rule to suppliers, payroll and the owner alike, and record every call."],
  "Write your call-back rule in one sentence, add the six steps, and send it to everyone who handles payments. Ask the owner to sign it.",
- "Where should the phone number for a call-back come from?", ["The signature in the email requesting the change", "A number already in your own records, such as the vendor file or a past invoice", "The attachment sent with the request", "Whatever number the requester texts you"], 1,
+ "Where should the phone number for a call-back come from?", ["The signature block of the email asking for the change", "A number already in your records, such as the vendor file", "The number on the new invoice attached to the request", "A number the requester texts you to speed things up"], 1,
  "Only a number you held before the request reliably reaches the real supplier; anything in the request may be the criminal's."),
 step("Two people, clear limits and a protected vendor file", 7, """
 <p>The call-back rule is strongest when the payment system itself makes fraud hard. Three controls do most of the work.</p>
@@ -111,7 +121,7 @@ step("Two people, clear limits and a protected vendor file", 7, """
 <p>Full separation of duties is hard with three people in the office. Focus it where the money moves: creating or changing a payee and releasing payment. Everything else can be shared.</p>
 """, ["Use two-person approval above a set amount and separate payee changes from payment release.", "Lock down the vendor master, log every bank change and review the log monthly.", "Write down limits and exceptions; never let urgency skip the call-back."],
  "Log in to your banking portal and check: is there an approval threshold, and can one person both add a payee and release a payment? Note what you would change.",
- "Which pair of tasks should be done by different people to make payment fraud hard?", ["Opening the mail and filing invoices", "Creating or changing a payee and releasing a payment to it", "Answering the phone and booking meetings", "Ordering stationery and paying rent"], 1,
+ "Which pair of tasks should be done by different people to make payment fraud hard?", ["Entering invoices and filing the paper copies afterwards", "Changing a payee and releasing a payment to that payee", "Reconciling the bank and preparing the monthly report", "Approving purchase orders and receiving the goods"], 1,
  "Separating payee changes from payment release means one deceived person cannot send money to a new account alone."),
 step("Bank services and payment practices", 6, """
 <p>Your bank can be a strong partner in preventing payment fraud, but only if you ask what it offers and switch it on.</p>
@@ -132,13 +142,13 @@ step("Bank services and payment practices", 6, """
 <p>The calculator in the lab compares the yearly staff cost of call-backs and approvals with the size of a single fraudulent payment.</p>
 """, ["Ask your bank, in writing, what payee verification, alerts and approval services it offers.", "Every banking user needs their own login with MFA; remove leavers the same day.", "Pay only from the vendor master, confirm first payments and reconcile weekly."],
  "Call your bank's business service team with the six questions above. Turn on at least one new alert or approval control.",
- "Why should suppliers be paid from the vendor master rather than from bank details on an emailed invoice?", ["Emailed invoices are always fake", "Bank details on an emailed invoice can be altered by a criminal; the vendor master holds verified details", "The vendor master is faster to print", "Banks refuse payments from invoices"], 1,
+ "Why should suppliers be paid from the vendor master rather than from bank details on an emailed invoice?", ["Banks reject payments that reference an emailed invoice", "Emailed bank details can be altered; the master holds verified ones", "The vendor master pays faster because it skips approval", "Invoices sent by email are not valid tax documents"], 1,
  "An altered PDF invoice is a common way to redirect payment; verified records protect you."),
 step("Email security that backs up the process", 7, """
 <p>Email controls make BEC harder to start and easier to spot. They do not replace the call-back rule, but they close the easiest routes.</p>
 <table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
 <tr><td>Multi-factor authentication (MFA)</td><td>On every mailbox, so a stolen password does not hand over your email. Prefer an authenticator app or security key over text messages.</td></tr>
-<tr><td>DMARC on your domain</td><td>Once set to quarantine or reject, stops criminals sending email that pretends to come from your exact domain. It is part of the Cyber Centre's baseline perimeter controls.</td></tr>
+<tr><td>DMARC on your domain</td><td>Once set to quarantine or reject, tells receiving mail servers to quarantine or reject email that fakes your exact domain. It is part of the Cyber Centre's baseline perimeter controls.</td></tr>
 <tr><td>SPF and DKIM</td><td>The records DMARC relies on: they tell receiving servers which systems may send your mail and sign it.</td></tr>
 <tr><td>External email tag</td><td>Marks messages from outside the company, so a fake "owner" email stands out.</td></tr>
 <tr><td>Block automatic forwarding</td><td>Stops mailboxes forwarding mail to outside addresses, the usual sign of a taken-over mailbox.</td></tr>
@@ -154,7 +164,7 @@ step("Email security that backs up the process", 7, """
 <p>If you see any of these, treat it as an incident: reset the password, sign out all sessions, remove the rules and check MFA, as the last module explains.</p>
 """, ["MFA on every mailbox is the most important email control against BEC.", "DMARC at quarantine or reject protects your exact domain, but not look-alike domains.", "Block automatic forwarding and alert on new inbox rules to catch taken-over mailboxes."],
  "Ask your IT provider or check your email admin console: is MFA enforced for every mailbox, what is your DMARC policy, and is external forwarding blocked?",
- "Your domain has DMARC set to reject. Which attack does it still NOT stop?", ["Email pretending to come from your exact domain", "Email from a look-alike domain one character different from a real supplier", "Unsigned email claiming to be from your domain", "Spoofed messages using your domain in the From address"], 1,
+ "Your domain has DMARC set to reject. Which attack does it still NOT stop?", ["Email forged to show your exact domain in the From address", "Email from a look-alike domain one character different", "Fake 'owner' messages using your company's real address", "Spoofed invoices that claim to come from your domain"], 1,
  "DMARC protects your exact domain only; look-alike domains need the call-back rule and staff awareness."),
 ]
 
@@ -171,7 +181,7 @@ step("Payroll, gift cards and other requests", 6, """
 <p>Help your customers protect you. Put a short note on every invoice and in your email signature: "We will never change our bank details by email. If you receive such a request, call us on the number on our website." It costs nothing and gives your customers permission to check, which protects your income if your own mailbox is ever taken over.</p>
 """, ["Confirm payroll deposit changes by calling the employee on the number in their HR file.", "Never pay anyone with gift cards bought on request.", "Tell customers on every invoice that you never change bank details by email."],
  "Add a 'we never change bank details by email' line to your invoice template and email signature this week.",
- "An email from an employee asks payroll to change their deposit account before Friday's run. What should payroll do?", ["Make the change because the email comes from the employee's name", "Call the employee on the number in their HR file, or confirm in person, before changing anything", "Reply to the email to ask why", "Change it and tell the employee afterwards"], 1,
+ "An email from an employee asks payroll to change their deposit account before Friday's run. What should payroll do?", ["Reply to the email and ask for a void cheque as proof", "Call the employee on the number in their HR file first", "Make the change, since it came from the employee's name", "Make the change and tell the employee on payday"], 1,
  "Payroll changes need the same independent verification as supplier bank changes."),
 step("Training people who handle money", 7, """
 <p>Everyone in the business should know the call-back rule exists, but the people who can change payee details or release payments need more: practice.</p>
@@ -195,7 +205,7 @@ step("Training people who handle money", 7, """
 <p>Track simple numbers: how many bank-change requests arrived, how many had a call note, and how many suspicious requests were reported. A rising reporting count is good news; it means people are noticing and speaking up.</p>
 """, ["People who can change payees or release payments need regular, practical training.", "Practise the call-back, including resisting pressure, and never blame people for reporting.", "Measure call notes and reports; rising reports are a good sign."],
  "Schedule the ten-minute exercise at your next team meeting, using the example email in this course's lab.",
- "What is the most important message in fraud awareness training for finance staff?", ["Never open email attachments", "If you clicked, replied or paid by mistake, report it immediately", "Only managers can approve payments", "Fraud only happens to large companies"], 1,
+ "What is the most important message in fraud awareness training for finance staff?", ["Delete any suspicious email quietly to avoid alarming others", "Report a click, reply or payment made by mistake at once", "Only managers need training, as they approve payments", "Check spelling closely, since fraud emails have errors"], 1,
  "Fast reporting gives the bank the best chance to stop or recover a payment."),
 step("Suppliers, customers and contracts", 6, """
 <p>BEC crosses company boundaries. A criminal who has taken over a supplier's mailbox can defraud you, and one who has taken over yours can defraud your customers. Agree the rules with the businesses you pay and the businesses that pay you.</p>
@@ -210,10 +220,10 @@ step("Suppliers, customers and contracts", 6, """
 <h3>Contracts and losses</h3>
 <p>When a payment goes to a criminal's account, the question of who carries the loss can be difficult and depends on the contract, the facts and the law. Some businesses now add a clause to supply contracts stating how bank detail changes must be requested and verified. If you want such a clause, ask your lawyer to draft it; this course does not give legal advice.</p>
 <h3>Cyber insurance</h3>
-<p>Payment fraud losses are often covered only under a specific social engineering or funds transfer fraud clause, sometimes with a lower limit and with conditions such as a documented call-back. Read your policy for these terms and keep call notes, because they may be needed for a claim.</p>
+<p>Payment fraud losses are often covered only under a specific social engineering or funds transfer fraud clause, in a cyber or commercial crime policy, sometimes with a lower limit and with conditions such as a documented call-back. Read your policy for these terms and keep call notes, because they may be needed for a claim.</p>
 """, ["Agree verification rules with suppliers and tell customers you never change bank details by email.", "Collect new suppliers' bank details through a verified channel and record how.", "Check your insurance for social engineering cover, its limit and conditions."],
  "Email your five largest suppliers a short note explaining your call-back rule and asking for their verification phone number and authorized contacts.",
- "Why should you check your cyber insurance policy for a social engineering or funds transfer fraud clause?", ["Payment fraud is never covered", "Payment fraud losses are often covered only under a specific clause, sometimes with a lower limit and conditions", "Insurers refund all losses automatically", "It is only needed for ransomware"], 1,
+ "Why should you check your cyber insurance policy for a social engineering or funds transfer fraud clause?", ["Insurers always refund fraud if the bank cannot recall it", "Fraud is often covered only under a specific, limited clause", "Cyber policies cover payment fraud with no conditions", "The clause replaces the need for a call-back rule"], 1,
  "Social engineering cover is often separate, limited and conditional, so check the wording before you need it."),
 step("Building fraud checks into your systems", 6, """
 <p>Policies work best when your accounting and banking systems enforce them, so that the right step is also the easy step.</p>
@@ -230,11 +240,11 @@ step("Building fraud checks into your systems", 6, """
 <h3>In email</h3>
 <ul><li>MFA on every mailbox, external email tagging, blocked external forwarding and alerts on new inbox rules, from the previous module.</li></ul>
 <h3>Keep it light</h3>
-<p>A small business does not need every control at once. Start with the call-back rule, MFA on email and banking, and dual approval for new payees. Those three stop most losses. Add the reports and alerts over the following months.</p>
+<p>A small business does not need every control at once. Start with the call-back rule, MFA on email and banking, and dual approval for new payees. Those three close the most common routes to a fraudulent payment. Add the reports and alerts over the following months.</p>
 <p>The self-assessment at the end of the course rates your business across eight areas of payment fraud defence.</p>
 """, ["Use system roles so only named people can change vendor bank details.", "Review vendor-change audit logs and check recent bank changes before each payment run.", "Start with the call-back rule, MFA and dual approval, then add reports and alerts."],
  "Check who can edit vendor bank details in your accounting system. Remove anyone who does not need that right.",
- "Which report should be checked before each payment run?", ["A list of all suppliers in alphabetical order", "Payments to vendors whose bank details changed recently, each with a call note", "Last year's tax return", "The office supplies budget"], 1,
+ "Which report should be checked before each payment run?", ["All suppliers paid last month, sorted by the amount paid", "Payments to vendors whose bank details changed recently", "Invoices older than 90 days that are still unpaid", "Suppliers whose prices went up in the last quarter"], 1,
  "Recent bank changes are the highest-risk payments; each should have a matching verification record."),
 ]
 
@@ -242,8 +252,8 @@ M4 = [
 step("If money has already gone: the first hour", 8, """
 <p>When a fraudulent payment is discovered, minutes matter. The chance of stopping or recovering money falls quickly once it has been moved on from the receiving account.</p>
 <h3>The first hour</h3>
-<ol><li><strong>Call your bank's fraud line immediately</strong> and ask them to recall or freeze the transfer. Give the date, amount, receiving account and any reference. Speed matters most.</li>
-<li><strong>Report it</strong> to your local police and to the Canadian Anti-Fraud Centre (CAFC). The CAFC says reporting quickly may improve the chance of recovering funds. In May 2026 it worked with a Canadian financial institution to help recover about $3.5 million from a payment redirection fraud against a Quebec business.</li>
+<ol><li><strong>Call your bank's fraud line immediately</strong> and ask them to recall or freeze the transfer and to contact the receiving bank. Give the date, amount, receiving account and any reference. Speed matters most.</li>
+<li><strong>Report it</strong> to your local police and to the Canadian Anti-Fraud Centre (CAFC), online or at 1-888-495-8501. The CAFC says reporting quickly may improve the chance of recovering funds. In May 2026 it worked with a Canadian financial institution to help recover about $3.5 million from a payment redirection fraud against a Quebec business.</li>
 <li><strong>Keep the evidence.</strong> Do not delete the emails; save them with their full headers, along with the invoices, bank records and any call notes.</li>
 <li><strong>Check your own mailboxes.</strong> Reset the password, sign out all sessions, check for forwarding and inbox rules, and confirm MFA is on.</li>
 <li><strong>Report a technical compromise.</strong> If a mailbox was taken over, report it to the Canadian Centre for Cyber Security as well; the RCMP points businesses to the Cyber Centre when a technical compromise may have occurred.</li>
@@ -252,11 +262,11 @@ step("If money has already gone: the first hour", 8, """
 <h3>Who does what</h3>
 <p>Decide this in advance. One person calls the bank, one person handles the mailbox, and the owner handles the insurer and any customer messages. Put the names and numbers on a printed card kept near the finance desk, because a taken-over mailbox may not be safe to use for coordination.</p>
 <h3>Privacy duties</h3>
-<p>If personal information was exposed, for example employees' details in a payroll diversion or customer data in a taken-over mailbox, you may have breach reporting and notification duties under PIPEDA or provincial privacy law. Get advice quickly.</p>
+<p>If personal information was exposed, for example employees' details in a payroll diversion or customer data in a taken-over mailbox, PIPEDA requires you to report the breach to the Privacy Commissioner of Canada and notify affected people if it creates a real risk of significant harm, and to keep a record of every breach. Provincial laws may also apply. Get advice quickly.</p>
 """, ["Call the bank's fraud line first; speed gives the best chance of recall.", "Report to police and the CAFC, keep the evidence and secure your mailboxes.", "Decide roles in advance and keep a printed contact card."],
  "Make a printed fraud card with your bank's business fraud line, the CAFC, local police, your insurer and your IT provider. Name who calls each.",
- "You discover a payment went to a fraudster's account an hour ago. What is the first action?", ["Wait for the supplier to confirm", "Call your bank's fraud line to ask for a recall or freeze", "Delete the fraudulent email", "Post a warning on social media"], 1,
- "The bank is the only party that can try to stop the money; every minute counts."),
+ "You discover a payment went to a fraudster's account an hour ago. What is the first action?", ["Email the supplier to ask whether they actually received the money", "Call your bank's fraud line to ask for a recall or freeze", "Report it to the CAFC online and wait for their call", "Delete the fraudulent email so nobody else acts on it"], 1,
+ "Your bank is the fastest route to stopping the money; every minute counts."),
 step("After the incident: recover and learn", 6, """
 <p>Once the urgent steps are done, the work turns to recovery, cleaning up and making sure it does not happen again.</p>
 <h3>Clean up</h3>
@@ -275,7 +285,7 @@ step("After the incident: recover and learn", 6, """
 <p>Reporting to the CAFC helps others even when your money is not recovered: reports reveal patterns and accounts used for fraud. Telling your industry association or peers, without sensitive details, can stop the same criminal reaching the next business.</p>
 """, ["Find the root cause and check all mailboxes and recent vendor changes.", "Review the process, not the person; blame drives mistakes underground.", "Hold a lessons-learned review and assign owners and dates to each fix."],
  "Draft a one-page lessons-learned template with the four questions above and keep it with your incident card.",
- "Why should a fraud review focus on the process rather than blaming the person who paid?", ["People are never responsible for mistakes", "Blame teaches staff to hide mistakes, which delays reporting next time", "Reviews are a legal requirement", "Insurers forbid blame"], 1,
+ "Why should a fraud review focus on the process rather than blaming the person who paid?", ["Reviews that name people are not allowed under privacy law", "Blame makes staff hide mistakes, which delays reporting", "The person who paid is never responsible for a fraud", "Insurers refuse claims when an employee is named"], 1,
  "A no-blame review keeps people reporting quickly, which is the most valuable defence."),
 step("Keeping the controls working", 6, """
 <p>Controls decay. New staff join, approvers go on holiday, a supplier is "obviously fine" and someone skips the call. A little regular checking keeps the defences real.</p>
@@ -303,7 +313,7 @@ step("Keeping the controls working", 6, """
 </tbody></table>
 """, ["Check the vendor change log and banking users every month.", "Run a short exercise and check MFA and email reports every quarter.", "Track a five-line scorecard; the first four targets are 100%."],
  "Put the monthly and quarterly checks in your calendar as recurring tasks with a named owner.",
- "What should the monthly review of the vendor master change log confirm?", ["That suppliers are listed alphabetically", "That every bank change has a call note and two names", "That invoices are filed by date", "That prices have not changed"], 1,
+ "What should the monthly review of the vendor master change log confirm?", ["That supplier names and addresses are spelled correctly", "That every bank change has a call note and two names", "That prices on recent invoices match the price list", "That suppliers are listed in alphabetical order"], 1,
  "Each bank change should be traceable to an independent verification and a second approval."),
 step("Your 30-day payment fraud plan", 6, """
 <p>You can put strong defences against payment fraud in place in a month without new software. This plan puts the highest-impact steps first.</p>
@@ -324,18 +334,18 @@ step("Your 30-day payment fraud plan", 6, """
 <li>Print the fraud card with bank, CAFC, police, insurer and IT numbers.</li>
 <li>Email your largest suppliers about your rule and collect their verification numbers.</li>
 <li>Take the self-assessment and set the monthly and quarterly checks.</li></ul>
-<p>When you finish, take the final exam for your certificate. For a wider view of your cyber security, try the free Cyber Readiness Assessment on the Chmltech website, which scores your business against the Cyber Centre's baseline controls.</p>
+<p>When you finish, take the final exam for your certificate. For a wider view of your cyber security, try the free <a href="../cyber-readiness-assessment.html">Cyber Readiness Assessment</a> on the Chmltech website, which scores your business against the Cyber Centre's baseline controls.</p>
 """, ["Week 1: write and sign the call-back rule.", "Week 2: MFA, dual approval and restricted vendor edits.", "Weeks 3–4: bank services, email settings, practice, the fraud card and supplier letters."],
  "Copy the four weeks into your calendar with an owner for each task, starting this Monday.",
- "Which step belongs in the first week of the 30-day plan?", ["A full email system migration", "Writing the call-back rule and having the owner sign it", "Hiring a security analyst", "Buying cyber insurance"], 1,
- "The written rule is free, fast and stops most losses, so it comes first."),
+ "Which step belongs in the first week of the 30-day plan?", ["Moving all suppliers to a new accounting system", "Writing the call-back rule and having the owner sign it", "Buying cyber insurance with social engineering cover", "Running a phishing simulation for every staff member"], 1,
+ "The written rule is free, fast and closes the most common route to a loss, so it comes first."),
 ]
 
 course = dict(
  id="payment-fraud-and-business-email-compromise",
  title="Payment Fraud and Business Email Compromise for SMEs",
  tagline="Stop fake invoices, supplier bank changes and boss impersonation with a call-back rule, two-person approval and a plan for the first hour.",
- summary="A practical course for owners, finance staff and managers in small and mid-sized businesses on the cyber incident that costs Canadian businesses most often: business email compromise and payment fraud. You will learn the five common forms, how criminals prepare and why AI makes their messages harder to spot, then put in place the controls that stop most losses: the call-back rule, two-person approval, a protected vendor master, bank fraud services and email security such as MFA and DMARC. It covers payroll diversion, gift card scams, suppliers and customers, insurance, the first hour after money has gone, keeping controls working and a 30-day plan. It is general guidance, not legal advice.",
+ summary="A practical course for owners, finance staff and managers in small and mid-sized businesses on the most common method of cyber attack against Canadian businesses: business email compromise and payment fraud. You will learn the five common forms, how criminals prepare and why AI makes their messages harder to spot, then put in place the controls that block the most common routes to a loss: the call-back rule, two-person approval, a protected vendor master, bank fraud services and email security such as MFA and DMARC. It covers payroll diversion, gift card scams, suppliers and customers, insurance, the first hour after money has gone, keeping controls working and a 30-day plan. It is general guidance, not legal advice.",
  audience=["Owners and general managers of small and mid-sized businesses",
            "Accounts payable, payroll and bookkeeping staff",
            "Office managers and executive assistants who handle urgent requests",
@@ -361,16 +371,16 @@ course = dict(
         dict(text="An employee emails payroll asking to change their direct deposit account before Friday", answer=1, why="Payroll diversion is common; call the employee on the number in their HR file or confirm in person."),
         dict(text="An invoice for 'annual domain listing' from a company you have never used, due today", answer=2, why="Unsolicited invoices for services you never ordered are a common fake-invoice scam."),
         dict(text="A customer emails a remittance advice for a payment they made to your usual account", answer=0, why="Money coming in to your known account carries no payment risk; reconcile it as usual."),
-        dict(text="The owner texts from an unknown number asking for an urgent transfer to a new payee", answer=1, why="Call the owner on their own known number; never act on an unusual payment from a new channel."),
+        dict(text="The owner emails from their usual address while travelling, asking for an urgent transfer to a new payee", answer=1, why="Even a request from the owner's real address gets a call to their known number; their mailbox may be compromised."),
         dict(text="A supplier email from a domain one letter different from usual says not to call because its phones are down", answer=2, why="A look-alike domain plus a reason not to check are strong fraud signs; report it and alert the real supplier."),
         dict(text="A new supplier sends bank details on a PDF attached to its first invoice", answer=1, why="Verify new supplier bank details through an independent channel and record how before the first payment."),
         dict(text="Your accountant asks, in a scheduled meeting, for last month's bank statements to prepare the year end", answer=0, why="An expected request in an established relationship, through a normal channel."),
         dict(text="A 'remittance update' attachment named invoice.pdf.html asks you to sign in to view it", answer=2, why="An HTML file disguised as a PDF usually opens a fake sign-in page to steal your password."),
-        dict(text="A customer emails asking whether you really changed your bank account, because they got a request from 'you'", answer=1, why="This may mean your mailbox or a look-alike domain is being used; call the customer back, confirm your details and check your mailboxes."),
+        dict(text="A customer emails asking whether you really changed your bank account, because they got a request from 'you'", answer=1, why="Call the customer on their known number to confirm your real details, then treat it as a possible incident: check your mailboxes and report the fake request."),
        ])),
   dict(id="bec-control-cost", type="calc", title="What the controls cost against one loss", after_step=7,
        intro="Enter how many bank-detail changes and large payments you handle and what staff time costs, to compare the yearly cost of call-backs and second approvals with a single fraudulent payment.",
-       config=dict(calc="fraud_controls", note="An estimate only. A real fraud can also bring investigation, legal, customer and reputation costs not counted here, and recovery is never guaranteed.")),
+       config=dict(calc="fraud_controls", note="An estimate that compares costs only; it does not estimate how likely a fraud is. A real fraud can also bring investigation, legal, customer and reputation costs not counted here, and recovery is never guaranteed.")),
   dict(id="bec-readiness-check", type="assessment", title="Your payment fraud self-assessment", after_step=16,
        intro="Rate your business on eight areas of payment fraud defence. The radar chart shows strengths and gaps, with a next step for each area. Retake it after your 30-day plan.",
        config=dict(scale=["Not started", "Ad hoc", "Defined", "Managed", "Optimized"], dimensions=[
@@ -378,15 +388,15 @@ course = dict(
         dict(name="Two-person approval", question="Do payments above a threshold, and all new payees, need a second approver, with payee set-up separate from release?", low="Set an approval threshold in online banking and separate payee set-up from payment release.", high="Review thresholds yearly and report exceptions to the owner the same day."),
         dict(name="Vendor master", question="Can only named people edit bank details, with every change logged and reviewed?", low="Restrict vendor edits to two named people and start a change log with call notes.", high="Check payments to recently changed accounts before every payment run."),
         dict(name="Bank services", question="Have you asked your bank about payee verification, alerts and holds, and turned them on?", low="Call your bank with the six questions and turn on new-payee and large-payment alerts.", high="Review new bank fraud services every year and test the fraud line number."),
-        dict(name="Email security", question="Is MFA on every mailbox, DMARC at quarantine or reject, and external forwarding blocked?", low="Enforce MFA on every mailbox, then ask IT to block forwarding and alert on inbox rules.", high="Monitor DMARC reports and move administrators to phishing-resistant MFA."),
+        dict(name="Email security", question="Is MFA enforced on every mailbox, with DMARC at quarantine or reject and external forwarding blocked?", low="Enforce MFA on every mailbox, then ask IT to block forwarding and alert on inbox rules.", high="Monitor DMARC reports and move administrators to phishing-resistant MFA."),
         dict(name="People and training", question="Do people who handle money practise the call-back and report mistakes quickly without blame?", low="Run the ten-minute exercise and tell staff mistakes must be reported at once.", high="Rotate new examples quarterly and track reports on a scorecard."),
         dict(name="Suppliers and customers", question="Have you agreed verification with key suppliers and told customers you never change bank details by email?", low="Add the 'never by email' line to invoices and write to your top suppliers.", high="Add verification terms to supply contracts with legal advice."),
         dict(name="Response readiness", question="Is there a printed fraud card with roles, and do you know your insurance terms?", low="Print a fraud card with bank, CAFC, police, insurer and IT numbers and named roles.", high="Rehearse the first hour yearly and check social engineering cover and conditions."),
        ])),
  ],
  figures=[
-  dict(step=2, type="bars", title="Reported spear phishing losses in Canada", caption="Losses reported to the Canadian Anti-Fraud Centre in the category that covers business email compromise. Many businesses never report, so real losses are higher.",
-       config=dict(unit="CA$ million", items=[dict(label="Full year 2025", value=67.9), dict(label="First half of 2026", value=57.7, highlight=True)],
+  dict(step=1, type="bars", title="Reported spear phishing losses in Canada", caption="Losses reported to the Canadian Anti-Fraud Centre in the spear phishing category, which includes business email compromise. The 2026 bar covers six months only. The CAFC estimates only 5% to 10% of fraud is reported, so real losses are much higher.",
+       config=dict(unit="CA$ million", total=False, items=[dict(label="Full year 2025", value=67.9), dict(label="First half of 2026", value=57.7, highlight=True)],
         note="Sources: CAFC; first-half 2026 figure as reported by the CAFC, about $57.7 million.")),
   dict(step=5, type="flow", title="The call-back rule", caption="Click each step. The check that matters is the number: it comes from your own records, never from the request.",
        config=dict(steps=[
@@ -396,9 +406,9 @@ course = dict(
         dict(label="Record", text="Date, who you spoke to, what they confirmed."),
         dict(label="Second approval", text="A second person checks the note and approves the change."),
         dict(label="Confirm first payment", text="Check with the supplier that the first payment arrived.")])),
-  dict(step=8, type="compare", title="What DMARC stops and what it does not", caption="Toggle between the two attacks. DMARC protects your exact domain; look-alikes and taken-over mailboxes need the call-back rule.",
-       config=dict(left=dict(title="Stopped by DMARC at reject", points=["Email forged to come from your exact domain", "Fake 'owner' messages using your real address", "Spoofed invoices claiming your domain", "Receiving servers reject or quarantine them"]),
-                   right=dict(title="Not stopped by DMARC", points=["Look-alike domains such as supp1y.com", "Mail sent from a real supplier's taken-over mailbox", "Free email accounts using a supplier's name", "Phone and text requests"]))),
+  dict(step=8, type="compare", title="What DMARC stops and what it does not", caption="Toggle between the two lists. DMARC protects your exact domain; look-alike domains and taken-over mailboxes still need the call-back rule.",
+       config=dict(left=dict(title="Not stopped by DMARC: needs the call-back rule", points=["Look-alike domains such as supp1y.com", "Mail sent from a real supplier's taken-over mailbox", "Free email accounts using a supplier's name", "Phone and text requests"]),
+                   right=dict(title="Blocked by DMARC at reject", points=["Email forged to come from your exact domain", "Fake 'owner' messages using your real address", "Spoofed invoices claiming your domain"]))),
   dict(step=12, type="stack", title="Layers of payment fraud defence", caption="Click each layer, from the bottom up. Each catches what gets past the layer below.",
        config=dict(top_label="Fraudulent payment stopped", layers=[
         dict(label="Email security", text="MFA, DMARC, external tags and blocked forwarding make fraud harder to start."),
@@ -419,28 +429,28 @@ course = dict(
         dict(label="Week 4", title="Practise and prepare", items=["Ten-minute exercise", "Printed fraud card", "Supplier letters and self-assessment"])])),
  ],
  exam=[
-  E("What is business email compromise?", ["A virus that encrypts email servers", "Fraud that uses email or other messages to trick someone into sending money or information to the wrong place", "A type of spam filter", "A breach of a bank's systems"], 1, "BEC is social engineering aimed at payments and information, usually without malware."),
-  E("According to Statistics Canada, which type of cyber incident affected the largest share of affected Canadian businesses in 2025?", ["Scams and fraud", "Ransomware", "Denial of service", "Hardware theft"], 0, "Statistics Canada found 55% of affected businesses were hit by scams and fraud."),
-  E("Why is the supplier bank change often the most costly form of BEC?", ["It uses gift cards", "It involves real invoice amounts and often arrives in a genuine order thread", "It only affects payroll", "Banks never recall supplier payments"], 1, "Real amounts in real threads look normal and get paid."),
-  E("How does generative AI change the BEC threat?", ["It makes fraud impossible", "It only affects video games", "It produces fluent, personalised messages and can clone voices, so spotting fakes is less reliable", "It stops criminals using email"], 2, "AI removes the usual signs, so decisions must rest on independent checks."),
-  E("Which red flag on its own should always trigger a call-back?", ["A friendly greeting", "The request changes where money goes", "The email is sent in the morning", "The message has a company logo"], 1, "Any change to where money goes gets a call-back, regardless of other signs."),
-  E("Where should the phone number for a call-back come from?", ["The email signature in the request", "A number texted by the requester", "A number already in your records, such as the vendor file or a past invoice", "The attachment with the new bank details"], 2, "Only a number you held beforehand reliably reaches the real party."),
-  E("Why ask open questions during a call-back?", ["To save time", "So the person states the details rather than simply agreeing with details you read out", "To record the call for marketing", "Because banks require it"], 1, "Open questions stop a confused or friendly person from just saying yes."),
-  E("Which two tasks should be done by different people?", ["Creating or changing a payee, and releasing a payment to it", "Filing invoices and answering phones", "Ordering supplies and booking travel", "Opening mail and greeting visitors"], 0, "Separating them means one deceived person cannot move money to a new account alone."),
-  E("What should a monthly review of the vendor master change log confirm?", ["That supplier names are spelled correctly", "That every bank change has a call note and two names", "That prices are up to date", "That suppliers are in alphabetical order"], 1, "Each change should be traceable to verification and approval."),
-  E("Why pay suppliers from the vendor master rather than from an emailed invoice?", ["Emailed invoices are always fake", "The vendor master holds verified details; bank details on a PDF can be altered", "Vendor masters print faster", "Invoices are not legal documents"], 1, "Altered invoices are a common redirection method."),
-  E("Your domain's DMARC policy is set to reject. Which attack does it NOT stop?", ["Email forged with your exact domain", "Email from a look-alike domain one character different", "Spoofed messages claiming to be from your domain", "Unauthenticated mail using your domain"], 1, "DMARC protects only your exact domain."),
-  E("Which mailbox sign suggests an account has been taken over?", ["A full inbox", "Inbox rules you did not create that forward or hide messages", "A new email signature you chose", "Newsletters arriving"], 1, "Hidden rules are a common sign of mailbox takeover."),
-  E("An email from an employee asks payroll to change their deposit account. What should payroll do?", ["Make the change at once", "Reply to ask why", "Call the employee on the number in their HR file or confirm in person", "Change it and inform the employee later"], 2, "Payroll changes need independent verification."),
-  E("What is a simple policy against gift card scams?", ["Buy gift cards only on Fridays", "The business never pays anyone with gift cards bought on request", "Only managers may buy gift cards", "Buy gift cards under $500 without checking"], 1, "A blanket rule removes the decision under pressure."),
-  E("What is the most important message in fraud training for finance staff?", ["Never use email", "Only the owner can be fooled", "Report clicks, replies or payments made by mistake immediately, without fear of blame", "Delete suspicious emails quietly"], 2, "Speed of reporting decides whether money can be recovered."),
-  E("What can you add to every invoice to protect your customers and your income?", ["Your bank balance", "A statement that you never change bank details by email and how to verify", "A discount code", "Your tax number in large type"], 1, "It gives customers permission and a method to check."),
-  E("Why read your cyber insurance policy for a social engineering clause?", ["Payment fraud is never insured", "Payment fraud is often covered only under a specific clause with its own limit and conditions", "It replaces the call-back rule", "It is only needed for ransomware"], 1, "Social engineering cover is often separate, limited and conditional."),
-  E("A fraudulent payment was sent an hour ago. What is the first action?", ["Delete the email", "Call your bank's fraud line to request a recall or freeze", "Wait until the next business day", "Ask the supplier to investigate"], 1, "Only the bank can try to stop the money, and time is critical."),
-  E("Besides your bank and the police, which national body should you report payment fraud to?", ["The Canadian Anti-Fraud Centre", "Canada Post", "The Competition Bureau's merger office", "Statistics Canada"], 0, "The CAFC collects fraud reports and can help with recovery efforts."),
-  E("Which three steps stop most payment fraud losses and belong at the start of a plan?", ["New accounting software, a security analyst and a website redesign", "The call-back rule, MFA on email and banking, and dual approval for new payees", "Cyber insurance, a firewall upgrade and new laptops", "A penetration test, ISO 27001 and a SOC 2 report"], 1, "These three are low cost and address how most BEC losses happen."),
+  E("What is business email compromise?", ["A virus that encrypts your email servers and then demands a ransom payment", "Fraud using messages to trick someone into sending money or data", "A breach of a bank's systems that exposes business accounts", "Spam that floods a mailbox so real invoices are missed"], 1, "BEC is social engineering aimed at payments and information, usually without malware."),
+  E("According to Statistics Canada, which method of attack affected the largest share of Canadian businesses hit by cyber incidents in 2025?", ["Ransomware", "Scams and fraud", "Identity theft", "Exploited software flaws"], 1, "Statistics Canada found scams and fraud affected 55% of businesses hit by a cyber incident."),
+  E("Why is the supplier bank change often the most costly form of BEC?", ["Banks cannot recall payments sent to accounts at another bank", "It uses real invoice amounts, often in a genuine order thread", "It targets the owner, who is allowed to approve larger amounts", "It is usually combined with ransomware on the supplier's side"], 1, "Real amounts in real threads look normal and get paid."),
+  E("How does generative AI change the BEC threat?", ["It mainly helps criminals break into bank systems directly", "Fluent, personalized messages and cloned voices are harder to spot", "Email filters can now detect and remove all AI-written messages", "It makes fraud emails longer, so staff can spot them more easily"], 1, "AI removes the usual signs, so decisions must rest on independent checks."),
+  E("Which red flag on its own should always trigger a call-back?", ["The email arrives outside normal business hours", "The request changes where money goes", "The sender's email signature looks unfamiliar", "The message asks for a reply within a week"], 1, "Any change to where money goes gets a call-back, regardless of other signs."),
+  E("A supplier's email asks you to update its bank details. Which number do you call?", ["The number in the email's signature block", "A number already in your own records", "The number printed on the new invoice", "A number the sender texts you separately"], 1, "Only a number you held beforehand reliably reaches the real party."),
+  E("Why ask open questions during a call-back?", ["So the call is shorter and easier to record in your call notes", "So the person states the details instead of just agreeing", "So the supplier can confirm the invoice amount as well", "So the bank accepts the call note as legal evidence"], 1, "Open questions stop a confused or friendly person from just saying yes."),
+  E("Which two tasks should be done by different people?", ["Entering invoices and filing the paper copies afterwards", "Changing a payee, and releasing a payment to that payee", "Reconciling the bank and preparing the monthly report", "Approving purchase orders and receiving the goods"], 1, "Separating them means one deceived person cannot move money to a new account alone."),
+  E("A vendor master review finds a bank change with no call note. What does that mean?", ["Nothing, if the payment to the new account went through", "The change was not verified and should be checked now", "The supplier forgot to send written confirmation", "The bank has already verified the new account"], 1, "Every bank change should have a call note and two names."),
+  E("Why pay suppliers from the vendor master rather than from an emailed invoice?", ["Banks reject payments that reference an emailed invoice", "Emailed bank details can be altered; the master is verified", "The vendor master pays faster because it skips approval", "Invoices sent by email are not valid tax documents"], 1, "Altered invoices are a common redirection method."),
+  E("Your domain's DMARC policy is set to reject. Which attack does it NOT stop?", ["Email forged to show your exact domain in the From address", "Email from a look-alike domain one character different", "Fake 'owner' messages using your company's real address", "Spoofed invoices that claim to come from your domain"], 1, "DMARC protects only your exact domain."),
+  E("Which mailbox sign suggests an account has been taken over?", ["A full inbox that has reached its maximum storage limit", "Inbox rules you did not create that forward mail", "Newsletters arriving from sites you signed up to", "A new signature you added for the holidays"], 1, "Hidden rules are a common sign of mailbox takeover."),
+  E("An employee's email asks payroll to change their deposit account. What should payroll do?", ["Reply to the email and ask for a void cheque", "Call the employee on the number in their HR file", "Make the change since it came from their name", "Make the change and tell them on payday"], 1, "Payroll changes need independent verification."),
+  E("What is a simple policy against gift card scams?", ["Gift cards may be bought on request if the amount is under $500", "The business never pays anyone with gift cards bought on request", "Only managers may buy gift cards, and only for client gifts", "Gift cards may be bought if the request came from the owner"], 1, "A blanket rule removes the decision under pressure."),
+  E("A clerk realizes they paid a fake invoice yesterday. What should they do?", ["Fix it quietly by asking the supplier for a refund", "Report it to their manager and the bank immediately", "Wait to see whether the supplier complains first", "Delete the email so nobody else pays it by mistake"], 1, "Fast reporting gives the best chance of stopping or recovering a payment."),
+  E("What can you add to every invoice to protect your customers and your income?", ["Your bank account number in large, bold type", "A note that you never change bank details by email", "A discount for customers who pay within 10 days", "A request that customers pay only by cheque"], 1, "It gives customers permission and a method to check."),
+  E("Why read your insurance policy for a social engineering clause?", ["Insurers always refund fraud if the bank cannot recall it", "Fraud is often covered only under a specific, limited clause", "Cyber policies cover all payment fraud with no conditions", "The clause replaces the need for a call-back rule"], 1, "Social engineering cover is often separate, limited and conditional."),
+  E("A fraudulent payment was sent an hour ago. What is the first action?", ["Email the supplier to ask whether they actually received it", "Call your bank's fraud line for a recall or freeze", "Report it to the CAFC online and wait for a call", "Delete the fraudulent email from every mailbox"], 1, "Your bank is the fastest route to a recall, and time is critical."),
+  E("Besides your bank and the police, which national body takes payment fraud reports?", ["The Office of the Privacy Commissioner", "The Canadian Anti-Fraud Centre", "The Financial Consumer Agency of Canada", "The Canada Revenue Agency"], 1, "The CAFC collects fraud reports and can help with recovery efforts."),
+  E("Which three low-cost steps address the most common ways payment fraud succeeds?", ["New accounting software, a security analyst and website changes", "The call-back rule, MFA on email and banking, dual approval", "Cyber insurance, a firewall upgrade and new staff laptops", "A penetration test, ISO 27001 and a SOC 2 report"], 1, "These three are low cost and address how most BEC losses happen."),
  ],
 )
 
 if __name__ == "__main__":
-    write(course, "payment-fraud", __file__, balance=True, balance_ex=True)
+    write(course, "payment-fraud", __file__, balance=True, balance_ex=True, lengths=True)
