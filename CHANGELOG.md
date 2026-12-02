@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.100 — 2026-12-02
+- **Working capital series: "Related articles" now shows the other four parts of the series**, in series order, on every part (was only the previous and next part, so Part 1 and Part 5 had a single full-width card). Source: `related` in `content/articles/wc_articles.py`; the five posts rebuilt with `add_article.py`, then `seo_pass.py`.
+
 ## V5.99 — 2026-12-02
 - **New Insights series: Working capital series (5 parts)**, in a new category, **Financial Management** (also tagged Operational Efficiency). One worked example runs through all five: Fraser Precision Fabricators ($10M make-to-order steel fabricator) and Pacific Harbour Supply ($20M MRO distributor), illustrative Vancouver companies.
   - Part 1 `post/operating-working-capital-for-smes`: operating versus accounting working capital, day counts, the cash cost of growth.

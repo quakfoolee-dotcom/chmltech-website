@@ -61,7 +61,7 @@ def article(n):
             + f'\n<script src="../assets/js/wc.js" defer></script>\n<script src="../assets/js/wc{n}.js" defer></script>')
     js = f"/* Working capital series Part {n}: calculator (source: content/articles/wc/p{n}.py, written by wc_articles.py). Needs wc.js. */\n(function(){{\n{mod.SCRIPT.strip()}\n}})();\n"
     open(os.path.join(ROOT, "assets", "js", f"wc{n}.js"), "w", encoding="utf-8").write(js)
-    rel = [W.SLUGS[p] for p in (n - 1, n + 1) if p in W.SLUGS]
+    rel = [W.SLUGS[p] for p in range(1, 6) if p != n]          # V5.100: the other four parts, in series order
     return dict(slug=mod.SLUG, title=mod.TITLE, desc=META[n]["desc"], cats=CATS, tags=META[n]["tags"], body=body, date=DATE,
                 author="Quak Foo Lee", read=f"{mod.READ} min read", order=n, cover_label="Working Capital for SMEs",
                 related=rel, series={"name": SER_NAME, "part": n, "of": 5})
