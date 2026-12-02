@@ -80,3 +80,6 @@ All figures come from one shared model:
 - Move the drafts into the site template and swap MathML for the site's equation renderer.
 - Cover image family for the series.
 - Replace local filenames with the final /post/ URLs.
+
+## V5.100 (2026-12-02): related articles
+- "Related articles" on each part now lists the other four parts in series order (was previous and next only).
