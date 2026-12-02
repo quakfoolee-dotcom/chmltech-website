@@ -1,0 +1,85 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:                                        |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : OPENFOAM=1912 patch=200626
+Arch   : "LSB;label=32;scalar=64"
+Exec   : createPatch -overwrite
+Date   : Dec 01 2026
+Time   : 22:43:58
+Host   : vm
+PID    : 1090
+I/O    : uncollated
+Case   : /home/claude/cw-jacket/content/journal/proc/models/jacket/cases/dimple_coarse
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create polyMesh for time = 0
+
+Reading "system/createPatchDict"
+
+Adding new patch inlet as patch 7 from 
+{
+    type            cyclic;
+    neighbourPatch  outlet;
+    transform       translational;
+    separationVector ( 0 0 0.12 );
+    matchTolerance  0.0001;
+}
+
+Adding new patch outlet as patch 8 from 
+{
+    type            cyclic;
+    neighbourPatch  inlet;
+    transform       translational;
+    separationVector ( 0 0 -0.12 );
+    matchTolerance  0.0001;
+}
+
+Adding new patch side0 as patch 9 from 
+{
+    type            cyclic;
+    neighbourPatch  side1;
+    transform       translational;
+    separationVector ( 0.1039230485 0 0 );
+    matchTolerance  0.0001;
+}
+
+Adding new patch side1 as patch 10 from 
+{
+    type            cyclic;
+    neighbourPatch  side0;
+    transform       translational;
+    separationVector ( -0.1039230485 0 0 );
+    matchTolerance  0.0001;
+}
+
+
+Moving faces from patch inlet0 to patch 7
+Moving faces from patch outlet0 to patch 8
+Moving faces from patch side0p to patch 9
+Moving faces from patch side1p to patch 10
+
+Doing topology modification to order faces.
+
+Not synchronising points.
+
+Removing patches with no faces in them.
+
+Removing zero-sized patch inlet0 type patch at position 0
+Removing zero-sized patch outlet0 type patch at position 1
+Removing zero-sized patch side0p type patch at position 2
+Removing zero-sized patch side1p type patch at position 3
+Removing patches.
+Writing repatched mesh to 0
+
+End
+

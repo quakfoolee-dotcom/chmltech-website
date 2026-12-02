@@ -1,0 +1,47 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+convertToMeters 1;
+
+vertices
+(
+    (0 0 0)
+    (0.259 0 0)
+    (0.259 0.05 0)
+    (0 0.05 0)
+    (0 0 0.02)
+    (0.259 0 0.02)
+    (0.259 0.05 0.02)
+    (0 0.05 0.02)
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (136 68 2) simpleGrading (((0.5 68 882.545) (0.5 68 0.00113309)) ((0.5 34 278.004) (0.5 34 0.00359707)) 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    inlet
+    {
+        type            cyclic;
+        neighbourPatch  outlet;
+        faces ((0 3 2 1));
+    }
+    outlet { type cyclic; neighbourPatch inlet; faces ((4 5 6 7)); }
+    vessel { type wall; faces ((0 1 5 4)); }
+    shell { type wall; faces ((3 7 6 2)); }
+    baffles { type wall; faces ((0 4 7 3) (1 2 6 5)); }
+);
+
+mergePatchPairs
+(
+);
