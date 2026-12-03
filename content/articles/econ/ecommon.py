@@ -1,0 +1,187 @@
+"""Shared helpers for the Canada SME outlook series (V5.105): slugs, sources and numbered citations,
+series box and navigation, tables, figures, callouts, KPI strip, calculator markup and SVG helpers.
+
+Sources: content/articles/econ/p1.py ... p6.py (one per part), data.py (every published figure with its source key).
+Build:   python3 content/articles/econ_articles.py
+"""
+import html, re
+
+SER_NAME = "Canada SME outlook series"
+OF = 6
+SLUGS = {1: "canadian-economy-2026-what-it-means-for-smes", 2: "us-tariffs-2026-what-canadian-smes-need-to-know",
+         3: "budget-2026-what-it-means-for-canadian-smes", 4: "canadian-sectors-2026-who-gains-and-who-is-squeezed",
+         5: "canadian-smes-in-2026-financing-ceba-and-ai-adoption", 6: "canada-sme-outlook-2027"}
+PARTS = [(1, "The 2026 economy: growth, inflation and rates"), (2, "Tariffs and trade: what CUSMA still protects"),
+         (3, "Budget 2026: the capital push and the Mega Deduction"), (4, "Sectors: who gains and who is squeezed"),
+         (5, "SMEs in 2026: financing, CEBA and AI adoption"), (6, "Outlook 2027: scenarios and a 90-day plan")]
+SERIES = dict(PARTS)
+
+# ---------- sources: key -> (title, url). Cited with cite("key"); numbered in order of first use per article ----------
+SOURCES = {
+    "sc_gdp_q3": ("Statistics Canada, The Daily: Gross domestic product, income and expenditure, third quarter 2026 (30 November 2026)",
+                  "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm"),
+    "sc_gdp_t3": ("Statistics Canada: Real GDP, annualized quarterly growth, Table 3 of the 30 November 2026 release",
+                  "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/t003a-eng.htm"),
+    "boc_rate": ("Bank of Canada: Bank of Canada raises the policy rate by 25 basis points to 2½% (28 October 2026)",
+                 "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/"),
+    "boc_proj": ("Bank of Canada: Monetary Policy Report, October 2026, projections",
+                 "https://www.bankofcanada.ca/publications/mpr/mpr-2026-10-28/projections/"),
+    "boc_outlook": ("Bank of Canada: Monetary Policy Report, October 2026, Canadian outlook",
+                    "https://www.bankofcanada.ca/publications/mpr/mpr-2026-10-28/canadian-outlook/"),
+    "fin_anx1": ("Finance Canada: Budget 2026, Annex 1, economic and fiscal projections (5 November 2026)",
+                 "https://www.budget.canada.ca/2026/report-rapport/anx1-en.html"),
+    "oecd_sep": ("OECD: Economic Outlook, Interim Report, September 2026",
+                 "https://www.oecd.org/en/publications/2026/09/oecd-economic-outlook-interim-report-september-2026_8312492f/full-report.html"),
+    "sc_cpi": ("Statistics Canada, The Daily: Consumer Price Index, October 2026 (16 November 2026)",
+               "https://www150.statcan.gc.ca/n1/daily-quotidien/261116/dq261116a-eng.htm"),
+    "sc_lfs": ("Statistics Canada, The Daily: Labour Force Survey, October 2026 (6 November 2026)",
+               "https://www150.statcan.gc.ca/n1/daily-quotidien/261106/dq261106a-eng.htm"),
+    "sc_pop": ("Statistics Canada, The Daily: Canada's population estimates, July 1, 2026 (23 September 2026)",
+               "https://www150.statcan.gc.ca/n1/daily-quotidien/260923/dq260923a-eng.htm"),
+    "cfib_nov": ("CFIB: Monthly Business Barometer, November 2026 (565 responses, 3–9 November)",
+                 "https://www.cfib-fcei.ca/en/research-economic-analysis/business-barometer"),
+    "ab_q2": ("Government of Alberta: Budget 2026 and the 2026–27 second-quarter fiscal update (26 November 2026)",
+              "https://www.alberta.ca/budget"),
+    "on_fes": ("TD Economics: 2026 Ontario Fall Fiscal Update, wider deficits amid targeted stimulus (29 October 2026)",
+               "https://economics.td.com/domains/economics.td.com/documents/reports/rs/OntarioEconomicStatement2026.pdf"),
+    "bc_q1": ("Government of British Columbia: First Quarterly Report 2026/27 news release (14 September 2026)",
+              "https://news.gov.bc.ca/releases/2026FIN0031-001066"),
+    "qc_rbc": ("RBC Economics: Quebec Budget 2026–27 (March 2026)", "https://www.rbc.com/en/economics/?p=8405"),
+    "qc_td": ("TD Economics: 2026 Quebec Budget, fiscal restraint anchors path back to balance (18 March 2026)",
+              "https://economics.td.com/quebec-budget"),
+    "qc_dj": ("Desjardins Economic Studies: Quebec's 2026 Economic Update, from promises to choices (27 November 2026)",
+              "https://www.desjardins.com/en/savings-investment/economic-studies/quebec-budget-november-27-2026.html"),
+    "ised_kss": ("ISED: Key Small Business Statistics 2025 (December 2024 enterprise counts)",
+                 "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"),
+}
+
+
+def cite(*keys):
+    for k in keys: assert k in SOURCES, k
+    return "".join(f"@@CITE:{k}@@" for k in keys)
+
+
+def finalize(body):
+    """Number the citations in order of first use (adjacent citations are joined as [1][2]). Returns (body, ordered keys)."""
+    order = []
+
+    def rep(mo):
+        k = mo.group(1)
+        if k not in order: order.append(k)
+        n = order.index(k) + 1
+        return f'<sup class="cite"><a href="#src-{n}" aria-label="Source {n}">[{n}]</a></sup>'
+    body = re.sub(r"@@CITE:(\w+)@@", rep, body)
+    return body, order
+
+
+def sources_html(order, checked="3 December 2026"):
+    li = "".join(f'<li id="src-{i}"><a href="{SOURCES[k][1]}" rel="noopener" target="_blank">{SOURCES[k][0]}</a></li>'
+                 for i, k in enumerate(order, 1))
+    return (f'<h2 id="sources">Sources and data dates</h2>\n'
+            f'<aside class="asof"><p><b>Data as of {checked}.</b> Official statistics are estimates and are revised. '
+            'Forecasts carry the date and assumptions of the institution that made them, and provincial figures come from '
+            'updates released at different times, so each is labelled with its date. Dollar amounts are Canadian. '
+            'Nothing here is legal, tax or investment advice.</p></aside>\n'
+            f'<ol class="ec-src">{li}</ol>')
+
+
+def plink(part, text=None):
+    return f'<a href="{SLUGS[part]}.html">{text or "Part&nbsp;" + str(part)}</a>'
+
+
+def series_box(part):
+    items = "".join(f'<li class="{"cur" if p == part else ""}">' + (f'{t} <em>(this article)</em>' if p == part else plink(p, t)) + "</li>"
+                    for p, t in PARTS)
+    return f'<div class="ec-series"><p>{SER_NAME}: six parts</p><ol>{items}</ol></div>'
+
+
+def series_nav(part):
+    prev = f'<a href="{SLUGS[part-1]}.html">← Part&nbsp;{part-1}: {SERIES[part-1]}</a>' if part > 1 else ""
+    nxt = f'<a class="ec-fwd" href="{SLUGS[part+1]}.html">Next: Part&nbsp;{part+1}, {SERIES[part+1]} →</a>' if part < OF else ""
+    return f'<div class="ec-next">{prev}{nxt}</div>'
+
+
+# ---------- HTML helpers ----------
+class Fig:
+    def __init__(self):
+        self.n = 0
+        self.t = 0
+
+    def figure(self, svg, caption):
+        self.n += 1
+        return (f'<figure class="fig"><div class="fig-body">{svg}</div>'
+                f'<figcaption><b>Figure {self.n}.</b> {caption}</figcaption></figure>')
+
+    def table(self, head, rows, caption, num_cols=None, foot=None, cls=""):
+        self.t += 1
+        num_cols = num_cols if num_cols is not None else list(range(1, len(head)))
+        th = "".join(f'<th scope="col" class="{"num" if i in num_cols else ""}">{h}</th>' for i, h in enumerate(head))
+        body = ""
+        for r in rows:
+            strong = isinstance(r, tuple) and len(r) == 2 and r[0] == "b"
+            cells = r[1] if strong else r
+            tds = "".join(f'<td class="{"num" if i in num_cols else ""}">{c}</td>' for i, c in enumerate(cells))
+            body += f'<tr class="{"total" if strong else ""}">{tds}</tr>'
+        tf = f'<p class="tnote">{foot}</p>' if foot else ""
+        return (f'<div class="tbl {cls}"><table><caption class="tcap"><b>Table {self.t}.</b> {caption}</caption>'
+                f'<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table>{tf}</div>')
+
+
+def callout(title, body, kind="key"):
+    return f'<aside class="callout {kind}"><p class="ct">{title}</p>{body}</aside>'
+
+
+def stats(items):
+    """Key-number strip: items = [(value, label, note)]."""
+    cells = "".join(f'<div class="st"><span class="sv">{v}</span><span class="sl2">{l}</span><span class="sn">{n}</span></div>' for v, l, n in items)
+    return f'<div class="ec-stats" role="list">{cells}</div>'
+
+
+def slider(id_, label, mn, mx, step, val, unit="", fmt="num"):
+    return (f'<div class="sl"><label for="{id_}">{label}</label>'
+            f'<input type="range" id="{id_}" min="{mn}" max="{mx}" step="{step}" value="{val}" data-fmt="{fmt}" data-unit="{unit}">'
+            f'<output for="{id_}" id="{id_}_o"></output></div>')
+
+
+def calc(title, intro, presets, sliders_html, outputs_html):
+    pre = ('<div class="presets"><span>Load example:</span>'
+           + "".join(f'<button type="button" data-preset="{k}">{html.escape(v)}</button>' for k, v in presets) + "</div>")
+    return (f'<section class="calc" aria-label="{html.escape(title)}"><p class="calc-t">{title}</p>'
+            f'<p class="calc-i">{intro}</p>{pre}<div class="calc-grid"><div class="calc-in">{sliders_html}</div>'
+            f'<div class="calc-out" aria-live="polite">{outputs_html}</div></div></section>')
+
+
+def kpi(id_, label, sub=""):
+    s = f'<span class="ks">{sub}</span>' if sub else ""
+    return f'<div class="kpi"><span class="kl">{label}</span><span class="kv" id="{id_}">–</span>{s}</div>'
+
+
+# ---------- SVG helpers ----------
+C = dict(navy="#0b2545", teal="#0e7f78", amber="#e9a23b", red="#c8553d", blue="#3d6fb6",
+         grey="#8a94a6", light="#e8edf3", ink="#1d2733", mute="#5b6676", green="#2e8b57")
+
+
+def svg_open(w, h, label):
+    return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(label)}" '
+            f'xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, Arial, sans-serif">')
+
+
+def txt(x, y, s, size=13, fill=None, anchor="start", weight="400", italic=False):
+    st = ' font-style="italic"' if italic else ""
+    return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill or C["ink"]}" '
+            f'text-anchor="{anchor}" font-weight="{weight}"{st}>{s}</text>')
+
+
+def rect(x, y, w, h, fill, rx=2, extra=""):
+    if w < 0: x, w = x + w, -w
+    if h < 0: y, h = y + h, -h
+    return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" fill="{fill}" {extra}/>'
+
+
+def line(x1, y1, x2, y2, stroke=None, sw=1, dash=""):
+    d = f' stroke-dasharray="{dash}"' if dash else ""
+    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{stroke or C["grey"]}" stroke-width="{sw}"{d}/>'
+
+
+def circle(x, y, r, fill, stroke="none", sw=0):
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'

@@ -22,7 +22,7 @@
     { k: 'quality', n: 'Improvement & Quality', col: '#4D7F12', subs: [['process-improvement', 'Process Improvement'], ['lean', 'Lean'], ['six-sigma', 'Six Sigma'], ['iso', 'ISO']] },
     { k: 'digital', n: 'AI & Digital', col: '#0B6FA4', subs: [['artificial-intelligence', 'Artificial Intelligence'], ['digital-technology', 'Digital Technology'], ['erp', 'ERP & Systems']] },
     { k: 'eng', n: 'Process Engineering', col: '#1F6B6B', subs: [['process-engineering', 'Process Engineering']] },
-    { k: 'growth', n: 'Strategy & Growth', col: '#8A5A1F', subs: [['strategy', 'Strategy'], ['financial-management', 'Financial Management'], ['marketing', 'Sales & Marketing'], ['change-pm', 'Change & Project Mgmt'], ['esg', 'ESG']] }
+    { k: 'growth', n: 'Strategy & Growth', col: '#8A5A1F', subs: [['strategy', 'Strategy'], ['economy-outlook', 'Economy & Outlook'], ['financial-management', 'Financial Management'], ['marketing', 'Sales & Marketing'], ['change-pm', 'Change & Project Mgmt'], ['esg', 'ESG']] }
   ];
   var SUB = {}, SUB2G = {};
   GROUPS.forEach(function (g) { g.subs.forEach(function (s) { SUB[s[0]] = s[1]; SUB2G[s[0]] = g; }); });

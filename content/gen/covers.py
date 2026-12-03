@@ -83,12 +83,26 @@ def m_bars(d):                        # Strategy, sales and marketing, case stud
     for q in pts: d.ellipse([_p(q[0] - 7, q[1] - 7), _p(q[0] + 7, q[1] + 7)], fill=NAVY, outline=GREEN + (255,), width=3 * K)
 
 
+def m_split(d):                        # Economy & Outlook (V5.105): one economy, two diverging paths
+    for i in range(6):                                          # faint grid
+        y = 180 + i * 76
+        d.line([_p(760, y), _p(1140, y)], fill=BLUE + (40,), width=2 * K)
+    d.line([_p(950, 160), _p(950, 570)], fill=BLUE + (70,), width=2 * K)   # the split
+    up = [(770, 430), (830, 410), (890, 400), (950, 380), (1010, 320), (1070, 270), (1130, 200)]
+    dn = [(770, 430), (830, 410), (890, 400), (950, 380), (1010, 420), (1070, 450), (1130, 500)]
+    d.line([_p(*q) for q in dn], fill=BLUE + (230,), width=5 * K, joint="curve")
+    d.line([_p(*q) for q in up], fill=GREEN + (240,), width=5 * K, joint="curve")
+    for q in (up[-1], dn[-1], up[3]):
+        d.ellipse([_p(q[0] - 9, q[1] - 9), _p(q[0] + 9, q[1] + 9)], fill=NAVY, outline=(GREEN if q != dn[-1] else BLUE) + (255,), width=3 * K)
+
+
 FAMILIES = {
     "ai": (m_circuit, ["artificial-intelligence"]),
     "process": (m_process, ["process-engineering", "esg"]),
     "ops": (m_gauge, ["operational-efficiency", "process-improvement", "lean", "six-sigma"]),
     "quality": (m_target, ["iso", "change-management", "project-management"]),
     "digital": (m_network, ["digital-technology", "erp"]),
+    "economy": (m_split, ["economy-outlook"]),
     "business": (m_bars, ["strategy", "marketing", "case-study", "book-review", "agile", "financial-management"]),
 }
 CAT_FAMILY = {c: f for f, (_, cats) in FAMILIES.items() for c in cats}

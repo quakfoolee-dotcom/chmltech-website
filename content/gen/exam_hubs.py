@@ -111,7 +111,7 @@ POST_CATS = [
     ("process-improvement", "quality_lean"),
     ("operational-efficiency", "operations"), ("inventory-management", "operations"), ("erp", "operations"),
     ("digital-technology", "software_data"),
-    ("strategy", "business_finance"), ("financial-management", "business_finance"), ("marketing", "business_finance"), ("esg", "business_finance"),
+    ("strategy", "business_finance"), ("financial-management", "business_finance"), ("economy-outlook", "business_finance"), ("marketing", "business_finance"), ("esg", "business_finance"),
     ("case-study", "business_finance"),
 ]
 STOP = set("a an and the of for to in on with your you from how what why is are be by at or as it its our we this that "
