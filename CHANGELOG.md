@@ -1,5 +1,9 @@
 # Changelog
 
+## V5.103 — 2026-12-03
+- **Insights "Start here": the 17 priorities are grouped in four theme columns** instead of 17 identical boxes: **AI & Digital** (Adopt AI, Build AI agents, Apply AI on the plant floor, Select an ERP/CRM, Cyber attacks), **Operations & Quality** (Increase output, Reduce inventory, Leaner warehouse, Improve a business process, ISO 9001), **Strategy & Growth** (Cash flow, Funding, Win more customers) and **Process Engineering** (Scale-up, Plant start-up, Equipment sizing, CFD). Theme names and accent colours match the topic groups of the article filter below. Each priority is a plain row with its article count; the selected row is highlighted with a blue bar. Clicking still opens the same reading list under the columns; `#goal-<id>` links unchanged.
+  - Data: `themes` in `content/insights/finder.json` (the build stops if a goal is missing from a theme or in two). Build: `content/gen/insights_finder.py`. Styles: the V5.103 block in `assets/css/insights-finder.css` (4 columns, 2 below 1080 px, 1 below 640 px). Rebuilt with `seo_pass.py`. Checked at 1440, 900 and 390 px.
+
 ## V5.102 — 2026-12-03
 - **Homepage hero buttons on one row:** Book a Strategy Call, **Watch Chmltech Intro** (was "Watch the 15-second intro", now in the middle) and Explore Solutions. The three hero buttons are slightly more compact (15 px text, 18 px side padding, 10 px gap; class `hero-btns`, so other buttons are unchanged). From 981 to 1279 px wide, where the hero text column is narrower, the video button reads "Intro" (screen readers still hear "Watch Chmltech Intro"). Under 640 px the three buttons stack full width in the same order. Styles: the "V5.102 hero buttons" block at the end of `assets/css/styles.css`. Checked at 1920, 1440, 1280, 1279, 1100, 1024, 981, 980, 768, 640, 639 and 390 px.
 
