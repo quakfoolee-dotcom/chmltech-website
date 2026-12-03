@@ -20,14 +20,14 @@ def fig_gdp():
     Y = lambda v: bot - (v - lo) / (hi - lo) * (bot - top)
     for v in (-2, -1, 0, 1, 2, 3, 4, 5):
         s += line(x0, Y(v), x1, Y(v), C["ink"] if v == 0 else C["light"], 1.2 if v == 0 else 1)
-        s += txt(x0 - 8, Y(v) + 4, f"{v:+.0f}%" if v else "0%", 11, C["mute"], "end")
+        s += txt(x0 - 8, Y(v) + 4, f"{v:+.0f}%".replace("-", "−") if v else "0%", 11, C["mute"], "end")
     n = len(D.GDP_Q)
     slot = (x1 - x0) / n
     for i, (q, v) in enumerate(D.GDP_Q):
         cx = x0 + slot * (i + .5)
         col = C["red"] if v < 0 else (C["teal"] if q.endswith("2026") else C["blue"])
         s += rect(cx - 32, Y(0), 64, Y(v) - Y(0), col)
-        s += txt(cx, Y(v) - 7 if v >= 0 else Y(v) + 17, f"{v:+.1f}%", 13, C["ink"], "middle", "700")
+        s += txt(cx, Y(v) - 7 if v >= 0 else Y(v) + 17, f"{v:+.1f}%".replace("-", "−"), 13, C["ink"], "middle", "700")
         s += txt(cx, 274, q, 12.5, C["ink"], "middle", "600")
     s += txt(x0, 18, "Real GDP, quarterly change at annual rates", 12.5, C["mute"])
     return s + "</svg>"
@@ -85,8 +85,8 @@ def fig_cpi():
 def fig_fiscal():
     w, h = 760, 300
     s = svg_open(w, h, "Budget balances for fiscal 2026-27: federal government and four largest provinces")
-    x0, x1 = 300, 740
-    lo, hi = -70, 15
+    x0, x1 = 290, 650
+    lo, hi = -70, 24
     X = lambda v: x0 + (v - lo) / (hi - lo) * (x1 - x0)
     top = 30
     for v in (-60, -40, -20, 0):

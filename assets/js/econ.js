@@ -10,7 +10,7 @@ const fmt={
 };
 function sliderOut(el){const o=document.getElementById(el.id+'_o');const f=el.dataset.fmt;const u=el.dataset.unit||'';
  let v=+el.value;let s;
- if(f==='m')s='$'+v.toFixed(1)+'M';else if(f==='k')s=v>=1000?'$'+(v/1000).toFixed(2)+'M':'$'+v.toLocaleString('en-CA')+'k';else if(f==='pts')s=v.toFixed(2)+' pts';else if(f==='usd')s='$'+v.toLocaleString('en-CA')+u;else if(f==='pct')s=v+'%';else if(f==='pct1')s=v.toFixed(1)+'%';else if(f==='days')s=v+(v===1?' day':' days');else s=v.toLocaleString('en-CA')+u;
+ if(f==='m')s='$'+v.toFixed(1)+'M';else if(f==='k')s=v>=1000?'$'+(v/1000).toFixed(2)+'M':'$'+v.toLocaleString('en-CA')+'k';else if(f==='pts')s=v.toFixed(2)+' pts';else if(f==='usd')s='$'+v.toLocaleString('en-CA')+u;else if(f==='pct')s=String(v).replace('-','−')+'%';else if(f==='pct1')s=v.toFixed(1)+'%';else if(f==='days')s=v+(v===1?' day':' days');else s=v.toLocaleString('en-CA')+u;
  o.textContent=s}
 function val(id){return +document.getElementById(id).value}
 function setv(id,v){const e=document.getElementById(id);if(!e)return;e.value=v;sliderOut(e)}

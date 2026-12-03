@@ -47,23 +47,24 @@ def fig_timeline():
 
 
 def fig_exporters():
-    w, h = 760, 160
+    w, h = 760, 170
     s = svg_open(w, h, "Canadian goods-exporting enterprises by destination, 2024")
-    x0, x1, y = 20, 740, 50
+    x0, x1, y = 20, 740, 46
     us_only, both = 65.9, 85.7 - 65.9
     other = 100 - 85.7
     W = x1 - x0
-    segs = [(us_only, C["red"], "US only", f"{us_only:.1f}%"), (both, C["blue"], "US and other markets", f"{both:.1f}%"),
-            (other, C["teal"], "Other markets only", f"{other:.1f}%")]
+    segs = [(us_only, C["red"], "US only"), (both, C["blue"], "US and other markets"), (other, C["teal"], "Other markets only")]
     x = x0
-    for v, col, lab, val in segs:
+    for v, col, lab in segs:
         wv = W * v / 100
-        s += rect(x, y, wv, 46, col, 0)
-        s += txt(x + wv / 2, y + 29, val, 15, "#fff", "middle", "700")
-        s += txt(x + wv / 2, y + 68, lab, 13, C["ink"], "middle", "600")
+        s += rect(x, y, wv, 46, col, 0) + txt(x + wv / 2, y + 29, f"{v:.1f}%", 15, "#fff", "middle", "700")
         x += wv
-    s += txt(x0, 28, f"Share of Canada's 48,036 goods-exporting enterprises, 2024", 12.5, C["mute"])
-    s += txt(x0, 148, "85.7% sold to the United States; only 34.1% sold anywhere else.", 13, C["ink"], "start", "600")
+    lx = x0
+    for v, col, lab in segs:                       # legend row below the bar, so labels never collide
+        s += rect(lx, 112, 14, 14, col, 2) + txt(lx + 20, 124, lab, 13, C["ink"], "start", "600")
+        lx += 40 + len(lab) * 8
+    s += txt(x0, 28, "Share of Canada's 48,036 goods-exporting enterprises, 2024", 12.5, C["mute"])
+    s += txt(x0, 156, "85.7% sold to the United States; only 34.1% sold anywhere else.", 13, C["ink"], "start", "600")
     return s + "</svg>"
 
 
@@ -93,9 +94,9 @@ CALC = calc(
     slider("us", "Annual sales to US customers", 0.1, 30, 0.1, 5, fmt="m") +
     slider("gm", "Gross margin on those sales", 5, 60, 1, 28, fmt="pct") +
     slider("s338", "Share on the Section 338 lists (50%)", 0, 100, 1, 20, fmt="pct") +
-    slider("s232", "Share under Section 232", 0, 100, 1, 30, fmt="pct") +
+    slider("s232", "Of the rest, share under Section 232", 0, 100, 1, 38, fmt="pct") +
     slider("r232", "Average Section 232 rate on that share", 0, 50, 1, 25, fmt="pct") +
-    slider("nc", "Share of the rest not CUSMA-qualified (10%)", 0, 100, 1, 10, fmt="pct") +
+    slider("nc", "Of what is left, share not CUSMA-qualified (10%)", 0, 100, 1, 10, fmt="pct") +
     slider("ab", "Share of the duty you absorb through price", 0, 100, 5, 40, fmt="pct"),
     kpi("o_duty", "US duty on your sales per year", "paid by the importer of record") + kpi("o_rate", "Average duty rate on your US sales") +
     kpi("o_ab", "Cost to you per year", "the share you absorb") + kpi("o_gm", "Gross margin on US sales after absorbing it"))
@@ -166,8 +167,8 @@ BODY = f"""
 """
 
 SCRIPT = """
-const presets={parts:{us:5,gm:28,s338:20,s232:30,r232:25,nc:10,ab:40},food:{us:2,gm:30,s338:60,s232:0,r232:0,nc:5,ab:50},wood:{us:3,gm:32,s338:0,s232:80,r232:30,nc:5,ab:50}};
-function update(){const U=val('us')*1e6,g=val('gm')/100,a=val('s338')/100,b=Math.min(val('s232')/100,1-a),r=val('r232')/100,nc=val('nc')/100,ab=val('ab')/100;
+const presets={parts:{us:5,gm:28,s338:20,s232:38,r232:25,nc:10,ab:40},food:{us:2,gm:30,s338:60,s232:0,r232:0,nc:5,ab:50},wood:{us:3,gm:32,s338:0,s232:80,r232:30,nc:5,ab:50}};
+function update(){const U=val('us')*1e6,g=val('gm')/100,a=val('s338')/100,b=(1-a)*val('s232')/100,r=val('r232')/100,nc=val('nc')/100,ab=val('ab')/100;
  const rest=Math.max(0,1-a-b); const duty=U*(a*0.5+b*r+rest*nc*0.10); const cost=duty*ab; const gmNew=(U*g-cost)/U;
  put('o_duty',fmt.money(duty),duty>0?'bad':'good');put('o_rate',fmt.pct(duty/U),'');put('o_ab',fmt.money(cost),cost>0?'bad':'good');put('o_gm',fmt.pct(gmNew),gmNew<g?'bad':'good');}
 wireCalc(update,presets);

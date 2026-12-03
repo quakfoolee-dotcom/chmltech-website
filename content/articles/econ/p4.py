@@ -27,7 +27,7 @@ ROWS = [  # sector, [policy, tariffs, geopolitics, trade], net, note
     ("LNG and natural gas", ["H+", "L", "H+", "H+"], "fav", "LNG Canada Phase 2 investment decision in September; Asian demand."),
     ("Mining and critical minerals", ["M+", "L", "H+", "H+"], "fav", "Strong metal prices; most minerals outside the Section 338 lists."),
     ("Defence and aerospace", ["H+", "L", "H+", "M+"], "fav", "Defence Industrial Strategy targets 70% Canadian acquisitions; awards still conditional."),
-    ("Transportation and logistics", ["M+", "M-", "H-", "M-"], "adv", "Fuel is the main cost; the fuel excise returns in 2027; trade volumes weaker."),
+    ("Transportation and logistics", ["M±", "M-", "H-", "M-"], "adv", "Fuel is the main cost; the fuel excise returns in 2027; trade volumes weaker."),
     ("Wholesale and retail", ["M-", "M-", "M-", "M-"], "adv", "Slower population growth, wages below inflation and counter-tariffs on US goods."),
     ("Construction", ["H±", "M-", "L", "L"], "mix", "Civil and funded-project work gains; new housing slows; US steel inputs cost more."),
     ("Utilities and clean power", ["H+", "", "L", ""], "fav", "Clean investment tax credits and power demand from data centres. Trade exposure not assessed."),
@@ -44,7 +44,7 @@ def cell(code):
     lvl, sign = code[0], code[1:] if len(code) > 1 else ""
     word = {"H": "High", "M": "Med", "L": "Low"}[lvl]
     cls = {"+": "pos", "-": "neg", "±": "mix", "": "low"}[sign]
-    score = {"H": 3, "M": 2, "L": 1}[lvl] * {"+": 1, "-": -1, "±": 0, "": 0}[sign]
+    score = {"H": 3, "M": 2, "L": 1}[lvl] * {"+": 1, "-": -1, "±": -0.25, "": 0}[sign]
     shown = {"+": "+", "-": "−", "±": "±", "": ""}[sign]
     return f'<td class="hc {cls} l{lvl}" data-v="{score}">{word} {shown}</td>'
 
@@ -56,8 +56,8 @@ def heatmap():
         body += (f'<tr data-net="{net}"><th scope="row">{html.escape(sec)}<span class="hm-sub">{html.escape(note)}</span></th>'
                  + "".join(cell(c) for c in cells) + f'<td class="hm-net {net}">{NET[net]}</td></tr>')
     filt = ('<div class="hm-filter" role="group" aria-label="Filter sectors"><span>Show:</span>'
-            '<button type="button" data-f="all" class="on">All sectors</button><button type="button" data-f="fav">Mostly favourable</button>'
-            '<button type="button" data-f="mix">Mixed</button><button type="button" data-f="adv">Mostly adverse</button>'
+            '<button type="button" data-f="all" class="on" aria-pressed="true">All sectors</button><button type="button" data-f="fav" aria-pressed="false">Mostly favourable</button>'
+            '<button type="button" data-f="mix" aria-pressed="false">Mixed</button><button type="button" data-f="adv" aria-pressed="false">Mostly adverse</button>'
             '<span class="hm-hint">Click a column heading to sort by that channel.</span></div>')
     key = ('<p class="hm-key"><span class="k pos">favourable</span><span class="k mix">mixed</span><span class="k neg">adverse</span>'
            '<span class="k low">low exposure</span> Darker shading = higher exposure.</p>')
@@ -142,10 +142,10 @@ BODY = f"""
 
 SCRIPT = """
 const t=document.getElementById('hm');if(!t)return;const tb=t.tBodies[0];const rows=[...tb.rows];
-document.querySelectorAll('.hm-filter button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.hm-filter button').forEach(x=>x.classList.toggle('on',x===b));
+document.querySelectorAll('.hm-filter button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.hm-filter button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});
  const f=b.dataset.f;rows.forEach(r=>{r.hidden=!(f==='all'||r.dataset.net===f);});}));
 let last=-1,dir=1;
 document.querySelectorAll('.hm-sort').forEach(b=>b.addEventListener('click',()=>{const c=+b.dataset.col;dir=(c===last)?-dir:1;last=c;
- document.querySelectorAll('.hm-sort').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.hm-sort').forEach(x=>{x.classList.toggle('on',x===b);x.parentElement.setAttribute('aria-sort',x===b?(dir>0?'ascending':'descending'):'none');});
  rows.slice().sort((a,z)=>dir*((+a.cells[c+1].dataset.v)-(+z.cells[c+1].dataset.v))).forEach(r=>tb.appendChild(r));}));
 """

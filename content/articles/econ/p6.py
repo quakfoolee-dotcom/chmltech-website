@@ -55,7 +55,7 @@ EVENTS = [  # (day offset from 1 Dec 2026, date, label, kind)
 
 
 def fig_timeline():
-    w, h = 760, 360
+    w, h = 760, 380
     s = svg_open(w, h, "Dates to watch, December 2026 to April 2027")
     x0, x1, y = 40, 580, 175
     days = 151                       # 1 Dec 2026 to 1 May 2027
@@ -67,7 +67,7 @@ def fig_timeline():
         s += txt(X(d), y + 26, m, 12, C["mute"], "middle", "600")
     col = {"rate": C["navy"], "cash": C["red"], "trade": C["red"], "cost": C["amber"], "data": C["blue"]}
     # labels run to the right of their own date; later events sit nearer the axis, so no leader line crosses a label
-    up_lanes, dn_lanes = [40, 72, 104, 136], [312, 280, 248, 216]
+    up_lanes, dn_lanes = [40, 72, 104, 136], [328, 300, 272, 244]
     for i, (d, date, lab, kind) in enumerate(EVENTS):
         k = i // 2
         ly = up_lanes[k] if i % 2 == 0 else dn_lanes[k]
@@ -76,7 +76,7 @@ def fig_timeline():
         s += circle(X(d), y, 7, col[kind], "#fff", 2)
         s += txt(X(d) - 2, ly, f"<tspan font-weight='700'>{date}</tspan>  {lab}", 12, C["ink"], "start")
     for k, (lab, c) in enumerate((("Interest rates", C["navy"]), ("Cash and trade deadlines", C["red"]), ("Costs", C["amber"]), ("Data", C["blue"]))):
-        s += circle(48 + k * 175, 346, 6, c) + txt(60 + k * 175, 350, lab, 12)
+        s += circle(48 + k * 175, 364, 6, c) + txt(60 + k * 175, 368, lab, 12)
     return s + "</svg>"
 
 
