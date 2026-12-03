@@ -1,6 +1,7 @@
 """Insights "Start here" panel: goal buttons that open short reading lists, and a shelf of the article series.
 
-Data: content/insights/finder.json (goals with their article slugs in reading order, series descriptions).
+Data: content/insights/finder.json (goals with their article slugs in reading order, series descriptions,
+themes: the four columns the goal buttons are grouped in, V5.103).
 Titles, read times, categories and series labels are read from the article cards already on insights.html,
 so the panel always matches the listing. Script and styles: assets/js/insights-finder.js, assets/css/insights-finder.css.
 
@@ -54,15 +55,15 @@ def course_title(key):
 
 
 # ---- goals ------------------------------------------------------------------
-buttons, panels = [], []
+buttons, panels = {}, []
 for g in fd["goals"]:
     missing = [x for x in g["articles"] if x not in cards]
     if missing:
         sys.exit(f'goal {g["id"]}: no card on insights.html for {missing}')
     arts = [cards[x] for x in g["articles"]]
     n = len(arts)
-    buttons.append(f'<button class="if-goal" type="button" data-goal="{g["id"]}" aria-pressed="false" aria-controls="goal-{g["id"]}">'
-                   f'<span>{E(g["label"])}</span><small>{n} articles</small></button>')
+    buttons[g["id"]] = (f'<button class="if-goal" type="button" data-goal="{g["id"]}" aria-pressed="false" aria-controls="goal-{g["id"]}">'
+                        f'<span>{E(g["label"])}</span><small>{n} articles</small></button>')
     foot = []
     if g.get("course"):
         foot.append(f'<a href="challenge-page/{g["course"]}.html">Free course: {course_title(g["course"])} →</a>')
@@ -74,6 +75,18 @@ for g in fd["goals"]:
                   f'<h3>{E(g["label"])}</h3><p>{E(g["blurb"])} Read these {n} in order, about {sum(a["mins"] for a in arts)} minutes in all.</p>'
                   f'<ol class="if-list">{"".join(item(a) for a in arts)}</ol>'
                   f'<p class="if-foot">{"".join(foot)}</p></div>')
+
+# ---- themes: goal buttons in columns (V5.103) ----------------------------------
+placed = [x for t in fd["themes"] for x in t["goals"]]
+if sorted(placed) != sorted(buttons) or len(placed) != len(set(placed)):
+    sys.exit(f"finder.json themes: each goal must be in exactly one theme "
+             f"(not placed: {sorted(set(buttons) - set(placed))}, unknown or repeated: "
+             f"{sorted(x for x in set(placed) if x not in buttons or placed.count(x) > 1)})")
+themes = "".join(
+    f'<div class="if-theme" style="--th:{t["col"]}" role="group" aria-labelledby="ift-{t["id"]}">'
+    f'<div class="if-th"><h3 id="ift-{t["id"]}">{E(t["label"])}</h3><p>{E(t["sub"])}</p></div>'
+    f'{"".join(buttons[x] for x in t["goals"])}</div>'
+    for t in fd["themes"])
 
 # ---- series -----------------------------------------------------------------
 groups = {}
@@ -114,7 +127,7 @@ block = f'''<!-- insights-finder:start -->
 <section class="section if-section"><div class="container">
   <div class="if">
     <div class="if-head"><p class="eyebrow">Start here</p><h2 class="h-md">What is your next business priority?</h2><p>Choose a priority and we will suggest what to read, in order.</p></div>
-    <div class="if-goals" role="group" aria-label="Reading lists by goal">{"".join(buttons)}</div>
+    <div class="if-themes" role="group" aria-label="Reading lists by goal">{themes}</div>
     {"".join(panels)}
     <h3 class="if-sub">Or follow a series</h3>
     <div class="if-series">{"".join(shelf)}</div>
