@@ -99,21 +99,37 @@ for a in cards.values():
 unknown = [k for k in groups if k not in fd["series"]]
 if unknown:
     sys.exit(f"series without a description in finder.json: {unknown}")
-shelf = []
-for name in fd["series_order"]:
-    parts = sorted(groups.get(name, []), key=lambda x: x[0])
-    if not parts:
-        continue
+def ser_card(name, step=None):
+    parts = sorted(groups[name], key=lambda x: x[0])
     first = parts[0][1]
     col = fd.get("collections", {}).get(name)
+    num = f'<span class="if-step" aria-label="Step {step}">{step}</span>' if step else ""
+    mins = sum(a["mins"] for _, a in parts)
     if col:                                                  # no reading order: count the pieces and open the filter
-        shelf.append(f'<div class="if-ser"><h4>{E(name[0].upper() + name[1:])}</h4>'
-                     f'<span class="if-meta">{len(parts)} {E(col["unit"])} · {sum(a["mins"] for _, a in parts)} min</span>'
-                     f'<p>{E(fd["series"][name])}</p><a href="#cat={col["cat"]}" data-cat="{col["cat"]}">{E(col["link"])} ↓</a></div>')
+        meta, link = f'{len(parts)} {E(col["unit"])} · {mins} min', f'<a href="#cat={col["cat"]}" data-cat="{col["cat"]}">{E(col["link"])} ↓</a>'
+    else:
+        meta, link = f'{len(parts)} parts · {mins} min', f'<a href="post/{first["slug"]}.html">Start at Part 1 →</a>'
+    return (f'<div class="if-ser"><h4>{num}{E(name[0].upper() + name[1:])}</h4>'
+            f'<span class="if-meta">{meta}</span><p>{E(fd["series"][name])}</p>{link}</div>')
+
+
+# shelf in rows by theme, series in reading order (V5.104; replaced series_order)
+placed = [n for r in fd["series_themes"] for n in r["series"]]
+stray = sorted(set(groups) - set(placed))
+if stray or len(placed) != len(set(placed)):
+    sys.exit(f"finder.json series_themes: each series must be in exactly one row (not placed: {stray})")
+tdef = {t["id"]: t for t in fd["themes"]}
+shelf, rows = [], []
+for r in fd["series_themes"]:
+    t = tdef[r["theme"]]
+    names = [n for n in r["series"] if n in groups]
+    if not names:
         continue
-    shelf.append(f'<div class="if-ser"><h4>{E(name[0].upper() + name[1:])}</h4>'
-                 f'<span class="if-meta">{len(parts)} parts · {sum(a["mins"] for _, a in parts)} min</span>'
-                 f'<p>{E(fd["series"][name])}</p><a href="post/{first["slug"]}.html">Start at Part 1 →</a></div>')
+    scards = [ser_card(n, i + 1 if r.get("path") else None) for i, n in enumerate(names)]
+    shelf += scards
+    note = f'{len(names)} series' + (" · read in this order" if r.get("path") else "")
+    rows.append(f'<div class="if-srow" style="--th:{t["col"]}"><div class="if-srow-h"><h4>{E(t["label"])}</h4><span>{note}</span></div>'
+                f'<div class="if-series">{"".join(scards)}</div></div>')
 
 # ---- journal strip -----------------------------------------------------------
 j = fd.get("journal")
@@ -130,7 +146,7 @@ block = f'''<!-- insights-finder:start -->
     <div class="if-themes" role="group" aria-label="Reading lists by goal">{themes}</div>
     {"".join(panels)}
     <h3 class="if-sub">Or follow a series</h3>
-    <div class="if-series">{"".join(shelf)}</div>
+    <div class="if-shelf">{"".join(rows)}</div>
     {journal}
   </div>
 </div></section>
