@@ -53,6 +53,23 @@ SOURCES = {
               "https://www.desjardins.com/en/savings-investment/economic-studies/quebec-budget-november-27-2026.html"),
     "ised_kss": ("ISED: Key Small Business Statistics 2025 (December 2024 enterprise counts)",
                  "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"),
+    "fin_tariff": ("Finance Canada: Canada modifies tariff relief measures to better support workers and businesses (9 November 2026)",
+                   "https://www.canada.ca/en/department-finance/news/2026/11/canada-modifies-tariff-relief-measures-to-better-support-workers-and-businesses.html"),
+    "us_jan27": ("S&P Global: Trump vows tariff retaliation in escalating trade dispute with Canada (24 August 2026)",
+                 "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/8/trump-vows-tariff-retaliation-in-escalating-trade-dispute-with-canada-105334123"),
+    "fin_c43": ("Finance Canada: Minister Champagne introduces legislation to implement Budget 2026 (26 November 2026)",
+                "https://www.canada.ca/en/department-finance/news/2026/11/minister-champagne-introduces-legislation-to-implement-budget-2026-masters-of-our-destiny.html"),
+    "parl_c43": ("Parliament of Canada, LEGISinfo: Bill C-43 (45th Parliament, 1st session)", "https://www.parl.ca/legisinfo/en/bill/45-1/c-43"),
+    "ceba": ("Finance Canada: Canada Emergency Business Account, loan repayment and collections",
+             "https://www.canada.ca/en/department-finance/corporate/transparency/2024/ceba-cuec/part-8.html"),
+    "fuel": ("Finance Canada: Legislation passes to extend the federal fuel excise tax relief for Canadians (29 October 2026)",
+             "https://www.canada.ca/en/department-finance/news/2026/10/legislation-passes-to-extend-the-federal-fuel-excise-tax-relief-for-canadians.html"),
+    "boc_2027": ("Bank of Canada: 2027 schedule for policy interest rate announcements and other major publications",
+                 "https://www.bankofcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rate-announcements-other-major-publications/"),
+    "bdc_lift": ("BDC: BDC launches LIFT, getting Canadian SMEs off the AI sidelines (24 April 2026)",
+                 "https://www.bdc.ca/en/about/mediaroom/news-releases/bdc-launches-lift-getting-canadian-smes-off-the-ai-sidelines"),
+    "opc_ai": ("Office of the Privacy Commissioner of Canada: Principles for responsible, trustworthy and privacy-protective generative AI",
+               "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/gd_principles_ai/"),
 }
 
 

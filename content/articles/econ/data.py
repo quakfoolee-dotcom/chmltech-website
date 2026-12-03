@@ -73,3 +73,13 @@ CFIB_N = 565
 
 # SMEs (ised_kss)
 SME_COUNT = "1.1 million"    # employer enterprises with 1-499 paid employees, December 2024
+
+# ---------- Part 6: 2027 outlook ----------
+BOC_INV_2027_28 = 4      # business investment growth, % a year on average 2027-28 (boc_outlook)
+BOC_RES_2027_28 = 1      # residential investment, under 1% a year on average (boc_outlook)
+REMISSION_TO = "30 June 2028"   # horizontal remission extended (fin_tariff)
+CEBA_DUE = "31 December 2026"   # eligible CEBA term loans: principal due, 5% interest since 19 Jan 2024 (ceba)
+CEBA_OUTSTANDING = 7.21         # $ billions, gross outstanding at 31 March 2026 (Public Accounts)
+FUEL_HALF = "1 February 2027"   # federal fuel excise back at 50% (fuel)
+FUEL_FULL = "1 April 2027"
+LIFT_ENVELOPE = 500             # $ millions; loans $25,000 to $5 million (bdc_lift)

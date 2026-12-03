@@ -16,3 +16,14 @@ primary sources as of 3 December 2026.
 - New category `economy-outlook` ("Economy & Outlook"): `add_article.py` CAT_NAMES, Insights filter (Strategy & Growth
   group), cover family "economy" with a new split-path motif (`covers.py` `m_split`), exam hub mapping to Business and Finance.
 - To check before publishing: the Bank of Canada decision on 9 December 2026 and the November Labour Force Survey (4 December).
+
+## Part 6 Draft V1 — 2026-12-03 (not published)
+- `post/canada-sme-outlook-2027`: forecasts and composition (business vs residential investment), four forces (trade,
+  energy and fuel excise, interest rates, Mega Deduction), three scenarios table, scenario stress-test calculator
+  (three presets), dates-to-watch timeline (to scale, Dec 2026–Apr 2027), year-end checks (CEBA, landed costs,
+  capital timing), 90-day plan table, governance, monthly tracking, takeaways.
+- Corrections folded in: forecasts kept with their own inflation assumptions; Mega Deduction shown as proposed in
+  Bill C-43 (not law); tariff relief product- and use-specific with the 9 Nov extension to 30 June 2028; CEBA default
+  described as collections, not automatic insolvency; defence and project pipelines treated as conditional, not revenue.
+- New sources verified: Finance Canada tariff relief (9 Nov), fuel excise restoration (Bill C-38: half rate 1 Feb, full
+  1 Apr 2027), US 50% tariff threat for 1 Jan 2027, CEBA due 31 Dec 2026, BDC LIFT ($500M, $25k–$5M loans).
