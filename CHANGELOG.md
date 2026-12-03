@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.102 — 2026-12-03
+- **Homepage hero buttons on one row:** Book a Strategy Call, **Watch Chmltech Intro** (was "Watch the 15-second intro", now in the middle) and Explore Solutions. The three hero buttons are slightly more compact (15 px text, 18 px side padding, 10 px gap; class `hero-btns`, so other buttons are unchanged). From 981 to 1279 px wide, where the hero text column is narrower, the video button reads "Intro" (screen readers still hear "Watch Chmltech Intro"). Under 640 px the three buttons stack full width in the same order. Styles: the "V5.102 hero buttons" block at the end of `assets/css/styles.css`. Checked at 1920, 1440, 1280, 1279, 1100, 1024, 981, 980, 768, 640, 639 and 390 px.
+
 ## V5.101 — 2026-12-03
 - **Homepage: 15-second intro video.** A third hero button, "Watch the 15-second intro", opens the video in a dialog (native `<dialog>`; Esc, the × button or a click outside closes it and pauses the video; focus returns to the button). Under the video, "Ready to talk?" with a Book a Strategy Call button, which gets focus when the video ends. The video loads only when opened (`preload="none"`), so the hero's first load is unchanged. Opening it logs a Clarity event, `intro_video_open`.
   - Files: `assets/video/chmltech-intro.webm` (VP9/Opus, 1.0 MB), `chmltech-intro.mp4` (H.264/AAC 720p, 1.3 MB, fallback), `chmltech-intro-poster.jpg`.
