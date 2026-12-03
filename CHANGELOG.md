@@ -1,5 +1,19 @@
 # Changelog
 
+## V5.105 — 2026-12-03
+- **New Insights series: Canada SME outlook series (6 parts)**, in a new category, **Economy & Outlook** (also tagged Strategy & Growth). It turns the 18 Nov 2026 report "Canada's split-screen economy" and its 3 Dec 2026 revised edition into six articles. Every figure carries a numbered source, and each part has a "Data as of 3 December 2026" box.
+  - Part 1 `post/canadian-economy-2026-what-it-means-for-smes`: GDP by quarter, forecasts, inflation, the policy rate, jobs, provincial budgets; profit-before-tax calculator.
+  - Part 2 `post/us-tariffs-2026-what-canadian-smes-need-to-know`: tariff timeline (Section 232, IEEPA, Section 338 and its stacking, import bans), Canada's counter-tariffs and remission; landed-duty calculator.
+  - Part 3 `post/budget-2026-what-it-means-for-canadian-smes`: Budget 2026 measures for SMEs, the Productivity Super-Deduction and Mega Deduction; tax-value-of-investment calculator.
+  - Part 4 `post/canadian-sectors-2026-who-gains-and-who-is-squeezed`: interactive sector heatmap (filter and sort).
+  - Part 5 `post/canadian-smes-in-2026-financing-ceba-and-ai-adoption`: credit, CEBA, insolvencies and AI adoption; AI payback calculator.
+  - Part 6 `post/canada-sme-outlook-2027`: 2027 forecasts and scenarios, decision timeline, a 2027 plan; scenario calculator.
+  - Source `content/articles/econ_articles.py` with `content/articles/econ/` (`data.py` holds every number with its source key, `ecommon.py` the sources, citations and figure helpers, `p1.py` … `p6.py` the parts, `CHANGELOG_Canada_SME_Outlook.md`). Styles `assets/css/econ.css`; scripts `assets/js/econ.js` and `econ1.js` … `econ6.js`.
+  - New category wiring: `CAT_NAMES` in `content/gen/add_article.py`, the Strategy & Growth group in `assets/js/insights-filter.js`, cover family "economy" (motif `m_split`) in `content/gen/covers.py`, exam hub mapping in `content/gen/exam_hubs.py`.
+  - Insights finder: new priority "Plan for 2027: economy, tariffs and budget" (first in Strategy & Growth) and the series on the Strategy & Growth shelf (`content/insights/finder.json`).
+  - Two independent red-team reviews (facts against current sources; pages, figures and calculators) before publishing; every finding was fixed. Reports in `content/articles/econ/redteam/`.
+  - Note: the Bank of Canada decides on 9 December 2026; Parts 1 and 6 name it as the next decision and need a rate update afterwards.
+
 ## V5.104 — 2026-12-03
 - **Insights "Or follow a series": the 14 series are shelved in four theme rows**, the same themes as the priority columns above (V5.103): **AI & Digital** (Cybersecurity), **Operations & Quality** (Inventory, Warehouse layout, Warehouse operations, OEE), **Strategy & Growth** (Quote-to-cash, Working capital, Business case series) and **Process Engineering**, numbered 1 to 6 as one project path: FEED, Scale-up, Equipment sizing, CFD, Process safety, Commissioning ("read in this order").
   - Cards are more compact and every series description is now one short line (about 60 characters), so the cards line up. Links unchanged.
