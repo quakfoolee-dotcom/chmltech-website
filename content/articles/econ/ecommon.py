@@ -110,6 +110,16 @@ SOURCES = {
     "gow_dis": ("Gowling WLG: Canada's Defence Industrial Strategy (February 2026)", "https://gowlingwlg.com/en/insights-resources/articles/2026/canada-defence-industrial-strategy"),
     "ctv_imm": ("CTV News: Canada's new immigration plan revealed in federal budget (November 2026)",
                 "https://www.ctvnews.ca/politics/article/canadas-new-immigration-plan-revealed-in-federal-budget/"),
+    "sc_usdep": ("Statistics Canada, Insights on Canadian Society: Employment in industries dependent on U.S. demand for Canadian exports (October 2025)",
+                 "https://www150.statcan.gc.ca/n1/pub/75-006-x/2025003/article/00004-eng.htm"),
+    "pm_lng": ("Prime Minister of Canada: Prime Minister Carney welcomes LNG Canada Phase 2 (29 September 2026)",
+               "https://www.pm.gc.ca/en/news/news-releases/2026/09/29/prime-minister-carney-welcomes-lng-canada-phase-2-second-largest"),
+    "ot_lng": ("Offshore Technology: Shell advances LNG Canada phase two project with FID (29 September 2026)",
+               "https://www.offshore-technology.com/newsletters/shell-lng-canada-phase-2-project-fid/"),
+    "sk_bell": ("Government of Saskatchewan: Bell AI Fabric provides construction update in Saskatchewan (1 October 2026)",
+                "https://www.saskatchewan.ca/government/news-and-media/2026/october/01/bell-ai-fabric"),
+    "iic_bell": ("iPhone in Canada: Bell's Saskatchewan AI data centre takes shape ahead of 2027 opening (1 October 2026)",
+                 "https://www.iphoneincanada.ca/2026/10/01/bell-saskatchewan-ai-data-centre-2027-opening/"),
 }
 
 
