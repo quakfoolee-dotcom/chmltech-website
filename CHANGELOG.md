@@ -1,5 +1,12 @@
 # Changelog
 
+## V5.101 — 2026-12-03
+- **Homepage: 15-second intro video.** A third hero button, "Watch the 15-second intro", opens the video in a dialog (native `<dialog>`; Esc, the × button or a click outside closes it and pauses the video; focus returns to the button). Under the video, "Ready to talk?" with a Book a Strategy Call button, which gets focus when the video ends. The video loads only when opened (`preload="none"`), so the hero's first load is unchanged. Opening it logs a Clarity event, `intro_video_open`.
+  - Files: `assets/video/chmltech-intro.webm` (VP9/Opus, 1.0 MB), `chmltech-intro.mp4` (H.264/AAC 720p, 1.3 MB, fallback), `chmltech-intro-poster.jpg`.
+  - Script `assets/js/intro-video.js`; styles: the "V5.101 homepage intro video" block at the end of `assets/css/styles.css`.
+  - `VideoObject` structured data on the homepage (`data-video="intro"`, separate from the `data-seo` block) so the video can appear in video search results.
+  - Rebuilt with `seo_pass.py` (asset version stamps, sitemap lastmod).
+
 ## V5.100 — 2026-12-02
 - **Working capital series: "Related articles" now shows the other four parts of the series**, in series order, on every part (was only the previous and next part, so Part 1 and Part 5 had a single full-width card). Source: `related` in `content/articles/wc_articles.py`; the five posts rebuilt with `add_article.py`, then `seo_pass.py`.
 
