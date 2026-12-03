@@ -1,7 +1,7 @@
 # Chmltech Ltd. website
 
 A static website for Chmltech Ltd. (AI, Digital Transformation & Operational Excellence for Canadian SMEs).
-Version: **V5.102** (see `CHANGELOG.md`).
+Version: **V5.105** (see `CHANGELOG.md`).
 
 Plain HTML, CSS and JavaScript. It has no build step and no dependencies, and runs on any static host.
 
@@ -46,6 +46,7 @@ Plain HTML, CSS and JavaScript. It has no build step and no dependencies, and ru
 | `assets/js/cfd-lbm.js`, `cfd1.js` … `cfd6.js` | The CFD series (V5.88, 6 parts; sources `content/articles/cfd_part1_article.py` … `cfd_part6_article.py`, figure markup `content/articles/fig3d/cfd*.html`, styles `assets/css/cfd1.css` … `cfd6.css`). `cfd-lbm.js` is a reusable D2Q9 lattice Boltzmann engine (browser and Node; `create`, `setObstacle`, `step`, `fields`, `force`); Part 1 runs it live. Parts 2–5 read OpenFOAM v1912 results from `assets/data/cfd/partN/`; the cases, run scripts, logs and `RESULTS.md` (every quoted number traced) are in `content/cfd/partN/`. Rerun a part's cases, its export/post script, then its article source, `add_article.py` and `seo_pass.py`. OpenFOAM here: `source /usr/share/openfoam/etc/bashrc`, set `minIter 1` on every field. Red-team reports: `content/cfd/redteam/`. |
 | `assets/js/cyber1.js` … `cyber8.js` | The Cybersecurity series (V5.89, 8 parts; sources `content/articles/cyber_part1_article.py` … `cyber_part8_article.py` with shared `cyber_common.py` for slugs, numbered citations and sources). Interactive pieces: incident cost calculator, 13-control self-check, animated attack replay and restore-time calculator, red-flag email, MFA coverage check, printable incident plan builder, insurance readiness check, certification guide. Styles `assets/css/cyber.css`. Part 2 reuses the existing post address. |
 | `assets/js/wc.js`, `wc1.js` … `wc5.js`, `assets/css/wc.css` | The Working capital series (V5.99, 5 parts, category Financial Management; source `content/articles/wc_articles.py` with `content/articles/wc/`: `model.py` holds every number, `p1.py` … `p5.py` the parts). Slider calculators with manufacturer and distributor presets. Rebuild: `python3 content/articles/wc_articles.py`, then `add_article.py` for each slug and `seo_pass.py`. |
+| `assets/js/econ.js`, `econ1.js` … `econ6.js`, `assets/css/econ.css` | The Canada SME outlook series (V5.105, 6 parts, category Economy & Outlook; source `content/articles/econ_articles.py` with `content/articles/econ/`: `data.py` holds every number with its source, `ecommon.py` the citations and figure helpers, `p1.py` … `p6.py` the parts). Slider calculators and the Part 4 sector heatmap. Rebuild: `python3 content/articles/econ_articles.py`, then `content/gen/add_article.py` for each part and `seo_pass.py`. |
 | `assets/js/fp.js` | The yield-gap payback calculator in the first principles thinking article (source: `content/articles/first_principles_article.py`) |
 | `assets/js/bets.js`, `assets/js/stress.js` | The small-tests portfolio calculator (innovation article) and the profit stress-test calculator (uncertain economy article); source: `content/articles/v527_articles.py` |
 | `assets/js/scaleup.js` | The cooling-capacity calculator and chart in Part 1 of the scale-up series (source: `content/articles/process_eng_articles.py`) |

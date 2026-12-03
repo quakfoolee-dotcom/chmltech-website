@@ -24,7 +24,7 @@ CAT_NAMES = {"process-improvement": "Process Improvement", "operational-efficien
              "change-management": "Change Management", "iso": "ISO", "six-sigma": "Six Sigma", "process-engineering": "Process Engineering", "esg": "ESG",
              "strategy": "Strategy", "erp": "ERP", "project-management": "Project Management",
              "book-review": "Book Review", "agile": "Agile", "case-study": "Business Case Study", "inventory-management": "Inventory Management",
-             "financial-management": "Financial Management"}
+             "financial-management": "Financial Management", "economy-outlook": "Economy & Outlook"}
 E = lambda s: html.escape(s, quote=True)
 
 
