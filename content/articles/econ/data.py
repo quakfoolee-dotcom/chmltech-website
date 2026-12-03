@@ -51,9 +51,9 @@ NPR_SHARE = 6.7
 
 # Government budget balances, fiscal 2026-27, $ billions (negative = deficit), with release date and source key
 FISCAL = [("Federal government", -62.3, "Budget 2026, 5 Nov", "fin_anx1"),
-          ("Ontario", -16.9, "Fall statement, 29 Oct", "on_fes"),
+          ("Ontario", -16.9, "Fall economic outlook, 29 Oct", "on_fes"),
           ("British Columbia", -13.8, "First quarterly report, 14 Sep", "bc_q1"),
-          ("Quebec", -8.6, "Budget, 18 Mar (fall update pending)", "qc_rbc"),
+          ("Quebec", -7.7, "Pre-election report (fall update pending)", "qc_dj"),
           ("Alberta", 8.5, "Second-quarter update, 26 Nov", "ab_q2")]
 ON_SPRING = -13.8
 AB_SPRING = -9.4
@@ -79,7 +79,6 @@ BOC_INV_2027_28 = 4      # business investment growth, % a year on average 2027-
 BOC_RES_2027_28 = 1      # residential investment, under 1% a year on average (boc_outlook)
 REMISSION_TO = "30 June 2028"   # horizontal remission extended (fin_tariff)
 CEBA_DUE = "31 December 2026"   # eligible CEBA term loans: principal due, 5% interest since 19 Jan 2024 (ceba)
-CEBA_OUTSTANDING = 7.21         # $ billions, gross outstanding at 31 March 2026 (Public Accounts)
 FUEL_HALF = "1 February 2027"   # federal fuel excise back at 50% (fuel)
 FUEL_FULL = "1 April 2027"
 LIFT_ENVELOPE = 500             # $ millions; loans $25,000 to $5 million (bdc_lift)

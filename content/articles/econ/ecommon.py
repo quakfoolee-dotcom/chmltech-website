@@ -49,7 +49,7 @@ SOURCES = {
     "qc_rbc": ("RBC Economics: Quebec Budget 2026–27 (March 2026)", "https://www.rbc.com/en/economics/?p=8405"),
     "qc_td": ("TD Economics: 2026 Quebec Budget, fiscal restraint anchors path back to balance (18 March 2026)",
               "https://economics.td.com/quebec-budget"),
-    "qc_dj": ("Desjardins Economic Studies: Quebec's 2026 Economic Update, from promises to choices (27 November 2026)",
+    "qc_dj": ("Desjardins Economic Studies: Quebec's 2026 Economic Update, from promises to choices (preview of the fall update, 27 November 2026)",
               "https://www.desjardins.com/en/savings-investment/economic-studies/quebec-budget-november-27-2026.html"),
     "ised_kss": ("ISED: Key Small Business Statistics 2025 (December 2024 enterprise counts)",
                  "https://ised-isde.canada.ca/site/sme-research-statistics/en/key-small-business-statistics/key-small-business-statistics-2025"),
@@ -134,6 +134,16 @@ SOURCES = {
                "https://globalnews.ca/news/12152676/canada-consumer-insolvencies-q3-2026/"),
     "insolv12": ("Retail Insider: Canadian consumer insolvencies remain above 36,000 for a third straight quarter, CAIRP (November 2026)",
                  "https://retail-insider.com/?p=212190"),
+    "cov_338": ("Covington: Section 338 tariffs on Canada take effect as Canada announces retaliatory response (August 2026)",
+                "https://www.cov.com/en/news-and-insights/insights/2026/08/section-338-tariffs-on-canada-take-effect-as-canada-announces-retaliatory-response"),
+    "ghy_rem": ("GHY International: Canada extends US tariff relief for businesses to June 2028; now includes non-steel goods (9 November 2026)",
+                "https://www.ghy.com/trade-compliance/canada-us-tariff-relief-june-2028/"),
+    "adv_cpi": ("Advisor.ca / The Canadian Press: Inflation unchanged at 3.1% in October (16 November 2026)",
+                "https://www.advisor.ca/economy/economic-indicators/inflation-unchanged-at-3-1-in-october/"),
+    "hca_pop": ("HR Reporter (HCAmag): Canada's population growth just hit an 80-year low (September 2026)",
+                "https://www.hcamag.com/ca/news/general/canadas-population-growth-just-hit-an-80-year-low/590940"),
+    "dla_cgi": ("DLA Piper: Canada Budget 2026, the Canada Growth Incentive (November 2026)",
+                "https://www.dlapiper.com/en/insights/publications/2026/11/canada-budget-2026-the-canada-growth-incentive"),
 }
 
 

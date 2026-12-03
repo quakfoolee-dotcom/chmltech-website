@@ -108,7 +108,7 @@ T_PLAN = f.table(
 CALC = calc(
     "Calculator: stress-test your 2027 plan against three scenarios",
     "Enter your current figures and how much revenue you would expect to gain or lose in each scenario. "
-    "The calculator shows operating profit in each case and how far revenue can fall before you break even.",
+    "The calculator shows profit before tax in each case and how far revenue can fall before you break even.",
     [("mfg", "Fabricator, $6M"), ("svc", "Services firm, $2M"), ("ret", "Retailer, $3M")],
     slider("rev", "Revenue in 2026", 0.5, 30, 0.5, 6, fmt="m") +
     slider("gm", "Gross margin (revenue less variable costs)", 10, 80, 1, 32, fmt="pct") +
@@ -118,7 +118,7 @@ CALC = calc(
     slider("s1", "Revenue change, selective recovery", -20, 20, 1, 2, fmt="pct") +
     slider("s2", "Revenue change, stronger recovery", -20, 30, 1, 8, fmt="pct") +
     slider("s3", "Revenue change, weak growth", -40, 10, 1, -10, fmt="pct"),
-    kpi("o_base", "Operating profit in 2026") + kpi("o_s1", "Selective recovery") + kpi("o_s2", "Stronger recovery") +
+    kpi("o_base", "Profit before tax in 2026") + kpi("o_s1", "Selective recovery") + kpi("o_s2", "Stronger recovery") +
     kpi("o_s3", "Weak growth", "includes the higher borrowing rate") +
     kpi("o_be", "Revenue drop that takes you to break-even"))
 
@@ -143,7 +143,7 @@ BODY = f"""
 <h3>1. Trade</h3>
 <p>US tariffs are the largest single risk. After talks broke down in August, the US President said tariffs on all Canadian cars, trucks, auto parts and steel would rise to 50% on 1 January 2027{cite('us_jan27')}. Whether and how that is applied is the first big test of the year. On the import side, Ottawa has extended its general relief from Canada's counter-tariffs to {D.REMISSION_TO} and widened it to more goods used in manufacturing and resource industries, while phasing out relief on some goods made in Canada{cite('fin_tariff')}. Eligibility is product by product and use by use. {plink(2, 'Part 2')} explains how to check your own lines.</p>
 <h3>2. Energy and fuel costs</h3>
-<p>Energy drove most of 2026's inflation. The federal fuel excise tax, suspended since April 2026, returns at half rate on {D.FUEL_HALF} and in full on {D.FUEL_FULL}{cite('fuel')}. That adds about 5 cents a litre on gasoline in February and 10 cents from April, before any change in world oil prices. Lower oil would help carriers, manufacturers and households, but would cut energy producers' cash flow and provincial revenues. High energy prices do not help every region equally.</p>
+<p>Energy drove most of 2026's inflation. The federal fuel excise tax, suspended since April 2026, returns at half rate on {D.FUEL_HALF} and in full on {D.FUEL_FULL}{cite('fuel')}. That adds about 5 cents a litre on gasoline in February and 10 cents from April (2 cents, then 4 cents, on diesel), before any change in world oil prices. Lower oil would help carriers, manufacturers and households, but would cut energy producers' cash flow and provincial revenues. High energy prices do not help every region equally.</p>
 <h3>3. Interest rates</h3>
 <p>The Bank of Canada raised its rate to {D.RATE:.2f}% in October and said a further increase could be needed{cite('boc_rate')}. Its next decisions are on 9 December 2026, then 27 January and 3 March 2027{cite('boc_2027')}. Budget with the rate your lender actually offers, including your credit spread, and stress-test a further one-percentage-point rise and slower collections. Longer-term borrowing costs can stay high even when the policy rate does not move.</p>
 <h3>4. Public investment and tax incentives</h3>

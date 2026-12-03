@@ -49,7 +49,7 @@ T_MEASURES = f.table(
     ["Measure", "What it does", "Status"],
     [["Productivity Mega Deduction" + cite("osler_mega", "fin_mega"), "Permanent immediate write-off of most new depreciable property, covering more than 65% of capital investment", "Proposed; in Bill C-43, not yet law" + cite("parl_c43")],
      ["Ontario matching deduction" + cite("on_mega"), "Ontario proposes to parallel the federal deduction for provincial tax", "Proposed; depends on the federal measure"],
-     ["Canada Growth Incentive" + cite("cgi"), "Tax exemption on up to $15 million of capital gains on successful eligible investments", "Proposed in Budget 2026"],
+     ["Canada Growth Incentive" + cite("dla_cgi"), "Tax exemption on up to $15 million of capital gains on successful eligible investments", "Proposed in Budget 2026"],
      ["Defence Industrial Strategy" + cite("pm_dis"), "Raise the share of defence acquisitions awarded to Canadian firms to 70%; BDC Defence Platform for SMEs", "Policy since February 2026; multi-year"],
      ["2027–2029 immigration levels" + cite("ctv_imm"), "380,000 permanent residents and 370,000 new temporary residents a year", "Announced with the budget"],
      ["Fuel excise relief" + cite("fuel"), "Suspended to 31 January 2027, half rate to 31 March, full rate from 1 April", "Law (Bill C-38)"]],
@@ -92,21 +92,21 @@ BODY = f"""
 {T_MEASURES}
 
 <h2>The Productivity Mega Deduction</h2>
-<p>The centrepiece is the Productivity Mega Deduction, announced on 15 September. Once enacted, it would permanently allow immediate expensing of a wide range of depreciable property{cite('osler_mega')}. It is the most expensive new measure in the budget, at $36.1 billion over five years{cite('cp24_budget')}, and the government says it would extend immediate write-off to more than 65% of capital investment{cite('fin_mega')}. Buildings in capital cost allowance Classes 1 and 3 are excluded{cite('mt_mega')}, although manufacturing and processing buildings keep the existing Productivity Super Deduction{cite('osler_mega')}.</p>
+<p>The centrepiece is the Productivity Mega Deduction, announced on 15 September. Once enacted, it would permanently allow immediate expensing of a wide range of depreciable property{cite('osler_mega')}. It is the most expensive new measure in the budget, at $36.1 billion over five years{cite('cp24_budget')}, and the government says it would extend immediate write-off to more than 65% of capital investment{cite('fin_mega')}. Under the draft rules it applies to eligible property acquired on or after 15 September 2026, so purchases already made this fall may qualify once the measure is enacted. Buildings in capital cost allowance Classes 1 and 3 are excluded{cite('mt_mega')}, although manufacturing and processing buildings keep the existing Productivity Super Deduction{cite('osler_mega')}.</p>
 {callout('Proposed, not yet law', f'<p>The deduction is in Bill C-43, the Budget 2026 implementation bill introduced on 26 November{cite("fin_c43", "parl_c43")}. Until it passes, final eligibility and start rules can change. Treat it as a planning assumption and confirm the treatment of specific assets with your accountant before you buy.</p>', 'warn')}
 <h3>What immediate expensing really changes</h3>
 <p>Immediate expensing brings deductions forward; it does not reduce the price of the asset or create extra deductions. Under standard capital cost allowance (CCA), a $500,000 machine in a 20% class is deducted over many years. Under immediate expensing, the full $500,000 is deducted in the first year.</p>
 {f.figure(fig_writeoff(), "Cumulative tax deductions on a $500,000 equipment purchase. With standard CCA at 20% and the half-year rule, only about half the cost is deducted by year 4; with immediate expensing the full cost is deducted in year 1. Illustrative; it ignores other accelerated CCA rules that may already apply to some assets.")}
 <p>The benefit is the value of getting the tax saving sooner: lower taxes in the year of purchase, which frees cash to service the loan or fund the next project. Three things limit it for an SME:</p>
 <ul>
-<li><b>Taxable income.</b> A deduction is worth little this year if the business has little taxable income to shelter. Unused amounts help later, but the cash benefit arrives later too.</li>
+<li><b>Taxable income.</b> A deduction is worth little this year if the business has little taxable income to shelter. Under the draft rules, individuals and partnerships with individual members cannot use immediate expensing to create or increase a loss; the unused amount stays in the capital cost pool for later years{cite('mt_mega')}. Sole proprietors and partnerships should check this with their accountant.</li>
 <li><b>Your tax rate.</b> A Canadian-controlled private corporation paying the small business rate (about 11% combined in British Columbia on active business income under the small business limit) gets a much smaller saving per dollar deducted than a corporation paying the general rate.</li>
 <li><b>Assets that already get fast write-offs.</b> Some equipment, such as manufacturing machinery and clean energy property, already qualifies for immediate expensing under the 2025 Productivity Super Deduction. Ask what the new rule adds for your specific assets.</li>
 </ul>
 {CALC}
 {callout('Do not buy for the deduction', '<p>Evaluate the project on its own returns first: does the equipment cut costs, raise capacity or win work that pays for it? Then add the tax effect. A purchase that does not pay back without the deduction rarely pays back with it.</p>', 'note')}
 <h3>Ontario follows</h3>
-<p>Ontario's fall economic statement proposes to parallel the federal deduction for provincial tax{cite('on_mega')}, which would make the full cost deductible against both federal and Ontario tax once the federal measure is enacted. Other provinces had not all announced their approach at the time of writing.</p>
+<p>Ontario's fall economic outlook proposes to parallel the federal deduction for provincial tax{cite('on_mega')}, which would make the full cost deductible against both federal and Ontario tax once the federal measure is enacted. Other provinces had not all announced their approach at the time of writing.</p>
 
 <h2>Demand programs: defence and major projects</h2>
 <p>The second strand of the budget's direction is public demand. The Defence Industrial Strategy, launched in February, aims to raise the share of defence acquisitions awarded to Canadian firms to 70% and points to $180 billion in defence procurement and $290 billion in defence-related capital investment opportunities over ten years{cite('pm_dis')}. It also aims to grow defence revenues for Canadian SMEs by more than $5.1 billion a year{cite('gow_dis')}, supported by a Defence Platform at BDC to help firms, including SMEs, access capital{cite('pm_dis')}.</p>
@@ -143,6 +143,7 @@ SCRIPT = """
 const presets={mach:{cost:500,rate:20,tax:11,disc:7},tech:{cost:80,rate:55,tax:11,disc:7},truck:{cost:300,rate:30,tax:27,disc:7}};
 function update(){const Cc=val('cost')*1000,r=val('rate')/100,t=val('tax')/100,d=val('disc')/100;
  let ucc=Cc,pvS=0,y1s=0; for(let y=0;y<60;y++){const ded=ucc*r*(y===0?0.5:1);ucc-=ded;const sav=ded*t;if(y===0)y1s=sav;pvS+=sav/Math.pow(1+d,y+1);}
+ pvS+=ucc*r*t/(d+r)/Math.pow(1+d,60);
  const y1m=Cc*t, pvM=y1m/(1+d), gain=pvM-pvS;
  put('o_y1m',fmt.money(y1m),'good');put('o_y1s',fmt.money(y1s),'');put('o_pv',fmt.money(gain),gain>0?'good':'');put('o_pct',fmt.pct(gain/Cc),'');}
 wireCalc(update,presets);

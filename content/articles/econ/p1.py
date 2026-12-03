@@ -110,9 +110,9 @@ def fig_fiscal():
 T_FISCAL = f.table(
     ["Government", "2026–27 balance", "Earlier projection", "Source and date"],
     [["Federal government", "−$62.3B", f"about ${D.FED_SPRING_GAP:.0f}B higher in the spring", "Budget 2026, 5 November" + cite("fin_anx1")],
-     ["Ontario", "−$16.9B", "−$13.8B (budget, March)", "Fall Economic Statement, 29 October" + cite("on_fes")],
+     ["Ontario", "−$16.9B", "−$13.8B (budget, March)", "Fall Economic Outlook and Fiscal Review, 29 October" + cite("on_fes", "on_mega")],
      ["British Columbia", "−$13.8B", "−$13.3B (budget, February)", "First Quarterly Report, 14 September" + cite("bc_q1")],
-     ["Quebec", "−$8.6B", "−$6.3B before Generations Fund deposits", "Budget, 18 March; fall update pending" + cite("qc_rbc", "qc_td")],
+     ["Quebec", "−$7.7B", "−$8.6B (budget, March)", "Pre-election report; fall update pending" + cite("qc_dj", "qc_rbc")],
      ["Alberta", "+$8.5B", "−$9.4B (budget), +$2.0B (August update)", "Second-quarter update, 26 November" + cite("ab_q2")]],
     "Budget balances for fiscal 2026–27, each from the latest update published by that government.", num_cols=[1])
 
@@ -122,7 +122,7 @@ CALC = calc(
     "the extra cost per year and the price increase that would cover it, assuming your sales volume holds.",
     [("dist", "Distributor, $8M"), ("rest", "Restaurant, $1.5M"), ("truck", "Trucking firm, $4M")],
     slider("rev", "Annual revenue", 0.5, 30, 0.5, 8, fmt="m") +
-    slider("mg", "Operating margin before the changes", 1, 25, 0.5, 6, fmt="pct1") +
+    slider("mg", "Profit margin before tax, before the changes", 1, 25, 0.5, 6, fmt="pct1") +
     slider("en", "Fuel and energy as a share of revenue", 0, 30, 0.5, 3, fmt="pct1") +
     slider("ech", "Change in fuel and energy prices", -30, 60, 1, 25, fmt="pct") +
     slider("debt", "Floating-rate borrowing (line of credit, loans)", 0, 5000, 50, 1200, fmt="k") +
@@ -132,8 +132,8 @@ CALC = calc(
     kpi("o_en", "Extra fuel and energy cost per year") + kpi("o_int", "Extra interest per year") +
     kpi("o_oc", "Extra other costs per year") +
     kpi("o_need", "Price increase needed to cover all three", "as % of revenue") +
-    kpi("o_net", "Change in operating profit", "after your price increase") +
-    kpi("o_mg", "Operating margin after the changes"))
+    kpi("o_net", "Change in profit before tax", "after your price increase") +
+    kpi("o_mg", "Profit margin after the changes", "before tax"))
 
 BODY = f"""
 <p class="lead">For Canada's {D.SME_COUNT} small and medium-sized employers{cite('ised_kss')}, 2026 has been a split-screen year. The national numbers look steady: no recession, inflation near 3%, unemployment under 7%. Underneath, an energy price shock, US tariffs, a near-stop in population growth and a federal budget built around business investment are pulling industries and regions in opposite directions.</p>
@@ -158,11 +158,11 @@ BODY = f"""
 {callout('Plan on your own orders, not the national average', '<p>National GDP is an average of very different stories. A firm selling to hospitals, utilities or defence contractors may be busier than ever while a firm exporting auto parts or selling to households is in a downturn. Build next year\'s sales plan from your own order book, quotes and customer budgets, and use the national forecasts only as a cross-check.</p>', 'note')}
 
 <h2>Population: a customer base that has almost stopped growing</h2>
-<p>From 2022 to 2024 Canada added more than a million people a year, and annual growth peaked at {D.POP_PCT_PEAK}% in the year to July 2024. Cuts to temporary residents have reversed that. In the year to 1 July 2026 the population grew by {D.POP_GROWTH:,} people, or {D.POP_PCT}%, to about 41.8 million. That is the slowest percentage growth since 1915–16. The number of non-permanent residents fell by {-D.NPR_CHG:,}{cite('sc_pop')}.</p>
-<p>Earlier, preliminary estimates had shown the population shrinking. Statistics Canada's September revision turned that into a near-pause, but the business message is the same. For a consumer-facing SME, especially in rental housing, student services, quick-service food and entry-level retail, the market is no longer growing by itself. Growth now has to come from winning share, raising spend per customer or selling into new markets.</p>
+<p>Annual population growth peaked at {D.POP_PCT_PEAK}% in the year to July 2024. Cuts to temporary residents have reversed that. In the year to 1 July 2026 the population grew by {D.POP_GROWTH:,} people, or {D.POP_PCT}%, to about 41.8 million. That is the slowest percentage growth since 1915–16. The number of non-permanent residents fell by {-D.NPR_CHG:,}{cite('sc_pop')}.</p>
+<p>Earlier, preliminary estimates had shown the population shrinking{cite('hca_pop')}. Statistics Canada's September revision turned that into a near-pause, but the business message is the same. For a consumer-facing SME, especially in rental housing, student services, quick-service food and entry-level retail, the market is no longer growing by itself. Growth now has to come from winning share, raising spend per customer or selling into new markets.</p>
 
 <h2>Prices and interest rates: an energy shock, not an overheating economy</h2>
-<p>Consumer prices rose {D.CPI[0][1]}% in the year to October, the same as in September. Most of the gap above the Bank of Canada's 2% target is energy. Gasoline was up {D.CPI[-1][1]}% on a year earlier, partly because prices had fallen sharply in October 2025. Excluding energy, inflation was {D.CPI[1][1]:.1f}%, and excluding both food and energy it was {D.CPI[2][1]}%{cite('sc_cpi')}.</p>
+<p>Consumer prices rose {D.CPI[0][1]}% in the year to October, the same as in September. Most of the gap above the Bank of Canada's 2% target is energy. Gasoline was up {D.CPI[-1][1]}% on a year earlier, partly because prices had fallen sharply in October 2025. Excluding energy, inflation was {D.CPI[1][1]:.1f}%{cite('sc_cpi')}, and excluding both food and energy it was {D.CPI[2][1]}%{cite('adv_cpi')}.</p>
 {f.figure(fig_cpi(), f"Year-over-year inflation by measure, October 2026. Gasoline's increase is far off the scale and is partly a base effect from a sharp price drop a year earlier.{cite('sc_cpi')}")}
 <p>The price pressure is narrow, but the Bank of Canada decided it could not ignore it. On 28 October it raised its policy rate by a quarter point to {D.RATE:.2f}%, its first increase since 2023, to reduce the risk that high energy prices spread to other prices. It said a further increase could be needed but that it would proceed carefully{cite('boc_rate')}. The Bank projects inflation for 2027 at {D.BOC_CPI_2027[0]}% on an annual-average basis and {D.BOC_CPI_2027[1]}% by the fourth quarter; the Budget's private-sector survey has a much lower {D.BUDGET_CPI_2027}%{cite('boc_proj', 'fin_anx1')}. The next rate decision is on {D.RATE_NEXT}, and the next full forecast on {D.MPR_NEXT}.</p>
 {callout('What the rate hike means in practice', f'<p>Most SME borrowing (operating lines, floating-rate term loans, equipment leases that reset) is priced off prime, which follows the policy rate. A quarter-point move costs $2,500 a year on every $1 million borrowed. The bigger risk is the direction: budget with the rate your lender actually offers, then stress-test a further one-percentage-point rise. That is a planning sensitivity, not a forecast.</p>', 'warn')}
@@ -173,7 +173,7 @@ BODY = f"""
 
 <h2>Governments: Ottawa spends, the provinces split</h2>
 <p>Higher oil prices have lifted government revenues, but Ottawa is putting the windfall to work rather than closing its deficit. Budget 2026, tabled on 5 November, projects a federal deficit of $62.3 billion for 2026–27, about ${D.FED_SPRING_GAP:.0f} billion lower than projected in the spring, with large new measures for business investment that {plink(3, 'Part 3')} covers in detail{cite('fin_anx1')}.</p>
-<p>The provinces show the split screen most clearly. Alberta, the oil-producing province, has swung from a $9.4 billion deficit in its spring budget to a projected $8.5 billion surplus{cite('ab_q2')}. Ontario, hit hardest by US tariffs on autos, steel and other manufactured goods, has widened its deficit to $16.9 billion{cite('on_fes')}. British Columbia's deficit forecast rose to $13.8 billion at its first quarterly update{cite('bc_q1')}. Quebec's March budget projected $8.6 billion on its legal basis, or $6.3 billion before deposits to its debt-reduction fund{cite('qc_rbc', 'qc_td')}; a new government elected in October has yet to publish its first fiscal update{cite('qc_dj')}.</p>
+<p>The provinces show the split screen most clearly. Alberta, the oil-producing province, has swung from a $9.4 billion deficit in its spring budget to a projected $8.5 billion surplus{cite('ab_q2')}. Ontario, hit hardest by US tariffs on autos, steel and other manufactured goods, has widened its deficit to $16.9 billion{cite('on_fes')}. British Columbia's deficit forecast rose to $13.8 billion at its first quarterly update{cite('bc_q1')}. Quebec's pre-election report cut its projected deficit to $7.7 billion from $8.6 billion in the March budget; a new government elected in October has yet to publish its first fiscal update{cite('qc_dj')}.</p>
 {f.figure(fig_fiscal(), f"Budget balances for fiscal 2026–27 in billions of dollars, from each government's latest update. The updates were released on different dates, shown under each name.{cite('fin_anx1', 'on_fes', 'bc_q1', 'qc_rbc', 'ab_q2')}")}
 {T_FISCAL}
 <p>Two points follow for SMEs. First, public money is flowing to investment: hospitals, universities, defence, energy and housing-enabling infrastructure, plus federal and Ontario tax measures that reward buying equipment. Second, the regional picture is not one economy. A supplier with customers in Alberta and northern resource regions faces different demand from one serving southern Ontario manufacturing, even in the same industry.</p>
