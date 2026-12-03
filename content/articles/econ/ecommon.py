@@ -120,6 +120,20 @@ SOURCES = {
                 "https://www.saskatchewan.ca/government/news-and-media/2026/october/01/bell-ai-fabric"),
     "iic_bell": ("iPhone in Canada: Bell's Saskatchewan AI data centre takes shape ahead of 2027 opening (1 October 2026)",
                  "https://www.iphoneincanada.ca/2026/10/01/bell-saskatchewan-ai-data-centre-2027-opening/"),
+    "sc_ai_q2": ("Statistics Canada: Analysis on artificial intelligence use by businesses in Canada, second quarter of 2026 (11 June 2026)",
+                 "https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026010-eng.htm"),
+    "sc_cbs_q2": ("Statistics Canada, The Daily: Canadian Survey on Business Conditions, second quarter 2026 (27 May 2026)",
+                  "https://www150.statcan.gc.ca/n1/daily-quotidien/260527/dq260527a-eng.htm"),
+    "sc_cbs_q3": ("Statistics Canada, The Daily: Canadian Survey on Business Conditions, third quarter 2026 (31 August 2026)",
+                  "https://www150.statcan.gc.ca/n1/daily-quotidien/260831/dq260831a-eng.htm"),
+    "sc_ai_prod": ("Statistics Canada, Economic and Social Reports: Artificial intelligence adoption and productivity in Canadian firms (22 April 2026)",
+                   "https://www150.statcan.gc.ca/n1/pub/36-28-0001/2026004/article/00002-eng.htm"),
+    "sc_ai_prod_d": ("Statistics Canada, The Daily: Economic and Social Reports, April 2026 (22 April 2026)",
+                     "https://www150.statcan.gc.ca/n1/daily-quotidien/260422/dq260422a-eng.pdf"),
+    "insolv": ("Global News: Canada recorded 36K consumer insolvencies for third straight quarter (November 2026; OSB data)",
+               "https://globalnews.ca/news/12152676/canada-consumer-insolvencies-q3-2026/"),
+    "insolv12": ("Retail Insider: Canadian consumer insolvencies remain above 36,000 for a third straight quarter, CAIRP (November 2026)",
+                 "https://retail-insider.com/?p=212190"),
 }
 
 
