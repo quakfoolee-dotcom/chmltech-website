@@ -95,6 +95,21 @@ SOURCES = {
                  "https://www.pm.gc.ca/en/node/54549"),
     "bc_tariff": ("Government of British Columbia: US tariffs fact sheet (Section 232, 301 and 338)",
                   "https://www2.gov.bc.ca/assets/gov/employment-business-and-economic-development/tariffs/11082_tariff_factsheet.pdf"),
+    "cp24_budget": ("CP24 / The Canadian Press: Carney government adds $142B in new spending to spur economic growth, address affordability (5 November 2026)",
+                    "https://www.cp24.com/news/canada/2026/11/05/carney-government-adds-142b-in-new-spending-to-spur-economic-growth-address-affordability/"),
+    "osler_mega": ("Osler: Canadian prime minister announces Productivity Mega Deduction (15 September 2026)", "https://www.osler.com/?p=126808"),
+    "mt_mega": ("Miller Thomson: The Productivity Mega Deduction, what qualifies and what does not", "https://www.millerthomson.com/en/?p=56022"),
+    "fin_mega": ("Parliamentary Secretary highlights the Productivity Mega Deduction in Budget 2026 (Government of Canada release, November 2026)",
+                 "https://www.cantechletter.com/newswires/parliamentary-secretary-to-the-leader-of-the-government-in-the-house-of-commons-highlights-the-productivity-mega-deduction-in-budget-2026/"),
+    "cgi": ("Castanet / The Canadian Press: Budget 2026, Liberals pin tax changes, billions in spending on economic sovereignty (6 November 2026)",
+            "https://www.castanet.net/news/Canada/636915/Budget-2026-Liberals-pin-tax-changes-billions-in-spending-on-economic-sovereignty-"),
+    "on_mega": ("MNP: Highlights from Ontario's 2026 Fall Economic Outlook (29 October 2026)",
+                "https://www.mnp.ca/en/insights/directory/highlights-from-ontarios-2026-fall-economic-outlook"),
+    "pm_dis": ("Prime Minister of Canada: Prime Minister Carney launches Canada's first Defence Industrial Strategy (17 February 2026)",
+               "https://www.pm.gc.ca/en/news/news-releases/2026/02/17/prime-minister-carney-launches-canadas-first-defence-industrial"),
+    "gow_dis": ("Gowling WLG: Canada's Defence Industrial Strategy (February 2026)", "https://gowlingwlg.com/en/insights-resources/articles/2026/canada-defence-industrial-strategy"),
+    "ctv_imm": ("CTV News: Canada's new immigration plan revealed in federal budget (November 2026)",
+                "https://www.ctvnews.ca/politics/article/canadas-new-immigration-plan-revealed-in-federal-budget/"),
 }
 
 
