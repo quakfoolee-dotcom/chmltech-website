@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.106 — 2026-12-03
+- **Insights "Start here", priority "Plan for 2027: economy, tariffs and budget": the reading list now runs Part 1 to Part 6 of the Canada SME outlook series** (Part 6 was listed first, so the list numbers and the "Part n of 6" labels disagreed). The intro adds "Short on time? Part 6 has the plan." Data: `content/insights/finder.json`; rebuilt with `content/gen/insights_finder.py` and `seo_pass.py`.
+
 ## V5.105 — 2026-12-03
 - **New Insights series: Canada SME outlook series (6 parts)**, in a new category, **Economy & Outlook** (also tagged Strategy & Growth). It turns the 18 Nov 2026 report "Canada's split-screen economy" and its 3 Dec 2026 revised edition into six articles. Every figure carries a numbered source, and each part has a "Data as of 3 December 2026" box.
   - Part 1 `post/canadian-economy-2026-what-it-means-for-smes`: GDP by quarter, forecasts, inflation, the policy rate, jobs, provincial budgets; profit-before-tax calculator.
