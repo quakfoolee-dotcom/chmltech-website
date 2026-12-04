@@ -1,5 +1,13 @@
 # Changelog
 
+## V5.110 — 2026-12-04
+- **The site now points to the AI Leadership series.** All links are added on every build by the new `content/gen/ail_links.py` (run from `seo_pass.py`, between `<!--ail-*-->` markers, safe to rerun):
+  - **AI articles** (49 posts in the Insights category Artificial Intelligence, journal papers included; not the series itself): a compact "AI Leadership series" card in the sidebar, under the Contents box and above "Work with Chmltech", with "Start with Part 1" and a link to the free scorecard.
+  - **Homepage** (between Latest insights and Free training), **AI consulting**, **AI Operating System**, **AI Models**, **Open-Source Models**, **AI Tools Landscape** and **AI practice exams**: a full-width band listing the eight parts as numbered links, with "Start with Part 1" and "Free AI Leadership Scorecard". Each page has its own opening line (for example, on AI Models: "The model is one decision…").
+  - **Digital Assessment results**: a "Lead it, not just buy it" card after the AI tools block. The Digital Roadmap PDF's "Next step" section now links the series and the scorecard (`assets/js/assess.js`).
+  - **AI menu** on every page: a fourth item, "AI Leadership series" (`content/gen/nav_ai_dropdown.py`).
+- Styles: the V5.110 block at the end of `assets/css/styles.css` (`.ail-band`, `.ail-parts`, `.ail-side`, `.ail-da`, `.nav-dd-sep`).
+
 ## V5.109 — 2026-12-04
 - **In-page links now land below the sticky header**: clicking a source number such as [4], or an entry in an article's contents, scrolled the target under the 85 px header, so the reader landed past it. `html{scroll-padding-top}` (124 px on desktop, 96 px on phones) fixes it site-wide, and the source the reader jumped to is highlighted in pale yellow. V5.109 block at the end of `assets/css/styles.css`.
 

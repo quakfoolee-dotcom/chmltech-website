@@ -1,4 +1,4 @@
-"""Put the "AI" dropdown (AI Models, Open-Source Models, AI Tools Landscape) into the main menu of every page (V5.78).
+"""Put the "AI" dropdown (AI Models, Open-Source Models, AI Tools Landscape; V5.110: AI Leadership series) into the main menu of every page (V5.78).
 
 Also adds "AI tools landscape" to the footer's Explore column. Replaces the plain "AI Models" menu link, or an earlier copy of the dropdown, in every HTML page that has the site
 header. Pages in sub-folders (post/, exams/...) get "../" links. The current page is marked: llm-leaderboard.html
@@ -25,6 +25,7 @@ def markup(prefix, current, n):
             f'<a href="{prefix}llm-leaderboard"{m}><strong>AI Models</strong><span>LLM leaderboard: scores and cost</span></a>'
             f'<a href="{prefix}open-source-llm-leaderboard"{o}><strong>Open-Source Models</strong><span>Hugging Face models you can run yourself</span></a>'
             f'<a href="{prefix}ai-tools"{t}><strong>AI Tools Landscape</strong><span>{n:,} tools mapped, with cost per output</span></a>'
+            f'<a href="{prefix}post/ai-is-a-leadership-decision-not-an-it-project" class="nav-dd-sep"><strong>AI Leadership series</strong><span>8 guides for owners: strategy, budget, rules, people</span></a>'
             '</div></div>')
 
 
