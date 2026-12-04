@@ -81,7 +81,7 @@ page = f'''<!doctype html>
   <h1 class="h-xl" style="font-size:clamp(34px,4.4vw,56px)">Free cyber readiness assessment for Canadian SMEs</h1>
   <p class="hero-slogan">See where an attack would hurt, and what to fix first.</p>
   <p class="lead">Answer about 55 plain-language questions mapped to the Government of Canada&rsquo;s baseline cyber security controls for small and medium organizations. Get a score for each area, a control-by-control check against the baseline and CPCSC Level 1, your top priorities, a 90-day plan, the controls insurers ask about and the obligations to check.</p>
-  <div class="stat-row"><div><strong>13 + OC</strong><span>Cyber Centre baseline controls</span></div><div><strong>13</strong><span>CPCSC Level 1 controls</span></div><div><strong>15 min</strong><span>free, no sign-up</span></div></div>
+  <div class="stat-row"><div><strong>13 + planning</strong><span>Cyber Centre baseline controls, plus organizational controls</span></div><div><strong>13</strong><span>CPCSC Level 1 controls</span></div><div><strong>15 min</strong><span>free, no sign-up</span></div></div>
   <div class="btn-row as-hero-cta"><a class="btn" href="#assess" data-cy="start">Start the free assessment</a><a class="as-textlink" href="#what">or see what it checks →</a></div>
 </div></div></section>
 
