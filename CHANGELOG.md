@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.109 — 2026-12-04
+- **In-page links now land below the sticky header**: clicking a source number such as [4], or an entry in an article's contents, scrolled the target under the 85 px header, so the reader landed past it. `html{scroll-padding-top}` (124 px on desktop, 96 px on phones) fixes it site-wide, and the source the reader jumped to is highlighted in pale yellow. V5.109 block at the end of `assets/css/styles.css`.
+
 ## V5.108 — 2026-12-04
 - **Series navigation, site-wide**: every numbered series article (15 series, 77 articles) now ends with one standard block instead of plain "← Part n / Next: Part n →" links: a progress line ("<Series> · Part n of N") with one dot per part, and two equal cards, "Previous · Part n-1" and "Next · Part n+1" (the next card emphasized; the whole card is the link). Part 1 shows "Start of the series"; the last part shows "Series complete" with a link to Insights. On phones the cards stack with Next first. Generated on every build by `content/gen/series_nav.py` (run from `seo_pass.py`) from the `series` field in `content/articles/*.json`; the old ec-next, oee-next and wc-next blocks are removed from the built pages. Series that had no previous/next links (Cybersecurity, CFD, Inventory, Warehouse and others) now have them.
 - **Practice exam blocks as cards** ("Test what you have read" on articles, "Practice exams for this course" on free courses): each exam is a card with an icon chosen from the exam name, the question count and a "Start exam" button; the last card, in a lighter style, opens the category's full exam library. Less empty space above the block. `mini()` in `content/gen/exam_hubs.py`.
