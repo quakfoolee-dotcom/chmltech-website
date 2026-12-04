@@ -527,6 +527,8 @@ def main():
     print(f"plain email links (V5.82): {site_fixes.run(ROOT)} pages")
     import exam_hubs
     print(f"exam hubs and links (V5.81): {exam_hubs.run(ROOT)}")
+    import series_nav
+    print(f"series navigation (V5.108): {series_nav.run(ROOT)} pages")
     sm, ll = [], []
     LASTMOD.update(lastmod_store.load(ROOT))
     for rel in pages():

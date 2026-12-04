@@ -1,5 +1,11 @@
 # Changelog
 
+## V5.108 — 2026-12-04
+- **Series navigation, site-wide**: every numbered series article (15 series, 77 articles) now ends with one standard block instead of plain "← Part n / Next: Part n →" links: a progress line ("<Series> · Part n of N") with one dot per part, and two equal cards, "Previous · Part n-1" and "Next · Part n+1" (the next card emphasized; the whole card is the link). Part 1 shows "Start of the series"; the last part shows "Series complete" with a link to Insights. On phones the cards stack with Next first. Generated on every build by `content/gen/series_nav.py` (run from `seo_pass.py`) from the `series` field in `content/articles/*.json`; the old ec-next, oee-next and wc-next blocks are removed from the built pages. Series that had no previous/next links (Cybersecurity, CFD, Inventory, Warehouse and others) now have them.
+- **Practice exam blocks as cards** ("Test what you have read" on articles, "Practice exams for this course" on free courses): each exam is a card with an icon chosen from the exam name, the question count and a "Start exam" button; the last card, in a lighter style, opens the category's full exam library. Less empty space above the block. `mini()` in `content/gen/exam_hubs.py`.
+- The disclaimer note at the end of the AI Leadership and Canada SME outlook articles now sits in a quiet box above the navigation.
+- Styles: the V5.108 block at the end of `assets/css/styles.css` (`.sx-*`, `.xc-*`).
+
 ## V5.107 — 2026-12-04
 - **New Insights series: AI Leadership series (8 parts)**, category Artificial Intelligence (also tagged Strategy), on leading and managing AI in a Canadian SME. One fictional worked example (Coastline Supply, a 25-person Vancouver distributor) runs through every part, and each part has one interactive tool:
   - Part 1 `post/ai-is-a-leadership-decision-not-an-it-project`: the five owner decisions; five-decision check.
