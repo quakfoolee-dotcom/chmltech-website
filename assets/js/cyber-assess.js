@@ -379,7 +379,7 @@
     secs.push(['1. About your business', ['Location: ' + lab('prov'), 'Industry: ' + lab('ind'), 'Employees: ' + lab('emp'), 'IT looked after by: ' + lab('it'), 'Email and office system: ' + lab('suite'),
       'Sensitive information: ' + lab('data'), 'Networked production equipment: ' + lab('ot'), 'Customers ask about security: ' + lab('cust')].join('\n')]);
     secs.push(['2. Your score', 'Overall readiness: ' + R.overall + ' out of 100 (' + R.level.n + ')\n' + R.level.d + '\n\n' + AREAS.filter(function (A) { return R.areas[A.k].score !== null; }).map(function (A) {
-      return '- ' + A.n + ': ' + R.areas[A.k].score + '% (' + (A.k === 'gov' ? 'Organizational controls' : 'baseline control' + (A.ctl.indexOf(',') >= 0 ? 's ' : ' ') + A.ctl) + ')'; }).join('\n') + (R.unknown.length ? '\n\nYou answered "Not sure" to ' + R.unknown.length + ' questions; they score zero until you find out.' : '')]);
+      return '- ' + A.n + ': ' + R.areas[A.k].score + '% (' + (A.k === 'gov' ? 'Organizational controls' : 'baseline control' + (A.ctl.indexOf(',') >= 0 ? 's ' : ' ') + A.ctl) + ')'; }).join('\n') + (R.unknown.length ? '\n\nYou answered "Not sure" to ' + R.unknown.length + (R.unknown.length === 1 ? ' question; it scores' : ' questions; they score') + ' zero until you find out.' : '')]);
     secs.push(['5. Your top priorities', R.acts.slice(0, 6).map(function (x, i) {
       var a = x.q.act; return (i + 1) + '. ' + (x.unsure ? 'Find out, then: ' : '') + a.t + ' (' + area(x.q.a).n + '; effort ' + a.e.toLowerCase() + ', cost ' + a.c + ')\n   Why: ' + a.y + '\n   How: ' + a.h + '\n   ' + SITE + a.l[0];
     }).join('\n\n') || 'No gaps found in your answers.']);
@@ -457,7 +457,7 @@
       REP.secs.forEach(function (sec, si) {
         room(si === 1 ? 70 : 28); y += 3; doc.setFont('helvetica', 'bold'); doc.setFontSize(13); col(NAVY); doc.text(pdfTxt(sec[0]), M, y);
         doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.3); doc.line(M, y + 2, W - M, y + 2); y += 8;
-        if (si === 1) { drawScore(); if (RES.unknown.length) para('You answered "Not sure" to ' + RES.unknown.length + ' questions; they score zero until you find out.', { color: MUT, size: 9 }); y += 2; return; }
+        if (si === 1) { drawScore(); if (RES.unknown.length) para('You answered "Not sure" to ' + RES.unknown.length + (RES.unknown.length === 1 ? ' question; it scores' : ' questions; they score') + ' zero until you find out.', { color: MUT, size: 9 }); y += 2; return; }
         String(sec[1]).split('\n').forEach(function (ln) {
           if (!ln.trim()) { y += 2.5; return; }
           var t = pdfTxt(ln), u = /^\s*(https?:\/\/\S+)\s*$/.exec(ln);

@@ -1,5 +1,22 @@
 # Changelog
 
+## V5.107 — 2026-12-04
+- **New Insights series: AI Leadership series (8 parts)**, category Artificial Intelligence (also tagged Strategy), on leading and managing AI in a Canadian SME. One fictional worked example (Coastline Supply, a 25-person Vancouver distributor) runs through every part, and each part has one interactive tool:
+  - Part 1 `post/ai-is-a-leadership-decision-not-an-it-project`: the five owner decisions; five-decision check.
+  - Part 2 `post/one-page-ai-strategy-for-smes`: priorities to use cases, one-page template; value vs feasibility matrix.
+  - Part 3 `post/budgeting-for-ai-real-cost-and-payback-for-smes`: full cost, pricing models, build/buy/partner; payback calculator and stage gates.
+  - Part 4 `post/ai-governance-for-small-businesses`: traffic-light data rule, laws that already apply (PIPEDA, Quebec s. 12.1, Ontario ESA AI disclosure, Moffatt); AI policy builder.
+  - Part 5 `post/leading-your-people-through-ai-change`: the jobs conversation, champions; ADKAR readiness check.
+  - Part 6 `post/ai-skills-by-role-upskill-hire-or-partner`: skills by role, training plan and B.C. Employer Training Grant; upskill, hire or partner helper.
+  - Part 7 `post/managing-a-hybrid-team-of-people-and-ai-agents`: five autonomy levels, swim-lane workflow, agent supervision; autonomy picker.
+  - Part 8 `post/measuring-ai-kpis-and-the-90-day-review`: four layers of measures, KPI card; 90-day review dashboard.
+  - Source `content/articles/ail_articles.py` with `content/articles/ail/` (`ailcommon.py` sources and helpers, `p1.py` … `p8.py`, `CHANGELOG_AI_Leadership.md`). Styles `assets/css/econ.css` + `assets/css/ail.css`; scripts `assets/js/ail1.js` … `ail8.js` (Part 3 also `econ.js`).
+  - Two independent red-team reviews (facts and sources; pages and tools), 46 findings, all fixed. Reports in `content/articles/ail/redteam/`.
+- **New tool: AI Leadership Readiness Scorecard** `ai-leadership-scorecard` (generator `content/gen/ai_leader_page.py`, script `assets/js/ai-leader.js`): 24 questions in six areas, score by area, top priorities linked to the series, 90-day plan, emailed PDF report (`report_kind=aileader`).
+- **Report worker V30** (`content/worker/chmltech-report-worker.js`): adds the `aileader` report type; deployed 4 Dec 2026 (version 0ea55fd6) and confirmed with a live Cyber Readiness report.
+- **Insights "Start here"**: new priority "Lead and manage AI in the business" (AI & Digital column, after "Adopt AI in the business") and the AI Leadership series first on the AI & Digital shelf (`content/insights/finder.json`).
+- **Cyber Readiness Assessment**: hero stat "13 + OC" now reads "13 + planning" with the label "Cyber Centre baseline controls, plus organizational controls"; the report text and PDF now say "1 question; it scores zero" instead of "1 questions".
+
 ## V5.106 — 2026-12-03
 - **Insights "Start here", priority "Plan for 2027: economy, tariffs and budget": the reading list now runs Part 1 to Part 6 of the Canada SME outlook series** (Part 6 was listed first, so the list numbers and the "Part n of 6" labels disagreed). The intro adds "Short on time? Part 6 has the plan." Data: `content/insights/finder.json`; rebuilt with `content/gen/insights_finder.py` and `seo_pass.py`.
 
