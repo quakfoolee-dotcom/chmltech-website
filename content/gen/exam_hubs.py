@@ -276,12 +276,52 @@ def put(s, name, block, before):
     return s
 
 
+# Exam card icons (V5.108): simple 24px line icons, chosen from words in the exam name, then by category.
+_SV = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{}</svg>'
+ICONS = {
+    "shield": '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    "code": '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+    "nodes": '<circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 7l3 9M16 7l-3 9M8.2 6h7.6"/>',
+    "layout": '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M10 9v11"/>',
+    "check": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 11l1.6 1.6L13 9.7M8.5 16.5h7"/>',
+    "robot": '<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5M3 12v3M21 12v3"/>',
+    "chart": '<path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/>',
+    "flask": '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/>',
+    "target": '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    "brain": '<path d="M9 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 4.5 3 3 0 0 0 3 3 2.5 2.5 0 0 0 3-1V5.5a2.5 2.5 0 0 0-3-1zM15 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 4.5 3 3 0 0 1-3 3 2.5 2.5 0 0 1-3-1"/>',
+    "books": '<path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.6-.9 3 15.5-3.6.9z"/>',
+    "cog": '<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
+}
+ICON_WORDS = [("shield", "cyber security owasp ransomware incident"), ("robot", "robot robotics physical"),
+              ("code", "sql git github code coding software test testing front full stack debugging codex vibe api programming"),
+              ("nodes", "agent agentic rag llm harness orchestration integration"), ("layout", "product architect architecture diagram ux"),
+              ("check", "readiness adoption audit qualification iso compliance"), ("chart", "finance accounting sales marketing retail ecommerce kpi"),
+              ("flask", "chemical process reactor thermodynamics distillation fluid heat mass"), ("target", "lean six sigma pmp project agile scrum"),
+              ("cog", "operations manufacturing supply inventory warehouse maintenance")]
+CAT_ICON = {"ai_agents": "brain", "ai_use_cases": "chart", "software_data": "code", "cybersecurity": "shield",
+            "process_chemeng": "flask", "quality_lean": "target", "project_agile": "target", "operations": "cog",
+            "business_finance": "chart", "decision_thinking": "brain"}
+
+
+def exam_icon(cid, name):
+    w = set(re.findall(r"[a-z0-9]+", name.lower()))
+    for key, words_ in ICON_WORDS:
+        if w & set(words_.split()):
+            return _SV.format(ICONS[key])
+    return _SV.format(ICONS[CAT_ICON.get(cid, "books")])
+
+
 def mini(cid, cat, exams, prefix, eyebrow, heading, lead):
+    """Exam cards (V5.108): icon, exam name, question count and a "Start exam" button; the last card opens the category hub."""
     slug, h1, label, _ = HUBS[cid]
-    items = "".join(f'<a href="{exam_url(e[1], prefix)}">{E(e[0])}<span aria-hidden="true">→</span></a>' for e in exams)
-    return (f'<section class="section"><div class="container stack"><p class="eyebrow">{E(eyebrow)}</p>'
-            f'<h2 class="h-md">{E(heading)}</h2><p class="muted">{lead}</p><div class="index">{items}'
-            f'<a href="{prefix}{slug}"><strong>All {len(cat["exams"])} {E(label)} practice exams</strong><span aria-hidden="true">→</span></a>'
+    items = "".join(
+        f'<a class="xc" href="{exam_url(e[1], prefix)}"><span class="xc-i">{exam_icon(cid, e[0])}</span>'
+        f'<b>{E(e[0])}</b><span class="xc-m">{qcount(e)} · free, with explanations</span><span class="xc-b">Start exam</span></a>'
+        for e in exams)
+    hub = (f'<a class="xc xc-all" href="{prefix}{slug}"><span class="xc-i">{_SV.format(ICONS["books"])}</span>'
+           f'<b>All {len(cat["exams"])} {E(label)} practice exams</b><span class="xc-m">The full exam library</span><span class="xc-b">Browse all</span></a>')
+    return (f'<section class="section xc-sec"><div class="container stack"><p class="eyebrow">{E(eyebrow)}</p>'
+            f'<h2 class="h-md">{E(heading)}</h2><p class="muted">{lead}</p><div class="xc-grid">{items}{hub}'
             f'</div></div></section>\n')
 
 
