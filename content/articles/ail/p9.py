@@ -59,11 +59,13 @@ T_LOCK = f.table(
     "Five kinds of lock-in, and how to limit each.", num_cols=[], cls="prose")
 
 T_COST = f.table(
-    ["Option", "Set-up", "Running cost", "Three-year cost (illustrative)", "Day-14 trial: lines read correctly"],
-    [["A. ERP vendor's document add-on (current)", "None", "$660 a month", "about $24,000", "88%"],
-     ["B. Specialist purchase-order capture service", "$3,000", "$720 a month", "about $29,000", "97%"],
-     ["C. Custom build by a local developer", "$30,000", "$500 a month (hosting and support)", "about $48,000", "Not testable before building"]],
-    f"{CASE}'s three options for order entry from emailed purchase orders. Figures are illustrative.", num_cols=[1, 2, 3, 4], cls="prose")
+    ["Option", "Set-up", "Monthly cost", "3-year cost", "Trial accuracy"],
+    [["A. ERP add-on (current)", "None", "$660", "~$24,000", "88%"],
+     ["B. PO capture service", "$3,000", "$720", "~$29,000", "97%"],
+     ["C. Custom build (local developer)", "$30,000", "$500", "~$48,000", "Not testable"]],
+    f"{CASE}'s three options for order entry from emailed purchase orders. Monthly cost is the licence, or hosting and support for "
+    "the custom build. Trial accuracy is the share of order lines read correctly in a two-week trial on 200 real purchase orders. "
+    "Figures are illustrative.", num_cols=[1, 2, 3, 4], cls="prose")
 
 CRIT = [("Fit to the workflow", "Does it do the job the way your process runs?", 3, False),
         ("Accuracy on your own documents", "Measured in a trial on your real work", 3, False),
@@ -77,10 +79,10 @@ CRIT = [("Fit to the workflow", "Does it do the job the way your process runs?",
 SCORE = """
 <section class="calc ail-vs" id="ail9-vs" aria-label="AI vendor scorecard">
 <p class="calc-t">Scorecard: compare up to three AI vendors</p>
-<p class="calc-i">Name the options, set how much each criterion matters to you (weight 0 to 3), then score each option from 1 (poor) to 5 (excellent). Criteria marked <b>must-have</b> knock an option out if it scores 2 or less, however well it does elsewhere. Nothing is saved or sent.</p>
+<p class="calc-i">Name the options in the boxes, set how much each criterion matters to you (weight 0 to 3), then score each option from 1 (poor) to 5 (excellent). Criteria marked <b>must-have</b> knock an option out if it scores 2 or less, however well it does elsewhere. Nothing is saved or sent.</p>
 <div class="presets"><span>Load example:</span><button type="button" data-vs="c" class="on">Coastline order entry</button><button type="button" data-vs="b">Start blank</button></div>
-<p class="ail-scroll-hint">Scroll the table sideways to see every column.</p>
-<div class="ail-mx-tbl ail-vs-tbl"><table><thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col"><input type="text" id="vs_n0" maxlength="30" aria-label="Name of option 1"></th><th scope="col"><input type="text" id="vs_n1" maxlength="30" aria-label="Name of option 2"></th><th scope="col"><input type="text" id="vs_n2" maxlength="30" aria-label="Name of option 3"></th></tr></thead><tbody>""" + "".join(
+<div class="vs-names">""" + "".join(f'<label>Option {o + 1}<input type="text" id="vs_n{o}" maxlength="30"></label>' for o in range(3)) + """</div>
+<div class="ail-mx-tbl ail-vs-tbl"><table><thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col" id="vs_h0">Option 1</th><th scope="col" id="vs_h1">Option 2</th><th scope="col" id="vs_h2">Option 3</th></tr></thead><tbody>""" + "".join(
     f'<tr><td class="vs-c"><b>{n}</b>{" <span class=\"vs-must\">must-have</span>" if must else ""}<span class="ail-sub">{q}</span></td>'
     f'<td><select data-w="{i}" aria-label="Weight for {n}">' + "".join(f'<option value="{v}">{v}</option>' for v in range(4)) + '</select></td>'
     + "".join(f'<td><select data-s="{i}" data-o="{o}" aria-label="Option {o + 1} score for {n}">' + "".join(f'<option value="{v}">{v}</option>' for v in range(1, 6)) + '</select></td>' for o in range(3))
@@ -174,7 +176,7 @@ function load(k){var p=P[k];for(var o=0;o<3;o++)document.getElementById('vs_n'+o
  box.querySelectorAll('[data-s]').forEach(function(e){e.value=p.s[+e.dataset.s][+e.dataset.o]});calc()}
 function calc(){var W=[],tot=0;box.querySelectorAll('[data-w]').forEach(function(e){W[+e.dataset.w]=+e.value;tot+=+e.value});
  var S=[[],[],[]];box.querySelectorAll('[data-s]').forEach(function(e){S[+e.dataset.o][+e.dataset.s]=+e.value});
- var out=[];for(var o=0;o<3;o++){var nm=document.getElementById('vs_n'+o).value.trim()||('Option '+(o+1)),sum=0,fails=[];
+ var out=[];for(var o=0;o<3;o++){var nm=document.getElementById('vs_n'+o).value.trim()||('Option '+(o+1)),sum=0,fails=[];document.getElementById('vs_h'+o).textContent=nm;
   for(var i=0;i<CR.length;i++){sum+=W[i]*S[o][i];if(CR[i][2]&&S[o][i]<=2)fails.push(CR[i][0].toLowerCase())}
   out.push({n:nm,p:tot?Math.round(sum/(tot*5)*100):0,f:fails})}
  document.getElementById('vs_bars').innerHTML=out.map(function(r){var c=r.f.length?'bad':r.p>=75?'good':r.p>=60?'mid':'bad';

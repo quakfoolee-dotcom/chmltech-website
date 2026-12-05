@@ -1,5 +1,10 @@
 # Changelog
 
+## V5.112 — 2026-12-04
+- **AI Leadership Part 9: both tables now fit inside the article.**
+  - Table 5 (Coastline's three order-entry options) has shorter headers and cells. The explanations moved into the caption: monthly cost covers the licence or hosting and support, and trial accuracy is the share of lines read correctly on 200 real purchase orders.
+  - The vendor scorecard has its option-name boxes above the table, and the column headers show the names. The table uses fixed column widths, so it fits at 1366, 1024, 768 and 390 px with no sideways scrolling. Phones get smaller cells, and headers break only at spaces or hyphens. Styles: V3 blocks in `assets/css/ail.css`.
+
 ## V5.111 — 2026-12-04
 - **AI Leadership series, Parts 9 to 11** (optional extras after the core eight), each with an interactive tool:
   - Part 9, choosing AI vendors and partners: ten questions for vendors, privacy accountability (PIPEDA, Quebec s. 17), contract terms, lock-in and exit, and a three-vendor scorecard with must-have criteria.

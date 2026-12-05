@@ -10,7 +10,7 @@ function load(k){var p=P[k];for(var o=0;o<3;o++)document.getElementById('vs_n'+o
  box.querySelectorAll('[data-s]').forEach(function(e){e.value=p.s[+e.dataset.s][+e.dataset.o]});calc()}
 function calc(){var W=[],tot=0;box.querySelectorAll('[data-w]').forEach(function(e){W[+e.dataset.w]=+e.value;tot+=+e.value});
  var S=[[],[],[]];box.querySelectorAll('[data-s]').forEach(function(e){S[+e.dataset.o][+e.dataset.s]=+e.value});
- var out=[];for(var o=0;o<3;o++){var nm=document.getElementById('vs_n'+o).value.trim()||('Option '+(o+1)),sum=0,fails=[];
+ var out=[];for(var o=0;o<3;o++){var nm=document.getElementById('vs_n'+o).value.trim()||('Option '+(o+1)),sum=0,fails=[];document.getElementById('vs_h'+o).textContent=nm;
   for(var i=0;i<CR.length;i++){sum+=W[i]*S[o][i];if(CR[i][2]&&S[o][i]<=2)fails.push(CR[i][0].toLowerCase())}
   out.push({n:nm,p:tot?Math.round(sum/(tot*5)*100):0,f:fails})}
  document.getElementById('vs_bars').innerHTML=out.map(function(r){var c=r.f.length?'bad':r.p>=75?'good':r.p>=60?'mid':'bad';
