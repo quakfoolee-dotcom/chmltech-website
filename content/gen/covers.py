@@ -118,7 +118,8 @@ def cover(slug, title, cats, label, journal_ref=None):
     """Write assets/media/covers/<slug>.jpg (1200x675) and thumbs/<slug>.jpg (640x360)."""
     F = lambda n, s: ImageFont.truetype(os.path.join(FONTS, n), s * K)
     im = Image.new("RGB", (1200 * K, 675 * K), NAVY); d = ImageDraw.Draw(im, "RGBA")
-    FAMILIES[family(cats)][0](d)
+    # Consulting case series (V5.118): network motif (connected systems), not the business bars or the gauge, so a case cover does not suggest measured results
+    FAMILIES["digital" if label.lower().startswith("consulting case") else family(cats)][0](d)
     d.rounded_rectangle([_p(80, 64), _p(152, 70)], radius=3 * K, fill=GREEN + (255,))
     x, eye = 80 * K, F("SpaceGrotesk-Medium.woff", 22)
     for ch in label.upper():

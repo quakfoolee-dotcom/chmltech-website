@@ -4,6 +4,7 @@ Applied by seo_pass.py to the page's <title> and og:title only; the heading on t
 JSON-LD headline keep the full title. Keep each under 60 characters.
 """
 POST_TITLES = {
+    "consulting-case-study-mapping-order-to-cash-at-a-made-to-order-apparel-maker": "Order-to-Cash Process Map: A Manufacturing Case Study",
     "innovation-in-small-businesses": "Innovation in a Small Business: Six Practices",
     "operational-efficiency-in-an-uncertain-economy": "Operational Efficiency in an Uncertain Economy",
     "10-best-erp-systems-for-small-and-medium-sized-enterprises": "10 ERP Systems for Small and Mid-Sized Businesses (2026)",
