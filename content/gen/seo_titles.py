@@ -118,4 +118,6 @@ POST_TITLES = {
     "sizing-the-feed-preheater-under-fouling-uncertainty-area-margin-cleaning-and-condensate-stall": "Sizing a Feed Preheater for Fouling",
     "can-an-ai-agent-do-process-engineering-calculations-a-benchmark-of-three-models-with-and-without-code": "Can an AI Agent Do Process Calculations?",
     "hybrid-digital-twins-for-heat-exchanger-fouling-physics-machine-learning-and-the-combination-tested-on-a-steam-preheater": "Hybrid Digital Twins for Exchanger Fouling",
+    "when-should-you-clean-a-heat-exchanger-fouling-margin-and-a-simple-digital-twin": "When Should You Clean a Heat Exchanger?",
+    "is-your-contingency-a-guess-setting-capital-contingency-with-monte-carlo": "Is Your Contingency a Guess? Monte Carlo",
 }

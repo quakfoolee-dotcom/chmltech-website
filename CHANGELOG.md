@@ -1,5 +1,16 @@
 # Changelog
 
+## V5.115 — 2026-12-04
+- **Two new Insights posts (Process Engineering), companions to the Vol. 106 journal papers:**
+  - **"When Should You Clean a Heat Exchanger? Fouling, Margin and a Simple Digital Twin"** (`content/articles/when-should-you-clean-a-heat-exchanger-fouling-margin-and-a-simple-digital-twin.json`): what fouling costs, the margin trap (TEMA area 2.1 cleanings a year and C$298k/yr; TEMA + 20% C$77k; 8 m² nearly stops cleaning but the clean shell stalls at low load), four ways to monitor fouling (hybrid within 20% in 14 of 20 runs after a month), forecasting, a seven-step checklist and the downloads. Two tables. Built on Issues 21 and 23.
+  - **"Is Your Contingency a Guess? Setting Capital Contingency With Monte Carlo"** (`content/articles/is-your-contingency-a-guess-setting-capital-contingency-with-monte-carlo.json`): what contingency is for, why a flat 10% is overrun 54% of the time, P50 C$110.7M / P80 C$116.4M, the correlation mistake (P80 contingency 8% too low), contingency by estimate class (38%, 27%, 16%, 21% first-of-a-kind), an eight-step method with the AACE 118R-21 scope caution. One table. Built on Issue 20.
+  - Covers, Insights cards, sitemap, `llms.txt`, short search titles (`seo_titles.py`), and "Start here" reading-list entries (equipment list after heat exchanger sizing; plant-project list after CAPEX/OPEX estimation).
+- **Journal follow-ups, Vol. 106 Issues 19, 20, 22 and 23.**
+  - **Issue 23 (hybrid digital twins): new Excel template download**, `assets/journal/code/chmltech-hybrid-twin-template.xlsx` (builder `content/journal/proc/models/twin/build_twin_xlsx.py`). Paste clean records and the current run's records: it learns the Reynolds-number correction to the Gnielinski coefficient, estimates hybrid and physics-only fouling for every record, fits Kern–Seaton over 80 values of τ, and forecasts the hours to the design-case limit, with a linear-growth warning and an optional calendar date. On the paper's appendix plant it learns 0.863 and forecasts 1,618 h against a true 1,650 h (checked against a NumPy recomputation). The limits paragraph mentions it.
+  - **Issue 22 (AI agent calculation benchmark):** the Introduction cites the companion study, Issue 16 ("Can an LLM Assess a Factory?"); 24 references.
+  - **Issue 20 (cost contingency):** Section 2 states that the burn rate applies only to delay from the listed risk events (schedule growth within normal productivity is already in the indirect and EPCM ranges). No numbers changed.
+  - **Issue 19 (critical spares):** the public Excel template no longer carries the internal Changelog sheet.
+  - PDFs for Issues 20, 22 and 23 reprinted; changes recorded in each paper's `corrections` list; publication dates unchanged. `content/journal/proc/build.py` accepts an optional `REVISED` per paper.
 ## V5.113 — 2026-12-04
 - **Fix: raw citation code on AI Leadership Parts 9 and 10.** In callouts, three citations showed as text, for example `{cite("gartner_ag")}`, instead of numbered source links. They now show as [2] and [8] links. Part 9's source list now includes the Gartner source it had been missing.
 - Guard: `content/articles/ail_articles.py` now stops the build if any page still contains unrendered `{cite(...)}`, `{plink(...)}` or `{CASE}` text. A check of every page on the site found no other cases.

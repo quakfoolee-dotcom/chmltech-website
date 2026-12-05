@@ -59,6 +59,7 @@ REFS = {
 
 CODE = {"appendix": open(__file__.replace("paper_v106_i20.py", "models/contingency/contingency_appendix.py"), encoding="utf-8").read().rstrip()}
 
+CORRECTIONS = ['Dec 4, 2026: added a sentence to Section 2 stating that the burn rate applies only to delay from the listed risk events, so schedule growth within normal productivity (already in the indirect and EPCM ranges) is not counted twice. No numbers changed.']
 DOWNLOADS = [  # served from assets/journal/code/
     dict(file='contingency_appendix.py', label='Appendix script', note='P50, P80 and P90, chance of overrunning a flat 10% or 15%, escalation reserve (Python 3, NumPy, SciPy)'),
     dict(file='chmltech-cost-contingency-model.zip', label='Full model', note='Correlated cost accounts, risk register, escalation reserve, drivers, correlation, range-width and estimate-class cases, results, README'),
@@ -98,7 +99,7 @@ The ranges are skewed upward, as experience says they should be. Quantities of p
 
 For the escalation reserve, the escalation rate varies from 2% to 6% a year around the 3% most likely, which is also what the base assumes, applied over 1.5 years to the direct and contractor accounts; 40% of the major equipment is bought in US dollars, with an exchange rate range of ±12%.
 
-The second kind of uncertainty is the risk event: something that may or may not happen and is not in the base at all. Table 2 lists the risk register. Each event has a probability, a cost if it happens and, for some, a delay. A delay costs C$0.2 million a week in time-dependent costs: construction indirects, construction management and the owner's team. Each event is defined to lie outside what the ranges cover, so the two do not count the same cost twice: the labour shortage is a shortage severe enough to need premium crews or a camp, beyond the productivity range of the labour accounts; the HAZOP or code change adds equipment, beyond the quantity growth in the piping and electrical ranges; and the vendor failure forces a new purchase order, beyond the price range of the equipment account.
+The second kind of uncertainty is the risk event: something that may or may not happen and is not in the base at all. Table 2 lists the risk register. Each event has a probability, a cost if it happens and, for some, a delay. A delay costs C$0.2 million a week in time-dependent costs: construction indirects, construction management and the owner's team. Each event is defined to lie outside what the ranges cover, so the two do not count the same cost twice: the labour shortage is a shortage severe enough to need premium crews or a camp, beyond the productivity range of the labour accounts; the HAZOP or code change adds equipment, beyond the quantity growth in the piping and electrical ranges; and the vendor failure forces a new purchase order, beyond the price range of the equipment account. The burn rate applies only to delay from the listed events; schedule growth within normal productivity is already in the construction indirect and EPCM ranges.
 
 TABLE Risk register.
 | Risk event | Probability | Cost if it happens (C$M: low, most likely, high) | Delay if it happens (weeks: low, most likely, high) |
