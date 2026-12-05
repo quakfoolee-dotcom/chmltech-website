@@ -825,7 +825,7 @@
       return x.name + ' (for: ' + x.why.join('; ') + ')\n' + x.tools.map(function (t) { return '- ' + t.n + (t.fit ? ', ' + t.fit + '% fit' : '') + ', ' + aiPrice(t.pr).t + (safeUrl(t.u) ? ': ' + t.u : ''); }).join('\n');
     }).join('\n\n') + '\nSet rules on what company data staff may put into AI tools.']);
     L.push(['11. Funding', 'Government programs can cover part of a digital project. Use the free Funding Match at ' + SITE + 'funding#match to see which programs fit your business and project, and ask us before you sign.']);
-    L.push(['12. Next step', 'Book a free 30-minute review of this roadmap: ' + SITE + 'book\nTake the assessment again: ' + SITE + 'digital-assessment\nScores are our analyst rating from vendor information (November 2026); confirm them in a demo. Prices in US dollars unless marked.']);
+    L.push(['12. Next step', 'Book a free 30-minute review of this roadmap: ' + SITE + 'book\nTake the assessment again: ' + SITE + 'digital-assessment\nLeading the AI work: the free AI Leadership series, ' + SITE + 'post/ai-is-a-leadership-decision-not-an-it-project, and scorecard, ' + SITE + 'ai-leadership-scorecard\nScores are our analyst rating from vendor information (November 2026); confirm them in a demo. Prices in US dollars unless marked.']);
     return L;
   }
   vdInit(); aiInit();
