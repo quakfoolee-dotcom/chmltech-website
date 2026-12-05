@@ -14,7 +14,7 @@ O, T, A, T5, FA, LC = RES["overall"], {t["id"]: t for t in RES["tasks"]}, RES["a
 
 PUBLISHED = "2026-12-05"
 SLUG = "can-an-ai-agent-set-up-and-run-a-cfd-case-fifteen-attempts-at-five-problems-in-openfoam"
-DIVISION = "Division of Clean Energy Technology Innovation"
+DIVISION = "Division of Artificial Intelligence and Machine Learning"
 LIVE = {"fig2-answer-errors": "acf28"}
 
 
