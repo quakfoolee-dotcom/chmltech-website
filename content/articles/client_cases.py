@@ -1,4 +1,4 @@
-"""Consulting case series for Insights, December 2026 (V5.118).
+"""Consulting case series for Insights, December 2026 (V5.118; case 2 in V5.121).
 
 Composite case studies drawn from Quak Foo Lee's consulting work. Each case combines patterns seen across several
 engagements in one kind of business; the company, its figures and some details are changed, so no client can be
@@ -7,6 +7,7 @@ Chmltech's own five-step method (map, diagnose, choose, design, roadmap), with b
 The "after" map is always labelled as an illustration of the target, never as a measured result.
 
 1  Made-to-order apparel maker: every order typed twice   (Process Improvement, Digital Technology)
+2  Branded merchandise distributor: connect or consolidate  (Process Improvement, Digital Technology)
 
 To add a case, write its function, add it to ARTICLES and TITLES, then run:
     python3 content/articles/client_cases.py
@@ -62,7 +63,7 @@ def swimlane(lanes, steps, waits, label, standalone=False, title=None):
     for i, nm in enumerate(lanes):
         x = G + i * LW
         s += f'<rect x="{x}" y="{TOP}" width="{LW}" height="{H - TOP - 34}" fill="{"#F7F9FB" if i % 2 == 0 else "#fff"}" stroke="{LINE}"/>'
-        auto = nm[0].startswith("Integration")
+        auto = nm[0].startswith(("Integration", "Business"))
         s += f'<rect x="{x}" y="{TOP}" width="{LW}" height="{HH}" fill="{AUTOF if auto else PALE}" stroke="{AUTOS if auto else "#9AB0C8"}"/>'
         for j, ln in enumerate(nm):
             s += txt(x + LW / 2, TOP + HH / 2 + 4.5 + (j - (len(nm) - 1) / 2) * 15, ln, "middle", NAVY, 12.5, True)
@@ -204,22 +205,23 @@ PHASES = [("Phase 1 · Pilot", 1, 3, BLUE, "One channel"),
           ("Phase 3 · Improve", 9, 12, ORANGE, "Reporting, refinements")]
 
 
-def fig_roadmap():
+def fig_roadmap(phases=None, months=None, alt=None):
+    phases = phases or PHASES; months = months or MONTHS
     W, L, R, ROW = 760, 170, 12, 46
-    H = 18 + ROW * len(PHASES) + 40
-    px = lambda m: L + (W - L - R) * (m - 1) / MONTHS
+    H = 18 + ROW * len(phases) + 40
+    px = lambda m: L + (W - L - R) * (m - 1) / months
     s = ""
-    for m in range(1, MONTHS + 2):
-        s += f'<line x1="{px(m):.1f}" y1="8" x2="{px(m):.1f}" y2="{14 + ROW * len(PHASES)}" stroke="{LINE}"/>'
-        if m <= MONTHS:
-            s += txt((px(m) + px(m + 1)) / 2, 32 + ROW * len(PHASES), f"M{m}", "middle", MUTED, 11)
-    for i, (n, a, b, col, what) in enumerate(PHASES):
+    for m in range(1, months + 2):
+        s += f'<line x1="{px(m):.1f}" y1="8" x2="{px(m):.1f}" y2="{14 + ROW * len(phases)}" stroke="{LINE}"/>'
+        if m <= months:
+            s += txt((px(m) + px(m + 1)) / 2, 32 + ROW * len(phases), f"M{m}", "middle", MUTED, 11)
+    for i, (n, a, b, col, what) in enumerate(phases):
         y = 14 + i * ROW
         s += txt(L - 10, y + 20, n, "end", NAVY, 12.5, True)
         s += f'<rect x="{px(a):.1f}" y="{y + 4}" width="{px(b + 1) - px(a):.1f}" height="26" rx="5" fill="{col}"/>'
         s += txt(px(a) + 9, y + 21, what, "start", "#fff", 11.5, True)
-    return svg("Roadmap over 12 months: Phase 1 pilot on one channel in months 1 to 3, Phase 2 extend to all channels, stock and "
-               "accounting in months 4 to 8, Phase 3 improve reporting in months 9 to 12.", W, H, s, 600)
+    return svg(alt or ("Roadmap over 12 months: Phase 1 pilot on one channel in months 1 to 3, Phase 2 extend to all channels, stock and "
+               "accounting in months 4 to 8, Phase 3 improve reporting in months 9 to 12."), W, H, s, 600)
 
 
 def table(head, rows, cap=None, cls=""):
@@ -370,17 +372,337 @@ def apparel():
     }
 
 
-ARTICLES = [apparel]
+S_MERCH = "consulting-case-study-fixing-quote-to-order-at-a-branded-merchandise-distributor"
+TITLES[S_MERCH] = "Consulting Case Study: Fixing Quote-to-Order at a Branded Merchandise Distributor"
+
+M_LANES_BEFORE = [["Customer"], ["Sales"], ["Suppliers"], ["Operations"], ["Accounting"]]
+M_STEPS_BEFORE = [
+    (0, ["Sends an enquiry", "web form or phone"], "cust", ""),
+    (1, ["Discovery call", "notes in the CRM"], "man", ""),
+    (1, ["Emails suppliers", "for prices"], "pain", 1),
+    (2, ["Reply with prices", "in 1 to 3 days"], "man", ""),
+    (1, ["Spreadsheet price", "quote typed by hand"], "pain", 2),
+    (0, ["Signs the quote", "e-signature"], "cust", ""),
+    (1, ["Retypes the order", "into project board"], "pain", 3),
+    (3, ["Types purchase", "orders to suppliers"], "pain", 4),
+    (2, ["Make and ship", "to the customer"], "man", ""),
+    (3, ["Status updates", "by email"], "pain", 5),
+    (4, ["Keys the invoice", "into accounting"], "pain", 6),
+    (0, ["Pays by card", "or bank transfer"], "cust", ""),
+    (4, ["Matches payments", "from 2 sources"], "pain", 7),
+]
+M_WAITS_BEFORE = {4, 10}
+
+M_LANES_AFTER = [["Customer"], ["Sales"], ["Business", "suite"], ["Suppliers"], ["Operations"], ["Accounting"]]
+M_STEPS_AFTER = [
+    (0, ["Asks for a quote", "online form"], "cust", ""),
+    (2, ["Creates the lead", "and opportunity"], "auto", ""),
+    (1, ["Discovery call", "price book items"], "man", ""),
+    (2, ["Price requests", "to suppliers"], "auto", ""),
+    (3, ["Reply in the", "supplier form"], "man", ""),
+    (2, ["Builds the quote", "with margin rules"], "auto", ""),
+    (0, ["Accepts quote", "e-signs online"], "cust", ""),
+    (2, ["Order, project,", "deposit invoice"], "auto", ""),
+    (4, ["Confirms POs", "created from order"], "man", ""),
+    (3, ["Make and ship", "to the customer"], "man", ""),
+    (2, ["Portal status,", "final invoice"], "auto", ""),
+    (0, ["Pays balance", "by one link"], "cust", ""),
+    (2, ["Posts payment", "to accounting"], "auto", ""),
+    (5, ["Reviews postings", "exceptions only"], "man", ""),
+]
+M_WAITS_AFTER = {5, 10}
+
+M_MONTHS = 10
+M_PHASES = [("Phase 1 · Quote", 1, 3, BLUE, "CRM, price book, quotes"),
+            ("Phase 2 · Order", 4, 7, GREEND, "Orders, POs, customer portal"),
+            ("Phase 3 · Cash", 8, 10, ORANGE, "Payments, retire old tools")]
+
+
+def fig_m_before(standalone=False):
+    return swimlane(M_LANES_BEFORE, M_STEPS_BEFORE, M_WAITS_BEFORE,
+                    "Swim lane map of the quote-to-order process before the project, with five lanes: customer, sales, suppliers, operations "
+                    "and accounting. Thirteen steps. Seven are manual steps with a pain point: sales emails suppliers for prices, builds the "
+                    "quote in a spreadsheet and types it by hand, retypes the signed order into a project board, operations types purchase "
+                    "orders and sends status updates by email, accounting keys the invoice and matches payments from two sources.",
+                    standalone, "Before: quote-to-order as mapped with the team" if standalone else None)
+
+
+def fig_m_after(standalone=False):
+    return swimlane(M_LANES_AFTER, M_STEPS_AFTER, M_WAITS_AFTER,
+                    "Illustrative swim lane map of the target quote-to-order process, with six lanes: customer, sales, business suite, "
+                    "suppliers, operations and accounting. Fourteen steps. The customer asks for a quote online; the business suite creates "
+                    "the lead, sends price requests to suppliers, builds the quote, converts the accepted quote into an order, project and "
+                    "deposit invoice, shows status in a customer portal, issues the final invoice and posts the payment. Staff run the "
+                    "discovery call, confirm purchase orders and review accounting postings.",
+                    standalone, "After (illustrative): one suite from quote to payment" if standalone else None)
+
+
+TOOLS_BEFORE = ["Website form", "CRM", "Supplier email", "Pricing sheet", "Word processor", "E-signature",
+                "Project board", "File sharing", "Team chat", "Accounting", "Card processor", "Bank portal"]
+TYPED = {"CRM", "Word processor", "E-signature", "Project board", "Accounting", "Card processor"}   # where the customer's details are typed
+
+
+def fig_toolmap():
+    """Before: one order snakes through twelve tools (3 x 4 grid, every hop face to face, no corners).
+    After: one suite and four tools it syncs with (bus with branches into each box's left face)."""
+    W, BW, BH, CG, RG, X0, Y0 = 760, 112, 36, 26, 30, 4, 40
+    rows = [TOOLS_BEFORE[i:i + 3] for i in range(0, 12, 3)]
+    s = txt(X0, 20, "Before: up to 12 tools touch one order", "start", NAVY, 14, True)
+    pos = {}
+    for r, row in enumerate(rows):
+        cols = range(3) if r % 2 == 0 else range(2, -1, -1)              # snake: left to right, then right to left
+        for name, c in zip(row, cols):
+            x, y = X0 + c * (BW + CG), Y0 + r * (BH + RG)
+            pos[name] = (x, y)
+            typed = name in TYPED
+            s += (f'<rect x="{x}" y="{y}" width="{BW}" height="{BH}" rx="7" fill="{PAINF if typed else MANF}" '
+                  f'stroke="{PAINS if typed else MANS}" stroke-width="1.3"/>')
+            s += txt(x + BW / 2, y + BH / 2 + 4.3, name, "middle", NAVY, 11.5, True)
+    for a, b in zip(TOOLS_BEFORE, TOOLS_BEFORE[1:]):
+        (xa, ya), (xb, yb) = pos[a], pos[b]
+        st = f'fill="none" stroke="{NAVY}" stroke-width="1.6"'
+        if ya == yb and xb > xa:
+            s += f'<path d="M{xa + BW},{ya + BH / 2} H{xb - AH}" {st}/>' + head_right(xb, yb + BH / 2)
+        elif ya == yb:
+            s += f'<path d="M{xa},{ya + BH / 2} H{xb + BW + AH}" {st}/>' + f'<polygon points="{xb + BW + AH},{yb + BH / 2 - 5} {xb + BW + AH},{yb + BH / 2 + 5} {xb + BW},{yb + BH / 2}" fill="{NAVY}"/>'
+        else:
+            s += f'<path d="M{xa + BW / 2},{ya + BH} V{yb - AH}" {st}/>' + head_down(xb + BW / 2, yb)
+    GW = X0 + 3 * BW + 2 * CG
+    H = Y0 + 4 * BH + 3 * RG + 40
+    s += f'<line x1="{GW + 22}" y1="8" x2="{GW + 22}" y2="{H - 34}" stroke="{LINE}" stroke-dasharray="4 4"/>'
+    AX = GW + 44
+    s += txt(AX, 20, "After: one suite, 5 tools in all", "start", NAVY, 14, True)
+    SX, SY, SW, SH = AX, Y0, 150, 4 * BH + 3 * RG
+    s += f'<rect x="{SX}" y="{SY}" width="{SW}" height="{SH}" rx="10" fill="{AUTOF}" stroke="{AUTOS}" stroke-width="1.5"/>'
+    s += txt(SX + SW / 2, SY + 26, "Business suite", "middle", NAVY, 13, True)
+    for j, t in enumerate(["CRM and quotes", "Price book", "E-signature", "Orders and projects", "Files", "Team chat", "Customer portal", "Invoices"]):
+        s += txt(SX + SW / 2, SY + 50 + j * 18, t, "middle", NAVY, 11.5)
+    KX, KW = SX + SW + 40, W - (SX + SW + 40) - 4
+    kept = ["Email", "Accounting", "Payment link", "Bank portal"]
+    ys = [Y0 + i * (BH + RG) + BH / 2 for i in range(4)]
+    BUS = SX + SW + 18
+    s += f'<path d="M{SX + SW},{SY + SH / 2} H{BUS}" fill="none" stroke="{NAVY}" stroke-width="1.6"/>'
+    s += f'<path d="M{BUS},{ys[0]} V{ys[-1]}" fill="none" stroke="{NAVY}" stroke-width="1.6"/>'
+    for name, y in zip(kept, ys):
+        s += f'<path d="M{BUS},{y} H{KX - AH}" fill="none" stroke="{NAVY}" stroke-width="1.6"/>' + head_right(KX, y)
+        s += f'<rect x="{KX}" y="{y - BH / 2}" width="{KW}" height="{BH}" rx="7" fill="{MANF}" stroke="{MANS}" stroke-width="1.3"/>'
+        s += txt(KX + KW / 2, y + 4.3, name, "middle", NAVY, 11.5, True)
+    ly = H - 12
+    s += f'<rect x="{X0}" y="{ly - 11}" width="14" height="14" rx="3" fill="{PAINF}" stroke="{PAINS}" stroke-width="1.3"/>' + txt(X0 + 20, ly, "Customer's details typed here (6 tools)", "start", MUTED, 11.5)
+    s += f'<rect x="{X0 + 290}" y="{ly - 11}" width="14" height="14" rx="3" fill="{AUTOF}" stroke="{AUTOS}" stroke-width="1.3"/>' + txt(X0 + 310, ly, "Typed once, shared by every function", "start", MUTED, 11.5)
+    return svg("Tool map. Before: one custom order touches up to twelve tools: website form, CRM, supplier email, pricing sheet, "
+               "word processor, e-signature, project board, file sharing, team chat, accounting, card processor and bank portal. "
+               "The customer's details are typed into six of them. After: one business suite holds CRM and quotes, the price book, "
+               "e-signature, orders and projects, files, team chat, the customer portal and invoices, and syncs with four remaining tools: email, "
+               "accounting, a payment link and the bank portal. Five tools in all.", W, H, s, 620)
+
+
+def tabbed(fid, n, caption, panes):
+    """One figure with tabs (CSS only, no script): panes = [(key, label, svg)]. The first pane shows by default."""
+    radios = "".join(f'<input type="radio" name="{fid}" id="{fid}-{k}"{" checked" if i == 0 else ""}>' for i, (k, _, _) in enumerate(panes))
+    labels = "".join(f'<label for="{fid}-{k}">{lab}</label>' for k, lab, _ in panes)
+    bodies = "".join(f'<div class="cc-pane cc-pane-{i}"><div style="overflow-x:auto">{svgs}</div></div>' for i, (_, _, svgs) in enumerate(panes))
+    return f'<figure class="cc-tabs">{radios}<div class="cc-tablist" role="radiogroup" aria-label="Process map view">{labels}</div>{bodies}\n<figcaption>Figure {n}. {caption}</figcaption>\n</figure>'
+
+
+CALC2 = """<div class="wc"><section class="calc" aria-label="Calculator: what does retyping cost you?"><p class="calc-t">Calculator: what does retyping cost you?</p>
+<p class="calc-i">Enter your own numbers (dollar amounts in Canadian dollars). The calculator shows the time and errors that come from typing the same order details into several tools, and what changes if they are typed once.</p>
+<div class="calc-grid"><div class="calc-in">
+<div class="sl"><label for="c2o">Orders a month</label><input type="range" id="c2o" min="20" max="1000" step="10" value="150" data-u=""><output id="c2o_o"></output></div>
+<div class="sl"><label for="c2t">Times each order's details are typed</label><input type="range" id="c2t" min="1" max="12" step="1" value="8" data-u=" times"><output id="c2t_o"></output></div>
+<div class="sl"><label for="c2m">Minutes each time</label><input type="range" id="c2m" min="1" max="10" step="0.5" value="4" data-u=" min"><output id="c2m_o"></output></div>
+<div class="sl"><label for="c2r">Staff cost per hour, with benefits</label><input type="range" id="c2r" min="20" max="90" step="1" value="40" data-p="$" data-u=" an hour"><output id="c2r_o"></output></div>
+<div class="sl"><label for="c2e">Entries with a mistake</label><input type="range" id="c2e" min="0.1" max="2" step="0.1" value="0.5" data-u="%"><output id="c2e_o"></output></div>
+<div class="sl"><label for="c2c">Cost to fix one mistake (reprint, reship, credit)</label><input type="range" id="c2c" min="20" max="600" step="10" value="150" data-p="$"><output id="c2c_o"></output></div>
+</div><div class="calc-out" aria-live="polite">
+<div class="kpi"><span class="kl">Hours a month spent retyping</span><span class="kv" id="c2_h">–</span></div>
+<div class="kpi"><span class="kl">Cost of that time a year</span><span class="kv" id="c2_tc">–</span></div>
+<div class="kpi"><span class="kl">Mistakes a year, and their cost</span><span class="kv" id="c2_er">–</span></div>
+<div class="kpi good"><span class="kl">Saved a year if details are typed once</span><span class="kv" id="c2_sv">–</span><span class="ks">time and mistakes, before software costs</span></div>
+</div></div></section></div>
+<script src="../assets/js/cc2.js" defer></script>"""
+
+CC2_JS = """/* Consulting case series, case 2: retyping cost calculator (source: content/articles/client_cases.py, written by it). */
+(function(){
+const ids=['c2o','c2t','c2m','c2r','c2e','c2c'];
+const g=id=>+document.getElementById(id).value;
+const money=v=>'$'+Math.round(v).toLocaleString('en-CA');
+function out(el){const o=document.getElementById(el.id+'_o');let u=el.dataset.u||'';if(u===' times'&&+el.value===1)u=' time';o.textContent=(el.dataset.p||'')+(+el.value).toLocaleString('en-CA')+u;}
+function update(){
+ const o=g('c2o'),t=g('c2t'),m=g('c2m'),r=g('c2r'),e=g('c2e')/100,c=g('c2c');
+ const hrs=o*t*m/60, tc=hrs*12*r, err=o*12*t*e, ec=err*c;
+ const hrs1=o*1*m/60, tc1=hrs1*12*r, err1=o*12*1*e, ec1=err1*c;
+ document.getElementById('c2_h').textContent=(hrs<10?hrs.toFixed(1):Math.round(hrs).toLocaleString('en-CA'))+' h';
+ document.getElementById('c2_tc').textContent=money(tc);
+ document.getElementById('c2_er').textContent=Math.round(err).toLocaleString('en-CA')+' · '+money(ec);
+ document.getElementById('c2_sv').textContent=money(Math.max(0,(tc+ec)-(tc1+ec1)));
+}
+document.addEventListener('DOMContentLoaded',function(){
+ ids.forEach(function(id){const el=document.getElementById(id);if(!el)return;out(el);el.addEventListener('input',function(){out(el);update();});});
+ if(document.getElementById('c2o'))update();
+});
+})();
+"""
+
+
+def calc2_defaults():
+    o, t, m, r, e, c = 150, 8, 4, 40, 0.005, 150
+    hrs = o * t * m / 60; tc = hrs * 12 * r; err = o * 12 * t * e; ec = err * c
+    hrs1 = o * m / 60; tc1 = hrs1 * 12 * r; err1 = o * 12 * e; ec1 = err1 * c
+    return dict(hrs=hrs, tc=tc, err=err, ec=ec, save=(tc + ec) - (tc1 + ec1))
+
+
+def merch():
+    n_admin_before = sum(1 for ln, _, k, _ in M_STEPS_BEFORE if k in ("man", "pain") and ln in (1, 3, 4))
+    n_admin_after = sum(1 for ln, _, k, _ in M_STEPS_AFTER if k == "man" and ln in (1, 4, 5))
+    n_auto_after = count(M_STEPS_AFTER, {"auto"})
+    n_pain = count(M_STEPS_BEFORE, {"pain"})
+    d = calc2_defaults()
+    glance = (
+        '<div class="cc-glance"><div><span>Company</span>Branded merchandise distributor; products made by partner factories (composite case)</div>'
+        '<div><span>Size</span>About $3 million in sales and 15 people; goal of $4 million in three years</div>'
+        '<div><span>The question</span>Up to twelve tools, one customer typed six times: connect them, or replace them?</div>'
+        '<div><span>The answer</span>Consolidate onto one business suite, to be chosen by a two-week trial on real quotes</div></div>')
+    pains = table(["#", "Pain point on the map", "What it costs"], [
+        ["1", "Sales emails each supplier for prices on every custom item", "One to three days of waiting before a quote can be written"],
+        ["2", "Prices go into a spreadsheet; the quote is typed by hand", "Slow quotes, inconsistent margins, version mistakes"],
+        ["3", "The signed quote is retyped into a project board", "Double entry; orders start late"],
+        ["4", "Purchase orders to suppliers are typed from the board", "Third copy of the same data; wrong sizes or colours ordered"],
+        ["5", "Customers get status updates only by email, when they ask", "Calls and emails that interrupt the team"],
+        ["6", "The invoice is keyed again into accounting", "Fourth copy; invoices go out late"],
+        ["7", "Payments arrive two ways and are matched to invoices by hand", "Hours lost at month end; unclear who still owes"],
+    ], "Table 1. Where the time goes: the seven pain points on the before map (numbers match the red markers in Figure 2)")
+    trail = table(["Piece of data", "Typed into", "Times", "After"], [
+        ["Customer name, address and contact", "CRM, quote document, e-signature, project board, accounting, card processor", "6", "1"],
+        ["Products, quantities and decoration details", "Supplier emails, pricing sheet, quote document, project board, purchase orders", "5", "1"],
+        ["Price and margin", "Pricing sheet, quote document, accounting", "3", "1"],
+        ["Order status", "Project board, emails to customers, emails to suppliers", "3 places", "1 (portal)"],
+    ], "Table 2. The data trail of one custom order", "cc-ready")
+    opts = table(["", "Make (connect)", "Zoho One (consolidate)", "Odoo (consolidate)"], [
+        ["Website", link("https://www.make.com/en/pricing", "make.com"), link("https://www.zoho.com/one/pricing.html", "zoho.com/one"), link("https://www.odoo.com/pricing", "odoo.com")],
+        ["List price, checked December 2026",
+         "Free: 1,000 credits a month. Core US$12 a month billed yearly (US$16 monthly) for 10,000 credits",
+         "All Employee US$37 per employee a month in year one, billed yearly (higher from year two; US$45 monthly), every employee licensed; Flexible User US$90 per user a month billed yearly (US$105 monthly)",
+         "One app free. Standard US$24.90 per user a month in year one, billed yearly, then US$31.10; Custom US$49, then US$61. Success Packs from about US$580 for 4 hours"],
+        ["Software cost a year for this company (15 staff, 8 office users)", "About US$150, but all twelve current subscriptions stay",
+         "About US$6,700 in year one (All Employee, 15 people); check the renewal rate", "About US$4,700 in year one, then US$5,900 (Custom, 8 users: keeping the current accounting connected needs the external API), plus implementation. Standard is about US$2,400, then US$3,000, if accounting moves into Odoo"],
+        ["Tools it replaces", "None", "Web form, CRM, quoting, e-signature, project board, file sharing, team chat, invoicing; adds a customer portal", "Most of the same, with a portal; accounting optional"],
+        ["Set-up effort", "Weeks; a flow for each pair of tools", "Two to four months, best with a partner", "Three to four months, usually with a partner"],
+        ["If it stops working", "One flow fails; the rest carry on", "Most of the front office stops; go live in stages", "Same as Zoho One"],
+        ["Cost of leaving later", "Low", "High", "High"],
+        ["Verdict", "Not this time: it connects the sprawl instead of reducing it", "<strong>Finalist</strong>", "<strong>Finalist</strong>"],
+    ], "Table 4. The shortlist, priced for this company", "cc-opts")
+    rules = table(["Signal", "Points to connecting", "Points to consolidating"], [
+        ["Number of tools touching an order", "Three to five", "Eight or more"],
+        ["How the team feels about them", "They like them and use them well", "They put up with them"],
+        ["Is there one customer record?", "Yes, in one tool the others can read", "No; every tool holds its own copy"],
+        ["Overlap between tools", "Little; each does one job", "Several do the same job (files, tasks, invoices)"],
+        ["Where the pain is", "Hand-offs between a few systems", "The number of systems itself"],
+        ["People leaving", "A few logins to remove", "A dozen logins per person, often missed"],
+        ["Budget and appetite for change", "Small budget; results needed within weeks", "Ready for a three- to six-month project"],
+    ], "Table 3. Connect or consolidate: the decision rules", "cc-rules")
+    compare = table(["Measure (from the two maps)", "Before", "After (illustrative)"], [
+        ["Times a new customer's details are typed", "6", "1"],
+        ["Admin steps done by sales, operations and accounting", str(n_admin_before), str(n_admin_after)],
+        ["Steps done by the business suite", "0", str(n_auto_after)],
+        ["Tools that touch an order", "12", "5"],
+        ["Where the customer checks status", "Email, on request", "Customer portal"],
+        ["Payment routes to reconcile", "2", "1"],
+    ], "Table 5. What changes on the map: counts from the two maps in Figure 2 (the after map is illustrative)", "cc-ba")
+    budget = table(["Phase", "One-time (estimate)", "Recurring a year"], [
+        ["Phase 1 · Quote (months 1–3)", "Suite set-up for CRM, price book and quoting; data clean-up; training $14,000–28,000", "Suite licences US$3,000–7,000 in year one, depending on the finalist and plan"],
+        ["Phase 2 · Order (months 4–7)", "Quote-to-order flow, supplier purchase orders, customer portal $15,000–30,000", "Included above"],
+        ["Phase 3 · Cash (months 8–10)", "Payment link, accounting link, retire old tools $6,000–12,000", "Less the subscriptions retired"],
+        ["Alongside", "Single sign-on, multi-factor sign-in, password manager, backups $3,000–6,000", "—"],
+    ], "Table 7. What it costs, phase by phase (Canadian dollars unless marked)")
+    measures = table(["Number", "What it tells you", "Where to get it today"], [
+        ["Supplier price-reply time", "How long quotes wait on factories", "Dates on supplier emails"],
+        ["Quote turnaround and win rate", "Whether faster quotes win more work", "CRM and sent quotes"],
+        ["Quote revisions per order", "How often prices or details are retyped and corrected", "Quote document versions"],
+        ["Purchase orders corrected after issue", "Mistakes that reach the factory", "Supplier emails"],
+    ], "Table 6. Four numbers to start tracking this month")
+    lanes = tabbed("cc2map", 2, "The quote-to-order process before, as mapped with the team, and after, as an illustration of the target on one business suite. "
+                   "Switch between the two maps with the tabs. Red markers are the pain points in Table 1; green steps would run in the suite.",
+                   [("before", f"Before · {len(M_STEPS_BEFORE)} steps, {n_pain} pain points", fig_m_before()),
+                    ("after", f"After (illustrative) · {n_auto_after} steps automated", fig_m_after())])
+
+    body = f"""{CSS}<link rel="stylesheet" href="../assets/css/wc.css"><p class="oee-note"><em>This is a composite case from Chmltech's Consulting case series. It combines patterns I see again and again in small distributors that sell custom products made by partner factories. The company, its figures and its details are invented or changed, so it describes no single client and publishes no client's data. The process patterns, the pain points and the method are real. The "after" map illustrates a target process; nothing here is a measured result.</em></p>
+<h2>The decision</h2>
+<p>The owners of a branded merchandise distributor came with a simple request: which tool should we add next? They sell custom-printed apparel, bags, drinkware and promotional items, made by partner factories, and every problem over the years had been solved with another subscription. A review of how one order moves through the business turned the question round. The company did not need another tool. It needed to decide whether to connect the dozen it had, or replace most of them.</p>
+{glance}
+<p class="cc-hint">Swipe the figure sideways to see the "after" view.</p>
+{fig(fig_toolmap(), 1, "One custom order, up to twelve tools. The customer's details are typed into six of them. After consolidation, one suite holds the customer, the quote, the order and the invoice, and four tools remain around it.")}
+<h2>The situation</h2>
+<p>The business does not manufacture. Its value is in knowing which factory can make what, at what price and by when, and in managing each order until it arrives. Most sales are custom orders; a small share comes from reorders of stock items. Sales are about $3 million with 15 people, and the owners want $4 million in three years without hiring at the same pace.</p>
+<p>Up to twelve tools touch a custom order: the website form, email, a CRM, a pricing spreadsheet, a word processor for quotes, an e-signature service, a project board, file sharing, team chat, accounting software, a card processor and the bank portal. Each was a sensible choice when it was bought. Together they mean that no tool knows what the others hold, and people carry the order from one to the next by typing it again.</p>
+<h2>What the map shows</h2>
+<p>The sales and operations leads walked the team through a recent custom order, from the first email to the last payment, and the map was drawn as they went. A distributor's map has an extra party, the supplier, and the slowest part of the process sits between the salesperson and the factories. Use the tabs to compare the process today with the target.</p>
+{lanes}
+<p>Two things stand out on the before map. The quote waits on the suppliers: for every custom item, sales emails factories for prices and waits one to three days before a quote can be written. And {n_pain} of the {len(M_STEPS_BEFORE)} steps carry a pain point, every one of them in the office. The factories do their part; the time goes in typing the same order into one tool after another.</p>
+{pains}
+<h2>What the data trail shows</h2>
+<p>For a business with many tools, the most telling diagnosis is not a score but a trail: follow each piece of order data from the moment it is first heard and count how many times someone types it.</p>
+{trail}
+<p>Repeat customers skip the first row, but every order still carries its products, prices and status through five or more tools. That typing has a cost in hours and in mistakes: a size keyed wrong on a purchase order means a reprint and a late delivery. Products and price alone are typed about eight times per order (Table 2); a new customer adds six more. With 150 orders a month at four minutes a time, and one entry in two hundred going wrong, the retyping costs this company about {money_k(d['tc'])} a year in time and about {money_k(d['ec'])} in mistakes. Try it with your own numbers.</p>
+{CALC2}
+<h2>Connect or consolidate</h2>
+<p>There are two ways to stop the retyping. One is to keep every tool and connect them with an integration platform, as in the <a href="../post/consulting-case-study-mapping-order-to-cash-at-a-made-to-order-apparel-maker.html">apparel maker case</a>, where a handful of well-liked tools mostly needed joining up. The other is to replace most of them with one business suite that holds the customer, the quote, the order and the invoice in a single record. These are the signals I use to decide.</p>
+{rules}
+<p>This company sits in the right-hand column on every row. Connecting twelve tools would mean dozens of flows to build and maintain, and the data would still live in twelve places. So the shortlist was one integration platform, kept as the benchmark, and two suites.</p>
+{opts}
+<p class="oee-note"><em>List prices in US dollars as shown to North American visitors, checked in December 2026 on the vendors' pricing pages and published price trackers. Annual costs are rounded and assume yearly billing. Prices change often and may differ in Canadian dollars; check the vendor's page before budgeting.</em></p>
+<p>Both suites cover the CRM, quoting, projects, invoicing and a customer portal. Zoho One suits a company that wants everything from one vendor and licenses every employee; Odoo is cheaper per office user on its basic plan, but keeping the current accounting connected needs its Custom plan, and it usually needs an implementation partner. Rather than decide on a feature list, the plan runs a two-week trial of both with the same three real quotes, from enquiry to signed order, and picks the one the sales team finishes faster and with fewer questions. Accounting stays where it is in the first year; it is the one tool the team already trusts.</p>
+<h2>The target and the plan</h2>
+<p>In the target process (the "After" tab in Figure 2), the customer asks for a quote through an online form, which creates the lead. After the discovery call, sales picks items from a price book. For custom items the suite sends price requests to suppliers from a template, and suppliers reply in a simple form instead of an email. The suite builds the quote with the company's margin rules, and the customer accepts and signs it online. Acceptance turns the quote into an order, a project and a deposit invoice in one step, and purchase orders are created from the order for operations to confirm. Customers see status in a portal, the final invoice goes out with one payment link, and the payment is posted to accounting.</p>
+{compare}
+<p>Four numbers show whether the change is working, and all four can be tracked from today, before any software arrives.</p>
+{measures}
+<p>The work follows the order of the process. Quotes come first, because they are where customers wait and where sales are won. Orders, purchase orders and the portal follow once the quote is in the suite. Cash comes last: a single payment link, the accounting connection, and the retirement of the tools the suite has replaced, each with an end date so the savings actually happen. Fewer tools is also a security gain: one sign-on with multi-factor sign-in replaces a dozen logins, and a leaver is removed from one place instead of twelve.</p>
+{fig(fig_roadmap(M_PHASES, M_MONTHS, "Roadmap over 10 months: Phase 1 quote, with CRM, price book and quotes, in months 1 to 3; Phase 2 order, with orders, purchase orders and the customer portal, in months 4 to 7; Phase 3 cash, with payments and retiring old tools, in months 8 to 10."), 3, "The 10-month roadmap: quote, then order, then cash.")}
+{budget}
+<p>If your business also has more tools than it can keep track of, <a href="../book.html">book a free strategy call</a> or try the <a href="../digital-assessment.html">Digital Assessment</a>. For the process method behind the maps, see <a href="../post/essentials-of-effective-process-documentation.html">the essentials of process documentation</a>.</p>
+"""
+    return {
+        "slug": S_MERCH,
+        "cats": ["case-study", "process-improvement", "digital-technology"],
+        "desc": "A composite case: a distributor types each customer six times across up to twelve tools. Connect or consolidate? Tool map, process maps, calculator, prices.",
+        "tags": ["consulting case study", "process mapping", "swim lane", "quote-to-order", "tool consolidation", "CRM", "distribution"],
+        "related": ["consulting-case-study-mapping-order-to-cash-at-a-made-to-order-apparel-maker", "quote-to-cash-process-in-manufacturing", "essentials-of-effective-process-documentation"],
+        "title": TITLES[S_MERCH],
+        "body": body,
+        "date": "2026-12-05",
+        "author": "Quak Foo Lee",
+        "read": "10 min read",
+        "cover_label": "Consulting case · quote-to-order",
+        "series": {"name": SERIES},
+    }
+
+
+def money_k(v):
+    return f"${round(v, -3):,.0f}" if v >= 1000 else f"${round(v):,}"
+
+
+def more_cases(slug):
+    """'More consulting cases' list at the end of every case: all the other cases in the series."""
+    others = [s for s in TITLES if s != slug]
+    if not others: return ""
+    return ("<h2>More consulting cases</h2>\n<ul>" + "".join(f'<li><a href="../post/{s}.html">{TITLES[s]}</a></li>' for s in others) + "</ul>\n")
+
+
+ARTICLES = [apparel, merch]
 
 if __name__ == "__main__":
     if "--svg" in sys.argv:
         out = sys.argv[sys.argv.index("--svg") + 1] if len(sys.argv) > sys.argv.index("--svg") + 1 else "."
         os.makedirs(out, exist_ok=True)
-        for name, f in (("swimlane_before", fig_before), ("swimlane_after", fig_after)):
+        for name, f in (("swimlane_before", fig_before), ("swimlane_after", fig_after),
+                        ("merch_swimlane_before", fig_m_before), ("merch_swimlane_after", fig_m_after)):
             open(os.path.join(out, name + ".svg"), "w", encoding="utf-8").write(f(standalone=True).replace("width:100%;height:auto;display:block;min-width:640px", ""))
         sys.exit()
+    open(os.path.join(HERE, "..", "..", "assets", "js", "cc2.js"), "w", encoding="utf-8").write(CC2_JS)
     for make in ARTICLES:
         a = make()
+        a["body"] += more_cases(a["slug"])
         p = os.path.join(HERE, a["slug"] + ".json")
         json.dump(a, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("wrote", p, len(a["body"]))

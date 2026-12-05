@@ -134,6 +134,9 @@ def bump(s, pat, n=1):
 def listing_page(a):
     s = rd("insights.html")
     if re.search(r'href="post/' + re.escape(a["slug"]) + r'(?:\.html)?"', s):  # V5.94: seo_pass strips .html
+        # V5.120: a re-run refreshes the existing card (description, read time, search text) instead of leaving it stale
+        pat = r'<article class="article"(?:(?!</article>).)*?href="post/' + re.escape(a["slug"]) + r'(?:\.html)?".*?</article>'
+        s = re.sub(pat, lambda m: card(a), s, count=1, flags=re.S)
         return s, total_of(s), False
     s = bump(s, r"(>All \()(\d+)(\)<)")
     s = bump(s, r'(data-ifl data-total=")(\d+)(")')
@@ -184,6 +187,8 @@ def main():
         if loc not in sm:
             i = sm.index(f"  <url><loc>{SITE}/post/")
             wr("sitemap.xml", sm[:i] + loc + sm[i:])
+    elif listing != rd("insights.html"):                   # V5.120: refreshed card on a re-run
+        wr("insights.html", listing)
     print(f"{slug}: post written, cover drawn, listing {'updated' if added else 'unchanged'} ({total} articles)")
 
 
