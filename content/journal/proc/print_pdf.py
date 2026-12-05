@@ -33,6 +33,8 @@ def main(root, slug, volume, issue, out=None):
             pg.goto(f"http://127.0.0.1:{httpd.server_address[1]}/post/{slug}.html", wait_until="networkidle")
             pg.wait_for_timeout(2500)                      # KaTeX and figures
             pg.emulate_media(media="print")
+            # keep a section heading with the start of what follows (the References heading was left alone at a page foot)
+            pg.add_style_tag(content="h2{break-after:avoid;page-break-after:avoid} .j-refs h2 + ol > li:first-child{break-before:avoid}")
             # V5.95: the site-wide "Test what you have read" exam promo is not part of the paper
             pg.evaluate("""() => document.querySelectorAll('section.section').forEach(s => {
                 const e = s.querySelector('.eyebrow');

@@ -98,6 +98,7 @@ TOPIC = {
     "ai-surrogate-models-for-cfd-answers-in-milliseconds-and-where-they-fail": ["artificial-intelligence", "process-engineering"],  # V5.92
     "heat-transfer-in-plain-dimple-and-half-pipe-jackets-cfd-against-the-correlations": ["process-engineering"],  # V5.95
     "a-flow-solver-in-the-browser-the-lattice-boltzmann-method-behind-the-live-cfd-figures": ["process-engineering"],
+    "can-an-ai-agent-set-up-and-run-a-cfd-case-fifteen-attempts-at-five-problems-in-openfoam": ["artificial-intelligence", "process-engineering"],  # Issue 28
 }
 
 
@@ -223,7 +224,7 @@ def build(ns):
         toc = '<li><a href="#abstract">Abstract</a></li>' + toc + '<li><a href="#references">References</a></li>'
         secs = "".join(f'<section class="j-sec" id="{_sid(s["num"], s["title"])}"><h2><span class="j-num">{s["num"]}.</span> {s["title"]}</h2>{render_blocks(s["blocks"], esc, slug)}</section>' for s in d["sections"])
         secs = link_citations(secs)
-        refs = "".join(f'<li id="ref-{i}">{r["text"]}' + (f' <a href="{esc(r["url"])}" rel="noopener" target="_blank">{esc(re.sub(r"^https://(doi.org/)?", "", r["url"]))[:80]}</a>' if r.get("url") else "") + '</li>'
+        refs = "".join(f'<li id="ref-{i}">{r["text"]}' + (f' <a href="{esc(r["url"])}" rel="noopener" target="_blank">{(lambda t: t if len(t) <= 80 else t[:79] + "…")(esc(re.sub(r"^https://(doi.org/)?", "", r["url"])))}</a>' if r.get("url") else "") + '</li>'
                        for i, r in enumerate(d["references"], 1))
         mins = max(1, round(words(d) / 220))
         others = [q for q in jposts if q["slug"] != slug][:3]

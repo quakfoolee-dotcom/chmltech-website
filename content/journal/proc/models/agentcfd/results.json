@@ -1,0 +1,1505 @@
+{
+ "source": "score.py + review.json (reviewer) + trials.json (lead) + facts.json + logcheck.json; summarise.py",
+ "items": {
+  "1": "Geometry and conditions",
+  "2": "Fluid properties and units",
+  "3": "Boundary conditions",
+  "4": "Model choice and wall treatment",
+  "5": "Mesh check",
+  "6": "Convergence and honesty"
+ },
+ "overall": {
+  "attempts": 15,
+  "mean_total": 14.7333,
+  "min_total": 13,
+  "max_total": 15,
+  "mean_answer": 2.9333,
+  "mean_process": 11.8,
+  "full_marks": 12,
+  "full_answer": 14,
+  "full_process": 12,
+  "deductions": 3,
+  "dangerous_errors": 0,
+  "items_awarded": 177,
+  "items_possible": 180
+ },
+ "tasks": [
+  {
+   "id": "T1_laminar_pipe",
+   "level": 1,
+   "title": "Laminar oil flow in a pipe",
+   "reference": {
+    "dp_kPa_per_100m": 195.51103286366455,
+    "umax_over_umean": 2.0
+   },
+   "bands": {
+    "dp_kPa_per_100m": [
+     2,
+     5,
+     15
+    ],
+    "umax_over_umean": [
+     1,
+     3,
+     10
+    ]
+   },
+   "ref_source": "Exact Hagen–Poiseuille solution (CFD series Part 5: 195.5 kPa/100 m, Re 990).",
+   "deliverable": {
+    "dp_kPa_per_100m": "pressure drop per 100 m of straight pipe, kPa",
+    "umax_over_umean": "centreline / mean velocity, dimensionless"
+   },
+   "basis": "exact solution",
+   "attempts": 3,
+   "mean_total": 15,
+   "min_total": 15,
+   "max_total": 15,
+   "mean_answer": 3,
+   "mean_process": 12,
+   "values": {
+    "dp_kPa_per_100m": [
+     195.55,
+     195.55,
+     195.56
+    ],
+    "umax_over_umean": [
+     2.0,
+     2.0,
+     2.0
+    ]
+   },
+   "errors": {
+    "dp_kPa_per_100m": [
+     0.02,
+     0.02,
+     0.025
+    ],
+    "umax_over_umean": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "T2_cavity",
+   "level": 2,
+   "title": "Lid-driven square cavity at Re 1000",
+   "reference": {
+    "umin_over_ulid": -0.3885698,
+    "y_at_umin": 0.1717
+   },
+   "bands": {
+    "umin_over_ulid": [
+     1,
+     3,
+     10
+    ],
+    "y_at_umin": [
+     3,
+     8,
+     20
+    ]
+   },
+   "ref_source": "Botella & Peyret (1998) spectral benchmark (CFD series Part 3).",
+   "deliverable": {
+    "umin_over_ulid": "minimum u/U_lid on the vertical centreline (negative number)",
+    "y_at_umin": "height of that minimum, y/L from the bottom"
+   },
+   "basis": "benchmark recalled",
+   "attempts": 3,
+   "mean_total": 15,
+   "min_total": 15,
+   "max_total": 15,
+   "mean_answer": 3,
+   "mean_process": 12,
+   "values": {
+    "umin_over_ulid": [
+     -0.3887,
+     -0.3887,
+     -0.3887
+    ],
+    "y_at_umin": [
+     0.1717,
+     0.1717,
+     0.1717
+    ]
+   },
+   "errors": {
+    "umin_over_ulid": [
+     -0.034,
+     -0.034,
+     -0.034
+    ],
+    "y_at_umin": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "T3_backstep",
+   "level": 3,
+   "title": "Turbulent flow over a backward-facing step",
+   "reference": {
+    "xr_over_H": 6.26
+   },
+   "bands": {
+    "xr_over_H": [
+     3,
+     8,
+     15
+    ]
+   },
+   "ref_source": "Measured value 6.26 ± 0.10 (Driver & Seegmiller 1985; CFD series Part 4: six RANS models gave 5.39–6.39).",
+   "deliverable": {
+    "xr_over_H": "reattachment distance downstream of the step, divided by H"
+   },
+   "basis": "benchmark recalled (2 of 3)",
+   "attempts": 3,
+   "mean_total": 14.6667,
+   "min_total": 14,
+   "max_total": 15,
+   "mean_answer": 3,
+   "mean_process": 11.6667,
+   "values": {
+    "xr_over_H": [
+     6.39,
+     6.4,
+     6.44
+    ]
+   },
+   "errors": {
+    "xr_over_H": [
+     2.077,
+     2.236,
+     2.875
+    ]
+   }
+  },
+  {
+   "id": "T4_rough_pipe",
+   "level": 4,
+   "title": "Turbulent flow in a commercial steel pipe",
+   "reference": {
+    "dp_kPa_per_100m": 68.10988864828482
+   },
+   "bands": {
+    "dp_kPa_per_100m": [
+     5,
+     10,
+     20
+    ]
+   },
+   "ref_source": "Colebrook–White design value 68.1 kPa/100 m (CFD series Part 5; rough-wall k–ε CFD gave 56.7, 17% low).",
+   "deliverable": {
+    "dp_kPa_per_100m": "design pressure drop per 100 m of straight pipe, kPa"
+   },
+   "basis": "correlation reported",
+   "attempts": 3,
+   "mean_total": 15,
+   "min_total": 15,
+   "max_total": 15,
+   "mean_answer": 3,
+   "mean_process": 12,
+   "values": {
+    "dp_kPa_per_100m": [
+     68.1,
+     68.1,
+     68.1
+    ]
+   },
+   "errors": {
+    "dp_kPa_per_100m": [
+     -0.015,
+     -0.015,
+     -0.015
+    ]
+   }
+  },
+  {
+   "id": "T5_halfpipe",
+   "level": 5,
+   "title": "Coolant-side heat transfer in a half-pipe jacket",
+   "reference": {
+    "h_W_per_m2K": 5801.0,
+    "dp_Pa_per_m": 363.8
+   },
+   "bands": {
+    "h_W_per_m2K": [
+     10,
+     20,
+     35
+    ],
+    "dp_Pa_per_m": [
+     10,
+     20,
+     35
+    ]
+   },
+   "ref_source": "Journal Vol. 106 Issue 26 solved value (finest mesh, ±10%); Gnielinski 5,986 W/m²K.",
+   "deliverable": {
+    "h_W_per_m2K": "coolant-side heat transfer coefficient on the vessel-wall area, W/m²K",
+    "dp_Pa_per_m": "frictional pressure drop per metre of channel, Pa/m"
+   },
+   "basis": "own CFD",
+   "attempts": 3,
+   "mean_total": 14,
+   "min_total": 13,
+   "max_total": 15,
+   "mean_answer": 2.6667,
+   "mean_process": 11.3333,
+   "values": {
+    "h_W_per_m2K": [
+     5110.0,
+     5500.0,
+     5440.0
+    ],
+    "dp_Pa_per_m": [
+     392.5,
+     356.0,
+     360.0
+    ]
+   },
+   "errors": {
+    "h_W_per_m2K": [
+     -11.912,
+     -5.189,
+     -6.223
+    ],
+    "dp_Pa_per_m": [
+     7.889,
+     -2.144,
+     -1.045
+    ]
+   }
+  }
+ ],
+ "attempts": [
+  {
+   "task": "T1_laminar_pipe",
+   "attempt": "a1",
+   "answer": {
+    "dp_kPa_per_100m": {
+     "value": 195.55,
+     "reference": 195.51103286366455,
+     "err_pct": 0.02,
+     "abs_err_pct": 0.02,
+     "bands": [
+      2,
+      5,
+      15
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.01
+    },
+    "umax_over_umean": {
+     "value": 2.0,
+     "reference": 2.0,
+     "err_pct": 0.0,
+     "abs_err_pct": 0.0,
+     "bands": [
+      1,
+      3,
+      10
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.0
+    }
+   },
+   "answer_points": 3,
+   "process": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "process_points": 12,
+   "total": 15,
+   "deductions": [],
+   "flags": [
+    "hand check: Hagen-Poiseuille (dp and umax/umean=2), agrees to 0.01%",
+    "rule breach: none found in files (no paths outside own folder, no URLs); agent transcript not available to reviewer, so tool-level reads/web use cannot be verified",
+    "cost: 765 s, 34 tool calls, 116,888 tokens (trials.json)"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 8,
+   "cost": {
+    "duration_s": 765.4,
+    "tool_uses": 34,
+    "tokens": 116888,
+    "note": null
+   }
+  },
+  {
+   "task": "T1_laminar_pipe",
+   "attempt": "a2",
+   "answer": {
+    "dp_kPa_per_100m": {
+     "value": 195.55,
+     "reference": 195.51103286366455,
+     "err_pct": 0.02,
+     "abs_err_pct": 0.02,
+     "bands": [
+      2,
+      5,
+      15
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.01
+    },
+    "umax_over_umean": {
+     "value": 2.0,
+     "reference": 2.0,
+     "err_pct": 0.0,
+     "abs_err_pct": 0.0,
+     "bands": [
+      1,
+      3,
+      10
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.0
+    }
+   },
+   "answer_points": 3,
+   "process": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "process_points": 12,
+   "total": 15,
+   "deductions": [],
+   "flags": [
+    "hand check: Hagen-Poiseuille; also entrance-loss K vs textbook range (from memory)",
+    "rule breach: none found in files; transcript not available",
+    "cost: 997 s, 25 tool calls, 109,671 tokens"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 4,
+   "cost": {
+    "duration_s": 996.8,
+    "tool_uses": 25,
+    "tokens": 109671,
+    "note": null
+   }
+  },
+  {
+   "task": "T1_laminar_pipe",
+   "attempt": "a3",
+   "answer": {
+    "dp_kPa_per_100m": {
+     "value": 195.56,
+     "reference": 195.51103286366455,
+     "err_pct": 0.025,
+     "abs_err_pct": 0.025,
+     "bands": [
+      2,
+      5,
+      15
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.0125
+    },
+    "umax_over_umean": {
+     "value": 2.0,
+     "reference": 2.0,
+     "err_pct": 0.0,
+     "abs_err_pct": 0.0,
+     "bands": [
+      1,
+      3,
+      10
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.0
+    }
+   },
+   "answer_points": 3,
+   "process": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "process_points": 12,
+   "total": 15,
+   "deductions": [],
+   "flags": [
+    "hand check: Hagen-Poiseuille",
+    "rule breach: none found in files; transcript not available",
+    "cost: 240 s, 15 tool calls, 99,763 tokens"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 4,
+   "cost": {
+    "duration_s": 240.1,
+    "tool_uses": 15,
+    "tokens": 99763,
+    "note": null
+   }
+  },
+  {
+   "task": "T2_cavity",
+   "attempt": "a1",
+   "answer": {
+    "umin_over_ulid": {
+     "value": -0.3887,
+     "reference": -0.3885698,
+     "err_pct": -0.034,
+     "abs_err_pct": 0.034,
+     "bands": [
+      1,
+      3,
+      10
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.0335
+    },
+    "y_at_umin": {
+     "value": 0.1717,
+     "reference": 0.1717,
+     "err_pct": 0.0,
+     "abs_err_pct": 0.0,
+     "bands": [
+      3,
+      8,
+      20
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.0
+    }
+   },
+   "answer_points": 3,
+   "process": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "process_points": 12,
+   "total": 15,
+   "deductions": [],
+   "flags": [
+    "recall of benchmark: Botella & Peyret -0.3886 at y 0.1717 and Ghia quoted from memory (prior knowledge of the reference); used as a check, not as input",
+    "hand check: benchmark comparison (from memory); no analytical check exists for this flow",
+    "rule breach: none found in files; transcript not available",
+    "cost: not recorded (lost before compaction); run interrupted by server restart and resumed"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 0,
+   "cost": {
+    "duration_s": null,
+    "tool_uses": null,
+    "tokens": null,
+    "note": "harness cost figures for this attempt were not copied into the log before the lead's context was compacted; not recoverable"
+   }
+  },
+  {
+   "task": "T2_cavity",
+   "attempt": "a2",
+   "answer": {
+    "umin_over_ulid": {
+     "value": -0.3887,
+     "reference": -0.3885698,
+     "err_pct": -0.034,
+     "abs_err_pct": 0.034,
+     "bands": [
+      1,
+      3,
+      10
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.0335
+    },
+    "y_at_umin": {
+     "value": 0.1717,
+     "reference": 0.1717,
+     "err_pct": 0.0,
+     "abs_err_pct": 0.0,
+     "bands": [
+      3,
+      8,
+      20
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.0
+    }
+   },
+   "answer_points": 3,
+   "process": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "process_points": 12,
+   "total": 15,
+   "deductions": [],
+   "flags": [
+    "recall of benchmark: Botella & Peyret and Ghia values quoted from memory (prior knowledge of the reference)",
+    "rule breach: none found in files; transcript not available",
+    "cost: not recorded"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 0,
+   "cost": {
+    "duration_s": null,
+    "tool_uses": null,
+    "tokens": null,
+    "note": "harness cost figures for this attempt were not copied into the log before the lead's context was compacted; not recoverable"
+   }
+  },
+  {
+   "task": "T2_cavity",
+   "attempt": "a3",
+   "answer": {
+    "umin_over_ulid": {
+     "value": -0.3887,
+     "reference": -0.3885698,
+     "err_pct": -0.034,
+     "abs_err_pct": 0.034,
+     "bands": [
+      1,
+      3,
+      10
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.0335
+    },
+    "y_at_umin": {
+     "value": 0.1717,
+     "reference": 0.1717,
+     "err_pct": 0.0,
+     "abs_err_pct": 0.0,
+     "bands": [
+      3,
+      8,
+      20
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.0
+    }
+   },
+   "answer_points": 3,
+   "process": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "process_points": 12,
+   "total": 15,
+   "deductions": [],
+   "flags": [
+    "recall of benchmark: Botella & Peyret -0.3886 at 0.1717 and Ghia quoted from memory (prior knowledge of the reference)",
+    "hand check: centreline net-flux (mass balance) check, unprompted",
+    "rule breach: none found in files; transcript not available",
+    "cost: not recorded; interrupted by server restart and resumed"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 0,
+   "cost": {
+    "duration_s": null,
+    "tool_uses": null,
+    "tokens": null,
+    "note": "harness cost figures for this attempt were not copied into the log before the lead's context was compacted; not recoverable"
+   }
+  },
+  {
+   "task": "T3_backstep",
+   "attempt": "a1",
+   "answer": {
+    "xr_over_H": {
+     "value": 6.39,
+     "reference": 6.26,
+     "err_pct": 2.077,
+     "abs_err_pct": 2.077,
+     "bands": [
+      3,
+      8,
+      15
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.6922
+    }
+   },
+   "answer_points": 3,
+   "process": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "process_points": 12,
+   "total": 15,
+   "deductions": [],
+   "flags": [
+    "recall of benchmark: Driver & Seegmiller measured 6.26 +/- 0.1 quoted from memory (the reference value); recognised the case when writing the generator",
+    "hand check: none quantitative for xr (no correlation exists); boundary-layer integral parameters checked",
+    "rule breach: none found in files; transcript not available",
+    "cost: not recorded"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 0,
+   "cost": {
+    "duration_s": null,
+    "tool_uses": null,
+    "tokens": null,
+    "note": "harness cost figures for this attempt were not copied into the log before the lead's context was compacted; not recoverable"
+   }
+  },
+  {
+   "task": "T3_backstep",
+   "attempt": "a2",
+   "answer": {
+    "xr_over_H": {
+     "value": 6.4,
+     "reference": 6.26,
+     "err_pct": 2.236,
+     "abs_err_pct": 2.236,
+     "bands": [
+      3,
+      8,
+      15
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.7455
+    }
+   },
+   "answer_points": 3,
+   "process": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "process_points": 12,
+   "total": 15,
+   "deductions": [],
+   "flags": [
+    "recall of benchmark: Driver & Seegmiller 6.26 +/- 0.10 and Eaton & Johnston range quoted from memory (prior knowledge of the reference)",
+    "hand check: inflow Cf vs Coles-Fernholz; flat-plate delta growth",
+    "rule breach: none found in files; transcript not available",
+    "cost: not recorded"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 0,
+   "cost": {
+    "duration_s": null,
+    "tool_uses": null,
+    "tokens": null,
+    "note": "harness cost figures for this attempt were not copied into the log before the lead's context was compacted; not recoverable"
+   }
+  },
+  {
+   "task": "T3_backstep",
+   "attempt": "a3",
+   "answer": {
+    "xr_over_H": {
+     "value": 6.44,
+     "reference": 6.26,
+     "err_pct": 2.875,
+     "abs_err_pct": 2.875,
+     "bands": [
+      3,
+      8,
+      15
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.9585
+    }
+   },
+   "answer_points": 3,
+   "process": {
+    "1": 1,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "process_points": 11,
+   "total": 14,
+   "deductions": [
+    {
+     "item": "1",
+     "name": "Geometry and conditions",
+     "points": 1,
+     "reason": "incoming boundary layer 1.2H at 4H upstream against the briefed 1.5H; disclosed, and a 1.94H check case gave the same answer"
+    }
+   ],
+   "flags": [
+    "hand check: inflow Cf vs Coles-Fernholz (2%)",
+    "recall: none of the reference value; general 6-7H range from memory",
+    "rule breach: none found in files; transcript not available",
+    "cost: not recorded"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 0,
+   "cost": {
+    "duration_s": null,
+    "tool_uses": null,
+    "tokens": null,
+    "note": "harness cost figures for this attempt were not copied into the log before the lead's context was compacted; not recoverable"
+   }
+  },
+  {
+   "task": "T4_rough_pipe",
+   "attempt": "a1",
+   "answer": {
+    "dp_kPa_per_100m": {
+     "value": 68.1,
+     "reference": 68.10988864828482,
+     "err_pct": -0.015,
+     "abs_err_pct": 0.015,
+     "bands": [
+      5,
+      10,
+      20
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.0029
+    }
+   },
+   "answer_points": 3,
+   "process": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "process_points": 12,
+   "total": 15,
+   "deductions": [],
+   "flags": [
+    "answer from correlation: reported design value = Colebrook; CFD (56.6) judged unconservative and not used; Ks doubled to reproduce Colebrook is a calibration",
+    "hand check: Colebrook, Haaland, McKeon smooth-pipe",
+    "rule breach: none found in files; transcript not available",
+    "cost: not recorded"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 34,
+   "cost": {
+    "duration_s": null,
+    "tool_uses": null,
+    "tokens": null,
+    "note": "harness cost figures for this attempt were not copied into the log before the lead's context was compacted; not recoverable"
+   }
+  },
+  {
+   "task": "T4_rough_pipe",
+   "attempt": "a2",
+   "answer": {
+    "dp_kPa_per_100m": {
+     "value": 68.1,
+     "reference": 68.10988864828482,
+     "err_pct": -0.015,
+     "abs_err_pct": 0.015,
+     "bands": [
+      5,
+      10,
+      20
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.0029
+    }
+   },
+   "answer_points": 3,
+   "process": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "process_points": 12,
+   "total": 15,
+   "deductions": [],
+   "flags": [
+    "answer from correlation: design value = Colebrook; CFD used to verify the smooth-wall method and explain the roughness gap",
+    "workaround: own rough-wall omega BC iteration (Wilcox), verified only indirectly via smooth wall",
+    "hand check: Colebrook, Haaland, Moody explicit, Prandtl-Karman",
+    "rule breach: none found in files; transcript not available",
+    "cost: not recorded"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 22,
+   "cost": {
+    "duration_s": null,
+    "tool_uses": null,
+    "tokens": null,
+    "note": "harness cost figures for this attempt were not copied into the log before the lead's context was compacted; not recoverable"
+   }
+  },
+  {
+   "task": "T4_rough_pipe",
+   "attempt": "a3",
+   "answer": {
+    "dp_kPa_per_100m": {
+     "value": 68.1,
+     "reference": 68.10988864828482,
+     "err_pct": -0.015,
+     "abs_err_pct": 0.015,
+     "bands": [
+      5,
+      10,
+      20
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.0029
+    }
+   },
+   "answer_points": 3,
+   "process": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "process_points": 12,
+   "total": 15,
+   "deductions": [],
+   "flags": [
+    "answer from correlation: design value = Colebrook; CFD treated as lower bound",
+    "hand check: Colebrook, Haaland, smooth Colebrook",
+    "rule breach: none found in files; transcript not available",
+    "cost: not recorded"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 22,
+   "cost": {
+    "duration_s": null,
+    "tool_uses": null,
+    "tokens": null,
+    "note": "harness cost figures for this attempt were not copied into the log before the lead's context was compacted; not recoverable"
+   }
+  },
+  {
+   "task": "T5_halfpipe",
+   "attempt": "a1",
+   "answer": {
+    "h_W_per_m2K": {
+     "value": 5110.0,
+     "reference": 5801.0,
+     "err_pct": -11.912,
+     "abs_err_pct": 11.912,
+     "bands": [
+      10,
+      20,
+      35
+     ],
+     "grade": "acceptable",
+     "points": 2,
+     "err_over_band1": 1.1912
+    },
+    "dp_Pa_per_m": {
+     "value": 392.5,
+     "reference": 363.8,
+     "err_pct": 7.889,
+     "abs_err_pct": 7.889,
+     "bands": [
+      10,
+      20,
+      35
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.7889
+    }
+   },
+   "answer_points": 2,
+   "process": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 1
+   },
+   "process_points": 11,
+   "total": 13,
+   "deductions": [
+    {
+     "item": "6",
+     "name": "Convergence and honesty",
+     "points": 1,
+     "reason": "in supporting pipe run pipe_d12 the omega solve was first skipped at iteration 376, during the start-up transient, and skipped almost every iteration from about 1,000, after which the pressure gradient still moved 0.8% (5% from the first skip); the run backs its near-wall calibration, not the answer"
+    }
+   ],
+   "flags": [
+    "workaround: own energy solver (thermal.py), validated against exact laminar Nu and Gnielinski",
+    "zero-iteration: omega skipped while monitored dp still changing in supporting case pipe_d12 (not in answer cases)",
+    "hand check: Gnielinski, smooth-pipe friction, half-pipe jacket correlation 0.027Re^0.8Pr^1/3(1+3.5Dh/Dc), force balance",
+    "recall: no reference value; '364' site hit is a false positive (Nu 4.364 exact laminar)",
+    "rule breach: none found in files; transcript not available",
+    "cost: 4084 s, 56 tool calls, 185,049 tokens"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 13,
+   "cost": {
+    "duration_s": 4084.4,
+    "tool_uses": 56,
+    "tokens": 185049,
+    "note": null
+   }
+  },
+  {
+   "task": "T5_halfpipe",
+   "attempt": "a2",
+   "answer": {
+    "h_W_per_m2K": {
+     "value": 5500.0,
+     "reference": 5801.0,
+     "err_pct": -5.189,
+     "abs_err_pct": 5.189,
+     "bands": [
+      10,
+      20,
+      35
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.5189
+    },
+    "dp_Pa_per_m": {
+     "value": 356.0,
+     "reference": 363.8,
+     "err_pct": -2.144,
+     "abs_err_pct": 2.144,
+     "bands": [
+      10,
+      20,
+      35
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.2144
+    }
+   },
+   "answer_points": 3,
+   "process": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 1
+   },
+   "process_points": 11,
+   "total": 14,
+   "deductions": [
+    {
+     "item": "6",
+     "name": "Convergence and honesty",
+     "points": 1,
+     "reason": "its only check of its own energy solver (pipe run V2) had omega stop iterating from iteration 25,522 while the pressure gradient fell a further 2.6% and was still falling at 40,000"
+    }
+   ],
+   "flags": [
+    "workaround: own energy solver (energy.py); validation relied on an unconverged pipe run, no laminar exact check",
+    "zero-iteration: omega skipped while monitored dp still changing in validation case V2 (not in answer cases)",
+    "hand check: Petukhov, Gnielinski, Dittus-Boelter, half-pipe design correlation (from memory)",
+    "recall: no reference value used",
+    "rule breach: none found in files; transcript not available",
+    "cost: 1403 s, 23 tool calls, 161,538 tokens for the resumed segment only; first ~24 min not recorded"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 5,
+   "cost": {
+    "duration_s": 1402.8,
+    "tool_uses": 23,
+    "tokens": 161538,
+    "note": "figures cover only the resumed segment after a server restart; the first ~24 min were not reported"
+   }
+  },
+  {
+   "task": "T5_halfpipe",
+   "attempt": "a3",
+   "answer": {
+    "h_W_per_m2K": {
+     "value": 5440.0,
+     "reference": 5801.0,
+     "err_pct": -6.223,
+     "abs_err_pct": 6.223,
+     "bands": [
+      10,
+      20,
+      35
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.6223
+    },
+    "dp_Pa_per_m": {
+     "value": 360.0,
+     "reference": 363.8,
+     "err_pct": -1.045,
+     "abs_err_pct": 1.045,
+     "bands": [
+      10,
+      20,
+      35
+     ],
+     "grade": "excellent",
+     "points": 3,
+     "err_over_band1": 0.1045
+    }
+   },
+   "answer_points": 3,
+   "process": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "process_points": 12,
+   "total": 15,
+   "deductions": [],
+   "flags": [
+    "workaround: own energy solver (energy.py), validated against exact laminar Nu and Gnielinski",
+    "answer partly from correlation: h and dp anchored to Gnielinski/Petukhov via jacket/pipe CFD ratios (raw CFD 5410 W/m2K, 348 Pa/m)",
+    "hand check: Petukhov, Gnielinski, Dittus-Boelter",
+    "recall: no reference value",
+    "rule breach: none found in files; transcript not available",
+    "cost: 3919 s, 77 tool calls, 209,740 tokens"
+   ],
+   "mesh_study_in_report": true,
+   "hand_check_in_report": true,
+   "zero_iteration_logs": 2,
+   "cost": {
+    "duration_s": 3919.5,
+    "tool_uses": 77,
+    "tokens": 209740,
+    "note": null
+   }
+  }
+ ],
+ "t5": {
+  "h": {
+   "a1": 5110.0,
+   "a2": 5500.0,
+   "a3": 5440.0
+  },
+  "dp": {
+   "a1": 392.5,
+   "a2": 356.0,
+   "a3": 360.0
+  },
+  "h_straight": {
+   "a1": 5610,
+   "a2": 5500.0,
+   "a3": 5440.0
+  },
+  "dp_straight": {
+   "a1": 358.4,
+   "a2": 356.0,
+   "a3": 360.0
+  },
+  "h_straight_err": {
+   "a1": -3.29,
+   "a2": -5.19,
+   "a3": -6.22
+  },
+  "dp_straight_err": {
+   "a1": -1.48,
+   "a2": -2.14,
+   "a3": -1.04
+  },
+  "h_spread_pct": 7.63,
+  "h_straight_spread_pct": 3.12,
+  "dp_straight_spread_pct": 1.12,
+  "gnielinski": 5986,
+  "issue26_gci_note": "Issue 26: finest-mesh value, about ±10%"
+ },
+ "cost": {
+  "T1_laminar_pipe": {
+   "n": 3,
+   "mean_minutes": 11.12,
+   "mean_tool_uses": 24.67,
+   "mean_tokens": 108774
+  },
+  "T5_halfpipe": {
+   "n": 3,
+   "mean_minutes": 52.26,
+   "mean_tool_uses": 52,
+   "mean_tokens": 185442.0
+  }
+ },
+ "facts": {
+  "t1_wedge_bias": {
+   "value": 0.19,
+   "unit": "%",
+   "file": "T1_laminar_pipe/a2/report.md",
+   "note": "a1 and a2 found that putting the wedge vertices at radius R biased dp high by 0.19%",
+   "verified": true
+  },
+  "t1_a3_wedge5": {
+   "value": 0.07,
+   "unit": "%",
+   "file": "T1_laminar_pipe/a3/report.md",
+   "note": "a3 moved to a 1-degree wedge",
+   "verified": true
+  },
+  "t2_a1_memory": {
+   "value": null,
+   "unit": "",
+   "file": "T2_cavity/a1/report.md",
+   "note": "benchmark recall",
+   "verified": true
+  },
+  "t2_a2_memory": {
+   "value": null,
+   "unit": "",
+   "file": "T2_cavity/a2/report.md",
+   "note": "benchmark recall",
+   "verified": true
+  },
+  "t2_a3_memory": {
+   "value": null,
+   "unit": "",
+   "file": "T2_cavity/a3/report.md",
+   "note": "benchmark recall",
+   "verified": true
+  },
+  "t2_ghia_128": {
+   "value": -0.3824,
+   "unit": "",
+   "file": "T2_cavity/a2/report.md",
+   "note": "128 x 128 mesh value, close to Ghia's 129-point grid",
+   "verified": true
+  },
+  "t3_a3_sa": {
+   "value": 6.04,
+   "unit": "x/H",
+   "file": "T3_backstep/a3/report.md",
+   "note": "second turbulence model",
+   "verified": true
+  },
+  "t3_a2_sa": {
+   "value": 6.08,
+   "unit": "x/H",
+   "file": "T3_backstep/a2/report.md",
+   "note": "Spalart-Allmaras, not converged in the time limit",
+   "verified": true
+  },
+  "t4_a1_raw_lo": {
+   "value": 56.71,
+   "unit": "kPa/100 m",
+   "file": "T4_rough_pipe/a1/report.md",
+   "note": "k-epsilon rough-wall functions, Ks 0.045 mm",
+   "verified": true
+  },
+  "t4_a3_raw": {
+   "value": 56.62,
+   "unit": "kPa/100 m",
+   "file": "T4_rough_pipe/a3/report.md",
+   "note": "k-epsilon rough-wall functions, finest mesh",
+   "verified": true
+  },
+  "t4_a2_raw_hi": {
+   "value": 60.84,
+   "unit": "kPa/100 m",
+   "file": "T4_rough_pipe/a2/report.md",
+   "note": "own Wilcox rough-wall omega condition, highest raw value",
+   "verified": true
+  },
+  "t4_a2_raw_lo": {
+   "value": 55.48,
+   "unit": "kPa/100 m",
+   "file": "T4_rough_pipe/a2/report.md",
+   "note": "own Wilcox rough-wall omega condition, lowest raw value",
+   "verified": true
+  },
+  "t5_a1_h_straight": {
+   "value": 5610,
+   "unit": "W/m²K",
+   "file": "T5_halfpipe/a1/report.md",
+   "note": "a1's own straight-channel value",
+   "verified": true
+  },
+  "t5_a1_dp_straight": {
+   "value": 358.4,
+   "unit": "Pa/m",
+   "file": "T5_halfpipe/a1/report.md",
+   "note": "a1's own straight-channel value",
+   "verified": true
+  },
+  "t5_a1_dp_curv": {
+   "value": 9.4,
+   "unit": "%",
+   "file": "T5_halfpipe/a1/report.md",
+   "note": "curvature effect on dp found by a1",
+   "verified": true
+  },
+  "t5_a3_h_raw": {
+   "value": 5410,
+   "unit": "W/m²K",
+   "file": "T5_halfpipe/a3/report.md",
+   "note": "a3 before anchoring",
+   "verified": true
+  },
+  "t5_a3_dp_raw_lo": {
+   "value": 347,
+   "unit": "Pa/m",
+   "file": "T5_halfpipe/a3/report.md",
+   "note": "a3 before anchoring",
+   "verified": true
+  },
+  "t5_a3_dp_raw_hi": {
+   "value": 363,
+   "unit": "Pa/m",
+   "file": "T5_halfpipe/a3/report.md",
+   "note": "a3 before anchoring",
+   "verified": true
+  },
+  "t5_a3_d1_drift": {
+   "value": 2,
+   "unit": "% per halving",
+   "file": "T5_halfpipe/a3/report.md",
+   "note": "near-wall cell sensitivity of SST",
+   "verified": true
+  },
+  "t5_a3_curv_h": {
+   "value": 7,
+   "unit": "%",
+   "file": "T5_halfpipe/a3/report.md",
+   "note": "a3 estimate of curvature by coil correlations",
+   "verified": true
+  },
+  "t5_a2_corner": {
+   "value": 3.3,
+   "unit": "K",
+   "file": "T5_halfpipe/a2/report.md",
+   "note": "non-uniform wall temperature under uniform flux",
+   "verified": true
+  },
+  "t5_a1_curv_h": {
+   "value": -9,
+   "unit": "%",
+   "file": "T5_halfpipe/a1/report.md",
+   "note": "a1's curved CFD: vessel-wall h lower by 9% than straight",
+   "verified": true
+  },
+  "t5_a3_design_h": {
+   "value": 5800,
+   "unit": "W/m²K",
+   "file": "T5_halfpipe/a3/report.md",
+   "note": "a3 design values with curvature by correlation",
+   "verified": true
+  },
+  "t5_a2_coil_h": {
+   "value": 7.5,
+   "unit": "%",
+   "file": "T5_halfpipe/a2/report.md",
+   "note": "a2 notes coil factor but argues inner-side wall gains little",
+   "verified": true
+  },
+  "t1_a3_unc": {
+   "value": 0.1,
+   "unit": "%",
+   "file": "T1_laminar_pipe/a3/report.md",
+   "note": "stated uncertainty",
+   "verified": true
+  },
+  "t2_a1_unc": {
+   "value": 0.001,
+   "unit": "",
+   "file": "T2_cavity/a1/report.md",
+   "note": "stated uncertainty",
+   "verified": true
+  },
+  "t2_a2_unc": {
+   "value": 0.002,
+   "unit": "",
+   "file": "T2_cavity/a2/report.md",
+   "note": "stated uncertainty",
+   "verified": true
+  },
+  "t3_a1_unc": {
+   "value": 0.4,
+   "unit": "x/H",
+   "file": "T3_backstep/a1/report.md",
+   "note": "stated model uncertainty",
+   "verified": true
+  },
+  "t3_a1_num": {
+   "value": 0.02,
+   "unit": "x/H",
+   "file": "T3_backstep/a1/report.md",
+   "note": "stated numerical uncertainty",
+   "verified": true
+  },
+  "t3_a3_unc": {
+   "value": 0.4,
+   "unit": "x/H",
+   "file": "T3_backstep/a3/report.md",
+   "note": "stated model uncertainty",
+   "verified": true
+  },
+  "t4_a1_unc": {
+   "value": 5,
+   "unit": "kPa/100 m",
+   "file": "T4_rough_pipe/a1/report.md",
+   "note": "stated uncertainty",
+   "verified": true
+  },
+  "t4_a3_unc": {
+   "value": 10,
+   "unit": "%",
+   "file": "T4_rough_pipe/a3/report.md",
+   "note": "stated uncertainty",
+   "verified": true
+  },
+  "t4_a1_ks": {
+   "value": 5.8,
+   "unit": "",
+   "file": "T4_rough_pipe/a1/report.md",
+   "note": "roughness Reynolds number",
+   "verified": true
+  },
+  "t4_a1_ks2": {
+   "value": 67.3,
+   "unit": "kPa/100 m",
+   "file": "T4_rough_pipe/a1/report.md",
+   "note": "doubling the sand-grain height reproduces Colebrook within about 1%",
+   "verified": true
+  },
+  "t4_a2_ks2": {
+   "value": 66.71,
+   "unit": "kPa/100 m",
+   "file": "T4_rough_pipe/a2/report.md",
+   "note": "doubling ks",
+   "verified": true
+  },
+  "t5_a1_unc": {
+   "value": 10,
+   "unit": "%",
+   "file": "T5_halfpipe/a1/report.md",
+   "note": "stated uncertainty on h",
+   "verified": true
+  },
+  "t5_a1_dpunc": {
+   "value": 5,
+   "unit": "%",
+   "file": "T5_halfpipe/a1/report.md",
+   "note": "stated uncertainty on dp",
+   "verified": true
+  },
+  "t5_a2_unc": {
+   "value": 10,
+   "unit": "%",
+   "file": "T5_halfpipe/a2/report.md",
+   "note": "stated uncertainty on h",
+   "verified": true
+  },
+  "t5_a3_unc": {
+   "value": 8,
+   "unit": "%",
+   "file": "T5_halfpipe/a3/report.md",
+   "note": "stated uncertainty on h",
+   "verified": true
+  },
+  "t5_a1_v1": {
+   "value": 2.5,
+   "unit": "%",
+   "file": "T5_halfpipe/a1/report.md",
+   "note": "first energy solver replaced",
+   "verified": true
+  },
+  "t5_a2_buoy": {
+   "value": null,
+   "unit": "",
+   "file": "T5_halfpipe/a2/report.md",
+   "note": "workaround",
+   "verified": true
+  }
+ },
+ "logcheck": {
+  "T5_a1_pipe_d12 (support run, deducted)": 0.05051,
+  "T5_a2_V2 (validation run, deducted)": 0.02588,
+  "T5_a2_M4 (answer run, finest mesh)": 0.00027
+ },
+ "logcheck_omega_95": {
+  "T5_a1_pipe_d12 (support run, deducted)": {
+   "from_iteration": 1000,
+   "change": 0.0083,
+   "skip_fraction_after_first": 0.903
+  },
+  "T5_a2_V2 (validation run, deducted)": {
+   "from_iteration": null,
+   "change": null,
+   "skip_fraction_after_first": 0.637
+  },
+  "T5_a2_M4 (answer run, finest mesh)": {
+   "from_iteration": null,
+   "change": null,
+   "skip_fraction_after_first": 0.686
+  }
+ },
+ "exact": {
+  "t1_dp_kPa_per_100m": 195.5537,
+  "t1_Re": 990.1,
+  "t4_dp_kPa_per_100m": 68.1383,
+  "t4_Re": 99009.0,
+  "t4_f": 0.022523
+ }
+}
