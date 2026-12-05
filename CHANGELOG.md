@@ -1,5 +1,9 @@
 # Changelog
 
+## V5.113 — 2026-12-04
+- **Fix: raw citation code on AI Leadership Parts 9 and 10.** In callouts, three citations showed as text, for example `{cite("gartner_ag")}`, instead of numbered source links. They now show as [2] and [8] links. Part 9's source list now includes the Gartner source it had been missing.
+- Guard: `content/articles/ail_articles.py` now stops the build if any page still contains unrendered `{cite(...)}`, `{plink(...)}` or `{CASE}` text. A check of every page on the site found no other cases.
+
 ## V5.114 — 2026-12-04
 - **New Insights series: Profitability series (5 parts)**, category Financial Management (also tagged Strategy), with the same worked example as the Working capital series: Fraser Precision Fabricators ($10M make-to-order steel fabricator) and Pacific Harbour Supply ($20M MRO distributor).
   - Part 1 `post/revenue-quality-for-smes`: real growth after price, gross profit per employee, customer concentration measured in contribution, repeat revenue.
