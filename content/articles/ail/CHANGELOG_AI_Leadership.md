@@ -1,5 +1,8 @@
 # AI Leadership series — changelog
 
+## V4.1 — 2026-12-04 (site V5.112)
+- Part 9: Table 5 shortened to fit the article column, with details moved to the caption. The vendor scorecard's name boxes moved above the table, so the table fits at every width, phones included.
+
 ## V4 — 2026-12-04 (site V5.111)
 - Three optional extra parts: Part 9, choosing AI vendors and partners (with a vendor scorecard); Part 10, responsible AI and customer trust (with a customer-facing AI risk check); Part 11, from AI pilots to an AI operating system (with a stage figure and a maturity check). New sources were added to `ailcommon.py`. Each part can set its own `DATE` and `CHECKED`.
 - The series is now 11 parts. Part 8 is relabelled as the last core part and links to Part 9. Part 1's intro is updated. The series box shows "eleven parts".
