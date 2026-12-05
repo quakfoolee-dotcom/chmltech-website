@@ -16,6 +16,12 @@ from sizing_articles import (fig3d, js3d, nowrap, svg, fig, txt, CSS, NAVY, BLUE
 from process_eng_articles import geom, U1, U3
 
 DATE = "2026-11-14"
+UPDATED = "2026-12-04"    # V5.97: the 3D model shows the solved fields; CFD check added
+# Journal Vol. 106, Issues 24 (stirred reactor) and 26 (jacket heat transfer): numbers read from the paper's results
+JI24 = "cfd-of-a-stirred-reactor-three-impellers-against-textbook-power-and-pumping-numbers"
+JI26 = "heat-transfer-in-plain-dimple-and-half-pipe-jackets-cfd-against-the-correlations"
+_JR = json.load(open(os.path.join(HERE, "..", "journal", "proc", "models", "jacket", "results.json"), encoding="utf-8"))
+JD = _JR["duty"]                                   # plain / dimple / halfpipe: h_cfd, u_cfd, q_cfd and the post's values
 SER6 = {"name": "Equipment sizing series", "part": 6, "of": 7}
 
 # ───────────────────────── reactor and duty (scale-up series) ─────────────────────────
@@ -87,6 +93,12 @@ def fig_resist():
                720, 240, s, 600, x0=0)
 
 
+def fig3d_jacket():
+    """Figure 2 markup with the papers' links and the design flow filled in (V5.97)."""
+    return (fig3d("jacket").replace("{{JI24}}", JI24).replace("{{JI26}}", JI26)
+            .replace("{{FLOW}}", f"{_JR['post']['W_FLOW']:.0f}"))
+
+
 def part6():
     jrows = "".join(f'<tr><td>{r["name"]}</td><td class="num">{f0(r["hj"])}</td><td class="num">{f0(r["u"])}</td><td class="num">{f0(r["q"])}</td><td class="num">{f1(r["t"])}</td></tr>' for r in ROWS)
     body = f"""{CSS}
@@ -130,13 +142,14 @@ def part6():
 <tr><td>Half-pipe jacket plus internal coil</td><td class="num"></td><td class="num"></td><td class="num">{f0(Q_HC)}</td><td class="num">{f1(T_HC)}</td></tr>
 </table>
 <p>The last column is the {f1(Q_RXN)}&nbsp;GJ of reaction heat divided by the capacity: the shortest time over which the reactant can be added without the batch warming up. The better jackets shorten the addition from {f1(PLAIN["t"])} to about {f1(HALF["t"])} hours. The gain is a little less than the rise in {im("U")}, because water that picks up more heat leaves warmer, at {f1(HALF["out"])}&nbsp;°C from the half-pipe jacket, and that trims the mean temperature difference. It is worth having, but it is not a different plant.</p>
+<p><strong>A CFD check.</strong> The water side of all three jackets has since been solved in <a href="{JI26}.html">Chmltech Online Journal Vol.&nbsp;106, Issue&nbsp;26</a>, on a short repeating section of each jacket at this water flow. The solved coefficients are {tn(f0(JD["plain"]["h_cfd"]))}, {tn(f0(JD["dimple"]["h_cfd"]))} and {tn(f0(JD["halfpipe"]["h_cfd"]))}&nbsp;W/m²·K for the plain, dimple and half-pipe jackets, against the {tn(f0(PLAIN["hj"]))}, {tn(f0(DIMPLE["hj"]))} and {tn(f0(HALF["hj"]))} used here, so the typical values are on the safe side. Because the batch side is in charge, {im("U")} moves much less: {f0(JD["plain"]["u_cfd"])}, {f0(JD["dimple"]["u_cfd"])} and {f0(JD["halfpipe"]["u_cfd"])}&nbsp;W/m²·K, and the capacities become {f0(JD["plain"]["q_cfd"])}, {f0(JD["dimple"]["q_cfd"])} and {f0(JD["halfpipe"]["q_cfd"])}&nbsp;kW against the {f0(PLAIN["q"])}, {f0(DIMPLE["q"])} and {f0(HALF["q"])}&nbsp;kW in the table. The paper's dimple cell is idealized and its result unvalidated, and its sections are straight channels without baffle leakage or nozzles, so the design still rests on the typical values above.</p>
 <h2>Step 6: add area when the wall is not enough</h2>
 <p>The larger gains come from more area. An internal coil of 2-inch pipe, {C_TURNS} turns at {C_DIA:g}&nbsp;m diameter, adds {f1(A_C)}&nbsp;m². It also works better per square metre than the jacket, because its wall is only {C_WALL * 1000:.1f}&nbsp;mm thick and water runs fast inside it: about {f0(U_C)}&nbsp;W/m²·K. With the same {f0(W_FLOW)}&nbsp;m³/h of water shared between jacket and coil, the coil adds {f0(Q_C)}&nbsp;kW, which takes the plain-jacketed reactor to {f0(Q_PC)}&nbsp;kW and the addition down to {f1(T_PC)}&nbsp;hours. More water would raise it further.</p>
 <p>The price is paid elsewhere. A coil is hard to clean between products, it disturbs the flow pattern the agitator was chosen for, and a pinhole puts cooling water into the batch. Where those matter, the alternative is an external loop: the batch is pumped through a heat exchanger whose area can be whatever the duty needs. Either way, the choice between jacket, coil and loop is made at the design basis stage, because it changes the vessel, the agitator and the layout.</p>
 <h2>Step 7: check the worst case</h2>
 <p>The capacity has to be compared with what happens when things go wrong, not only with the design rate. If the whole charge were added in one hour, as in the laboratory procedure, the heat would arrive at {f0(Q_1H)}&nbsp;kW. The plain jacket removes {f0(PLAIN["q"])}&nbsp;kW. The difference starts warming the batch at about {f0(RISE_1H)}&nbsp;K an hour, and it heads for the boiling point of {f0(T_BOIL)}&nbsp;°C. No jacket in the table would hold that rate. The protection is the addition rate itself, a high-temperature trip on the feed, and the analysis in <a href="{RUN}.html">What Happens If the Cooling Fails</a>.</p>
 <p>Two other cases belong in the check: cooling water at its summer temperature, which shrinks the temperature difference, and the start of the addition, when the level is low and only part of the jacket is doing anything.</p>
-{fig3d("jacket")}<h2>The data sheet</h2>
+{fig3d_jacket()}<h2>The data sheet</h2>
 <table>
 <tr><th>Item</th><th>R-101 jacket, base case</th></tr>
 <tr><td>Vessel</td><td>{f0(V_B * 1000)}&nbsp;L batch, {f2(D_R)}&nbsp;m diameter, stainless steel, {f0(WALL_T * 1000)}&nbsp;mm wall</td></tr>
@@ -147,6 +160,7 @@ def part6():
 <tr><td>Overall coefficient</td><td>{f0(PLAIN["u"])}&nbsp;W/m²·K</td></tr>
 <tr><td>Heat of reaction to remove</td><td>{f0(Q_GEN)}&nbsp;kW average over a {f0(T_ADD)}-hour addition</td></tr>
 <tr><td>Cooling capacity</td><td>{f0(PLAIN["q"])}&nbsp;kW</td></tr>
+<tr><td>CFD check</td><td>Water-side coefficient {tn(f0(JD["plain"]["h_cfd"]))}&nbsp;W/m²·K, U {f0(JD["plain"]["u_cfd"])}&nbsp;W/m²·K, capacity {f0(JD["plain"]["q_cfd"])}&nbsp;kW (<a href="{JI26}.html">Journal Vol.&nbsp;106, Issue&nbsp;26</a>)</td></tr>
 </table>
 <h2>Common mistakes</h2>
 <ul>
@@ -170,7 +184,7 @@ def part6():
     return dict(slug=Z6, title="Sizing a Reactor Jacket: Jacket Types, Heat Transfer Area and Cooling Capacity",
                 desc="How a reactor jacket is sized: plain, dimple and half-pipe jackets compared, overall coefficient, cooling capacity, coils and the worst case.",
                 cats=["process-engineering"], tags=["reactor jacket", "half-pipe jacket", "dimple jacket", "heat transfer coefficient", "cooling capacity", "process design"],
-                body=body, date=DATE, author="Quak Foo Lee", read="10 min read", series=SER6, cover_label="Equipment sizing",
+                body=body, date=DATE, updated=UPDATED, author="Quak Foo Lee", read="10 min read", series=SER6, cover_label="Equipment sizing",
                 related=[U1, RUN, Z2])
 
 
