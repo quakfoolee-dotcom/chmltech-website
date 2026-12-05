@@ -99,6 +99,7 @@ TOPIC = {
     "heat-transfer-in-plain-dimple-and-half-pipe-jackets-cfd-against-the-correlations": ["process-engineering"],  # V5.95
     "a-flow-solver-in-the-browser-the-lattice-boltzmann-method-behind-the-live-cfd-figures": ["process-engineering"],
     "can-an-ai-agent-set-up-and-run-a-cfd-case-fifteen-attempts-at-five-problems-in-openfoam": ["artificial-intelligence", "process-engineering"],  # Issue 28
+    "from-sop-to-working-agent-building-a-quote-request-agent-for-a-small-fabrication-shop": ["artificial-intelligence"],  # Issue 29
 }
 
 
