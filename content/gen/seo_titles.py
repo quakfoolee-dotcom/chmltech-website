@@ -113,6 +113,7 @@ POST_TITLES = {
     "cfd-of-a-stirred-reactor-three-impellers-against-textbook-power-and-pumping-numbers": "Stirred Reactor CFD: Three Impellers Tested",
     "ai-surrogate-models-for-cfd-answers-in-milliseconds-and-where-they-fail": "AI Surrogates for CFD: Fast, and Where They Fail",
     "heat-transfer-in-plain-dimple-and-half-pipe-jackets-cfd-against-the-correlations": "Reactor Jacket CFD vs Heat Transfer Correlations",
+    "a-flow-solver-in-the-browser-the-lattice-boltzmann-method-behind-the-live-cfd-figures": "A Lattice Boltzmann CFD Solver in the Browser",
     "stocking-critical-spare-parts-under-uncertainty-when-abc-analysis-and-safety-stock-formulas-fail": "Stocking Critical Spare Parts Under Uncertainty",
     "setting-cost-contingency-by-monte-carlo-p50-p80-and-the-risks-behind-them-for-a-100-million-process-plant": "Setting Cost Contingency by Monte Carlo",
     "sizing-the-feed-preheater-under-fouling-uncertainty-area-margin-cleaning-and-condensate-stall": "Sizing a Feed Preheater for Fouling",

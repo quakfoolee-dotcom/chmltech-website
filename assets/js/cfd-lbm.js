@@ -15,11 +15,19 @@
          the domain in unsteady flow, so use it for steady internal flows (channels, pipes with walls) and keep
          the default outlet, with the sponge, for wakes and other unsteady flows.
    - Sponge: in the last opts.sponge of the channel (default 0.12) the viscosity rises to 0.1 to absorb eddies.
-   - Top and bottom: free slip (specular reflection), or periodic with opts.periodicY.
+   - Top and bottom: free slip (specular reflection), or periodic with opts.periodicY. With opts.lid = U the top
+     boundary is instead a no-slip wall moving at speed U along x (halfway bounce-back with the moving-wall
+     momentum term), for the lid-driven cavity; make the other three walls solid nodes in the mask (Journal Vol. 106, Issue 27).
+     Corners: a diagonal link from a top corner node that points into the corner crosses the boundary at the corner
+     point itself, where the moving lid meets a still side wall. That link bounces back as from a still wall (no lid
+     momentum): giving it the lid's momentum makes the lid act half a node beyond its ends, and in the cavity tests of
+     Issue 27 it held the error to first order (u min 9.9% off the benchmark at 64 x 64 against 3.1% with this rule).
+   - opts.magic sets the TRT magic parameter (default 1/4); (tau - 1/2)^2 reproduces BGK, 3/16 puts a bounce-back
+     wall exactly halfway in Poiseuille flow (added for the verification runs of Journal Vol. 106, Issue 27).
    All quantities are in lattice units: one node spacing, one time step, density about 1.
 
    API (browser: window.CfdLbm; Node: require('./cfd-lbm.js'))
-     var sim = CfdLbm.create(nx, ny, { nu: 0.02, u: 0.08, periodicY: false, sponge: 0.12, outlet: 'gradient' });
+     var sim = CfdLbm.create(nx, ny, { nu: 0.02, u: 0.08, periodicY: false, sponge: 0.12, outlet: 'gradient', lid: undefined, magic: 0.25 });
      sim.setObstacle(mask)   mask: Uint8Array(nx*ny), 1 = solid. Index = x + y*nx.
      sim.setNu(nu); sim.setInlet(u)
      sim.step(n)             advance n time steps
@@ -42,6 +50,7 @@
     var ux = new Float32Array(N), uy = new Float32Array(N), rho = new Float32Array(N), solid = new Uint8Array(N);
     var nu = opts.nu || 0.02, uin = opts.u === undefined ? 0.08 : opts.u, periodicY = !!opts.periodicY, pOut = opts.outlet === 'pressure';
     var fx = 0, fy = 0, sponge = opts.sponge === undefined ? 0.12 : opts.sponge;
+    var lid = opts.lid === undefined ? null : +opts.lid, magic = opts.magic === undefined ? 0.25 : +opts.magic;
     var WP = new Float32Array(nx), WM = new Float32Array(nx);
     /* relaxation rates per column. In the sponge zone in front of the outlet the viscosity rises smoothly to
        0.1 lattice units, which damps eddies before they reach the outlet and stops pressure waves reflecting
@@ -50,7 +59,7 @@
       var x0 = nx * (1 - sponge);
       for (var x = 0; x < nx; x++) {
         var a = sponge > 0 && x > x0 ? (x - x0) / (nx - x0) : 0, v = nu + (Math.max(nu, 0.1) - nu) * a * a;
-        var tp = 3 * v + 0.5, tm = 0.5 + 0.25 / (tp - 0.5);
+        var tp = 3 * v + 0.5, tm = 0.5 + magic / (tp - 0.5);
         WP[x] = 1 / tp; WM[x] = 1 / tm;
       }
     }
@@ -114,6 +123,10 @@
               if (tx < 0 || tx >= nx) continue;                 /* left/right columns are rebuilt below */
               if (ty < 0 || ty >= ny) {
                 if (periodicY) ty = (ty + ny) % ny;
+                else if (lid !== null && ty >= ny) {        /* moving lid: bounce back with momentum 6 w_i rho (e_i . U), */
+                  /* except on a corner link whose side neighbour is a wall: that one sees a still wall (see header) */
+                  g[OPP[i] * N + k] = fs - (solid[tx + y * nx] ? 0 : 6 * W[i] * rho[k] * EX[i] * lid); continue;
+                }
                 else { var m = MIRY[i]; if (!solid[tx + y * nx]) g[m * N + tx + y * nx] = fs; continue; }
               }
               var t = tx + ty * nx;
@@ -150,7 +163,7 @@
       },
       fields: function () { return { nx: nx, ny: ny, ux: ux, uy: uy, rho: rho, solid: solid }; },
       force: function () { return { fx: fx, fy: fy }; },
-      params: function () { return { nu: nu, u: uin, tau: 3 * nu + 0.5 }; }
+      params: function () { return { nu: nu, u: uin, tau: 3 * nu + 0.5, magic: magic, lid: lid }; }
     };
     function collidePair(k, i, j, r, u, v, uu, wp, wm) {
       var a = f[i * N + k], b = f[j * N + k];

@@ -97,6 +97,7 @@ TOPIC = {
     "cfd-of-a-stirred-reactor-three-impellers-against-textbook-power-and-pumping-numbers": ["process-engineering"],  # V5.91
     "ai-surrogate-models-for-cfd-answers-in-milliseconds-and-where-they-fail": ["artificial-intelligence", "process-engineering"],  # V5.92
     "heat-transfer-in-plain-dimple-and-half-pipe-jackets-cfd-against-the-correlations": ["process-engineering"],  # V5.95
+    "a-flow-solver-in-the-browser-the-lattice-boltzmann-method-behind-the-live-cfd-figures": ["process-engineering"],
 }
 
 
