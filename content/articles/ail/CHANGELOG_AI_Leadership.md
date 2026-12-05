@@ -1,5 +1,12 @@
 # AI Leadership series — changelog
 
+## V4 — 2026-12-04 (site V5.111)
+- Three optional extra parts: Part 9, choosing AI vendors and partners (with a vendor scorecard); Part 10, responsible AI and customer trust (with a customer-facing AI risk check); Part 11, from AI pilots to an AI operating system (with a stage figure and a maturity check). New sources were added to `ailcommon.py`. Each part can set its own `DATE` and `CHECKED`.
+- The series is now 11 parts. Part 8 is relabelled as the last core part and links to Part 9. Part 1's intro is updated. The series box shows "eleven parts".
+- Scorecard: governance now points to Parts 4 and 10, and data and tools to Parts 9 and 11; Parts 9–11 are added to the series list.
+- Site-wide links (`ail_links.py`) and the AI menu now say eleven guides and list all 11 parts.
+- Red-team report: `redteam/REDTEAM_PARTS_9-11_V4.md` (19 facts checked, 8 page findings, all addressed).
+
 ## Draft V3 — 2026-12-03 (not yet published)
 Red-team fixes (reports in `redteam/REDTEAM_FACTS_V2.md`, 23 findings, and `redteam/REDTEAM_PAGES_V2.md`, 23 findings; all addressed).
 - Facts: McKinsey 2026 sample described correctly (about a third of respondents at $1B+ firms, not weighted to them); KPMG 24%/34%

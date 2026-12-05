@@ -1,8 +1,8 @@
-"""Shared helpers for the AI Leadership series (Draft V1, 2026-12-03): slugs, sources and numbered citations,
+"""Shared helpers for the AI Leadership series (Draft V1, 2026-12-03; Parts 9-11 added 2026-12-04): slugs, sources and numbered citations,
 series box and navigation. Generic HTML and SVG helpers (Fig, callout, stats, slider, calc, kpi, svg_*) come from
 the Canada SME outlook series (content/articles/econ/ecommon.py) so both series look the same.
 
-Sources: content/articles/ail/p1.py ... p8.py (one per part). Build: python3 content/articles/ail_articles.py
+Sources: content/articles/ail/p1.py ... p11.py (one per part). Build: python3 content/articles/ail_articles.py
 """
 import os, re, sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "econ"))
@@ -10,17 +10,21 @@ import ecommon as EC
 from ecommon import Fig, callout, stats, slider, calc, kpi, svg_open, txt, rect, line, circle, C  # noqa: F401
 
 SER_NAME = "AI Leadership series"
-OF = 8
+OF = 11
 SLUGS = {1: "ai-is-a-leadership-decision-not-an-it-project", 2: "one-page-ai-strategy-for-smes",
          3: "budgeting-for-ai-real-cost-and-payback-for-smes", 4: "ai-governance-for-small-businesses",
          5: "leading-your-people-through-ai-change", 6: "ai-skills-by-role-upskill-hire-or-partner",
-         7: "managing-a-hybrid-team-of-people-and-ai-agents", 8: "measuring-ai-kpis-and-the-90-day-review"}
+         7: "managing-a-hybrid-team-of-people-and-ai-agents", 8: "measuring-ai-kpis-and-the-90-day-review",
+         9: "choosing-ai-vendors-and-partners-for-smes", 10: "responsible-ai-and-customer-trust-for-smes",
+         11: "from-ai-pilots-to-an-ai-operating-system"}
 PARTS = [(1, "AI is a leadership decision, not an IT project"), (2, "A one-page AI strategy"),
          (3, "Budgeting for AI: real cost and payback"), (4, "AI governance for a 20-person company"),
          (5, "Leading your people through AI change"), (6, "AI skills by role: upskill, hire or partner"),
-         (7, "Managing a hybrid team of people and AI agents"), (8, "Measuring AI: KPIs and the 90-day review")]
+         (7, "Managing a hybrid team of people and AI agents"), (8, "Measuring AI: KPIs and the 90-day review"),
+         (9, "Choosing AI vendors and partners"), (10, "Responsible AI and customer trust"),
+         (11, "From AI pilots to an AI operating system")]
 SERIES = dict(PARTS)
-PUBLISHED = {1, 2, 3, 4, 5, 6, 7, 8}   # parts that exist; any others show as "coming soon" (no broken links)
+PUBLISHED = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}   # parts that exist; any others show as "coming soon" (no broken links)
 CASE = "Coastline Supply"      # the fictional worked-example company used in every part
 
 SOURCES = dict(EC.SOURCES)
@@ -55,6 +59,30 @@ SOURCES.update({
                  "https://www.bcg.com/en-us/capabilities/digital-technology-data/data-analytics"),
     "moffatt": ("Civil Resolution Tribunal of British Columbia: Moffatt v. Air Canada, 2024 BCCRT 149 (14 February 2024)",
                 "https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do"),
+    "opc_xborder": ("Office of the Privacy Commissioner of Canada: Guidelines for processing personal data across borders (January 2009; confirmed unchanged in 2019)",
+                    "https://www.priv.gc.ca/en/privacy-topics/personal-information-transferred-across-borders/gl_dab_090127/"),
+    "qc_17": ("LégisQuébec: Act respecting the protection of personal information in the private sector, CQLR c P-39.1, s. 17 (communication outside Québec)",
+              "https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1"),
+    "mt_c36": ("Miller Thomson: A framework without a rulebook, Canada's new AI strategy and its implications for businesses (2026; Bill C-36 introduced 15 June 2026)",
+               "https://www.millerthomson.com/en/insights/technology-ip-and-privacy/a-framework-without-a-rulebook-canadas-new-ai-strategy-and-its-implications-for-businesses/"),
+    "openai_biz": ("OpenAI: Business data privacy, security and compliance (checked December 2026)",
+                   "https://openai.com/business-data/"),
+    "cyber_ai10": ("Canadian Centre for Cyber Security: Top 10 artificial intelligence security actions, primer (ITSAP.10.049)",
+                   "https://www.cyber.gc.ca/en/guidance/top-10-artificial-intelligence-security-actions-primer-itsap10049"),
+    "blg_cb": ("BLG: AI transparency, the Competition Bureau weighs in (October 2026), on the Bureau's submission Advancing artificial intelligence transparency (23 September 2026) to ISED's consultation",
+               "https://www.blg.com/en/insights/2026/10/ai-transparency-the-competition-bureau-weighs-in"),
+    "opc_genai": ("Federal, provincial and territorial privacy regulators: Principles for responsible, trustworthy and privacy-protective generative AI technologies (7 December 2023)",
+                  "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/gd_principles_ai/"),
+    "ised_code": ("Innovation, Science and Economic Development Canada: Minister Champagne launches voluntary code of conduct relating to advanced generative AI systems (27 September 2023)",
+                  "https://www.canada.ca/en/innovation-science-economic-development/news/2023/09/minister-champagne-launches-voluntary-code-of-conduct-relating-to-advanced-generative-ai-systems.html"),
+    "kpmg_ca_trust": ("KPMG in Canada: Canada lagging global peers in AI trust and literacy (June 2025; 1,025 people surveyed in Canada)",
+                      "https://kpmg.com/ca/en/insights/2025/06/canada-lagging-global-peers-in-ai-trust-and-literacy.html"),
+    "opc_breach": ("Office of the Privacy Commissioner of Canada: What you need to know about mandatory reporting of breaches of security safeguards",
+                   "https://www.priv.gc.ca/en/privacy-topics/privacy-breaches/respond-to-a-privacy-breach-at-your-business/gd_pb_201810/"),
+    "gartner_poc": ("Gartner: Gartner predicts 30% of generative AI projects will be abandoned after proof of concept by end of 2025 (29 July 2024)",
+                    "https://www.gartner.com/en/newsroom/press-releases/2024-07-29-gartner-predicts-30-percent-of-generative-ai-projects-will-be-abandoned-after-proof-of-concept-by-end-of-2025"),
+    "cpa_on": ("CPA Ontario: AI for All, Canada's national AI strategy, highlights and takeaways for CPAs (12 June 2026)",
+               "https://www.cpaontario.ca/insights/blog/canadas-national-ai-strategy"),
 })
 
 
@@ -82,13 +110,16 @@ def plink(part, text=None):
     return f'<a href="{SLUGS[part]}.html">{t}</a>' if part in PUBLISHED else f'{t} <em>(coming soon)</em>'
 
 
+WORDS = {8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
+
+
 def series_box(part):
     def item(p, t):
         if p == part: return f'<li class="cur">{t} <em>(this article)</em></li>'
         if p in PUBLISHED: return f'<li><a href="{SLUGS[p]}.html">{t}</a></li>'
         return f'<li class="soon">{t} <em>(coming soon)</em></li>'
     items = "".join(item(p, t) for p, t in PARTS)
-    return (f'<div class="ec-series"><p>{SER_NAME}: eight parts</p><ol>{items}</ol>'
+    return (f'<div class="ec-series"><p>{SER_NAME}: {WORDS[OF]} parts</p><ol>{items}</ol>'
             '<p class="ail-tool">Not sure where to start? Take the free <a href="../ai-leadership-scorecard.html">AI Leadership Readiness Scorecard</a>; '
             'it points each weak area to the part that fixes it.</p></div>')
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## V5.111 — 2026-12-04
+- **AI Leadership series, Parts 9 to 11** (optional extras after the core eight), each with an interactive tool:
+  - Part 9, choosing AI vendors and partners: ten questions for vendors, privacy accountability (PIPEDA, Quebec s. 17), contract terms, lock-in and exit, and a three-vendor scorecard with must-have criteria.
+  - Part 10, responsible AI and customer trust: the lessons of Moffatt v. Air Canada, the rules that apply in December 2026, five commitments, when to disclose AI, handling AI errors, and a customer-facing AI risk check.
+  - Part 11, from AI pilots to an AI operating system: why pilots stall, four stages (figure), six building blocks, a 12-month roadmap, and a maturity check.
+- The series now has 11 parts on every page: series boxes, previous/next navigation (Part 8 now leads to Part 9), card labels, the scorecard (areas mapped to Parts 9–11), the Insights "Lead and manage AI" goal, the site-wide AI Leadership bands and sidebar card, and the AI menu.
+- Fix: `content/gen/series_labels.py` now recognizes clean article links (without `.html`), so series labels on cards refresh again.
+- Styles: V2 block at the end of `assets/css/ail.css`. Series changelog and red-team report: `content/articles/ail/`.
+
 ## V5.110 — 2026-12-04
 - **The site now points to the AI Leadership series.** All links are added on every build by the new `content/gen/ail_links.py` (run from `seo_pass.py`, between `<!--ail-*-->` markers, safe to rerun):
   - **AI articles** (49 posts in the Insights category Artificial Intelligence, journal papers included; not the series itself): a compact "AI Leadership series" card in the sidebar, under the Contents box and above "Work with Chmltech", with "Start with Part 1" and a link to the free scorecard.

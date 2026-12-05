@@ -24,10 +24,10 @@ descr = ('Score how well your business leads and manages AI in six areas: strate
          'measurement. Free priorities and a 90-day plan.')
 AREAS = [
     ('Strategy and priorities', 'Business priorities for AI, chosen use cases, a one-page plan and who leads it.', 'Parts 1 and 2'),
-    ('Governance and risk', 'An AI use policy, business accounts, human checks before AI reaches customers, and knowing what is in use.', 'Part 4'),
+    ('Governance and risk', 'An AI use policy, business accounts, human checks before AI reaches customers, and knowing what is in use.', 'Parts 4 and 10'),
     ('People and change', 'What staff have been told, AI champions, openness about mistakes and redesigned workflows.', 'Part 5'),
     ('Skills and roles', 'Basic AI training, managers&rsquo; judgement, practice time and outside know-how.', 'Part 6'),
-    ('Data, processes and tools', 'Clean core data, documented workflows, how tools are chosen and the security basics.', 'Part 3 and related guides'),
+    ('Data, processes and tools', 'Clean core data, documented workflows, how tools are chosen and the security basics.', 'Parts 9 and 11'),
     ('Investment and measurement', 'Baselines, budgets and payback tests, regular stop-fix-scale reviews and tracking AI spend.', 'Parts 3 and 8')]
 cards = ''.join(f'<div class="cy-card"><h3>{n}</h3><p>{d}</p><p class="cy-ctl">AI Leadership series, {p}</p></div>' for n, d, p in AREAS)
 FAQ = [
@@ -147,6 +147,9 @@ page = f'''<!doctype html>
     <a href="post/ai-skills-by-role-upskill-hire-or-partner.html">Part 6: AI skills by role: upskill, hire or partner<span aria-hidden="true">→</span></a>
     <a href="post/managing-a-hybrid-team-of-people-and-ai-agents.html">Part 7: Managing a hybrid team of people and AI agents<span aria-hidden="true">→</span></a>
     <a href="post/measuring-ai-kpis-and-the-90-day-review.html">Part 8: Measuring AI: KPIs and the 90-day review<span aria-hidden="true">→</span></a>
+    <a href="post/choosing-ai-vendors-and-partners-for-smes.html">Part 9: Choosing AI vendors and partners<span aria-hidden="true">→</span></a>
+    <a href="post/responsible-ai-and-customer-trust-for-smes.html">Part 10: Responsible AI and customer trust<span aria-hidden="true">→</span></a>
+    <a href="post/from-ai-pilots-to-an-ai-operating-system.html">Part 11: From AI pilots to an AI operating system<span aria-hidden="true">→</span></a>
     <a href="cyber-readiness-assessment.html"><strong>Also free: Cyber Readiness Assessment</strong><span aria-hidden="true">→</span></a>
   </div>
 </div></section>

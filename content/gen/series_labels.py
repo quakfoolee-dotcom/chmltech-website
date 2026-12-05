@@ -20,7 +20,7 @@ for f in glob.glob(os.path.join(ROOT, "content", "articles", "*.json")):
 
 def fix(m):
     blk = m.group(0)
-    s = re.search(r'href="(?:\.\./)?post/([^"]+)\.html"', blk)
+    s = re.search(r'href="(?:\.\./)?post/([^"#?]+?)(?:\.html)?"', blk)   # V5.111: clean URLs (no .html) too
     if not s or s.group(1) not in LABELS: return blk
     blk = re.sub(r'<p class="series"[^>]*>.*?</p>', "", blk, count=1, flags=re.S)
     return blk.replace("<h3>", LABELS[s.group(1)] + "<h3>", 1)
