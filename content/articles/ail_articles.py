@@ -41,6 +41,10 @@ def article(n):
     body = ('<link rel="stylesheet" href="../assets/css/econ.css"><link rel="stylesheet" href="../assets/css/ail.css"><div class="ec ail">'
             + A.series_box(n) + body + A.sources_html(order, getattr(mod, "CHECKED", "3 December 2026")) + A.series_nav(n) + NOTE + '</div>' + scripts)
     rel = [A.SLUGS[p] for p in sorted(A.PUBLISHED) if p != n]
+    # V5.113: stop the build if helper code was left as literal text (e.g. {cite("x")} inside a plain string)
+    left = re.findall(r'\{(?:cite|plink|CASE)\b[^}]*\}', body)
+    if left:
+        raise SystemExit(f"Part {n}: unrendered template code in the page: {left[:3]}")
     return dict(slug=mod.SLUG, title=mod.TITLE, desc=mod.DESC, cats=CATS, tags=mod.TAGS, body=body, date=getattr(mod, "DATE", DATE),
                 author="Quak Foo Lee", read=f"{mod.READ} min read", order=n, cover_label="AI Leadership",
                 related=rel, series={"name": A.SER_NAME, "part": n, "of": A.OF})

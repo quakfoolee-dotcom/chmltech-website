@@ -1,5 +1,8 @@
 # AI Leadership series — changelog
 
+## V4.2 — 2026-12-04 (site V5.113)
+- Fixed three citations that printed as raw code in callouts: Part 9 had two (Gartner, Competition Bureau) and Part 10 had one (Competition Bureau). The build now fails if template code is left in a page.
+
 ## V4.1 — 2026-12-04 (site V5.112)
 - Part 9: Table 5 shortened to fit the article column, with details moved to the caption. The vendor scorecard's name boxes moved above the table, so the table fits at every width, phones included.
 

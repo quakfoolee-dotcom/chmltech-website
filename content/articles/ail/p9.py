@@ -104,7 +104,7 @@ BODY = f"""
 <h2>Buy, partner or build: who you are choosing</h2>
 <p>In the MIT NANDA study, AI tools bought from specialist vendors or delivered with a partner reached deployment about twice as often as tools companies built themselves{cite('bdw_nanda')}. For an SME that settles the first question: start by looking for a product or partner. The second question is which kind of supplier you need.</p>
 {T_TYPES}
-{callout('Beware of AI labels', '<p>Gartner estimates that only about 130 of the thousands of vendors marketing "agentic" AI offer real agent capabilities; the rest are relabelled chatbots and automation tools{cite("gartner_ag")}. Canada&rsquo;s Competition Bureau has said there is no &ldquo;AI exception&rdquo; to the law: claims such as &ldquo;AI-powered&rdquo; must not suggest more than the product does, and performance claims need proper testing before they are made{cite("blg_cb")}. Ask to see the tool work on your documents, not the demo set.</p>', 'warn')}
+{callout('Beware of AI labels', '<p>Gartner estimates that only about 130 of the thousands of vendors marketing "agentic" AI offer real agent capabilities; the rest are relabelled chatbots and automation tools' + cite("gartner_ag") + '. Canada&rsquo;s Competition Bureau has said there is no &ldquo;AI exception&rdquo; to the law: claims such as &ldquo;AI-powered&rdquo; must not suggest more than the product does, and performance claims need proper testing before they are made' + cite("blg_cb") + '. Ask to see the tool work on your documents, not the demo set.</p>', 'warn')}
 
 <h2>Ten questions to ask before you sign</h2>
 <p>Put the same questions to every shortlisted vendor, in writing. The answers make comparison easy and often decide the choice on their own.</p>

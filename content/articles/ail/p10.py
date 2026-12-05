@@ -103,7 +103,7 @@ BODY = f"""
 <h2>When to tell people AI is involved</h2>
 <p>The simple rule: tell people when they are dealing directly with AI, or when AI decides something about them. You do not need to label every email a person drafted with AI help and then checked; the person who sends it owns it.</p>
 {T_DISC}
-{callout('Labels are not a shield', '<p>The Competition Bureau has said a label alone may not be enough: "AI-generated" or "may contain errors" does not cure an inaccurate or misleading claim{cite("blg_cb")}. Disclosure tells people what they are dealing with. Checking what the AI says is still your job.</p>', 'warn')}
+{callout('Labels are not a shield', '<p>The Competition Bureau has said a label alone may not be enough: "AI-generated" or "may contain errors" does not cure an inaccurate or misleading claim' + cite("blg_cb") + '. Disclosure tells people what they are dealing with. Checking what the AI says is still your job.</p>', 'warn')}
 
 <h2>When AI gets it wrong</h2>
 <p>It will. Plan the response before it happens, using the error log from {plink(5, 'Part 5')}:</p>
