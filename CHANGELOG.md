@@ -1,5 +1,14 @@
 # Changelog
 
+## V5.120 — 2026-12-05
+- **New Chmltech Online Journal paper: Vol. 106, Issue 29, "From SOP to Working Agent: Building a Quote-Request Agent for a Small Fabrication Shop, Step by Step"** (Artificial Intelligence; `post/from-sop-to-working-agent-building-a-quote-request-agent-for-a-small-fabrication-shop`; Division of Artificial Intelligence and Machine Learning). Paper 2 of the "Building AI Agents for SMEs" series plan: the hands-on build that the existing agent papers did not cover.
+  - Worked example: an illustrative 40-person Vancouver fabricator, 60 quote requests a week (same figures as "AI Agents 101"). SOP to agent specification, nine MCP tools (six read, three write, no send/approve/discount tool), pricing in code (Eqs. 1–3), ten routing rules, nine server-side checks on the original request text, short system prompt, harness with turn limit, logs and fallback.
+  - Testing: 21 unit tests (including 16 one-field tampering attacks from two red-team rounds), a 26-request answer key with two prompt injections, a dry run through the real MCP server; go-live gates for routing, escalation recall, injections, field accuracy and price error. A live-model run is stated as not yet done (first step of the shadow trial).
+  - Payback recomputed with realistic routing: 8.8 months (5.6 in "AI Agents 101"), sensitivity 7.1 to 11.5 months.
+  - 4,745 words, 4 figures (before/after swim lanes, architecture, request flow), 12 tables, 8 equations, 2 listings, 15 references, 28-page PDF. Download `chmltech-quote-agent.zip` (MCP SDK 2.3, tested on Python 3.13).
+- **Reviews:** reference check (2 citations corrected) and two independent red-team rounds. Round 1 found that the draft tool trusted the model's part data (one-field tampering produced drafts for escalation cases), invalid inputs, loose material matching and false price warnings; round 2 found the same weakness on the new cases. All fixed in code and the paper's safety wording limited to what the tests show. Reports in `content/journal/quoteagent/`.
+- Site: card and listings (248 articles; homepage stat stays 240+), Insights finder ("Build AI agents and systems", first), `journal_pages.py` topic, `seo_titles.py` title. Sources: `content/journal/<slug>.json`, figures `content/journal/figures/<slug>/`, build notes `content/journal/quoteagent/README.md`.
+
 ## V5.119 — 2026-12-05
 - **Vol. 106, Issue 28 ("Can an AI Agent Set Up and Run a CFD Case?") moved to the Division of Artificial Intelligence and Machine Learning** (was Clean Energy Technology Innovation), matching the other AI agent papers such as Issue 22. Changed in the page, its JSON source and `content/journal/proc/paper_v106_i28.py` (so a rebuild keeps it); PDF `assets/journal/pdf/chmltech-journal-vol106-issue28.pdf` reprinted with `content/journal/proc/print_pdf.py` (21 pages, otherwise unchanged).
 

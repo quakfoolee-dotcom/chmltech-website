@@ -116,6 +116,7 @@ POST_TITLES = {
     "heat-transfer-in-plain-dimple-and-half-pipe-jackets-cfd-against-the-correlations": "Reactor Jacket CFD vs Heat Transfer Correlations",
     "a-flow-solver-in-the-browser-the-lattice-boltzmann-method-behind-the-live-cfd-figures": "A Lattice Boltzmann CFD Solver in the Browser",
     "can-an-ai-agent-set-up-and-run-a-cfd-case-fifteen-attempts-at-five-problems-in-openfoam": "Can an AI Agent Run a CFD Case? 15 Attempts Tested",
+    "from-sop-to-working-agent-building-a-quote-request-agent-for-a-small-fabrication-shop": "Build a Quote-Request AI Agent for a Small Shop",
     "stocking-critical-spare-parts-under-uncertainty-when-abc-analysis-and-safety-stock-formulas-fail": "Stocking Critical Spare Parts Under Uncertainty",
     "setting-cost-contingency-by-monte-carlo-p50-p80-and-the-risks-behind-them-for-a-100-million-process-plant": "Setting Cost Contingency by Monte Carlo",
     "sizing-the-feed-preheater-under-fouling-uncertainty-area-margin-cleaning-and-condensate-stall": "Sizing a Feed Preheater for Fouling",
