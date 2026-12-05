@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Is Your Contingency a Guess? Monte Carlo</title>
+<meta name="description" content="Why a flat 10% contingency is overrun more often than not, what a P80 means, and an eight-step Monte Carlo method for a process plant estimate.">
+<link rel="canonical" href="https://www.chmltech.com/post/is-your-contingency-a-guess-setting-capital-contingency-with-monte-carlo">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chmltech Ltd.">
+<meta property="og:title" content="Is Your Contingency a Guess? Monte Carlo">
+<meta property="og:description" content="Why a flat 10% contingency is overrun more often than not, what a P80 means, and an eight-step Monte Carlo method for a process plant estimate.">
+<meta property="og:image" content="https://www.chmltech.com/assets/media/covers/is-your-contingency-a-guess-setting-capital-contingency-with-monte-carlo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/styles.css?v=24eb379f">
+<meta property="og:url" content="https://www.chmltech.com/post/is-your-contingency-a-guess-setting-capital-contingency-with-monte-carlo">
+<meta property="og:locale" content="en_CA">
+<meta property="article:published_time" content="2026-12-04">
+<meta property="article:modified_time" content="2026-12-04">
+<meta property="article:author" content="https://www.chmltech.com/about">
+<script type="application/ld+json" data-seo="v1">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.chmltech.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://www.chmltech.com/insights"},{"@type":"ListItem","position":3,"name":"Is Your Contingency a Guess? Monte Carlo","item":"https://www.chmltech.com/post/is-your-contingency-a-guess-setting-capital-contingency-with-monte-carlo"}]}]}</script>
+<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)chmltech\.com$/.test(l.location.hostname))return;try{var q=new URLSearchParams(l.location.search).get("notrack");if(q==="on")localStorage.setItem("chm_notrack","1");if(q==="off")localStorage.removeItem("chm_notrack");if(q)alert("Chmltech analytics "+(q==="on"?"OFF":"ON")+" for this browser.");if(localStorage.getItem("chm_notrack")==="1")return;}catch(e){}c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zcd5uqw2cz");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../"><img src="../assets/img/chmltech-logo.png" alt="Chmltech" width="85" height="62"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Primary">
+      <a href="../">Home</a>
+      <a href="../industries">Industries</a>
+      <a href="../solutions">Solutions</a>
+      <a href="../training">Training</a>
+      <a href="../insights">Insights</a>
+      <a href="../courses">Courses</a>
+      <div class="nav-dd" data-nav-dd><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-ai">AI<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-dd-menu" id="nav-dd-ai"><a href="../llm-leaderboard"><strong>AI Models</strong><span>LLM leaderboard: scores and cost</span></a><a href="../open-source-llm-leaderboard"><strong>Open-Source Models</strong><span>Hugging Face models you can run yourself</span></a><a href="../ai-tools"><strong>AI Tools Landscape</strong><span>988 tools mapped, with cost per output</span></a><a href="../post/ai-is-a-leadership-decision-not-an-it-project" class="nav-dd-sep"><strong>AI Leadership series</strong><span>11 guides for owners: strategy, budget, rules, people</span></a></div></div>
+      <a href="../digital-assessment">Digital Assessment</a>
+      <a href="../funding">Funding</a>
+      <a href="../contact">Contact</a>
+      <a class="btn" href="../book">Book Online</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark" style="padding-bottom:72px">
+  <div class="container stack-lg">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../insights">Insights</a></p>
+    <div class="tags"><a href="../insights#cat=process-engineering">Process Engineering</a></div>
+    <h1 class="h-xl" style="font-size:clamp(34px,4.4vw,54px)">Is Your Contingency a Guess? Setting Capital Contingency With Monte Carlo</h1>
+    <p class="post-meta"><span>Quak Foo Lee</span><span>Dec 4, 2026</span><span>6 min read</span></p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px"><div class="container layout-aside">
+  <article class="prose"><details class="a-toc-m" data-toc><summary>Contents</summary><ol><li><a href="#what-contingency-is-for">What contingency is for</a></li><li><a href="#why-a-flat-percentage-fails">Why a flat percentage fails</a></li><li><a href="#what-drives-contingency-on-a-c-100-million-plant">What drives contingency on a C$100 million plant</a></li><li><a href="#the-mistake-that-makes-contingency-too-small">The mistake that makes contingency too small</a></li><li><a href="#how-much-definition-is-worth">How much definition is worth</a></li><li><a href="#setting-contingency-on-your-own-project">Setting contingency on your own project</a></li><li><a href="#downloads">Downloads</a></li></ol></details>
+
+<link rel="stylesheet" href="../assets/css/oee.css?v=e73104f8"><p>Most capital estimates for small and mid-sized process plants carry a flat contingency of 10% or 15%, often chosen by habit. The number looks prudent, but it says nothing about how likely the budget is to be enough. On the C$100 million plant of the Chmltech FEED series, a flat 10% has about a 54% chance of being overrun, and a flat 15% about a one-in-four chance.</p>
+<p>This article explains, without the mathematics, how to set contingency so that it means something: a budget with a stated chance of being enough, and a list of the risks that make up the difference. The numbers come from the Chmltech Online Journal paper <a href="setting-cost-contingency-by-monte-carlo-p50-p80-and-the-risks-behind-them-for-a-100-million-process-plant">Setting Cost Contingency by Monte Carlo</a>.</p>
+<h2 id="what-contingency-is-for">What contingency is for</h2>
+<p>Contingency is money for cost the estimate does not yet show but the project will almost certainly spend: quantities that grow as the design firms up, prices that come in above the estimate, rework, and the risk events that every project meets some of. It is not money for changes in scope, and it is not money for inflation; escalation is better carried in its own reserve, because it depends on the schedule and the market, not on the quality of the estimate.</p>
+<p>The useful way to state a budget is as a percentile. The P50 is the cost the project has an even chance of beating; the P80 is the cost it has an 80% chance of beating. Owners and lenders usually fund near the P80, and the contingency is the difference between that number and the base estimate.</p>
+<h2 id="why-a-flat-percentage-fails">Why a flat percentage fails</h2>
+<p>A flat percentage ignores the two things that decide how much contingency a project needs: how uncertain each part of the estimate is, and which risks the project carries. A plant built on well-proven technology with a firm site and a long-lead reactor already ordered needs far less than the same plant on poor ground with a process not yet run at full scale. The same 10% would be generous for the first and dangerously thin for the second.</p>
+<p>There is a second, less obvious problem. Most of the contingency a project needs is cost the estimate already expects. Estimating ranges are skewed: an item estimated at C$1 million can come in at C$1.3 million far more easily than at C$0.7 million. Risk events add cost with some probability every time. In the worked example, about two-thirds of the P80 contingency was this expected cost, C$5.2 million from the upward skew of the ranges and C$5.9 million from the expected cost of the risk events. Only the last third is protection against bad luck.</p>
+<h2 id="what-drives-contingency-on-a-c-100-million-plant">What drives contingency on a C$100 million plant</h2>
+<p>The journal paper set the contingency for the 50,000-tonne-a-year plant of the FEED series by Monte Carlo simulation of its Class 3 estimate. Each of 12 cost accounts was given a range around its estimate instead of one number, and eight risk events were listed with a probability, a cost and a delay: poor soil, a late reactor, a scale-up problem, a labour shortage and others. The simulation then built the project 50,000 times, each time drawing every account and every risk, and recorded the final cost.</p>
+<p>The result was a P50 of C$110.7 million and a P80 of C$116.4 million, contingencies of 11% and 16% of the base. Two kinds of uncertainty drove most of it:</p>
+<ul>
+<li><strong>Field labour and major equipment</strong> were the largest estimating uncertainties, because they are large accounts with wide ranges.</li>
+<li><strong>The scale-up and soil risks</strong> were the risks whose removal would cut the P80 most, by about C$1.7 million and C$1.2 million. A better pilot programme and a proper geotechnical survey are therefore contingency reductions, not just good practice.</li>
+</ul>
+<h2 id="the-mistake-that-makes-contingency-too-small">The mistake that makes contingency too small</h2>
+<p>The common shortcut, giving each account a range and treating them as independent, understates contingency. In a real project the accounts move together: when labour is short, every account with field labour in it goes up at once; when steel is expensive, piping, structural steel and equipment all rise. Treating them as independent lets the highs and lows cancel, which they do not. In the worked example, ignoring this understated the P80 contingency by 8%, and by 14% when the ranges were twice as wide. The fix is simple: link the accounts that share a driver (materials, labour, engineering) so they move together in the simulation.</p>
+<p>Even done properly, this method tends to understate the spread of real outcomes, because estimators give line items ranges that are too narrow. Treat the P80 from a line-item model as a floor, not a ceiling, especially on a project with new technology.</p>
+<h2 id="how-much-definition-is-worth">How much definition is worth</h2>
+<p>The same plant estimated earlier, with less engineering done, needs much more contingency. The paper widened the ranges and raised the risk probabilities to stand for earlier estimate classes; the scaling factors are illustrative, not from a standard.</p>
+<p class="oee-cap">Table 1. Contingency of the same plant at three stages of definition (P80 above the base estimate)</p>
+<table>
+<tr><th>Estimate class</th><th>Typical stage</th><th>P80 contingency</th><th>What it can support</th></tr>
+<tr><td class="nw">Class 5</td><td>Concept</td><td>38%</td><td>Screening, not funding</td></tr>
+<tr><td class="nw">Class 4</td><td>Feasibility</td><td>27%</td><td>Choosing between options</td></tr>
+<tr><td class="nw">Class 3</td><td>FEED, budget authorisation</td><td>16%</td><td>Funding the project</td></tr>
+<tr><td class="nw">Class 3, first-of-a-kind process</td><td>FEED with an unproven process</td><td>21%</td><td>Funding, with a pilot programme</td></tr>
+</table>
+<p>The step from a Class 5 to a Class 3 estimate, mainly FEED work, cut the contingency by more than half and narrowed the gap between the P50 and the P80 from C$14 million to C$6 million. That narrowing is what makes a project fundable. For a plant built on a process not yet run at full scale, the P80 contingency rose to 21% even at Class 3, and the cheapest way to reduce it is usually more pilot work, not a better estimate.</p>
+<h2 id="setting-contingency-on-your-own-project">Setting contingency on your own project</h2>
+<p>You do not need specialist software. A spreadsheet with a few hundred rows of random draws does the job, and the downloadable template runs 5,000 iterations live in Excel.</p>
+<ol>
+<li><strong>Start from a Class 3 estimate split into 10 to 15 accounts,</strong> each with its base value: equipment, bulk materials, field labour, indirects, engineering and so on.</li>
+<li><strong>Give each account a range,</strong> a low, a most likely and a high value, from the estimator's judgement and past projects. Expect the high side to be further from the base than the low side.</li>
+<li><strong>Link the accounts that share a driver.</strong> Materials accounts move together, labour accounts move together; a correlation of about 0.5 within a group is a reasonable start.</li>
+<li><strong>List the risk events</strong> that are not in any account: each with a probability, a cost and a delay, and price each week of delay at the project's time-dependent indirect cost.</li>
+<li><strong>Carry escalation and exchange rate separately,</strong> as their own reserve, so the contingency measures the estimate and the risks, not the market.</li>
+<li><strong>Run the simulation and read the P50 and P80.</strong> Fund near the P80, and report the contingency as two parts: the expected cost already in the ranges and risks, and the protection above it.</li>
+<li><strong>Rank what moves the P80.</strong> The accounts with the widest ranges and the risks whose removal cuts the P80 most are where engineering effort and risk mitigation pay back.</li>
+<li><strong>Repeat at each stage.</strong> As the design firms up, ranges narrow and risks close, and the contingency should come down with them.</li>
+</ol>
+<p>One caution: AACE's recommended practice for this method, estimate ranging (RP 118R-21), is meant for Class 3 estimates or better on known technology. For an earlier estimate, or a plant with a new process, use the result to show the trend and add a parametric check for the systemic risks the line items miss.</p>
+<h2 id="downloads">Downloads</h2>
+<p>The <a href="setting-cost-contingency-by-monte-carlo-p50-p80-and-the-risks-behind-them-for-a-100-million-process-plant">journal paper's page</a> has three free downloads: the <strong>Excel template</strong>, which runs the Monte Carlo live with your own accounts, ranges, correlations and risks; the <strong>Python model</strong> used in the paper; and a short appendix script that reproduces the main result.</p>
+<div class="oee-takeaway"><p><strong>Takeaway.</strong> Replace the flat percentage with a P80 from correlated ranges and a risk register: on the example plant a flat 10% is overrun more often than not, and two-thirds of the right contingency is cost the estimate already expects.</p></div>
+<p class="oee-note"><em>The plant, its estimate and its risks in this article are the illustrative worked example of the Chmltech FEED series and its journal paper. They do not replace a risk analysis prepared for your project. Further reading: <a href="engineering-capex-and-opex-estimation-for-process-plants">Engineering CAPEX and OPEX estimation for process plants</a>.</em></p>
+  </article>
+  <aside class="aside-sticky">
+    <div class="card a-toc" data-toc aria-label="Contents"><p class="eyebrow">Contents</p><ol><li><a href="#what-contingency-is-for">What contingency is for</a></li><li><a href="#why-a-flat-percentage-fails">Why a flat percentage fails</a></li><li><a href="#what-drives-contingency-on-a-c-100-million-plant">What drives contingency on a C$100 million plant</a></li><li><a href="#the-mistake-that-makes-contingency-too-small">The mistake that makes contingency too small</a></li><li><a href="#how-much-definition-is-worth">How much definition is worth</a></li><li><a href="#setting-contingency-on-your-own-project">Setting contingency on your own project</a></li><li><a href="#downloads">Downloads</a></li></ol></div>
+    <div class="card card-dark" style="padding:28px"><p class="eyebrow">Work with Chmltech</p><h3 style="font-size:22px">Want help applying this?</h3><p>Book a strategy call to talk through your goals and where to start.</p><a class="btn" href="../book" style="align-self:flex-start">Book a Strategy Call</a></div>
+    <div class="card" style="padding:24px"><p class="eyebrow">Tags</p><div class="tags"><span>cost contingency</span><span>Monte Carlo</span><span>P80</span><span>capital estimate</span><span>AACE estimate class</span><span>process plant</span></div></div>
+  </aside>
+</div></section>
+<!--exam-hub:post--><section class="section xc-sec"><div class="container stack"><p class="eyebrow">Test what you have read</p><h2 class="h-md">Free Process / ChemEng practice exams</h2><p class="muted">Interactive exams with an explanation for every answer. No sign-up.</p><div class="xc-grid"><a class="xc" href="../exams/process-chemeng/Techno_Economic_Analyses_CBE_150Q_Exam"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/></svg></span><b>Techno-Economic Analyses Exam</b><span class="xc-m">150 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc" href="../exams/process-chemeng/Commercial_Scaleup_CapEx_150Q_Exam"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/></svg></span><b>Commercial Scale-Up CapEx Exam</b><span class="xc-m">150 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc" href="../exams/process-chemeng/Process_Engineering_Fluid_Mechanics_Momentum_Transfer_150Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/></svg></span><b>Fluid Mechanics and Momentum Transfer</b><span class="xc-m">150 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc xc-all" href="../chemical-engineering-practice-exams"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.6-.9 3 15.5-3.6.9z"/></svg></span><b>All 48 Process / ChemEng practice exams</b><span class="xc-m">The full exam library</span><span class="xc-b">Browse all</span></a></div></div></section>
+<!--/exam-hub:post-->
+<section class="section sand"><div class="container">
+  <div class="section-head"><div class="stack"><p class="eyebrow">Keep reading</p><h2 class="h-lg">Related articles</h2></div><a class="btn btn-ghost" href="../insights">All 244 articles</a></div>
+  <div class="grid grid-3"><article class="article" data-cats="chmltech-online-journal process-engineering operational-efficiency" data-search="setting cost contingency by monte carlo: p50, p80 and the risks behind them for a c$100 million process plant monte carlo contingency for a c$100m class 3 process plant estimate: p50 c$110.7m, p80 c$116.4m, the risks behind them, and why flat 10% or 15% falls short. cost contingency monte carlo simulation p50 and p80 class 3 estimate risk register estimate ranging correlation aace"><div class="thumb"><img src="../assets/media/covers/thumbs/setting-cost-contingency-by-monte-carlo-p50-p80-and-the-risks-behind-them-for-a-100-million-process-plant.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Process Engineering</p><h3><a href="../post/setting-cost-contingency-by-monte-carlo-p50-p80-and-the-risks-behind-them-for-a-100-million-process-plant">Setting Cost Contingency by Monte Carlo: P50, P80 and the Risks Behind Them for a C$100 Million Process Plant</a></h3><p class="muted">Monte Carlo contingency for a C$100M Class 3 process plant estimate: P50 C$110.7M, P80 C$116.4M, the risks behind them, and why flat 10% or 15% falls short.</p><p class="meta">Vol. 106, Issue 20 · Nov 27, 2026 · 17 min read</p></div></article><article class="article" data-cats="chmltech-online-journal process-engineering" data-search="engineering capex and opex estimation for process plants: methods, accuracy and trade-offs capital and operating cost estimation for process plants: aace classes, six-tenths rule, lang and module factors, cepci, cost of manufacture, npv and monte carlo. capital cost estimation operating cost aace estimate classes lang factor six-tenths rule cepci cost of manufacture monte carlo"><div class="thumb"><img src="../assets/media/covers/thumbs/engineering-capex-and-opex-estimation-for-process-plants.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Process Engineering</p><h3><a href="../post/engineering-capex-and-opex-estimation-for-process-plants">Engineering CAPEX and OPEX Estimation for Process Plants: Methods, Accuracy and Trade-offs</a></h3><p class="muted">Capital and operating cost estimation for process plants: AACE classes, six-tenths rule, Lang and module factors, CEPCI, cost of manufacture, NPV and…</p><p class="meta">Vol. 104, Issue 4 · Nov 9, 2026 · 22 min read</p></div></article><article class="article" data-cats="process-engineering" data-search="the design basis: ten decisions to fix before engineering starts the ten decisions a design basis must record before feed starts, with a worked example showing how operating hours alone change equipment cost. design basis feed plant capacity six-tenths rule process design"><div class="thumb"><img src="../assets/media/covers/thumbs/the-design-basis-ten-decisions-to-fix-before-engineering-starts.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Process Engineering</p><p class="series" style="margin:0;font-size:13px;font-weight:600;color:var(--green-dark)">FEED series · Part 2 of 3</p><h3><a href="../post/the-design-basis-ten-decisions-to-fix-before-engineering-starts">The Design Basis: Ten Decisions to Fix Before Engineering Starts</a></h3><p class="muted">The ten decisions a design basis must record before FEED starts, with a worked example showing how operating hours alone change equipment cost.</p><p class="meta">Nov 11, 2026 · 4 min read</p></div></article></div>
+</div></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Is Your Contingency a Guess? Setting Capital Contingency With Monte Carlo", "datePublished": "2026-12-04", "author": {"@type": "Person", "@id": "https://www.chmltech.com/about#quak-foo-lee", "name": "Quak Foo Lee", "url": "https://www.chmltech.com/about"}, "publisher": {"@type": "Organization", "@id": "https://www.chmltech.com/#organization", "name": "Chmltech Ltd.", "logo": {"@type": "ImageObject", "url": "https://www.chmltech.com/assets/img/chmltech-logo.png"}}, "mainEntityOfPage": "https://www.chmltech.com/post/is-your-contingency-a-guess-setting-capital-contingency-with-monte-carlo", "description": "Why a flat 10% contingency is overrun more often than not, what a P80 means, and an eight-step Monte Carlo method for a process plant estimate.", "image": "https://www.chmltech.com/assets/media/covers/is-your-contingency-a-guess-setting-capital-contingency-with-monte-carlo.jpg", "dateModified": "2026-12-04"}</script>
+<section class="cta">
+  <div class="container">
+    <div class="stack">
+      <h2 class="h-lg">Ready to find your next improvement?</h2>
+      <p>Book a strategy call. We will talk through your goals, pain points and where AI, systems or process work can make the biggest difference.</p>
+    </div>
+    <div class="stack" style="align-items:flex-start">
+      <a class="btn btn-navy" href="../book">Book a Strategy Call</a>
+      <p style="font-size:15px">Or email <a href="mailto:info@chmltech.com">info@chmltech.com</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container top">
+    <div class="col">
+      <span class="brandline"><img src="../assets/img/chmltech-mark.png" alt="" width="44" height="44"><span>Chmltech</span></span>
+      <span>AI, Digital Transformation &amp; Operational Excellence for Canadian SMEs.</span>
+    </div>
+    <div class="col">
+      <span class="title">Explore</span>
+      <a href="../industries">Industries</a>
+      <a href="../solutions">Solutions</a>
+      <a href="../training">Training</a>
+      <a href="../courses">Free courses</a>
+      <a href="../training">Free practice exams</a>
+      <a href="../insights">Insights</a>
+      <a href="../funding">Funding finder</a>
+      <a href="../ai-tools">AI tools landscape</a>
+      <a href="../open-source-llm-leaderboard">Open-source models</a>
+      <a href="../projects">Projects</a>
+      <a href="../about">About Chmltech</a>
+    </div>
+    <div class="col">
+      <span class="title">Contact</span>
+      <span>Chmltech Ltd.</span>
+      <span>Vancouver, British Columbia, Canada</span>
+      <a href="mailto:info@chmltech.com">info@chmltech.com</a>
+      <a href="../book">Book a strategy call</a>
+    </div>
+    <div class="col">
+      <span class="title">Follow</span>
+      <!-- TODO: replace with Chmltech profile URLs -->
+      <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
+      <a href="https://twitter.com/" rel="noopener">X (Twitter)</a>
+    </div>
+  </div>
+  <div class="container bottom">
+    <span>© <span data-year>2026</span> Chmltech Ltd. All rights reserved. · <a href="../privacy">Privacy</a></span>
+    <span>Advisory Services · Business Consulting · Executive Coaching</span>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=60d2bb4b" defer></script>
+</body>
+</html>
