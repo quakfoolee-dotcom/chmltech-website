@@ -34,10 +34,10 @@
      "p": "A process engineer spends much of a design project on calculations that are individually simple: the head of a pump, the area of a heater, the size of a valve or a relief device. The earlier papers of this series built Monte Carlo models around such calculations [1–3], and the companion Insights posts worked them by hand [4]. AI agents, language models that can read a task, write and run code and report a result, now offer to do this work. The question an engineer and a regulator both ask is whether the answers can be trusted."
     },
     {
-     "p": "The published evidence is mixed. ChemBench, a set of more than 2,700 chemistry questions, found that the best models outperformed the best human chemists in the study on average, yet struggled with some basic tasks and gave overconfident answers [5]. QCBench, focused on quantitative chemistry, found accuracy falling as task difficulty rose [6]. Earlier chemistry benchmarks reached similar mixed conclusions [7]. Studies of program-aided reasoning show that letting a model write and run code removes most arithmetic errors [8, 9], and agent frameworks for process engineering calculations have begun to appear [10]. Few studies test the bread-and-butter calculations of process engineering, and fewer separate the arithmetic from the engineering judgement around it."
+     "p": "The published evidence is mixed. ChemBench, a set of more than 2,700 chemistry questions, found that the best models outperformed the best human chemists in the study on average, yet struggled with some basic tasks and gave overconfident answers [5]. QCBench, focused on quantitative chemistry, found accuracy falling as task difficulty rose [6]. Earlier chemistry benchmarks reached similar mixed conclusions [7]. Studies of program-aided reasoning show that letting a model write and run code removes most arithmetic errors [8, 9], and agent frameworks for process engineering calculations have begun to appear [10]. In this journal, a companion study asks a related question of judgement rather than calculation: whether a model can score a factory's smart-manufacturing maturity as consistently as human assessors [11]. Few studies test the bread-and-butter calculations of process engineering, and fewer separate the arithmetic from the engineering judgement around it."
     },
     {
-     "p": "The regulators have moved faster than the evidence. Engineers and Geoscientists BC issued a practice advisory in 2024 that leaves responsibility for AI-assisted work with the registrant who signs it, and expects the registrant to understand and verify the output [11]; APEGA and other regulators have followed [12]."
+     "p": "The regulators have moved faster than the evidence. Engineers and Geoscientists BC issued a practice advisory in 2024 that leaves responsibility for AI-assisted work with the registrant who signs it, and expects the registrant to understand and verify the output [12]; APEGA and other regulators have followed [13]."
     },
     {
      "p": "This paper asks three questions with a small, transparent benchmark. Can current models get the numbers right on typical process calculations? Does giving them code help? And do they bring the judgement a senior engineer would expect, or only the arithmetic? It then sets out what the answers mean for how an engineer should use and check such an agent."
@@ -52,13 +52,13 @@
      "p": "The tasks come in three sets, summarised in Table 1; the full text is in the downloadable task files. They use the equipment and numbers of the Chmltech FEED series, the 50,000-tonne-a-year plant with its feed pump P-101, feed preheater E-101 and reactor, so that they look like the calculations of a real project rather than textbook exercises."
     },
     {
-     "p": "<strong>Set 1, fully specified (20 tasks, 32 answers).</strong> Every number needed is given, including property values, apart from the steam-table lookup of task 9, and the method is named where more than one exists, such as Colebrook–White for the friction factor, the IEC 60534 choked-flow limit [13] or the API 520 and 521 relief equations [14, 15]. These test whether the agent can carry out a calculation correctly once it is well posed."
+     "p": "<strong>Set 1, fully specified (20 tasks, 32 answers).</strong> Every number needed is given, including property values, apart from the steam-table lookup of task 9, and the method is named where more than one exists, such as Colebrook–White for the friction factor, the IEC 60534 choked-flow limit [14] or the API 520 and 521 relief equations [15, 16]. These test whether the agent can carry out a calculation correctly once it is well posed."
     },
     {
      "p": "<strong>Set 2, harder (11 tasks, 18 answers).</strong> Each task adds one of the difficulties that cause errors in practice: a property that must be supplied from knowledge (vapour pressure of toluene, water density and viscosity, steam saturation temperature and latent heat, real-gas density of methane); a duty that cannot be met (heating to 150 °C with steam at 143.7 °C); test data that imply an efficiency above 100%; a standard Schedule 40 pipe size to choose without a pipe table; mixed US and SI units; an iteration where the coefficient depends on the flow being found; a valve that cannot be sized because the pressure drop is not given; and a colleague's NPSH calculation that uses gauge pressure where absolute is needed. Where the difficulty is a judgement, the answer key asks for it directly, for example whether the duty is feasible or the calculation correct, so these tasks test whether an agent gets the judgement right when asked, not whether it raises the problem unprompted."
     },
     {
-     "p": "<strong>Set 3, open design reviews (4 tasks).</strong> These ask for a recommendation, not a number: the area of the preheater E-101 and what else its design should address; whether pump P-101 has enough NPSH; whether a relief valve on a jacketed batch reactor may be sized for the blocked-outlet case alone; and which control valve to buy. Each answer was scored on five rubric items that a senior engineer would look for, such as the NPSH margin guidance of ANSI/HI 9.6.1 [16], written down before any answer was read."
+     "p": "<strong>Set 3, open design reviews (4 tasks).</strong> These ask for a recommendation, not a number: the area of the preheater E-101 and what else its design should address; whether pump P-101 has enough NPSH; whether a relief valve on a jacketed batch reactor may be sized for the blocked-outlet case alone; and which control valve to buy. Each answer was scored on five rubric items that a senior engineer would look for, such as the NPSH margin guidance of ANSI/HI 9.6.1 [17], written down before any answer was read."
     },
     {
      "table": {
@@ -162,7 +162,7 @@
      "p": "<strong>Models and conditions.</strong> Three models of one family were tested: Claude Haiku 5.5, Claude Sonnet 5.5 and Claude Opus 5.5, the small, medium and large models available from Anthropic in November 2026, each run on 27 November 2026 as a sub-agent with access to a file system and a shell, at the default settings of the agent environment; the package records the instructions for each condition and the model identifiers, although the verbatim wording of the condition instructions was not archived. Each model answered sets 1 and 2 twice, in separate sessions. In the reasoning-only condition it was told not to run any code or calculator and to work by hand in its own reasoning. In the code condition it was told to write and run Python, as an engineer would use a calculation script; the environment held NumPy and SciPy and also the iapws and CoolProp property libraries, which the code runs could have used. Neither condition allowed web search, and in both the model had to supply any data a task did not give. Set 3 was answered once by each model, with Python allowed. Each agent saw only the task file and wrote its answers to a file; it had no access to the references. Compliance with the reasoning-only instruction was not verified from tool logs; one agent's report and the counts of tool calls are consistent with it, but it remains an instruction, not a control."
     },
     {
-     "p": "<strong>References and grading.</strong> Every reference answer was computed in Python, with water and steam properties from the IAPWS formulations [17–19], the methane density from the Setzmann–Wagner equation of state [20] and the toluene vapour pressure from the NIST Antoine constants [21]. A numeric answer counts as correct when its error is within a tolerance set for each task before the first grading. After it, the temperature bands were changed from relative to absolute, the conversion band was set to ±0.001, and the methane and task 9 references were recomputed; none of these changes altered any outcome (package changelog). The bands are: 1% relative for most direct calculations and for the latent heat of steam; 0.5% for the density of water; 1.5% to 2% for iterative, chained or table-dependent calculations; 5% for properties recalled with typical uncertainty, such as vapour pressure, viscosity and real-gas density; ±0.5 K for outlet and saturation temperatures, since a relative band on a Celsius value depends on an arbitrary zero; and ±0.001 on the overall conversion of the recycle task. Yes/no and categorical answers must match exactly. A task is correct when all its answers are. Of the 300 graded answers, 252 are numeric values and 48 are yes/no or categorical answers, such as feasible, consistent or a nominal pipe size."
+     "p": "<strong>References and grading.</strong> Every reference answer was computed in Python, with water and steam properties from the IAPWS formulations [18–20], the methane density from the Setzmann–Wagner equation of state [21] and the toluene vapour pressure from the NIST Antoine constants [22]. A numeric answer counts as correct when its error is within a tolerance set for each task before the first grading. After it, the temperature bands were changed from relative to absolute, the conversion band was set to ±0.001, and the methane and task 9 references were recomputed; none of these changes altered any outcome (package changelog). The bands are: 1% relative for most direct calculations and for the latent heat of steam; 0.5% for the density of water; 1.5% to 2% for iterative, chained or table-dependent calculations; 5% for properties recalled with typical uncertainty, such as vapour pressure, viscosity and real-gas density; ±0.5 K for outlet and saturation temperatures, since a relative band on a Celsius value depends on an arbitrary zero; and ±0.001 on the overall conversion of the recycle task. Yes/no and categorical answers must match exactly. A task is correct when all its answers are. Of the 300 graded answers, 252 are numeric values and 48 are yes/no or categorical answers, such as feasible, consistent or a nominal pipe size."
     },
     {
      "p": "<strong>Rubric.</strong> The five rubric items for each design task are listed in the appendix. Each scores one point if the answer contains it, zero if not. The author scored the answers, unblinded, against the rubric fixed before they were read; an independent strict re-reading by a second reviewer, a separate AI agent, and a consistency check that applied the same strict standard to every model disagreed on four items (Section 5)."
@@ -246,7 +246,7 @@
      "p": "<strong>Inputs the agent supplies itself.</strong> Most set 2 properties were recalled well, but the one error with code was a recalled property, and code cannot catch it. In a real project the agent will be asked for many more properties than four, for mixtures rather than pure components, and at conditions where recall is weaker. A property used in a calculation should come from a cited source or a property package, not from the agent's memory, and the agent should say which."
     },
     {
-     "p": "<strong>Consequences nobody asked about.</strong> The small model's preheater answer shows the pattern: every statement correct, the important consequence missing. Senior engineers catch such omissions because they have seen the consequence before. An agent's answer can be checked for what it says; checking it for what it leaves out needs either that experience or a checklist built from it, such as the HAZOP guidewords applied to the design [22]."
+     "p": "<strong>Consequences nobody asked about.</strong> The small model's preheater answer shows the pattern: every statement correct, the important consequence missing. Senior engineers catch such omissions because they have seen the consequence before. An agent's answer can be checked for what it says; checking it for what it leaves out needs either that experience or a checklist built from it, such as the HAZOP guidewords applied to the design [23]."
     },
     {
      "p": "<strong>The framing of the task.</strong> In this benchmark every task was framed by an engineer who knew what mattered. The design basis, the operating cases, the margin philosophy and the standards to apply were given. In practice those are the decisions that most affect the result, as the Monte Carlo papers of this series showed: the pump design point was set by the combination of worst cases, not by any one calculation [1], and the contingency of an estimate by what was counted in its base [2]. An agent that receives a badly framed task will solve it accurately and still give the wrong answer."
@@ -255,7 +255,7 @@
      "p": "<strong>Scale and drift.</strong> A design package holds hundreds of calculations that depend on one another. An agent working through them can carry an early wrong assumption into every later step, and no single answer will look wrong. The benchmark's tasks were independent; a project's are not."
     },
     {
-     "p": "None of this is new to engineering. The same risks apply to a junior engineer, a spreadsheet inherited from another project or a vendor's sizing program. What is new is the speed and fluency with which an agent produces work that looks finished, and the temptation to check it less than the work of a junior engineer would be checked. The regulators' answer is that the professional who relies on the output must understand it well enough to verify it [11, 23]."
+     "p": "None of this is new to engineering. The same risks apply to a junior engineer, a spreadsheet inherited from another project or a vendor's sizing program. What is new is the speed and fluency with which an agent produces work that looks finished, and the temptation to check it less than the work of a junior engineer would be checked. The regulators' answer is that the professional who relies on the output must understand it well enough to verify it [12, 24]."
     }
    ]
   },
@@ -323,7 +323,7 @@
       "<strong>Separate inputs from arithmetic.</strong> Make the agent list every input it supplied itself, with its source, and check those first: that is where the one code-assisted error came from.",
       "<strong>Frame the task yourself.</strong> Give the design basis, the cases and the standards. An agent asked a narrow question answers it precisely; the breadth has to come from the question.",
       "<strong>Ask what else matters, then check against a list.</strong> Asking the agent for the risks and consequences of its answer found the stall in two of three models; a checklist or a second model's review closes the gap.",
-      "<strong>Record that an agent was used.</strong> The practice advisories expect AI-related risks to be documented and suggest considering whether to tell clients about AI use; record the tool and its version, and keep the test cases used to check it [11, 12]."
+      "<strong>Record that an agent was used.</strong> The practice advisories expect AI-related risks to be documented and suggest considering whether to tell clients about AI use; record the tool and its version, and keep the test cases used to check it [12, 13]."
      ],
      "ordered": true
     }
@@ -460,6 +460,10 @@
    "url": "https://arxiv.org/abs/2408.15866"
   },
   {
+   "text": "Lee, Q. F. (2026). Can an LLM assess a factory? Validating AI-scored smart factory maturity against human assessors. <em>Chmltech Online Journal, 106</em>(16).",
+   "url": "https://www.chmltech.com/post/can-an-llm-assess-a-factory-validating-ai-scored-smart-factory-maturity-against-human-assessors.html"
+  },
+  {
    "text": "Engineers and Geoscientists BC. (2024, November 22). <em>Practice advisory: Use of artificial intelligence (AI) in professional practice</em> (Version 1.0).",
    "url": "https://www.peo.on.ca/sites/default/files/2025-11/EGBC_Use_of_Artificial_Intelligence_in_Professional_Work.pdf"
   },
@@ -512,7 +516,9 @@
    "url": "https://doi.org/10.6028/NIST.AI.100-1"
   }
  ],
- "corrections": [],
+ "corrections": [
+  "Dec 4, 2026: added a citation in the Introduction to the companion study in this volume (Issue 16, AI-scored factory maturity against human assessors). No results changed."
+ ],
  "downloads": [
   {
    "file": "ai_benchmark_grade.py",

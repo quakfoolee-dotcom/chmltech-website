@@ -36,9 +36,9 @@ def main(names):
                 if "fig" in b and b["fig"]["id"] in live: b["fig"]["live"] = live[b["fig"]["id"]]
         refs = jmark.number_refs(sections, {k: {"text": t, "url": u} for k, (t, u) in mod.REFS.items()})
         pub = getattr(mod, "PUBLISHED", DATE)   # i24: per-paper date; i19-i23 keep DATE
-        d = dict(slug=mod.SLUG, **mod.META, published=pub, revised=pub,
+        d = dict(slug=mod.SLUG, **mod.META, published=pub, revised=getattr(mod, "REVISED", pub),
                  author=dict(AUTHOR, division=getattr(mod, "DIVISION", AUTHOR["division"])), abstract=mod.ABSTRACT,
-                 sections=sections, references=refs, corrections=[], downloads=getattr(mod, "DOWNLOADS", []))
+                 sections=sections, references=refs, corrections=getattr(mod, "CORRECTIONS", []), downloads=getattr(mod, "DOWNLOADS", []))
         d = {k: d[k] for k in ["slug", "volume", "issue", "published", "revised", "title", "short_title", "meta", "author",
                                "abstract", "keywords", "sections", "references", "corrections", "downloads"]}
         for f in d["downloads"]:

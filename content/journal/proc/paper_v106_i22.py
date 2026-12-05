@@ -37,6 +37,8 @@ REFS = {
         ''),
     'iec': ('International Electrotechnical Commission. (2011). <em>Industrial-process control valves—Part 2-1: Flow capacity—Sizing equations for fluid flow under installed conditions</em> (IEC 60534-2-1:2011). IEC.',
         ''),
+    'llmassess': ('Lee, Q. F. (2026). Can an LLM assess a factory? Validating AI-scored smart factory maturity against human assessors. <em>Chmltech Online Journal, 106</em>(16).',
+                  'https://www.chmltech.com/post/can-an-llm-assess-a-factory-validating-ai-scored-smart-factory-maturity-against-human-assessors.html'),
     'pv': ('Lee, Q. F. (2026). Sizing pumps and control valves under uncertainty: Monte Carlo design points for chemical plants. <em>Chmltech Online Journal, 106</em>(8).',
         'https://www.chmltech.com/post/sizing-pumps-and-control-valves-under-uncertainty-monte-carlo-design-points-for-chemical-plants.html'),
     'contingency': ('Lee, Q. F. (2026). Setting cost contingency by Monte Carlo: P50, P80 and the risks behind them for a C$100 million process plant. <em>Chmltech Online Journal, 106</em>(20).',
@@ -67,6 +69,7 @@ REFS = {
 
 CODE = {"appendix": open(__file__.replace("paper_v106_i22.py", "models/aibench/grade_V1.py"), encoding="utf-8").read().rstrip()}
 
+CORRECTIONS = ['Dec 4, 2026: added a citation in the Introduction to the companion study in this volume (Issue 16, AI-scored factory maturity against human assessors). No results changed.']
 DOWNLOADS = [  # served from assets/journal/code/
     dict(file='ai_benchmark_grade.py', label='Grading script', note='grade_V1.py: grades every answer file of a set against its references and tolerances (Python 3, standard library)'),
     dict(file='chmltech-ai-agent-calc-benchmark.zip', label='Benchmark package', note='Task files, reference scripts bench_set1_V1.py and bench_set2_V1.py, references, answers, rubric and scores, prompts, README'),
@@ -77,7 +80,7 @@ BODY = r"""
 
 A process engineer spends much of a design project on calculations that are individually simple: the head of a pump, the area of a heater, the size of a valve or a relief device. The earlier papers of this series built Monte Carlo models around such calculations [@pv, @contingency, @preheater], and the companion Insights posts worked them by hand [@hx]. AI agents, language models that can read a task, write and run code and report a result, now offer to do this work. The question an engineer and a regulator both ask is whether the answers can be trusted.
 
-The published evidence is mixed. ChemBench, a set of more than 2,700 chemistry questions, found that the best models outperformed the best human chemists in the study on average, yet struggled with some basic tasks and gave overconfident answers [@mirza]. QCBench, focused on quantitative chemistry, found accuracy falling as task difficulty rose [@xie]. Earlier chemistry benchmarks reached similar mixed conclusions [@guo]. Studies of program-aided reasoning show that letting a model write and run code removes most arithmetic errors [@gao, @chen], and agent frameworks for process engineering calculations have begun to appear [@sakhinana]. Few studies test the bread-and-butter calculations of process engineering, and fewer separate the arithmetic from the engineering judgement around it.
+The published evidence is mixed. ChemBench, a set of more than 2,700 chemistry questions, found that the best models outperformed the best human chemists in the study on average, yet struggled with some basic tasks and gave overconfident answers [@mirza]. QCBench, focused on quantitative chemistry, found accuracy falling as task difficulty rose [@xie]. Earlier chemistry benchmarks reached similar mixed conclusions [@guo]. Studies of program-aided reasoning show that letting a model write and run code removes most arithmetic errors [@gao, @chen], and agent frameworks for process engineering calculations have begun to appear [@sakhinana]. In this journal, a companion study asks a related question of judgement rather than calculation: whether a model can score a factory's smart-manufacturing maturity as consistently as human assessors [@llmassess]. Few studies test the bread-and-butter calculations of process engineering, and fewer separate the arithmetic from the engineering judgement around it.
 
 The regulators have moved faster than the evidence. Engineers and Geoscientists BC issued a practice advisory in 2024 that leaves responsibility for AI-assisted work with the registrant who signs it, and expects the registrant to understand and verify the output [@egbc]; APEGA and other regulators have followed [@apega].
 

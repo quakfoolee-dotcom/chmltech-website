@@ -55,9 +55,11 @@ REFS = {
 
 CODE = {"appendix": open(__file__.replace("paper_v106_i23.py", "models/twin/twin_appendix.py"), encoding="utf-8").read().rstrip()}
 
+CORRECTIONS = ['Dec 4, 2026: added the Excel template download (the hybrid monitor in a spreadsheet; on the appendix plant it learns a correction of 0.863 and forecasts the limit at 1,618 h against a true 1,650 h) and mentioned it in the limits paragraph. No results changed.']
 DOWNLOADS = [  # served from assets/journal/code/
     dict(file='twin_appendix.py', label='Appendix script', note='Hybrid fouling monitor: learned correction, fouling estimate and cleaning forecast (Python 3, NumPy, SciPy)'),
     dict(file='chmltech-hybrid-twin-model.zip', label='Full model', note='Synthetic plant histories, the four monitors, summary over 20 histories, results JSON, README'),
+    dict(file='chmltech-hybrid-twin-template.xlsx', label='Excel template', note='The hybrid monitor in a spreadsheet: paste clean and current-run records; learned correction, fouling, Kern–Seaton fit and cleaning forecast'),
 ]
 
 BODY = r"""
@@ -182,7 +184,7 @@ Four monitors of the same steam preheater, given the same synthetic plant data, 
 - A machine-learning model of the raw operating data could not forecast the cleaning of a new run, because with two training runs its time since cleaning was confounded with season and the design case lay at the edge of its data; at turndown in the test run, including turndown in the coldest weeks it had not seen, its errors were erratic, a median of 0.24 bar but a P90 of 0.59 bar, against 0.07 and 0.18 bar for the hybrid.
 - The parts of a twin that physics knows, the energy balance and how heat transfer changes with flow, should be built in; the parts it does not know, the plant's own deviation from the correlation, should be learned; and quantities that change from run to run, such as the fouling itself, should be fitted to each run as it happens.
 
-The study has limits. The plant is synthetic, and the hybrid's advantage at turndown is partly built in: the plant's deviation from the correlation follows a power law that the hybrid's regression can represent exactly, real plants will be less tidy, and the noise and drift are idealised. Only one hybrid structure and one machine-learning model were tried; a machine-learning model given physics-derived features or more history would do better than the one here. The design case flow, 9,569 kg/h, sits at the very top of the plant's flow range; the illustrative history of Figures 1 and 2 uses fixed fouling parameters rather than randomly drawn ones. Stall, start-ups and cleaning residues are excluded or idealised. The Python model, which generates the plant histories and runs all four monitors, can be downloaded from this paper's page.
+The study has limits. The plant is synthetic, and the hybrid's advantage at turndown is partly built in: the plant's deviation from the correlation follows a power law that the hybrid's regression can represent exactly, real plants will be less tidy, and the noise and drift are idealised. Only one hybrid structure and one machine-learning model were tried; a machine-learning model given physics-derived features or more history would do better than the one here. The design case flow, 9,569 kg/h, sits at the very top of the plant's flow range; the illustrative history of Figures 1 and 2 uses fixed fouling parameters rather than randomly drawn ones. Stall, start-ups and cleaning residues are excluded or idealised. The Python model, which generates the plant histories and runs all four monitors, can be downloaded from this paper's page, with an Excel template that applies the hybrid monitor to an exchanger's own records.
 
 ## Appendix: A Hybrid Fouling Twin in About 50 Lines of Code
 
