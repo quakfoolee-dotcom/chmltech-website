@@ -1,4 +1,5 @@
-/* Working capital series (V5.99): shared calculator helpers (number formats, sliders, presets). Each part's calculator is in wc1.js ... wc5.js. */
+/* Shared calculator helpers (number formats, sliders, presets) for the Working capital series (wc1.js ... wc5.js, V5.99)
+   and the Profitability series (pf1.js ... pf5.js, V5.114). */
 const neg=v=>v<0?'−':'';
 const fmt={
  money:v=>{const a=Math.abs(v);const s=neg(v);if(a<500)return s+'$'+Math.round(a).toLocaleString('en-CA');return a>=1e6?s+'$'+(a/1e6).toFixed(2)+'M':s+'$'+Math.round(a/1000).toLocaleString('en-CA')+'k'},
@@ -10,7 +11,7 @@ const fmt={
 };
 function sliderOut(el){const o=document.getElementById(el.id+'_o');const f=el.dataset.fmt;const u=el.dataset.unit||'';
  let v=+el.value;let s;
- if(f==='m')s='$'+v.toFixed(1)+'M';else if(f==='pct')s=v+'%';else if(f==='pct1')s=v.toFixed(1)+'%';else if(f==='days')s=v+(v===1?' day':' days');else s=v.toLocaleString('en-CA')+u;
+ if(f==='m')s='$'+v.toFixed(1)+'M';else if(f==='m2')s='$'+v.toFixed(2)+'M';else if(f==='k')s=(v<0?'−':'')+'$'+Math.abs(v).toLocaleString('en-CA')+'k';else if(f==='pp')s=(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+' pts';else if(f==='x')s=v.toFixed(1)+'×';else if(f==='pct')s=v+'%';else if(f==='pct1')s=v.toFixed(1)+'%';else if(f==='days')s=v+(v===1?' day':' days');else s=v.toLocaleString('en-CA')+u;
  o.textContent=s}
 function val(id){return +document.getElementById(id).value}
 function setv(id,v){const e=document.getElementById(id);if(!e)return;e.value=v;sliderOut(e)}
