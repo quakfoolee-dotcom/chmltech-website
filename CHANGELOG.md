@@ -1,5 +1,12 @@
 # Changelog
 
+## V5.113 — 2026-12-04
+- **Reactor jacket post now shows solved CFD** (equipment sizing series Part 6, `post/sizing-a-reactor-jacket-jacket-types-area-and-cooling-capacity`). The Plain, Dimple and Half-pipe choices show the coolant-side flow solved in Journal Vol. 106, Issue 26: the 3D jacket water speed is the solved speed, and a new "Inside the jacket" panel draws each case (plain and half-pipe: cross-section to scale and a side view with tracers at the solved speed, coloured by speed or temperature; dimple: the plane between the welds with tracers in the solved flow and the local h map) beside a bar chart of the three solved coefficients with the post's value marked. The batch side shows the Issue 24 pitched blade turbine flow (impeller moved to a third of the vessel diameter to match). The internal coil, which neither paper covers, stays schematic and the chip says so. Field file `assets/data/cfd/jacket/post/jacket.json` (107 KB, 23 KB gzipped), loaded as the model nears the screen; built by `content/cfd/jacketpost/make_post_field.py`.
+- Caption rewritten (sources, limits: short periodic sections, idealized geometry, dimple unvalidated; tracers at one fifth of real speed; the panel stays at the design flow; heat balance and arrows remain the post's design method). New "CFD check" paragraph and data-sheet row with the paper's h, U and capacity beside the post's (from `results.json`). "Updated Dec 4, 2026".
+- **CFD series Part 1:** the note now says both 3D models (agitator and jacket) show solved CFD.
+- **Fix found at integration:** the jacket model only animated while its 3D view was on screen, so the "Inside the jacket" panel below it froze once scrolled into view (almost always on phones). It now keeps animating while either part is visible (`assets/js/rx3d.js`); checked in headless Chromium at 1280 and 390 px: 3D view and panel move for every jacket, no console errors.
+- `assets/css/oee.css` panel styles (asset version stamp refreshed in the posts that load it).
+
 ## V5.112 — 2026-12-04
 - **AI Leadership Part 9: both tables now fit inside the article.**
   - Table 5 (Coastline's three order-entry options) has shorter headers and cells. The explanations moved into the caption: monthly cost covers the licence or hosting and support, and trial accuracy is the share of lines read correctly on 200 real purchase orders.

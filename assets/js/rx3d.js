@@ -2,7 +2,14 @@
    window.THREE). The numbers repeat the article's worked example: 10,000 kg batch, 150 kJ/kg of reaction heat,
    2.34 m diameter with liquid depth equal to diameter, batch held at 60 C, cooling water at 25 C and 14 m3/h,
    and an overall coefficient built from four resistances (plain jacket 300 W/m2.K). Typical values, not vendor
-   data: jacket side coefficients of 1,000 / 2,500 / 5,000 W/m2.K and their dependence on flow and agitator speed. */
+   data: jacket side coefficients of 1,000 / 2,500 / 5,000 W/m2.K and their dependence on flow and agitator speed.
+   V5.97: the batch circulation is the flow solved in Journal Vol. 106, Issue 24 (pitched blade turbine, steady MRF,
+   k-epsilon; assets/data/cfd/stirred/post/agitator.json, the same file as the agitator post), and the cooling water
+   speed and the inset "Inside the jacket" come from Journal Vol. 106, Issue 26 (periodic sections, k-omega SST;
+   assets/data/cfd/jacket/post/jacket.json, built by content/cfd/jacketpost/make_post_field.py). Both load when the
+   figure nears the screen; until then, or if a file fails to load, the schematic fields are kept and the corner chip
+   says so. The internal coil was not in the paper and stays schematic. The heat balance itself is the article's
+   method and its typical coefficients, unchanged; the paper's values are shown beside them. */
 (function () {
   'use strict';
   var fig = document.getElementById('rx3d');
@@ -18,6 +25,9 @@
   var H_I = 800, R_WALL = 0.012 / 16, R_FOUL = 1 / 300 - 1 / H_I - R_WALL - 1 / 1000, HJ = [1000, 2500, 5000], NX = [0.6, 0.8, 0.8], VEL = [0.3, 0.9, 1.6];
   var A_C = Math.PI * 0.0603 * Math.PI * 1.6 * 9, R_CW = 0.0039 / 16, F0 = 14, RPM = 84, D_IMP = 0.88;   /* full agitator speed and impeller diameter, m */
   var NAMES = ['Plain jacket', 'Dimple jacket', 'Half-pipe coil jacket'];
+  var JKEY = ['plain', 'dimple', 'halfpipe'], YI = 0.78;      /* paper keys by jacket button; impeller height, m (C = T/3) */
+  var CFD = null, CFDJ = null, cfdWanted = false;
+  function vj(type) { return CFDJ ? CFDJ.types[JKEY[type]].ub : VEL[type]; }   /* jacket water speed at 14 m3/h, m/s */
   var S = { view: 'speed', type: 0, coil: false, tadd: 3, F: 14, tin: 25, n: 1, gen: 139, cap: 154, u: 300, tb: 60, out: 33.5, use: 0.9, state: 'hold', shown: 60, K: 4.4 };
   var lastKey = 'design';
   function say(key) {
@@ -52,7 +62,7 @@
     S.qrem = qrem; S.out = S.tin + qrem / mcp; S.use = S.gen / S.cap;
     /* what the jacket can do with the batch at its present temperature and the water at full flow: outlet temperature,
        heat flux through the wall, and how the temperature difference is shared between the four resistances */
-    S.outCap = S.tin + K * (S.tb - S.tin) / mcp; S.hi = hi; S.hj = hj; S.vw = VEL[S.type] * fr;
+    S.outCap = S.tin + K * (S.tb - S.tin) / mcp; S.hi = hi; S.hj = hj; S.vw = vj(S.type) * fr;
     var dtm = S.tb - (S.tin + S.outCap) / 2; S.flux = S.u * dtm / 1000;                      /* kW/m2 at mid-height */
     S.drops = [S.u / hi * dtm, S.u * R_WALL * dtm, S.u * R_FOUL * dtm, S.u / hj * dtm]; S.twm = (S.tin + S.outCap) / 2;
     var uP = 1 / (1 / hi + R_WALL + R_FOUL + 1 / (HJ[0] * Math.pow(fr, NX[0])));               /* the plain jacket, for comparison */
@@ -83,7 +93,8 @@
     tags.out.el.textContent = (narrow ? 'Out ' : 'Cooling water out · ') + S.out.toFixed(1) + ' °C';
     tags.jk.el.textContent = narrow ? 'U ' + S.u.toFixed(0) : NAMES[S.type] + ' · U ' + S.u.toFixed(0) + ' W/m²·K · water ' + S.vw.toFixed(1) + ' m/s';
     tags.fx.el.textContent = (narrow ? 'Heat flow ' : 'Heat flow, batch to jacket · up to ') + S.flux.toFixed(1) + ' kW/m²';
-    measured = false; chart(); wallChart();
+    measured = false; chart(); wallChart(); srcChip(); insetText();
+    if (CFDJ) { insetSize(); insetDraw(0); }
     if (ok) { if (built !== S.type + (S.coil ? 10 : 0)) jacket(); paint(); if (!running) render(0); }
   }
   /* small live chart: heat released and heat removed against batch temperature */
@@ -136,16 +147,34 @@
     return out;
   }
 
-  /* ----- CFD-style fields on the cut plane (schematic, not a solved flow) -----
+  /* ----- CFD-style fields on the cut plane: the solved flow when loaded (V5.97), otherwise this schematic -----
      Velocity: the pitched blade turbine drives one circulation loop each side of the shaft, down the middle and up the
      wall, fastest in the stream leaving the impeller. Speeds are in m/s and scale with agitator speed.
      Temperature: the bulk is at the batch temperature; next to the cooled wall (and round the coil) there is a cooler
      film whose temperature drop is the share of the total resistance that sits on the batch side. */
-  var FAM = { cx: 0.6, cy: 1.0, a: 0.5, b: 1.12, e: 0.75, jx: 0.3, jy: 0.25 }, vout = [0, 0, 0];
+  var FAM = { cx: 0.6, cy: 1.22, a: 0.5, b: 1.1, e: 0.75, jx: 0.3, jy: YI - 0.25 }, vout = [0, 0, 0];
   function inLiquid(x, y) { var ax = Math.abs(x); return ax < R && y < YL && y > -HD * Math.sqrt(Math.max(0, 1 - ax * ax / (R * R))); }
+  /* the solved batch flow: the pitched blade turbine's r-z field from Issue 24 (average of the plane through a baffle and
+     the plane midway between baffles, at 84 rpm), scaled in proportion to agitator speed, which holds in turbulent flow.
+     The paper's tank has a flat bottom: in this model's dished head the lowest solved layer is faded to rest. */
+  function bil(a, i, j, fr, fz) { return a[i][j] * (1 - fr) * (1 - fz) + a[i + 1][j] * fr * (1 - fz) + a[i][j + 1] * (1 - fr) * fz + a[i + 1][j + 1] * fr * fz; }
+  function cfdImp() { var L = CFD.imp, i; for (i = 0; i < L.length; i++) if (/pitched/i.test(L[i].name)) return L[i]; return L[0]; }
+  function velCFD(x, y, out) {
+    var d = cfdImp(), rg = d.r, zg = d.z, nr = rg.length, nz = zg.length, ax = Math.abs(x), sc = S.n * RPM / parseFloat(CFD.rpm);
+    var rr = Math.min(Math.max(ax, rg[0]), rg[nr - 1]), zz = Math.min(Math.max(y, zg[0]), zg[nz - 1]), i = 0, j = 0;
+    while (i < nr - 2 && rg[i + 1] < rr) i++;
+    while (j < nz - 2 && zg[j + 1] < zz) j++;
+    var fr = (rr - rg[i]) / (rg[i + 1] - rg[i]), fz = (zz - zg[j]) / (zg[j + 1] - zg[j]);
+    var ur = bil(d.ur, i, j, fr, fz), uz = bil(d.uz, i, j, fr, fz), ut = bil(d.ut, i, j, fr, fz), f = 1;
+    if (ax < rg[0]) { ur *= ax / rg[0]; ut *= ax / rg[0]; }
+    if (y < 0) f = Math.max(0, 1 - y / (-HD * Math.sqrt(Math.max(1e-6, 1 - ax * ax / (R * R)))));
+    out[0] = (x < 0 ? -1 : 1) * ur * sc * f; out[1] = uz * sc * f; out[2] = Math.hypot(ur, uz, ut) * sc * f;
+    return out;
+  }
   function vel(x, y, out) {
     out[0] = out[1] = out[2] = 0;
     if (!inLiquid(x, y)) return out;
+    if (CFD) return velCFD(x, y, out);
     var ax = Math.abs(x), X = (ax - FAM.cx) / FAM.a, Y = (y - FAM.cy) / FAM.b, pw = 2 / FAM.e, q = Math.pow(Math.pow(Math.abs(X), pw) + Math.pow(Math.abs(Y), pw), 1 / pw);
     if (q > 1.6) return out;
     var gx = Math.pow(Math.abs(X), pw - 1) * (X < 0 ? -1 : 1) / FAM.a, gy = Math.pow(Math.abs(Y), pw - 1) * (Y < 0 ? -1 : 1) / FAM.b, gl = Math.hypot(gx, gy);
@@ -225,8 +254,8 @@
     cyl(0.055, 0.5, -0.6, YT + HD * 0.8 + 0.2, -0.06, mats.cast);
     /* agitator: shaft and a four-blade pitched turbine that pumps downward */
     agit = new T.Group(); model.add(agit);
-    cyl(0.045, top - 0.45, 0, (top + 0.45) / 2, 0, mats.steel, agit); cyl(0.09, 0.14, 0, 0.5, 0, mats.steel, agit);
-    for (i = 0; i < 4; i++) { var arm = new T.Group(); arm.rotation.y = i * Math.PI / 2; agit.add(arm); var bl = bx(0.36, 0.2, 0.025, 0.26, 0.5, 0, i ? mats.steel : mats.mark, arm); bl.rotation.x = Math.PI / 4; }
+    cyl(0.045, top - (YI - 0.05), 0, (top + YI - 0.05) / 2, 0, mats.steel, agit); cyl(0.09, 0.14, 0, YI, 0, mats.steel, agit);
+    for (i = 0; i < 4; i++) { var arm = new T.Group(); arm.rotation.y = i * Math.PI / 2; agit.add(arm); var bl = bx(0.36, 0.2, 0.025, 0.26, YI, 0, i ? mats.steel : mats.mark, arm); bl.rotation.x = Math.PI / 4; }
     /* circulation in the batch: down the middle, out along the bottom, up the wall and back in at the top */
     /* temperature field on the cut plane: a fine grid over the liquid */
     fnx = Math.ceil(2 * R / FH); fny = Math.ceil((YL + HD) / FH);
@@ -238,25 +267,9 @@
     for (iy = 0; iy < fny; iy++) for (ix = 0; ix < fnx; ix++) { var v0 = iy * w1 + ix; fidx.push(v0, v0 + 1, v0 + w1 + 1, v0, v0 + w1 + 1, v0 + w1); }
     var fgeo = new T.BufferGeometry(); fgeo.setAttribute('position', new T.Float32BufferAttribute(fpos, 3)); fgeo.setAttribute('color', new T.Float32BufferAttribute(fcol, 3)); fgeo.setIndex(fidx);
     field = new T.Mesh(fgeo, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.84, depthWrite: false, side: T.DoubleSide })); field.frustumCulled = false; model.add(field);
-    /* streamlines of the circulation, with arrowheads: down the middle, out along the bottom, up the wall, back in at the top */
+    /* streamlines of the circulation, with arrowheads (rebuilt when the solved flow arrives) */
     loopMat = new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45 });
-    function spow(v, e) { return (v < 0 ? -1 : 1) * Math.pow(Math.abs(v), e); }
-    var am = new T.MeshBasicMaterial({ color: 0xffffff }), ag = new T.ConeGeometry(0.04, 0.12, 10);
-    [-1, 1].forEach(function (sg) {
-      [0.3, 0.52, 0.74, 0.94].forEach(function (q, qi) {
-        var arr = new Float32Array((NLP + 1) * 3), k;
-        for (k = 0; k <= NLP; k++) {
-          var th = k / NLP * Math.PI * 2;
-          arr[k * 3] = sg * (FAM.cx - FAM.a * q * spow(Math.cos(th), FAM.e)); arr[k * 3 + 1] = FAM.cy - FAM.b * q * spow(Math.sin(th), FAM.e); arr[k * 3 + 2] = -0.03 - 0.008 * qi;
-        }
-        var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(arr, 3));
-        var ln = new T.Line(g, loopMat); ln.frustumCulled = false; model.add(ln);
-        for (k = 0; k < 2; k++) {
-          var kk = Math.round(NLP * (0.12 + 0.5 * k)), a0 = new T.Mesh(ag, am); a0.position.set(arr[kk * 3], arr[kk * 3 + 1], arr[kk * 3 + 2] + 0.006);
-          a0.rotation.z = Math.atan2(arr[kk * 3 + 4] - arr[kk * 3 - 2], arr[kk * 3 + 3] - arr[kk * 3 - 3]) - Math.PI / 2; model.add(a0);
-        }
-      });
-    });
+    buildLoops();
     var c2 = document.createElement('canvas'); c2.width = c2.height = 64; var x2 = c2.getContext('2d'), gr2 = x2.createRadialGradient(32, 32, 0, 32, 32, 32);
     gr2.addColorStop(0, 'rgba(255,255,255,1)'); gr2.addColorStop(0.3, 'rgba(255,255,255,.65)'); gr2.addColorStop(1, 'rgba(255,255,255,0)');
     x2.fillStyle = gr2; x2.fillRect(0, 0, 64, 64);
@@ -273,6 +286,35 @@
     q = points(NFEED, 0.11); feed = q[0]; feedPos = q[1]; feedCol = q[2];
     q = points(NBUB, 0.11); bub = q[0]; bubPos = q[1]; bubCol = q[2];
     arrowsBuild();
+  }
+  /* streamlines on the cut plane: the solved flow's stream-function contours, ordered in the flow direction and mirrored
+     to both sides of the shaft (V5.97), or the schematic loops: down the middle, out along the bottom, up the wall */
+  var loopGrp = null;
+  function buildLoops() {
+    if (!ok || !model) return;
+    if (loopGrp) { model.remove(loopGrp); loopGrp.traverse(function (o) { if (o.geometry && o.geometry.type !== 'ConeGeometry') o.geometry.dispose(); }); }
+    loopGrp = new T.Group(); model.add(loopGrp);
+    var am = new T.MeshBasicMaterial({ color: 0xffffff }), ag = new T.ConeGeometry(0.04, 0.12, 10), paths = [], k;
+    function spow(v, e) { return (v < 0 ? -1 : 1) * Math.pow(Math.abs(v), e); }
+    [-1, 1].forEach(function (sg) {
+      if (CFD) cfdImp().loops.forEach(function (lp) { paths.push(lp.p.map(function (q) { return [sg * q[0], Math.max(-HD * 0.6, q[1])]; })); });
+      else [0.3, 0.52, 0.74, 0.94].forEach(function (q) {
+        var p = [];
+        for (k = 0; k <= NLP; k++) { var th = k / NLP * Math.PI * 2; p.push([sg * (FAM.cx - FAM.a * q * spow(Math.cos(th), FAM.e)), FAM.cy - FAM.b * q * spow(Math.sin(th), FAM.e)]); }
+        paths.push(p);
+      });
+    });
+    paths.forEach(function (p, qi) {
+      var n = p.length, arr = new Float32Array(n * 3), z = -0.03 - 0.008 * (qi % 5);
+      for (k = 0; k < n; k++) { arr[k * 3] = p[k][0]; arr[k * 3 + 1] = p[k][1]; arr[k * 3 + 2] = z; }
+      var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(arr, 3));
+      var ln = new T.Line(g, loopMat); ln.frustumCulled = false; loopGrp.add(ln);
+      for (k = 0; k < 2; k++) {
+        var kk = Math.max(1, Math.min(n - 2, Math.round((n - 1) * (0.12 + 0.5 * k)))), a0 = new T.Mesh(ag, am);
+        a0.position.set(arr[kk * 3], arr[kk * 3 + 1], z + 0.006);
+        a0.rotation.z = Math.atan2(arr[kk * 3 + 4] - arr[kk * 3 - 2], arr[kk * 3 + 3] - arr[kk * 3 - 3]) - Math.PI / 2; loopGrp.add(a0);
+      }
+    });
   }
   /* the jacket (and the coil when fitted), rebuilt when the type changes. Each piece of cooling water shown on the cut
      face remembers how far up the jacket it is, so that it can be coloured by the water temperature there. */
@@ -389,7 +431,7 @@
       for (t = 0; t < TP; t++) { k = (j * TP + t) * 3; parPos[k] = pp.h[t * 2]; parPos[k + 1] = pp.h[t * 2 + 1]; parPos[k + 2] = pp.z; var bv = br * (1 - t / TP); parCol[k] = bv; parCol[k + 1] = bv; parCol[k + 2] = bv; }
     }
     /* cooling water: round and up the jacket behind the wall, and round the coil when fitted */
-    var rj = R + TW + RJ, sp = dt * 0.03 * (S.F / F0) * (0.6 + 0.5 * VEL[S.type]);
+    var rj = R + TW + RJ, sp = dt * 0.03 * (S.F / F0) * (0.6 + 0.5 * vj(S.type));
     for (j = 0; j < NCW + NCC; j++) {
       var c = cws[j], coil = j >= NCW; c.s += coil ? sp * 1.6 : sp; if (c.s >= 1) c.s -= 1;
       var turns = coil ? 9 : NTURN, rad = coil ? 0.8 : rj, y0 = coil ? 0.35 - PITCH / 2 : 0, on = coil ? S.coil : true;
@@ -416,15 +458,203 @@
       var bv = b.on ? 1 : 0; bubPos[k] = b.x; bubPos[k + 1] = b.y; bubPos[k + 2] = b.z; bubCol[k] = bv; bubCol[k + 1] = bv; bubCol[k + 2] = bv;
     }
     [par, cw, feed, bub].forEach(function (p) { p.geometry.attributes.position.needsUpdate = true; p.geometry.attributes.color.needsUpdate = true; });
+    if (dt > 0) insetDraw(dt);
   }
 
+
+  /* ----- solved fields: loaded when the figure nears the screen (V5.97) ----- */
+  function loadCFD() {
+    if (cfdWanted || !window.fetch) return; cfdWanted = true;
+    function get(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+    var a = fig.getAttribute('data-cfd'), b = fig.getAttribute('data-cfdj');
+    if (a) get(a).then(function (d) { CFD = d; buildLoops(); fieldDirty = true; calc(); })
+      .catch(function (e) { if (window.console) console.warn('rx3d: solved batch flow not loaded, schematic kept', e); });
+    if (b) get(b).then(function (d) { CFDJ = d; insetInit(); calc(); })
+      .catch(function (e) { if (window.console) console.warn('rx3d: solved jacket field not loaded, schematic kept', e); });
+  }
+  function srcChip() {
+    var el = $('rx3d-src'); if (!el) return;
+    var sh = !wideNow;   /* shorter on a phone so both corner chips fit */
+    el.textContent = CFD && CFDJ ? (S.coil ? (sh ? 'CFD · coil schematic' : 'Solved CFD · coil schematic') : 'Solved CFD') : CFD ? (sh ? 'Batch CFD · jacket schematic' : 'Batch solved CFD · jacket schematic') : CFDJ ? (sh ? 'Jacket CFD · batch schematic' : 'Jacket solved CFD · batch schematic') : 'Schematic';
+    el.classList.toggle('is-cfd', !!(CFD || CFDJ));
+  }
+  function fmt0(v) { return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  /* ----- inset "Inside the jacket": the solved section of the chosen jacket at the design flow of 14 m3/h.
+     Plain and half-pipe: the cross-section (vessel wall at the bottom), coloured by speed or by temperature (theta, from
+     the heated wall to the bulk), and a side view in which tracers move at the solved speed of their layer. Dimple: the
+     mid-gap plane between the welds seen from outside, coloured by speed or by the local coefficient on the vessel
+     wall, with tracers carried by the solved in-plane velocity. Tracers move at one fifth of the real speed. A bar
+     chart compares the three jackets' water-side coefficients, solved and as used in the article. ----- */
+  var ins = $('rx3d-cfd'), icv = $('rx3d-cfd-cv'), ix = icv && icv.getContext ? icv.getContext('2d') : null;
+  var IW = 0, IH = 0, IR = 1, iImg = {}, iTr = [], iDim = [], SLOW = 5, STRIP = 0.5, iWide = true;
+  function rowMean(g, j) { var s0 = 0, n = 0, i; for (i = 0; i < g[j].length; i++) if (g[j][i] != null) { s0 += g[j][i]; n++; } return n ? s0 / n : 0; }
+  function insetInit() {
+    if (!ins || !ix || !CFDJ) return;
+    JKEY.forEach(function (k) {
+      var t = CFDJ.types[k], j, i, v;
+      if (k === 'dimple') {
+        t.vmax = 0; t.hmin = 1e9; t.hmax = 0;
+        for (j = 0; j < t.speed.length; j++) for (i = 0; i < t.speed[j].length; i++) {
+          v = t.speed[j][i]; if (v != null) t.vmax = Math.max(t.vmax, v);
+          v = t.wall_h[j][i]; if (v != null) { t.hmin = Math.min(t.hmin, v); t.hmax = Math.max(t.hmax, v); }
+        }
+        t.Lx = t.x[t.x.length - 1]; t.Lz = t.z[t.z.length - 1];
+      } else {
+        t.prof = []; t.thp = []; t.vmax = 0;
+        for (j = 0; j < t.y.length; j++) { t.prof.push(rowMean(t.speed, j)); t.thp.push(rowMean(t.theta, j)); }
+        for (j = 0; j < t.speed.length; j++) for (i = 0; i < t.speed[j].length; i++) if (t.speed[j][i] != null) t.vmax = Math.max(t.vmax, t.speed[j][i]);
+      }
+    });
+    iTr = []; var n;
+    for (n = 0; n < 70; n++) iTr.push({ a: Math.random(), b: 0.03 + 0.94 * Math.random() });
+    iDim = []; for (n = 0; n < 90; n++) iDim.push(dimSpawn({}, true));
+    ins.hidden = false; insetSize(); insetDraw(0);
+  }
+  function dimSpawn(q, anywhere) {
+    var t = CFDJ.types.dimple, tries = 0;
+    do { q.x = Math.random() * t.Lx; q.z = anywhere ? Math.random() * 2 * t.Lz : Math.random() * 0.01; tries++; } while (dimAt(q.x, q.z, null) == null && tries < 30);
+    q.h = [q.x, q.z, q.x, q.z, q.x, q.z, q.x, q.z]; q.age = 0; q.life = 1.5 + Math.random() * 2.5; return q;
+  }
+  function dimAt(x, z, out) {     /* bilinear on the dimple grid, periodic in both directions; null inside a weld post */
+    var t = CFDJ.types.dimple, xg = t.x, zg = t.z, nx = xg.length, nz = zg.length;
+    x = ((x % t.Lx) + t.Lx) % t.Lx; z = ((z % t.Lz) + t.Lz) % t.Lz;
+    var i = 0, j = 0; while (i < nx - 2 && xg[i + 1] < x) i++; while (j < nz - 2 && zg[j + 1] < z) j++;
+    var fx = (x - xg[i]) / (xg[i + 1] - xg[i]), fz = (z - zg[j]) / (zg[j + 1] - zg[j]);
+    var c = [t.ux[j][i], t.ux[j][i + 1], t.ux[j + 1][i], t.ux[j + 1][i + 1]];
+    if (c.indexOf(null) >= 0 || t.uz[j][i] == null || t.uz[j][i + 1] == null || t.uz[j + 1][i] == null || t.uz[j + 1][i + 1] == null) return null;
+    if (out) {
+      out[0] = (t.ux[j][i] * (1 - fx) + t.ux[j][i + 1] * fx) * (1 - fz) + (t.ux[j + 1][i] * (1 - fx) + t.ux[j + 1][i + 1] * fx) * fz;
+      out[1] = (t.uz[j][i] * (1 - fx) + t.uz[j][i + 1] * fx) * (1 - fz) + (t.uz[j + 1][i] * (1 - fx) + t.uz[j + 1][i + 1] * fx) * fz;
+    }
+    return 1;
+  }
+  function insetSize() {
+    if (!ins || ins.hidden || !ix) return;
+    var w = icv.clientWidth || ins.clientWidth; if (!w) return;
+    iWide = w >= 560;
+    var dim = S.type === 1, h = iWide ? (dim ? 196 : 176) : (dim ? 360 : 400);
+    icv.style.height = h + 'px'; IR = Math.min(window.devicePixelRatio || 1, 2);
+    IW = w; IH = h; icv.width = Math.round(w * IR); icv.height = Math.round(h * IR);
+  }
+  function colourImg(key) {      /* the field as a small image, one pixel per grid point; nulls transparent */
+    if (iImg[key]) return iImg[key];
+    var k = key.split('|')[0], view = key.split('|')[1], t = CFDJ.types[k], c = document.createElement('canvas'), g, im, j, i, v, nv, px;
+    var rgbx = [0, 0, 0];
+    if (k === 'dimple') {
+      var nx = t.x.length, nz = t.z.length; c.width = nz; c.height = nx; g = c.getContext('2d'); im = g.createImageData(nz, nx);
+      for (j = 0; j < nz; j++) for (i = 0; i < nx; i++) {
+        v = view === 'temp' ? t.wall_h[j][i] : t.speed[j][i]; px = ((nx - 1 - i) * nz + j) * 4;
+        if (v == null) { im.data[px + 3] = 0; continue; }
+        nv = view === 'temp' ? (v - t.hmin) / (t.hmax - t.hmin) : v / t.vmax; tempRGB(5 + 105 * Math.max(0, Math.min(1, nv)), rgbx);
+        im.data[px] = rgbx[0] * 255; im.data[px + 1] = rgbx[1] * 255; im.data[px + 2] = rgbx[2] * 255; im.data[px + 3] = 255;
+      }
+    } else {
+      var mx = t.x.length, my = t.y.length; c.width = mx; c.height = my; g = c.getContext('2d'); im = g.createImageData(mx, my);
+      for (j = 0; j < my; j++) for (i = 0; i < mx; i++) {
+        v = view === 'temp' ? t.theta[j][i] : t.speed[j][i]; px = ((my - 1 - j) * mx + i) * 4;
+        if (v == null) { im.data[px + 3] = 0; continue; }
+        nv = view === 'temp' ? 1 - Math.min(1, v) : v / t.vmax; tempRGB(5 + 105 * Math.max(0, Math.min(1, nv)), rgbx);
+        im.data[px] = rgbx[0] * 255; im.data[px + 1] = rgbx[1] * 255; im.data[px + 2] = rgbx[2] * 255; im.data[px + 3] = 255;
+      }
+    }
+    g.putImageData(im, 0, 0); iImg[key] = c; return c;
+  }
+  function itext(s0, x, y, al, col, bold) { ix.fillStyle = col || '#B4C2D6'; ix.font = (bold ? '600 ' : '') + '12px system-ui, sans-serif'; ix.textAlign = al || 'left'; ix.textBaseline = 'alphabetic'; ix.fillText(s0, x, y); }
+  function bars(x0, y0, w, h) {   /* water-side coefficient of the three jackets: solved (bars) and the article's value (white tick) */
+    var hmax = 7000, bw = Math.min(46, w / 5), gap = (w - 3 * bw) / 4, base = y0 + h - 18, top = y0 + 30, sc = (base - top) / hmax;
+    itext('Water-side h, W/m²·K', x0, y0 + 13, 'left', '#DCE7F5', true);
+    JKEY.forEach(function (k, n) {
+      var t = CFDJ.types[k], hx = x0 + gap + n * (bw + gap), hc = t.cfd.h_cfd, hp = t.cfd.h_post, on = n === S.type;
+      ix.fillStyle = on ? '#4FC3F7' : 'rgba(79,195,247,.35)'; ix.fillRect(hx, base - hc * sc, bw, hc * sc);
+      ix.strokeStyle = '#fff'; ix.lineWidth = 2; ix.beginPath(); ix.moveTo(hx - 4, base - hp * sc); ix.lineTo(hx + bw + 4, base - hp * sc); ix.stroke();
+      itext(fmt0(hc), hx + bw / 2, base - hc * sc - 5, 'center', on ? '#fff' : '#B4C2D6', on);
+      itext(['Plain', 'Dimple', 'Half-pipe'][n], hx + bw / 2, base + 14, 'center', on ? '#fff' : '#9FB2CC', on);
+    });
+    ix.strokeStyle = 'rgba(255,255,255,.3)'; ix.lineWidth = 1; ix.beginPath(); ix.moveTo(x0, base + 0.5); ix.lineTo(x0 + w, base + 0.5); ix.stroke();
+  }
+  function insetDraw(dt) {
+    if (!ins || ins.hidden || !ix || !CFDJ) return;
+    if (!IW) insetSize(); if (!IW) return;
+    ix.setTransform(IR, 0, 0, IR, 0, 0); ix.clearRect(0, 0, IW, IH); ix.imageSmoothingEnabled = true;
+    var k = JKEY[S.type], t = CFDJ.types[k], img = colourImg(k + '|' + S.view), sw = SLOW, n, q, sx, sy;
+    var pad = 8, W0 = IW - 2 * pad;
+    if (k === 'dimple') {
+      /* plane: two cells along the flow (left to right), one across */
+      var mw = iWide ? W0 * 0.64 : W0, mh = mw * t.Lx / (2 * t.Lz), mx0 = pad, my0 = 24, bx0 = iWide ? pad + W0 * 0.68 : pad, by0 = iWide ? 4 : my0 + mh + 26;
+      mh = Math.min(mh, iWide ? IH - 44 : 190); mw = mh * 2 * t.Lz / t.Lx;
+      itext(S.view === 'temp' ? 'Local h on the vessel wall, between the welds' : 'Water between the welds, seen from outside', mx0, 15, 'left', '#DCE7F5', true);
+      ix.drawImage(img, mx0, my0, mw / 2, mh); ix.drawImage(img, mx0 + mw / 2, my0, mw / 2, mh);
+      ix.fillStyle = '#1f2b3d'; ix.strokeStyle = 'rgba(255,255,255,.55)'; ix.lineWidth = 1;
+      [0, 1].forEach(function (c) { t.posts.forEach(function (pp) { var cx = mx0 + (pp[1] + c * t.Lz) / (2 * t.Lz) * mw, cy = my0 + mh - pp[0] / t.Lx * mh, r = t.post_r / t.Lx * mh; ix.beginPath(); ix.arc(cx, cy, r, 0, 2 * Math.PI); ix.fill(); ix.stroke(); }); });
+      var uv = [0, 0];
+      ix.strokeStyle = 'rgba(255,255,255,.85)'; ix.lineWidth = 1.4;
+      for (n = 0; n < iDim.length; n++) {
+        q = iDim[n];
+        if (dt > 0) {
+          q.age += dt;
+          if (dimAt(q.x, q.z, uv) == null || q.age > q.life) { dimSpawn(q, true); continue; }
+          q.x += uv[0] * dt / sw; q.z += uv[1] * dt / sw;
+          if (q.z > 2 * t.Lz) { q.z -= 2 * t.Lz; q.h = [q.x, q.z, q.x, q.z, q.x, q.z, q.x, q.z]; }
+          q.x = ((q.x % t.Lx) + t.Lx) % t.Lx;
+          q.h.unshift(q.x, q.z); q.h.length = 8;
+        }
+        ix.beginPath();
+        for (var m = 0; m < 4; m++) { sx = mx0 + q.h[m * 2 + 1] / (2 * t.Lz) * mw; sy = my0 + mh - q.h[m * 2] / t.Lx * mh; if (m && Math.abs(sx - (mx0 + q.h[m * 2 - 1] / (2 * t.Lz) * mw)) > 20) break; if (m) ix.lineTo(sx, sy); else ix.moveTo(sx, sy); }
+        ix.stroke();
+      }
+      itext(S.view === 'temp' ? fmt0(t.hmin) + ' to ' + fmt0(t.hmax) + ' W/m²·K' : '0 to ' + t.vmax.toFixed(1) + ' m/s · flow →', mx0, my0 + mh + 16);
+      bars(bx0, by0, iWide ? W0 * 0.32 : W0, iWide ? IH - 8 : IH - by0 - 4);
+      return;
+    }
+    /* straight channels: section, side view, bars */
+    var tw = t.x[t.x.length - 1] - t.x[0], th = t.y[t.y.length - 1] - t.y[0];
+    var r1 = iWide ? { x: pad, y: 0, w: W0 * 0.30, h: IH } : { x: pad, y: 0, w: W0, h: 110 };
+    var r2 = iWide ? { x: pad + W0 * 0.33, y: 0, w: W0 * 0.36, h: IH } : { x: pad, y: 122, w: W0, h: 120 };
+    var r3 = iWide ? { x: pad + W0 * 0.72, y: 0, w: W0 * 0.28, h: IH } : { x: pad, y: 254, w: W0, h: IH - 258 };
+    itext('Cross-section, to scale', r1.x, r1.y + 15, 'left', '#DCE7F5', true);
+    var sw2 = r1.w, sh2 = sw2 * th / tw; if (sh2 > r1.h - 62) { sh2 = r1.h - 62; sw2 = sh2 * tw / th; }
+    var sy0 = r1.y + 26 + (r1.h - 62 - sh2) / 2;
+    ix.drawImage(img, r1.x, sy0, sw2, sh2);
+    ix.fillStyle = '#FFB648'; ix.fillRect(r1.x, sy0 + sh2, sw2, 3);
+    itext('vessel wall (heated)', r1.x, sy0 + sh2 + 17, 'left', '#FFB648');
+    itext(S.view === 'temp' ? 'warmest at the wall · bulk' : '0 to ' + t.vmax.toFixed(1) + ' m/s', r1.x, sy0 + sh2 + 32);
+    /* side view: the channel opened along the flow, STRIP m long; layers move at their solved speed */
+    itext((iWide && r2.w < 340 ? 'Along the flow, at 1/5 speed' : 'Side view along the flow, at one fifth of real speed'), r2.x, r2.y + 15, 'left', '#DCE7F5', true);
+    var gy0 = r2.y + 24, gh = r2.h - 50, gw = r2.w, nl = t.prof.length, L;
+    for (L = 0; L < nl; L++) {
+      var nv = S.view === 'temp' ? 1 - Math.min(1, t.thp[L]) : t.prof[L] / t.vmax, rgbx = [0, 0, 0]; tempRGB(5 + 105 * Math.max(0, Math.min(1, nv)), rgbx);
+      ix.fillStyle = 'rgb(' + Math.round(rgbx[0] * 255) + ',' + Math.round(rgbx[1] * 255) + ',' + Math.round(rgbx[2] * 255) + ')';
+      var yb = gy0 + gh - (L + 0.5) / nl * gh; ix.fillRect(r2.x, yb - gh / nl / 2 - 0.5, gw, gh / nl + 1);
+    }
+    ix.fillStyle = '#FFB648'; ix.fillRect(r2.x, gy0 + gh, gw, 3);
+    ix.strokeStyle = 'rgba(255,255,255,.9)'; ix.lineWidth = 1.5;
+    for (n = 0; n < iTr.length; n++) {
+      q = iTr[n];
+      var fL = q.b * (nl - 1), L0 = Math.floor(fL), u = t.prof[L0] + (t.prof[Math.min(nl - 1, L0 + 1)] - t.prof[L0]) * (fL - L0);
+      if (dt > 0) { q.a += u * dt / sw / STRIP; if (q.a > 1) q.a -= 1; }
+      sx = r2.x + q.a * gw; sy = gy0 + gh - q.b * gh; var len = Math.max(1.5, Math.min(18, u / sw * 0.25 / STRIP * gw));
+      ix.beginPath(); ix.moveTo(Math.max(r2.x, sx - len), sy); ix.lineTo(sx, sy); ix.stroke();
+    }
+    itext('flow →  ' + STRIP + ' m of channel · height stretched', r2.x, gy0 + gh + 18);
+    bars(r3.x, r3.y, r3.w, r3.h);
+  }
+  function insetText() {
+    var el = $('rx3d-cfd-num'); if (!el || !CFDJ) return;
+    var t = CFDJ.types[JKEY[S.type]].cfd, s0 = 'Solved at ' + fmt0(CFDJ.flow_m3h) + ' m³/h in Journal Vol. 106, Issue 26: water-side h ' + fmt0(t.h_cfd) + ' W/m²·K against the ' + fmt0(t.h_post) + ' used here, U ' + fmt0(t.u_cfd) + ' against ' + fmt0(t.u_post) + ' W/m²·K, capacity ' + fmt0(t.q_cfd) + ' against ' + fmt0(t.q_post) + ' kW.';
+    if (S.type === 1) s0 += ' The dimple cell is idealized and unvalidated.';
+    if (S.coil) s0 += ' The internal coil was not in the paper, so its field stays schematic.';
+    el.textContent = s0;
+    var w = $('rx3d-cfd-what'); if (w) w.textContent = NAMES[S.type] + ' · solved CFD';
+    if (icv) icv.setAttribute('aria-label', 'Inside the ' + NAMES[S.type].toLowerCase() + ', solved CFD: ' + (S.type === 1 ? 'the water between the weld posts, with tracers carried round the posts' : 'the cross-section and a side view in which the water moves fastest mid-channel and slowest at the walls') + '. Bars compare the water-side coefficient of the three jackets: plain ' + fmt0(CFDJ.types.plain.cfd.h_cfd) + ', dimple ' + fmt0(CFDJ.types.dimple.cfd.h_cfd) + ', half-pipe ' + fmt0(CFDJ.types.halfpipe.cfd.h_cfd) + ' W/m²·K.');
+  }
   /* ----- names and tags: a column each side of the reactor, each joined to its part.
      Entries: kind, text, anchor x, y, z, side (L or R), key, wide screens only ----- */
   var ITEMS = [
     ['l', 'Agitator drive', -0.24, YT + HD + 0.75, -0.1, 'L'],
     ['t', 'Reactant added over 3.0 h', -0.6, YT + HD * 0.8 + 0.3, 0, 'L', 'add'],
     ['t', 'Batch 60 °C', -0.5, 1.75, 0, 'L', 'tb'],
-    ['l', 'Impeller', -0.3, 0.5, 0, 'L'],
+    ['l', 'Impeller', -0.3, YI, 0, 'L'],
     ['t', 'Cooling water in · 25 °C', -(R + TW + 0.42), 0.12, 0, 'L', 'inl'],
     ['t', 'Cooling water out · 33.5 °C', R + TW + 0.42, YJ - 0.12, 0, 'R', 'out'],
     ['t', 'Plain jacket · U 300 W/m²·K · water 0.3 m/s', R + TW + 0.05, 1.5, 0, 'R', 'jk'],
@@ -453,7 +683,7 @@
     items.forEach(function (q) { toScreen(q.n[2], q.n[3], q.n[4], pt); q.ax = pt.x; q.ay = pt.y; });
     ['L', 'R'].forEach(function (band) {
       var list = items.filter(function (q) { return q.n[5] === band && q.shown && q.w > 0; }), i, l; list.sort(function (a, b) { return a.ay - b.ay; });
-      for (i = 0; i < list.length; i++) { l = list[i]; l.y = Math.max(l.ay, 46 + l.h / 2, i ? list[i - 1].y + (list[i - 1].h + l.h) / 2 + gap : -1e9); }
+      for (i = 0; i < list.length; i++) { l = list[i]; l.y = Math.max(l.ay, 66 + l.h / 2, i ? list[i - 1].y + (list[i - 1].h + l.h) / 2 + gap : -1e9); }
       for (i = list.length - 1; i >= 0; i--) { l = list[i]; l.y = Math.min(l.y, H - 14 - l.h / 2, i < list.length - 1 ? list[i + 1].y - (list[i + 1].h + l.h) / 2 - gap : 1e9); }
       for (i = 0; i < list.length; i++) {
         l = list[i]; var lx = band === 'L' ? 10 : W - 10 - l.w;
@@ -467,7 +697,8 @@
   /* ----- view ----- */
   var yawUser = -0.34, pitchUser = 0.12, yaw = yawUser, pitch = pitchUser, idle = 99, sway = 1, clock = 0, CY = 1.55;
   function resize() {
-    var rc = stage.getBoundingClientRect(); W = rc.width; H = rc.height; measured = false; wideNow = W >= 560;
+    var rc = stage.getBoundingClientRect(); if (rc.width < 1 || rc.height < 1) return;   /* hidden or mid-layout: keep the last size, no NaN camera */
+    W = rc.width; H = rc.height; measured = false; wideNow = W >= 560;
     if (!ok) return;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(W, H, false);
     var px = Math.min(W / (wideNow ? 6.4 : 4.3), (H - 74) / 6.3), dist = (H / px) / (2 * Math.tan(12 * Math.PI / 180)), off = 10 / px;
@@ -505,7 +736,7 @@
   viewBtns.forEach(function (b) { b.addEventListener('click', function () {
     S.view = b.getAttribute('data-view'); viewBtns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
     $('rx3d-leg').textContent = S.view === 'temp' ? 'Temperature, 5 to 110 °C (batch and cooling water)' : 'Liquid speed, 0 to 3 m/s (batch and cooling water)';
-    paint(); if (!running) render(0);
+    paint(); insetDraw(0); if (!running) render(0);
   }); });
   var btnNames = $('rx3d-names');
   btnNames.addEventListener('click', function () {
@@ -532,9 +763,19 @@
   if (ok) { build(); stage.classList.add('is-live'); }
   resize(); calc(); render(0);
   window.addEventListener('resize', function () { resize(); calc(); if (!running) render(0); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { if (en[0].isIntersecting) loadCFD(); }, { rootMargin: '300px 0px' }).observe(stage); else loadCFD();
+  if (reduce) loadCFD();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measured = false; if (!running) render(0); });
   if (!reduce) {
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; setRun(visible && !document.hidden); }).observe(stage);
+    if ('IntersectionObserver' in window) {
+      // V5.113: keep animating while the 3D view OR the "Inside the jacket" panel is on screen
+      var seen = new Map(), io = new IntersectionObserver(function (en) {
+        en.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+        visible = false; seen.forEach(function (v) { if (v) visible = true; });
+        setRun(visible && !document.hidden);
+      });
+      io.observe(stage); if (ins) io.observe(ins);
+    }
     document.addEventListener('visibilitychange', function () { setRun(visible && !document.hidden); });
     setRun(true);
   }
