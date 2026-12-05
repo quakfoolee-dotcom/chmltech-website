@@ -1,7 +1,8 @@
-"""AI Leadership series (Draft V1, 2026-12-03): eight Insights articles on leading and managing AI in a Canadian SME.
+"""AI Leadership series (Draft V1, 2026-12-03; V2 2026-12-04): eleven Insights articles on leading and managing AI in a Canadian SME.
 
 Part 1 the five owner decisions, Part 2 a one-page AI strategy (use-case matrix), Part 3 budgeting and payback (calculator),
-Parts 4-8 to follow (governance, people, skills, hybrid teams, measurement). Categories: Artificial Intelligence, Strategy.
+Parts 4-8 governance, people, skills, hybrid teams, measurement; optional Parts 9-11 (added 2026-12-04) vendors and partners,
+responsible AI and customer trust, scaling to an AI operating system. Categories: Artificial Intelligence, Strategy.
 Companion tool: ai-leadership-scorecard.html (content/gen/ai_leader_page.py). Worked example: Coastline Supply (fictional).
 
 Sources: content/articles/ail/p1.py ... (one per part), shared helpers ail/ailcommon.py (generic helpers from econ/ecommon.py),
@@ -38,9 +39,9 @@ def article(n):
               + (" Needs econ.js." if getattr(mod, "NEEDS_ECON_JS", False) else "") + f" */\n(function(){{\n{mod.SCRIPT.strip()}\n}})();\n")
         open(os.path.join(ROOT, "assets", "js", f"ail{n}.js"), "w", encoding="utf-8").write(js)
     body = ('<link rel="stylesheet" href="../assets/css/econ.css"><link rel="stylesheet" href="../assets/css/ail.css"><div class="ec ail">'
-            + A.series_box(n) + body + A.sources_html(order) + A.series_nav(n) + NOTE + '</div>' + scripts)
+            + A.series_box(n) + body + A.sources_html(order, getattr(mod, "CHECKED", "3 December 2026")) + A.series_nav(n) + NOTE + '</div>' + scripts)
     rel = [A.SLUGS[p] for p in sorted(A.PUBLISHED) if p != n]
-    return dict(slug=mod.SLUG, title=mod.TITLE, desc=mod.DESC, cats=CATS, tags=mod.TAGS, body=body, date=DATE,
+    return dict(slug=mod.SLUG, title=mod.TITLE, desc=mod.DESC, cats=CATS, tags=mod.TAGS, body=body, date=getattr(mod, "DATE", DATE),
                 author="Quak Foo Lee", read=f"{mod.READ} min read", order=n, cover_label="AI Leadership",
                 related=rel, series={"name": A.SER_NAME, "part": n, "of": A.OF})
 

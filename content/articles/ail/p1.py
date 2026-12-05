@@ -132,7 +132,7 @@ CHECK = """
 
 BODY = f"""
 <p class="lead">Most small businesses meet AI the same way: someone buys a few chatbot licences, a keen employee builds a clever prompt, and six months later the owner asks what changed. Usually the honest answer is "not much". The problem is rarely the tool. It is that nobody with the authority to change how the business works ever decided what AI was for.</p>
-<p>This is Part 1 of an eight-part series on leading and managing AI in a small or medium-sized business. It sets out the five decisions that belong to the owner, and why handing them to IT is the most common reason AI projects stall. {plink(2, 'Part 2')} turns the first decision into a one-page AI strategy.</p>
+<p>This is Part 1 of an eleven-part series (eight core parts and three optional extras) on leading and managing AI in a small or medium-sized business. It sets out the five decisions that belong to the owner, and why handing them to IT is the most common reason AI projects stall. {plink(2, 'Part 2')} turns the first decision into a one-page AI strategy.</p>
 
 {stats([("37%", "Firms reporting any profit impact", "from AI, 2026 global survey"),
         ("~6%", "AI high performers", "5%+ of EBIT from AI; flat since 2025"),

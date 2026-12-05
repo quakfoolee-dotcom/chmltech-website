@@ -1,4 +1,4 @@
-/* AI Leadership Readiness Scorecard (ai-leadership-scorecard.html) — Draft V2 (2026-12-03): links point to all eight parts.
+/* AI Leadership Readiness Scorecard (ai-leadership-scorecard.html) — Draft V3 (2026-12-04): links point to all eleven parts; governance maps to Parts 4 and 10, data and tools to Parts 9 and 11.
    A short wizard for SME owners: 24 scored questions in six areas, each area tied to a part of the AI Leadership series.
    Scoring: each answer gives 0–3 points; "Not sure" scores 0 and is listed as something to find out. Area score =
    points / (3 x questions). Overall = area scores weighted by AREAS[].w.
@@ -21,10 +21,10 @@
   /* ---------- areas: k, name, weight, the series part that covers it ---------- */
   var AREAS = [
     { k: 'st', n: 'Strategy and priorities', w: 20, part: 'Parts 1 and 2' },
-    { k: 'gv', n: 'Governance and risk', w: 18, part: 'Part 4' },
+    { k: 'gv', n: 'Governance and risk', w: 18, part: 'Parts 4 and 10' },
     { k: 'pp', n: 'People and change', w: 16, part: 'Part 5' },
     { k: 'sk', n: 'Skills and roles', w: 14, part: 'Part 6' },
-    { k: 'dt', n: 'Data, processes and tools', w: 14, part: 'Part 3 and related guides' },
+    { k: 'dt', n: 'Data, processes and tools', w: 14, part: 'Parts 9 and 11' },
     { k: 'ms', n: 'Investment and measurement', w: 18, part: 'Parts 3 and 8' }];
   function area(k) { for (var i = 0; i < AREAS.length; i++) if (AREAS[i].k === k) return AREAS[i]; }
 

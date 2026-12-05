@@ -46,7 +46,7 @@ T_SERIES = f.table(
         "What are the rules?", "How do we bring people with us?", "Who needs which skills?", "How much should AI do on its own?", "Is it working?"], [
         "Five-decision check", "Use-case matrix", "Payback calculator", "AI policy builder", "Change readiness check",
         "Upskill, hire or partner helper", "Autonomy picker", "90-day review dashboard"])],
-    "The AI Leadership series at a glance.", num_cols=[], cls="prose")
+    "The core eight parts of the AI Leadership series at a glance.", num_cols=[], cls="prose")
 
 DASH = """
 <section class="calc ail-dash" id="ail8-dash" aria-label="90-day review dashboard">
@@ -64,7 +64,7 @@ DASH = """
 
 BODY = f"""
 <p class="lead">The last of the five owner decisions from Part 1 was who owns each use case and how often you review it. This part makes that review work. It sets out what to measure, puts it on one page per use case, and shows how to make the 90-day decision to scale, fix or stop. It is the difference between AI as a cost and AI as an investment you manage.</p>
-<p>This is Part 8, the last in the AI Leadership series. It draws on the payback test from {plink(3, 'Part 3')} and the supervision of agents from {plink(7, 'Part 7')}.</p>
+<p>This is Part 8, the last of the core eight parts of the AI Leadership series; three optional parts follow. It draws on the payback test from {plink(3, 'Part 3')} and the supervision of agents from {plink(7, 'Part 7')}.</p>
 
 {stats([("<1 in 5", "Organizations tracking KPIs", "for gen AI solutions, 2025 survey"),
         ("37%", "Report any profit impact", "from AI, 2026 survey"),
@@ -112,6 +112,7 @@ BODY = f"""
 <h2>The series in one table</h2>
 {T_SERIES}
 <p>Taken together, the eight parts are a simple operating system for AI in a small business: decide, plan, fund, govern, bring people along, build skills, supervise and measure. When several use cases are running and connected to each other, that operating system starts to need structure of its own; our page on <a href="../ai-operating-system.html">AI operating systems</a> describes what that looks like.</p>
+<p>Three optional parts go further: {plink(9, 'Part 9')} on choosing AI vendors and partners, {plink(10, 'Part 10')} on responsible AI and customer trust, and {plink(11, 'Part 11')} on scaling from pilots to an AI operating system.</p>
 
 <h2>Common questions</h2>
 <h3>What if we did not measure a baseline before the pilot?</h3>
@@ -131,7 +132,7 @@ BODY = f"""
 <li>At 90 days, decide scale, fix or stop, and write the decision down.</li>
 <li>Review each use case monthly, the portfolio quarterly and the strategy yearly.</li>
 </ul>
-<p><b>Where next:</b> take the free <a href="../ai-leadership-scorecard.html">AI Leadership Readiness Scorecard</a> to see which part of this series to act on first, or go back to {plink(1, 'Part 1')} to make the five decisions.</p>
+<p><b>Where next:</b> take the free <a href="../ai-leadership-scorecard.html">AI Leadership Readiness Scorecard</a> to see which part of this series to act on first, or go back to {plink(1, 'Part 1')} to make the five decisions. Ready to go further? Continue with {plink(9, 'Part 9')}, on choosing AI vendors and partners.</p>
 """
 
 SCRIPT = """

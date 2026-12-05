@@ -1,10 +1,10 @@
-"""Point the rest of the site to the AI Leadership series (V5.110).
+"""Point the rest of the site to the AI Leadership series (V5.110; Parts 9-11 added V5.111).
 
 Adds, idempotently, between marker comments:
   1. AI articles (Insights category "artificial-intelligence", not the series itself): a sidebar card under the Contents
      box, <!--ail-side-->...<!--/ail-side-->.
   2. The homepage, AI consulting, AI Operating System, AI Models, Open-Source Models, AI Tools Landscape and AI practice
-     exams pages: a full-width band listing the eight parts, <!--ail-band-->...<!--/ail-band-->. Each page has its own
+     exams pages: a full-width band listing the parts, <!--ail-band-->...<!--/ail-band-->. Each page has its own
      opening line.
   3. Digital Assessment results: a card after the AI tools block, <!--ail-da-->...<!--/ail-da-->.
 The "AI" menu item (nav_ai_dropdown.py) and the Digital Roadmap PDF (assets/js/assess.js) link to it as well.
@@ -18,28 +18,31 @@ P1 = "ai-is-a-leadership-decision-not-an-it-project"
 SLUGS = [P1, "one-page-ai-strategy-for-smes", "budgeting-for-ai-real-cost-and-payback-for-smes",
          "ai-governance-for-small-businesses", "leading-your-people-through-ai-change",
          "ai-skills-by-role-upskill-hire-or-partner", "managing-a-hybrid-team-of-people-and-ai-agents",
-         "measuring-ai-kpis-and-the-90-day-review"]
+         "measuring-ai-kpis-and-the-90-day-review",
+         "choosing-ai-vendors-and-partners-for-smes", "responsible-ai-and-customer-trust-for-smes",
+         "from-ai-pilots-to-an-ai-operating-system"]
 LABELS = ["The owner's five AI decisions", "A one-page AI strategy", "Budget and payback",
           "Rules, data and human checks", "Leading people through the change", "Skills by role: upskill, hire or partner",
-          "Managing people and AI agents", "KPIs and the 90-day review"]
+          "Managing people and AI agents", "KPIs and the 90-day review",
+          "Choosing vendors and partners", "Customer trust and responsible AI", "From pilots to an AI operating system"]
 
 # page -> (where to insert: the band goes before this tag, eyebrow, heading, opening line)
 PAGES = {
     "index.html": ('<section style="padding-bottom:112px">', "New series · for owners and managers",
                    "AI Leadership for SMEs",
-                   "Buying AI tools is the easy part. Eight short guides on the owner's side: who decides, where to start, what it costs, the rules, your people and how to tell whether it is working."),
+                   "Buying AI tools is the easy part. Eleven short guides on the owner's side: who decides, where to start, what it costs, the rules, your people and how to tell whether it is working."),
     "artificial-intelligence.html": ('<section class="cta">', "Free guide series", "Lead the AI work yourself",
-                   "Before you hire anyone, including us: eight short guides on the decisions only an owner can make, each with a free interactive tool."),
+                   "Before you hire anyone, including us: eleven short guides on the decisions only an owner can make, each with a free interactive tool."),
     "ai-operating-system.html": ('<section class="cta">', "Free guide series", "Run your AI Operating System well",
                    "An AI OS works when someone owns it. The AI Leadership series covers the strategy, budget, rules, people and 90-day review that keep it paying back."),
     "llm-leaderboard.html": ('<section class="section dark" id="next"', "After you pick a model", "AI Leadership for SMEs",
-                   "The model is one decision. Where to use it, what it may cost, which data it may see and who checks its work are the others. Eight short guides cover them."),
+                   "The model is one decision. Where to use it, what it may cost, which data it may see and who checks its work are the others. Eleven short guides cover them."),
     "open-source-llm-leaderboard.html": ('<section class="section dark" id="next"', "After you pick a model", "AI Leadership for SMEs",
-                   "Running a model yourself still needs an owner, a budget, data rules and a review. Eight short guides cover the decisions around the model."),
+                   "Running a model yourself still needs an owner, a budget, data rules and a review. Eleven short guides cover the decisions around the model."),
     "ai-tools.html": ('<section class="section sand" id="faq"', "Before you buy more tools", "AI Leadership for SMEs",
-                   "A long tool list is not a strategy. Eight short guides help you pick the few uses worth paying for, set the rules and measure the result."),
+                   "A long tool list is not a strategy. Eleven short guides help you pick the few uses worth paying for, set the rules and measure the result."),
     "ai-practice-exams.html": ('<section class="cta">', "For owners and managers", "AI Leadership for SMEs",
-                   "The exams test the technology. This series covers leading it: strategy, budget, rules, people, skills and results, in eight short guides."),
+                   "The exams test the technology. This series covers leading it: strategy, budget, rules, people, skills and results, in eleven short guides."),
 }
 
 SCORE = "ai-leadership-scorecard"
@@ -58,14 +61,14 @@ def band(pre, eyebrow, head, lead):
             f'<p>{html.escape(lead)}</p>'
             f'<div class="btn-row"><a class="btn" href="{pre}post/{P1}">Start with Part 1</a>'
             f'<a class="btn btn-ghost" href="{pre}{SCORE}">Free AI Leadership Scorecard</a></div>'
-            '<p class="ail-meta">8 parts · about 10 minutes each · a free tool in every part</p></div>'
+            '<p class="ail-meta">11 parts · about 10 minutes each · a free tool in every part</p></div>'
             + parts_list(pre) + '</div></div></section><!--/ail-band-->\n')
 
 
 def side(pre):
     return ('<!--ail-side--><div class="card ail-side"><p class="eyebrow">AI Leadership series</p>'
             '<h3>Leading AI in a small business</h3>'
-            '<p>Eight short guides for owners: strategy, budget, rules, people and results.</p>'
+            '<p>Eleven short guides for owners: strategy, budget, rules, people and results.</p>'
             f'<a class="btn" href="{pre}post/{P1}">Start with Part 1</a>'
             f'<a class="ail-side-link" href="{pre}{SCORE}">Or take the free 24-question scorecard →</a></div><!--/ail-side-->')
 
@@ -73,7 +76,7 @@ def side(pre):
 def da_card():
     return ('<!--ail-da--><div class="ail-da"><div><p class="eyebrow">If AI is on your list</p>'
             '<h3>Lead it, not just buy it</h3>'
-            '<p>Software choices are half the work. The AI Leadership series covers the owner\'s side in eight short parts: '
+            '<p>Software choices are half the work. The AI Leadership series covers the owner\'s side in eleven short parts: '
             'a one-page strategy, budget and payback, rules for data, your people and a 90-day review.</p></div>'
             f'<div class="ail-da-btns"><a class="btn" href="post/{P1}">Read the series</a>'
             f'<a class="btn btn-ghost" href="{SCORE}">Free AI Leadership Scorecard</a></div></div><!--/ail-da-->')

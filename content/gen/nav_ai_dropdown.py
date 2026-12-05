@@ -25,7 +25,7 @@ def markup(prefix, current, n):
             f'<a href="{prefix}llm-leaderboard"{m}><strong>AI Models</strong><span>LLM leaderboard: scores and cost</span></a>'
             f'<a href="{prefix}open-source-llm-leaderboard"{o}><strong>Open-Source Models</strong><span>Hugging Face models you can run yourself</span></a>'
             f'<a href="{prefix}ai-tools"{t}><strong>AI Tools Landscape</strong><span>{n:,} tools mapped, with cost per output</span></a>'
-            f'<a href="{prefix}post/ai-is-a-leadership-decision-not-an-it-project" class="nav-dd-sep"><strong>AI Leadership series</strong><span>8 guides for owners: strategy, budget, rules, people</span></a>'
+            f'<a href="{prefix}post/ai-is-a-leadership-decision-not-an-it-project" class="nav-dd-sep"><strong>AI Leadership series</strong><span>11 guides for owners: strategy, budget, rules, people</span></a>'
             '</div></div>')
 
 
