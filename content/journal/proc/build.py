@@ -1,5 +1,5 @@
 """Write and check Vol. 106, Issues 19-23 (process and operations papers under uncertainty, Nov 27 2026), Issue 24 (Nov 30 2026),
-Issue 25 (Dec 1 2026), Issue 26 (Dec 2 2026), Issue 27 (Dec 5 2026) and Issue 28 (Dec 5 2026).
+Issue 25 (Dec 1 2026), Issue 26 (Dec 2 2026), Issue 27 (Dec 5 2026), Issue 28 (Dec 5 2026) and Issue 31.
 
 Usage: python3 -I content/journal/proc/build.py [paper_v106_i19 ...]
 Reuses the operations builder (content/journal/ops/build.py: TEX equations, CODE listings, DOWNLOADS) and the agentic checks.
@@ -12,6 +12,8 @@ Reuses the operations builder (content/journal/ops/build.py: TEX equations, CODE
   i27 A flow solver in the browser: the lattice Boltzmann method behind the live CFD figures (PUBLISHED = "2026-12-05";
       LIVE figure lbm27; test harness in models/lbm/, figures from figure-scripts/lbm_figs.py)
   i28 Can an AI agent set up and run a CFD case? (PUBLISHED = "2026-12-05"; LIVE figure acf28; trial package in models/agentcfd/)
+  i31 How fine does the mesh need to be? Accuracy against computing time (LIVE figure msh31; model in models/meshcost/,
+      figures from figure-scripts/meshcost_figs.py)
 Models and downloadable code in content/journal/proc/models/<name>/.
 """
 import importlib.util, json, os, sys
@@ -21,7 +23,7 @@ import jmark, build
 spec = importlib.util.spec_from_file_location("opsbuild", os.path.join(HERE, "..", "ops", "build.py"))
 ops = importlib.util.module_from_spec(spec); spec.loader.exec_module(ops)
 
-PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25", "paper_v106_i26", "paper_v106_i27", "paper_v106_i28"]
+PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25", "paper_v106_i26", "paper_v106_i27", "paper_v106_i28", "paper_v106_i31"]
 DATE = "2026-11-27"
 AUTHOR = dict(build.AUTHOR, division="Division of Clean Energy Technology Innovation")
 ASSETS = os.path.join(HERE, "..", "..", "..", "assets", "journal", "code")

@@ -1,5 +1,15 @@
 # Changelog
 
+## V5.123 — 2026-12-06
+- **New Chmltech Online Journal paper: Vol. 106, Issue 31, "How Fine Does the Mesh Need to Be? Accuracy Against Computing Time in Three Process CFD Cases"** (Process Engineering; `post/how-fine-does-the-mesh-need-to-be-accuracy-against-computing-time-in-three-process-cfd-cases`; Division of Clean Energy Technology Innovation). Paper 4 of the CFD focus: accuracy against CPU time as meshes refine, and how to judge when a mesh is good enough (Richardson extrapolation, observed order, GCI per Celik et al. 2008).
+  - Three cases in OpenFOAM v1912 on one core: lid-driven cavity at Re 1,000 (three mesh families, 20² to 320², against Botella & Peyret), the Issue 26 half-pipe jacket on five meshes plus two near-wall ladders, and the Issue 24 stirred reactor re-analysed.
+  - Wall-packed cavity meshes reach 1% error in about 2 s of CPU against about 11 s for uniform; first-order upwind is still about 10% off at 320². GCI bands contained the true error in 17 of 18 second-order studies. Jacket and reactor converge far below formal order (GCI with Fs = 3: 13% jacket h, 19% reactor). Near-wall resolution in the thermal sublayer moves the jacket coefficient about 4%. Cost-to-tolerance projections are given as ranges.
+  - Live figure `msh31` (accuracy against computing time; per-case views and Compare all). Downloads: PDF (21 pages), model zip with solver logs and a resumable desktop package for finer meshes on the reader's own PC (pending; Section 6 switches to its results once they are added), appendix mesh-study script.
+  - 4,211 words, 6 figures, 6 tables, 16 references.
+- **Reviews:** independent red team: no blockers, 8 majors and 15 minors, all fixed except one accepted cosmetic PDF item; confirmation pass PASS with reruns. Report `content/cfd/redteam/journal_i30.md` (written while the paper was numbered Issue 30; renumbered to Issue 31 at integration because Issues 29 and 30 were published meanwhile; content unchanged).
+- `content/journal/proc/print_pdf.py`: no trailing padding after the citation box, so a paper's PDF no longer ends on a blank page. Affects PDFs regenerated from now on.
+- Site: card and listings (251 articles; homepage stat 250+), CFD reading list in the Insights finder, `journal_pages.py` topic, `seo_titles.py` title, sitemap and `llms.txt`.
+
 ## V5.122 — 2026-12-05
 - **New Chmltech Online Journal paper: Vol. 106, Issue 30, "Can AI Be as Creative as Humans? A Review and Critique of Relative and Statistical Creativity"** (Artificial Intelligence; `post/can-ai-be-as-creative-as-humans-a-review-and-critique-of-relative-and-statistical-creativity`; Division of Artificial Intelligence and Machine Learning). A critical review of Wang et al., arXiv:2401.01623v4 (2024).
   - Summarizes relative and statistical creativity (Definition 1, Theorems 1–2, Corollaries 1–3) and checks every proof. Finds the proofs correct but generic: Theorem 1 is a held-out test bound (150 / 600 / 1,665 / 3,745 creators at t = 0.05, Table 2); the headline claim follows largely from the definition; Assumption 1 (evaluator threshold τ) carries the argument and is never measured.
