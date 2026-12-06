@@ -102,6 +102,7 @@ TOPIC = {
     "from-sop-to-working-agent-building-a-quote-request-agent-for-a-small-fabrication-shop": ["artificial-intelligence"],  # Issue 29
     "can-ai-be-as-creative-as-humans-a-review-and-critique-of-relative-and-statistical-creativity": ["artificial-intelligence"],  # Issue 30
     "how-fine-does-the-mesh-need-to-be-accuracy-against-computing-time-in-three-process-cfd-cases": ["process-engineering"],  # Issue 31
+    "mighty-models-terrible-teammates-a-review-and-critique-of-under-informing-in-multi-agent-ai": ["artificial-intelligence"],  # Issue 32
 }
 
 
