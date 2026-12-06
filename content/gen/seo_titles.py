@@ -119,6 +119,7 @@ POST_TITLES = {
     "can-an-ai-agent-set-up-and-run-a-cfd-case-fifteen-attempts-at-five-problems-in-openfoam": "Can an AI Agent Run a CFD Case? 15 Attempts Tested",
     "from-sop-to-working-agent-building-a-quote-request-agent-for-a-small-fabrication-shop": "Build a Quote-Request AI Agent for a Small Shop",
     "can-ai-be-as-creative-as-humans-a-review-and-critique-of-relative-and-statistical-creativity": "Can AI Be as Creative as Humans? A Critical Review",
+    "mighty-models-terrible-teammates-a-review-and-critique-of-under-informing-in-multi-agent-ai": "Mighty Models, Terrible Teammates? A Critical Review",
     "stocking-critical-spare-parts-under-uncertainty-when-abc-analysis-and-safety-stock-formulas-fail": "Stocking Critical Spare Parts Under Uncertainty",
     "setting-cost-contingency-by-monte-carlo-p50-p80-and-the-risks-behind-them-for-a-100-million-process-plant": "Setting Cost Contingency by Monte Carlo",
     "sizing-the-feed-preheater-under-fouling-uncertainty-area-margin-cleaning-and-condensate-stall": "Sizing a Feed Preheater for Fouling",
