@@ -34,7 +34,10 @@ def main(root, slug, volume, issue, out=None):
             pg.wait_for_timeout(2500)                      # KaTeX and figures
             pg.emulate_media(media="print")
             # keep a section heading with the start of what follows (the References heading was left alone at a page foot)
-            pg.add_style_tag(content="h2{break-after:avoid;page-break-after:avoid} .j-refs h2 + ol > li:first-child{break-before:avoid}")
+            pg.add_style_tag(content="h2{break-after:avoid;page-break-after:avoid} .j-refs h2 + ol > li:first-child{break-before:avoid}"
+                             # no trailing padding after the citation box: it pushed an empty last page (Issue 28)
+                             " section.j-wrap{padding-bottom:0!important} .j-cite-box{margin-bottom:0!important;padding-bottom:0!important}"
+                             " main#main{padding-bottom:0!important;margin-bottom:0!important}")
             # V5.95: the site-wide "Test what you have read" exam promo is not part of the paper
             pg.evaluate("""() => document.querySelectorAll('section.section').forEach(s => {
                 const e = s.querySelector('.eyebrow');
