@@ -1,4 +1,4 @@
-/* Chmltech free course player (V4; one-question exam V4.88; exam unlocks after all lessons V5.83; emailed PDF certificate V5.126; print-safe PDF margins V5.127). Lessons are static HTML; labs, exam and progress are driven here. */
+/* Chmltech free course player (V4; one-question exam V4.88; exam unlocks after all lessons V5.83; emailed PDF certificate V5.126; print-safe PDF margins V5.127; US Letter PDF V5.128). Lessons are static HTML; labs, exam and progress are driven here. */
 (function () {
   'use strict';
   var root = document.querySelector('[data-course]');
@@ -629,12 +629,13 @@
         imgData('../assets/img/signature-quak-foo-lee.svg', 3).catch(function () { return null; })
       ]).then(function (r) {
         var logo = r[1], sig = r[2];
-        var doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
-        var W = 297, cx = W / 2, NAVY = [11, 42, 90], GREEN = [141, 198, 63], BLUE = [11, 111, 164], MUTED = [90, 100, 117], LINE = [217, 213, 202];
+        var doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'letter', compress: true });
+        var W = 279.4, H = 215.9, cx = W / 2, NAVY = [11, 42, 90], GREEN = [141, 198, 63], BLUE = [11, 111, 164], MUTED = [90, 100, 117], LINE = [217, 213, 202];
         doc.setProperties({ title: 'Chmltech certificate of completion — ' + courseTitle, author: 'Chmltech Ltd.', subject: id, creator: 'chmltech.com' });
-        // V5.127: frame kept at least 14 mm from every edge (17 mm left and right) so it prints whole on A4 and US Letter at actual size (Letter is 18 mm narrower)
-        doc.setDrawColor.apply(doc, NAVY); doc.setLineWidth(3.6); doc.rect(19, 16, W - 38, 178);
-        doc.setDrawColor.apply(doc, GREEN); doc.setLineWidth(0.7); doc.rect(25, 22, W - 50, 166);
+        // V5.128: US Letter page (most learners are in Canada and the US). Frame 16 mm from every edge, so it also
+        // prints whole on A4 at actual size (A4 is 18 mm wider but only 6 mm shorter than Letter).
+        doc.setDrawColor.apply(doc, NAVY); doc.setLineWidth(3.6); doc.rect(16, 16, W - 32, H - 32);
+        doc.setDrawColor.apply(doc, GREEN); doc.setLineWidth(0.7); doc.rect(22, 22, W - 44, H - 44);
         if (logo) doc.addImage(logo.url, 'PNG', cx - 18, 28, 36, 36 * logo.h / logo.w, 'logo', 'FAST');
         function text(t, y, size, color, style, opts) { doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, color); doc.text(t, cx, y, Object.assign({ align: 'center' }, opts || {})); }
         doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor.apply(doc, BLUE);
@@ -649,7 +650,7 @@
           var ni = nameImage(name), nh = 12, nw = Math.min(190, nh * ni.w / ni.h); nh = nw * ni.h / ni.w;
           doc.addImage(ni.url, 'PNG', cx - nw / 2, 90 - nh * 0.8, nw, nh, 'name', 'FAST');
         }
-        doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.5); doc.line(cx - 85, 94, cx + 85, 94);
+        doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.5); doc.line(cx - 80, 94, cx + 80, 94);
         text('has successfully completed the Chmltech course', 104, 12.5, MUTED);
         doc.setFont('helvetica', 'bold'); doc.setFontSize(17);
         var lines = doc.splitTextToSize(courseTitle, 205);
@@ -658,7 +659,7 @@
         var meta = view.querySelector('.certificate .muted');
         if (meta) text(meta.textContent.trim(), after + 9, 10.5, MUTED);
         // foot: date | signature | certificate number
-        var fy = 166, colX = [cx - 82, cx, cx + 82];
+        var fy = 170, colX = [cx - 78, cx, cx + 78];
         doc.setDrawColor.apply(doc, NAVY); doc.setLineWidth(0.4); doc.line(cx - 38, fy, cx + 38, fy);
         if (sig) { var sh = 15, sw = Math.min(70, sh * sig.w / sig.h); doc.addImage(sig.url, 'PNG', cx - sw / 2, fy - sh + 1, sw, sh, 'sig', 'FAST'); }
         function col(x, a, b, c2) {

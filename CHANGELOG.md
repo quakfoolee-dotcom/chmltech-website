@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.128 — 2026-12-06
+- **Course certificate PDF is now US Letter (landscape)**, the paper most learners in Canada and the US have in their printers. A4 PDFs printed at actual size on Letter paper lost about 9 mm on each side (reported on a real print). The frame sits 16 mm from every edge, so the Letter PDF also prints whole on A4 at actual size (A4 is 18 mm wider but only 6 mm shorter). Layout adjusted to the page: name line, signature row and column spacing (`assets/js/course.js`, `buildPdf`). Checked with the longest course title and a long name, simulated on Letter and A4 paper with a 5 mm unprintable margin. The on-page Print button is unchanged (the browser lays it out to whatever paper the printer reports).
+
 ## V5.127 — 2026-12-06
 - **Course certificate PDF prints whole on A4 and US Letter.** The downloaded and emailed PDF had its navy frame about 7 mm from the paper edge, so printing cut off a side (inside the printer's unprintable margin, and Letter paper is 18 mm narrower than A4). The frame now sits at least 14 mm from every edge (17 mm left and right); logo, name width, course title width and the signature row moved in to match (`assets/js/course.js`, `buildPdf`). Checked by rendering the longest course title and simulating Letter paper at actual size with a 5 mm unprintable margin. Certificates already emailed keep the old layout; learners can download the new PDF from the course page.
 
