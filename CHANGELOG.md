@@ -1,5 +1,10 @@
 # Changelog
 
+## V5.132 — 2026-12-07
+- **Journal PDFs: proper page margins and page numbers on the 38 older papers.** The downloadable PDFs for Vol. 101 to Vol. 106 Issue 18 (all except Vol. 105 Issues 8 and 10) were printed by the older tool with no page margins, so text ran to the paper edge, and had no page numbers (reported on Vol. 105, Issue 2). They are reprinted from their live article pages with the house settings used since Vol. 106 Issue 24: US Letter, margins 0.6 in (0.7 in at the bottom), and a running footer "Chmltech Online Journal · Vol. V, Issue I" with "Page N of M". Long tables split between rows instead of leaving half-empty pages, and the site's "Book a Strategy Call" banner is no longer printed as an extra last page; each PDF now ends with "How to cite this article". Papers are 1 to 4 pages longer because of the margins.
+- New `content/journal/reprint_journal_pdfs.py` reprints any journal PDF from the article page that links to it (`--only-missing-page-numbers` picks out PDFs without the footer). Content of the papers is unchanged.
+
+
 ## V5.131 — 2026-12-06
 - **Practice exams: emailed Certificate of Achievement (Phase 1 pilot, 3 exams).** New shared script `assets/js/exam-cert.js`, added to an exam by `content/gen/exam_cert.py` (writes `<script id="exam-cert-data">` with the exam id and its `exam_cats.json` title, plus the script tag; idempotent, keeps each file's line endings). Pilot exams: AI Use Case in Finance & Accounting (shared certificate block), Process Analysis Heat Integration (own certificate template) and Psychology of Money (own name box, 10-question exam draw).
   - Exam mode still asks for the name at the start (the page's own name box; a Chmltech one where an exam has none). Name-box text now says Certificate of Achievement, emailed at 70% or more.
