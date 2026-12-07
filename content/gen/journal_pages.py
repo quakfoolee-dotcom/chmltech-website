@@ -103,6 +103,7 @@ TOPIC = {
     "build-buy-or-configure-choosing-how-a-small-firm-gets-its-first-ai-agent": ["artificial-intelligence"],  # Issue 33
     "can-ai-be-as-creative-as-humans-a-review-and-critique-of-relative-and-statistical-creativity": ["artificial-intelligence"],  # Issue 30
     "how-fine-does-the-mesh-need-to-be-accuracy-against-computing-time-in-three-process-cfd-cases": ["process-engineering"],  # Issue 31
+    "cavitation-in-a-globe-valve-cfd-against-the-recovery-factor-method": ["process-engineering"],  # Issue 34
     "mighty-models-terrible-teammates-a-review-and-critique-of-under-informing-in-multi-agent-ai": ["artificial-intelligence"],  # Issue 32
 }
 

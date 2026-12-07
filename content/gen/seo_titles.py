@@ -121,6 +121,7 @@ POST_TITLES = {
     "build-buy-or-configure-choosing-how-a-small-firm-gets-its-first-ai-agent": "Build, Buy or Configure Your First AI Agent?",
     "can-ai-be-as-creative-as-humans-a-review-and-critique-of-relative-and-statistical-creativity": "Can AI Be as Creative as Humans? A Critical Review",
     "how-fine-does-the-mesh-need-to-be-accuracy-against-computing-time-in-three-process-cfd-cases": "CFD Mesh Independence: Accuracy per CPU Hour",
+    "cavitation-in-a-globe-valve-cfd-against-the-recovery-factor-method": "Globe Valve Cavitation: CFD vs the Recovery Factor",
     "mighty-models-terrible-teammates-a-review-and-critique-of-under-informing-in-multi-agent-ai": "Mighty Models, Terrible Teammates? A Critical Review",
     "stocking-critical-spare-parts-under-uncertainty-when-abc-analysis-and-safety-stock-formulas-fail": "Stocking Critical Spare Parts Under Uncertainty",
     "setting-cost-contingency-by-monte-carlo-p50-p80-and-the-risks-behind-them-for-a-100-million-process-plant": "Setting Cost Contingency by Monte Carlo",
