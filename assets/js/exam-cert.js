@@ -23,7 +23,7 @@
   var SITE = 'https://www.chmltech.com';
   var PASS = 0.7;
   var NAME_KEY = 'chmltech-exam-name';
-  var lastMode = null, panel = null, tsWidget = null, lastRun = 0;
+  var lastMode = null, panel = null, tsWidget = null, lastRun = 0, pageCorrect = null;
 
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -134,6 +134,8 @@
     if (typeof window[fn] !== 'function') return;
     var orig = window[fn];
     window[fn] = function () {
+      /* some exams pass their own count of correct answers: showResults(correct, …) */
+      if (fn === 'showResults' && typeof arguments[0] === 'number' && isFinite(arguments[0])) pageCorrect = arguments[0];
       var out = orig.apply(this, arguments);
       setTimeout(onResults, 120);
       return out;
@@ -147,6 +149,24 @@
 
   function num(sel) { var e = document.querySelector(sel); if (!e) return null; var m = (e.textContent || '').match(/\d+/); return m ? parseInt(m[0], 10) : null; }
   function score() {
+    try {
+      /* exams that draw a random set (activeQuestions or currentQuestions); they pass their own count to showResults */
+      var drawn = null;
+      try { if (typeof activeQuestions !== 'undefined' && activeQuestions && activeQuestions.length) drawn = activeQuestions; } catch (e) {}
+      try { if (!drawn && typeof currentQuestions !== 'undefined' && currentQuestions && currentQuestions.length) drawn = currentQuestions; } catch (e) {}
+      if (drawn && typeof answers !== 'undefined' && answers) {
+        var n = drawn.length, k = 0;
+        if (typeof pageCorrect === 'number') k = pageCorrect;
+        else for (var j = 0; j < n; j++) {
+          var aj = answers[j], qj = drawn[j];
+          if (typeof isCorrect === 'function') { if (isCorrect(j)) k++; }
+          else if (aj === null || aj === undefined || !qj) continue;
+          else if ('correctShuffled' in qj) { if (aj === qj.correctShuffled) k++; }
+          else if (qj.options && qj.options[aj] && qj.options[aj].correct) k++;
+        }
+        return { correct: Math.min(k, n), total: n };
+      }
+    } catch (e) { /* try the next way */ }
     try {
       /* global lexical bindings declared by the exam pages */
       if (typeof QUESTIONS !== 'undefined' && typeof answers !== 'undefined' && QUESTIONS && QUESTIONS.length && answers) {
@@ -177,7 +197,7 @@
 
   function onResults() {
     var now = Date.now(); if (now - lastRun < 800) return; lastRun = now;
-    var s = score(); if (!s.total) return;
+    var s = score(); pageCorrect = null; if (!s.total) return;
     var pct = s.correct / s.total, pctR = Math.round(pct * 100);
     var inExam = curMode() === 'exam' || lastMode === 'exam';
     if (panel && panel.parentNode) panel.parentNode.removeChild(panel);

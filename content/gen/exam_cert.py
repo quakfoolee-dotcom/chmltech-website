@@ -19,6 +19,7 @@ import re
 import sys
 
 BLOCK_RE = re.compile(r'\r?\n?<!--exam-cert-->.*?<!--/exam-cert-->\r?\n?', re.S)
+VER_RE = re.compile(r'(exam-cert\.js)\?v=[0-9a-f]+')
 
 
 def catalogue(root):
@@ -59,7 +60,8 @@ def run(root, only=None, remove=False):
                 continue
             nl = '\r\n' if '\r\n' in new else '\n'
             new = new[:i].rstrip('\r\n') + block(rel[:-5], title).replace('\n', nl) + nl + new[i:]
-        if new != s:
+        # seo_pass.py stamps ?v=… on the script link after this runs: an existing block that differs only by that stamp is left alone
+        if VER_RE.sub(r'\1', new) != VER_RE.sub(r'\1', s):
             open(path, 'w', encoding='utf-8', newline='').write(new)
             changed += 1
     return changed
