@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.130 — 2026-12-06
+- **Certificate form: removed the empty space under the name and email fields.** In Chrome and Edge at medium window widths (reproduced at 1024 px), the column flexbox around the form sized the name/email row as if the two fields had wrapped onto two lines, leaving about 100 px of blank space above the opt-in box. The form now uses block layout with 14 px spacing (`assets/css/course.css`). Checked at 1024, 1280 and 390 px (fields side by side on the first two, stacked on phones as intended).
+
 ## V5.129 — 2026-12-06
 - **Course certificates are issued by email only.** The Download PDF and Print buttons are removed from all 27 courses, so every certificate goes to a working email address (the point of the form is to know who finished each course). The on-screen certificate is labelled "Preview · your certificate is emailed as a PDF" and no longer prints (Ctrl+P hides it). After sending, learners still get Email it again, Add to LinkedIn and the verification link. If sending fails, the page asks them to try again in a few minutes or write to info@chmltech.com (no download fallback). Any email address is still accepted (`assets/js/course.js`, `assets/css/course.css`, `content/gen/course_page.py`, `challenge-page/*.html`).
 
