@@ -1,4 +1,4 @@
-/* Chmltech free course player (V4; one-question exam V4.88; exam unlocks after all lessons V5.83; emailed PDF certificate V5.126; print-safe PDF margins V5.127; US Letter PDF V5.128). Lessons are static HTML; labs, exam and progress are driven here. */
+/* Chmltech free course player (V4; one-question exam V4.88; exam unlocks after all lessons V5.83; emailed PDF certificate V5.126; print-safe PDF margins V5.127; US Letter PDF V5.128; certificate by email only V5.129). Lessons are static HTML; labs, exam and progress are driven here. */
 (function () {
   'use strict';
   var root = document.querySelector('[data-course]');
@@ -511,8 +511,9 @@
   /* ---------- certificate (V5.126: emailed PDF) ----------
      The learner enters the name for the certificate and an email address. The page builds the certificate
      as a PDF (jsPDF), sends it through the chmltech-report worker (report_kind=certificate), which emails it
-     and keeps a record for the verify page, and then offers Download PDF and Print. If sending fails, the
-     download is offered anyway so nobody loses a certificate they earned. */
+     and keeps a record for the verify page. V5.129: the email is the only copy (no Download PDF or Print
+     buttons, and the on-screen certificate is a preview that does not print), so every certificate goes to a
+     working address; if sending fails the learner is asked to try again. */
   var REPORT_EP = 'https://chmltech-report.quakfoo-lee.workers.dev/';
   var TS_KEY = '0x4AAAAAAGKoiNXbfnTG_CId';
   var SITE = 'https://www.chmltech.com';
@@ -571,22 +572,22 @@
       holder.innerHTML = ''; holder.appendChild(cert.cloneNode(true));
       document.documentElement.classList.add('cert-printing');
     }
-    if (!initCert.bound) {
+    if (!initCert.bound && !form) {
       window.addEventListener('beforeprint', preparePrint);
       window.addEventListener('afterprint', function () { document.documentElement.classList.remove('cert-printing'); });
       initCert.bound = true;
     }
-    var printBtn = view.querySelector('[data-print]');
-    printBtn.onclick = function () { preparePrint(); window.print(); };
-
     // Pages built before V5.126 have no form: keep the old name box + print behaviour.
     if (!form) {
+      var printBtn = view.querySelector('[data-print]');
+      if (printBtn) printBtn.onclick = function () { preparePrint(); window.print(); };
       input.oninput = function () { var n = input.value.trim(); nameEl.textContent = n || 'Your name'; state.exam.name = n; save(); if (idEl) idEl.textContent = n ? certId(n) : 'CHM-' + code + '-' + ymd.slice(2, 4) + '-······'; };
       input.oninput(); return;
     }
 
     var emailIn = view.querySelector('[data-cert-email]'), optIn = view.querySelector('[data-cert-optin]');
-    var sendBtn = view.querySelector('[data-cert-send]'), pdfBtn = view.querySelector('[data-cert-pdf]');
+    var sendBtn = view.querySelector('[data-cert-send]');
+    if (cert) cert.classList.add('cert-preview');
     var status = view.querySelector('[data-cert-status]'), share = view.querySelector('[data-cert-share]'), tsBox = view.querySelector('[data-cert-ts]');
     if (state.exam.certEmail && !emailIn.value) emailIn.value = state.exam.certEmail;
     var tsWidget = null;
@@ -604,7 +605,6 @@
       var name = input.value.trim(), c = issued();
       nameEl.textContent = name || 'Your name'; state.exam.name = name; save();
       if (idEl) idEl.textContent = name ? certId(name) : 'CHM-' + code + '-' + ymd.slice(2, 4) + '-······';
-      pdfBtn.hidden = printBtn.hidden = !c;
       share.hidden = !(c && c.sent);
       if (c && c.sent) setShare(c.id);
       sendBtn.textContent = c && c.sent ? 'Email it again' : 'Email me my certificate';
@@ -612,7 +612,7 @@
     }
     input.oninput = function () { refresh(); if (status.className.indexOf('ok') > -1 && !issued()) status.className = 'form-status'; };
     refresh();
-    if (issued() && issued().sent) say('ok', 'Your certificate was emailed to ' + (state.exam.certEmail || 'you') + '. You can download or print it below.');
+    if (issued() && issued().sent) say('ok', 'Your certificate was emailed to ' + (state.exam.certEmail || 'you') + '. Need another copy? Use Email it again.');
 
     function ensureTurnstile() {
       return loadScript('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', function () { return !!window.turnstile; }).then(function () {
@@ -676,14 +676,6 @@
     }
     function fileName(id) { return 'Chmltech_Certificate_' + id + '.pdf'; }
 
-    pdfBtn.onclick = function () {
-      var c = issued(); if (!c) return;
-      var label = pdfBtn.textContent; pdfBtn.disabled = true; pdfBtn.textContent = 'Preparing…';
-      buildPdf(c.name, c.id).then(function (doc) { doc.save(fileName(c.id)); })
-        .catch(function () { say('err', 'The PDF could not be built in this browser. Use Print and choose "Save as PDF" instead.'); })
-        .then(function () { pdfBtn.disabled = false; pdfBtn.textContent = label; });
-    };
-
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var fd0 = new FormData(form);
@@ -725,15 +717,14 @@
         if (!(res.ok && res.j.ok)) throw new Error((res.j && res.j.error) || 'send');
         state.exam.cert = { name: name, id: id, sent: true, at: new Date().toISOString() }; save();
         refresh();
-        say('ok', 'Done. Your certificate is on its way to ' + email + ' from reports@mail.chmltech.com (check your junk folder if it is not there in a few minutes). You can also download or print it now.');
+        say('ok', 'Done. Your certificate is on its way to ' + email + ' from reports@mail.chmltech.com (check your junk folder if it is not there in a few minutes). If it does not arrive, use Email it again.');
         status.focus();
       }).catch(function (err) {
-        // Never lose a certificate the learner earned: offer the download even when sending fails.
-        state.exam.cert = { name: name, id: id, sent: false }; save();
+        // V5.129: no download fallback; the certificate is only issued by email.
         refresh();
         var m = String(err && err.message);
         say('err', (m === 'rate' ? 'Too many requests from this connection for now.' : m === 'human check' ? 'The human check did not complete.' : 'Sorry, we could not email your certificate just now.') +
-          ' You can still download or print it below, or try sending again later.');
+          ' Please try again in a few minutes, or write to info@chmltech.com.');
         status.focus();
       }).then(function () {
         sendBtn.disabled = false; if (!issued() || !issued().sent) sendBtn.textContent = label;
