@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.127 — 2026-12-06
+- **Course certificate PDF prints whole on A4 and US Letter.** The downloaded and emailed PDF had its navy frame about 7 mm from the paper edge, so printing cut off a side (inside the printer's unprintable margin, and Letter paper is 18 mm narrower than A4). The frame now sits at least 14 mm from every edge (17 mm left and right); logo, name width, course title width and the signature row moved in to match (`assets/js/course.js`, `buildPdf`). Checked by rendering the longest course title and simulating Letter paper at actual size with a 5 mm unprintable margin. Certificates already emailed keep the old layout; learners can download the new PDF from the course page.
+
 ## V5.126 — 2026-12-06
 - **Free courses: certificates are now emailed as a PDF, with a public verification page.** Applies to all 27 courses (`assets/js/course.js` player V5.126, markup in `content/gen/course_page.py`, the same markup patched into every `challenge-page/*.html`).
   - The certificate view asks for the full name as it should appear and an email address (any address, work or personal). An optional, unticked box asks for occasional Chmltech insights and new free courses; it is recorded separately from the certificate (CASL express consent). Turnstile bot check (loaded when the learner starts the form) and a honeypot.
