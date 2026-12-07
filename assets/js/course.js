@@ -666,7 +666,7 @@
           doc.text(b, x, fy + 10.5, { align: 'center' }); if (c2) doc.text(c2, x, fy + 15, { align: 'center' });
         }
         col(colX[0], longDate, 'Date completed');
-        col(colX[1], 'Quak Foo Lee', 'CEO and Principal Consultant', 'Chmltech Ltd.');
+        col(colX[1], 'Quak Foo Lee', 'CEO and President', 'Chmltech Ltd.');
         col(colX[2], id, 'Certificate no.', 'Verify: chmltech.com/verify-certificate');
         doc.link(colX[2] - 30, fy + 12, 60, 4.5, { url: SITE + '/verify-certificate?id=' + encodeURIComponent(id) });
         return doc;

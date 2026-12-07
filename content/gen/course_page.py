@@ -184,7 +184,7 @@ def render_main(c, others, hero_svg):
     <p>has successfully completed the Chmltech course</p>
     <p class="cert-course">{esc(c["title"])}</p>
     <p class="muted" style="font-size:14px">{N} lessons · {len(labs)} interactive labs · final exam passed</p>
-    <div class="cert-foot"><span class="cert-col"><strong data-cert-date></strong>Date completed<br>&nbsp;</span><span class="cert-col cert-sign"><img class="cert-sig-img" src="../assets/img/signature-quak-foo-lee.svg" alt="Signature of Quak Foo Lee" width="240" height="66"><strong>Quak Foo Lee</strong>CEO and Principal Consultant<br>Chmltech Ltd.</span><span class="cert-col"><strong data-cert-id>CHM-0000</strong>Certificate no.<br>Verify: chmltech.com/verify-certificate</span></div>
+    <div class="cert-foot"><span class="cert-col"><strong data-cert-date></strong>Date completed<br>&nbsp;</span><span class="cert-col cert-sign"><img class="cert-sig-img" src="../assets/img/signature-quak-foo-lee.svg" alt="Signature of Quak Foo Lee" width="240" height="66"><strong>Quak Foo Lee</strong>CEO and President<br>Chmltech Ltd.</span><span class="cert-col"><strong data-cert-id>CHM-0000</strong>Certificate no.<br>Verify: chmltech.com/verify-certificate</span></div>
   </div>
 </section>
   </div>
