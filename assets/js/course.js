@@ -1,4 +1,4 @@
-/* Chmltech free course player (V4; one-question exam V4.88; exam unlocks after all lessons V5.83; emailed PDF certificate V5.126). Lessons are static HTML; labs, exam and progress are driven here. */
+/* Chmltech free course player (V4; one-question exam V4.88; exam unlocks after all lessons V5.83; emailed PDF certificate V5.126; print-safe PDF margins V5.127). Lessons are static HTML; labs, exam and progress are driven here. */
 (function () {
   'use strict';
   var root = document.querySelector('[data-course]');
@@ -632,32 +632,33 @@
         var doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
         var W = 297, cx = W / 2, NAVY = [11, 42, 90], GREEN = [141, 198, 63], BLUE = [11, 111, 164], MUTED = [90, 100, 117], LINE = [217, 213, 202];
         doc.setProperties({ title: 'Chmltech certificate of completion — ' + courseTitle, author: 'Chmltech Ltd.', subject: id, creator: 'chmltech.com' });
-        doc.setDrawColor.apply(doc, NAVY); doc.setLineWidth(3.6); doc.rect(9, 9, W - 18, 192);
-        doc.setDrawColor.apply(doc, GREEN); doc.setLineWidth(0.7); doc.rect(16, 16, W - 32, 178);
-        if (logo) doc.addImage(logo.url, 'PNG', cx - 20, 24, 40, 40 * logo.h / logo.w, 'logo', 'FAST');
+        // V5.127: frame kept at least 14 mm from every edge (17 mm left and right) so it prints whole on A4 and US Letter at actual size (Letter is 18 mm narrower)
+        doc.setDrawColor.apply(doc, NAVY); doc.setLineWidth(3.6); doc.rect(19, 16, W - 38, 178);
+        doc.setDrawColor.apply(doc, GREEN); doc.setLineWidth(0.7); doc.rect(25, 22, W - 50, 166);
+        if (logo) doc.addImage(logo.url, 'PNG', cx - 18, 28, 36, 36 * logo.h / logo.w, 'logo', 'FAST');
         function text(t, y, size, color, style, opts) { doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, color); doc.text(t, cx, y, Object.assign({ align: 'center' }, opts || {})); }
         doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor.apply(doc, BLUE);
         var kick = 'CERTIFICATE OF COMPLETION', cs = 1.6, kw = doc.getTextWidth(kick) + cs * (kick.length - 1);
-        doc.text(kick, cx - kw / 2, 64, { charSpace: cs });
+        doc.text(kick, cx - kw / 2, 64.5, { charSpace: cs });
         text('This certifies that', 73, 12.5, MUTED);
         if (/^[\x20-\x7E\xA0-\xFF]+$/.test(name)) {
           var size = 30; doc.setFont('helvetica', 'bold'); doc.setFontSize(size);
-          while (doc.getTextWidth(name) > 200 && size > 18) { size -= 1; doc.setFontSize(size); }
+          while (doc.getTextWidth(name) > 190 && size > 18) { size -= 1; doc.setFontSize(size); }
           text(name, 89, size, NAVY, 'bold');
         } else {
-          var ni = nameImage(name), nh = 12, nw = Math.min(200, nh * ni.w / ni.h); nh = nw * ni.h / ni.w;
+          var ni = nameImage(name), nh = 12, nw = Math.min(190, nh * ni.w / ni.h); nh = nw * ni.h / ni.w;
           doc.addImage(ni.url, 'PNG', cx - nw / 2, 90 - nh * 0.8, nw, nh, 'name', 'FAST');
         }
         doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.5); doc.line(cx - 85, 94, cx + 85, 94);
         text('has successfully completed the Chmltech course', 104, 12.5, MUTED);
         doc.setFont('helvetica', 'bold'); doc.setFontSize(17);
-        var lines = doc.splitTextToSize(courseTitle, 215);
+        var lines = doc.splitTextToSize(courseTitle, 205);
         text(lines, 115, 17, NAVY, 'bold', { lineHeightFactor: 1.25 });
         var after = 115 + (lines.length - 1) * 7.5;
         var meta = view.querySelector('.certificate .muted');
         if (meta) text(meta.textContent.trim(), after + 9, 10.5, MUTED);
         // foot: date | signature | certificate number
-        var fy = 172, colX = [cx - 85, cx, cx + 85];
+        var fy = 166, colX = [cx - 82, cx, cx + 82];
         doc.setDrawColor.apply(doc, NAVY); doc.setLineWidth(0.4); doc.line(cx - 38, fy, cx + 38, fy);
         if (sig) { var sh = 15, sw = Math.min(70, sh * sig.w / sig.h); doc.addImage(sig.url, 'PNG', cx - sw / 2, fy - sh + 1, sw, sh, 'sig', 'FAST'); }
         function col(x, a, b, c2) {
