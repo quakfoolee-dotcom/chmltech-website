@@ -1,0 +1,626 @@
+{
+ "slug": "cavitation-in-a-globe-valve-cfd-against-the-recovery-factor-method",
+ "volume": 106,
+ "issue": 34,
+ "published": "2026-12-07",
+ "revised": "2026-12-07",
+ "title": "Cavitation in a Globe Valve: CFD Against the Recovery-Factor Method",
+ "short_title": "Valve Cavitation: CFD Against the Recovery Factor",
+ "meta": "OpenFOAM CFD of an orifice plate and a globe valve trim against the IEC 60534-2-1 recovery-factor method: a first estimate of F_L, but not of cavitation onset.",
+ "author": {
+  "name": "Quak Foo Lee",
+  "role": "Chief Technology Officer",
+  "org": "Chmltech Ltd.",
+  "division": "Division of Clean Energy Technology Innovation",
+  "location": "Vancouver, BC, Canada"
+ },
+ "abstract": "Liquid control valves are checked for cavitation with the IEC 60534-2-1 recovery-factor method: one measured number per valve, FL, sets the choked pressure drop, and a second, xFz, the onset of cavitation. This paper asks what computational fluid dynamics (CFD) a small company can run says about both limits. Water at 20 °C in a 2 in. Schedule 40 line was solved with OpenFOAM v1912 on a two-core computer through a square-edged orifice plate as a check case and through the axisymmetric trim of a single-seated globe valve with a flat disc plug at three lifts, as steady single-phase flow (k–ω SST) and with the Schnerr–Sauer cavitation model at p1 = 500 kPa(a) and falling p2. With a fully developed inlet the orifice's discharge coefficient came out −0.9% from ISO 5167-2, outside the standard's uncertainty, and its choked flow agreed with the single-phase vena contracta estimate. The trim had Kv = 35.2 m³/h at full lift and choked at FL = 0.89 ± 2.3%, against a typical 0.90 for a contoured plug; the discretisation of the turbulence equations alone moved its Kv by 3.5%. At full lift the lowest mean pressure reached the vapour pressure at x = 0.70, 2.0 to 3.5 times the onset one maker gives for globe valves at 75% travel; no measured onset data were used. CFD of this kind can give a first estimate of a special trim's FL, to be confirmed by test; it should not be used for the onset of cavitation.",
+ "keywords": [
+  "computational fluid dynamics",
+  "control valve",
+  "cavitation",
+  "choked flow",
+  "liquid pressure recovery factor",
+  "IEC 60534-2-1",
+  "orifice plate",
+  "Schnerr-Sauer model"
+ ],
+ "sections": [
+  {
+   "num": "1",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "p": "A liquid control valve takes its pressure drop in a jet. The water speeds up through the narrowest gap of the trim, its pressure falls below the downstream pressure, and most of that fall is recovered as the jet slows down again in the valve body. If the lowest pressure in the jet reaches the vapour pressure, the water boils locally: vapour cavities form in the jet and collapse further downstream, where the pressure has recovered. That is cavitation. It makes noise, erodes trim and body, and, when enough vapour forms, it chokes the valve: lowering the downstream pressure further no longer raises the flow."
+    },
+    {
+     "p": "Process engineers rarely compute any of this. They size liquid valves with IEC 60534-2-1 [1], which handles cavitation with a single number per valve, the liquid pressure recovery factor \\(F_L\\). With \\(F_L\\) from the valve maker, the method gives the pressure drop at which the flow chokes, and IEC 60534-8-4 adds a second number, \\(x_{Fz}\\), for where cavitation starts [2]. Both are measured on a flow rig, valve by valve. When a valve is special, modified, or used outside its tested range, a computational fluid dynamics (CFD) model is the obvious alternative. The question this paper asks is what CFD a small company can run actually tells you about cavitation, and how it compares with the recovery-factor method."
+    },
+    {
+     "p": "The CFD series on this site has asked the same question of simpler cases: what CFD is and when it pays [3], what the mesh does to the answer [4], how much the turbulence model matters [5], whether CFD agrees with the hand calculations of line sizing [6], and what it costs a small company to run [7]. The journal papers so far have checked CFD against textbook numbers for a stirred reactor [8] and reactor jackets [9], and asked whether an AI agent can set up such cases [10]. A valve adds two difficulties: the flow separates at sharp edges, and the answer depends on a second phase."
+    },
+    {
+     "p": "The approach is the one used in the earlier papers: first check the method on a case with a standard answer, then apply it to the case of interest. The check case is a square-edged orifice plate, whose discharge coefficient and pressure loss are given by ISO 5167-2 [11]. The case of interest is the trim of a single-seated globe valve with a flat disc plug. Both are solved with free software (OpenFOAM v1912 [12]) on two processor cores, first as single-phase water and then with a cavitation model, and every number is compared with what the hand method would say."
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "The Hand Method",
+   "blocks": [
+    {
+     "p": "IEC 60534-2-1 sizes a liquid valve with its flow coefficient. In SI units, with the flow coefficient \\(K_v\\) in m³/h at a pressure drop of 1 bar, the volumetric flow Q through a valve without attached fittings is, Eq. (1):"
+    },
+    {
+     "tex": "Q = K_v \\sqrt{\\frac{\\Delta p}{\\Delta p_0}\\,\\frac{\\rho_0}{\\rho}}, \\qquad \\Delta p = p_1 - p_2 \\le \\Delta p_{\\max}",
+     "n": 1
+    },
+    {
+     "p": "where \\(p_1\\) and \\(p_2\\) are the static pressures at taps two pipe diameters upstream and six downstream of the valve [13], \\(\\Delta p_0\\) = 1 bar and \\(\\rho_0\\) is the density of water at 15 °C. Equation (1) holds until the flow chokes. The standard places the choking point with \\(F_L\\) and the liquid critical pressure ratio factor \\(F_F\\), Eq. (2), and defines \\(F_L\\) by Eq. (3):"
+    },
+    {
+     "tex": "\\Delta p_{\\max} = F_L^2 \\left( p_1 - F_F\\, p_v \\right), \\qquad F_F = 0.96 - 0.28 \\sqrt{p_v / p_c}",
+     "n": 2
+    },
+    {
+     "tex": "F_L = \\frac{Q_{\\max}}{K_v \\sqrt{\\left( p_1 - F_F\\, p_v \\right) / \\Delta p_0 \\cdot \\rho_0 / \\rho}}",
+     "n": 3
+    },
+    {
+     "p": "with \\(p_v\\) the vapour pressure and \\(p_c\\) the critical pressure of the liquid. Equation (3) is the definition: \\(F_L\\) is the ratio of the largest flow the valve passes under choked conditions to the flow Eq. (1) would give at a pressure drop of \\(p_1\\) − \\(F_F\\) \\(p_v\\). In the hand method the flow rises as the square root of the pressure drop and then stops rising, with a sharp corner at Δp/(\\(p_1\\) − \\(F_F\\) \\(p_v\\)) = \\(F_L^2\\). \\(F_L\\) can also be read as a pressure recovery: if \\(p_{vc}\\) is the lowest pressure in the jet (at the vena contracta), \\(F_L^2\\) = (\\(p_1\\) − \\(p_2\\))/(\\(p_1\\) − \\(p_{vc}\\)) before any vapour forms."
+    },
+    {
+     "p": "Cavitation starts well before choking. IEC 60534-8-4 describes its onset with the pressure drop ratio \\(x_{Fz}\\), Eq. (4), and engineers often use the cavitation index σ (ISA practice), its inverse:"
+    },
+    {
+     "tex": "x_{Fz} = \\left. \\frac{p_1 - p_2}{p_1 - p_v} \\right|_{\\text{incipient}}, \\qquad \\sigma = \\frac{p_1 - p_v}{p_1 - p_2}",
+     "n": 4
+    },
+    {
+     "p": "For single-port globe valves with a contoured plug, the standard's table of typical values gives \\(F_L\\) = 0.90 for flow tending to open the valve and 0.80 for flow tending to close it [1]. Incipient cavitation comes much earlier: one valve maker quotes \\(x_{Fz}\\) between 0.2 and 0.35 for globe valves larger than 2 in. at three-quarters of their travel, and notes that \\(x_{Fz}\\) rises as the travel falls [14]. For a valve with water at \\(p_1\\) = 500 kPa(a) that is the difference between cavitation starting at a pressure drop of 100 to 174 kPa and choking, with \\(F_L\\) = 0.90, at 403 kPa."
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "The Two Restrictions",
+   "blocks": [
+    {
+     "p": "Both restrictions sit in a 2 in. Schedule 40 line, 52.5 mm inside diameter, carrying water at 20 °C (Table 1, Figure 1). Density and vapour pressure are from the IAPWS-95 formulation [15] and viscosity from the IAPWS formulation for viscosity [16]: ρ = 998.2 kg/m³, μ = 1.0016 mPa·s and \\(p_v\\) = 2.34 kPa, so \\(F_F\\) = 0.957 with \\(p_c\\) = 22.064 MPa. The single-phase runs carry 14.9 m³/h, a mean velocity in the pipe of 1.91 m/s and a pipe Reynolds number of 100,000."
+    },
+    {
+     "p": "The orifice plate follows ISO 5167-2: a square-edged bore of 26.25 mm (β = 0.5) in a plate 1 mm thick. Its discharge coefficient, from the Reader-Harris/Gallagher equation of the standard, is 0.6089 for corner taps and 0.6082 for D and D/2 taps, and the standard gives its pressure loss as 0.731 of the corner-tap differential pressure [11]."
+    },
+    {
+     "p": "The globe valve trim is a single seat with a flat disc plug, with the flow coming up through the seat and tending to open the plug (\"flow to open\"). The seat bore is 38 mm, square-edged, in a 6 mm seat ring; the disc is 46 mm across and 10 mm thick on a 12 mm stem; behind it the water enters an 84 mm body chamber 40 mm long that returns to the pipe in three 10 mm steps (74 mm, 64 mm, then the pipe). Every wall is parallel or normal to the axis: in our set-up the cavitating solver (and its interFoam relative) failed at the first time step on meshes with sloping cells, such as a chamfered seat or a conical body outlet, while the single-phase solvers ran on them; a square-edged trim avoids the problem at the price of sharper edges. Three lifts are solved: full lift, 9.5 mm, at which the curtain area between seat and disc equals the seat bore area; half lift, 4.75 mm; and quarter lift, 2.38 mm. A real globe valve body turns the water through an S-shaped passage around the seat, which is not axisymmetric and is left out here: the inlet pipe leads straight to the seat ring and the chamber leads straight to the outlet pipe, with the stem carried through to the outlet so that the whole model stays axisymmetric. The trim is therefore representative of the throttling part of a globe valve, not a model of a particular valve, and its \\(K_v\\) and \\(F_L\\) belong to this geometry."
+    },
+    {
+     "table": {
+      "n": 1,
+      "caption": "The two restrictions and the water, as modelled.",
+      "head": [
+       "Item",
+       "Orifice plate",
+       "Globe valve trim"
+      ],
+      "rows": [
+       [
+        "Line",
+        "2 in. Schedule 40, 52.5 mm inside diameter",
+        "Same"
+       ],
+       [
+        "Restriction",
+        "Square-edged bore 26.25 mm, β = 0.5, plate 1 mm",
+        "Square-edged seat bore 38 mm; flat disc 46 mm on a 12 mm stem; flow under the disc"
+       ],
+       [
+        "Openings solved",
+        "One",
+        "Lift 9.5, 4.75 and 2.38 mm (full, half, quarter)"
+       ],
+       [
+        "Body",
+        "None (straight pipe)",
+        "84 mm chamber, 40 mm long, stepping back to the pipe in three 10 mm steps; body passages left out"
+       ],
+       [
+        "Water",
+        "20 °C, ρ = 998.2 kg/m³, μ = 1.0016 mPa·s, \\(p_v\\) = 2.34 kPa",
+        "Same"
+       ],
+       [
+        "Single-phase runs",
+        "14.9 m³/h, Re = 100,000",
+        "Same"
+       ],
+       [
+        "Cavitating runs",
+        "\\(p_1\\) = 500 kPa(a), \\(p_2\\) from 350 down to 10 kPa(a), coarse mesh",
+        "Same, full lift; four repeated with the single-phase discretisation"
+       ]
+      ]
+     }
+    },
+    {
+     "fig": {
+      "n": 1,
+      "id": "fig1-geometry",
+      "caption": "The two restrictions and the modelled line: (a) the orifice plate; (b) the globe valve trim at full lift, with the flow path through the seat bore, out between seat and disc, and round the disc into the body chamber; (c) the line with the pressure taps of IEC 60534-2-3, two pipe diameters upstream and six downstream of the restriction. Both restrictions are solved as axisymmetric, on a 5° wedge about the pipe axis.",
+      "alt": "Panel (a): a section through the pipe with a thin plate and a centred hole, flow arrows from the left. Panel (b): a section through the seat ring, the disc on its stem and the wider body chamber stepping back to the pipe. Panel (c): a long horizontal pipe with the restriction marked and two pressure taps.",
+      "source": ""
+     }
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "Method",
+   "blocks": [
+    {
+     "h3": "4.1 Single-phase flow"
+    },
+    {
+     "p": "The steady Reynolds-averaged equations were solved with the simpleFoam solver of OpenFOAM v1912 [12], with the k–ω SST turbulence model [17] and wall functions, on a 5° wedge about the pipe axis. The inlet is ten pipe diameters upstream of the restriction, with a uniform velocity and 5% turbulence intensity (the orifice was also solved with a fully developed inlet profile, Section 5); the outlet, twelve diameters downstream of the restriction, is at fixed pressure. As the pressure field scales with the square of the flow, one run gives \\(K_v\\), the loss coefficient K = Δp/(½ρU²) on the pipe velocity and the minimum-pressure index for any fully turbulent flow. As in IEC 60534-2-3, \\(K_v\\) and K are tap-to-tap values: they include the friction of the eight pipe diameters between the taps, about 0.14 velocity heads, which is 0.5% of the orifice's K and 1.5% of the trim's. The minimum-pressure index is Eq. (5):"
+    },
+    {
+     "tex": "\\sigma_i = \\frac{p_1 - p_{\\min}}{p_1 - p_2}",
+     "n": 5
+    },
+    {
+     "p": "where \\(p_{\\min}\\) is the lowest pressure anywhere in the flow. If cavitation began exactly where the mean pressure first reached the vapour pressure, \\(\\sigma_i\\) would be the incipient cavitation index and 1/\\(\\sigma_i\\) the incipient pressure drop ratio \\(x_{Fz}\\). Turbulent pressure fluctuations make real cavitation start earlier; the index was also computed with the lowest value of p − 0.39 ρk, the turbulent pressure fluctuation used by Singhal et al. in their cavitation model [18]."
+    },
+    {
+     "h3": "4.2 Cavitating flow"
+    },
+    {
+     "p": "The cavitating runs used the interPhaseChangeFoam solver, which treats water and vapour as one mixture with a vapour volume fraction, and the Schnerr–Sauer model for evaporation and condensation [19] with the coefficients usually used with it in OpenFOAM (1.6 × 10¹³ nuclei per cubic metre of liquid, of 2 µm diameter). Vapour at 20 °C was given a density of 0.0173 kg/m³. The upstream pressure was fixed at 500 kPa(a) at the inlet and the outlet pressure was set between 350 and 10 kPa(a), the way IEC 60534-2-3 tests \\(F_L\\), by holding \\(p_1\\) and lowering \\(p_2\\) [13]. Each run started from the scaled single-phase solution and ran for 0.06 s; flows, pressures and vapour volumes reported are means over the last 0.02 s, read every 0.005 s. Exponential fits to the inlet flow of the vapour-free runs give settling time constants of 12 to 31 ms (108 ms in one run whose flow barely changed), so 0.06 s is only two to five time constants: those runs were still rising by up to 0.4% over the last 0.02 s, and the choked runs by up to 1.2% (Section 6.2). \\(F_L\\) follows from Eq. (3), with \\(K_v\\) from the runs that formed no vapour and \\(Q_{\\max}\\) the mean of the runs within 1% of the largest flow."
+    },
+    {
+     "h3": "4.3 Meshes, runs and checks"
+    },
+    {
+     "p": "The structured blockMesh meshes have 0.3 mm cells at the sharp edges on the medium mesh (at least twelve across the seat–disc gap), with all cells rectangular in the axial–radial plane; coarse and fine meshes scale every cell by √2 (Table 2). Every run sets at least one solver iteration per field, because this OpenFOAM build can otherwise skip a solve without warning, and the logs were searched for skipped solves. Flows, pressures and vapour volumes were computed from the written fields in Python, as the build's function objects do not run. A single-phase run was stopped when, over its last 1,000 iterations, the tap pressure drop and the minimum pressure each changed by less than 0.05% of the pressure drop and the outlet flow matched the inlet flow within 0.1%. Runs still drifting steadily after 4,000 iterations were continued: the medium full-lift trim to 6,000 iterations, where it met the criterion, and the fine one to 8,000, where the remaining drift of its pressure minimum was extrapolated geometrically in iterations. Runs oscillating about a value (the coarse full-lift and the half-lift trims) are reported as the mean of the last four monitor points (2,000 iterations), with the range. At the end of every single-phase run the initial residuals of p, the axial and radial velocity, k and ω were below 9 × 10⁻⁴; the wedge's out-of-plane velocity component U_z, which carries no flow, is excluded (up to 0.04)."
+    },
+    {
+     "table": {
+      "n": 2,
+      "caption": "Meshes and single-phase runs. Cells are in the 5° wedge; CPU time is simpleFoam's on one processor core shared with other work, for the whole run including any continuation.",
+      "head": [
+       "Case",
+       "Coarse mesh (cells)",
+       "Medium mesh (cells)",
+       "Fine mesh (cells)",
+       "Iterations, medium mesh",
+       "CPU time, medium mesh (min)"
+      ],
+      "rows": [
+       [
+        "Orifice plate, uniform inlet",
+        "14,788",
+        "29,334",
+        "59,300",
+        "3,000",
+        "8"
+       ],
+       [
+        "Orifice plate, developed inlet",
+        "14,788",
+        "29,334",
+        "59,300",
+        "3,000",
+        "8"
+       ],
+       [
+        "Trim, full lift",
+        "24,036",
+        "48,508",
+        "98,667",
+        "6,000",
+        "33"
+       ],
+       [
+        "Trim, half lift",
+        "—",
+        "47,212",
+        "—",
+        "4,000 (oscillating; mean)",
+        "24"
+       ],
+       [
+        "Trim, quarter lift",
+        "—",
+        "47,284",
+        "—",
+        "3,000",
+        "28"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "The Check: An Orifice Plate",
+   "blocks": [
+    {
+     "p": "The orifice plate was solved twice: with the uniform inlet velocity used for all the other runs, and with a fully developed inlet profile taken from a periodic pipe run on the same radial cells, whose centreline velocity is 1.15 times the bulk velocity. ISO 5167-2 assumes a developed approach flow, which ten diameters from a uniform inlet is not. With the developed inlet the discharge coefficient with corner taps is 0.6066, 0.6052 and 0.6043 on the coarse, medium and fine meshes, and the extrapolated value, 0.6032, is −0.9% from the Reader-Harris/Gallagher value (Figure 2, Table 3). The standard's uncertainty for C is ±0.5% at this β, plus 0.16% for a pipe smaller than 71 mm, about ±0.7% in all, so the solved value lies outside it. With D and D/2 taps the fine mesh gives −0.6%. On the fine mesh the developed inlet gives 0.6043 (−0.8%) and the uniform inlet 0.6036 (−0.9%): the approach profile accounts for 0.1% of C, and the rest is left to the turbulence model with wall functions, which this study did not vary. The pressure loss between the IEC taps is 0.727 of the corner-tap differential pressure on the fine mesh, against 0.731 from ISO 5167-2 (−0.5%)."
+    },
+    {
+     "p": "The single-phase field also estimates the recovery factor: with \\(p_{vc}\\) the lowest section-averaged pressure, at the vena contracta just downstream of the plate, \\(F_L^2\\) = (\\(p_1\\) − \\(p_2\\))/(\\(p_1\\) − \\(p_{vc}\\)) gives \\(F_L\\) = 0.850 with the developed inlet (0.850 with the uniform inlet). The cavitating runs measure \\(F_L\\) as the IEC test does. Up to x = 0.60 no vapour formed and the flow followed Eq. (1) with \\(K_v\\) = 20.3 m³/h, within 0.6% of the single-phase value on the same mesh. Beyond that the flow levelled off at 39.0 m³/h, which by Eq. (3) is \\(F_L\\) = 0.858, +0.9% from the developed-inlet estimate. The two agree, but that is a consistency check, not an independent validation: both come from the same mean-flow model, and both turn on the mean pressure at the vena contracta. Experiments on orifices found choking cavitation independent of pipe size, whereas the earlier stages, incipient and critical cavitation, showed a size effect [20]."
+    },
+    {
+     "fig": {
+      "n": 2,
+      "id": "fig2-orifice",
+      "caption": "The orifice plate check: (a) pressure along the pipe wall, as a fraction of the pressure drop between the IEC taps, on the coarse and medium meshes, with the lowest section-mean pressure marked; (b) discharge coefficient with corner and with D and D/2 taps, and pressure loss, from CFD over the ISO 5167-2 values, on each mesh.",
+      "alt": "Panel (a): wall pressure is flat upstream, drops sharply at the plate to a minimum about a diameter downstream, and recovers to a flat level by about four diameters. Panel (b): three lines of CFD over ISO values, all within about one per cent of zero.",
+      "source": ""
+     }
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "The Globe Valve Trim",
+   "blocks": [
+    {
+     "h3": "6.1 Flow and pressure field"
+    },
+    {
+     "p": "Figure 3 shows the solved flow. At full lift the water passes the seat bore, turns outward between seat and disc and enters the body chamber as a wall jet that feeds a large eddy behind the disc. The flow coefficient is 35.2 m³/h at full lift, 17.7 at half lift and 10.5 at quarter lift. At full lift the lowest mean pressure is in the core of the large eddy that fills the body chamber behind the disc (44.0 mm from the seat ring face, 28.2 mm from the axis), 39% of the pressure drop below the downstream pressure, so \\(\\sigma_i\\) = 1.39 (\\(x_{Fz}\\) = 0.72 if cavitation began exactly when the mean pressure reached \\(p_v\\)). At half lift the lowest mean pressure is at the upstream edge of the disc, where the water turns round it into the body (\\(\\sigma_i\\) = 1.21), and at quarter lift at the downstream edge of the seat bore, where the water turns outward into the gap (\\(\\sigma_i\\) = 1.46). So the lowest mean pressure moves with the lift and is not always at a wall."
+    },
+    {
+     "fig": {
+      "n": 3,
+      "id": "fig3-fields",
+      "caption": "The solved flow through the four restrictions, mirrored about the pipe axis, on one scale: pressure coefficient \\((p - p_2)/(p_1 - p_2)\\) of the single-phase runs on the medium mesh, with streamlines; the ring marks the lowest mean pressure. In the online version the figure is live: tracers move with the solved flow, a choking view shows the vapour forming in the trim as \\(p_2\\) falls (cavitating runs, coarse mesh), and a view compares all four.",
+      "alt": "Four panels, each a section through pipe and restriction: blue upstream of the restriction, a pale jet through it and red-orange low pressure in the eddies and at the sharp edges downstream; in the trim, flow turns outward between seat and disc and fills the body chamber with an eddy.",
+      "source": "",
+      "live": "vlv34"
+     }
+    },
+    {
+     "h3": "6.2 Choked flow"
+    },
+    {
+     "p": "Figure 4 compares the cavitating runs with the IEC method. Up to x = 0.59 the trim formed no vapour and its flow followed Eq. (1) with \\(K_v\\) = 36.1 m³/h, 3.5% above the steady single-phase value on the same mesh (34.9 m³/h; Section 7 traces this to the discretisation of the turbulence equations). The first vapour appeared at x = 0.69, in the core of the eddy behind the disc, where the single-phase pressure is lowest; once the flow levelled off it stayed within 1% of 71.2 m³/h however far \\(p_2\\) was lowered, so the trim was choked, at \\(F_L\\) = 0.882 by Eq. (3). Repeating 4 runs with the single-phase runs' discretisation (\\(p_2\\) = 350, 250, 60, 30 kPa(a)) gave \\(K_v\\) = 34.9 m³/h, within −0.1% of the steady value, a choked flow of 69.4 m³/h and \\(F_L\\) = 0.889, 0.9% from the first sweep. Taking the matched runs, \\(F_L\\) = 0.89 ± 2.3% (Section 7). That is −1% from the typical \\(F_L\\) of 0.90 that IEC 60534-2-1 gives for a single-port globe valve with a contoured plug and flow to open; the trim here has a flat, square-edged disc, so 0.90 is only a reference point. With 0.90 the IEC method would put the onset of choking at a pressure drop of 404 kPa at \\(p_1\\) = 501 kPa(a), against 395 kPa with the matched runs' \\(F_L\\)."
+    },
+    {
+     "fig": {
+      "n": 4,
+      "id": "fig4-choking",
+      "caption": "Flow against the pressure drop ratio x at \\(p_1\\) = 500 kPa(a) from the cavitating runs (open circles: no vapour; filled: vapour present), with the IEC 60534-2-1 curve using the \\(F_L\\) found from the runs and, for the trim, the typical \\(F_L\\) of 0.90: (a) the orifice plate; (b) the globe valve trim at full lift, with the runs repeated with the single-phase discretisation (squares). The dotted line is Eq. (1) without choking. The x of each point uses the tap pressure averaged over the last 0.02 s of its run, which the growing cavity raises in the choked runs. The IEC curves for the trim use the matched runs' \\(F_L\\).",
+      "alt": "Two charts of flow against x: the CFD points follow the square-root curve and then level off; the IEC curve with the CFD F_L follows them with a sharp corner; for the trim the IEC curve with F_L = 0.90 levels off at a different flow, the runs repeated with matched schemes are shown as squares, and a dotted curve marks the first sweep.",
+      "source": ""
+     }
+    },
+    {
+     "p": "The IEC curve with the solved \\(F_L\\) follows the runs closely. The largest difference is 0.2% for the orifice, at x = 0.70, where the run lies slightly above the square-root line, and 2.0% for the trim, at x = 0.78, just past the corner, on the flat branch, in a run whose flow was still rising by 1.8% at the end. The runs show what the corner hides (Figure 5). Vapour first forms as a ring in the core of the eddy that fills the body chamber behind the disc, not at a wall (a ring because the model is axisymmetric; see the Limits); at the first step with vapour the whole valve held 34 cm³ on average over the last 0.02 s (43 cm³ at the end), with the flow 1.2% below the square-root line. As \\(p_2\\) falls further the vapour region grows to fill the body chamber behind the disc and, at the lowest outlet pressures, streams several pipe diameters down the outlet pipe around the stem. In every choked run the cavity was still growing at a steady rate when the run ended, to 466 cm³ at the end of the last (387 cm³ on average over its last 0.02 s), and the outflow of mixture exceeded the inflow of water; the inflow was still rising by up to 1.2% over the last 0.02 s, so the choked flow is slightly low and the cavity size is not a steady result. The growing cavity raises the downstream tap reading: in the choked trim runs it read 74, 48, 33 kPa(a) against 60, 30, 10 kPa(a) set at the outlet, so their x is a reading in a transient. The trim's cavity reached at most 4.3 diameters past the trim, at least 1.7 D short of its tap at 6 D; in the orifice runs with 30 and 10 kPa(a) set it had passed the tap, so those readings are near the vapour pressure. The choked flow, set at the throttle, is little affected."
+    },
+    {
+     "fig": {
+      "n": 5,
+      "id": "fig5-vapour",
+      "caption": "Vapour in the globe valve trim at full lift and the outlet pipe as the outlet pressure falls at \\(p_1\\) = 500 kPa(a), at the end of each 0.06 s run: vapour volume fraction (orange, 0.02 to 1) over the speed of the flow (blue), upper half of the section; the outlet pressure set and the tap reading are given for each panel. Runs of the first cavitating sweep, coarse mesh. A seam of low vapour fraction one to three cells wide along the mesh block face in the plane of the disc's downstream face is bridged in the drawing by interpolation along the axis.",
+      "alt": "Four long panels of the trim and outlet pipe: a small orange ring in the eddy behind the disc at the first step, growing into a vapour region that fills the body chamber and streams down the outlet pipe as p_2 falls.",
+      "source": ""
+     }
+    },
+    {
+     "h3": "6.3 Where cavitation starts"
+    },
+    {
+     "p": "In the orifice runs there was no vapour at x = 0.60 and a little at x = 0.70, and the single-phase index on the same mesh puts the lowest mean pressure at the vapour pressure at x = 1/\\(\\sigma_i\\) = 0.68; in the trim the first vapour appeared between x = 0.59 and 0.69, against 1/\\(\\sigma_i\\) = 0.73. That is a consistency check between two calculations with the same mean-flow model, not evidence that CFD of this kind predicts the onset of cavitation. Cavitation starts in the cores of eddies shed from the sharp edges, where the pressure dips below its mean, and measured onset depends on the size of the restriction [20]. The 0.39 ρk turbulent fluctuation term changed \\(\\sigma_i\\) by at most 1.2%. No measured onset data were used; the nearest published figure is a valve maker's \\(x_{Fz}\\) of 0.2 to 0.35 for globe valves larger than 2 in. at about 75% travel [14], and only the full-lift trim can be set against it: its mean-flow point, x = 0.70 on the finest mesh, is 2.0 to 3.5 times those values. The same source notes that \\(x_{Fz}\\) rises as travel falls, so the half- and quarter-lift values here (x = 0.83 and 0.68) have no comparable figure, and a square-edged flat disc without a valve body is not the contoured plug in a real body that the range describes. With those reservations, the mean-flow point read as \\(x_{Fz}\\) would put the onset of cavitation later than valves of this kind show it."
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Mesh and Model Sensitivity",
+   "blocks": [
+    {
+     "p": "Table 3 and Figure 6 give the single-phase mesh study. With the developed inlet, the orifice's discharge coefficient goes 0.6066, 0.6052 and 0.6043 from the coarse to the fine mesh, converging at order 1.6 to 0.6032 (Section 5). The orifice's minimum-pressure index sits in a few cells at the sharp edge of the bore and does not converge monotonically (GCI 2.7%). For the trim at full lift (medium run converged; fine run's remaining drift extrapolated, a step of 0.3% of the pressure drop; Section 4.3), \\(K_v\\) rose by +0.9% and +0.8% at the two refinements, with no sign of an asymptotic range, so no order can be given; with Roache's safety factor of 3 on the last change its uncertainty is 2.3%. Its \\(\\sigma_i\\) changed by +1.7% and +2.0%, by about the same amount each time, so it too has no order and an uncertainty of about 5.9% on the fine mesh. The cavitating runs were made on the coarse mesh, whose \\(K_v\\) is 1.7% below the fine mesh's."
+    },
+    {
+     "table": {
+      "n": 3,
+      "caption": "Mesh study (single-phase), with the observed order, the extrapolated value and the grid convergence index (GCI) on the fine mesh after Celik et al. [21].",
+      "head": [
+       "Quantity",
+       "Coarse",
+       "Medium",
+       "Fine",
+       "Observed order",
+       "Extrapolated",
+       "GCI, fine"
+      ],
+      "rows": [
+       [
+        "Orifice, developed inlet: C, corner taps",
+        "0.6066",
+        "0.6052",
+        "0.6043",
+        "1.6",
+        "0.6032",
+        "0.2%"
+       ],
+       [
+        "Orifice, uniform inlet: C, corner taps",
+        "0.6062",
+        "0.6045",
+        "0.6036",
+        "1.7",
+        "0.6024",
+        "0.2%"
+       ],
+       [
+        "Orifice, developed inlet: pressure loss / corner-tap Δp",
+        "0.728",
+        "0.727",
+        "0.727",
+        "settled",
+        "—",
+        "< 0.1%"
+       ],
+       [
+        "Orifice, developed inlet: \\(F_L\\) from the vena contracta pressure",
+        "0.850",
+        "0.850",
+        "0.850",
+        "settled",
+        "—",
+        "< 0.1%"
+       ],
+       [
+        "Orifice, developed inlet: \\(K_v\\) (m³/h)",
+        "20.25",
+        "20.20",
+        "20.17",
+        "1.8",
+        "20.14",
+        "0.2%"
+       ],
+       [
+        "Orifice, developed inlet: \\(\\sigma_i\\)",
+        "1.464",
+        "1.467",
+        "1.454",
+        "oscillating",
+        "—",
+        "2.7%"
+       ],
+       [
+        "Trim, full lift: \\(K_v\\) (m³/h)",
+        "34.92",
+        "35.24",
+        "35.51",
+        "not converging",
+        "—",
+        "2.3%"
+       ],
+       [
+        "Trim, full lift: \\(\\sigma_i\\)",
+        "1.371",
+        "1.395",
+        "1.423",
+        "not converging",
+        "—",
+        "5.9%"
+       ]
+      ]
+     }
+    },
+    {
+     "fig": {
+      "n": 6,
+      "id": "fig6-mesh",
+      "caption": "Discharge coefficient of the orifice with the developed inlet (uniform inlet dashed), flow coefficient of the trim at full lift, and the minimum-pressure cavitation index \\(\\sigma_i\\) of both, on the three meshes, with the extrapolated value where an order of convergence could be found.",
+      "alt": "Three small charts against the number of cells: the orifice discharge coefficient falling slightly with refinement, the trim flow coefficient rising at each refinement, and σ_i on one chart: falling slightly for the orifice and rising for the trim; a dashed line marks the orifice's extrapolated discharge coefficient.",
+      "source": ""
+     }
+    },
+    {
+     "p": "A larger effect than the mesh is the discretisation of the turbulence equations. The single-phase runs convect k and ω with a bounded second-order scheme (limitedLinear) and limit the velocity gradient; the first cavitating sweep used first-order upwind convection for k and ω and an unlimited gradient. Restarted with the cavitating runs' schemes, the steady coarse trim settles at \\(K_v\\) = 36.1 m³/h (+3.5%) and \\(\\sigma_i\\) = 1.53 (+12%), and its single-phase \\(F_L\\) estimate becomes 0.822: the whole of the gap between the two kinds of run seen in Section 6.2, which is therefore numerical, not physical unsteadiness. Repeating 4 cavitating runs with the single-phase schemes brought \\(K_v\\) back to 34.9 m³/h and gave \\(F_L\\) = 0.889, against 0.882 from the first sweep. The trim's \\(F_L\\) therefore carries three uncertainties: the scheme (0.9% between the two sweeps), the mesh (the single-phase \\(F_L\\) estimate changes by 1.9% from the coarse to the fine mesh, and the cavitating runs were coarse only) and the run length (the choked flow was still rising at the end, its steps shrinking by a factor of only about 0.89; extrapolated, about 1.2% higher). Combined, \\(F_L\\) = 0.89 ± 2.3%, about 0.87 to 0.91; the biases are one-sided and opposite: run length pushes \\(F_L\\) up, the coarse mesh pulls it down. The single-phase estimate from the lowest section-averaged pressure past the seat is 0.865 on the coarse mesh and 0.849 on the fine, −3% from the cavitating value, about three times the orifice's gap. The Schnerr–Sauer coefficients were not varied; they govern how far the cavity reaches more than the choked flow, which is set at the throttle."
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "What It Means for Sizing",
+   "blocks": [
+    {
+     "p": "Part 4 of the equipment sizing series sized a 1½-inch globe valve, FV-104, for a cold liquid feed (850 kg/m³) and checked it for cavitation in the usual way [22]: the lowest pressure in the valve was taken as \\(p_1\\) − Δp/\\(F_L^2\\) with \\(F_L\\) = 0.90, and compared with the vapour pressure. At rated flow (\\(p_1\\) = 473 kPa(a), Δp = 120 kPa) that gives a pressure drop ratio x = 0.26; at minimum flow (Δp = 291 kPa, \\(p_1\\) = 571 kPa(a) from the post's own lowest pressure of 212 kPa(a)) x = 0.51. The post concluded that the valve is nowhere near choking, and this study agrees: choking needs x near \\(F_L^2\\), 0.81 with the typical value and 0.79 for the trim solved here. The onset of cavitation is less settled. The rated point, x = 0.26, falls inside the 0.2 to 0.35 one maker quotes for globe valves larger than 2 in. at 75% travel [14], a range that does not strictly cover a 1½-inch valve. At minimum flow FV-104 runs at a C_v of 1.87 out of 25, close to its seat, where \\(x_{Fz}\\) values are higher, so whether it cavitates at x = 0.51 depends on its maker's \\(x_{Fz}\\) at that travel. A steady CFD run does not settle it: the quarter-lift result puts the lowest mean pressure at about 146 kPa(a) at minimum flow, far above the feed's vapour pressure of 2.9 kPa, but a mean value says nothing about the eddy cores where cavitation starts. As the post noted [22], this final check needs the maker's \\(x_{Fz}\\) (or σ) at the operating travel, not a number derived from \\(F_L\\)."
+    },
+    {
+     "callout": "CFD can give a first estimate of a special trim's \\(F_L\\) and choked flow, to be confirmed by test: a single-phase run from the lowest section pressure, and cavitating runs at falling \\(p_2\\) the way a flow rig measures it. Here the two differed by about 3% for the trim, and the trim's \\(F_L\\) moved by 0.9% with the numerical scheme alone. Do not use steady CFD to say where cavitation starts; use the maker's \\(x_{Fz}\\) or σ data at the operating travel."
+    }
+   ]
+  },
+  {
+   "num": "9",
+   "title": "Limits of the Study",
+   "blocks": [
+    {
+     "p": "The trim is axisymmetric, on a 5° wedge. A real globe valve body turns the water through an S-shaped passage around the seat, so the flow is not symmetric and the body adds losses and low-pressure corners of its own. The wedge also holds the eddy behind the disc as a steady ring that cannot break up or precess, so the full-lift eddy-core minimum, and the ring where the first vapour forms, may be artefacts of the model. The \\(K_v\\) and \\(F_L\\) found here belong to the trim in a straight pipe, not to a catalogue valve, and only the flat disc plug with flow to open was solved. Steady k–ω SST with wall functions resolves the mean flow, not the shear-layer eddies where real cavitation starts, and the trim's results move by a few per cent with the discretisation (Section 7). The cavitating runs use a homogeneous Schnerr–Sauer mixture with its usual coefficients, with no gas, thermal effects, damage or noise, on the coarse mesh only, at one inlet pressure (500 kPa(a)) and for 0.06 s each, two to five settling time constants, so the flows were still rising slightly and the cavities growing when the runs ended. There is no measurement for either restriction: the orifice plate checks the single-phase method against ISO 5167-2 and found a bias outside the standard's uncertainty, and the trim's \\(F_L\\) is compared only with typical published values for a different plug. The study is for cold water; hot water, hydrocarbons near their boiling point and flashing service (\\(p_2\\) below \\(p_v\\)) were not modelled."
+    }
+   ]
+  },
+  {
+   "num": "10",
+   "title": "Conclusions",
+   "blocks": [
+    {
+     "list": [
+      "On an ISO 5167-2 orifice plate with a fully developed inlet, steady single-phase CFD gave a discharge coefficient −0.9% from the standard (extrapolated value), outside its uncertainty of about ±0.7%; the pressure loss was within −0.5%. With a uniform inlet the bias was larger.",
+      "For the orifice, \\(F_L\\) from the cavitating runs (0.858) and from the single-phase vena contracta pressure (0.850) agreed within about 1%, a consistency check between two calculations with the same model; no measured \\(F_L\\) was available.",
+      "For a square-edged globe valve trim at full lift, the cavitating runs gave \\(F_L\\) = 0.89 ± 2.3% against a typical 0.90 for a contoured single-port plug; most of that uncertainty is the mesh, as the cavitating runs were coarse only. The discretisation of the turbulence equations moved \\(F_L\\) by 0.9% but the trim's \\(K_v\\) by about 3.5% and its \\(\\sigma_i\\) by about 12%, so it must be fixed and reported.",
+      "Steady CFD does not predict the onset of cavitation. At full lift it put the lowest mean pressure at the vapour pressure at x = 0.70, 2.0 to 3.5 times the 0.2 to 0.35 one maker gives for globe valves at 75% travel; no measured onset data for these geometries were used, and real valves have higher \\(x_{Fz}\\) at lower travel.",
+      "For sizing, the check that matters for a cold liquid at a moderate pressure drop is the onset of cavitation, from the maker's \\(x_{Fz}\\) or σ at the operating travel. CFD of this kind is worth running for a first estimate of a special trim's \\(F_L\\) and choked flow, with the numerical scheme and mesh checked and the result confirmed by test."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "11",
+   "title": "Appendix: Checking a Liquid Valve for Cavitation",
+   "blocks": [
+    {
+     "p": "Table 4 lists the steps of the method with this paper's choices. The appendix script applies the IEC equations to a valve with the \\(K_v\\), \\(F_L\\) and \\(x_{Fz}\\) you give it, and reports the flow, the choked pressure drop, the pressure drop at which cavitation starts and the regime; the example uses the trim of this paper."
+    },
+    {
+     "table": {
+      "n": 4,
+      "caption": "Steps of the method, with this paper's choices and the script that does each.",
+      "head": [
+       "Step",
+       "This paper",
+       "Script"
+      ],
+      "rows": [
+       [
+        "Geometry and water",
+        "Orifice plate (ISO 5167-2) and globe valve trim at three lifts; water at 20 °C, IAPWS properties",
+        "valve.py"
+       ],
+       [
+        "Meshes",
+        "Axisymmetric 5° wedge, structured blockMesh meshes at three levels",
+        "meshes.py"
+       ],
+       [
+        "Single-phase flow",
+        "Steady RANS, k–ω SST with wall functions; to convergence (up to 8,000 iterations); matched-scheme check",
+        "case.py, run.py, runqueue.py"
+       ],
+       [
+        "Cavitating flow",
+        "interPhaseChangeFoam, Schnerr–Sauer, \\(p_1\\) = 500 kPa(a), \\(p_2\\) stepped down; 0.06 s each; two sweeps (first-order and matched turbulence schemes)",
+        "case.py, run_cav.py, cavqueue.py"
+       ],
+       [
+        "Results",
+        "\\(K_v\\), C, pressure recovery, \\(\\sigma_i\\), choked flow, \\(F_L\\), vapour volume",
+        "post.py, summarise.py"
+       ],
+       [
+        "Use",
+        "Flow, choked and incipient pressure drops, and the cavitation regime of your valve",
+        "valve_appendix.py"
+       ]
+      ]
+     }
+    },
+    {
+     "code": "\"\"\"Liquid control valve check: flow, choked pressure drop and cavitation regime (Python 3, standard library only).\nChmltech Online Journal, Vol. 106, Issue 34 (appendix). IEC 60534-2-1 liquid sizing without fittings, with the\nincipient cavitation ratio x_Fz of IEC 60534-8-4. Pressures absolute, kPa; flow m3/h; Kv in m3/h at 1 bar.\n\nEdit the inputs below, or call check() from your own script.\"\"\"\nimport math\n\n\ndef FF(pv, pc=22064.0):\n    \"\"\"Liquid critical pressure ratio factor (pressures in kPa); pc defaults to water.\"\"\"\n    return 0.96 - 0.28 * math.sqrt(pv / pc)\n\n\ndef check(Kv, FL, xFz, p1, p2, pv, rho=998.2, pc=22064.0):\n    \"\"\"Returns a dict: flow, the pressure drop that sets it, the choked and incipient pressure drops, and the regime.\"\"\"\n    dp = p1 - p2\n    dp_choked = FL ** 2 * (p1 - FF(pv, pc) * pv)        # IEC 60534-2-1: no more flow beyond this pressure drop\n    dp_incipient = xFz * (p1 - pv)                      # IEC 60534-8-4: cavitation starts beyond this pressure drop\n    dp_sizing = min(dp, dp_choked)\n    q = Kv * math.sqrt(dp_sizing / 100.0 / (rho / 999.1))   # m3/h; kPa -> bar\n    if dp <= dp_incipient: regime = \"no cavitation expected\"\n    elif dp < dp_choked: regime = \"cavitating, flow not choked: check noise, damage and trim material\"\n    else: regime = \"choked: flow will not rise with more pressure drop; flashing if p2 < pv\"\n    return dict(q_m3h=q, dp_kPa=dp, dp_choked_kPa=dp_choked, dp_incipient_kPa=dp_incipient,\n                sigma=(p1 - pv) / dp if dp > 0 else float(\"inf\"), regime=regime)\n\n\nif __name__ == \"__main__\":\n    # Example: the globe valve trim of the paper at full lift, water at 20 degC, 500 kPa(a) upstream.\n    # Kv, FL and xFz: replace with the valve maker's values for your valve. The example is the trim of this paper at full\n    # lift, both from the matched-scheme cavitating runs on the coarse mesh (Kv 34.9 m3/h, FL 0.89), so they belong together;\n    # xFz = 0.30 is a typical globe-valve value, because steady CFD cannot give it.\n    Kv, FL, xFz = 34.9, 0.89, 0.30\n    p1, pv = 500.0, 2.339\n    for p2 in (400.0, 300.0, 200.0, 100.0, 30.0):\n        r = check(Kv, FL, xFz, p1, p2, pv)\n        print(f\"p2 {p2:5.0f} kPa: Q {r['q_m3h']:6.1f} m3/h, sigma {r['sigma']:5.2f}, choked beyond {r['dp_choked_kPa']:.0f} kPa, \"\n              f\"cavitation beyond {r['dp_incipient_kPa']:.0f} kPa -> {r['regime']}\")",
+     "caption": "Flow, choked pressure drop and cavitation regime of a liquid control valve by IEC 60534-2-1 and IEC 60534-8-4 (Python 3, standard library only)."
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "International Electrotechnical Commission. (2011). <em>IEC 60534-2-1:2011 Industrial-process control valves – Part 2-1: Flow capacity – Sizing equations for fluid flow under installed conditions</em> (2nd ed.). IEC. Typical F<sub>L</sub> values as in Table 2 of the first edition (1998), adopted as IS/IEC 60534-2-1:1998 (linked).",
+   "url": "https://law.resource.org/pub/in/bis/S05/is.iec.60534.2.1.1998.pdf"
+  },
+  {
+   "text": "International Electrotechnical Commission. (2015). <em>IEC 60534-8-4:2015 Industrial-process control valves – Part 8-4: Noise considerations – Prediction of noise generated by hydrodynamic flow</em> (3rd ed.). IEC.",
+   "url": ""
+  },
+  {
+   "text": "Lee, Q. F. (2026). What CFD is, and when it is worth paying for. <em>Chmltech Insights</em> (CFD series, Part 1).",
+   "url": "https://www.chmltech.com/post/what-cfd-is-and-when-it-is-worth-paying-for"
+  },
+  {
+   "text": "Lee, Q. F. (2026). The CFD mesh: Why the same problem gives different answers. <em>Chmltech Insights</em> (CFD series, Part 3).",
+   "url": "https://www.chmltech.com/post/the-cfd-mesh-why-the-same-problem-gives-different-answers"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Turbulence models in plain language: Six models, one step and a measured answer. <em>Chmltech Insights</em> (CFD series, Part 4).",
+   "url": "https://www.chmltech.com/post/turbulence-models-in-plain-language"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Can you trust it? Checking CFD against hand calculations. <em>Chmltech Insights</em> (CFD series, Part 5).",
+   "url": "https://www.chmltech.com/post/can-you-trust-cfd-checking-it-against-hand-calculations"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Buy, outsource or build: What CFD costs a small company. <em>Chmltech Insights</em> (CFD series, Part 6).",
+   "url": "https://www.chmltech.com/post/buy-outsource-or-build-what-cfd-costs-a-small-company"
+  },
+  {
+   "text": "Lee, Q. F. (2026). CFD of a stirred reactor: Three impellers against textbook power and pumping numbers. <em>Chmltech Online Journal, 106</em>(24).",
+   "url": "https://www.chmltech.com/post/cfd-of-a-stirred-reactor-three-impellers-against-textbook-power-and-pumping-numbers"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Heat transfer in plain, dimple and half-pipe jackets: CFD against the correlations. <em>Chmltech Online Journal, 106</em>(26).",
+   "url": "https://www.chmltech.com/post/heat-transfer-in-plain-dimple-and-half-pipe-jackets-cfd-against-the-correlations"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Can an AI agent set up and run a CFD case? Fifteen attempts at five problems in OpenFOAM. <em>Chmltech Online Journal, 106</em>(28).",
+   "url": "https://www.chmltech.com/post/can-an-ai-agent-set-up-and-run-a-cfd-case-fifteen-attempts-at-five-problems-in-openfoam"
+  },
+  {
+   "text": "International Organization for Standardization. (2003). <em>ISO 5167-2:2003 Measurement of fluid flow by means of pressure differential devices inserted in circular cross-section conduits running full – Part 2: Orifice plates</em>. ISO. (A 2022 edition has since been issued; the 2003 edition’s Reader-Harris/Gallagher equation and uncertainty are used here.)",
+   "url": ""
+  },
+  {
+   "text": "OpenCFD Ltd. (2019). <em>OpenFOAM v1912 release notes</em>. OpenCFD.",
+   "url": "https://www.openfoam.com/news/main-news/openfoam-v1912"
+  },
+  {
+   "text": "International Electrotechnical Commission. (2015). <em>IEC 60534-2-3:2015 Industrial-process control valves – Part 2-3: Flow capacity – Test procedures</em> (3rd ed.). IEC.",
+   "url": "https://webstore.iec.ch/en/publication/23942"
+  },
+  {
+   "text": "Kiesbauer, J. (2001). Control valves for critical applications. <em>Hydrocarbon Processing</em>, June 2001. Reprinted as SAMSON AG Technical paper W01040 EN (no longer at its SAMSON web address in December 2026).",
+   "url": ""
+  },
+  {
+   "text": "Wagner, W., &amp; Pruß, A. (2002). The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance for general and scientific use. <em>Journal of Physical and Chemical Reference Data, 31</em>(2), 387–535.",
+   "url": "https://doi.org/10.1063/1.1461829"
+  },
+  {
+   "text": "Huber, M. L., Perkins, R. A., Laesecke, A., Friend, D. G., Sengers, J. V., Assael, M. J., Metaxa, I. N., Vogel, E., Mareš, R., &amp; Miyagawa, K. (2009). New international formulation for the viscosity of H<sub>2</sub>O. <em>Journal of Physical and Chemical Reference Data, 38</em>(2), 101–125.",
+   "url": "https://doi.org/10.1063/1.3088050"
+  },
+  {
+   "text": "Menter, F. R. (1994). Two-equation eddy-viscosity turbulence models for engineering applications. <em>AIAA Journal, 32</em>(8), 1598–1605.",
+   "url": "https://doi.org/10.2514/3.12149"
+  },
+  {
+   "text": "Singhal, A. K., Athavale, M. M., Li, H., &amp; Jiang, Y. (2002). Mathematical basis and validation of the full cavitation model. <em>Journal of Fluids Engineering, 124</em>(3), 617–624.",
+   "url": "https://doi.org/10.1115/1.1486223"
+  },
+  {
+   "text": "Schnerr, G. H., &amp; Sauer, J. (2001). Physical and numerical modeling of unsteady cavitation dynamics. In <em>Proceedings of the 4th International Conference on Multiphase Flow (ICMF 2001)</em>, New Orleans.",
+   "url": ""
+  },
+  {
+   "text": "Tullis, J. P., &amp; Govindarajan, R. (1973). Cavitation and size scale effects for orifices. <em>Journal of the Hydraulics Division, 99</em>(3), 417–430.",
+   "url": "https://doi.org/10.1061/JYCEAJ.0003589"
+  },
+  {
+   "text": "Celik, I. B., Ghia, U., Roache, P. J., Freitas, C. J., Coleman, H., &amp; Raad, P. E. (2008). Procedure for estimation and reporting of uncertainty due to discretization in CFD applications. <em>Journal of Fluids Engineering, 130</em>(7), 078001.",
+   "url": "https://doi.org/10.1115/1.2960953"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Sizing a control valve: Cv, pressure drop and cavitation, worked step by step. <em>Chmltech Insights</em> (Equipment sizing series, Part 4).",
+   "url": "https://www.chmltech.com/post/sizing-a-control-valve-cv-pressure-drop-and-cavitation"
+  }
+ ],
+ "corrections": [],
+ "downloads": [
+  {
+   "file": "valve_appendix.py",
+   "label": "Appendix script",
+   "note": "Flow, choked pressure drop and cavitation regime of a liquid valve by IEC 60534 (Python 3)"
+  },
+  {
+   "file": "chmltech-valve-cavitation-cfd-model.zip",
+   "label": "Model package",
+   "note": "Geometry, meshes and case set-up for OpenFOAM v1912, run and post-processing scripts, every case's results and logs, and the summary script, with README"
+  }
+ ]
+}
