@@ -26,7 +26,8 @@ EXCLUDE = {
     "Mistral Large 4 Preview", "Mistral Large 4 Preview (high)", "mistral-large-4-0_high",  # preview build (Epoch id)
 }
 EXCLUDE_BOARD = {("LiveBench", "Mistral Large 4"), ("LiveBench", "Mistral Large 4 1029"),
-                 ("Terminal-Bench 4.1", "Mistral Large 4")}  # dated 2026-10-06 = the Preview build (red team V5.39)
+                 ("Terminal-Bench 4.1", "Mistral Large 4"),
+                 ("LiveBench 2.0 - browser", "Ergo 1.0")}  # text-only model: 0 tasks run, $0 cost (Dec 7 refresh)  # dated 2026-10-06 = the Preview build (red team V5.39)
 # Board-scoped aliases: names one board writes differently (red team V5.39). Applied before any other rule.
 BOARD_ALIAS = {("Terminal-Bench 4.1", "Inkling Small 2"): "Inkling 2 Small"}
 

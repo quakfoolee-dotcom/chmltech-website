@@ -90,7 +90,7 @@ def type_card(g, D):
     rows.sort(key=lambda r: -r[1]["v"] if hb else r[1]["v"])
     rk = []  # equal values share a rank (red team V5.39)
     for i, (m, r) in enumerate(rows[:5]):
-        rk.append(rk[-1] if i and r["v"] == rows[i - 1][1]["v"] else i + 1)
+        rk.append(rk[-1] if i and fmt(r["v"], b.get("unit")) == fmt(rows[i - 1][1]["v"], b.get("unit")) else i + 1)  # equal as shown = same rank
     top = "".join(f'<li><b>{rk[i]}</b><span>{esc(m["name"])}{"<small class=ll-pre title=\"" + esc(r["flag"]) + "\"> pre-launch</small>" if r.get("flag") else ""}</span>'
                   f'<em>{fmt(r["v"], b.get("unit"))}</em></li>' for i, (m, r) in enumerate(rows[:5]))
     also = ", ".join(by[x]["short"] for x in g.get("also", []) if x in by)
@@ -141,7 +141,7 @@ def update_banner(D, M):
         what = (" and ".join(added) if len(added) <= 2 else ", ".join(added[:-1]) + " and " + added[-1]) + " added"
     else:
         what = "all sources re-checked"
-    moved = sum(1 for l in c["leaders"] if l.get("note") or l["before"] != l["now"])
+    moved = sum(1 for l in c["leaders"] if l["before"] != l["now"])
     extra = f" · {moved} new agent-card leader{'s' if moved != 1 else ''}" if moved else ""
     return (f'''<div class="ll-update" role="note"><div class="container ll-update-row">
   <span class="ll-update-tag">Updated {esc(asof)}</span>
@@ -164,14 +164,21 @@ def news(D, M):
         price = f"${m['pin']:.2f} / ${m['pout']:.2f} per 1M tokens" if m.get("pin") is not None else "no list price yet"
         return f"<li><span class=\"ll-moved\">{esc(nm)}</span> ({esc(m['dev'])}, {esc(m['tier'].lower())}): {esc(price)}" + (f"; {esc(', '.join(bits))}" if bits else "") + "</li>"
     added = "".join(line(nm) for nm in c["added"]) or "<li>No new models in this update.</li>"
+    rem = [r if isinstance(r, dict) else dict(name=r, why="") for r in c.get("removed", [])]
+    added += "".join(f'<li><span class="ll-moved">{esc(r["name"])}</span> removed' + (f': {esc(r["why"])}.' if r["why"] else '.') + '</li>' for r in rem)
     moved = [l for l in c["leaders"] if l.get("note") or l["before"] != l["now"]]
     def lt(l):
         if l.get("note"):
-            return (f'<li>{esc(l["group"])}: <span class="ll-moved">{esc(l["now"])}</span> leads the revised index, {l["gap"]:.1f} points ahead of {esc(l["second"])}. '
-                    f'Not comparable with the {prev} snapshot.</li>')
-        return f'<li>{esc(l["group"])}: <span class="ll-moved">{esc(l["now"])}</span> (was {esc(l["before"])})</li>'
+            u = "percentage points" if l.get("unit") == "%" else "points"
+            if l.get("before") == l["now"]:
+                return (f'<li>{esc(l["group"])}: <span class="ll-moved">{esc(l["now"])}</span> still leads after the board was re-scored, {l["gap"]:.1f} {u} ahead of {esc(l["second"])}{" (a narrow lead)" if l.get("close") else ""}. '
+                        f'Scores are not comparable with the {prev} snapshot.</li>')
+            return (f'<li>{esc(l["group"])}: <span class="ll-moved">{esc(l["now"])}</span> leads the revised board, {l["gap"]:.1f} {u} ahead of {esc(l["second"])}'
+                    + (f' (was {esc(l["before"])} before the revision)' if l.get("before") else '') + f'. Scores are not comparable with the {prev} snapshot.</li>')
+        return (f'<li>{esc(l["group"])}: <span class="ll-moved">{esc(l["now"])}</span> (was {esc(l["before"])})'
+                + (f', a narrow lead over {esc(l["second"])}' if l.get("close") and l.get("second") else '') + '</li>')
     if moved:
-        lead = f'<h4 class="ll-news-sub">New leaders on the agent cards</h4><ul>{"".join(lt(l) for l in moved)}</ul>'
+        lead = f'<h4 class="ll-news-sub">{"New leaders on the agent cards" if any(l["before"] != l["now"] for l in moved) else "Agent cards"}</h4><ul>{"".join(lt(l) for l in moved)}</ul>' + ('<p class="ll-news-note">Narrow leads are often within the board\'s margin of error: treat the top models on those cards as close to level.</p>' if any(l.get("close") for l in moved) else '')
     else:
         lead = '<p class="ll-news-note">The leader of every agent card is unchanged.</p>'
     bn = D.get("board_news", [])

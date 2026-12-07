@@ -1,49 +1,74 @@
-# index: composite / independent evaluation sources (retrieved 2026-11-17)
+# index: composite / independent evaluation sources (retrieved 2026-12-07)
 
-Downloads: /home/claude/llmrefresh2/dl/index2/ (aa, aa/m = 62 per-model pages, epoch, vals, vectara, lb). Scripts: /home/claude/llmrefresh2/scripts/index_*.py (build: index_build.py; per-model page parser: index_aa_pages.py). All fetched with curl (HTTP 200); WebFetch not used. Benchmark names identical to the Nov 16 raw/index.scores.json (checked by script: no new or missing names).
+Downloads: /home/claude/llmrefresh5/dl/index/ (aa, aa/m = 88 per-model pages, epoch, vals, vectara, lb). Scripts: /home/claude/llmrefresh5/scripts/index_*.py
+(copied from llmrefresh4; build: index_build.py with paths/dates/notes updated; parsers unchanged). All fetched with curl (HTTP 200); WebFetch not used.
+Benchmark names identical to Dec 1. 1711 score rows, 153 model records.
+- 153 rows: Artificial Analysis Intelligence Index v5.0.2
+- 134 rows: Artificial Analysis Intelligence Index v5.0.2 - Time per Task
+- 136 rows: Artificial Analysis Output Speed
+- 151 rows: Artificial Analysis output tokens per Index task
+- 69 rows: Artificial Analysis Coding Agent Index
+- 135 rows: Epoch Capabilities Index (ECI)
+- 116 rows: FrontierMath Tiers 1-3 v2 (Epoch AI)
+- 88 rows: FrontierMath Tier 4 v2 (Epoch AI)
+- 218 rows: GPQA Diamond (Epoch AI run)
+- 31 rows: SWE-bench Verified (Epoch AI run)
+- 45 rows: Vals Index v2.2
+- 120 rows: Vectara Hallucination Leaderboard (HHEM)
+- 45 rows: LiveBench 2.0 - long_agentic
+- 45 rows: LiveBench 2.0 - reasoning
+- 45 rows: LiveBench 2.0 - coding
+- 45 rows: LiveBench 2.0 - browser
+- 45 rows: LiveBench 2.0 - data_analysis
+- 45 rows: LiveBench 2.0 - research
+- 45 rows: LiveBench 2.0 - design
 
 ## VERSION / UPDATE STATUS (read first)
-- AA Intelligence Index: still **v5.0.1**. Coding Agent Index: same 3-component set as Nov 16 (FrontierCode-AA 2.0, SWE-Atlas-QnA, Terminal-Bench v4); 30 agent+model pairs (was 29; added Antigravity CLI - Gemini 4 Hydrogen (Xhigh) 0.523, $4.45/task). All 29 old scores unchanged. No GPT-6.2 pair yet.
-- Epoch: hub and /eci show "Updated Nov. 17, 2026". **The live ECI CSV (https://epoch.ai/data/eci_scores.csv) is newer than benchmark_data.zip**: it adds GPT-6.2 Astra and re-estimates 222 other models slightly (e.g. Claude Fable 5.2 173.62 -> 173.5). ECI rows now come from the live CSV (source_url changed); zip value kept in notes where different. FrontierMath/GPQA/SWE-bench rows still from the zip.
-- Vals Index: still **v2.2**, updated **2026-11-16**, 41 models (was 38). No score changes for existing models.
-- Vectara: unchanged file ("Last updated on October 22, 2026"), 111 rows.
-- LiveBench 2.0: still release 20261106 (20261107-20261117 all 404; JS release list ends at 20261106; new JS bundle main.f14f89ca.js). Files updated in place (last-modified 2026-11-16 22:39 GMT): Qwen4-Max added (36 models). Site still says "Last updated 11 November 2026". No GPT-6.2.
+- AA Intelligence Index: still **v5.0.2** (methodology Version History unchanged, "Version 5.0.2, November 2026 to current"). Leaderboard fetched with header `RSC: 1`: 294 entries, 128 with an Index value, all effort settings full precision; all 128 match the per-model page payloads (0 mismatches). No Index score of any model present on Dec 1 changed. Many Time per Task values moved (AA re-measures speed); two cost changes: Step 5 $2.533 -> $1.478 per task, Nemotron 3.5 Super VL $0.545 -> $0.509.
+- AA Coding Agent Index: v2.1, 69 pairs (was 68). No score changed.
+- Epoch: /eci and hub "Updated Dec. 7, 2026"; benchmark_data.zip files dated 2026-12-07 (no Last-Modified header). Live ECI CSV and zip agree (264 models, 0 differences).
+- Vals Index: still v2.2, page "Updated 12/3/2026" (was 11/25), 45 models (was 43). No existing value changed.
+- Vectara: unchanged, "Last updated on November 30, 2026", 120 rows, byte-identical table rows.
+- LiveBench 2.0: release folder still 20261106 (20261107-20261207 tested, all 404; JS bundle main.c4466d1c.js release list ends at 20261106; the "Last updated" text is now a variable, not a constant). Files re-uploaded Last-Modified Fri, 04 Dec 2026 23:56:20 GMT. 45 models (was 41).
 
-## DEPRECATED MODELS ON ARTIFICIAL ANALYSIS (rows kept)
-AA now flags these `deprecated: true` and they are absent from /leaderboards/models (not even as deprecated entries). All their rows (Index, cost per task, Time per Task, Output Speed, output tokens, and their index.models.json records) were taken from the deprecated entries embedded in their own per-model pages, and every such row says "DEPRECATED ON AA" in notes, with the page as source_url:
-- GPT-6 Astra (Low/Medium/High/Xhigh/Max) - https://artificialanalysis.ai/models/gpt-6-astra (AA deprecatedTo: gpt-6-2-astra)
-- GPT-6.1 Sol (Low/Medium/High/Xhigh/Max) - https://artificialanalysis.ai/models/gpt-6-1-sol (deprecatedTo: gpt-6-2-sol)
-- Gemini 3.8 Flash (Low/Medium/High) - https://artificialanalysis.ai/models/gemini-3-8-flash (deprecatedTo: gemini-4-hydrogen)
-- Inkling Small - https://artificialanalysis.ai/models/inkling-small (deprecatedTo: inkling-2-small)
-Index scores and cost per task are identical to the Nov 16 values (27 rows checked). Time per Task and Output Speed are AA's current page values and differ a little from Nov 16 (e.g. GPT-6 Astra (Xhigh) speed 39.18 -> 41.19 tok/s); speed = page "headline".outputSpeed, the same field the leaderboard uses (identical for all 91 current models compared). Gemini 3.8 Flash (Low) still has no cost, time or token data.
-Also: Qwen3.8 Max (0902) (33.65) is again only in home-page chart data (one embedded copy carries deprecated: true); kept with the home page as source. Claude Fable 5.1 (Max, Default Fallback) is no longer in any Intelligence Index data (only in the Coding Agent and Cyber arrays), so its Index and token rows are gone. DeepSeek V4 Pro 0813 (High) has no Time per Task / Output Speed any more.
+## Artificial Analysis Intelligence Index v5.0.2 (https://artificialanalysis.ai/leaderboards/models ; method https://artificialanalysis.ai/methodology/intelligence-benchmarking)
+- 9 evals in 4 categories at 25% each (unchanged). Cost per Task = weighted average USD per Index task, contestant calls only, measured cache-hit rates, at AA's current prices. Time per Task in seconds (UI minutes). Output Speed tokens/s.
+- 153 Index rows = 128 current leaderboard settings + 25 deprecated settings from per-model pages.
+- NEW on the leaderboard (each has ONE setting only on AA): MiniMax-M4 46.70 ($1.737/task, 1064 s, 148.7k tokens; AA $0.80/$3.10, released 2026-12-03, AA says NOT open weights); GLM-5.4 (Max) 41.68 ($5.082, 815 s, 79.4k tokens; $1.40/$4.40, 2026-12-02, AA: proprietary); Amazon Ergo 38.02 ($1.675, 419 s, 141.1k tokens; $1/$3, 2026-12-01, open weights, "Amazon Ergo Open Weight License") - AA's name is "Amazon Ergo" with no "1.0"; Qwen4 35B A3B (Xhigh) 24.71 ($0.552, 933 s, 205.1k tokens; $0.06/$0.36, 2026-12-04, Apache 2.0). Also new: Ling 3.2 Flash 32.66, Tencent Hy4 Flash 24.30, MiniCPM5-15B-A2.5B 10.85 (MiniCPM5-2B/1B listed without Index).
+- Dropped from the leaderboard and now deprecated: MiniMax-M3, GLM-5.3 (Low/Max), Qwen3.8 27B (Non-reasoning/Low/Medium/Xhigh).
 
-## Artificial Analysis (artificialanalysis.ai)
-- Intelligence Index v5.0.1 (method: https://artificialanalysis.ai/methodology/intelligence-benchmarking): 9 evals, 4 categories at 25%. 126 rows = 111 current leaderboard models + 14 deprecated (above) + 1 home-only.
-- Cost per Task = weighted average USD per index task, contestant calls only, measured cache-hit rates. Time per Task in seconds (table shows minutes). Output Speed tokens/s.
-- Output tokens per Index task (field intelligenceIndexOutputTokensPerTask): score = total output, reasoning/answer split in notes; 124 rows from the 62 per-model pages + home (no conflicts between pages).
-- **GPT-6.2 (released 2026-11-17)**: Astra Low 45.65 ($0.662), Medium 57.00 ($1.618), High 60.09 ($2.074), Xhigh 61.56 ($2.521), Max 62.14 ($3.998); price $8/$40 per 1M, cache hit $0.4. Sol Low 40.55, Medium 52.68, High 54.89, Xhigh 55.74 - **no cost per task and no price listed**; Sol Max 57.26 ($1.014; price $2/$10). No Time per Task or Output Speed for any GPT-6.2 setting yet. Output tokens: Astra 5.2k/13.2k/17.8k/22.2k/41.0k, Sol 6.0k/13.7k/20.2k/24.3k/40.4k (Low..Max).
-- Also new on AA: A.X-K2, Gemma 4 E4B (Reasoning).
-- index.models.json: 125 AA records (secondary); details from per-model pages as before.
+## DEPRECATED ON AA (rows kept from per-model pages; notes say "DEPRECATED ON AA", source_url = the page; values identical to Dec 1)
+- NEW since Dec 1: GLM-5.3 (Max) 31.55 / (Low) 23.11 https://artificialanalysis.ai/models/glm-5-3 ; MiniMax-M3 19.05 https://artificialanalysis.ai/models/minimax-m3 ; Qwen3.8 27B Xhigh 20.11 / Medium 17.50 / Low 15.69 / Non-reasoning 10.03 https://artificialanalysis.ai/models/qwen3-8-27b
+- As on Dec 1: GPT-6 Astra (Low..Max), GPT-6.1 Sol (Low..Max), Gemini 3.8 Flash (Low/Medium/High; Low has no cost/time/tokens), Inkling Small (+High), Muse Spark 1.3 (Max), Qwen3.8 Max (0902), Step 5 Preview.
+- index.models.json: 153 AA records (secondary): 128 leaderboard + 25 deprecated; release date, licence, parameters, modalities, cutoff from per-model pages.
+- Granite 4.2 8B / 3B: still listed without an Index value (as Dec 1).
 
-## Epoch AI (https://epoch.ai/benchmarks; https://epoch.ai/data/benchmark_data.zip; https://epoch.ai/data/eci_scores.csv)
-- ECI (Bayesian since Nov 4) with credible interval; Epoch-run FrontierMath Tiers 1-3 v2, Tier 4 v2, GPQA Diamond, SWE-bench Verified (mean_score 0-1, stderr). Models released on/after 2025-05-01. No cost data.
-- **GPT-6.2 Astra**: ECI 174.17 (170.29-178.58), new top (hub card "174 top ECI: GPT-6.2 Astra"); gpt-6.2-astra_max FrontierMath T1-3 0.926, Tier 4 **1.0 (stderr 0)**, GPQA 0.968. All three runs "Started at" 2026-10-27, before the 2026-11-17 release = pre-launch testing (rows say so). Epoch has no news post on GPT-6.2 yet (latest is the Nov 9 Fable 5.2 "pre-launch testing" item). No GPT-6.2 Sol and no GPT-6.2 SWE-bench Verified in Epoch data.
+## Artificial Analysis Coding Agent Index (https://artificialanalysis.ai/agents/coding-agents, RSC payload)
+- 69 agent+model pairs, score 0-1, cost_per_task_usd = mean.costUsd. NEW leader: GitHub Copilot - Copilot Fusion (max) 0.6014, $4.13/task, isRouter: true (model creators Anthropic + OpenAI; AA article "GitHub Copilot Fusion orchestrates Anthropic and OpenAI models"; no underlying model named in the data). Then Antigravity CLI - Gemini 4 Neon (Xhigh) 0.5864.
+- No score changed; four costs differ only in the 15th digit. No pairs yet for MiniMax-M4, GLM-5.4, Ergo or Qwen4 35B.
+
+## Epoch AI (https://epoch.ai/benchmarks; https://epoch.ai/data/eci_scores.csv; https://epoch.ai/data/benchmark_data.zip)
+- ECI (Bayesian), models released on/after 2025-05-01 (135 rows). New: Doubao Seed 1.8 145.54 (released 2025-12-18). 252 models re-estimated; big move: GPT-6.2 Sol 162.63 -> 168.08; Inkling 2 Mini 153.0 -> 151.67; others < 0.6. Leader Claude Fable 5.2 172.87 (hub card "173 top ECI"), Gemini 4 Neon 171.58, GPT-6.2 Astra 171.38. NO ECI yet for GLM-5.4, Ergo, MiniMax-M4, Qwen4-35B-A3B.
+- New Epoch runs: glm-5.4_max (FM T1-3 0.674, T4 0.415, GPQA 0.905; started 2026-12-03; Epoch release date 2026-11-23), Ergo (0.698, 0.512, 0.915; started 2026-12-02; release 2026-12-01), inkling-2-mini_xhigh FrontierMath (0.411 / 0.098; started 2026-12-01), GPQA qwen3.8-27b_xhigh 0.892 and seed-1.8_high 0.811. No existing value changed; SWE-bench Verified unchanged. None of the new runs started before release. Pre-release runs flagged as on Dec 1 (gpt-6.2-astra_max, claude-fable-5-2, gemini-4-carbon_high, gpt-6-astra): 19 rows.
+- No MiniMax-M4 or Qwen4-35B-A3B runs.
 
 ## Vals AI (https://www.vals.ai/benchmarks/vals_index)
-- Vals Index v2.2, finance/coding/legal/tax agent tasks weighted by U.S. GDP share; cost_per_task_usd = cost_per_test. New: openai/gpt-6.2-astra 67.656% $10.681415 (#7, reasoning_effort=max); openai/gpt-6.2-sol 66.059% $3.179284 (#9, max); tencent/hy4-flash 50.779% $0.069937 (#35).
+- Vals Index v2.2 ("Updated 12/3/2026"). New: minimax/MiniMax-M4 61.651% ($2.351/test, compute_effort max) and amazon/ergo-1.0 56.239% ($2.177/test, reasoning_effort max, provider Bedrock); both have their own display slugs (no id mapping needed). Gemini 4 Neon and Inkling 2 Mini still mapped from internal ids google/cobalt-c-high-1p00 and thinkingmachines/inkling-mini-1117 by identical accuracy and cost (as Dec 1). alibaba/qwen3.8-max-internal kept under its id as on Dec 1 (page displays it as "Qwen 3.8 Max 0902", same numbers). No GLM-5.4 or Qwen4-35B.
 
-## Vectara Hallucination Leaderboard (raw README) - unchanged since Oct 22, 2026; 111 rows.
+## Vectara Hallucination Leaderboard (raw README, "Last updated on November 30, 2026")
+- 120 rows, unchanged since Dec 1. None of the 4 new models.
 
 ## LiveBench 2.0 (https://livebench.ai/data/20261106/)
-- table.csv (mean task score 0-100), cost.csv (total USD per suite + nq_* task counts; cost_per_task_usd left null), llm_time.csv in notes. All 7 suites as before. New: qwen4-max ("Qwen4-Max"). Overall score is client-side, not output.
+- 7 suites x 45 models. New: ergo-1.0 ("Ergo 1.0", Amazon, openweight), glm-5.4 (Z.AI, openweight false), minimax-m4 ("MiniMax M4", openweight TRUE in LiveBench map), qwen4-35b-a3b; all effort "max". No existing score changed. Ergo 1.0 browser = 0.0 with 0 of 25 tasks timed and $0 cost (looks like a non-run; unexplained). Gemini 4 Carbon/Argon costs doubled (prices 2/10 -> 4/20).
 
 ## Not reached / not used
-- AA Cyber and Decision indexes skipped as before. Nothing unreachable.
+- Nothing unreachable. AA Cyber/Decision indexes skipped as before.
 
 ## Facts I am unsure about
-- Whether Epoch's zip will adopt the live ECI values (zip and live CSV disagree for 222 models today).
-- Why AA lists no cost/price for GPT-6.2 Sol except at Max (Vals does give Sol a cost per test).
-- GPT-6.2 Astra FrontierMath Tier 4 = 1.0 with stderr 0 (as published; looks like a perfect or small-sample score).
-- AA "parameters" unit; AA "Cost per Task" weighting; LiveBench suite weighting (as noted Nov 16).
-- AA, Vals and LiveBench cost figures use different task sets and harnesses and are not comparable.
+- MiniMax-M4 open weights: AA isOpenWeights false vs LiveBench openweight true.
+- GLM-5.4 release date: AA 2026-12-02 vs Epoch 2026-11-23; AA marks it proprietary.
+- Ergo naming: AA "Amazon Ergo", Vals "amazon/ergo-1.0", LiveBench "Ergo 1.0", Epoch "Ergo".
+- LiveBench Ergo browser 0.0 likely a failed run, not a real score.
+- Epoch GPT-6.2 Sol ECI +5.45 with no new run in the zip: reason not stated.
+- Vals display-name mapping for internal ids is by identical numbers only.
+- AA, Vals and LiveBench costs use different task sets and harnesses; not comparable.

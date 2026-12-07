@@ -316,7 +316,7 @@
     return { redraw: drawCurves };
   }
   var mainCurves = CurveView("ls-c-", { defaults: ["gemini-4-hydrogen", "claude-sonnet-5-5", "gpt-6-1-terra"] });
-  if ($("ls-h-chart")) CurveView("ls-h-", { defaults: ["gpt-6-2-astra", "gpt-6-2-sol", "claude-fable-5-2", "gemini-4-carbon", "gemini-4-hydrogen"], log: true });
+  if ($("ls-h-chart")) CurveView("ls-h-", { defaults: ["gpt-6-2-astra", "gpt-6-2-sol", "claude-fable-5-2", "gemini-4-neon", "gemini-4-carbon"], log: true });
 
   // ---------- 2. Compare models ----------
   var kPick = new Picker({
