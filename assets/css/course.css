@@ -388,3 +388,8 @@
 .cert-share{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .cert-verify-link{font-size:14.5px;font-weight:600;color:var(--blue)}
 .cert-form [aria-invalid="true"]{border-color:#C0392B}
+/* V5.129: on-screen certificate is a preview; the emailed PDF is the certificate */
+.certificate.cert-preview{position:relative}
+.certificate.cert-preview::before{content:"Preview \00B7  your certificate is emailed as a PDF";position:absolute;top:32px;right:32px;background:var(--navy);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;padding:6px 12px;border-radius:999px}
+@media (max-width:640px){.certificate.cert-preview::before{position:static;margin-bottom:6px}}
+@media print{.certificate.cert-preview{display:none!important}}

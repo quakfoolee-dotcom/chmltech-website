@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.129 — 2026-12-06
+- **Course certificates are issued by email only.** The Download PDF and Print buttons are removed from all 27 courses, so every certificate goes to a working email address (the point of the form is to know who finished each course). The on-screen certificate is labelled "Preview · your certificate is emailed as a PDF" and no longer prints (Ctrl+P hides it). After sending, learners still get Email it again, Add to LinkedIn and the verification link. If sending fails, the page asks them to try again in a few minutes or write to info@chmltech.com (no download fallback). Any email address is still accepted (`assets/js/course.js`, `assets/css/course.css`, `content/gen/course_page.py`, `challenge-page/*.html`).
+
 ## V5.128 — 2026-12-06
 - **Course certificate PDF is now US Letter (landscape)**, the paper most learners in Canada and the US have in their printers. A4 PDFs printed at actual size on Letter paper lost about 9 mm on each side (reported on a real print). The frame sits 16 mm from every edge, so the Letter PDF also prints whole on A4 at actual size (A4 is 18 mm wider but only 6 mm shorter). Layout adjusted to the page: name line, signature row and column spacing (`assets/js/course.js`, `buildPdf`). Checked with the longest course title and a long name, simulated on Letter and A4 paper with a 5 mm unprintable margin. The on-page Print button is unchanged (the browser lays it out to whatever paper the printer reports).
 
