@@ -1,4 +1,4 @@
-/* Chmltech free course player (V4; one-question exam V4.88; exam unlocks after all lessons V5.83). Lessons are static HTML; labs, exam and progress are driven here. */
+/* Chmltech free course player (V4; one-question exam V4.88; exam unlocks after all lessons V5.83; emailed PDF certificate V5.126). Lessons are static HTML; labs, exam and progress are driven here. */
 (function () {
   'use strict';
   var root = document.querySelector('[data-course]');
@@ -508,15 +508,49 @@
     render(false);
   }
 
-  /* ---------- certificate ---------- */
+  /* ---------- certificate (V5.126: emailed PDF) ----------
+     The learner enters the name for the certificate and an email address. The page builds the certificate
+     as a PDF (jsPDF), sends it through the chmltech-report worker (report_kind=certificate), which emails it
+     and keeps a record for the verify page, and then offers Download PDF and Print. If sending fails, the
+     download is offered anyway so nobody loses a certificate they earned. */
+  var REPORT_EP = 'https://chmltech-report.quakfoo-lee.workers.dev/';
+  var TS_KEY = '0x4AAAAAAGKoiNXbfnTG_CId';
+  var SITE = 'https://www.chmltech.com';
+  function loadScript(src, test) {
+    if (test()) return Promise.resolve();
+    return new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = function () { test() ? ok() : no(); }; sc.onerror = no; document.head.appendChild(sc); });
+  }
+  function imgData(src, scale) {
+    return new Promise(function (ok, no) {
+      var im = new Image();
+      im.onload = function () {
+        var w = (im.naturalWidth || im.width || 240) * scale, h = (im.naturalHeight || im.height || 66) * scale;
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(im, 0, 0, w, h);
+        try { ok({ url: c.toDataURL('image/png'), w: w, h: h }); } catch (e) { no(e); }
+      };
+      im.onerror = no; im.src = src;
+    });
+  }
+  // Names outside the PDF's built-in Latin font (for example Chinese, Arabic, Cyrillic) are drawn as an image.
+  function nameImage(name) {
+    var c = document.createElement('canvas'), x = c.getContext('2d'), f = '600 96px "Space Grotesk", "Noto Sans", "Segoe UI", sans-serif';
+    x.font = f; var w = Math.ceil(x.measureText(name).width) + 20;
+    c.width = w; c.height = 140; x = c.getContext('2d'); x.font = f; x.fillStyle = '#0B2A5A'; x.textBaseline = 'middle'; x.fillText(name, 10, 72);
+    return { url: c.toDataURL('image/png'), w: w, h: 140 };
+  }
+
   function initCert(view) {
+    var form = view.querySelector('[data-cert-form]');
     var input = view.querySelector('[data-cert-name]'), nameEl = view.querySelector('[data-cert-out-name]'), dateEl = view.querySelector('[data-cert-date]');
     if (state.exam.name) input.value = state.exam.name;
     var idEl = view.querySelector('[data-cert-id]'), cert = view.querySelector('.certificate');
     var d = state.exam.date ? new Date(state.exam.date + 'T12:00:00') : new Date();
     var ymd = state.exam.date || d.toISOString().slice(0, 10);
     // Course code from the certificate's course title: initials of the main words (before any colon), e.g. LLMBL.
-    var titleEl = view.querySelector('.cert-course'), title = (titleEl ? titleEl.textContent : DATA.id).split(':')[0].replace(/\([^)]*\)/g, ' ');
+    // The report worker (content/worker/) recomputes the number with the same rules: keep the two in step.
+    var titleEl = view.querySelector('.cert-course'), courseTitle = titleEl ? titleEl.textContent.trim() : DATA.id;
+    var title = courseTitle.split(':')[0].replace(/\([^)]*\)/g, ' ');
     var code = title.split(/[\s-]+/).filter(function (w) { return w && !/^(for|and|the|of|via|your|a|an|to|in|&)$/i.test(w); })
       .map(function (w) { return w.charAt(0); }).join('').toUpperCase().slice(0, 5) || 'CRS';
     // Certificate number: CHM-<course initials>-<2-digit year>-<6-character check code from course + name + date>.
@@ -525,13 +559,9 @@
       for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
       return 'CHM-' + code + '-' + ymd.slice(2, 4) + '-' + ('000000' + h.toString(36).toUpperCase()).slice(-6);
     }
-    function upd() {
-      var name = input.value.trim();
-      nameEl.textContent = name || 'Your name'; state.exam.name = name; save();
-      if (idEl) idEl.textContent = name ? certId(name) : 'CHM-' + code + '-' + ymd.slice(2, 4) + '-······';
-    }
-    dateEl.textContent = d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
-    input.oninput = upd; upd();
+    var longDate = d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+    dateEl.textContent = longDate;
+
     // Printing: copy the certificate into a top-level holder so the print stylesheet can hide the rest of the
     // page entirely (one page, not several). Runs for the button and for Ctrl/Cmd+P.
     function preparePrint() {
@@ -546,7 +576,168 @@
       window.addEventListener('afterprint', function () { document.documentElement.classList.remove('cert-printing'); });
       initCert.bound = true;
     }
-    view.querySelector('[data-print]').onclick = function () { preparePrint(); window.print(); };
+    var printBtn = view.querySelector('[data-print]');
+    printBtn.onclick = function () { preparePrint(); window.print(); };
+
+    // Pages built before V5.126 have no form: keep the old name box + print behaviour.
+    if (!form) {
+      input.oninput = function () { var n = input.value.trim(); nameEl.textContent = n || 'Your name'; state.exam.name = n; save(); if (idEl) idEl.textContent = n ? certId(n) : 'CHM-' + code + '-' + ymd.slice(2, 4) + '-······'; };
+      input.oninput(); return;
+    }
+
+    var emailIn = view.querySelector('[data-cert-email]'), optIn = view.querySelector('[data-cert-optin]');
+    var sendBtn = view.querySelector('[data-cert-send]'), pdfBtn = view.querySelector('[data-cert-pdf]');
+    var status = view.querySelector('[data-cert-status]'), share = view.querySelector('[data-cert-share]'), tsBox = view.querySelector('[data-cert-ts]');
+    if (state.exam.certEmail && !emailIn.value) emailIn.value = state.exam.certEmail;
+    var tsWidget = null;
+
+    function issued() { var c = state.exam.cert; return c && c.name === input.value.trim() ? c : null; }
+    function say(kind, msg) { status.className = 'form-status ' + kind; status.textContent = msg; }
+    function setShare(id) {
+      var vUrl = SITE + '/verify-certificate?id=' + encodeURIComponent(id);
+      var li = 'https://www.linkedin.com/profile/add?' + new URLSearchParams({ startTask: 'CERTIFICATION_NAME', name: courseTitle, organizationName: 'Chmltech Ltd.',
+        issueYear: ymd.slice(0, 4), issueMonth: String(Number(ymd.slice(5, 7))), certUrl: vUrl, certId: id }).toString();
+      share.querySelector('[data-cert-li]').href = li;
+      share.querySelector('[data-cert-verify]').href = vUrl;
+    }
+    function refresh() {
+      var name = input.value.trim(), c = issued();
+      nameEl.textContent = name || 'Your name'; state.exam.name = name; save();
+      if (idEl) idEl.textContent = name ? certId(name) : 'CHM-' + code + '-' + ymd.slice(2, 4) + '-······';
+      pdfBtn.hidden = printBtn.hidden = !c;
+      share.hidden = !(c && c.sent);
+      if (c && c.sent) setShare(c.id);
+      sendBtn.textContent = c && c.sent ? 'Email it again' : 'Email me my certificate';
+      sendBtn.classList.toggle('btn-ghost', !!(c && c.sent));
+    }
+    input.oninput = function () { refresh(); if (status.className.indexOf('ok') > -1 && !issued()) status.className = 'form-status'; };
+    refresh();
+    if (issued() && issued().sent) say('ok', 'Your certificate was emailed to ' + (state.exam.certEmail || 'you') + '. You can download or print it below.');
+
+    function ensureTurnstile() {
+      return loadScript('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', function () { return !!window.turnstile; }).then(function () {
+        if (tsWidget === null) tsWidget = window.turnstile.render(tsBox, { sitekey: TS_KEY, size: 'flexible', theme: 'light' });
+      });
+    }
+    // Load the human check once the learner starts filling in the form (or straight away if they come back to it).
+    form.addEventListener('focusin', function once() { form.removeEventListener('focusin', once); ensureTurnstile().catch(function () {}); });
+
+    function buildPdf(name, id) {
+      return Promise.all([
+        loadScript('../assets/js/vendor/jspdf.umd.min.js', function () { return !!window.jspdf; }),
+        imgData('../assets/img/chmltech-logo.png', 2).catch(function () { return null; }),
+        imgData('../assets/img/signature-quak-foo-lee.svg', 3).catch(function () { return null; })
+      ]).then(function (r) {
+        var logo = r[1], sig = r[2];
+        var doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+        var W = 297, cx = W / 2, NAVY = [11, 42, 90], GREEN = [141, 198, 63], BLUE = [11, 111, 164], MUTED = [90, 100, 117], LINE = [217, 213, 202];
+        doc.setProperties({ title: 'Chmltech certificate of completion — ' + courseTitle, author: 'Chmltech Ltd.', subject: id, creator: 'chmltech.com' });
+        doc.setDrawColor.apply(doc, NAVY); doc.setLineWidth(3.6); doc.rect(9, 9, W - 18, 192);
+        doc.setDrawColor.apply(doc, GREEN); doc.setLineWidth(0.7); doc.rect(16, 16, W - 32, 178);
+        if (logo) doc.addImage(logo.url, 'PNG', cx - 20, 24, 40, 40 * logo.h / logo.w, 'logo', 'FAST');
+        function text(t, y, size, color, style, opts) { doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, color); doc.text(t, cx, y, Object.assign({ align: 'center' }, opts || {})); }
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor.apply(doc, BLUE);
+        var kick = 'CERTIFICATE OF COMPLETION', cs = 1.6, kw = doc.getTextWidth(kick) + cs * (kick.length - 1);
+        doc.text(kick, cx - kw / 2, 64, { charSpace: cs });
+        text('This certifies that', 73, 12.5, MUTED);
+        if (/^[\x20-\x7E\xA0-\xFF]+$/.test(name)) {
+          var size = 30; doc.setFont('helvetica', 'bold'); doc.setFontSize(size);
+          while (doc.getTextWidth(name) > 200 && size > 18) { size -= 1; doc.setFontSize(size); }
+          text(name, 89, size, NAVY, 'bold');
+        } else {
+          var ni = nameImage(name), nh = 12, nw = Math.min(200, nh * ni.w / ni.h); nh = nw * ni.h / ni.w;
+          doc.addImage(ni.url, 'PNG', cx - nw / 2, 90 - nh * 0.8, nw, nh, 'name', 'FAST');
+        }
+        doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.5); doc.line(cx - 85, 94, cx + 85, 94);
+        text('has successfully completed the Chmltech course', 104, 12.5, MUTED);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(17);
+        var lines = doc.splitTextToSize(courseTitle, 215);
+        text(lines, 115, 17, NAVY, 'bold', { lineHeightFactor: 1.25 });
+        var after = 115 + (lines.length - 1) * 7.5;
+        var meta = view.querySelector('.certificate .muted');
+        if (meta) text(meta.textContent.trim(), after + 9, 10.5, MUTED);
+        // foot: date | signature | certificate number
+        var fy = 172, colX = [cx - 85, cx, cx + 85];
+        doc.setDrawColor.apply(doc, NAVY); doc.setLineWidth(0.4); doc.line(cx - 38, fy, cx + 38, fy);
+        if (sig) { var sh = 15, sw = Math.min(70, sh * sig.w / sig.h); doc.addImage(sig.url, 'PNG', cx - sw / 2, fy - sh + 1, sw, sh, 'sig', 'FAST'); }
+        function col(x, a, b, c2) {
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5); doc.setTextColor.apply(doc, NAVY); doc.text(a, x, fy + 5.5, { align: 'center' });
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor.apply(doc, MUTED);
+          doc.text(b, x, fy + 10.5, { align: 'center' }); if (c2) doc.text(c2, x, fy + 15, { align: 'center' });
+        }
+        col(colX[0], longDate, 'Date completed');
+        col(colX[1], 'Quak Foo Lee', 'CEO and President', 'Chmltech Ltd.');
+        col(colX[2], id, 'Certificate no.', 'Verify: chmltech.com/verify-certificate');
+        doc.link(colX[2] - 30, fy + 12, 60, 4.5, { url: SITE + '/verify-certificate?id=' + encodeURIComponent(id) });
+        return doc;
+      });
+    }
+    function fileName(id) { return 'Chmltech_Certificate_' + id + '.pdf'; }
+
+    pdfBtn.onclick = function () {
+      var c = issued(); if (!c) return;
+      var label = pdfBtn.textContent; pdfBtn.disabled = true; pdfBtn.textContent = 'Preparing…';
+      buildPdf(c.name, c.id).then(function (doc) { doc.save(fileName(c.id)); })
+        .catch(function () { say('err', 'The PDF could not be built in this browser. Use Print and choose "Save as PDF" instead.'); })
+        .then(function () { pdfBtn.disabled = false; pdfBtn.textContent = label; });
+    };
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fd0 = new FormData(form);
+      if (fd0.get('botcheck')) return;
+      var name = input.value.trim(), email = emailIn.value.trim(), miss = [];
+      input.setAttribute('aria-invalid', name.length < 2 ? 'true' : 'false');
+      emailIn.setAttribute('aria-invalid', emailIn.checkValidity() && email ? 'false' : 'true');
+      if (name.length < 2) miss.push('enter your full name as it should appear');
+      if (!email) miss.push('enter your email address'); else if (!emailIn.checkValidity()) miss.push('enter a valid email address');
+      if (miss.length) { say('err', 'Please ' + miss.join(' and ') + '.'); (name.length < 2 ? input : emailIn).focus(); return; }
+
+      var id = certId(name), label = sendBtn.textContent;
+      state.exam.certEmail = email; save();
+      sendBtn.disabled = true; sendBtn.textContent = 'Preparing your certificate…'; say('', '');
+      ensureTurnstile().then(function () {
+        var token = window.turnstile.getResponse(tsWidget);
+        if (token) return token;
+        // Wait for the human check to finish (it usually completes on its own within a few seconds).
+        return new Promise(function (ok, no) {
+          var t0 = Date.now(), iv = setInterval(function () {
+            var tk = window.turnstile.getResponse(tsWidget);
+            if (tk) { clearInterval(iv); ok(tk); } else if (Date.now() - t0 > 20000) { clearInterval(iv); no(new Error('human check')); }
+          }, 400);
+        });
+      }).then(function (token) {
+        return buildPdf(name, id).then(function (doc) {
+          var fd = new FormData();
+          fd.append('report_kind', 'certificate');
+          fd.append('name', name); fd.append('email', email);
+          fd.append('newsletter', optIn && optIn.checked ? 'yes' : 'no');
+          fd.append('course_path', location.pathname); fd.append('course_id', DATA.id);
+          fd.append('completed', ymd); fd.append('cert_id', id);
+          fd.append('cf-turnstile-response', token);
+          fd.append('report_pdf', doc.output('blob'), fileName(id));
+          sendBtn.textContent = 'Sending…';
+          return fetch(REPORT_EP, { method: 'POST', body: fd }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); });
+        });
+      }).then(function (res) {
+        if (!(res.ok && res.j.ok)) throw new Error((res.j && res.j.error) || 'send');
+        state.exam.cert = { name: name, id: id, sent: true, at: new Date().toISOString() }; save();
+        refresh();
+        say('ok', 'Done. Your certificate is on its way to ' + email + ' from reports@mail.chmltech.com (check your junk folder if it is not there in a few minutes). You can also download or print it now.');
+        status.focus();
+      }).catch(function (err) {
+        // Never lose a certificate the learner earned: offer the download even when sending fails.
+        state.exam.cert = { name: name, id: id, sent: false }; save();
+        refresh();
+        var m = String(err && err.message);
+        say('err', (m === 'rate' ? 'Too many requests from this connection for now.' : m === 'human check' ? 'The human check did not complete.' : 'Sorry, we could not email your certificate just now.') +
+          ' You can still download or print it below, or try sending again later.');
+        status.focus();
+      }).then(function () {
+        sendBtn.disabled = false; if (!issued() || !issued().sent) sendBtn.textContent = label;
+        if (window.turnstile && tsWidget !== null) try { window.turnstile.reset(tsWidget); } catch (x) {}
+      });
+    });
   }
 
   // V5.97: lesson tables can scroll sideways on phones; make them keyboard-focusable regions

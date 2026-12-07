@@ -1,5 +1,5 @@
 /**
- * chmltech-report — Cloudflare Worker (V30)
+ * chmltech-report — Cloudflare Worker (V31)
  * Receives Digital Assessment, Funding Match, Cyber Readiness and AI Leadership Readiness reports (PDF + text; report_kind=funding for Funding Match,
  * report_kind=aileader for the AI Leadership Readiness Scorecard, added in V30; report_kind=cyber for the Cyber Readiness Assessment, added in V28; V28 also checks the Turnstile hostname; V29 fails closed on a missing hostname, rate-limits by IP and email when an RL binding exists, and rejects PDFs with active content)
  * from www.chmltech.com and emails them via Resend:
@@ -10,12 +10,26 @@
  *   RESEND_API_KEY    Resend API key with "Sending access" for mail.chmltech.com
  *   TURNSTILE_SECRET  Turnstile widget secret key
  * Optional plain variables: FROM, OWNER, ALLOWED_ORIGINS (comma-separated)
+ *
+ * V31 (Dec 2026): course certificates (report_kind=certificate) and certificate verification.
+ *   POST report_kind=certificate: name, email, newsletter (yes/no), course_path, course_id, completed (YYYY-MM-DD),
+ *     cert_id, report_pdf, Turnstile token. The worker reads the course title from the live course page on
+ *     SITE (so nobody can invent a course), recomputes the certificate number the course page shows, emails
+ *     the PDF to the learner and a copy to OWNER (unless CERT_OWNER_COPY = off), and stores the record.
+ *   GET ?verify=CHM-...: looks the number up and returns name, course and date (never the email).
+ *   Optional KV binding CERTS (Workers KV namespace) holds the certificate records. Without it, emails still
+ *   go out and verification answers "unavailable".
+ *   Optional plain variables: SITE (default https://www.chmltech.com), CERT_OWNER_COPY (on/off).
  */
 const DEFAULTS = {
   FROM: 'Chmltech <reports@mail.chmltech.com>',
   OWNER: 'info@chmltech.com',
   ALLOWED_ORIGINS: 'https://www.chmltech.com,https://chmltech.com',
+  SITE: 'https://www.chmltech.com',
+  CERT_OWNER_COPY: 'on',
 };
+const CERT_ID_RE = /^CHM-[A-Z0-9]{1,5}-\d{2}-[A-Z0-9]{6}$/;
+const CERT_OPTIN_TEXT = 'Also send me occasional Chmltech insights and new free courses (optional). I can unsubscribe at any time.';
 const MAX_PDF = 2 * 1024 * 1024;     // 2 MB
 const MAX_TEXT = 40000;              // characters of report text
 const EMAIL_RE = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[A-Za-z]{2,24}$/;
@@ -26,7 +40,7 @@ function clean(s, n) { return String(s || '').replace(/[\r\n\t]+/g, ' ').trim().
 
 function cors(origin, env) {
   const ok = cfg(env, 'ALLOWED_ORIGINS').split(',').map(s => s.trim()).includes(origin);
-  return ok ? { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' } : null;
+  return ok ? { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' } : null;
 }
 function json(body, status, headers) {
   return new Response(JSON.stringify(body), { status, headers: Object.assign({ 'Content-Type': 'application/json' }, headers || {}) });
@@ -46,11 +60,157 @@ async function sendEmail(env, payload) {
   return r.json();
 }
 
+// ---------- PDF check (shared by reports and certificates) ----------
+async function readPdf(pdf) {
+  if (!pdf || typeof pdf === 'string' || pdf.size > MAX_PDF || pdf.size < 1000) return null;
+  const buf = await pdf.arrayBuffer();
+  if (new TextDecoder().decode(buf.slice(0, 5)) !== '%PDF-') return null;
+  // V29: our jsPDF files never contain scripts, launch actions or embedded files (jsPDF does add a harmless /OpenAction zoom)
+  const body = new TextDecoder('latin1').decode(new Uint8Array(buf));
+  if (/\/(JavaScript|JS|Launch|EmbeddedFile|AA)\b/.test(body)) return null;
+  return buf;
+}
+
+// ---------- V31: certificates ----------
+function unesc(s) {
+  return String(s).replace(/&(amp|lt|gt|quot|#39|#x27|nbsp);/g, (m, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", nbsp: ' ' }[k]));
+}
+// Same rules as assets/js/course.js (initCert): course code = initials of the main words of the title before any colon.
+function courseCode(title) {
+  const t = String(title).split(':')[0].replace(/\([^)]*\)/g, ' ');
+  return t.split(/[\s-]+/).filter(w => w && !/^(for|and|the|of|via|your|a|an|to|in|&)$/i.test(w))
+    .map(w => w.charAt(0)).join('').toUpperCase().slice(0, 5) || 'CRS';
+}
+// Certificate number: CHM-<course code>-<yy>-<6-character FNV-1a check code of course id | name | date>.
+function certNumber(courseId, title, name, ymd) {
+  const s = courseId + '|' + name.toLowerCase().replace(/\s+/g, ' ') + '|' + ymd;
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return 'CHM-' + courseCode(title) + '-' + ymd.slice(2, 4) + '-' + ('000000' + h.toString(36).toUpperCase()).slice(-6);
+}
+// Reads the course id and certificate title from the live course page, so only real courses get certificates.
+async function courseInfo(env, path) {
+  const m = /^\/challenge-page\/([a-z0-9-]{3,90})(?:\.html)?$/.exec(path || '');
+  if (!m) return null;
+  const url = cfg(env, 'SITE') + '/challenge-page/' + m[1];
+  const r = await fetch(url, { cf: { cacheTtl: 3600, cacheEverything: true } }).catch(() => null);
+  if (!r || !r.ok) return null;
+  const html = await r.text();
+  const dm = /<script type="application\/json" id="course-data">([\s\S]*?)<\/script>/.exec(html);
+  const tm = /<p class="cert-course">([^<]{3,300})<\/p>/.exec(html);
+  if (!dm || !tm) return null;
+  let data; try { data = JSON.parse(dm[1]); } catch (e) { return null; }
+  if (!data || !data.id) return null;
+  return { id: String(data.id), title: unesc(tm[1]).trim(), url };
+}
+function validDate(ymd) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return false;
+  const t = Date.parse(ymd + 'T12:00:00Z');
+  if (isNaN(t) || new Date(t).toISOString().slice(0, 10) !== ymd) return false;
+  const now = Date.now();
+  return t <= now + 2 * 86400000 && t >= now - 5 * 366 * 86400000;
+}
+function longDate(ymd) {
+  return new Date(ymd + 'T12:00:00Z').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+}
+function verifyUrl(env, id) { return cfg(env, 'SITE') + '/verify-certificate?id=' + encodeURIComponent(id); }
+function linkedInUrl(env, rec) {
+  const p = new URLSearchParams({ startTask: 'CERTIFICATION_NAME', name: rec.course, organizationName: 'Chmltech Ltd.',
+    issueYear: rec.completed.slice(0, 4), issueMonth: String(Number(rec.completed.slice(5, 7))), certUrl: verifyUrl(env, rec.id), certId: rec.id });
+  return 'https://www.linkedin.com/profile/add?' + p.toString();
+}
+
+async function verifyCert(request, env, ch) {
+  const id = String(new URL(request.url).searchParams.get('verify') || '').trim().toUpperCase();
+  if (!CERT_ID_RE.test(id)) return json({ ok: true, found: false }, 200, ch);
+  if (!env.CERTS) return json({ ok: false, error: 'unavailable' }, 503, ch);
+  const raw = await env.CERTS.get(id);
+  if (!raw) return json({ ok: true, found: false }, 200, ch);
+  let rec; try { rec = JSON.parse(raw); } catch (e) { return json({ ok: true, found: false }, 200, ch); }
+  return json({ ok: true, found: true, id: rec.id, name: rec.name, course: rec.course, course_url: rec.course_url, completed: rec.completed, issued: rec.issued }, 200,
+    Object.assign({ 'Cache-Control': 'no-store' }, ch));
+}
+
+async function handleCert(request, env, ch, fd) {
+  const name = clean(fd.get('name'), 80), email = clean(fd.get('email'), 254);
+  const optin = fd.get('newsletter') === 'yes';
+  const ymd = clean(fd.get('completed'), 10), sentId = clean(fd.get('cert_id'), 30).toUpperCase();
+  if (name.length < 2 || !EMAIL_RE.test(email) || !validDate(ymd) || !CERT_ID_RE.test(sentId)) return json({ ok: false, error: 'invalid fields' }, 400, ch);
+
+  const course = await courseInfo(env, clean(fd.get('course_path'), 120));
+  if (!course || course.id !== clean(fd.get('course_id'), 120)) return json({ ok: false, error: 'course' }, 400, ch);
+  const id = certNumber(course.id, course.title, name, ymd);
+  if (id !== sentId) return json({ ok: false, error: 'cert id' }, 400, ch);
+
+  const buf = await readPdf(fd.get('report_pdf'));
+  if (!buf) return json({ ok: false, error: 'pdf' }, 400, ch);
+  if (env.RL && typeof env.RL.limit === 'function') {
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const { success } = await env.RL.limit({ key: ip + '|' + email.toLowerCase() });
+    if (!success) return json({ ok: false, error: 'rate' }, 429, ch);
+  }
+
+  const issued = new Date().toISOString();
+  const rec = { id, name, course: course.title, course_url: course.url, completed: ymd, issued };
+  const fileName = 'Chmltech_Certificate_' + id + '.pdf';
+  const attachment = [{ filename: fileName, content: toBase64(buf) }];
+  const vUrl = verifyUrl(env, id), liUrl = linkedInUrl(env, rec);
+  const first = name.split(' ')[0];
+  const a = 'color:#0B2A5A;font-weight:bold';
+
+  const learnerHtml =
+    '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1d2433;max-width:560px">' +
+    '<p>Hi ' + esc(first) + ',</p>' +
+    '<p>Congratulations on completing <b>' + esc(course.title) + '</b>. Your certificate of completion is attached as a PDF.</p>' +
+    '<table style="border-collapse:collapse;font-size:14px;margin:6px 0 14px"><tr><td style="padding:3px 14px 3px 0;color:#5a6475">Certificate no.</td><td><b>' + esc(id) + '</b></td></tr>' +
+    '<tr><td style="padding:3px 14px 3px 0;color:#5a6475">Date completed</td><td>' + esc(longDate(ymd)) + '</td></tr></table>' +
+    '<p>Anyone can confirm it at <a href="' + esc(vUrl) + '" style="' + a + '">chmltech.com/verify-certificate</a>. ' +
+    'You can also <a href="' + esc(liUrl) + '" style="' + a + '">add it to your LinkedIn profile</a> under Licences &amp; certifications.</p>' +
+    '<p>Keep learning with the other <a href="' + esc(cfg(env, 'SITE')) + '/courses" style="' + a + '">free Chmltech courses</a>, or ' +
+    '<a href="' + esc(cfg(env, 'SITE')) + '/book" style="' + a + '">book a free 30-minute call</a> to talk about putting the course into practice in your business.</p>' +
+    '<p>Regards,<br>Quak Foo Lee<br>Chmltech Ltd. | Vancouver, BC<br><a href="' + esc(cfg(env, 'SITE')) + '" style="color:#0B2A5A">www.chmltech.com</a></p>' +
+    '<p style="font-size:12px;color:#5a6475">You received this email because you requested your certificate on chmltech.com. ' +
+    (optin ? 'You also asked for occasional Chmltech insights and new free courses; reply "unsubscribe" at any time to stop them.' : 'We will not send you marketing emails unless you ask for them.') + '</p></div>';
+
+  try {
+    await sendEmail(env, { from: cfg(env, 'FROM'), to: [email], reply_to: cfg(env, 'OWNER'),
+      subject: 'Your Chmltech certificate: ' + course.title, html: learnerHtml, attachments: attachment });
+  } catch (e) {
+    console.log('certificate send failed', String(e));
+    return json({ ok: false, error: 'send' }, 502, ch);
+  }
+
+  if (env.CERTS) {
+    try { await env.CERTS.put(id, JSON.stringify(rec)); } catch (e) { console.log('cert store failed', String(e)); }
+  }
+
+  if (String(cfg(env, 'CERT_OWNER_COPY')).toLowerCase() !== 'off') {
+    const ownerHtml =
+      '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#1d2433">' +
+      '<p><b>New course certificate</b> (PDF attached, also sent to the learner)</p>' +
+      '<p>Name: ' + esc(name) + '<br>Email: ' + esc(email) + '<br>Course: ' + esc(course.title) +
+      '<br>Certificate no.: ' + esc(id) + '<br>Date completed: ' + esc(ymd) + '<br>Issued: ' + esc(issued) + ' (UTC)</p>' +
+      '<p><b>Newsletter opt-in: ' + (optin ? 'YES' : 'no') + '</b>' +
+      (optin ? '<br>Consent wording shown: "' + esc(CERT_OPTIN_TEXT) + '"<br>Given on ' + esc(course.url) + ' at ' + esc(issued) + ' (UTC)' : '') + '</p>' +
+      '<p><a href="' + esc(vUrl) + '">Verification page</a>' + (env.CERTS ? '' : ' (not stored: add the CERTS KV binding to enable verification)') + '</p></div>';
+    try {
+      await sendEmail(env, { from: cfg(env, 'FROM'), to: [cfg(env, 'OWNER')], reply_to: email,
+        subject: 'Certificate issued — ' + name + ' — ' + course.title + (optin ? ' [opt-in]' : ''), html: ownerHtml, attachments: attachment });
+    } catch (e) { console.log('owner copy failed', String(e)); }
+  }
+
+  return json({ ok: true, id, verify_url: vUrl, linkedin_url: liUrl, stored: !!env.CERTS }, 200, ch);
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
     const ch = cors(origin, env);
     if (request.method === 'OPTIONS') return ch ? new Response(null, { status: 204, headers: ch }) : new Response(null, { status: 403 });
+    if (request.method === 'GET' && new URL(request.url).searchParams.has('verify')) {
+      if (!ch) return json({ ok: false, error: 'origin' }, 403);
+      return verifyCert(request, env, ch);
+    }
     if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405, ch);
     if (!ch) return json({ ok: false, error: 'origin' }, 403);
 
@@ -72,6 +232,9 @@ export default {
     const hosts = cfg(env, 'ALLOWED_ORIGINS').split(',').map(o => o.trim().replace(/^https?:\/\//, ''));
     if (!tv.hostname || !hosts.includes(tv.hostname)) return json({ ok: false, error: 'verification failed' }, 403, ch);
 
+    // V31: course certificates have their own fields and email
+    if (clean(fd.get('report_kind'), 20) === 'certificate') return handleCert(request, env, ch, fd);
+
     // fields
     const name = clean(fd.get('name'), 120), email = clean(fd.get('email'), 254), company = clean(fd.get('company'), 160);
     if (!name || !EMAIL_RE.test(email) || fd.get('consent') !== 'yes') return json({ ok: false, error: 'invalid fields' }, 400, ch);
@@ -88,13 +251,8 @@ export default {
 
     // PDF
     const pdf = fd.get('report_pdf');
-    if (!pdf || typeof pdf === 'string' || pdf.size > MAX_PDF || pdf.size < 1000) return json({ ok: false, error: 'pdf' }, 400, ch);
-    const buf = await pdf.arrayBuffer();
-    const head = new TextDecoder().decode(buf.slice(0, 5));
-    if (head !== '%PDF-') return json({ ok: false, error: 'pdf' }, 400, ch);
-    // V29: our jsPDF reports never contain scripts, launch actions or embedded files (jsPDF does add a harmless /OpenAction zoom)
-    const body = new TextDecoder('latin1').decode(new Uint8Array(buf));
-    if (/\/(JavaScript|JS|Launch|EmbeddedFile|AA)\b/.test(body)) return json({ ok: false, error: 'pdf' }, 400, ch);
+    const buf = await readPdf(pdf);
+    if (!buf) return json({ ok: false, error: 'pdf' }, 400, ch);
     // V29: optional Cloudflare Rate Limiting binding "RL" (e.g. 3 requests per hour per IP and email)
     if (env.RL && typeof env.RL.limit === 'function') {
       const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
