@@ -6,7 +6,7 @@ import re
 
 shell = open('privacy.html', encoding='utf-8').read()
 TITLE = 'Verify a Chmltech course certificate'
-DESC = 'Check that a certificate of completion for a free Chmltech course is genuine: enter the certificate number to see the name, course and completion date.'
+DESC = 'Check that a Chmltech course certificate of completion or practice-exam certificate of achievement is genuine: enter the certificate number to see the name, course or exam, score and date.'
 
 head_end = shell.index('</head>')
 head = shell[:head_end]
@@ -23,7 +23,7 @@ main = '''<main id="main">
     <p class="crumbs"><a href="./">Home</a> / <a href="courses">Courses</a> / Verify a certificate</p>
     <p class="eyebrow">Free courses</p>
     <h1 class="h-xl">Verify a Chmltech certificate</h1>
-    <p class="lead">Check that a certificate of completion for a free Chmltech course is genuine.</p>
+    <p class="lead">Check that a certificate for a free Chmltech course or practice exam is genuine.</p>
   </div>
 </section>
 <section class="section"><div class="container" style="max-width:820px">
@@ -36,7 +36,8 @@ main = '''<main id="main">
   <div class="vc-result" data-verify-result aria-live="polite"></div>
   <article class="prose" style="margin-top:40px">
     <h2>What a Chmltech certificate shows</h2>
-    <p>A Chmltech certificate of completion confirms that the person named finished every lesson of a free, self-paced Chmltech course and passed its final exam with a score of 70% or higher. The exam is taken online and is not supervised, so the certificate records completion of a training course. It is not a professional licence, a supervised examination or an accredited qualification.</p>
+    <p>A Chmltech <strong>certificate of completion</strong> confirms that the person named finished every lesson of a free, self-paced Chmltech course and passed its final exam with a score of 70% or higher. A Chmltech <strong>certificate of achievement</strong> confirms that the person named scored 70% or higher on one of the free Chmltech practice exams, taken in timed Exam mode; the page shows the score.</p>
+    <p>The exams are taken online and are not supervised, so these certificates record training completed and practice results. They are not professional licences, supervised examinations or accredited qualifications.</p>
     <p>This page shows the name, course and completion date recorded when the certificate was issued. It never shows the holder's email address. Certificates issued before December 2026 were not recorded and cannot be checked here; for those, write to <a href="mailto:info@chmltech.com">info@chmltech.com</a>.</p>
     <p><a href="courses">Browse the free Chmltech courses</a></p>
   </article>

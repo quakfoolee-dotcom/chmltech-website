@@ -1,5 +1,15 @@
 # Changelog
 
+## V5.131 — 2026-12-06
+- **Practice exams: emailed Certificate of Achievement (Phase 1 pilot, 3 exams).** New shared script `assets/js/exam-cert.js`, added to an exam by `content/gen/exam_cert.py` (writes `<script id="exam-cert-data">` with the exam id and its `exam_cats.json` title, plus the script tag; idempotent, keeps each file's line endings). Pilot exams: AI Use Case in Finance & Accounting (shared certificate block), Process Analysis Heat Integration (own certificate template) and Psychology of Money (own name box, 10-question exam draw).
+  - Exam mode still asks for the name at the start (the page's own name box; a Chmltech one where an exam has none). Name-box text now says Certificate of Achievement, emailed at 70% or more.
+  - On results in Exam mode at 70% or more: name (prefilled), email, optional unticked newsletter box, Turnstile, Email me my certificate. Certificate by email only (US Letter PDF, same design as course certificates: "Certificate of Achievement", "has passed the Chmltech exam", score line, "Date passed", CEO and President). After sending: Email it again, Add to LinkedIn, verification link. Below 70%: "Almost there" with the score. Guided / Instant Feedback modes: explains that certificates need Exam mode.
+  - Score computed from the page's questions and answers (all 141 standard exams expose them; the 6 others fall back to the results text, checked in Phase 2). Old built-in certificates (`#chmlCertificate`, `#certificate`) hidden, including when printing.
+  - Certificate number `CHM-<exam initials>-<yy>-<check code of exam id, name, date and score>`.
+- **Report worker V32** (`content/worker/`, deployed by hand): `report_kind=certificate` with `cert_type=exam` reads the exam id and title from the live exam page, requires 70% or more (5–500 questions), recomputes the number, stores kind and score; learner email shows the score; owner copy "Exam certificate issued — …". Verification returns kind and score. Course certificates unchanged.
+- **Verify page:** shows the certificate type and, for exams, the score; explanation covers both kinds. **Privacy notice:** course and exam certificates.
+- Tested: 3 pilot exams × pass, fail and practice in a browser (real Exam mode buttons and name boxes); worker with the pages' own requests: valid, score below 70%, score changed, fake exam, wrong exam id; course certificates re-checked.
+
 ## V5.130 — 2026-12-06
 - **Certificate form: removed the empty space under the name and email fields.** In Chrome and Edge at medium window widths (reproduced at 1024 px), the column flexbox around the form sized the name/email row as if the two fields had wrapped onto two lines, leaving about 100 px of blank space above the opt-in box. The form now uses block layout with 14 px spacing (`assets/css/course.css`). Checked at 1024, 1280 and 390 px (fields side by side on the first two, stacked on phones as intended).
 
