@@ -531,6 +531,8 @@ def main():
     print(f"series navigation (V5.108): {series_nav.run(ROOT)} pages")
     import ail_links
     print(f"AI Leadership links (V5.110): {ail_links.run(ROOT)}")
+    import exam_cert
+    print(f"exam certificates (V5.133): {exam_cert.run(ROOT)} exams updated")
     sm, ll = [], []
     LASTMOD.update(lastmod_store.load(ROOT))
     for rel in pages():
