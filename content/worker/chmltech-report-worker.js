@@ -1,5 +1,5 @@
 /**
- * chmltech-report — Cloudflare Worker (V31)
+ * chmltech-report — Cloudflare Worker (V32)
  * Receives Digital Assessment, Funding Match, Cyber Readiness and AI Leadership Readiness reports (PDF + text; report_kind=funding for Funding Match,
  * report_kind=aileader for the AI Leadership Readiness Scorecard, added in V30; report_kind=cyber for the Cyber Readiness Assessment, added in V28; V28 also checks the Turnstile hostname; V29 fails closed on a missing hostname, rate-limits by IP and email when an RL binding exists, and rejects PDFs with active content)
  * from www.chmltech.com and emails them via Resend:
@@ -20,6 +20,12 @@
  *   Optional KV binding CERTS (Workers KV namespace) holds the certificate records. Without it, emails still
  *   go out and verification answers "unavailable".
  *   Optional plain variables: SITE (default https://www.chmltech.com), CERT_OWNER_COPY (on/off).
+ *
+ * V32 (Dec 2026): exam certificates of achievement. POST report_kind=certificate with cert_type=exam: name, email,
+ *   newsletter, exam_path (/exams/<category>/<file>), exam_id, completed, correct, total, cert_id, report_pdf,
+ *   Turnstile token. The worker reads the exam id and title from the live exam page (<script id="exam-cert-data">,
+ *   added by content/gen/exam_cert.py), requires 70% or more, recomputes the certificate number and stores the
+ *   score with the record. Verification shows the score for exam certificates.
  */
 const DEFAULTS = {
   FROM: 'Chmltech <reports@mail.chmltech.com>',
@@ -120,6 +126,35 @@ function linkedInUrl(env, rec) {
   return 'https://www.linkedin.com/profile/add?' + p.toString();
 }
 
+// ---------- V32: exam certificates ----------
+const EXAM_PASS = 0.7;
+// Same rules as assets/js/exam-cert.js: initials of the title's main words (before any colon), numbers and "Exam"/"Quiz" left out.
+function examCode(title) {
+  const t = String(title).split(':')[0].replace(/\([^)]*\)/g, ' ');
+  return t.split(/[\s\-\/&]+/).filter(w => w && !/^(for|and|the|of|via|your|a|an|to|in|on|exam|quiz|test|&)$/i.test(w) && !/^\d+q?$/i.test(w))
+    .map(w => w.charAt(0)).join('').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5) || 'EXM';
+}
+function examNumber(examId, title, name, ymd, correct, total) {
+  const s = examId + '|' + name.toLowerCase().replace(/\s+/g, ' ') + '|' + ymd + '|' + correct + '/' + total;
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return 'CHM-' + examCode(title) + '-' + ymd.slice(2, 4) + '-' + ('000000' + h.toString(36).toUpperCase()).slice(-6);
+}
+// Reads the exam id and title from the live exam page, so only real exams get certificates.
+async function examInfo(env, path) {
+  const m = /^\/exams\/([a-z0-9-]{2,40})\/([A-Za-z0-9_.-]{3,140}?)(?:\.html)?$/.exec(path || '');
+  if (!m) return null;
+  const url = cfg(env, 'SITE') + '/exams/' + m[1] + '/' + m[2];
+  const r = await fetch(url, { cf: { cacheTtl: 3600, cacheEverything: true } }).catch(() => null);
+  if (!r || !r.ok) return null;
+  const html = await r.text();
+  const dm = /<script type="application\/json" id="exam-cert-data">([\s\S]*?)<\/script>/.exec(html);
+  if (!dm) return null;
+  let data; try { data = JSON.parse(dm[1]); } catch (e) { return null; }
+  if (!data || data.id !== m[1] + '/' + m[2] || !data.title) return null;
+  return { id: String(data.id), title: String(data.title).slice(0, 200), url };
+}
+
 async function verifyCert(request, env, ch) {
   const id = String(new URL(request.url).searchParams.get('verify') || '').trim().toUpperCase();
   if (!CERT_ID_RE.test(id)) return json({ ok: true, found: false }, 200, ch);
@@ -127,7 +162,8 @@ async function verifyCert(request, env, ch) {
   const raw = await env.CERTS.get(id);
   if (!raw) return json({ ok: true, found: false }, 200, ch);
   let rec; try { rec = JSON.parse(raw); } catch (e) { return json({ ok: true, found: false }, 200, ch); }
-  return json({ ok: true, found: true, id: rec.id, name: rec.name, course: rec.course, course_url: rec.course_url, completed: rec.completed, issued: rec.issued }, 200,
+  return json({ ok: true, found: true, id: rec.id, kind: rec.kind || 'course', name: rec.name, course: rec.course, course_url: rec.course_url, completed: rec.completed, issued: rec.issued,
+    score: rec.kind === 'exam' ? { correct: rec.correct, total: rec.total, pct: rec.pct } : undefined }, 200,
     Object.assign({ 'Cache-Control': 'no-store' }, ch));
 }
 
@@ -137,10 +173,25 @@ async function handleCert(request, env, ch, fd) {
   const ymd = clean(fd.get('completed'), 10), sentId = clean(fd.get('cert_id'), 30).toUpperCase();
   if (name.length < 2 || !EMAIL_RE.test(email) || !validDate(ymd) || !CERT_ID_RE.test(sentId)) return json({ ok: false, error: 'invalid fields' }, 400, ch);
 
-  const course = await courseInfo(env, clean(fd.get('course_path'), 120));
-  if (!course || course.id !== clean(fd.get('course_id'), 120)) return json({ ok: false, error: 'course' }, 400, ch);
-  const id = certNumber(course.id, course.title, name, ymd);
+  const isExam = clean(fd.get('cert_type'), 10) === 'exam';
+  let course, id, extra = {};
+  if (isExam) {
+    // V32: exam certificate of achievement
+    course = await examInfo(env, clean(fd.get('exam_path'), 200));
+    if (!course || course.id !== clean(fd.get('exam_id'), 200)) return json({ ok: false, error: 'exam' }, 400, ch);
+    const correct = parseInt(clean(fd.get('correct'), 6), 10), total = parseInt(clean(fd.get('total'), 6), 10);
+    if (!(total >= 5 && total <= 500 && correct >= 0 && correct <= total)) return json({ ok: false, error: 'invalid fields' }, 400, ch);
+    if (correct / total < EXAM_PASS) return json({ ok: false, error: 'score' }, 400, ch);
+    id = examNumber(course.id, course.title, name, ymd, correct, total);
+    extra = { kind: 'exam', correct, total, pct: Math.round(100 * correct / total) };
+  } else {
+    course = await courseInfo(env, clean(fd.get('course_path'), 120));
+    if (!course || course.id !== clean(fd.get('course_id'), 120)) return json({ ok: false, error: 'course' }, 400, ch);
+    id = certNumber(course.id, course.title, name, ymd);
+    extra = { kind: 'course' };
+  }
   if (id !== sentId) return json({ ok: false, error: 'cert id' }, 400, ch);
+  const what = isExam ? 'exam' : 'course', doc = isExam ? 'certificate of achievement' : 'certificate of completion';
 
   const buf = await readPdf(fd.get('report_pdf'));
   if (!buf) return json({ ok: false, error: 'pdf' }, 400, ch);
@@ -151,7 +202,7 @@ async function handleCert(request, env, ch, fd) {
   }
 
   const issued = new Date().toISOString();
-  const rec = { id, name, course: course.title, course_url: course.url, completed: ymd, issued };
+  const rec = Object.assign({ id, name, course: course.title, course_url: course.url, completed: ymd, issued }, extra);
   const fileName = 'Chmltech_Certificate_' + id + '.pdf';
   const attachment = [{ filename: fileName, content: toBase64(buf) }];
   const vUrl = verifyUrl(env, id), liUrl = linkedInUrl(env, rec);
@@ -161,12 +212,13 @@ async function handleCert(request, env, ch, fd) {
   const learnerHtml =
     '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1d2433;max-width:560px">' +
     '<p>Hi ' + esc(first) + ',</p>' +
-    '<p>Congratulations on completing <b>' + esc(course.title) + '</b>. Your certificate of completion is attached as a PDF.</p>' +
+    '<p>Congratulations on ' + (isExam ? 'passing' : 'completing') + ' <b>' + esc(course.title) + '</b>' + (isExam ? ' with a score of ' + extra.pct + '%' : '') + '. Your ' + doc + ' is attached as a PDF.</p>' +
     '<table style="border-collapse:collapse;font-size:14px;margin:6px 0 14px"><tr><td style="padding:3px 14px 3px 0;color:#5a6475">Certificate no.</td><td><b>' + esc(id) + '</b></td></tr>' +
-    '<tr><td style="padding:3px 14px 3px 0;color:#5a6475">Date completed</td><td>' + esc(longDate(ymd)) + '</td></tr></table>' +
+    '<tr><td style="padding:3px 14px 3px 0;color:#5a6475">' + (isExam ? 'Date passed' : 'Date completed') + '</td><td>' + esc(longDate(ymd)) + '</td></tr>' +
+    (isExam ? '<tr><td style="padding:3px 14px 3px 0;color:#5a6475">Score</td><td>' + extra.pct + '% (' + extra.correct + ' of ' + extra.total + ')</td></tr>' : '') + '</table>' +
     '<p>Anyone can confirm it at <a href="' + esc(vUrl) + '" style="' + a + '">chmltech.com/verify-certificate</a>. ' +
     'You can also <a href="' + esc(liUrl) + '" style="' + a + '">add it to your LinkedIn profile</a> under Licences &amp; certifications.</p>' +
-    '<p>Keep learning with the other <a href="' + esc(cfg(env, 'SITE')) + '/courses" style="' + a + '">free Chmltech courses</a>, or ' +
+    '<p>Keep learning with the ' + (isExam ? '<a href="' + esc(cfg(env, 'SITE')) + '/training" style="' + a + '">free practice exams</a> and ' : 'other ') + '<a href="' + esc(cfg(env, 'SITE')) + '/courses" style="' + a + '">free Chmltech courses</a>, or ' +
     '<a href="' + esc(cfg(env, 'SITE')) + '/book" style="' + a + '">book a free 30-minute call</a> to talk about putting the course into practice in your business.</p>' +
     '<p>Regards,<br>Quak Foo Lee<br>Chmltech Ltd. | Vancouver, BC<br><a href="' + esc(cfg(env, 'SITE')) + '" style="color:#0B2A5A">www.chmltech.com</a></p>' +
     '<p style="font-size:12px;color:#5a6475">You received this email because you requested your certificate on chmltech.com. ' +
@@ -187,15 +239,16 @@ async function handleCert(request, env, ch, fd) {
   if (String(cfg(env, 'CERT_OWNER_COPY')).toLowerCase() !== 'off') {
     const ownerHtml =
       '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#1d2433">' +
-      '<p><b>New course certificate</b> (PDF attached, also sent to the learner)</p>' +
-      '<p>Name: ' + esc(name) + '<br>Email: ' + esc(email) + '<br>Course: ' + esc(course.title) +
-      '<br>Certificate no.: ' + esc(id) + '<br>Date completed: ' + esc(ymd) + '<br>Issued: ' + esc(issued) + ' (UTC)</p>' +
+      '<p><b>New ' + what + ' certificate</b> (PDF attached, also sent to the learner)</p>' +
+      '<p>Name: ' + esc(name) + '<br>Email: ' + esc(email) + '<br>' + (isExam ? 'Exam' : 'Course') + ': ' + esc(course.title) +
+      (isExam ? '<br>Score: ' + extra.pct + '% (' + extra.correct + ' of ' + extra.total + ')' : '') +
+      '<br>Certificate no.: ' + esc(id) + '<br>' + (isExam ? 'Date passed' : 'Date completed') + ': ' + esc(ymd) + '<br>Issued: ' + esc(issued) + ' (UTC)</p>' +
       '<p><b>Newsletter opt-in: ' + (optin ? 'YES' : 'no') + '</b>' +
       (optin ? '<br>Consent wording shown: "' + esc(CERT_OPTIN_TEXT) + '"<br>Given on ' + esc(course.url) + ' at ' + esc(issued) + ' (UTC)' : '') + '</p>' +
       '<p><a href="' + esc(vUrl) + '">Verification page</a>' + (env.CERTS ? '' : ' (not stored: add the CERTS KV binding to enable verification)') + '</p></div>';
     try {
       await sendEmail(env, { from: cfg(env, 'FROM'), to: [cfg(env, 'OWNER')], reply_to: email,
-        subject: 'Certificate issued — ' + name + ' — ' + course.title + (optin ? ' [opt-in]' : ''), html: ownerHtml, attachments: attachment });
+        subject: (isExam ? 'Exam certificate issued — ' : 'Certificate issued — ') + name + ' — ' + course.title + (optin ? ' [opt-in]' : ''), html: ownerHtml, attachments: attachment });
     } catch (e) { console.log('owner copy failed', String(e)); }
   }
 

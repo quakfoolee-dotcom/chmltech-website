@@ -1,4 +1,4 @@
-/* Verify a Chmltech course certificate (V5.126). Looks the number up in the chmltech-report worker
+/* Verify a Chmltech course certificate (V5.126) or exam certificate of achievement (V5.131). Looks the number up in the chmltech-report worker
    (GET ?verify=ID, report worker V31+, content/worker/). Shows name, course and date; never the email. */
 (function () {
   'use strict';
@@ -19,8 +19,12 @@
       .then(function (j) {
         if (j.ok && j.found) {
           var course = j.course_url ? '<a href="' + esc(j.course_url) + '">' + esc(j.course) + '</a>' : esc(j.course);
+          var exam = j.kind === 'exam', sc = j.score || {};
           show('vc-ok', '<p class="vc-badge"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Verified: this certificate is genuine</p>' +
-            '<dl><dt>Name</dt><dd>' + esc(j.name) + '</dd><dt>Course</dt><dd>' + course + '</dd><dt>Date completed</dt><dd>' + esc(longDate(j.completed)) + '</dd><dt>Certificate no.</dt><dd>' + esc(j.id) + '</dd><dt>Issued by</dt><dd>Chmltech Ltd., Vancouver, BC</dd></dl>');
+            '<dl><dt>Name</dt><dd>' + esc(j.name) + '</dd><dt>Certificate</dt><dd>' + (exam ? 'Certificate of Achievement (practice exam)' : 'Certificate of Completion (free course)') + '</dd>' +
+            '<dt>' + (exam ? 'Exam' : 'Course') + '</dt><dd>' + course + '</dd>' +
+            (exam && sc.total ? '<dt>Score</dt><dd>' + esc(sc.pct) + '% (' + esc(sc.correct) + ' of ' + esc(sc.total) + '), pass mark 70%</dd>' : '') +
+            '<dt>' + (exam ? 'Date passed' : 'Date completed') + '</dt><dd>' + esc(longDate(j.completed)) + '</dd><dt>Certificate no.</dt><dd>' + esc(j.id) + '</dd><dt>Issued by</dt><dd>Chmltech Ltd., Vancouver, BC</dd></dl>');
         } else if (j.ok) {
           show('vc-bad', '<p><strong>No certificate found with the number ' + esc(id) + '.</strong> Check that it is typed exactly as printed. Certificates issued before December 2026 were not recorded; for those, write to <a href="mailto:info@chmltech.com">info@chmltech.com</a>.</p>');
         } else throw new Error('service');
