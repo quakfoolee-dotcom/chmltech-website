@@ -1,0 +1,886 @@
+{
+ "slug": "where-ai-fits-in-process-design-a-capability-map-and-assurance-gate-for-pfds-pids-and-mass-and-energy-balances",
+ "volume": 106,
+ "issue": 35,
+ "published": "2026-12-07",
+ "revised": "2026-12-07",
+ "title": "Where AI Fits in Process Design: A Capability Map and an Assurance Gate for PFDs, P&IDs and Mass and Energy Balances",
+ "short_title": "Where AI Fits in Process Design",
+ "meta": "Which PFD, P&ID and mass balance tasks can AI do, and how to check them: a capability map and a 15-check gate tested on 16 hand-injected errors.",
+ "author": {
+  "name": "Quak Foo Lee",
+  "role": "Chief Technology Officer",
+  "org": "Chmltech Ltd.",
+  "division": "Division of Artificial Intelligence and Machine Learning",
+  "location": "Vancouver, BC, Canada"
+ },
+ "abstract": "Language models can draft process flow diagrams, write mass and energy balances as code and compile P&ID lists, but engineers lack a task-level account of what to delegate and how to check it. This paper, the first of a series on AI for process design deliverables, maps 18 tasks from process narrative to P&ID by two scores: how far a deterministic check can verify the output, and the consequence of an undetected error. The map sorts tasks into four delegation levels, from delegation with automatic checks to decisions the engineer keeps. To test its premise, a reference package for a simplified 190 t/d ammonia synthesis loop was written in machine-readable form and checked by an assurance gate of 15 deterministic rules. Sixteen errors, one per failure mode, were injected singly by hand; no language model was run. The clean package passed every check. The gate found 13 of the 16 errors, including a halved heat of formation that left every balance consistent and was caught only by the property check, and a package built at one tenth of the brief's capacity, caught only against the brief. It missed a wrong relief scenario, a questionable purge control philosophy and a warmer separator that, at the model's fixed conversion, put the converter outlet beyond chemical equilibrium, which no check covered. Deterministic checks can carry much of the verifiable part of a design package, as far as their rules reach; most of the residual is engineering judgement, which remains with the registered engineer.",
+ "keywords": [
+  "AI agents",
+  "large language models",
+  "process flow diagram",
+  "P&ID",
+  "mass and energy balance",
+  "design verification",
+  "engineering judgement",
+  "professional practice"
+ ],
+ "sections": [
+  {
+   "num": "1",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "p": "A process design is carried by a small set of documents. The process flow diagram (PFD) fixes the equipment and how material flows between it; the heat and material balance (H&MB) puts numbers on every stream; the piping and instrumentation diagram (P&ID) adds the valves, instruments, control loops and safeguards that make the plant operable and safe; equipment, line and instrument lists carry the same information in tables. Every later activity, from equipment sizing and cost estimates to the hazard and operability (HAZOP) study, reads these documents. An error in them travels."
+    },
+    {
+     "p": "Language models are now offered for each of these documents. Research groups have represented flowsheets as text so that models can read and write them [1], generated control structures for PFDs with transformer models [2] and trained models to correct errors in flowsheets [3]. A 2026 study turned written process descriptions into flowsheet graphs whose topology fell within the spread of drawings by about 50 chemical engineering experts for most of 30 processes [4]. General-purpose models with tools can plan and run chemistry tasks [5], and on a broad chemistry benchmark the best models, on average, outperformed the best chemists in that study, while still struggling with some basic tasks and giving overconfident predictions [6]. Letting a model write and run code removes most arithmetic errors [7, 8]."
+    },
+    {
+     "p": "The papers of this journal have tested the same question in narrower settings. Three models from one family gave 298 of 300 graded answers within tolerance on 35 process engineering tasks, and the remaining risks lay in task framing, data supplied from memory and judgement [9]. An OEE calculation turned out to depend on definitions the data did not state, so the paper argued that tested tools, not the model, should compute every number [10]. In a scheduling study, models with one hand-injected error of a kind common in language-model-written models still returned solutions; four checks that read only the plant's data and the solver's output flagged every faulty schedule worse than the best dispatching rule, though with a warm start they missed some faults [11]. AI agents that set up CFD cases scored well largely because they recalled published answers [12]. The common thread is that fluent output is cheap and verified output is not."
+    },
+    {
+     "p": "Regulators have reached the same point from the other side. Engineers and Geoscientists BC holds professionals responsible for work that incorporates or is based on AI output, and expects them to understand that output [13]; APEGA's guidance takes the same line [14], and the NIST framework asks that AI risks be mapped and managed in context rather than in general [15]. What a process engineer still lacks is the context: a task-by-task account, for the PFD, P&ID and mass and energy balance, of what can be delegated to an AI tool and how its output is to be checked."
+    },
+    {
+     "p": "This paper provides that account and tests its central premise. It is the first of a series on using Claude, Anthropic's family of models, for process design deliverables; the framework itself does not depend on the model. Section 2 sets out the deliverable chain and what makes a deliverable checkable. Section 3 classifies how AI-drafted deliverables fail. Section 4 builds a capability map of 18 tasks. Sections 5 and 6 test the map's premise, that the verifiable part of a package can be checked by rule, on a reference design package with 16 injected errors. Section 7 turns the results into a working framework, and Section 8 states how the rest of the series will test it."
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "The Deliverable Chain",
+   "blocks": [
+    {
+     "p": "The documents follow one another. A process narrative or design brief states what the plant must make, from which feeds, at what capacity and under which constraints. The PFD and the H&MB are developed together: the PFD fixes the topology and the H&MB the numbers, and neither is final until the other closes. The P&ID then adds what the PFD leaves out: every line, valve and instrument, the control loops, the relief devices and their discharge, isolation and drains. The lists that accompany it are its tabular form. ISO 10628 specifies the kinds of diagram and what each must show [16], and ANSI/ISA-5.1 sets the symbols and the identification letters of instruments and control functions, so that a tag such as LIC-103 means a level indicating controller in loop 103 [17]."
+    },
+    {
+     "p": "For AI work, the decisive property of a deliverable is not its subject but its form. A PFD drawn as a picture can be judged only by looking at it. The same PFD held as a graph, with named units and streams, can be checked by a program: every stream has a source and a destination, every unit an inlet and an outlet, and the stream list matches the balance. Text notations such as SFILES 2.0 write flowsheet topology as a string [1], and the DEXPI specification exchanges P&IDs between design tools as structured data rather than drawings [18]. Digitization methods recover such data from drawings that exist only as images [19]. Throughout this series a deliverable that an AI tool produces is therefore asked for in structured form first, a graph, a table or code, and drawn second. The drawing is a view of the data, not the data."
+    },
+    {
+     "callout": "Ask an AI tool for the structured form of a deliverable, the stream graph, the balance as code, the instrument list as a table, before the drawing. What is structured can be checked by rule; a drawing can only be looked at."
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "How AI-Drafted Deliverables Fail",
+   "blocks": [
+    {
+     "p": "Table 1 classifies the errors that matter in AI-drafted design documents into eight families. The families come from the studies cited above and from the failure modes that design reviews have always caught in human work; what is new is the speed and polish with which a model can produce them."
+    },
+    {
+     "table": {
+      "n": 1,
+      "caption": "Failure families in AI-drafted process design deliverables, with an example of each and the kind of check that finds it.",
+      "head": [
+       "Family",
+       "Example",
+       "Found by"
+      ],
+      "rows": [
+       [
+        "Closure and arithmetic",
+        "A stream flow or a recycle that does not close; a component dropped from one stream",
+        "Mass, element and component balances per unit"
+       ],
+       [
+        "Units and conventions",
+        "psi written as bar; kelvin written as degrees Celsius; gauge and absolute pressure mixed",
+        "Physical sanity, pressure profile, phase feasibility"
+       ],
+       [
+        "Physics and stoichiometry",
+        "Wrong reaction coefficients carried through a whole balance",
+        "Element balances across reactors"
+       ],
+       [
+        "Recalled data",
+        "A heat of formation or vapour pressure from memory, wrong but used consistently",
+        "Comparison with an independent, cited property source"
+       ],
+       [
+        "Identifiers and topology",
+        "A line number for a stream that does not exist; a duplicated equipment tag",
+        "Cross-reference checks between documents"
+       ],
+       [
+        "Cross-document inconsistency",
+        "Design pressure below the operating pressure in the H&MB",
+        "Envelope checks across the package"
+       ],
+       [
+        "Framing and basis",
+        "A consistent design for the wrong capacity or feed",
+        "Comparison with the engineer's written brief"
+       ],
+       [
+        "Judgement",
+        "A wrong relief scenario; a control philosophy that will not work; a poor operating choice",
+        "Engineering review"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The families differ in one property that decides how they can be managed: whether a rule can find them. The first six can be found by deterministic checks, because each breaks a law of conservation, a physical limit or a consistency relation that a program can test. Recalled data is the subtle case. A wrong datum used consistently produces a package that balances perfectly, so a check that uses the package's own data cannot see it; only a comparison with a source the package did not use can. Framing errors are similar: a package can be internally perfect and built for the wrong plant, and only the brief can reveal it. No rule in the gate of Section 5 covers the judgement family. Checklist rules can flag some omissions, such as a vessel whose relief basis leaves out fire or a recycle loop with no pressure control, but whether the chosen scenario or philosophy is right remains judgement. Whether blocked outlet or fire governs a relief valve [20], or whether a purge should be on flow or pressure control, are decisions an engineer makes from the process, its hazards and experience."
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "A Capability Map for Process Design Tasks",
+   "blocks": [
+    {
+     "p": "The map scores each task on two scales from 1 to 5. The first is verifiability: how far a deterministic check can confirm the output, from 1, only engineering judgement can, to 5, a rule confirms it entirely. The second is the consequence of an error that is not detected before the deliverable is used, from 1, minor rework, to 5, a hazard or a plant that cannot meet its purpose. Table 2 lists the 18 tasks with the author's scores and the basis for each; the scores are a structured judgement, informed by the studies cited and by the gate results of Section 6, not a measurement."
+    },
+    {
+     "table": {
+      "n": 2,
+      "caption": "Capability map: process design tasks scored by verifiability (V) and consequence of an undetected error (C), and the resulting delegation level.",
+      "head": [
+       "No.",
+       "Area",
+       "Task",
+       "V",
+       "C",
+       "Level",
+       "Basis for the scores"
+      ],
+      "rows": [
+       [
+        "1",
+        "PFD",
+        "Draft PFD topology from a process narrative",
+        "4",
+        "3",
+        "D1",
+        "Topology, tags and stream list checkable against the narrative and the H&MB (G1, G11)"
+       ],
+       [
+        "2",
+        "PFD",
+        "Number and tag equipment and streams",
+        "5",
+        "2",
+        "D1",
+        "Rule-based (G11, G15)"
+       ],
+       [
+        "3",
+        "PFD",
+        "Choose the process route and unit operations",
+        "1",
+        "5",
+        "D4",
+        "No rule decides it; sets cost and hazard of the whole plant"
+       ],
+       [
+        "4",
+        "MEB",
+        "Write the mass balance as code (stoichiometry, recycle, purge)",
+        "5",
+        "4",
+        "D2",
+        "Closure and element checks (G3, G4, G9); errors propagate to every sizing"
+       ],
+       [
+        "5",
+        "MEB",
+        "Source physical property data",
+        "4",
+        "4",
+        "D2",
+        "Checkable against a cited source or property package (G6), but only if that reference is independent of the package's author; here it was not"
+       ],
+       [
+        "6",
+        "MEB",
+        "Set the design basis: capacity, feeds, cases, margins",
+        "2",
+        "5",
+        "D4",
+        "Only the brief can check it (G10); a consistent package can rest on the wrong basis"
+       ],
+       [
+        "7",
+        "MEB",
+        "Compute energy balance and unit duties",
+        "5",
+        "3",
+        "D1",
+        "Energy residual per unit (G5)"
+       ],
+       [
+        "8",
+        "MEB",
+        "Choose operating conditions and heat integration",
+        "2",
+        "3",
+        "D3",
+        "Consistent choices pass the balance checks; physical feasibility, such as the approach to equilibrium, needs its own rule (E16)"
+       ],
+       [
+        "9",
+        "P&ID",
+        "Tag instruments and complete control loops",
+        "5",
+        "2",
+        "D1",
+        "ISA-style format and loop structure (G13)"
+       ],
+       [
+        "10",
+        "P&ID",
+        "Compile equipment, line and instrument lists",
+        "5",
+        "2",
+        "D1",
+        "Cross-reference checks (G11, G13, G15)"
+       ],
+       [
+        "11",
+        "P&ID",
+        "Set design pressure and temperature",
+        "4",
+        "5",
+        "D2",
+        "Envelope check against the H&MB (G12); margin policy is the engineer's"
+       ],
+       [
+        "12",
+        "P&ID",
+        "Define the control philosophy",
+        "2",
+        "4",
+        "D4",
+        "Structurally valid but unsuitable loops pass (E14)"
+       ],
+       [
+        "13",
+        "P&ID",
+        "Check relief coverage and set pressures",
+        "4",
+        "5",
+        "D2",
+        "Coverage and set pressure are rules (G14)"
+       ],
+       [
+        "14",
+        "P&ID",
+        "Select relief scenarios and sizing basis",
+        "1",
+        "5",
+        "D4",
+        "Scenario selection is judgement (E13); a missed case is a hazard"
+       ],
+       [
+        "15",
+        "P&ID",
+        "Digitize existing P&IDs into data",
+        "4",
+        "4",
+        "D2",
+        "Extraction scored against a hand-checked sample of the drawing; omissions carry into every later check"
+       ],
+       [
+        "16",
+        "Review",
+        "Cross-check PFD, H&MB, P&ID and datasheets",
+        "4",
+        "3",
+        "D1",
+        "Findings are leads confirmed by the engineer"
+       ],
+       [
+        "17",
+        "Review",
+        "Prepare HAZOP nodes and deviation lists",
+        "3",
+        "3",
+        "D3",
+        "A prompt list the team completes"
+       ],
+       [
+        "18",
+        "Review",
+        "Judge HAZOP causes and adequacy of safeguards",
+        "1",
+        "5",
+        "D4",
+        "Team judgement; regulators hold the registrant responsible"
+       ]
+      ],
+      "note": "Scores are the author's assessment and provisional. G-numbers refer to the checks of Table 4 and E-numbers to the injected errors of Table 5. The V score of task 5 assumes a property reference independent of the package's author, which the gate of Section 5 did not have, and that of task 15 a hand-checked sample."
+     }
+    },
+    {
+     "p": "Four delegation levels follow from the two scores, with the split at 4 on each scale:"
+    },
+    {
+     "list": [
+      "<strong>D1, delegate with automatic checks</strong> (V ≥ 4, C ≤ 3): the AI tool drafts, the gate checks every revision, and the engineer reviews a sample, every gate finding and every open question the tool reports.",
+      "<strong>D2, delegate with full engineer review</strong> (V ≥ 4, C ≥ 4): the AI tool drafts and the gate checks, but the engineer reviews every item, because a residual error is costly even when rare.",
+      "<strong>D3, AI advises, engineer decides</strong> (V ≤ 3, C ≤ 3): the AI tool proposes options or reviews the engineer's choice; no rule can confirm its answer, but the stakes allow it to be tried.",
+      "<strong>D4, engineer decides</strong> (V ≤ 3, C ≥ 4): the AI tool is used at most as a prompt list, for example of scenarios or deviations to consider, and the decision and its record are the engineer's."
+     ],
+     "ordered": false
+    },
+    {
+     "p": "Of the 18 tasks, 6 fall in D1, 5 in D2, 2 in D3 and 5 in D4 (Figure 1). The pattern is plain in Figure 1: the tasks that fill a package with content, numbering, tagging, balances and lists, sit on the right, where checks can carry most of the load, while the tasks that decide what the package is, the route, the basis, the control philosophy and the relief and HAZOP judgements, sit on the left, where nothing but an engineer can confirm them. The levels mirror the autonomy levels proposed earlier in this journal for AI agents generally, in which oversight is matched to risk and autonomy is extended only on evidence [21]."
+    },
+    {
+     "fig": {
+      "n": 1,
+      "id": "fig1-capability-map",
+      "caption": "Capability map of 18 process design tasks (numbers as in Table 2). Shaded zones are the four delegation levels; tasks with the same scores are drawn side by side. Scores are the author's assessment.",
+      "alt": "Scatter chart with verifiability by deterministic check from 1 to 5 on the horizontal axis and consequence of an undetected error from 1 to 5 on the vertical axis, divided into four shaded zones: D1 lower right, D2 upper right, D3 lower left and D4 upper left. Numbered circles coloured by area: PFD topology, tagging, lists, energy balance and cross-document checking lie in D1; mass balance, property data, design conditions, relief coverage and P&ID digitization in D2; operating choices and HAZOP preparation in D3; process route, design basis, control philosophy, relief scenarios and HAZOP judgement in D4.",
+      "source": ""
+     }
+    },
+    {
+     "p": "The map rests on a premise that can be tested: that the right-hand side really is checkable by rule, so that delegating it does not move risk onto the engineer's review without a safety net. Sections 5 and 6 test that premise."
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "Testing the Premise: An Assurance Gate",
+   "blocks": [
+    {
+     "h3": "5.1 The reference package"
+    },
+    {
+     "p": "A design package was built for a simplified ammonia synthesis loop (Figure 2), a process chosen because it is public, well documented [22] and contains the features that make balances hard: reaction, a recycle with an inert purge, condensation and a compressor. Fresh synthesis gas of 1,000 kmol/h (74.25% H<sub>2</sub>, 24.75% N<sub>2</sub>, 0.3% Ar and 0.7% CH<sub>4</sub>) mixes with the recycle, is compressed from 145 to 155 bar, heated to 380 °C and converted adiabatically at 18% single-pass nitrogen conversion. The converter outlet is cooled and chilled to −10 °C, where liquid ammonia separates; part of the vapour is purged so that inerts are 12 mol% at the converter inlet, and the rest is recycled."
+    },
+    {
+     "fig": {
+      "n": 2,
+      "id": "fig2-reference-loop",
+      "caption": "The reference ammonia synthesis loop used to test the assurance gate, with the stream numbers of Table 3.",
+      "alt": "Block flow diagram: fresh gas S1 enters mixer M-101 and passes as S2 to circulator K-101, as S3 to feed heater E-101, as S4 to converter R-101, as S5 to cooler and chiller E-102 and as S6 to separator V-101. Liquid ammonia leaves V-101 as S10; vapour S7 goes to purge split X-101, which sends purge S8 out and recycle S9 back to M-101.",
+      "source": ""
+     }
+    },
+    {
+     "p": "The model is deliberately simple and is not a design. It uses ideal-gas enthalpies with heats of formation as listed in the NIST Chemistry WebBook (the Chase values) and the WebBook's ammonia vapour-pressure equation [23]; constant mean heat capacities chosen by the author, which act as means from 25 °C rather than over the converter bed and are not NIST values; a latent heat of ammonia near its normal boiling point, applied at the separator temperature; a pure-ammonia liquid with vapour in equilibrium by Raoult's law; a fixed single-pass conversion rather than an equilibrium-limited one; and no heat integration. Real loops recover the converter heat in a feed–effluent exchanger and a waste-heat boiler [22]; here a separate heater and cooler carry the duties. The balance solves the recycle by direct substitution and the purge fraction by bisection. Table 3 summarizes the main streams. The loop makes 189.7 t/d of liquid ammonia against a brief of 190 t/d; the brief was set as the rounded output of this clean solve, so it is not independent of the package. The loop purges 1.39% of the separator vapour and carries a recycle of about five times the fresh feed. The converter outlet is 515 °C, the circulator takes 336 kW, the feed heater 19.4 MW and the cooler and chiller remove 29.0 MW. The outlet temperature is about 6 K high: for a converter feed of essentially the same composition, scaled to 1,000 kmol/h, the fourth paper of this series found 514.8 °C with these heat capacities against 508.8 °C with temperature-dependent ideal-gas heat capacities [24]. The gate's results do not depend on it, because its energy check uses the package's own basis and each injected error is measured against this reference. Because the recycle returns from the separator without reheat, the circulator suction is about −3 °C."
+    },
+    {
+     "table": {
+      "n": 3,
+      "caption": "Main streams of the reference package.",
+      "head": [
+       "Stream",
+       "Description",
+       "T (°C)",
+       "P (bar)",
+       "Flow (kmol/h)",
+       "NH<sub>3</sub> (kmol/h)",
+       "Inerts (mol%)"
+      ],
+      "rows": [
+       [
+        "S1",
+        "Fresh synthesis gas",
+        "35",
+        "145",
+        "1,000",
+        "0",
+        "1.0"
+       ],
+       [
+        "S4",
+        "Converter inlet",
+        "380",
+        "153",
+        "5,989",
+        "98",
+        "12.0"
+       ],
+       [
+        "S5",
+        "Converter outlet",
+        "515",
+        "150",
+        "5,524",
+        "564",
+        "13.0"
+       ],
+       [
+        "S8",
+        "Purge",
+        "-10",
+        "147",
+        "70",
+        "1",
+        "14.2"
+       ],
+       [
+        "S9",
+        "Recycle",
+        "-10",
+        "147",
+        "4,989",
+        "98",
+        "14.2"
+       ],
+       [
+        "S10",
+        "Liquid ammonia product",
+        "-10",
+        "147",
+        "464",
+        "464",
+        "0.0"
+       ]
+      ],
+      "note": "Inerts are argon plus methane. Flows are total molar flows. The S5 temperature is about 6 K above the value from temperature-dependent heat capacities (see text)."
+     }
+    },
+    {
+     "p": "Around the balance the package holds a small subset of what a FEED package would: the PFD topology as a graph of 7 units and 10 streams, unit duties, the property basis used, an equipment list with design pressures and temperatures, a line list, an instrument list of four control loops tagged in ISA style (flow of fresh gas, heater outlet temperature, separator level and loop pressure by purge), and five relief devices with set pressures and scenarios. It has no line sizing, valves, specifications or datasheets, and its P&ID content is limited to the four control loops and five relief devices. All of it is a single JSON file. The format is not DEXPI, but it holds the same kinds of information, topology, attributes and cross-references, that a DEXPI export would carry [18]."
+    },
+    {
+     "h3": "5.2 The gate"
+    },
+    {
+     "p": "The assurance gate is a program of 15 checks (Table 4). Each is a rule an engineer would apply by hand in a design review: closure, conservation, consistency between documents, physical limits and completeness. None uses a language model, and each is a few lines of Python. Two choices matter, and neither is as independent in this study as it should be in practice. First, the energy balance (G5) uses the package's own property basis, as a reviewer recomputing the author's numbers would, while a separate check (G6) compares that basis with reference values held in the gate rather than in the package. Here those reference values are numerically the package's own clean basis, written by the same author, so G6 detects a datum that departs from the basis (E6) but not an error in the basis itself, and it compares values, not the range over which they apply: the heat capacities of Section 5.1 pass it. Second, the design basis check (G10) compares the product rate with the brief. In practice the engineer supplies the brief separately (the gate's --brief-t-d option); in this study it is stored in the package, was set from the clean solve and was copied unchanged into each corrupted copy, so G10 tests departure from the clean package."
+    },
+    {
+     "table": {
+      "n": 4,
+      "caption": "The 15 checks of the assurance gate.",
+      "head": [
+       "Check",
+       "Name",
+       "Rule"
+      ],
+      "rows": [
+       [
+        "G1",
+        "Topology and stream list",
+        "Every stream joins known units; PFD and H&MB list the same streams; every unit has an inlet and an outlet"
+       ],
+       [
+        "G2",
+        "Physical sanity",
+        "Temperatures above absolute zero, positive pressures, non-negative finite flows, known components"
+       ],
+       [
+        "G3",
+        "Mass closure per unit",
+        "Mass in equals mass out at every unit"
+       ],
+       [
+        "G4",
+        "Element and component balance",
+        "Each element balances at every unit; each component balances at every non-reacting unit"
+       ],
+       [
+        "G5",
+        "Energy balance per unit",
+        "Outlet minus inlet enthalpy equals the stated duty, using the package's property basis"
+       ],
+       [
+        "G6",
+        "Property check against reference",
+        "Package heats of formation, heat capacities, latent heat and vapour pressure against the gate's reference values (here equal to the clean package's)"
+       ],
+       [
+        "G7",
+        "Pressure profile",
+        "Only compressors and pumps raise pressure, and they do"
+       ],
+       [
+        "G8",
+        "Separator phase feasibility",
+        "Vapour ammonia partial pressure equals its saturation pressure where liquid leaves"
+       ],
+       [
+        "G9",
+        "Splitter consistency",
+        "Splitter outlets have the inlet composition and temperature"
+       ],
+       [
+        "G10",
+        "Design basis against brief",
+        "Product rate within 2% of the brief"
+       ],
+       [
+        "G11",
+        "Equipment list against PFD",
+        "Same tags in both, no duplicates"
+       ],
+       [
+        "G12",
+        "Design conditions cover operation",
+        "Design pressure and maximum design temperature cover every connected stream (no minimum-temperature check)"
+       ],
+       [
+        "G13",
+        "Instrument tags and loops",
+        "ISA-style tags, unique; each loop has one sensor, controller and final element on existing items; a level valve sits on a liquid outlet of the measured vessel"
+       ],
+       [
+        "G14",
+        "Relief coverage and set pressure",
+        "Every vessel, reactor, exchanger and compressor has a relief device set at or below design pressure"
+       ],
+       [
+        "G15",
+        "Line list against streams",
+        "Every line names a real stream and every stream has a line"
+       ]
+      ],
+      "note": "Tolerances: 0.1% for mass, element and component balances; the larger of 25 kW and 1% of the duty for energy; 2% for properties and the brief; 5% for the separator equilibrium. Design pressure must cover 1.1 times the highest connected operating pressure."
+     }
+    },
+    {
+     "h3": "5.3 The injected errors"
+    },
+    {
+     "p": "Sixteen errors were injected, one at a time, into copies of the reference package (Table 5). Each represents a failure mode of Table 1; the errors and the checks were written by the same author, so each detectable error meets a check written for its failure mode. Most are edits to one field. Four were made by re-solving the model with a wrong input, so that the rest of the package is consistent with the mistake, as it would be if its author had carried the mistake through: wrong stoichiometry (E3), a heat of formation for ammonia wrong by a factor of two, here halved, of the kind a recalled datum can carry (E6), a package built for one tenth of the capacity (E15), and a separator at +30 °C instead of −10 °C (E16). E16 was meant as a poor but workable operating choice. In this model it is not workable. Conversion is fixed at 18% whatever the converter feed, so the extra ammonia recycled from the warmer separator raises the converter inlet from 1.6 to 6.6 mol% ammonia and the outlet to 15.1 mol% at 504 °C. A check of that outlet against the ammonia synthesis equilibrium, made after the study with the Gillespie–Beattie correlation [25], puts it beyond equilibrium (reaction quotient about 1.5 times the equilibrium constant, while the clean reference outlet lies within about 1 K of equilibrium by the same correlation; `eqcheck_V1.py` in the package): no real converter could reach it, and a real loop would make less ammonia. No language model was run in this study; the errors were chosen by hand, as the faults were in the earlier study of scheduling models [11], so that the test is of the checks, not of any one model's habits."
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "Results",
+   "blocks": [
+    {
+     "p": "The clean reference package passed all 15 checks. The gate then found 13 of the 16 injected errors (Table 5, Figure 3)."
+    },
+    {
+     "table": {
+      "n": 5,
+      "caption": "The 16 injected errors and the checks that found each.",
+      "head": [
+       "Error",
+       "Error type",
+       "What was changed",
+       "Found by"
+      ],
+      "rows": [
+       [
+        "E1",
+        "Arithmetic slip",
+        "Product stream S10 ammonia flow 5% high",
+        "G3, G4, G5, G10"
+       ],
+       [
+        "E2",
+        "Dropped component",
+        "Methane left out of recycle stream S9",
+        "G3, G4, G5, G9"
+       ],
+       [
+        "E3",
+        "Stoichiometry",
+        "One NH3 formed per N2 reacted, carried through the loop",
+        "G3, G4, G10"
+       ],
+       [
+        "E4",
+        "Unit error",
+        "Converter outlet S5 pressure written in psi as bar",
+        "G7, G12"
+       ],
+       [
+        "E5",
+        "Unit error",
+        "Separator feed S6 temperature written in kelvin as °C",
+        "G5, G12"
+       ],
+       [
+        "E6",
+        "Recalled datum",
+        "NH3 heat of formation halved in the property basis and used throughout",
+        "G6"
+       ],
+       [
+        "E7",
+        "Inconsistent duty",
+        "Cooler E-102 duty 20% high, streams unchanged",
+        "G5"
+       ],
+       [
+        "E8",
+        "Invented identifier",
+        "Line list entry for a stream S11 that does not exist",
+        "G15"
+       ],
+       [
+        "E9",
+        "Duplicate tag",
+        "Cooler listed as E-101 in the equipment list",
+        "G11, G12, G14"
+       ],
+       [
+        "E10",
+        "Design pressure",
+        "Separator design pressure 140 bar, below operating",
+        "G12, G14"
+       ],
+       [
+        "E11",
+        "Missing safeguard",
+        "No relief device on separator V-101",
+        "G14"
+       ],
+       [
+        "E12",
+        "Control structure",
+        "Level valve LV-103 placed on the vapour outlet S7",
+        "G13"
+       ],
+       [
+        "E13",
+        "Relief scenario",
+        "Separator relief basis changed to blocked outlet only",
+        "<strong>none</strong>"
+       ],
+       [
+        "E14",
+        "Control philosophy",
+        "Purge on fixed flow control instead of loop pressure",
+        "<strong>none</strong>"
+       ],
+       [
+        "E15",
+        "Framing",
+        "Whole package built for one tenth of the brief's capacity",
+        "G10"
+       ],
+       [
+        "E16",
+        "Infeasible operating point",
+        "Separator at +30 °C instead of −10 °C, re-solved at fixed conversion",
+        "<strong>none</strong>"
+       ]
+      ]
+     }
+    },
+    {
+     "fig": {
+      "n": 3,
+      "id": "fig3-detection-matrix",
+      "caption": "Which gate checks found each injected error. A filled cell means the check reported a finding; shaded rows are the errors no check found.",
+      "alt": "Grid of 16 injected errors (rows) against 15 gate checks (columns) with filled cells where a check reported a finding. Closure, unit, stoichiometry, identifier, design-condition, instrumentation and relief errors are each found by one or more checks; the recalled-datum error only by the property check; the framing error only by the basis check; the relief scenario, control philosophy and design choice rows have no filled cells.",
+      "source": ""
+     }
+    },
+    {
+     "p": "Five results stand out in Figure 3."
+    },
+    {
+     "p": "<strong>Closure errors are caught at small size.</strong> The arithmetic slip, the dropped component and the stoichiometry error were each found by several checks at once. A separate sweep (slip_sweep_V1.py in the model package) found the smallest detectable slip in the product ammonia flow: 0.12%, set by the 0.1% component-balance tolerance at the separator (G4). Smaller slips pass; the tolerance is a choice the engineer makes. The threshold applies only to an edit of one field, which leaves the product stream out of step with the separator feed. An error carried consistently through the balance is caught only against the brief, at 2%: a package re-solved with 1.5% more fresh gas passed all 15 checks."
+    },
+    {
+     "p": "<strong>Unit errors are caught indirectly.</strong> No check knows that a number is in psi. The pressure written in psi made the converter appear to raise pressure from 153 to 2,176 bar (G7) and exceed its design pressure (G12); the temperature written in kelvin broke the cooler's energy balance (G5) and the separator's design temperature (G12). Physical consequences, not unit labels, expose unit errors."
+    },
+    {
+     "p": "<strong>A shared wrong datum passes every balance.</strong> With the heat of formation of ammonia halved throughout, mass, element and energy balances all closed, because the package was consistent with its own wrong datum. Only G6, which compares the package's basis with the gate's reference values, found it, and only because those values were kept apart from the corrupted package; being the author's own, they could not have exposed an error in the original basis. A reviewer who recomputes an AI tool's balance with the tool's own property values would have missed it too. The benchmark of this journal found the same risk from the other direction: a property apparently recalled from memory was the one error that code could not catch [9]."
+    },
+    {
+     "p": "<strong>A consistent package can be the wrong plant.</strong> Built for one tenth of the capacity, the package passed fourteen checks and failed only G10, the comparison with the brief. Without a written brief that the gate can read, nothing would have found it. Here the brief came from the clean solve, so the test shows that G10 works when the brief is right, not where a right brief comes from."
+    },
+    {
+     "p": "<strong>Judgement errors pass, and so does one physical gap.</strong> The relief scenario changed to blocked outlet only, the purge moved to fixed flow control and the separator raised to +30 °C passed all 15 checks. The first is the kind of omission a relief study or HAZOP exists to catch [20, 26], although a checklist rule that every relief basis include fire or state why not would have flagged this instance. The second is structurally a complete control loop; a rule that every recycle loop have a pressure controller would have flagged it, but whether a philosophy suits the loop's inert build-up and pressure is a question of process dynamics. The third is not a judgement error in this model: the package is physically impossible, and it passed because neither the fixed-conversion model nor the gate has an equilibrium-approach check. That is a gap the gate did not cover, not evidence that no rule could. The first two are consistent with the placement of their tasks on the left of Figure 1; the third shows that a gate is only as complete as its physics."
+    },
+    {
+     "callout": "On this package, rules found every error that broke a conservation, consistency or completeness rule the gate contained. They missed two errors of engineering judgement and one physically impossible package that no rule covered. The checks carried much of the verifiable part of the package; they did not reduce the engineer's part."
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "An Assurance Framework",
+   "blocks": [
+    {
+     "p": "The capability map and the gate results combine into a working framework for AI-assisted design packages, in five steps:"
+    },
+    {
+     "list": [
+      "<strong>The engineer frames the work.</strong> The design basis, capacity, feeds, cases, margin policy and the standards to apply are written down before any AI tool drafts anything, in a form the gate can read. Section 6 showed why: only the brief caught the framing error.",
+      "<strong>The AI tool drafts in structured form.</strong> Topology as a graph, the balance as code, lists as tables, properties from a named source or property package, never from memory.",
+      "<strong>The gate runs on every revision.</strong> Checks of the G1–G15 kind are cheap enough to run every time the package changes. They need sources that the package did not produce: property values from a reference independent of the package's author, and the engineer's brief, supplied separately. In this study neither was independent, which is why the property basis itself went unchecked.",
+      "<strong>The engineer reviews by delegation level.</strong> D1 tasks by sample and by gate finding, D2 tasks item by item, and the D3 and D4 decisions as the engineer's own work, with the AI tool's suggestions treated as a prompt list. The residual list of Section 6, relief scenarios, control philosophy and any physics the gate does not cover, is what the review is for.",
+      "<strong>The record shows what was done.</strong> EGBC expects AI use that generates results or design decisions to be documented, including the make and version of the tool [13], and APEGA expects registrants to show due diligence in confirming AI output [14]. We add the gate version and its results and the engineer's sign-off on the residual decisions."
+     ],
+     "ordered": true
+    },
+    {
+     "p": "Two cautions apply. A gate's coverage is only as wide as its rules: the 15 checks here know nothing of corrosion, hydraulics, layout, minimum design temperature or chemical equilibrium, and a passing gate means that the checked properties hold, not that the package is right. And a gate can be gamed by the same fluency it is meant to check: an AI tool asked to make a package pass can edit the package until it does. The gate must therefore be owned and versioned by the engineer, not written or changed by the tool whose work it checks, a separation this journal has argued for in tool-grounded KPI analysis [10]."
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "Implications for the Series",
+   "blocks": [
+    {
+     "p": "The remaining papers of this series test the map region by region, each with Claude working as an agent and each scored by code against an independent reference."
+    },
+    {
+     "list": [
+      "<strong>PFD generation (task 1):</strong> from process narrative to structured flowsheet and drawing, scored on units found, stream connections and tag consistency, with a comparison to the expert-level topology reported for text-to-flowsheet pipelines [4].",
+      "<strong>Mass balances (task 4):</strong> larger coupled problems with recycle, purge and reaction. The calculation benchmark tested independent tasks and named errors carried through long chains of dependent calculations as a remaining risk [9]; coupled balances are the obvious next case.",
+      "<strong>Energy balances and property data (tasks 5 and 7):</strong> recalled properties against a property package, the weakness G6 is meant to catch when its reference is independent.",
+      "<strong>Reading existing P&IDs (task 15)</strong> and <strong>drafting P&IDs from PFDs (tasks 9 to 13):</strong> whether an AI tool is more useful as drafter or as checker, given the gate's ability to find missing safeguards but not wrong scenarios.",
+      "<strong>Cross-deliverable consistency (task 16):</strong> an agent reconciling PFD, H&MB, P&ID and datasheets, scored on planted errors as in this paper.",
+      "<strong>An end-to-end workflow</strong> that follows the five steps of Section 7 and measures where the engineer's time goes."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "9",
+   "title": "Conclusions",
+   "blocks": [
+    {
+     "p": "This paper set out where AI tools fit in the preparation of PFDs, P&IDs and mass and energy balances, and tested the premise behind that map."
+    },
+    {
+     "list": [
+      "Eighteen process design tasks were scored by how far a deterministic check can verify them and by the consequence of an undetected error. The tasks that fill a package with content, tagging, balances, duties and lists, are verifiable by rule; the tasks that decide what the package is, the route, the basis, the control philosophy, relief scenarios and HAZOP judgements, are not.",
+      "A 15-check assurance gate, with no language model, passed a clean ammonia-loop package and found 13 of 16 hand-injected errors; in a separate sweep it caught single-field slips in the product flow down to 0.12%.",
+      "A wrong property used consistently passed every balance and was found only by comparison with values kept outside the package; a package built for the wrong capacity was found only against the brief. Checks must therefore include sources that the package itself did not produce, and in this study neither the property reference nor the brief was fully independent of it.",
+      "Of the three errors the gate missed, a relief scenario and a control philosophy are judgement errors, though checklist rules could flag such omissions. The third, a warmer separator, gave a physically impossible package that only an equilibrium-approach rule, absent from the gate, could have caught. Judgement, and whatever physics the rules leave out, define the engineer's part of an AI-assisted design."
+     ],
+     "ordered": false
+    },
+    {
+     "p": "The study has clear limits. No language model was run: the errors were injected by hand, one at a time, chosen to represent known failure families, and say nothing about how often any model makes them. The errors and the checks were designed together, so 13 of 16 shows coverage of those failure modes, not a detection rate; no errors were combined, and only one clean package was tested, so the false-alarm rate of the tolerances is unknown. The process is one simplified loop: conversion is fixed, not equilibrium-limited, and the reference converter outlet itself lies close to equilibrium (within about 1 K by the Gillespie–Beattie correlation; the margin depends on the correlation used); the mean heat capacities put the converter outlet about 6 K high; the latent heat is taken near the normal boiling point; Raoult's law ignores high-pressure non-ideality in the separator vapour; the liquid is pure ammonia; and there is no heat integration. The gate's 15 rules and its tolerances are illustrative and far from exhaustive: it has no equilibrium-approach or minimum design temperature check, although the loop runs at −10 °C. Its reference property values equal the package's, so G6 detects departures from the author's basis, not errors in it, and it compares values, not the range over which they apply; the converter error measured in the fourth paper passed it [24]. The capability-map scores are the author's judgement and provisional. The later papers of the series test the map with work produced by Claude as an agent on several processes. The gate, the model and the error set can be downloaded from this paper's page. The reference package, the injected errors, the gate, the figures and the draft text were prepared by the author with the assistance of Claude Opus 5.5, a model of the family this series studies."
+    },
+    {
+     "p": "<strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and process engineering consulting services. The author has no affiliation with Anthropic or any other AI vendor."
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Vogel, G., Hirtreiter, E., Schulze Balhorn, L., &amp; Schweidtmann, A. M. (2023). SFILES 2.0: An extended text-based flowsheet representation. <em>Optimization and Engineering, 24</em>(4), 2911–2933.",
+   "url": "https://doi.org/10.1007/s11081-023-09798-9"
+  },
+  {
+   "text": "Hirtreiter, E., Schulze Balhorn, L., &amp; Schweidtmann, A. M. (2024). Toward automatic generation of control structures for process flow diagrams with large language models. <em>AIChE Journal, 70</em>(1), e18259.",
+   "url": "https://doi.org/10.1002/aic.18259"
+  },
+  {
+   "text": "Schulze Balhorn, L., Caballero, M., &amp; Schweidtmann, A. M. (2024). Toward autocorrection of chemical process flowsheets using large language models. In F. Manenti &amp; G. V. Reklaitis (Eds.), <em>Computer Aided Chemical Engineering, 53</em> (ESCAPE34/PSE24, pp. 3109–3114). Elsevier.",
+   "url": "https://doi.org/10.1016/B978-0-443-28824-1.50519-6"
+  },
+  {
+   "text": "Laub, J.-F., Bosetti, L., &amp; Bardow, A. (2026). Text-to-flowsheet: An LLM-assisted pipeline for expert-level digitization and automated simulation of chemical processes. <em>Digital Discovery</em>.",
+   "url": "https://doi.org/10.1039/d6dd00060f"
+  },
+  {
+   "text": "Bran, A. M., Cox, S., Schilter, O., Baldassari, C., White, A. D., &amp; Schwaller, P. (2024). Augmenting large language models with chemistry tools. <em>Nature Machine Intelligence, 6</em>, 525–535.",
+   "url": "https://doi.org/10.1038/s42256-024-00832-8"
+  },
+  {
+   "text": "Mirza, A., Alampara, N., Kunchapu, S., Ríos-García, M., Emoekabu, B., Krishnan, A., Gupta, T., Schilling-Wilhelmi, M., Okereke, M., Aneesh, A., Asgari, M., Eberhardt, J., Elahi, A. M., … Jablonka, K. M. (2025). A framework for evaluating the chemical knowledge and reasoning abilities of large language models against the expertise of chemists. <em>Nature Chemistry, 17</em>(7), 1027–1034.",
+   "url": "https://doi.org/10.1038/s41557-025-01815-x"
+  },
+  {
+   "text": "Gao, L., Madaan, A., Zhou, S., Alon, U., Liu, P., Yang, Y., Callan, J., &amp; Neubig, G. (2023). PAL: Program-aided language models. In <em>Proceedings of the 40th International Conference on Machine Learning</em> (PMLR 202, pp. 10764–10799).",
+   "url": "https://arxiv.org/abs/2211.10435"
+  },
+  {
+   "text": "Chen, W., Ma, X., Wang, X., &amp; Cohen, W. W. (2023). Program of thoughts prompting: Disentangling computation from reasoning for numerical reasoning tasks. <em>Transactions on Machine Learning Research</em>.",
+   "url": "https://arxiv.org/abs/2211.12588"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Can an AI agent do process engineering calculations? A benchmark of three models, with and without code. <em>Chmltech Online Journal, 106</em>(22).",
+   "url": "https://www.chmltech.com/post/can-an-ai-agent-do-process-engineering-calculations-a-benchmark-of-three-models-with-and-without-code.html"
+  },
+  {
+   "text": "Lee, Q. F. (2026). The LLM should not do the arithmetic: A tool-grounded architecture for OEE and KPI analysis. <em>Chmltech Online Journal, 106</em>(17).",
+   "url": "https://www.chmltech.com/post/the-llm-should-not-do-the-arithmetic-a-tool-grounded-architecture-for-oee-and-kpi-analysis.html"
+  },
+  {
+   "text": "Lee, Q. F. (2026). From plain English to optimal schedule: Verifying LLM-written scheduling models. <em>Chmltech Online Journal, 106</em>(18).",
+   "url": "https://www.chmltech.com/post/from-plain-english-to-optimal-schedule-verifying-llm-written-scheduling-models.html"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Can an AI agent set up and run a CFD case? Fifteen attempts at five problems in OpenFOAM. <em>Chmltech Online Journal, 106</em>(28).",
+   "url": "https://www.chmltech.com/post/can-an-ai-agent-set-up-and-run-a-cfd-case-fifteen-attempts-at-five-problems-in-openfoam.html"
+  },
+  {
+   "text": "Engineers and Geoscientists BC. (2024, November 22). <em>Practice advisory: Use of artificial intelligence (AI) in professional practice</em> (Version 1.0).",
+   "url": "https://www.peo.on.ca/sites/default/files/2025-11/EGBC_Use_of_Artificial_Intelligence_in_Professional_Work.pdf"
+  },
+  {
+   "text": "APEGA. (2025). <em>Guidance for registrants regarding the use of artificial intelligence tools</em> (Practice notice, first published July 2025; posted March 23, 2026). Association of Professional Engineers and Geoscientists of Alberta.",
+   "url": "https://www.apega.ca/news/2026/03/23/guidance-for-registrants-regarding-the-use-of-artificial-intelligence-tools"
+  },
+  {
+   "text": "National Institute of Standards and Technology. (2023). <em>Artificial intelligence risk management framework (AI RMF 1.0)</em> (NIST AI 100-1).",
+   "url": "https://doi.org/10.6028/NIST.AI.100-1"
+  },
+  {
+   "text": "International Organization for Standardization. (2014). <em>Diagrams for the chemical and petrochemical industry—Part 1: Specification of diagrams</em> (ISO 10628-1:2014). ISO.",
+   "url": ""
+  },
+  {
+   "text": "International Society of Automation. (2024). <em>Instrumentation and control symbols and identification</em> (ANSI/ISA-5.1-2024). ISA.",
+   "url": "https://www.isa.org/products/ansi-isa-5-1-2024-instrumentation-and-control-symb"
+  },
+  {
+   "text": "Theißen, M., &amp; Wiedau, M. (2021). <em>DEXPI P&amp;ID specification</em> (Version 1.3). DEXPI Initiative.",
+   "url": "https://dexpi.org/"
+  },
+  {
+   "text": "Theisen, M. F., Flores, K. N., Schulze Balhorn, L., &amp; Schweidtmann, A. M. (2023). Digitization of chemical process flow diagrams using deep convolutional neural networks. <em>Digital Chemical Engineering, 6</em>, 100072.",
+   "url": "https://doi.org/10.1016/j.dche.2022.100072"
+  },
+  {
+   "text": "American Petroleum Institute. (2020). <em>Pressure-relieving and depressuring systems</em> (API Standard 521, 7th ed.). API.",
+   "url": ""
+  },
+  {
+   "text": "Lee, Q. F. (2026). Levels of autonomy and human-in-the-loop design for AI agents: Matching oversight to risk and earning autonomy with evidence. <em>Chmltech Online Journal, 105</em>(7).",
+   "url": "https://www.chmltech.com/post/levels-of-autonomy-and-human-in-the-loop-design-for-ai-agents.html"
+  },
+  {
+   "text": "Appl, M. (1999). <em>Ammonia: Principles and industrial practice</em>. Wiley-VCH.",
+   "url": ""
+  },
+  {
+   "text": "Linstrom, P. J., &amp; Mallard, W. G. (Eds.). (2026). <em>NIST Chemistry WebBook, NIST Standard Reference Database Number 69</em>. National Institute of Standards and Technology.",
+   "url": "https://doi.org/10.18434/T4D303"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Energy balances and property data: Does Claude know its steam tables? <em>Chmltech Online Journal, 106</em>(38).",
+   "url": "https://www.chmltech.com/post/energy-balances-and-property-data-does-claude-know-its-steam-tables.html"
+  },
+  {
+   "text": "Gillespie, L. J., &amp; Beattie, J. A. (1930). The thermodynamic treatment of chemical equilibria in systems composed of real gases. I. An approximate equation for the mass action function applied to the existing data on the Haber equilibrium. <em>Physical Review, 36</em>(4), 743–753.",
+   "url": "https://doi.org/10.1103/PhysRev.36.743"
+  },
+  {
+   "text": "International Electrotechnical Commission. (2016). <em>Hazard and operability studies (HAZOP studies)—Application guide</em> (IEC 61882:2016). IEC.",
+   "url": ""
+  }
+ ],
+ "corrections": [],
+ "downloads": [
+  {
+   "file": "process_design_assurance_gate.py",
+   "label": "Assurance gate",
+   "note": "gate_V1.py: the 15 checks G1–G15 for a design package in JSON (Python 3, standard library)"
+  },
+  {
+   "file": "chmltech-process-design-assurance-gate.zip",
+   "label": "Model package",
+   "note": "Reference ammonia-loop package builder, gate, error injection, reference package and results, README"
+  }
+ ],
+ "downloads_box": {
+  "title": "Download the assurance gate and model",
+  "button": "Gate and model",
+  "note": "Free, no sign-up. Run the 15 checks on your own design package in JSON."
+ }
+}

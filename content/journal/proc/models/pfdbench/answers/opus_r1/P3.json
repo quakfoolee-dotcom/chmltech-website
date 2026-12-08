@@ -1,0 +1,188 @@
+{
+  "process": "P3",
+  "units": [
+    {
+      "tag": "C-101",
+      "type": "absorber",
+      "name": "Drying tower"
+    },
+    {
+      "tag": "K-101",
+      "type": "blower",
+      "name": "Main blower"
+    },
+    {
+      "tag": "H-101",
+      "type": "furnace",
+      "name": "Sulfur furnace"
+    },
+    {
+      "tag": "E-101",
+      "type": "boiler",
+      "name": "Waste heat boiler"
+    },
+    {
+      "tag": "R-101",
+      "type": "reactor",
+      "name": "Converter - first stage"
+    },
+    {
+      "tag": "E-102",
+      "type": "cooler",
+      "name": "Gas cooler"
+    },
+    {
+      "tag": "C-102",
+      "type": "absorber",
+      "name": "Intermediate absorption tower"
+    },
+    {
+      "tag": "R-102",
+      "type": "reactor",
+      "name": "Converter - second stage"
+    },
+    {
+      "tag": "C-103",
+      "type": "absorber",
+      "name": "Final absorption tower"
+    },
+    {
+      "tag": "T-101",
+      "type": "tank",
+      "name": "Acid circulation tank"
+    }
+  ],
+  "streams": [
+    {
+      "id": "S1",
+      "from": "BL",
+      "to": "C-101",
+      "description": "Atmospheric air"
+    },
+    {
+      "id": "S2",
+      "from": "C-101",
+      "to": "K-101",
+      "description": "Dried air"
+    },
+    {
+      "id": "S3",
+      "from": "K-101",
+      "to": "H-101",
+      "description": "Combustion air to furnace"
+    },
+    {
+      "id": "S4",
+      "from": "BL",
+      "to": "H-101",
+      "description": "Molten sulfur"
+    },
+    {
+      "id": "S5",
+      "from": "H-101",
+      "to": "E-101",
+      "description": "Hot SO2 gas"
+    },
+    {
+      "id": "S6",
+      "from": "BL",
+      "to": "E-101",
+      "description": "Boiler feed water"
+    },
+    {
+      "id": "S7",
+      "from": "E-101",
+      "to": "BL",
+      "description": "Exported steam"
+    },
+    {
+      "id": "S8",
+      "from": "E-101",
+      "to": "R-101",
+      "description": "Cooled SO2 gas"
+    },
+    {
+      "id": "S9",
+      "from": "R-101",
+      "to": "E-102",
+      "description": "SO3-bearing gas"
+    },
+    {
+      "id": "S10",
+      "from": "E-102",
+      "to": "C-102",
+      "description": "Cooled gas to intermediate absorption"
+    },
+    {
+      "id": "S11",
+      "from": "C-102",
+      "to": "R-102",
+      "description": "Gas to second converter stage"
+    },
+    {
+      "id": "S12",
+      "from": "R-102",
+      "to": "C-103",
+      "description": "Converted gas to final absorption"
+    },
+    {
+      "id": "S13",
+      "from": "C-103",
+      "to": "BL",
+      "description": "Tail gas to stack"
+    },
+    {
+      "id": "S14",
+      "from": "T-101",
+      "to": "C-101",
+      "description": "Circulating acid to drying tower"
+    },
+    {
+      "id": "S15",
+      "from": "C-101",
+      "to": "T-101",
+      "description": "Acid return from drying tower"
+    },
+    {
+      "id": "S16",
+      "from": "T-101",
+      "to": "C-102",
+      "description": "Circulating acid to intermediate absorption tower"
+    },
+    {
+      "id": "S17",
+      "from": "C-102",
+      "to": "T-101",
+      "description": "Acid return from intermediate absorption tower"
+    },
+    {
+      "id": "S18",
+      "from": "T-101",
+      "to": "C-103",
+      "description": "Circulating acid to final absorption tower"
+    },
+    {
+      "id": "S19",
+      "from": "C-103",
+      "to": "T-101",
+      "description": "Acid return from final absorption tower"
+    },
+    {
+      "id": "S20",
+      "from": "BL",
+      "to": "T-101",
+      "description": "Dilution water"
+    },
+    {
+      "id": "S21",
+      "from": "T-101",
+      "to": "BL",
+      "description": "Product acid to storage"
+    }
+  ],
+  "open_questions": [
+    "The two converter stages are shown as two separate reactor units; in practice they may be beds within one converter vessel.",
+    "No reheating of the gas between the intermediate absorption tower and the second converter stage, and no cooling between the second stage and the final tower, is described, so none is shown.",
+    "No acid circulation pumps or acid coolers are named, so none are shown."
+  ]
+}

@@ -45,6 +45,10 @@ TOPIC = {
     "setting-cost-contingency-by-monte-carlo-p50-p80-and-the-risks-behind-them-for-a-100-million-process-plant": ["process-engineering", "operational-efficiency"],
     "sizing-the-feed-preheater-under-fouling-uncertainty-area-margin-cleaning-and-condensate-stall": ["process-engineering"],
     "can-an-ai-agent-do-process-engineering-calculations-a-benchmark-of-three-models-with-and-without-code": ["artificial-intelligence", "process-engineering"],
+    "where-ai-fits-in-process-design-a-capability-map-and-assurance-gate-for-pfds-pids-and-mass-and-energy-balances": ["artificial-intelligence", "process-engineering"],
+    "from-process-description-to-pfd-can-claude-turn-a-narrative-into-a-correct-flowsheet": ["artificial-intelligence", "process-engineering"],
+    "recycle-purge-and-reaction-can-claude-solve-coupled-mass-balances-without-code": ["artificial-intelligence", "process-engineering"],
+    "energy-balances-and-property-data-does-claude-know-its-steam-tables": ["artificial-intelligence", "process-engineering"],
     "hybrid-digital-twins-for-heat-exchanger-fouling-physics-machine-learning-and-the-combination-tested-on-a-steam-preheater": ["process-engineering", "artificial-intelligence"],
     # Volume 106, Issues 16-18: industrial LLMs for smart factory assessment and optimization (drafts, Nov 27 2026)
     "can-an-llm-assess-a-factory-validating-ai-scored-smart-factory-maturity-against-human-assessors": ["artificial-intelligence", "digital-technology"],
@@ -123,19 +127,39 @@ def apply_to_posts(POSTS):
 
 
 
+DRAWING_EXT = (".png", ".svg", ".drawio", ".dwg", ".dxf")
+
+
+def box_words(d):
+    """Download-box wording: a paper may set DOWNLOADS_BOX = dict(title=, note=, button=); otherwise it follows the files.
+    Papers whose downloads are code only, or a model and template, keep the wording used before V5.43."""
+    files = [f["file"] for f in d.get("downloads", [])]
+    if any(f.endswith(DRAWING_EXT) for f in files):
+        w = dict(title="Download the code and drawings", button="Code and drawings",
+                 note="Free, no sign-up. Open the drawings in draw.io and run the scripts on your own files.")
+    elif all(f.endswith((".py", ".zip")) for f in files):
+        w = dict(title="Download the Python code", button="Python code",
+                 note="Free, no sign-up. Run it on your own data before changing anything in the plant.")
+    else:
+        w = dict(title="Download the model and template", button="Python code",
+                 note="Free, no sign-up. Run it on your own data before changing anything in the plant.")
+    w.update({k: v for k, v in (d.get("downloads_box") or {}).items() if v})
+    return w
+
+
 def code_box(d):
     esc = html.escape
-    """Model code offered for download (V5.42): files in assets/journal/code/, listed in the paper's "downloads"."""
+    """Files offered for download (V5.42; per-paper wording V5.43): files in assets/journal/code/, listed in the paper's "downloads"."""
     if not d.get("downloads"): return ""
+    w = box_words(d)
     items = "".join(f'<li><a href="../assets/journal/code/{esc(f["file"])}" download><strong>{esc(f["label"])}</strong> '
                     f'<code>{esc(f["file"])}</code></a><span>{esc(f["note"])}</span></li>' for f in d["downloads"])
-    return (f'<aside class="j-code-box" id="code"><div><strong>{"Download the Python code" if all(f["file"].endswith((".py", ".zip")) for f in d["downloads"]) else "Download the model and template"}</strong><span>Free, no sign-up. '
-            f'Run it on your own data before changing anything in the plant.</span></div><ul>{items}</ul></aside>')
+    return (f'<aside class="j-code-box" id="code"><div><strong>{esc(w["title"])}</strong> <span>{esc(w["note"])}</span></div><ul>{items}</ul></aside>')
 
 
 def code_links(d):
     if not d.get("downloads"): return ""
-    return '<a class="btn btn-ghost" href="#code" style="margin-top:10px;justify-content:center;text-align:center">Python code</a>'
+    return f'<a class="btn btn-ghost" href="#code" style="margin-top:10px;justify-content:center;text-align:center">{html.escape(box_words(d)["button"])}</a>'
 
 
 def pdf_name(d):
@@ -224,7 +248,7 @@ def build(ns):
     jposts = [p for p in POSTS if p["slug"] in J]
     for slug, d in J.items():
         A = d["author"]; is_rev = d["revised"][:10] != d["published"][:10]
-        cite_txt = (f'{A["name"].split()[-1]}, {". ".join(x[0] for x in A["name"].split()[:-1])}. ({d["published"][:4]}). {d["title"]}. '
+        cite_txt = (f'{A["name"].split()[-1]}, {". ".join(x[0] for x in A["name"].split()[:-1])}. ({d["published"][:4]}). {d["title"]}{"" if d["title"].rstrip()[-1:] in "?!." else "."} '
                     f'<em>{JOURNAL}</em>, <em>{d["volume"]}</em>({d["issue"]}).{" Revised " + _date(d["revised"]) + "." if d["revised"][:10] != d["published"][:10] else ""} {SITE_URL}/post/{slug}')
         toc = "".join(f'<li><a href="#{_sid(s["num"], s["title"])}">{s["num"]}. {esc(re.sub("<[^>]+>", "", s["title"]))}</a></li>' for s in d["sections"])
         toc = '<li><a href="#abstract">Abstract</a></li>' + toc + '<li><a href="#references">References</a></li>'
@@ -255,7 +279,7 @@ def build(ns):
   <article class="prose j-paper">
     <section class="j-abstract" id="abstract"><h2>Abstract</h2><p>{d["abstract"]}</p>
       <p class="j-keywords"><strong>Keywords:</strong> {"; ".join(esc(k) for k in d["keywords"])}</p></section>
-    <aside class="j-dl-box"><div><strong>Download this paper as a PDF</strong><span>Free. Formatted for printing, with all figures and references.</span></div>
+    <aside class="j-dl-box"><div><strong>Download this paper as a PDF</strong> <span>Free. Formatted for printing, with all figures and references.</span></div>
       <button type="button" class="btn" data-jdl>Download PDF</button></aside>
     {code_box(d)}
     {secs}

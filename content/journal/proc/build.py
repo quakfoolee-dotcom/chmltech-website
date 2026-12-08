@@ -16,6 +16,14 @@ Reuses the operations builder (content/journal/ops/build.py: TEX equations, CODE
       figures from figure-scripts/meshcost_figs.py)
   i34 Cavitation in a globe valve: CFD against the recovery-factor method (PUBLISHED = "2026-12-07"; LIVE figure vlv34;
       model in models/valve/, figures from figure-scripts/valve_figs.py)
+  i35 Where AI fits in process design: capability map and assurance gate (PUBLISHED = "2026-12-07"; Draft V2, Dec 8 2026;
+      model and gate in models/assurance/, figures from figure-scripts/assurance_figs.py)
+  i38 Energy balances and property data (PUBLISHED = "2026-12-08"; Draft V2, Dec 8 2026; package in models/enbench/,
+      figures from figure-scripts/enbench_figs.py)
+  i37 Coupled mass balances with and without code (PUBLISHED = "2026-12-08"; Draft V2, Dec 8 2026; package in models/mebbench/,
+      figures from figure-scripts/mebbench_figs.py)
+  i36 From process description to PFD (PUBLISHED = "2026-12-07"; Draft V5, Dec 8 2026; package in models/pfdbench/,
+      figures from figure-scripts/pfdbench_figs.py)
 Models and downloadable code in content/journal/proc/models/<name>/.
 """
 import importlib.util, json, os, sys
@@ -25,7 +33,7 @@ import jmark, build
 spec = importlib.util.spec_from_file_location("opsbuild", os.path.join(HERE, "..", "ops", "build.py"))
 ops = importlib.util.module_from_spec(spec); spec.loader.exec_module(ops)
 
-PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25", "paper_v106_i26", "paper_v106_i27", "paper_v106_i28", "paper_v106_i31", "paper_v106_i34"]
+PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25", "paper_v106_i26", "paper_v106_i27", "paper_v106_i28", "paper_v106_i31", "paper_v106_i34", "paper_v106_i35", "paper_v106_i36", "paper_v106_i37", "paper_v106_i38"]
 DATE = "2026-11-27"
 AUTHOR = dict(build.AUTHOR, division="Division of Clean Energy Technology Innovation")
 ASSETS = os.path.join(HERE, "..", "..", "..", "assets", "journal", "code")
@@ -45,9 +53,10 @@ def main(names):
         pub = getattr(mod, "PUBLISHED", DATE)   # i24: per-paper date; i19-i23 keep DATE
         d = dict(slug=mod.SLUG, **mod.META, published=pub, revised=getattr(mod, "REVISED", pub),
                  author=dict(AUTHOR, division=getattr(mod, "DIVISION", AUTHOR["division"])), abstract=mod.ABSTRACT,
-                 sections=sections, references=refs, corrections=getattr(mod, "CORRECTIONS", []), downloads=getattr(mod, "DOWNLOADS", []))
+                 sections=sections, references=refs, corrections=getattr(mod, "CORRECTIONS", []), downloads=getattr(mod, "DOWNLOADS", []),
+                 downloads_box=getattr(mod, "DOWNLOADS_BOX", {}))   # optional title / note / button wording for the download box
         d = {k: d[k] for k in ["slug", "volume", "issue", "published", "revised", "title", "short_title", "meta", "author",
-                               "abstract", "keywords", "sections", "references", "corrections", "downloads"]}
+                               "abstract", "keywords", "sections", "references", "corrections", "downloads", "downloads_box"]}
         for f in d["downloads"]:
             if not os.path.exists(os.path.join(ASSETS, f["file"])): raise SystemExit(f"missing download {f['file']}")
         json.dump(d, open(os.path.join(HERE, "..", mod.SLUG + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

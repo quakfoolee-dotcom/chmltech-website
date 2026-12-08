@@ -1,0 +1,29 @@
+{
+  "process": "P8",
+  "units": [
+    {"tag": "T-101", "type": "tank", "name": "Feed tank"},
+    {"tag": "P-102", "type": "pump", "name": "Feed pump"},
+    {"tag": "E-103", "type": "evaporator", "name": "Evaporator"},
+    {"tag": "E-104", "type": "condenser", "name": "Surface condenser"},
+    {"tag": "CR-105", "type": "crystallizer", "name": "Cooling crystallizer"},
+    {"tag": "D-106", "type": "dryer", "name": "Rotary dryer"},
+    {"tag": "T-107", "type": "bin", "name": "Product bin"}
+  ],
+  "streams": [
+    {"id": "S1", "from": "BL", "to": "T-101", "description": "Sodium sulfate solution"},
+    {"id": "S2", "from": "T-101", "to": "P-102", "description": "Feed"},
+    {"id": "S3", "from": "P-102", "to": "E-103", "description": "Feed to evaporator"},
+    {"id": "S4", "from": "E-103", "to": "E-104", "description": "Water vapour"},
+    {"id": "S5", "from": "E-104", "to": "BL", "description": "Condensate"},
+    {"id": "S6", "from": "E-103", "to": "CR-105", "description": "Concentrated liquor"},
+    {"id": "S7", "from": "CR-105", "to": "D-106", "description": "Sodium sulfate crystals"},
+    {"id": "S8", "from": "BL", "to": "D-106", "description": "Hot air"},
+    {"id": "S9", "from": "D-106", "to": "BL", "description": "Moist air exhausted to atmosphere"},
+    {"id": "S10", "from": "D-106", "to": "T-107", "description": "Dried crystals"},
+    {"id": "S11", "from": "T-107", "to": "BL", "description": "Product loaded out"}
+  ],
+  "open_questions": [
+    "The description does not say how the crystals are separated from the crystallizer mother liquor. S7 assumes crystals pass straight from CR-105 to D-106. No separation unit (centrifuge or filter) is drawn, and no mother liquor outlet is drawn from CR-105.",
+    "The cooling medium for the crystallizer is a utility and is not drawn, per rule 2."
+  ]
+}

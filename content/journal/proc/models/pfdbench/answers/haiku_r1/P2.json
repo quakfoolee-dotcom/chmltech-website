@@ -1,0 +1,38 @@
+{
+  "process": "P2",
+  "units": [
+    {"tag": "T-101", "type": "tank", "name": "Mash tank"},
+    {"tag": "E-102", "type": "heater", "name": "Steam heater (mash sterilization)"},
+    {"tag": "E-103", "type": "cooler", "name": "Mash cooler"},
+    {"tag": "R-104", "type": "reactor", "name": "Fermenter"},
+    {"tag": "T-105", "type": "tank", "name": "Yeast tank"},
+    {"tag": "C-106", "type": "absorber", "name": "CO2 scrubber"},
+    {"tag": "C-107", "type": "column", "name": "Beer column"},
+    {"tag": "C-108", "type": "column", "name": "Rectifying column"},
+    {"tag": "T-109", "type": "tank", "name": "Ethanol product tank"}
+  ],
+  "streams": [
+    {"id": "S1", "from": "BL", "to": "T-101", "description": "Molasses"},
+    {"id": "S2", "from": "BL", "to": "T-101", "description": "Process water"},
+    {"id": "S3", "from": "T-101", "to": "E-102", "description": "Diluted mash"},
+    {"id": "S4", "from": "E-102", "to": "E-103", "description": "Sterilized mash"},
+    {"id": "S5", "from": "E-103", "to": "R-104", "description": "Cooled mash at fermentation temperature"},
+    {"id": "S6", "from": "BL", "to": "T-105", "description": "Yeast"},
+    {"id": "S7", "from": "T-105", "to": "R-104", "description": "Propagated yeast"},
+    {"id": "S8", "from": "R-104", "to": "C-106", "description": "CO2 from fermenter"},
+    {"id": "S9", "from": "BL", "to": "C-106", "description": "Fresh scrubbing water"},
+    {"id": "S10", "from": "C-106", "to": "BL", "description": "Scrubbed gas vented to atmosphere"},
+    {"id": "S11", "from": "C-106", "to": "R-104", "description": "Scrubber liquid with recovered ethanol"},
+    {"id": "S12", "from": "R-104", "to": "C-107", "description": "Fermented beer"},
+    {"id": "S13", "from": "C-107", "to": "BL", "description": "Stillage (beer column bottoms)"},
+    {"id": "S14", "from": "C-107", "to": "C-108", "description": "Beer column overhead vapour"},
+    {"id": "S15", "from": "C-108", "to": "T-109", "description": "95% ethanol top product"},
+    {"id": "S16", "from": "T-109", "to": "BL", "description": "Ethanol shipped"},
+    {"id": "S17", "from": "C-108", "to": "BL", "description": "Fusel oil side draw"},
+    {"id": "S18", "from": "C-108", "to": "BL", "description": "Water bottoms"}
+  ],
+  "open_questions": [
+    "The description does not say which column the fusel oil side draw and water bottoms leave from. Assumed both leave the rectifying column (C-108), since the sentence is about that column.",
+    "Steam for the steam heater and cooling for the mash cooler are utilities and are not drawn, per rule 2."
+  ]
+}
