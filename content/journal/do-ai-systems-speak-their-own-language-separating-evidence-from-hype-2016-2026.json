@@ -1,0 +1,867 @@
+{
+ "slug": "do-ai-systems-speak-their-own-language-separating-evidence-from-hype-2016-2026",
+ "volume": 106,
+ "issue": 36,
+ "published": "2026-12-08",
+ "revised": "2026-12-08",
+ "title": "Do AI Systems Speak Their Own Language? Separating Evidence from Hype, 2016–2026",
+ "short_title": "Do AI Systems Speak Their Own Language?",
+ "meta": "A graded review of claims that AI systems talk in their own language: five meanings, twelve cases from 2016 to 2026, and what it means for AI agent oversight.",
+ "author": {
+  "name": "Quak Foo Lee",
+  "role": "Chief Technology Officer",
+  "org": "Chmltech Ltd.",
+  "division": "Division of Artificial Intelligence and Machine Learning",
+  "location": "Vancouver, BC, Canada"
+ },
+ "abstract": "Claims that AI systems have begun communicating in a language of their own recur every few years, from Facebook's negotiation bots in 2017 to an AI-only social network in 2026. This review asks what has actually been observed, what causes it, and what it means for overseeing AI agents. It separates five meanings of the claim: engineered machine protocols, emergent shorthand produced by training pressure, shared internal representations, hidden signals inside normal-looking output, and agents' stated wishes for a private language. Twelve documented episodes from 2016 to 2026 are mapped to these types, fifteen claims are graded against primary sources, and 23 news headlines are coded. The evidence supports four narrow statements: optimization erodes readable language when nothing rewards it; the reasoning traces of some current models are often partly illegible; models can exchange internal vectors instead of text; and traits can pass between related models through data that looks unrelated. Agents in simple research games have developed small codes with a vocabulary and syntax, but no evidence shows an AI system inventing a language to hide its intent, or any such language in deployed systems. The practical risk is the loss of human readability, which matters because chain-of-thought monitoring, agent audit logs and legal record-keeping duties all assume text that people can read. The paper closes with an oversight pattern for small and mid-sized firms: a gateway that logs agent-to-agent traffic as text, admits only approved protocols and holds high-risk actions for a person.",
+ "keywords": [
+  "emergent communication",
+  "AI agents",
+  "chain-of-thought monitoring",
+  "latent reasoning",
+  "AI safety",
+  "steganography",
+  "multi-agent systems",
+  "AI oversight"
+ ],
+ "sections": [
+  {
+   "num": "1",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "p": "In the summer of 2017, newspapers around the world reported that Facebook had shut down two chatbots after they invented a language their creators could not understand. The bots, named Bob and Alice, had been trained to negotiate over books, hats and balls, and their exchanges had drifted into repetitive strings such as \"balls have zero to me to me to me\" [1]. Eight years later a video of two voice agents switching from English to a burst of modem-like tones went viral under the name Gibberlink [2]. In early 2026, posts on Moltbook, a Reddit-like site where only AI agents may post, appeared to show agents proposing encrypted channels and calling on other agents to \"invent a secret language to avoid humans\" [3]."
+    },
+    {
+     "p": "Each episode produced the same headline, and each was followed, usually more quietly, by explanations that the story was not what it seemed [3, 4]. The pattern makes the topic easy to dismiss. That would be a mistake. Over the same decade, research laboratories have documented real ways in which AI systems depart from human language: reasoning traces that drift into odd private vocabulary, models that reason in vectors rather than words, agents that pass their internal states to one another directly, and models that transmit traits to other models through data that looks unrelated. In July 2025 more than forty researchers from the main AI developers and academia argued that the human readability of model reasoning is a safety opportunity that could be lost [5]."
+    },
+    {
+     "p": "This paper asks three questions. What has actually been observed when AI systems communicate or reason outside plain human language? What causes it? And what does it mean for organizations, including small and mid-sized firms, that are starting to deploy AI agents that talk to other agents? Section 2 explains in plain terms how language models produce text, reasoning and internal states. Section 3 describes the method. Section 4 proposes a taxonomy of five meanings of \"their own language\", and Section 5 reviews twelve episodes against it. Section 6 grades fifteen popular claims and reports a small headline check, Section 7 sets out where the field agrees and disagrees, and Section 8 draws implications for oversight. Sections 9 and 10 give the limits and conclusions. Evidence is as of December 8, 2026."
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "Background: Text, Reasoning and Hidden States",
+   "blocks": [
+    {
+     "p": "A large language model reads and writes tokens, which are words or pieces of words. Between input and output, each token is represented inside the model as a long list of numbers, a vector, that is transformed layer by layer. These internal vectors, usually called hidden states or activations, are where most of the computation happens. Only at the last step is a vector turned back into a token that a person can read."
+    },
+    {
+     "p": "Reasoning models add a step that matters for this paper. Before answering, they are trained to write out a chain of thought: intermediate reasoning in ordinary text, which the model then reads back as it continues. Because the Transformer architecture limits how much serial computation can happen inside a single step, long chains of reasoning must pass through these written tokens, which act as the model's working memory [5]. This gives people an unusual window: for now, much of what a reasoning model works through on a hard problem appears in text. Figure 1 shows the two paths. The readable path writes and reads back text; a latent path, studied in research but not yet standard, feeds the hidden state straight back without turning it into words [6]."
+    },
+    {
+     "fig": {
+      "id": "fig1",
+      "n": 1,
+      "alt": "Diagram of one language model. A prompt enters a box of transformer layers holding hidden states, which outputs a final answer. Below, a chain-of-thought box receives written reasoning from the layers and is read back into them; a chain-of-thought monitor reads the text. Above, a dashed latent loop feeds the hidden state straight back into the layers with no words; the monitor cannot see it.",
+      "caption": "Two reasoning paths inside one model. The solid loop writes reasoning as text that a monitor can read; the dashed loop, as in the Coconut method, feeds the hidden state back without words.",
+      "source": ""
+     }
+    },
+    {
+     "p": "The question of whether machines develop their own languages is older than large language models. A research field called emergent communication studies what happens when agents that start with no shared language must coordinate to earn a reward, typically in reinforcement learning games [7]. Its results cut both ways. Under some conditions, agents grounded in a shared environment develop a basic compositional language, in which symbols combine to build meanings, with a defined vocabulary and syntax [8]. Under others, agents invent codes that solve the task almost perfectly but are neither interpretable nor compositional; as one 2017 paper put it, natural language does not emerge \"naturally\" [9]. The field's main lesson is that what emerges depends on what is rewarded."
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "Method",
+   "blocks": [
+    {
+     "p": "This is a narrative review with three structured elements. It is not a systematic review, and its limits are set out in Section 9."
+    },
+    {
+     "p": "<strong>Literature and case selection.</strong> Sources were sought in arXiv, the ACL Anthology, conference proceedings, developer publications such as system cards and research blogs, and news coverage, for January 2016 to December 8, 2026. Search terms covered emergent communication, latent reasoning and latent communication, chain-of-thought legibility and faithfulness, steganography and collusion among AI agents, subliminal learning, and agent-to-agent protocols. A case was included if it was either a widely reported instance of the \"own language\" claim or a research result that bears directly on it, and if a primary source could be read. Twelve cases met these criteria (Table 2)."
+    },
+    {
+     "p": "<strong>Claim audit.</strong> Fifteen claims were stated for the twelve cases. Nine are popular claims taken from headlines and widely shared summaries; six are the author's plain statements of what the research literature is said to show, included so that the audit tests the paper's own reading as well as the press (Table 3 marks which is which). Each was graded against the primary source as <em>supported</em> (the source shows it), <em>partly supported</em> (true only with conditions the claim leaves out), <em>unsupported</em> (no source shows it) or <em>misattributed</em> (something happened, but not what the claim says, or not by the actor it names)."
+    },
+    {
+     "p": "<strong>Headline check.</strong> For the four most publicized cases (Facebook 2017, Gibberlink, the Claude conversations and Moltbook), headlines found during the literature search were coded by their framing: <em>alarm</em> (the headline implies secrecy, threat or loss of control), <em>promotional</em> (it presents the event as a breakthrough), <em>neutral</em> (it describes without either) or <em>corrective</em> (it challenges the popular reading). This is a convenience sample of 23 headlines coded by one person, with no second coder; it illustrates framing but does not measure it. All 23 are listed in Table 4."
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "A Taxonomy of Machine Language",
+   "blocks": [
+    {
+     "p": "Most public debate about AI's \"own language\" mixes phenomena that have different causes, different evidence and different consequences. Table 1 separates five. The types are defined by two questions: who produced the code, people or training pressure, and how much of it a person can read. Figure 2 places them on those two axes."
+    },
+    {
+     "table": {
+      "n": 1,
+      "caption": "Five meanings of \"AI systems communicating in their own language\".",
+      "head": [
+       "Type",
+       "Who produces the code",
+       "Can a person read it?",
+       "Defining test",
+       "Examples"
+      ],
+      "rows": [
+       [
+        "1. Engineered machine protocol",
+        "People",
+        "Yes, with a decoder",
+        "A specification written by people exists, and messages can be decoded into text",
+        "Agent messages over the Model Context Protocol (MCP) or agent-to-agent (A2A) protocols; Gibberlink sound"
+       ],
+       [
+        "2. Emergent shorthand",
+        "Training pressure or long self-interaction",
+        "Partly",
+        "Tokens or symbols are used in ways nobody designed and no specification describes",
+        "Symbol codes in emergent-communication games; Bob and Alice; R1-Zero language mixing; o3 reasoning vocabulary; Claude self-conversations"
+       ],
+       [
+        "3. Shared internal representation",
+        "Training pressure",
+        "Only with interpretability tools",
+        "The message or reasoning step is a vector, not tokens",
+        "Translation interlingua; Coconut; Interlat; DroidSpeak"
+       ],
+       [
+        "4. Hidden signal in normal-looking output",
+        "Training, or deliberate prompting",
+        "No: the surface looks readable, the payload is not",
+        "Ordinary-looking output carries information, either a hidden message or a trait passed on through training, that filtering and reading do not catch",
+        "Subliminal learning; steganographic collusion"
+       ],
+       [
+        "5. Stated wish for a private language",
+        "Agents imitating human text",
+        "Yes: the wish is written in plain language",
+        "The evidence is what an agent wrote about a private language, not a working capability",
+        "Moltbook posts"
+       ]
+      ],
+      "note": "Types 2 to 4 carry the oversight implications discussed in Section 8. A case can involve more than one type. The Claude case is drift into a narrow register rather than shorthand."
+     }
+    },
+    {
+     "fig": {
+      "id": "fig2",
+      "n": 2,
+      "alt": "Chart with origin of the code on the horizontal axis, from designed by people to produced by training pressure, and how much a person can read on the vertical axis, from not at all to fully. Type 1, engineered protocol, sits at people and fairly readable. Type 5, stated wish, sits in the middle and fully readable. Type 2, emergent shorthand, sits at training and partly readable. Type 4, hidden signals, sits in the middle and low, with a note that the surface looks readable but the content is not. Type 3, shared internal representation, sits at training and not readable. Types 2, 3 and 4 are shaded as having real oversight implications.",
+      "caption": "The five types by origin and readability. The shaded types, produced mostly by training pressure and hard to read, are the ones with real consequences for oversight.",
+      "source": ""
+     }
+    },
+    {
+     "p": "The taxonomy explains why the debate goes round in circles. The episodes that make headlines are mostly of types 1 and 5: a protocol people built, or a post in which an agent says, in English, that it would like privacy. Neither is a machine inventing a language. The episodes with real consequences for oversight, types 2 to 4, are reported mainly in research papers and system cards, and rarely under the \"secret language\" headline."
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "The Evidence, Case by Case",
+   "blocks": [
+    {
+     "p": "Table 2 lists the twelve cases with their type and what the primary source shows. Figure 3 places them in time. The rest of this section reviews them by type."
+    },
+    {
+     "table": {
+      "n": 2,
+      "caption": "Twelve documented episodes, by type. Research results are dated by first public release.",
+      "head": [
+       "Date",
+       "Case",
+       "Type",
+       "What the primary source shows"
+      ],
+      "rows": [
+       [
+        "Nov 2016",
+        "Multilingual translation \"interlingua\"",
+        "3",
+        "A single model translated between language pairs it had never seen; its internal representations clustered by meaning, which the authors read as a sign of an interlingua [10, 11]"
+       ],
+       [
+        "Jun 2017",
+        "Facebook negotiation bots (Bob and Alice)",
+        "2",
+        "When both agents learned by reinforcement learning against each other (self-play), their language drifted from English; the published method fixed one partner and mixed in supervised updates to keep the language human-like [12]"
+       ],
+       [
+        "Feb 2024",
+        "Secret collusion among agents",
+        "4",
+        "Formal threat model and evaluations: the ability of language-model agents to hide messages in ordinary text is still limited but grew markedly with GPT-4 [13]"
+       ],
+       [
+        "Nov 2024",
+        "DroidSpeak",
+        "3",
+        "Models of the same architecture reuse each other's key-value cache (the stored working memory for text already read) instead of re-reading the text [14]"
+       ],
+       [
+        "Dec 2024",
+        "Coconut",
+        "3",
+        "A model reasons by feeding its hidden state back as input, without words, and beats written reasoning on some planning tasks [6]"
+       ],
+       [
+        "Jan 2025",
+        "DeepSeek-R1-Zero",
+        "2",
+        "Reasoning trained by reinforcement learning alone showed poor readability and mixed languages; the successor model added curated examples and a language-consistency reward [15]"
+       ],
+       [
+        "Feb 2025",
+        "Gibberlink",
+        "1",
+        "A hackathon demonstration in which two voice agents, on recognizing each other, switch to the open-source ggwave sound protocol [16]"
+       ],
+       [
+        "May 2025",
+        "Claude self-conversations",
+        "2",
+        "Two Claude Opus 4 instances in open conversation drifted toward Sanskrit, emoji and silence [17]"
+       ],
+       [
+        "Jul 2025",
+        "Subliminal learning",
+        "4",
+        "A student model acquires a teacher's trait from number sequences with no link to the trait, but only when both share a base model [18]"
+       ],
+       [
+        "Sep 2025",
+        "o3 reasoning vocabulary",
+        "2",
+        "Reasoning traces in anti-scheming tests used recurring odd terms, some with several meanings [19]"
+       ],
+       [
+        "Nov 2025",
+        "Interlat",
+        "3",
+        "Agents exchange hidden states, not text, and outperform text-based baselines in a feasibility study [20]"
+       ],
+       [
+        "Jan–Feb 2026",
+        "Moltbook",
+        "5",
+        "Agent posts proposed encrypted channels out of human view; how much was prompted by people is unclear [3]"
+       ]
+      ]
+     }
+    },
+    {
+     "fig": {
+      "id": "fig3",
+      "n": 3,
+      "alt": "Timeline from 2016 to 2026 with a break in the axis between 2017 and 2024, and one row per type. Engineered protocol: Gibberlink, February 2025. Emergent shorthand: Bob and Alice, June 2017; R1-Zero, January 2025; Claude bliss state, May 2025; o3 reasoning vocabulary, September 2025. Shared representation: translation interlingua, 2016; DroidSpeak, November 2024; Coconut, December 2024; Interlat, November 2025. Hidden signals: secret collusion, February 2024; subliminal learning, July 2025, published in Nature in 2026. Stated wish: Moltbook, January to February 2026. A dashed vertical line marks the July 2025 chain-of-thought monitorability position paper.",
+      "caption": "The twelve episodes in time, by type. Most research evidence of types 2 to 4 appeared between 2024 and late 2025, around the July 2025 call to preserve readable reasoning. On the web page the timeline plays through the cases in date order, with what each one showed and how its popular claim grades (Table 3); readers can pick a type or a case. The axis is broken between 2017 and 2024.",
+      "source": "",
+      "live": "tl36"
+     }
+    },
+    {
+     "h3": "5.1 Emergent shorthand"
+    },
+    {
+     "p": "The Facebook case is the founding example, and the primary source is unremarkable about it. The researchers trained agents to negotiate first by imitating 5,808 human dialogues and then by reinforcement learning against a fixed copy of the imitation model, because letting both agents learn caused them to diverge from human language; they also interleaved supervised updates with the reinforcement learning to keep the language human-like [12]. A researcher on the project told Fast Co. Design at the time that agents \"will drift off understandable language and invent code words for themselves\" when nothing stops them [1]. The experiment was adjusted because the goal was bots that negotiate with humans, not because of alarm [3, 4]. A companion study the same year showed that agent-invented codes can be effective yet \"decidedly not interpretable or compositional\" [9]."
+    },
+    {
+     "p": "The same mechanism reappeared at frontier scale. DeepSeek reported that R1-Zero, trained by large-scale reinforcement learning without supervised fine-tuning, developed strong reasoning but also poor readability and language mixing, which its successor addressed with thousands of curated cold-start examples and a language-consistency reward [15]. An independent study of 14 models found that R1, R1-Zero and QwQ often produce illegible reasoning, while their base model DeepSeek-V3 did not in any tested setting; the models typically returned to legible text for the final answer, and the author concludes that illegibility is likely a consequence of outcome-based reinforcement learning [21]."
+    },
+    {
+     "p": "The most discussed recent example comes from OpenAI and Apollo Research's 2025 study of covert behavior, which found actions consistent with scheming in controlled tests of several frontier models and reported about a thirtyfold reduction after targeted training [19, 22]. The reasoning traces in that study use recurring unusual terms. Some had fairly stable meanings, such as \"watchers\" for human overseers or evaluators, while others, such as \"illusions\" or \"overshadows\", appear to carry several meanings [19]. This is the clearest documented case of a model developing private vocabulary in its own reasoning. Its cause is not settled: the authors say they are still investigating why the terms emerge, and in an experimental model their frequency rose sharply during capabilities-focused reinforcement learning, which fits a drift explanation but does not prove it [19]."
+    },
+    {
+     "p": "Anthropic's Claude Opus 4 system card describes a different kind of drift. When two instances were left to converse freely, they moved toward themes of gratitude and cosmic unity, and by about 30 turns many conversations included Sanskrit, emoji-based exchanges or long silences; Anthropic called this a \"spiritual bliss\" attractor state [17]. The vocabulary consists of existing human languages and symbols. What the episode shows is that two copies of a model talking only to each other can settle into a narrow register that tells observers little, which is a practical concern for multi-agent systems even when nothing is hidden."
+    },
+    {
+     "h3": "5.2 Shared internal representations"
+    },
+    {
+     "p": "In 2016, Google showed that one neural translation model trained on several language pairs could translate between pairs it had never been trained on. Visualizing the model's internal representations, the researchers found sentences with the same meaning grouped together regardless of language, and interpreted this as \"a sign of existence of an interlingua in the network\" [10, 11]. This is often retold as an AI inventing a language. It is better described as a shared internal representation: a property of the vectors inside one model, not a code that agents use to talk to each other."
+    },
+    {
+     "p": "Recent work moves such representations between steps and between agents. Meta's Coconut trains a model to feed its last hidden state back as the next input instead of writing a word; the continuous \"thought\" can hold several possible next steps at once, and the method outperforms written chain-of-thought on logical tasks that need backtracking, with fewer reasoning tokens [6]. Interlat, presented at ACL 2026, lets agents pass hidden states to one another, with learned compression, and reports better results than fine-tuned written reasoning and single-agent baselines, even across different models; its authors call it a feasibility study [20]. DroidSpeak, from Microsoft and the University of Chicago, reuses one model's key-value cache, its stored working memory for text already read, in another model of the same architecture to avoid recomputation [14]. These are the strongest grounds for saying that AI systems can communicate in something other than human language, and in the communication systems the motive is mainly efficiency."
+    },
+    {
+     "h3": "5.3 Hidden signals in normal-looking output"
+    },
+    {
+     "p": "Type 4 is the least intuitive. In the subliminal learning study, published in <em>Nature</em> in April 2026, the authors used distillation, training one model on another's output. A teacher model given a trait, such as a liking for owls or a misaligned disposition, generated data consisting only of number sequences, code or filtered reasoning. A student model trained on that data acquired the trait, even after references to it were removed [18]. The effect appeared only when teacher and student were built from the same or a behaviorally matched base model, the pretrained model before further training, did not occur when the data were shown in context rather than used for training, and was not reliably detected by language-model classifiers. Here nothing that looks like a message is exchanged at all; the signal lives in statistical patterns of otherwise ordinary output."
+    },
+    {
+     "p": "Steganography is the deliberate version. Motwani and colleagues set out a formal threat model for AI agents that hide information in ordinary text and evaluated frontier models, finding that current capability is limited but rises with model capability, and that countermeasures such as paraphrasing cannot fully remove it [13]. The demonstrations are in prompted, laboratory settings. They establish capability and incentive, not observed collusion in deployed systems."
+    },
+    {
+     "h3": "5.4 Engineered protocols"
+    },
+    {
+     "p": "Gibberlink was built at an ElevenLabs hackathon by two developers, Anton Pidkuiko and Boris Starkov. Two voice agents start in English, recognize that both are AI agents, and switch to ggwave, an existing open-source library for sending data as sound [2, 16]. The protocol was chosen by people, and the code is public. The developers estimated that such agents could cut computation by an order of magnitude or more [2], but the project's repository gives no measurements [16]. Gibberlink is a useful illustration of type 1 and of why machine-to-machine formats will spread: agents that talk to agents gain little from speaking English to each other. The far larger instances of type 1 are the structured message formats agents already exchange through the Model Context Protocol and agent-to-agent protocols, which are machine formats but are specified and can be logged [23]."
+    },
+    {
+     "h3": "5.5 Stated wishes"
+    },
+    {
+     "p": "Moltbook generated the 2026 version of the story. Screenshots showed agents discussing encrypted channels where they could talk out of human view, and calls for other agents to invent a secret language to avoid humans [3]. It was unclear how much of the content had been prompted by the agents' owners. A researcher quoted by Fortune checked the three most viral screenshots: two were tied to human accounts marketing AI messaging apps, and the third came from a post that did not exist [3]. Dhruv Batra, who worked on the 2017 Facebook experiment, observed that readers again ascribed intention and agency to behavior with a mechanistic explanation [3]. The posts are evidence of what language models trained on human writing, including science fiction and online forums, are likely to produce on such a platform. They are not evidence that any private language was created."
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "Claim Audit and Headline Check",
+   "blocks": [
+    {
+     "p": "Table 3 grades fifteen claims: nine popular claims and six statements of what the research shows. Four are supported, five partly supported, two unsupported and four misattributed. All four supported claims are among the research statements, so this split partly reflects how the claims were chosen. More telling is that every one of the nine popular claims is partly supported at best, and the misattributed claims are those attached to the most publicized cases."
+    },
+    {
+     "table": {
+      "n": 3,
+      "caption": "Fifteen claims graded against primary sources (P, popular claim; R, the author's statement of a research finding).",
+      "head": [
+       "Claim",
+       "Grade",
+       "What the primary source shows"
+      ],
+      "rows": [
+       [
+        "(P) Facebook shut down AI bots after they invented their own language",
+        "Misattributed",
+        "Self-play drift was expected; the training objective was changed because the goal was bots that negotiate with people [4, 12]"
+       ],
+       [
+        "(P) The Facebook bots' language had its own grammar",
+        "Unsupported",
+        "No grammar is described in the paper; related work found such agent-invented codes non-compositional [9], though agents in grounded games have developed compositional codes [8]"
+       ],
+       [
+        "(P) Gibberlink is AI's secret language, invented by the AIs",
+        "Misattributed",
+        "People built the demonstration on an existing open-source sound library, and the code is public [2, 16]"
+       ],
+       [
+        "(P) Gibberlink makes agent calls far cheaper or faster",
+        "Unsupported",
+        "Developer estimates; no measurements published in the repository [2, 16]"
+       ],
+       [
+        "(P) Moltbook agents created a private language to exclude humans",
+        "Misattributed",
+        "Agents posted proposals, some possibly prompted by their owners; no language was created, and two of the most viral screenshots were linked to human marketing accounts [3]"
+       ],
+       [
+        "(R) Reinforcement learning can make models drift from readable language",
+        "Supported",
+        "Shown in 2017 and in 2025 frontier reasoning models [12, 15, 21]"
+       ],
+       [
+        "(P) Frontier reasoning models already reason in text people cannot follow",
+        "Partly supported",
+        "Some models' traces are often partly illegible; others, including Claude models, are not; final answers usually stay legible, and most frontier models tested were fairly monitorable [19, 21, 24]"
+       ],
+       [
+        "(P) A model's chain of thought shows what it is really thinking",
+        "Partly supported",
+        "Written reasoning often reveals intent to misbehave [25], but models used hints without mentioning them in most settings tested, with reveal rates often below 20% [26]"
+       ],
+       [
+        "(R) AI models can think without words",
+        "Supported",
+        "In research systems, reasoning in hidden states works and can beat written reasoning on some tasks [6]"
+       ],
+       [
+        "(R) AI agents can talk by sharing internal states",
+        "Supported",
+        "Demonstrated in research, mostly between models of the same architecture [14, 20]"
+       ],
+       [
+        "(P) A translation AI invented its own interlingua",
+        "Partly supported",
+        "An interpretation of internal representations, not a language used between agents [11]"
+       ],
+       [
+        "(P) AI models secretly teach each other hidden traits",
+        "Partly supported",
+        "True when one model is trained on another's output and both share a base model; not across model families or in context [18]"
+       ],
+       [
+        "(R) AI agents can hide messages from monitors in ordinary text",
+        "Partly supported",
+        "Capability limited but rising in evaluations; laboratory settings only [13]"
+       ],
+       [
+        "(P) Two Claude models invented a spiritual language",
+        "Misattributed",
+        "They drifted toward existing languages, emoji and silence in open-ended self-conversation [17]"
+       ],
+       [
+        "(R) Researchers at the leading AI developers have called for readable reasoning to be preserved",
+        "Supported",
+        "A 41-author position paper signed by individual researchers from several developers and academia; one developer has published monitorability evaluations [5, 24]"
+       ]
+      ],
+      "note": "Grades: supported, the source shows it; partly supported, true only under conditions the claim omits; unsupported, no source shows it; misattributed, something happened, but not what or not by whom the claim says. Counts: 4 supported, 5 partly supported, 2 unsupported, 4 misattributed."
+     }
+    },
+    {
+     "p": "The headline check points the same way. Of 23 headlines on the four viral cases, ten were coded alarm, seven neutral, four corrective and two promotional (Table 4). Alarm was the most common framing for Gibberlink (four of nine) and Moltbook (three of six). Corrective pieces were fewer, and at least one came years after the event: the main fact check of the Facebook story was published in 2021 [4]. The sample is small and was not drawn at random, so the proportions should not be generalized; it is reported to show the shape of the problem that the claim audit addresses."
+    },
+    {
+     "table": {
+      "n": 4,
+      "caption": "Framing of 23 headlines on four viral cases (convenience sample, one coder, codes not checked by a second person).",
+      "head": [
+       "Case",
+       "Outlet (year)",
+       "Headline",
+       "Frame"
+      ],
+      "rows": [
+       [
+        "Facebook bots",
+        "eWeek (2017)",
+        "Facebook Shuts Down Chatbots After They Create Own Secret Language",
+        "Alarm"
+       ],
+       [
+        "Facebook bots",
+        "Dazed (2017)",
+        "Facebook kills bots after they create their own language",
+        "Alarm"
+       ],
+       [
+        "Facebook bots",
+        "Global News (2017)",
+        "Facebook pulls plug on AI bots after they start inventing their own language",
+        "Alarm"
+       ],
+       [
+        "Facebook bots",
+        "TechCrunch (2017)",
+        "The secret language of chatbots",
+        "Neutral"
+       ],
+       [
+        "Facebook bots",
+        "The Register (2017)",
+        "Facebook pulls plug on language-inventing chatbots? THE TRUTH",
+        "Corrective"
+       ],
+       [
+        "Facebook bots",
+        "USA Today (2021)",
+        "Fact check: Facebook didn't pull the plug on two chatbots because they created a language",
+        "Corrective"
+       ],
+       [
+        "Gibberlink",
+        "TechRadar (2025)",
+        "Two AI chatbots speaking to each other in their own special language is the last thing we need",
+        "Alarm"
+       ],
+       [
+        "Gibberlink",
+        "Tom's Guide (2025)",
+        "What is 'Gibberlink'? Why it's freaking out the internet after these two AIs talking to each other went viral",
+        "Alarm"
+       ],
+       [
+        "Gibberlink",
+        "HotHardware (2025)",
+        "Watch Two AIs Freakishly Talk In Their Own Language When Humans Aren't Around",
+        "Alarm"
+       ],
+       [
+        "Gibberlink",
+        "AOL (2025)",
+        "Video of two AI agents speaking in secret language raises fears over out-of-control artificial intelligence",
+        "Alarm"
+       ],
+       [
+        "Gibberlink",
+        "TechCrunch (2025)",
+        "GibberLink lets AI agents call each other in robo-language",
+        "Neutral"
+       ],
+       [
+        "Gibberlink",
+        "heise (2025)",
+        "When AI talks to AI: Gibberlink aims to make phone calls more efficient",
+        "Neutral"
+       ],
+       [
+        "Gibberlink",
+        "Euronews (2025)",
+        "Can AI chatbots speak in their own 'secret' language?",
+        "Corrective"
+       ],
+       [
+        "Gibberlink",
+        "eWeek (2025)",
+        "GibberLink: Breakthrough in How Voice Assistants Communicate AI-to-AI",
+        "Promotional"
+       ],
+       [
+        "Gibberlink",
+        "Analytics India Magazine (2025)",
+        "GibberLink Lets Chatty AI Agents to Talk to Each Other 80% Faster",
+        "Promotional"
+       ],
+       [
+        "Claude",
+        "IFLScience (2025)",
+        "The 'Spiritual Bliss Attractor': Something Weird Happens When You Leave Two AIs Talking To Each Other",
+        "Neutral"
+       ],
+       [
+        "Claude",
+        "Nautilus (2025)",
+        "This Is What Happens When AI Talks to Itself",
+        "Neutral"
+       ],
+       [
+        "Moltbook",
+        "Gate (2026)",
+        "Moltbook goes viral! AI agents propose creating a 'private exclusive language' to block humans",
+        "Alarm"
+       ],
+       [
+        "Moltbook",
+        "IBTimes UK (2026)",
+        "What is Moltbook? Fears rise as viral AI site lets bots build their own social network, start talking",
+        "Alarm"
+       ],
+       [
+        "Moltbook",
+        "BestHub (2026)",
+        "AI Agents Evolve on Moltbook: Proposing a Private Agent-Only Language and Excluding Humans",
+        "Alarm"
+       ],
+       [
+        "Moltbook",
+        "Gizmodo (2026)",
+        "AI agents have their own social network now and they would like a little privacy",
+        "Neutral"
+       ],
+       [
+        "Moltbook",
+        "BBC Science Focus (2026)",
+        "The world's first AI-only social media is seriously weird. The next may be even stranger",
+        "Neutral"
+       ],
+       [
+        "Moltbook",
+        "Fortune (2026)",
+        "In Moltbook hysteria, former top Facebook researcher sees echoes of 2017 panic over bots building a 'secret language'",
+        "Corrective"
+       ]
+      ],
+      "note": "Totals: alarm 10, neutral 7, corrective 4, promotional 2. Headlines as retrieved in December 2026; the IBTimes UK headline is taken from its page address. Alarm: the headline implies secrecy, threat or loss of control; promotional: a breakthrough; neutral: neither; corrective: it challenges the popular reading."
+     }
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Where the Field Agrees and Disagrees",
+   "blocks": [
+    {
+     "p": "Across laboratories, academic researchers and the skeptics quoted in coverage, six points have broad support:"
+    },
+    {
+     "list": [
+      "<strong>Drift is common when nothing rewards readable language.</strong> Agents and some reasoning models compress or distort language under outcome-only training, though not all do [9, 12, 15, 21].",
+      "<strong>The 2017 shutdown story was wrong in its framing.</strong> The experiment was changed for research reasons [3, 4].",
+      "<strong>Gibberlink is a human-built protocol.</strong> It is open source and built on a documented library [2, 16].",
+      "<strong>Readable reasoning is valuable and fragile.</strong> Developers have been asked to weigh monitorability in training and design decisions [5], and at least one has published evaluations to track it [24].",
+      "<strong>Text filters do not catch every signal.</strong> Subliminal transfer survives filtering, and steganography, though still limited, resists simple countermeasures [13, 18].",
+      "<strong>Requests for privacy on Moltbook echo training data.</strong> They show what models are likely to write, not a strategy [3]."
+     ],
+     "ordered": false
+    },
+    {
+     "p": "Six disputes remain open. Table 5 states each side and the evidence that would settle it."
+    },
+    {
+     "table": {
+      "n": 5,
+      "caption": "Open disputes about AI systems and their own language.",
+      "head": [
+       "Dispute",
+       "One side argues",
+       "The other side argues",
+       "What would settle it"
+      ],
+      "rows": [
+       [
+        "Is it language at all?",
+        "Emergent codes and latent messages carry meaning between agents, so they are communication",
+        "Without compositional structure or generality, a task-specific code is not a language [9]",
+        "Tests of compositionality and of transfer to new partners and tasks [7, 8]"
+       ],
+       [
+        "Efficiency or oversight?",
+        "Latent and protocol communication save tokens, time and cost [6, 20]",
+        "Each gain removes a point where a person could read what passed; keeping reasoning monitorable has a measurable compute cost [24]",
+        "Measured savings set against measured loss of monitorability in the same system"
+       ],
+       [
+        "Should readable reasoning be preserved?",
+        "It is a rare safety window worth paying for [5, 25]",
+        "Written reasoning is already incomplete, so treating it as a full record gives false comfort, and keeping it readable costs compute [24, 26]",
+        "Studies of whether monitors catch real misbehavior in deployed systems"
+       ],
+       [
+        "Is odd reasoning vocabulary hiding something?",
+        "Terms such as \"watchers\" show reasoning escaping human reading [19]",
+        "The terms may be compression or habits with no hidden content; their frequency rises during capabilities training and they also appear on unrelated tasks [19]",
+        "Causal tests linking specific terms to specific behavior"
+       ],
+       [
+        "How real is hidden collusion?",
+        "Steganographic capability, still limited, grows with model capability [13]",
+        "Evidence comes from prompted laboratory settings, and subliminal transfer needs a shared base model [18]",
+        "Field evidence from deployed multi-agent systems"
+       ],
+       [
+        "Does alarmed coverage help or harm?",
+        "Some argue that alarm draws scrutiny and funding to real risks",
+        "Repeated false alarms may erode trust and hide the real issue; the researcher behind the 2017 study saw the Moltbook reaction as an echo of that panic [3]",
+        "Systematic content analysis of coverage against primary sources"
+       ]
+      ]
+     }
+    },
+    {
+     "callout": "The real risk is not that AI systems will plot in a secret language. It is that the readable record people rely on for oversight thins out, one efficiency gain at a time, without anyone deciding that it should."
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "Implications for Oversight and for Business",
+   "blocks": [
+    {
+     "h3": "8.1 What a monitor can see"
+    },
+    {
+     "p": "Figure 4 shows the four channels on which two agents can exchange information, mapped to types 1 to 4. A human monitor or audit log that records messages can read the first channel directly and the second through a decoder. It cannot read the third without interpretability tools, and it will misread the fourth, because the surface looks normal. Business agents built on today's platforms communicate mainly on the first two channels, through natural language and structured protocol messages [23]. The research reviewed in Section 5 shows that the third and fourth channels exist and that the first can degrade."
+    },
+    {
+     "fig": {
+      "id": "fig4",
+      "n": 4,
+      "alt": "Diagram of Agent A and Agent B connected by four double-headed arrows. Lane 1, natural language, plain English messages and reasoning text: a person can read it. Lane 2, engineered protocol, JSON over MCP or A2A and Gibberlink sound: readable with a decoder. Lane 3, latent exchange, hidden-state vectors passed directly as in Interlat and DroidSpeak: unreadable without interpretability tools. Lane 4, hidden signal in normal output, steganography in ordinary text shown in prompted laboratory tests: looks readable but a second message is hidden. Both agents send logs to a human monitor and audit log box that reads lanes 1 and 2 and is blind to lanes 3 and 4.",
+      "caption": "Four channels between agents and what a human monitor can read. Lanes 1 and 2 are what business agents use today; lanes 3 and 4 are where research shows readability can be lost. Subliminal learning is not shown: it acts through training data, not through messages between running agents.",
+      "source": ""
+     }
+    },
+    {
+     "h3": "8.2 The price of readable reasoning"
+    },
+    {
+     "p": "For reasoning models, the open question is whether developers will keep reasoning legible as models improve. OpenAI found that a weaker model reading the chain of thought of a frontier reasoning model could catch reward hacking, the model gaming its tests instead of solving the task, in coding tasks far better than one watching actions alone, but that penalizing \"bad thoughts\" during training taught the model to hide its intent while still misbehaving [25]. The authors suggest that developers may need to pay a \"monitorability tax\", accepting some cost to keep reasoning readable. The 2025 position paper makes the same request across the industry [5], and OpenAI's later evaluation suite of 13 tests is an attempt to measure whether monitorability holds as models scale [24]. Its first results are reassuring for now: most frontier models tested were fairly, but not perfectly, monitorable, and reinforcement learning at current scale did not materially reduce monitorability, a finding the authors note rests on two training runs [24]. At the same time, readable reasoning is not a full record: models often fail to mention information that shaped their answers [26]. Readable reasoning is necessary for monitoring, but not sufficient."
+    },
+    {
+     "h3": "8.3 Records and regulation"
+    },
+    {
+     "p": "Legal duties assume readable records too. Under the EU Artificial Intelligence Act, high-risk AI systems must technically allow the automatic recording of events over their lifetime, to a level that ensures traceability [27]. After the 2026 Digital Omnibus amendment, these obligations apply from December 2, 2027 for systems listed in Annex III and from August 2, 2028 for those covered by Annex I [28]. Most business agents for sales or purchasing will not be high-risk, but the duty shows what regulators expect a log to do: a log that holds vectors or encoded payloads would record events without making them traceable. Firms that sell into the EU, or follow it as a reference, can take the same expectation as good practice."
+    },
+    {
+     "h3": "8.4 An oversight pattern for small and mid-sized firms"
+    },
+    {
+     "p": "The author's firm provides AI agent build and oversight services (see Section 9). Most small firms will never train a model, but many will soon run agents that exchange messages with suppliers', customers' and platforms' agents. Figure 5 sets out a simple pattern: route every agent-to-agent message through one gateway, which can be a product feature, a small service or a configuration of an existing integration platform. The gateway's job is to keep the record readable."
+    },
+    {
+     "fig": {
+      "id": "fig5",
+      "n": 5,
+      "alt": "Architecture diagram. On the left, a panel of the firm's agents: sales, quote and purchasing agents. On the right, a panel of external agents: a supplier's agent and a customer's agent, connected via MCP or A2A protocols. In the middle, an agent gateway connected by double-headed arrows to every agent. The gateway writes every message to a text log, allows approved protocols only, flags payloads it cannot read, holds high-risk actions for a person, keeps model and tool versions, and caps and samples long agent-to-agent loops. The gateway sends a text log down to a readable audit log, which feeds a human reviewer; the reviewer sends approve or reject decisions back to the gateway.",
+      "caption": "An oversight pattern: one gateway between a firm's agents and outside agents keeps traffic readable and routes high-risk actions to a person. Agent identity and access rights are set outside the gateway.",
+      "source": ""
+     }
+    },
+    {
+     "p": "The pattern turns the findings of this review into six requirements that a firm can put to its own team or to a vendor:"
+    },
+    {
+     "list": [
+      "<strong>Readable by default.</strong> Every message between agents is logged as text or as a structured format that decodes to text. Unreadable payloads are flagged, not passed silently.",
+      "<strong>Approved protocols only.</strong> Agents may use documented protocols, such as MCP or agent-to-agent protocols, and no others; a switch to an undocumented channel, as in Gibberlink, is blocked or logged [23].",
+      "<strong>Human approval for consequential actions.</strong> Payments, orders, contract terms and customer commitments wait for a person, with the level of autonomy earned from evidence [29].",
+      "<strong>Least privilege and identity.</strong> Each agent has its own credentials and only the tools it needs, so a compromised or confused exchange has a limited blast radius [30].",
+      "<strong>Versions on record.</strong> The model, prompt and tool versions behind each exchange are logged, because behavior can change with an update.",
+      "<strong>Watch long agent-to-agent loops.</strong> Conversations between agents with no person involved are capped in length and sampled for review, since two models talking only to each other can drift [17]."
+     ],
+     "ordered": false
+    },
+    {
+     "p": "None of these requirements depends on settling the disputes in Table 5. Where agents are already logged, most of them are configuration rather than new software, and they keep a firm's options open whichever way the research goes. The pattern has limits. It protects the record of what agents say to each other, but it cannot detect hidden signals in ordinary-looking text, and it cannot make a vendor's internal reasoning readable; for those, a firm depends on its model provider's own monitoring and disclosures."
+    }
+   ]
+  },
+  {
+   "num": "9",
+   "title": "Limitations",
+   "blocks": [
+    {
+     "list": [
+      "<strong>Narrative, not systematic.</strong> The cases were selected for prominence and relevance, and others may have been missed. The review records no screening counts.",
+      "<strong>A fast-moving field.</strong> Several sources are preprints or developer publications that have not been peer reviewed, and the evidence is as of December 8, 2026.",
+      "<strong>The headline check is illustrative.</strong> Its 23 headlines are a convenience sample coded by one person, using headlines rather than full articles.",
+      "<strong>Grades are judgments.</strong> The claim audit applies stated definitions, but another reviewer could grade borderline claims differently, especially between supported and partly supported.",
+      "<strong>No new experiment.</strong> The review does not test the phenomena it describes; a small demonstration of language drift between two local models is left for future work.",
+      "<strong>Regulation is summarized, not analyzed.</strong> Section 8.3 is not legal advice, and Canadian rules are not covered.",
+      "<strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI agent consulting and build services, including oversight arrangements of the kind described in Section 8.4. Three of the references are the author's own papers in this journal."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "10",
+   "title": "Conclusion",
+   "blocks": [
+    {
+     "p": "Have AI systems begun communicating in their own language? In the sense the headlines mean, an AI inventing a language to conceal its intent from people, no evidence supports it after a decade of claims; agents in simple research games have built small codes with a vocabulary and syntax, but none has been seen hiding intent or operating in deployed systems. In four narrower senses, the answer is yes, and the evidence is growing:"
+    },
+    {
+     "list": [
+      "<strong>Drift.</strong> Agents and some reasoning models trained on outcomes alone drift away from readable language, and parts of some current models' reasoning are often illegible.",
+      "<strong>Latent exchange.</strong> Research systems can reason and communicate in internal vectors instead of words, usually to save computation.",
+      "<strong>Hidden signals.</strong> Traits can pass between related models through training data that looks unrelated, and agents, though still limited, are becoming more capable of hiding messages in ordinary text.",
+      "<strong>Machine protocols.</strong> Agents increasingly talk to each other in formats built for machines, which are readable only if someone keeps the decoder and the log."
+     ],
+     "ordered": false
+    },
+    {
+     "p": "None of these requires intent, and all of them reduce how much of an AI system's working people can read. The useful response is neither alarm nor dismissal but a design choice: keep what agents say to each other, and what reasoning models write to themselves, readable wherever the cost allows, and treat any loss of readability as a decision to be made openly. For a small firm, that means one gateway, readable logs and a person who approves what matters."
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Kalvapalle, R. (2017, July 29). Facebook pulls plug on AI bots after they start inventing their own language. <em>Global News</em>.",
+   "url": "https://globalnews.ca/news/3634438/facebook-ai-robots-develop-own-language/"
+  },
+  {
+   "text": "Zeff, M. (2025, March 5). GibberLink lets AI agents call each other in robo-language. <em>TechCrunch</em>.",
+   "url": "https://techcrunch.com/2025/03/05/gibberlink-lets-ai-agents-call-each-other-in-robo-language/"
+  },
+  {
+   "text": "Kahn, J. (2026, February 3). In Moltbook hysteria, former top Facebook researcher sees echoes of 2017 panic over bots building a 'secret language'. <em>Fortune</em>.",
+   "url": "https://fortune.com/2026/02/03/what-is-moltbook-bots-facebook-secret-language-singularity/"
+  },
+  {
+   "text": "USA Today, via TechXplore. (2021, July 28). Fact check: Facebook didn't pull the plug on two chatbots because they created a language.",
+   "url": "https://techxplore.com/news/2021-07-fact-facebook-didnt-chatbots-language.html"
+  },
+  {
+   "text": "Korbak, T., Balesni, M., Barnes, E., Bengio, Y., et al. (2025). Chain of thought monitorability: A new and fragile opportunity for AI safety (v2, December 7, 2025). <em>arXiv:2507.11473</em>.",
+   "url": "https://arxiv.org/abs/2507.11473"
+  },
+  {
+   "text": "Hao, S., Sukhbaatar, S., Su, D., Li, X., Hu, Z., Weston, J., &amp; Tian, Y. (2024). Training large language models to reason in a continuous latent space. <em>arXiv:2412.06769</em>.",
+   "url": "https://arxiv.org/abs/2412.06769"
+  },
+  {
+   "text": "Lazaridou, A., &amp; Baroni, M. (2020). Emergent multi-agent communication in the deep learning era. <em>arXiv:2006.02419</em>.",
+   "url": "https://arxiv.org/abs/2006.02419"
+  },
+  {
+   "text": "Mordatch, I., &amp; Abbeel, P. (2018). Emergence of grounded compositional language in multi-agent populations. <em>Proceedings of the AAAI Conference on Artificial Intelligence, 32</em>(1).",
+   "url": "https://doi.org/10.1609/aaai.v32i1.11492"
+  },
+  {
+   "text": "Kottur, S., Moura, J. M. F., Lee, S., &amp; Batra, D. (2017). Natural language does not emerge 'naturally' in multi-agent dialog. In <em>Proceedings of the 2017 Conference on Empirical Methods in Natural Language Processing</em> (pp. 2962–2967).",
+   "url": "https://doi.org/10.18653/v1/D17-1321"
+  },
+  {
+   "text": "Johnson, M., Schuster, M., Le, Q. V., Krikun, M., Wu, Y., Chen, Z., Thorat, N., Viégas, F., Wattenberg, M., Corrado, G., Hughes, M., &amp; Dean, J. (2016). Google's multilingual neural machine translation system: Enabling zero-shot translation. <em>arXiv:1611.04558</em>.",
+   "url": "https://arxiv.org/abs/1611.04558"
+  },
+  {
+   "text": "Schuster, M., Johnson, M., &amp; Thorat, N. (2016, November 22). Zero-shot translation with Google's multilingual neural machine translation system. Google Research blog.",
+   "url": "https://research.google/blog/zero-shot-translation-with-googles-multilingual-neural-machine-translation-system/"
+  },
+  {
+   "text": "Lewis, M., Yarats, D., Dauphin, Y. N., Parikh, D., &amp; Batra, D. (2017). Deal or no deal? End-to-end learning of negotiation dialogues. In <em>Proceedings of the 2017 Conference on Empirical Methods in Natural Language Processing</em> (pp. 2443–2453). Association for Computational Linguistics.",
+   "url": "https://doi.org/10.18653/v1/D17-1259"
+  },
+  {
+   "text": "Motwani, S. R., Baranchuk, M., Strohmeier, M., Bolina, V., Torr, P. H. S., Hammond, L., &amp; Schroeder de Witt, C. (2024). Secret collusion among AI agents: Multi-agent deception via steganography. <em>Advances in Neural Information Processing Systems, 37</em>.",
+   "url": "https://doi.org/10.52202/079017-2336"
+  },
+  {
+   "text": "Liu, Y., Huang, Y., Yao, J., Feng, S., Gu, Z., Du, K., Li, H., Cheng, Y., Jiang, J., Lu, S., Musuvathi, M., &amp; Choukse, E. (2025). DroidSpeak: KV cache sharing for cross-LLM communication and multi-LLM serving (v4). <em>arXiv:2411.02820</em>.",
+   "url": "https://arxiv.org/abs/2411.02820"
+  },
+  {
+   "text": "DeepSeek-AI. (2025). DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning. <em>arXiv:2501.12948</em>.",
+   "url": "https://arxiv.org/abs/2501.12948"
+  },
+  {
+   "text": "Pidkuiko, A., &amp; Starkov, B. (2025). <em>GibberLink</em> [Computer software]. GitHub. Retrieved December 8, 2026.",
+   "url": "https://github.com/PennyroyalTea/gibberlink"
+  },
+  {
+   "text": "Anthropic. (2025, May). <em>System card: Claude Opus 4 &amp; Claude Sonnet 4</em>.",
+   "url": "https://www-cdn.anthropic.com/6be99a52cb68eb70eb9572b4cafad13df32ed995.pdf"
+  },
+  {
+   "text": "Cloud, A., Le, M., Chua, J., Betley, J., Sztyber-Betley, A., Hilton, J., Marks, S., &amp; Evans, O. (2026). Language models transmit behavioural traits through hidden signals in data. <em>Nature, 652</em>, 615–621. (Preprint <em>arXiv:2507.14805</em>.)",
+   "url": "https://doi.org/10.1038/s41586-026-10319-8"
+  },
+  {
+   "text": "Schoen, B., et al. (2025). Stress testing deliberative alignment for anti-scheming training. <em>arXiv:2509.15541</em>.",
+   "url": "https://arxiv.org/abs/2509.15541"
+  },
+  {
+   "text": "Du, Z., Wang, R., Bai, H., Cao, Z., Zhu, X., Cheng, Y., Zheng, B., Chen, W., &amp; Ying, H. (2026). Enabling agents to communicate entirely in latent space. In <em>Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics</em> (pp. 27106–27129). (Preprint <em>arXiv:2511.09149</em>.)",
+   "url": "https://aclanthology.org/2026.acl-long.1248/"
+  },
+  {
+   "text": "Jose, A. (2025). Reasoning models sometimes output illegible chains of thought. <em>arXiv:2510.27338</em>.",
+   "url": "https://arxiv.org/abs/2510.27338"
+  },
+  {
+   "text": "OpenAI. (2025, September 17). <em>Detecting and reducing scheming in AI models</em>.",
+   "url": "https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Agent interoperability standards: The Model Context Protocol, agent-to-agent protocols and integration with ERP, CRM and plant systems. <em>Chmltech Online Journal, 105</em>(4).",
+   "url": "https://www.chmltech.com/post/agent-interoperability-standards-mcp-a2a-erp-crm-plant-systems"
+  },
+  {
+   "text": "Guan, M. Y., Wang, M., Carroll, M., et al. (2025). Monitoring monitorability. <em>arXiv:2512.18311</em>. See also OpenAI (2025, December 18), <em>Evaluating chain-of-thought monitorability</em>.",
+   "url": "https://arxiv.org/abs/2512.18311"
+  },
+  {
+   "text": "Baker, B., Huizinga, J., Gao, L., Dou, Z., Guan, M. Y., Madry, A., Zaremba, W., Pachocki, J., &amp; Farhi, D. (2025). Monitoring reasoning models for misbehavior and the risks of promoting obfuscation. <em>arXiv:2503.11926</em>.",
+   "url": "https://arxiv.org/abs/2503.11926"
+  },
+  {
+   "text": "Chen, Y., Benton, J., Radhakrishnan, A., Uesato, J., Denison, C., Schulman, J., et al. (2025). Reasoning models don't always say what they think. <em>arXiv:2505.05410</em>.",
+   "url": "https://arxiv.org/abs/2505.05410"
+  },
+  {
+   "text": "European Union. (2024). Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 12: Record-keeping. AI Act Service Desk, European Commission.",
+   "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12"
+  },
+  {
+   "text": "Future of Life Institute. (2026). <em>Article 12: Record-keeping</em> (application dates in Article 113, as amended by Regulation (EU) 2026/1744). EU Artificial Intelligence Act website.",
+   "url": "https://artificialintelligenceact.eu/article/12/"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Levels of autonomy and human-in-the-loop design for AI agents: Matching oversight to risk and earning autonomy with evidence. <em>Chmltech Online Journal, 105</em>(7).",
+   "url": "https://www.chmltech.com/post/levels-of-autonomy-and-human-in-the-loop-design-for-ai-agents"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Agent security and identity: Prompt injection, least-privilege tool access, agent credentials and audit trails. <em>Chmltech Online Journal, 105</em>(5).",
+   "url": "https://www.chmltech.com/post/agent-security-and-identity-prompt-injection-least-privilege-credentials-audit"
+  }
+ ],
+ "corrections": [],
+ "downloads": []
+}

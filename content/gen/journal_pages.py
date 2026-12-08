@@ -100,6 +100,7 @@ TOPIC = {
     "a-flow-solver-in-the-browser-the-lattice-boltzmann-method-behind-the-live-cfd-figures": ["process-engineering"],
     "can-an-ai-agent-set-up-and-run-a-cfd-case-fifteen-attempts-at-five-problems-in-openfoam": ["artificial-intelligence", "process-engineering"],  # Issue 28
     "can-a-physics-informed-neural-network-replace-a-cfd-solver-three-tests-against-a-conventional-solver": ["artificial-intelligence", "process-engineering"],  # Issue 35
+    "do-ai-systems-speak-their-own-language-separating-evidence-from-hype-2016-2026": ["artificial-intelligence"],  # Issue 36
     "from-sop-to-working-agent-building-a-quote-request-agent-for-a-small-fabrication-shop": ["artificial-intelligence"],  # Issue 29
     "build-buy-or-configure-choosing-how-a-small-firm-gets-its-first-ai-agent": ["artificial-intelligence"],  # Issue 33
     "can-ai-be-as-creative-as-humans-a-review-and-critique-of-relative-and-statistical-creativity": ["artificial-intelligence"],  # Issue 30
