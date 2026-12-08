@@ -1,5 +1,12 @@
 # Changelog
 
+## V5.136 — 2026-12-08
+- **Paid one-hour sessions retired site-wide.** Chmltech no longer offers the paid one-hour online sessions (Corporate Strategy CA$450, Operational Consulting CA$350, Project Management CA$250).
+  - **Courses page:** removed the "Expert sessions — Book a one-hour session" section and its three cards.
+  - **Contact page:** removed the three paid-session options from the form's topic list (the Book page lost them in V5.72).
+  - **Old service addresses** (`service-page/corporate-strategy`, `operational-consulting`, `project-management`) now redirect to the Book page (free strategy call) instead of the removed Courses anchors.
+  - `build_v3.py` no longer adds the section, the form options or the "bookable expert sessions" wording; README updated.
+
 ## V5.135 — 2026-12-07
 - **New Chmltech Online Journal paper: Vol. 106, Issue 34, "Cavitation in a Globe Valve: CFD Against the Recovery-Factor Method"** (Process Engineering; `post/cavitation-in-a-globe-valve-cfd-against-the-recovery-factor-method`; Division of Clean Energy Technology Innovation, alongside Issues 24, 26, 27 and 31). Paper 3 of the CFD focus. OpenFOAM v1912, axisymmetric: an orifice plate (β = 0.5) checked against ISO 5167-2 (mesh-converged C 0.6032 with a developed inlet, −0.9%, outside ISO's ±0.7%, stated plainly), and a simplified single-seat globe valve trim at full, half and quarter lift (body passages left out). Steady k–ω SST for K_v, pressure recovery and σ_i; interPhaseChangeFoam (Schnerr–Sauer) sweeps of p₂ at p₁ = 500 kPa(a) for choked flow. Findings: F_L = 0.89 ± 2.3% as a first estimate to be confirmed by test (no measured F_L for this trim); steady RANS puts cavitation onset 2.0–3.5 times later in x than the maker's range at full lift, so it is unconservative for onset; K_v moves 3.5% and σ_i 12% with the k–ω discretisation, now stated. Live figure `vlv34` (six views, flow tracers, choking curve), PDF (23 pages), model download (`chmltech-valve-cavitation-cfd-model.zip`; a clean unzip rebuilds `results.json` byte for byte), appendix script, red-team report `content/cfd/redteam/journal_i34.md` (fail, then fixes with reruns, then a confirmation pass). Built as Issue 29 and renumbered to 34 at integration, because Issues 29, 30, 32 and 33 were published by other papers while it was in review (content unchanged).
 - **Insights page:** the intro line, search placeholder and count now give the same total as the listing's `data-total` (254); they had drifted 4 behind.
