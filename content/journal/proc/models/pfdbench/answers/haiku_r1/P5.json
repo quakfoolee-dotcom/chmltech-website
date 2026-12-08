@@ -1,0 +1,43 @@
+{
+  "process": "P5",
+  "units": [
+    {"tag": "K-101", "type": "compressor", "name": "Make-up compressor"},
+    {"tag": "M-102", "type": "mixer", "name": "Synthesis mixer"},
+    {"tag": "E-103", "type": "heat_exchanger", "name": "Feed-effluent exchanger"},
+    {"tag": "R-104", "type": "reactor", "name": "Methanol converter"},
+    {"tag": "E-105", "type": "cooler", "name": "Final cooler"},
+    {"tag": "V-106", "type": "separator", "name": "High-pressure separator"},
+    {"tag": "X-107", "type": "splitter", "name": "Purge splitter"},
+    {"tag": "K-108", "type": "compressor", "name": "Recycle compressor"},
+    {"tag": "V-109", "type": "separator", "name": "Low-pressure flash drum"},
+    {"tag": "C-110", "type": "absorber", "name": "Methanol scrubber"},
+    {"tag": "C-111", "type": "column", "name": "Topping column"},
+    {"tag": "C-112", "type": "column", "name": "Refining column"},
+    {"tag": "X-113", "type": "splitter", "name": "Water splitter"}
+  ],
+  "streams": [
+    {"id": "S1", "from": "BL", "to": "K-101", "description": "Fresh synthesis gas"},
+    {"id": "S2", "from": "K-101", "to": "M-102", "description": "Make-up gas"},
+    {"id": "S3", "from": "K-108", "to": "M-102", "description": "Recycle gas"},
+    {"id": "S4", "from": "M-102", "to": "E-103", "description": "Mixed gas to cold side"},
+    {"id": "S5", "from": "E-103", "to": "R-104", "description": "Preheated gas to converter"},
+    {"id": "S6", "from": "R-104", "to": "E-103", "description": "Converter effluent to hot side"},
+    {"id": "S7", "from": "E-103", "to": "E-105", "description": "Effluent from hot side"},
+    {"id": "S8", "from": "E-105", "to": "V-106", "description": "Cooled effluent"},
+    {"id": "S9", "from": "V-106", "to": "X-107", "description": "High-pressure separator vapour"},
+    {"id": "S10", "from": "V-106", "to": "V-109", "description": "Crude methanol let down"},
+    {"id": "S11", "from": "X-107", "to": "BL", "description": "Purge leaving as fuel"},
+    {"id": "S12", "from": "X-107", "to": "K-108", "description": "Recycle gas to recycle compressor"},
+    {"id": "S13", "from": "V-109", "to": "C-110", "description": "Flash gas"},
+    {"id": "S14", "from": "V-109", "to": "C-111", "description": "Flashed liquid"},
+    {"id": "S15", "from": "C-110", "to": "BL", "description": "Washed gas as fuel"},
+    {"id": "S16", "from": "C-110", "to": "C-111", "description": "Scrubber liquid"},
+    {"id": "S17", "from": "C-111", "to": "BL", "description": "Light ends overhead"},
+    {"id": "S18", "from": "C-111", "to": "C-112", "description": "Topping column bottoms"},
+    {"id": "S19", "from": "C-112", "to": "BL", "description": "Methanol product"},
+    {"id": "S20", "from": "C-112", "to": "X-113", "description": "Refining column bottoms water"},
+    {"id": "S21", "from": "X-113", "to": "C-110", "description": "Wash water to methanol scrubber"},
+    {"id": "S22", "from": "X-113", "to": "BL", "description": "Water to wastewater treatment"}
+  ],
+  "open_questions": []
+}

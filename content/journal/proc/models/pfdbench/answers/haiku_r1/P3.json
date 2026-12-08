@@ -1,0 +1,39 @@
+{
+  "process": "P3",
+  "units": [
+    {"tag": "C-101", "type": "absorber", "name": "Drying tower"},
+    {"tag": "K-102", "type": "blower", "name": "Main blower"},
+    {"tag": "H-103", "type": "furnace", "name": "Sulfur furnace"},
+    {"tag": "E-104", "type": "boiler", "name": "Waste heat boiler"},
+    {"tag": "R-105", "type": "reactor", "name": "Converter first stage"},
+    {"tag": "E-106", "type": "cooler", "name": "Gas cooler"},
+    {"tag": "C-107", "type": "absorber", "name": "Intermediate absorption tower"},
+    {"tag": "R-108", "type": "reactor", "name": "Converter second stage"},
+    {"tag": "C-109", "type": "absorber", "name": "Final absorption tower"},
+    {"tag": "T-110", "type": "tank", "name": "Acid circulation tank"}
+  ],
+  "streams": [
+    {"id": "S1", "from": "BL", "to": "C-101", "description": "Atmospheric air"},
+    {"id": "S2", "from": "C-101", "to": "K-102", "description": "Dried air"},
+    {"id": "S3", "from": "K-102", "to": "H-103", "description": "Dried air to sulfur furnace"},
+    {"id": "S4", "from": "BL", "to": "H-103", "description": "Molten sulfur"},
+    {"id": "S5", "from": "H-103", "to": "E-104", "description": "Hot SO2 gas"},
+    {"id": "S6", "from": "BL", "to": "E-104", "description": "Boiler feed water"},
+    {"id": "S7", "from": "E-104", "to": "BL", "description": "Steam export"},
+    {"id": "S8", "from": "E-104", "to": "R-105", "description": "Cooled SO2 gas"},
+    {"id": "S9", "from": "R-105", "to": "E-106", "description": "Gas from first converter stage"},
+    {"id": "S10", "from": "E-106", "to": "C-107", "description": "Cooled SO3 gas"},
+    {"id": "S11", "from": "C-107", "to": "R-108", "description": "Gas from intermediate absorption tower"},
+    {"id": "S12", "from": "R-108", "to": "C-109", "description": "Gas from second converter stage"},
+    {"id": "S13", "from": "C-109", "to": "BL", "description": "Tail gas to stack"},
+    {"id": "S14", "from": "T-110", "to": "C-101", "description": "Acid to drying tower"},
+    {"id": "S15", "from": "C-101", "to": "T-110", "description": "Acid from drying tower"},
+    {"id": "S16", "from": "T-110", "to": "C-107", "description": "Acid to intermediate absorption tower"},
+    {"id": "S17", "from": "C-107", "to": "T-110", "description": "Acid from intermediate absorption tower"},
+    {"id": "S18", "from": "T-110", "to": "C-109", "description": "Acid to final absorption tower"},
+    {"id": "S19", "from": "C-109", "to": "T-110", "description": "Acid from final absorption tower"},
+    {"id": "S20", "from": "BL", "to": "T-110", "description": "Dilution water"},
+    {"id": "S21", "from": "T-110", "to": "BL", "description": "Product acid to storage"}
+  ],
+  "open_questions": []
+}

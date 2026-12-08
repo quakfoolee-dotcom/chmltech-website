@@ -18,6 +18,13 @@ Reuses the operations builder (content/journal/ops/build.py: TEX equations, CODE
       model in models/valve/, figures from figure-scripts/valve_figs.py)
   i35 Can a physics-informed neural network replace a CFD solver? (Issue 35;
       LIVE figure pinn; runs in models/pinn/, figures from figure-scripts/pinn_figs.py)
+  i37 Where AI fits in process design: capability map and assurance gate (Draft V2.1, Dec 8 2026; renumbered from 35 at integration;
+      model and gate in models/assurance/, figures from figure-scripts/assurance_figs.py)
+  i38 From process description to PFD (Draft V5.1; renumbered from 36; package in models/pfdbench/, figures from figure-scripts/pfdbench_figs.py)
+  i39 Coupled mass balances with and without code (Draft V2.1; renumbered from 37; package in models/mebbench/,
+      figures from figure-scripts/mebbench_figs.py)
+  i40 Energy balances and property data (Draft V2.3; renumbered from 38; package in models/enbench/,
+      figures from figure-scripts/enbench_figs.py)
 Models and downloadable code in content/journal/proc/models/<name>/.
 """
 import importlib.util, json, os, sys
@@ -27,7 +34,7 @@ import jmark, build
 spec = importlib.util.spec_from_file_location("opsbuild", os.path.join(HERE, "..", "ops", "build.py"))
 ops = importlib.util.module_from_spec(spec); spec.loader.exec_module(ops)
 
-PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25", "paper_v106_i26", "paper_v106_i27", "paper_v106_i28", "paper_v106_i31", "paper_v106_i34", "paper_v106_i35"]
+PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25", "paper_v106_i26", "paper_v106_i27", "paper_v106_i28", "paper_v106_i31", "paper_v106_i34", "paper_v106_i35", "paper_v106_i37", "paper_v106_i38", "paper_v106_i39", "paper_v106_i40"]
 DATE = "2026-11-27"
 AUTHOR = dict(build.AUTHOR, division="Division of Clean Energy Technology Innovation")
 ASSETS = os.path.join(HERE, "..", "..", "..", "assets", "journal", "code")

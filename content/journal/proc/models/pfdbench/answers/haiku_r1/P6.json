@@ -1,0 +1,40 @@
+{
+  "process": "P6",
+  "units": [
+    {"tag": "X-101", "type": "splitter", "name": "Natural gas splitter"},
+    {"tag": "V-102", "type": "vessel", "name": "Desulfurizer"},
+    {"tag": "M-103", "type": "mixer", "name": "Steam mixer"},
+    {"tag": "H-104", "type": "furnace", "name": "Fired steam methane reformer"},
+    {"tag": "M-105", "type": "mixer", "name": "Fuel mixer"},
+    {"tag": "E-106", "type": "boiler", "name": "Process gas boiler"},
+    {"tag": "R-107", "type": "reactor", "name": "High-temperature shift reactor"},
+    {"tag": "E-108", "type": "cooler", "name": "Shift gas cooler"},
+    {"tag": "V-109", "type": "separator", "name": "Condensate separator"},
+    {"tag": "AD-110", "type": "adsorber", "name": "PSA unit"}
+  ],
+  "streams": [
+    {"id": "S1", "from": "BL", "to": "X-101", "description": "Natural gas"},
+    {"id": "S2", "from": "X-101", "to": "V-102", "description": "Process gas"},
+    {"id": "S3", "from": "X-101", "to": "M-105", "description": "Fuel gas"},
+    {"id": "S4", "from": "V-102", "to": "M-103", "description": "Desulfurized gas"},
+    {"id": "S5", "from": "BL", "to": "M-103", "description": "Process steam"},
+    {"id": "S6", "from": "M-103", "to": "H-104", "description": "Process gas and steam to reformer tubes"},
+    {"id": "S7", "from": "BL", "to": "H-104", "description": "Combustion air"},
+    {"id": "S8", "from": "M-105", "to": "H-104", "description": "Reformer fuel"},
+    {"id": "S9", "from": "AD-110", "to": "M-105", "description": "PSA tail gas"},
+    {"id": "S10", "from": "H-104", "to": "BL", "description": "Reformer flue gas to stack"},
+    {"id": "S11", "from": "H-104", "to": "E-106", "description": "Reformed gas"},
+    {"id": "S12", "from": "BL", "to": "E-106", "description": "Boiler feed water"},
+    {"id": "S13", "from": "E-106", "to": "BL", "description": "Steam export"},
+    {"id": "S14", "from": "E-106", "to": "R-107", "description": "Gas leaving process gas boiler"},
+    {"id": "S15", "from": "R-107", "to": "E-108", "description": "Shifted gas"},
+    {"id": "S16", "from": "E-108", "to": "V-109", "description": "Cooled shifted gas"},
+    {"id": "S17", "from": "V-109", "to": "BL", "description": "Process condensate"},
+    {"id": "S18", "from": "V-109", "to": "AD-110", "description": "Gas from condensate separator"},
+    {"id": "S19", "from": "AD-110", "to": "BL", "description": "Hydrogen product"}
+  ],
+  "open_questions": [
+    "The description does not say what type of desulfurizer is used (catalytic hydrogenation with a sulfur sorbent bed, or a sorbent guard bed alone). It is drawn as a generic vessel (V-102) and no catalyst or sorbent is named.",
+    "The fuel mixer combines natural gas fuel from the splitter with PSA tail gas. Assumed the PSA tail gas is the only tail-gas stream and that all PSA tail gas goes to the fuel mixer, as stated."
+  ]
+}

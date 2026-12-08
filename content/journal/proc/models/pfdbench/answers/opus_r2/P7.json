@@ -1,0 +1,115 @@
+{
+  "process": "P7",
+  "units": [
+    {
+      "tag": "C-101",
+      "type": "absorber",
+      "name": "Absorber"
+    },
+    {
+      "tag": "E-101",
+      "type": "heat_exchanger",
+      "name": "Lean-rich exchanger"
+    },
+    {
+      "tag": "C-102",
+      "type": "stripper",
+      "name": "Stripper"
+    },
+    {
+      "tag": "E-102",
+      "type": "cooler",
+      "name": "Lean water cooler"
+    },
+    {
+      "tag": "E-103",
+      "type": "condenser",
+      "name": "Overhead condenser"
+    },
+    {
+      "tag": "V-101",
+      "type": "vessel",
+      "name": "Reflux drum"
+    }
+  ],
+  "streams": [
+    {
+      "id": "S1",
+      "from": "BL",
+      "to": "C-101",
+      "description": "Off-gas containing acetone"
+    },
+    {
+      "id": "S2",
+      "from": "C-101",
+      "to": "BL",
+      "description": "Cleaned gas to atmosphere"
+    },
+    {
+      "id": "S3",
+      "from": "C-101",
+      "to": "E-101",
+      "description": "Rich water (cold side in)"
+    },
+    {
+      "id": "S4",
+      "from": "E-101",
+      "to": "C-102",
+      "description": "Heated rich water (cold side out)"
+    },
+    {
+      "id": "S5",
+      "from": "C-102",
+      "to": "E-101",
+      "description": "Hot lean water (hot side in)"
+    },
+    {
+      "id": "S6",
+      "from": "E-101",
+      "to": "E-102",
+      "description": "Lean water (hot side out)"
+    },
+    {
+      "id": "S7",
+      "from": "E-102",
+      "to": "C-101",
+      "description": "Cooled lean water"
+    },
+    {
+      "id": "S8",
+      "from": "BL",
+      "to": "C-101",
+      "description": "Make-up water"
+    },
+    {
+      "id": "S9",
+      "from": "C-102",
+      "to": "E-103",
+      "description": "Acetone vapour"
+    },
+    {
+      "id": "S10",
+      "from": "E-103",
+      "to": "V-101",
+      "description": "Condensed acetone"
+    },
+    {
+      "id": "S11",
+      "from": "V-101",
+      "to": "C-102",
+      "description": "Reflux (assumed)"
+    },
+    {
+      "id": "S12",
+      "from": "V-101",
+      "to": "BL",
+      "description": "Acetone product (assumed)"
+    }
+  ],
+  "open_questions": [
+    "The outlets of the reflux drum are not described. Assumed: reflux returned to the top of the stripper (implied by the name 'reflux drum') and the remaining condensed acetone leaving the unit as product. Please confirm both.",
+    "No vent for non-condensables from the overhead condenser/reflux drum is described; none shown.",
+    "Make-up water is added but no water bleed/purge from the lean water circuit is described; none shown.",
+    "No pumps are named for rich water, lean water or reflux; none added."
+  ]
+}

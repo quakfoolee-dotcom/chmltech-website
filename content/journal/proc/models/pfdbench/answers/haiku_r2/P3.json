@@ -1,0 +1,42 @@
+{
+  "process": "P3",
+  "units": [
+    {"tag": "T-101", "type": "tank", "name": "Acid circulation tank"},
+    {"tag": "C-101", "type": "absorber", "name": "Drying tower"},
+    {"tag": "C-102", "type": "absorber", "name": "Intermediate absorption tower"},
+    {"tag": "C-103", "type": "absorber", "name": "Final absorption tower"},
+    {"tag": "K-101", "type": "blower", "name": "Main blower"},
+    {"tag": "H-101", "type": "furnace", "name": "Sulfur furnace"},
+    {"tag": "E-101", "type": "boiler", "name": "Waste heat boiler"},
+    {"tag": "E-102", "type": "cooler", "name": "Gas cooler"},
+    {"tag": "R-101", "type": "reactor", "name": "First converter stage"},
+    {"tag": "R-102", "type": "reactor", "name": "Second converter stage"}
+  ],
+  "streams": [
+    {"id": "S1", "from": "BL", "to": "C-101", "description": "Atmospheric air"},
+    {"id": "S2", "from": "C-101", "to": "K-101", "description": "Dried air"},
+    {"id": "S3", "from": "K-101", "to": "H-101", "description": "Dried air to sulfur furnace"},
+    {"id": "S4", "from": "BL", "to": "H-101", "description": "Molten sulfur"},
+    {"id": "S5", "from": "H-101", "to": "E-101", "description": "Hot SO2 gas from furnace"},
+    {"id": "S6", "from": "BL", "to": "E-101", "description": "Boiler feed water"},
+    {"id": "S7", "from": "E-101", "to": "BL", "description": "Steam export"},
+    {"id": "S8", "from": "E-101", "to": "R-101", "description": "Cooled SO2 gas to first converter stage"},
+    {"id": "S9", "from": "R-101", "to": "E-102", "description": "SO2/SO3 gas from first converter stage"},
+    {"id": "S10", "from": "E-102", "to": "C-102", "description": "Cooled gas to intermediate absorption tower"},
+    {"id": "S11", "from": "C-102", "to": "R-102", "description": "Gas to second converter stage"},
+    {"id": "S12", "from": "R-102", "to": "C-103", "description": "Converted gas to final absorption tower"},
+    {"id": "S13", "from": "C-103", "to": "BL", "description": "Tail gas to stack"},
+    {"id": "S14", "from": "BL", "to": "T-101", "description": "Dilution water"},
+    {"id": "S15", "from": "T-101", "to": "C-101", "description": "Acid to drying tower"},
+    {"id": "S16", "from": "C-101", "to": "T-101", "description": "Acid from drying tower"},
+    {"id": "S17", "from": "T-101", "to": "C-102", "description": "Acid to intermediate absorption tower"},
+    {"id": "S18", "from": "C-102", "to": "T-101", "description": "Acid from intermediate absorption tower"},
+    {"id": "S19", "from": "T-101", "to": "C-103", "description": "Acid to final absorption tower"},
+    {"id": "S20", "from": "C-103", "to": "T-101", "description": "Acid from final absorption tower"},
+    {"id": "S21", "from": "T-101", "to": "BL", "description": "Product acid to storage"}
+  ],
+  "open_questions": [
+    "No acid circulation pumps are named; the acid lines to and from the three towers are drawn without pumps.",
+    "The number of catalyst beds and any interbed cooling in each converter stage are not stated; each stage is drawn as one reactor."
+  ]
+}
