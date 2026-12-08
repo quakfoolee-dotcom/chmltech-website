@@ -1,0 +1,543 @@
+{
+ "slug": "can-a-physics-informed-neural-network-replace-a-cfd-solver-three-tests-against-a-conventional-solver",
+ "volume": 106,
+ "issue": 35,
+ "published": "2026-12-08",
+ "revised": "2026-12-08",
+ "title": "Can a Physics-Informed Neural Network Replace a CFD Solver? Three Tests Against a Conventional Solver",
+ "short_title": "PINNs Against a Conventional Solver",
+ "meta": "Physics-informed neural networks against finite differences and OpenFOAM on a boundary layer, the lid-driven cavity and two inverse problems.",
+ "author": {
+  "name": "Quak Foo Lee",
+  "role": "Chief Technology Officer",
+  "org": "Chmltech Ltd.",
+  "division": "Division of Artificial Intelligence and Machine Learning",
+  "location": "Vancouver, BC, Canada"
+ },
+ "abstract": "A physics-informed neural network (PINN) solves a differential equation without a mesh, by training a network to satisfy the equation at scattered points. It is tested here against a conventional solver on three problems with known answers, on one processor core with no GPU, with three random seeds per setting. On a one-dimensional boundary layer the PINN was accurate where the solution was smooth, with largest errors of 9.9 × 10⁻⁶ to 4.7 × 10⁻⁵ at Péclet number 50, but each run took about 20 s, while finite differences matched it in about 1.5 ms. At Péclet number 200 it missed the layer in every seed; with ten times more points one seed in three found it. Its error spread by a factor of about 700 with the optimizer, the points and the seed. In the lid-driven cavity at Reynolds number 100 the PINN reproduced the vortex, but too weakly: after about 23 min of training its velocities were within only 11.2% to 16.0% of OpenFOAM's, and OpenFOAM was more accurate on a 32 × 32 mesh solved in 240 ms. Recovering a Péclet number from 12 noisy readings, the PINN matched least squares; recovering a Reynolds number from 25, it needed far more training than the solver search needed time, ending at Re 103.4 to 111.0 against the noise-limited 97.6. On these tests a PINN did not replace a conventional solver; inverse problems with many unknowns, its suggested niche, were not tested.",
+ "keywords": [
+  "physics-informed neural network",
+  "PINN",
+  "computational fluid dynamics",
+  "scientific machine learning",
+  "lid-driven cavity",
+  "convection-diffusion",
+  "inverse problem",
+  "OpenFOAM"
+ ],
+ "sections": [
+  {
+   "num": "1",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "p": "A physics-informed neural network (PINN) solves a differential equation without a mesh. A small neural network takes the position as its input and returns the solution there; it is trained so that the equation holds at a scatter of points inside the domain and the boundary conditions hold on its edge [1]. The derivatives the equation needs come from the network itself, by automatic differentiation. Since 2019 the idea has drawn a large literature and much promise: no mesh to build, one method for forward and inverse problems, measured data mixed in as easily as the equations [2]."
+    },
+    {
+     "p": "A process engineer who already runs CFD with a conventional solver, such as the finite-volume code OpenFOAM [3] used throughout this site's CFD series [4], needs a plainer answer: on the flows a process engineer meets, is a PINN as accurate as the solver, does it cost less, and how often does it simply fail? The evidence in the literature is mixed. Studies of training have shown why PINNs struggle with steep gradients and stiff problems [5–7]. A careful comparison with the finite element method on several standard equations found that PINNs did not outperform it in solution time and accuracy, although in some tests the trained network was faster to evaluate [8]. A review of machine learning for fluid equations found that 60 of 76 papers claiming to beat a standard numerical method had compared against a weak baseline [9]."
+    },
+    {
+     "p": "This paper runs the comparison on three tests a reader can repeat on an ordinary computer, each with a known answer and each with a strong conventional baseline. The tests go from easy to hard: a one-dimensional convection–diffusion problem with an exact solution and a boundary layer that sharpens as the Péclet number rises; the lid-driven cavity, the standard first test of any flow solver; and two inverse problems, in which a physical parameter is recovered from a handful of noisy measurements, the task where PINNs are most often said to shine. Every PINN configuration was trained with three random seeds, because a PINN's answer depends on its random start. All runs used one processor core and no graphics processor (GPU), which is the honest set-up for a small company but not the one most PINN papers use."
+    },
+    {
+     "p": "Two earlier papers in this journal looked at neural networks and CFD from other sides. Issue 25 trained surrogate models on solved CFD cases, so that they learn from data rather than from the equations [10]; Issue 28 asked whether an AI agent can set up and run a CFD case [11]. A PINN is a third way: it replaces the solver, not the engineer or the case library."
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "How a PINN Works",
+   "blocks": [
+    {
+     "p": "For a steady problem with the differential equation \\(\\mathcal{N}[u] = 0\\) in the domain and boundary condition \\(u = g\\) on its edge, the network \\(u_\\theta(\\mathbf{x})\\) with weights \\(\\theta\\) is trained to minimize the loss of Eq. (1):"
+    },
+    {
+     "tex": "\\begin{aligned} \\mathcal{L}(\\theta) = {} & \\frac{1}{N_r} \\sum_{i=1}^{N_r} \\big| \\mathcal{N}[u_\\theta](\\mathbf{x}_i) \\big|^2 \\\\ & + \\frac{w_b}{N_b} \\sum_{j=1}^{N_b} \\big| u_\\theta(\\mathbf{x}_j) - g(\\mathbf{x}_j) \\big|^2 \\end{aligned}",
+     "n": 1
+    },
+    {
+     "p": "The first sum is the equation residual at \\(N_r\\) collocation points \\(\\mathbf{x}_i\\) inside the domain; the second is the boundary error at \\(N_b\\) points on the edge, with weight \\(w_b\\). In the inverse problems a third term is added, the mean squared misfit to \\(N_d\\) measurements, \\(\\frac{1}{N_d} \\sum_k \\big| u_\\theta(\\mathbf{x}_k) - u_k^{\\text{data}} \\big|^2\\). In an inverse problem an unknown physical parameter, such as a Péclet or Reynolds number, is simply made trainable alongside the weights. The loss is minimized with the Adam optimizer [12] and then with the quasi-Newton method L-BFGS [13], the usual recipe [1]. Nothing in Eq. (1) needs a mesh, but the collocation points play the same part: where the solution changes quickly, there must be enough of them."
+    },
+    {
+     "p": "A conventional solver instead divides the domain into cells or nodes, replaces the derivatives with differences between neighbours, and solves the resulting algebraic equations [14]. Its error is controlled: halving the spacing of a second-order scheme cuts the error by about four [15], and three meshes give an estimate of the remaining error, as Issue 31 showed [16]; and its answers can be checked against hand calculations [17]. A PINN has no such rule. Its error depends on the network size, the points, the optimizer, the loss weights and the random start, and the loss value does not say how far the answer is from the truth."
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "The Three Tests",
+   "blocks": [
+    {
+     "p": "Table 1 sets out the tests. The PINNs were written in PyTorch [18] 2.15.0 and trained on one core of an Intel Xeon processor at 2.10 GHz with no GPU; times are CPU seconds of the training or solving process (time.process_time in Python, ExecutionTime in OpenFOAM), excluding start-up and plotting."
+    },
+    {
+     "h3": "3.1 Boundary layer"
+    },
+    {
+     "p": "The one-dimensional problem of Eq. (2) is the simplest model of a fluid carrying a dissolved species towards a wall where its concentration is held fixed, a heated or cooled surface, or a membrane:"
+    },
+    {
+     "tex": "\\begin{aligned} & \\frac{dc}{dx} = \\frac{1}{\\mathrm{Pe}} \\frac{d^2 c}{dx^2}, \\quad c(0) = 0, \\; c(1) = 1 \\\\ & c(x) = \\frac{e^{\\mathrm{Pe}\\, x} - 1}{e^{\\mathrm{Pe}} - 1} \\end{aligned}",
+     "n": 2
+    },
+    {
+     "p": "At Pe = 1 the profile is nearly a straight line; at Pe = 200 the whole change happens in a layer about 1/Pe = 0.005 thick at x = 1. The residual was written in the normalized form of Eq. (2), as a careful user would; written as \\(\\mathrm{Pe}\\, c' - c''\\), the residual would be up to Pe times larger and would outweigh the boundary conditions in the loss. Errors are measured at 2,001 evenly spaced points as the largest absolute difference from the exact solution; finite-difference values between nodes are interpolated linearly, as a PINN gives values everywhere. At the nodes themselves the finite-difference errors are smaller still, by a factor of 3 to 20 on grids of 161 nodes or more."
+    },
+    {
+     "h3": "3.2 Lid-driven cavity"
+    },
+    {
+     "p": "The cavity is a square box of water whose lid slides at constant speed; it drives one large vortex and two small corner eddies. At Re = 100 the flow is steady and laminar, and Ghia et al. tabulated its velocities on a 129 × 129 grid [19]; it is also the case on which the OpenFOAM runs of Issue 31 were checked [16]. The PINN learns the velocity components u, v and the pressure p from the two momentum equations and the continuity equation, Eq. (3), with u = 1 on the lid and u = v = 0 on the other walls:"
+    },
+    {
+     "tex": "\\begin{aligned} u\\,\\frac{\\partial u}{\\partial x} + v\\,\\frac{\\partial u}{\\partial y} + \\frac{\\partial p}{\\partial x} &= \\frac{1}{\\mathrm{Re}}\\nabla^2 u \\\\ u\\,\\frac{\\partial v}{\\partial x} + v\\,\\frac{\\partial v}{\\partial y} + \\frac{\\partial p}{\\partial y} &= \\frac{1}{\\mathrm{Re}}\\nabla^2 v \\\\ \\frac{\\partial u}{\\partial x} + \\frac{\\partial v}{\\partial y} &= 0 \\end{aligned}",
+     "n": 3
+    },
+    {
+     "p": "The lid meets the still side walls at the top corners, where the velocity jumps from 1 to 0. A finite-volume solver absorbs that jump in one row of cells; a smooth network cannot represent it, and the boundary points nearest the corners ask it for two values at almost the same place. The corner points themselves were left out. Two wall weights were tried, \\(w_b\\) = 1 and 10, three seeds each. The PINN fields are compared with the OpenFOAM solution on 128 × 128 cells, interpolated to 100 × 100 points, as the relative error \\(\\lVert \\mathbf{u}_\\theta - \\mathbf{u}_{\\mathrm{OF}} \\rVert / \\lVert \\mathbf{u}_{\\mathrm{OF}} \\rVert\\), and the centreline velocity with Ghia's table."
+    },
+    {
+     "h3": "3.3 Inverse problems"
+    },
+    {
+     "p": "In the one-dimensional inverse problem, Pe is unknown and twelve readings of c were drawn at random positions between x = 0.05 and 0.95, with Gaussian noise of standard deviation 0.01 (1% of the range of c), in three independent draws. The conventional route fits Pe by least squares with the exact solution of Eq. (2), which stands for a converged solver; a finite-difference model on 201 nodes gave the same estimates to within 0.01%. In the cavity, Re is unknown and 25 readings of u and v were taken at random interior points of the OpenFOAM 128 × 128 solution, with noise of 0.01 of the lid speed. The conventional route runs OpenFOAM on the coarser 64 × 64 mesh inside a bounded one-variable search, one solve per trial value, so that its model is not exactly the one that made the data, as in practice."
+    },
+    {
+     "table": {
+      "n": 1,
+      "caption": "The three tests, their reference answers and the two ways of solving them.",
+      "head": [
+       "Test",
+       "Equation and conditions",
+       "Reference",
+       "Conventional solver",
+       "PINN"
+      ],
+      "rows": [
+       [
+        "1. Boundary layer",
+        "\\(c' = c''/\\mathrm{Pe}\\) on 0 < x < 1, c(0) = 0, c(1) = 1; Pe = 1, 10, 50, 200",
+        "Exact solution",
+        "Central (second-order) and upwind (first-order) finite differences, 11 to 5,121 nodes",
+        "3 hidden layers of 32 tanh units; 201 evenly spaced points; Adam 5,000 steps (learning rate \\(10^{-3}\\)), then L-BFGS up to 2,000 iterations; double precision (64-bit)"
+       ],
+       [
+        "2. Lid-driven cavity",
+        "Steady incompressible Navier–Stokes in a unit square, lid speed 1, Re = 100",
+        "Ghia et al. [19]; OpenFOAM on 128 × 128 cells",
+        "OpenFOAM v1912 simpleFoam, second-order, on 32 × 32, 64 × 64 and 128 × 128 cells",
+        "5 hidden layers of 50 tanh units (10,503 weights); 2,500 random points, redrawn every 1,000 steps; 101 points per wall; Adam 15,000 steps (learning rate \\(10^{-3}\\), then \\(10^{-4}\\) after step 10,000), then L-BFGS up to about 2,000 loss evaluations; single precision (32-bit)"
+       ],
+       [
+        "3a. Inverse, 1D",
+        "Test 1 with Pe unknown (true value 8), twelve readings of c with 1% noise",
+        "True Pe",
+        "Least squares on Pe with the exact solution (bounded scalar search)",
+        "As test 1, Pe trainable from 2, plus data term"
+       ],
+       [
+        "3b. Inverse, cavity",
+        "Test 2 with Re unknown (true value 100), 25 readings of u and v with 1% noise",
+        "True Re",
+        "OpenFOAM 64 × 64 inside a bounded scalar search on Re",
+        "As test 2, viscosity trainable from Re = 50, plus data term"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "Results",
+   "blocks": [
+    {
+     "h3": "4.1 The boundary layer"
+    },
+    {
+     "p": "Figure 1 shows the profiles. Up to Pe = 50 the PINN follows the exact solution closely in all three seeds, with largest errors of \\(1.2 \\times 10^{-6}\\) to \\(2.7 \\times 10^{-6}\\) at Pe = 1, \\(5.0 \\times 10^{-6}\\) to \\(7.3 \\times 10^{-5}\\) at Pe = 10 and \\(9.9 \\times 10^{-6}\\) to \\(4.7 \\times 10^{-5}\\) at Pe = 50. At Pe = 200 all three seeds missed the layer entirely and produced the same straight line, c ≈ 0.40 + 0.20x, with a largest error of 0.59. The line misses both boundary values by about 0.4; it is the compromise that balances the equation residual (0.04) against the boundary error (0.16), and the training loss stuck at their sum, 0.20, against \\(3.9 \\times 10^{-7}\\) at Pe = 50. With 201 evenly spaced points the layer holds only one or two of them, and the network settles on a smooth curve that meets neither the layer nor the boundary values, as the literature describes [5, 7]. With evenly spaced points, at least, the loss gave the failure away. Two common remedies did not rescue it (three seeds each, 201 points). Boundary conditions built into the network, c = x + x(1 − x)N(x), gave largest errors of 0.10 to 0.16. Points clustered towards the wall, with soft boundary conditions, drove the loss down to \\(3.9 \\times 10^{-6}\\) to \\(1.5 \\times 10^{-5}\\) and still gave largest errors of 1.006 to 1.011: the network jumped to 1 between the sparse points near x = 0. Both together failed the same way (errors 1.01 to 1.02, loss at most \\(2.1 \\times 10^{-6}\\)). With clustered points the loss gave no warning at all. With ten times as many points, 2,001, the three seeds gave three different answers: one found the layer (largest error \\(4.8 \\times 10^{-5}\\), loss \\(8.9 \\times 10^{-7}\\)), one found it only in part (largest error \\(1.8 \\times 10^{-2}\\)) and one failed as before (0.59, loss 0.20), each after about 83 s of training."
+    },
+    {
+     "fig": {
+      "n": 1,
+      "id": "fig1-layer",
+      "caption": "Concentration profiles of the boundary-layer test at Pe = 10, 50 and 200, near the wall at x = 1: the exact solution, central differences on 161 nodes and the PINN with three random seeds (201 points; at Pe = 200 also with 2,001 points, dotted). At Pe = 200 the PINN with 201 points misses the layer in every seed.",
+      "alt": "Three line charts of concentration against position. At Pe 10 and 50 all curves lie on top of each other, rising steeply near x = 1. At Pe 200 the dashed PINN lines run flat at about 0.58 across the zoomed range while the exact curve and the finite-difference dots stay near zero and rise sharply in the last few hundredths; of the dotted PINN curves with more points, one follows the exact curve.",
+      "source": ""
+     }
+    },
+    {
+     "p": "Table 2 collects the numbers. The finite-difference solves took between 158 µs and 1.6 ms of CPU time, on every grid, against 20 s for each PINN (Figure 3). To match the PINN's median error, central differences needed 641 nodes at Pe = 1, 641 at Pe = 10 and 5,121 at Pe = 50, and did it about 13,000 times faster at Pe = 50 and tens of thousands of times faster at the lower Péclet numbers. At Pe = 200 central differences on 641 nodes were within \\(8.7 \\times 10^{-3}\\), and first-order upwind differences, which never oscillate, within \\(5.5 \\times 10^{-2}\\). The PINN reaches small errors on smooth problems, smaller than a modest grid, but in one dimension a grid fine enough to match it costs a millisecond or two."
+    },
+    {
+     "fig": {
+      "n": 2,
+      "id": "fig2-explorer",
+      "caption": "The three tests live. Boundary layer: the solved concentration across the domain as Pe steps from 1 to 200, with the exact solution, central differences and the PINN, and the largest error against CPU time for every grid and every seed. Cavity: OpenFOAM beside the PINN, drawn as speed with tracers moving in each solved flow, and the centreline velocity against Ghia et al. Where it is wrong: the size of the velocity difference between the PINN and OpenFOAM. Inverse problem: the noisy readings and how each method's estimate of Re converged. The figure cycles through the views and keeps animating when one is picked; the printed figure shows the Pe = 50 error against cost, the two cavity flows and their difference.",
+      "alt": "A live figure with five views. In print: a chart of error against CPU time on log scales where the finite-difference line sits at the far left and the PINN points at the far right; two square maps of flow speed in the cavity, almost identical, with a single vortex; and an error map whose largest values lie at the top corners and down the right-hand side.",
+      "source": "",
+      "live": "pinn"
+     }
+    },
+    {
+     "fig": {
+      "n": 3,
+      "id": "fig3-cost",
+      "caption": "Largest error against CPU time for the boundary-layer test: central and upwind finite differences on 11 to 5,121 nodes and the PINN (three seeds; at Pe = 200 also with 2,001 points, squares). Both axes are logarithmic.",
+      "alt": "Four log–log charts. In each, the finite-difference curves sit at the far left, between about a tenth of a millisecond and a few milliseconds, with the central-difference error falling steeply as nodes are added; the PINN points sit at the far right, at about 20 seconds. At Pe 200 the PINN points with 201 points lie at the top, near an error of 0.6, and the squares for 2,001 points spread from 0.6 down to below 0.0001.",
+      "source": ""
+     }
+    },
+    {
+     "table": {
+      "n": 2,
+      "caption": "Boundary-layer test: largest error of the PINN (three seeds) and of central differences, with CPU times.",
+      "head": [
+       "Pe",
+       "PINN largest error, 3 seeds",
+       "PINN CPU time per run",
+       "Central differences, 641 nodes",
+       "Nodes to match the PINN's median",
+       "CPU time of that grid"
+      ],
+      "rows": [
+       [
+        "1",
+        "\\(1.2 \\times 10^{-6}\\) to \\(2.7 \\times 10^{-6}\\)",
+        "20 s",
+        "\\(4.8 \\times 10^{-7}\\)",
+        "641",
+        "369 µs"
+       ],
+       [
+        "10",
+        "\\(5.0 \\times 10^{-6}\\) to \\(7.3 \\times 10^{-5}\\)",
+        "21 s",
+        "\\(2.8 \\times 10^{-5}\\)",
+        "641",
+        "333 µs"
+       ],
+       [
+        "50",
+        "\\(9.9 \\times 10^{-6}\\) to \\(4.7 \\times 10^{-5}\\)",
+        "20 s",
+        "\\(6.5 \\times 10^{-4}\\)",
+        "5,121",
+        "1.5 ms"
+       ],
+       [
+        "200",
+        "0.59 in every seed (failed)",
+        "21 s",
+        "\\(8.7 \\times 10^{-3}\\)",
+        "–",
+        "–"
+       ],
+       [
+        "200, 2,001 points",
+        "\\(4.8 \\times 10^{-5}\\), \\(1.8 \\times 10^{-2}\\), 0.59",
+        "83 s",
+        "\\(8.7 \\times 10^{-3}\\)",
+        "–",
+        "–"
+       ]
+      ]
+     }
+    },
+    {
+     "h3": "4.2 How much the settings matter"
+    },
+    {
+     "p": "A finite-difference user chooses a scheme and a grid, and the error follows predictably. A PINN user chooses the network width and depth, the number and placement of points, the optimizer and its learning rate, the loss weights and the seed, and the error does not follow predictably. Figure 4 shows the Pe = 50 test with one setting changed at a time, three seeds each. Over these 24 runs the largest error ran from \\(9.9 \\times 10^{-6}\\) to \\(6.9 \\times 10^{-3}\\), a factor of about 700. The optimizer mattered most: without L-BFGS, Adam alone for 20,000 steps gave errors of \\(4.0 \\times 10^{-4}\\) to \\(6.9 \\times 10^{-3}\\) after 47 s, about a hundred times worse than the baseline. The random seed came second: with only 51 points, two seeds gave errors near \\(3.1 \\times 10^{-5}\\) and the third \\(6.2 \\times 10^{-3}\\); with the baseline settings the best and worst seed differed by a factor of 5. More points did not help on average (801 points gave \\(1.1 \\times 10^{-4}\\) in 40 s), and width and learning rate moved the error by factors of a few. None of this is visible in the loss alone, and for a problem without an exact solution none of it can be checked without a conventional solve."
+    },
+    {
+     "fig": {
+      "n": 4,
+      "id": "fig4-hyper",
+      "caption": "Largest error of the PINN for the boundary layer at Pe = 50, with one setting changed from the baseline at a time; three seeds each. The lines are central differences on 641 and 2,561 nodes for comparison.",
+      "alt": "A dot chart on a logarithmic scale. Most configurations sit between about 0.00001 and 0.0001, scattered by seed; one seed with 51 points and all three seeds with Adam alone sit near or above 0.001, above the line for 641 finite-difference nodes.",
+      "source": ""
+     }
+    },
+    {
+     "h3": "4.3 The lid-driven cavity"
+    },
+    {
+     "p": "Table 3 sets the cavity results side by side. OpenFOAM converged on all three meshes, in 240 ms (32 × 32), 2.8 s (64 × 64) and 40 s (128 × 128) of CPU time, with no skipped solves. Against Ghia's table its centreline velocity was within 0.0024 RMS on 128 × 128 cells (as a fraction of the lid speed), and its lowest centreline velocity was −0.2138, close to the extrapolated −0.2140 of Issue 27 [20]. The reference has an error of its own. From the three meshes, Richardson extrapolation puts the 128 × 128 field's error at about 3.6% in the field norm used here, but that figure is dominated by the two top corners, where the solution is singular and converges slowly (observed order 0.7); away from the corners (outside a radius of 0.1) the estimate is about 0.2% (order 1.9). Against Ghia's table the RMS difference grows as the mesh is refined (0.0015, 0.0019, 0.0024) while the lowest velocity converges, because Ghia's tabulated values, from a 129 × 129 grid, differ from the converged solution by up to about 0.005. Ghia's table therefore checks a solution only to about 0.003, and the 128 × 128 OpenFOAM field is used as the reference for the PINN."
+    },
+    {
+     "p": "The PINN with \\(w_b\\) = 1 took 23 min to 24 min per seed: about 35 times the CPU time of the 128 × 128 OpenFOAM run, and about 5,900 times that of the 32 × 32 run, which was still more accurate. Its velocity field differed from that solution by 11.2% to 16.0% over the cavity, against 2.3% for OpenFOAM on 64 × 64 cells and 6.1% on 32 × 32. Against Ghia's centreline it was off by 0.018 to 0.026 RMS, up to 0.048 at one point, and its lowest centreline velocity was −0.183 to −0.164 (Figure 5). The flow pattern is right; at this training budget the numbers are those of a coarse mesh. In short, even OpenFOAM's 32 × 32 mesh, solved in 240 ms, was more accurate than the median PINN seed."
+    },
+    {
+     "fig": {
+      "n": 5,
+      "id": "fig5-cavity",
+      "caption": "The lid-driven cavity at Re = 100: (a) speed and streamlines from OpenFOAM on 128 × 128 cells; (b) the same from the PINN (the seed with the median error, wall weight 1); (c) the size of their velocity difference, as a fraction of the lid speed; (d) u on the vertical centreline from OpenFOAM, the three PINN seeds and Ghia et al. (1982).",
+      "alt": "Two square maps of speed with white streamlines showing one large clockwise vortex; the PINN's is slightly weaker. An error map with its darkest spots at the two top corners and a band of larger error down the right-hand side, where the flow turns downward. A chart of centreline velocity against height on which the OpenFOAM line passes through Ghia's squares and the three PINN dashed lines fall short of them, most of all near the lowest point of the profile.",
+      "source": ""
+     }
+    },
+    {
+     "p": "Where is the PINN wrong (Figure 2, \"Where it is wrong\")? The largest local differences, 0.27 to 0.29 of the lid speed, sit at the grid point next to a top corner, where the moving lid meets a still wall and the velocity jumps; a smooth network cannot follow that jump, and the boundary points nearest the corners ask it for two values at almost the same place. But most of the error is elsewhere. Averaged over the points within 0.1 of the cavity width from a wall, the velocity difference was 0.017 to 0.024 of the lid speed; in the interior it was larger, 0.026 to 0.039. The PINN's vortex is too weak throughout, by about 19% at the lowest point of the centreline profile. The training history (Figure 6) shows why. The equation residual fell to about \\(1.0 \\times 10^{-4}\\) and the wall error to about \\(2.6 \\times 10^{-4}\\), and both were still falling when training stopped: the wall term cannot reach zero at the corners, the optimizer trades it against the equations, and a compromise that is still converging leaves the vortex weaker than it should be. Training longer helps, but not enough: run again for seed 0 with a cap of 10,000 L-BFGS loss evaluations, the optimizer stopped after 4,596, when its line search failed in single precision while the loss was still falling, at 12.0% against OpenFOAM (from 16.0%) and a lowest centreline velocity of −0.177, after 27 min of CPU time in all. Raising the wall weight to 10 helped: the wall error fell to about \\(1.5 \\times 10^{-5}\\) while the equation residual rose to about \\(2.7 \\times 10^{-4}\\), the vortex strengthened (lowest centreline velocity −0.179 to −0.200) and the median error against OpenFOAM fell from 14.2% to 9.3%, still no better than OpenFOAM on a 32 × 32 mesh. The seeds spread from 8.6% to 15.2%, so the seed mattered about as much as the weight. The weight is a setting the user has to find by trial, against a reference that a real problem would not have [5]."
+    },
+    {
+     "fig": {
+      "n": 6,
+      "id": "fig6-loss",
+      "caption": "Training history of the cavity PINNs: the mean squared equation residual (solid) and wall error (dotted) for each seed, with wall weight 1 (a) and 10 (b). The dashed line marks the switch from Adam to L-BFGS.",
+      "alt": "Two charts of loss against training step on a logarithmic scale. In both, the equation residual and the wall error fall slowly during Adam, drop faster once L-BFGS starts and are still falling at the end; with weight 10 the wall error is lower and the residual higher.",
+      "source": ""
+     }
+    },
+    {
+     "table": {
+      "n": 3,
+      "caption": "Lid-driven cavity at Re = 100 and the cavity inverse problem: accuracy and CPU time.",
+      "head": [
+       "Method",
+       "Velocity error against OpenFOAM 128 × 128",
+       "Centreline RMS against Ghia",
+       "Lowest centreline u",
+       "CPU time"
+      ],
+      "rows": [
+       [
+        "OpenFOAM, 32 × 32",
+        "6.1%",
+        "0.0015",
+        "−0.2106",
+        "240 ms"
+       ],
+       [
+        "OpenFOAM, 64 × 64",
+        "2.3%",
+        "0.0019",
+        "−0.2132",
+        "2.8 s"
+       ],
+       [
+        "OpenFOAM, 128 × 128",
+        "(reference)",
+        "0.0024",
+        "−0.2138",
+        "40 s"
+       ],
+       [
+        "PINN, wall weight 1, 3 seeds",
+        "11.2% to 16.0%",
+        "0.018 to 0.026",
+        "−0.164 to −0.183",
+        "23 min to 24 min"
+       ],
+       [
+        "PINN, wall weight 10, 3 seeds",
+        "8.6% to 15.2%",
+        "0.017 to 0.027",
+        "−0.179 to −0.200",
+        "24 min (median)"
+       ],
+       [
+        "PINN, wall weight 1, L-BFGS cap 10,000 evaluations (stopped at 4,596), seed 0",
+        "12.0%",
+        "0.019",
+        "−0.177",
+        "27 min"
+       ],
+       [
+        "Inverse: PINN, L-BFGS cap 2,000 evaluations, 3 seeds (Re 124.4 to 139.2)",
+        "5.7% to 7.5%",
+        "–",
+        "–",
+        "24 min (median)"
+       ],
+       [
+        "Inverse: PINN, L-BFGS cap 10,000 evaluations, 3 seeds (Re 103.4 to 111.0)",
+        "3.4% to 4.4%",
+        "–",
+        "–",
+        "28 min to 37 min"
+       ],
+       [
+        "Inverse: OpenFOAM 64 × 64 search, nine solves (Re 97.7)",
+        "–",
+        "–",
+        "–",
+        "26 s in all"
+       ]
+      ]
+     }
+    },
+    {
+     "h3": "4.4 Where PINNs are said to shine: inverse problems"
+    },
+    {
+     "p": "In an inverse problem the PINN needs no change of method: the unknown parameter becomes one more trainable number and the measurements one more term in the loss. A conventional solver has to be wrapped in an optimizer, solved many times, or differentiated. Figure 7 compares the two."
+    },
+    {
+     "p": "In one dimension the PINN recovered Pe = 8 to within 1.1% to 2.0% over nine runs (three noise draws, three seeds), and least squares with the exact solution to within 1.5% to 2.7% over the three draws. Both are limited by the noise: the least-squares standard error was about ±3.2% at two standard errors, and the PINN and least-squares estimates for the same draw differed by only 0.3% to 0.7%. The seed hardly mattered here: for each draw the three seeds agreed to within 0.01% of Pe, because the data pin down the solution. The least-squares fit needed at most 16 evaluations of the exact solution and 148 µs of CPU time; the PINN 20 s. With a finite-difference model in place of the exact solution the fit would still take milliseconds."
+    },
+    {
+     "p": "In the cavity, the PINN started from Re = 50 and, with the training budget of the forward runs (L-BFGS capped at 2,000 loss evaluations), stopped at Re = 124.4 to 139.2 over three seeds, 24.4% to 39.2% high, after 24 min per seed. Its estimate was still falling fast when the cap was reached (Figure 7b), so a user would at least have seen that training had not converged. Run again with a cap of 10,000 evaluations, the three seeds stopped after 7,280 to 10,221 evaluations (one at the cap, two when L-BFGS's line search stalled in single precision), at Re = 103.4 to 111.0 (3.4% to 11.0% from the true value), with flow fields within 3.4% to 4.4% of OpenFOAM's, after 28 min to 37 min of CPU time. At the stop the estimates were still drifting down by 0.5 to 1.1 per 1,000 evaluations, so these are not fully converged values. Most of the first error was therefore under-training at a fixed budget, not a bias the forward solution passed on. The OpenFOAM search took nine solves on the 64 × 64 mesh, 26 s of CPU time in all, and found Re = 97.7, 2.3% low. That error is the measurement noise, not the coarser mesh: with noise-free readings the same 64 × 64 search found Re = 100.1 (so the mesh costs about 0.1%), and with the noisy readings on the data's own 128 × 128 mesh it found Re = 97.6 in nine solves and 7 min. About 97.6 is the best any method can do with these 25 readings. Measured against that, all three longer-trained PINN seeds ended farther from it than the OpenFOAM search did, and each took about 64 to 85 times the search's CPU time (median 79)."
+    },
+    {
+     "fig": {
+      "n": 7,
+      "id": "fig7-inverse",
+      "caption": "Inverse problems. (a) Pe recovered from 12 noisy readings of c in three noise draws, by least squares with the exact solution (±2 standard errors) and by the PINN with three seeds; true Pe = 8. (b) Re recovered from 25 noisy velocity readings in the cavity: the PINN's estimate during training for three seeds, run on with an L-BFGS cap of 10,000 loss evaluations (circles: where the first runs stopped at the cap of 2,000), against the OpenFOAM search on 64 × 64 cells; true Re = 100.",
+      "alt": "Chart (a): for each noise draw the least-squares point and the three PINN points sit together, within a few per cent of the true value of 8. Chart (b): the three PINN curves start at Re 50, climb far above 100 during Adam, and fall steadily during L-BFGS; the runs with the higher cap carry on falling towards 100, while the OpenFOAM search line sits just below 100.",
+      "source": ""
+     }
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "What This Means for a Process Engineer",
+   "blocks": [
+    {
+     "p": "On these tests a PINN was never the cheaper way to solve a known equation. In one dimension, finite differences matched its accuracy in 0.3 to 1.5 ms; in the cavity, OpenFOAM on a 32 × 32 mesh was more accurate in a quarter of a second. Where the solution was smooth the PINN was accurate, but it failed at the first steep layer, and in the cavity its loss gave no sign of how far off it was; how well it did depended on the seed and on settings that have no counterpart in a conventional solver. The comparisons in the literature cited here point the same way on other problems [8, 9]."
+    },
+    {
+     "p": "The inverse problem is different in kind. A PINN that learns a parameter from data is no harder to set up than one that solves the forward problem. In one dimension it got the right answer. In the cavity it needed far more training than the forward problem to come near the answer, and the parameter it learns moves with every remaining error in its flow field; a few solver runs inside a one-variable search reached the limit the noise allows, faster. Its advantage could show only where that alternative is hard to build: many unknown parameters, an unknown source term or boundary condition, or sparse measurements of a field whose model is incomplete. For one or two parameters, run the solver inside an optimizer."
+    },
+    {
+     "callout": "Use a conventional solver for forward problems of the kind tested here. If a PINN is tried for an inverse problem with many unknowns or a partly known model, where the literature suggests it may have a case that this paper did not test, then: train at least three seeds and compare them; check the answer against a conventional solve of a nearby case; place points where the solution changes fastest; finish with L-BFGS; and treat a stalled boundary term or a seed that disagrees as a failed run, not a result."
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "Limits of the Study",
+   "blocks": [
+    {
+     "p": "The tests are small and canonical, chosen because their answers are known; three-dimensional, turbulent or multiphase flows were not tried, and the literature suggests PINNs find those harder still. Only plain PINNs were tested. Remedies proposed since 2019, such as adaptive loss weights [5], adaptive point placement, hard-coded boundary conditions, curriculum training [7] or Fourier features, can help, but each adds settings to choose, and the comparisons cited here still found conventional methods ahead [8, 9]. Training ran on one CPU core. On a GPU the PINNs would train much faster, which could narrow the gap against the 128 × 128 OpenFOAM run (about 35 times) but not against the 32 × 32 run that was still more accurate (about 5,900 times), nor in one dimension (thousands to tens of thousands of times), and would not change the accuracy found here. The cavity PINNs also had a fixed budget: about 23 min of training, 2,500 points, a network of 10,503 weights, soft boundary conditions, no smoothing of the singular lid corners, and single precision, in which L-BFGS stopped on line-search failures while the loss was still falling. Their numbers are those of a budget-limited PINN, not the best a PINN can do; longer runs (Sections 4.3 and 4.4) improved them but did not close the gap. The conventional baselines were run as an engineer would run them, not tuned for speed. Three seeds per configuration show the spread but cannot measure it precisely, and the hyperparameter study changed one setting at a time. The cavity data for the inverse problem came from a simulation, not an experiment."
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Conclusions",
+   "blocks": [
+    {
+     "list": [
+      "On a one-dimensional boundary layer the PINN was accurate where the solution was smooth (largest errors of \\(9.9 \\times 10^{-6}\\) to \\(4.7 \\times 10^{-5}\\) at Pe = 50) but took about 20 s per run, while central differences matched that accuracy in about 1.5 ms.",
+      "At Pe = 200 the PINN missed the boundary layer in all three seeds with 201 points; with 2,001 points, one seed in three found it. A conventional solver on 641 nodes was within \\(8.7 \\times 10^{-3}\\) in 323 µs.",
+      "The PINN's error depended on the optimizer and the random seed more than on the network: over 24 runs at Pe = 50 it spread by a factor of about 700, and Adam without L-BFGS was about a hundred times worse.",
+      "In the lid-driven cavity at Re = 100 the PINN reproduced the flow pattern, but its vortex was too weak and its velocities were within only 11.2% to 16.0% of the OpenFOAM solution after about 23 min of training; OpenFOAM was more accurate on a 32 × 32 mesh solved in 240 ms. The largest local errors sat at the lid corners. Weighting the wall conditions ten times more lowered the median error from 14.2% to 9.3%, but a real problem offers no reference against which to tune that weight.",
+      "In one dimension the PINN recovered the unknown Péclet number as well as least squares did, but took about 140,000 times longer. In the cavity, at the forward runs' training budget, its Reynolds number was still 24.4% to 39.2% high and falling; trained longer it reached Re 103.4 to 111.0, while OpenFOAM inside a one-variable search reached the noise-limited answer in 26 s. Both inverse tests favoured the conventional route.",
+      "On these tests a PINN did not replace a conventional solver, and both inverse tests favoured the conventional route. The case for a PINN, if there is one, is inverse problems with many unknowns or partly known physics [1, 2], which were not tested here; any such use should be checked across seeds and against a conventional solve."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "Appendix: A Minimal PINN",
+   "blocks": [
+    {
+     "p": "The script below trains a PINN for the boundary-layer test and compares it with finite differences. Run it at Pe = 10, where the PINN works, and at Pe = 200, where it fails."
+    },
+    {
+     "code": "\"\"\"A physics-informed neural network (PINN) for c' = c''/Pe on 0 < x < 1,\nc(0) = 0, c(1) = 1, checked against the exact solution and finite differences.\nChmltech Online Journal, Vol. 106 (PINN paper), appendix.\n\nNeeds Python 3 with NumPy, SciPy and PyTorch (CPU is enough).\nUsage: python3 pinn_appendix.py [Pe] [seed]\nTry Pe = 10 (the PINN works), then Pe = 200 (it fails, while the\nfinite-difference solve still takes about a millisecond).\n\"\"\"\nimport sys, time\nimport numpy as np, torch\nimport scipy.sparse as sp, scipy.sparse.linalg as spl\n\npe = float(sys.argv[1]) if len(sys.argv) > 1 else 10.0\nseed = int(sys.argv[2]) if len(sys.argv) > 2 else 0\ntorch.manual_seed(seed); torch.set_num_threads(1)\nexact = lambda x: np.expm1(pe * x) / np.expm1(pe)\nf64 = torch.float64\n\n# --- the PINN: a small network c(x), trained so that the equation\n#     and the boundary values hold ---------------------------------\nnet = torch.nn.Sequential(\n    torch.nn.Linear(1, 32), torch.nn.Tanh(),\n    torch.nn.Linear(32, 32), torch.nn.Tanh(),\n    torch.nn.Linear(32, 32), torch.nn.Tanh(),\n    torch.nn.Linear(32, 1)).double()\n# collocation points, and the two boundary points with their values\nx = torch.linspace(0, 1, 201, dtype=f64).reshape(-1, 1)\nx.requires_grad_(True)\nxb = torch.tensor([[0.0], [1.0]], dtype=f64)\ncb = torch.tensor([[0.0], [1.0]], dtype=f64)\n\n\ndef loss():\n    c = net(x)\n    grad = lambda f: torch.autograd.grad(f.sum(), x, create_graph=True)[0]\n    dc = grad(c)                       # c'\n    d2c = grad(dc)                     # c''\n    eq = ((dc - d2c / pe) ** 2).mean()           # the equation\n    bc = ((net(xb) - cb) ** 2).mean()            # the boundaries\n    return eq + bc\n\n\nt0 = time.process_time()\nadam = torch.optim.Adam(net.parameters(), lr=1e-3)\nfor i in range(5000):\n    adam.zero_grad(); L = loss(); L.backward(); adam.step()\nlbfgs = torch.optim.LBFGS(net.parameters(), max_iter=2000,\n                          tolerance_grad=1e-12, tolerance_change=1e-15,\n                          history_size=50, line_search_fn=\"strong_wolfe\")\n\n\ndef closure():\n    lbfgs.zero_grad(); L = loss(); L.backward(); return L\n\n\nlbfgs.step(closure)\nt_pinn = time.process_time() - t0\nxt = np.linspace(0, 1, 2001)\nwith torch.no_grad():\n    c_pinn = net(torch.tensor(xt).reshape(-1, 1)).numpy().ravel()\n\n\n# --- the conventional solve: central differences on n nodes ----------\ndef fd(n):\n    h = 1.0 / (n - 1); m = n - 2; D = 1.0 / pe\n    lo, di, up = -D / h**2 - 1 / (2 * h), 2 * D / h**2, -D / h**2 + 1 / (2 * h)\n    A = sp.diags([lo * np.ones(m - 1), di * np.ones(m), up * np.ones(m - 1)],\n                 [-1, 0, 1], format=\"csc\")\n    b = np.zeros(m); b[-1] = -up\n    return np.concatenate([[0.0], spl.spsolve(A, b), [1.0]])\n\n\nprint(f\"Pe = {pe:g}; final loss {float(loss().detach()):.2e}\")\nerr = np.max(np.abs(c_pinn - exact(xt)))\nprint(f\"PINN: max error {err:.1e} in {t_pinn:.1f} s of CPU\")\nfd(161)                                # warm-up call, not timed\nfor n in (161, 641, 2561):\n    t0 = time.process_time(); c = fd(n); t = time.process_time() - t0\n    err = np.max(np.abs(np.interp(xt, np.linspace(0, 1, n), c) - exact(xt)))\n    print(f\"FD {n:5d} nodes: max error {err:.1e} in {t * 1000:.2f} ms of CPU\")",
+     "caption": "A PINN for c′ = c″/Pe against finite differences (Python 3 with NumPy, SciPy and PyTorch; CPU only)."
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Raissi, M., Perdikaris, P., &amp; Karniadakis, G. E. (2019). Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. <em>Journal of Computational Physics, 378</em>, 686–707.",
+   "url": "https://doi.org/10.1016/j.jcp.2018.10.045"
+  },
+  {
+   "text": "Karniadakis, G. E., Kevrekidis, I. G., Lu, L., Perdikaris, P., Wang, S., &amp; Yang, L. (2021). Physics-informed machine learning. <em>Nature Reviews Physics, 3</em>(6), 422–440.",
+   "url": "https://doi.org/10.1038/s42254-021-00314-5"
+  },
+  {
+   "text": "OpenCFD Ltd. (2019). <em>OpenFOAM v1912 release notes</em>. OpenCFD.",
+   "url": "https://www.openfoam.com/news/main-news/openfoam-v1912"
+  },
+  {
+   "text": "Lee, Q. F. (2026). What CFD is, and when it is worth paying for. <em>Chmltech Insights</em> (CFD series, Part 1).",
+   "url": "https://www.chmltech.com/post/what-cfd-is-and-when-it-is-worth-paying-for"
+  },
+  {
+   "text": "Wang, S., Teng, Y., &amp; Perdikaris, P. (2021). Understanding and mitigating gradient flow pathologies in physics-informed neural networks. <em>SIAM Journal on Scientific Computing, 43</em>(5), A3055–A3081.",
+   "url": "https://doi.org/10.1137/20M1318043"
+  },
+  {
+   "text": "Wang, S., Yu, X., &amp; Perdikaris, P. (2022). When and why PINNs fail to train: A neural tangent kernel perspective. <em>Journal of Computational Physics, 449</em>, 110768.",
+   "url": "https://doi.org/10.1016/j.jcp.2021.110768"
+  },
+  {
+   "text": "Krishnapriyan, A. S., Gholami, A., Zhe, S., Kirby, R. M., &amp; Mahoney, M. W. (2021). Characterizing possible failure modes in physics-informed neural networks. <em>Advances in Neural Information Processing Systems, 34</em> (NeurIPS 2021).",
+   "url": "https://arxiv.org/abs/2109.01050"
+  },
+  {
+   "text": "Grossmann, T. G., Komorowska, U. J., Latz, J., &amp; Schönlieb, C.-B. (2024). Can physics-informed neural networks beat the finite element method? <em>IMA Journal of Applied Mathematics, 89</em>(1), 143–174.",
+   "url": "https://doi.org/10.1093/imamat/hxae011"
+  },
+  {
+   "text": "McGreivy, N., &amp; Hakim, A. (2024). Weak baselines and reporting biases lead to overoptimism in machine learning for fluid-related partial differential equations. <em>Nature Machine Intelligence, 6</em>(10), 1256–1269.",
+   "url": "https://doi.org/10.1038/s42256-024-00897-5"
+  },
+  {
+   "text": "Lee, Q. F. (2026). AI surrogate models for CFD: Answers in milliseconds instead of hours, and where they fail. <em>Chmltech Online Journal, 106</em>(25).",
+   "url": "https://www.chmltech.com/post/ai-surrogate-models-for-cfd-answers-in-milliseconds-and-where-they-fail"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Can an AI agent set up and run a CFD case? Fifteen attempts at five problems in OpenFOAM. <em>Chmltech Online Journal, 106</em>(28).",
+   "url": "https://www.chmltech.com/post/can-an-ai-agent-set-up-and-run-a-cfd-case-fifteen-attempts-at-five-problems-in-openfoam"
+  },
+  {
+   "text": "Kingma, D. P., &amp; Ba, J. (2015). Adam: A method for stochastic optimization. <em>3rd International Conference on Learning Representations</em> (ICLR 2015).",
+   "url": "https://arxiv.org/abs/1412.6980"
+  },
+  {
+   "text": "Liu, D. C., &amp; Nocedal, J. (1989). On the limited memory BFGS method for large scale optimization. <em>Mathematical Programming, 45</em>, 503–528.",
+   "url": "https://doi.org/10.1007/BF01589116"
+  },
+  {
+   "text": "Patankar, S. V. (1980). <em>Numerical heat transfer and fluid flow</em>. Hemisphere.",
+   "url": ""
+  },
+  {
+   "text": "Lee, Q. F. (2026). The CFD mesh: Why the same problem gives different answers. <em>Chmltech Insights</em> (CFD series, Part 3).",
+   "url": "https://www.chmltech.com/post/the-cfd-mesh-why-the-same-problem-gives-different-answers"
+  },
+  {
+   "text": "Lee, Q. F. (2026). How fine does the mesh need to be? Accuracy against computing time in three process CFD cases. <em>Chmltech Online Journal, 106</em>(31).",
+   "url": "https://www.chmltech.com/post/how-fine-does-the-mesh-need-to-be-accuracy-against-computing-time-in-three-process-cfd-cases"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Can you trust it? Checking CFD against hand calculations. <em>Chmltech Insights</em> (CFD series, Part 5).",
+   "url": "https://www.chmltech.com/post/can-you-trust-cfd-checking-it-against-hand-calculations"
+  },
+  {
+   "text": "Paszke, A., et al. (2019). PyTorch: An imperative style, high-performance deep learning library. <em>Advances in Neural Information Processing Systems, 32</em> (NeurIPS 2019).",
+   "url": "https://arxiv.org/abs/1912.01703"
+  },
+  {
+   "text": "Ghia, U., Ghia, K. N., &amp; Shin, C. T. (1982). High-Re solutions for incompressible flow using the Navier–Stokes equations and a multigrid method. <em>Journal of Computational Physics, 48</em>(3), 387–411.",
+   "url": "https://doi.org/10.1016/0021-9991(82)90058-4"
+  },
+  {
+   "text": "Lee, Q. F. (2026). A flow solver in the browser: The lattice Boltzmann method behind the live CFD figures. <em>Chmltech Online Journal, 106</em>(27).",
+   "url": "https://www.chmltech.com/post/a-flow-solver-in-the-browser-the-lattice-boltzmann-method-behind-the-live-cfd-figures"
+  }
+ ],
+ "corrections": [],
+ "downloads": [
+  {
+   "file": "pinn_appendix.py",
+   "label": "Appendix script",
+   "note": "A PINN for the boundary-layer test against finite differences (Python 3 with NumPy, SciPy and PyTorch)"
+  },
+  {
+   "file": "chmltech-pinn-vs-solver.zip",
+   "label": "Model package",
+   "note": "Every PINN and solver script, the OpenFOAM cavity cases, all run results with training histories, the summary script and README"
+  }
+ ]
+}
