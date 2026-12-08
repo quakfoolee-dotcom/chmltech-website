@@ -16,6 +16,8 @@ Reuses the operations builder (content/journal/ops/build.py: TEX equations, CODE
       figures from figure-scripts/meshcost_figs.py)
   i34 Cavitation in a globe valve: CFD against the recovery-factor method (PUBLISHED = "2026-12-07"; LIVE figure vlv34;
       model in models/valve/, figures from figure-scripts/valve_figs.py)
+  i35 Can a physics-informed neural network replace a CFD solver? (Issue 35;
+      LIVE figure pinn; runs in models/pinn/, figures from figure-scripts/pinn_figs.py)
 Models and downloadable code in content/journal/proc/models/<name>/.
 """
 import importlib.util, json, os, sys
@@ -25,7 +27,7 @@ import jmark, build
 spec = importlib.util.spec_from_file_location("opsbuild", os.path.join(HERE, "..", "ops", "build.py"))
 ops = importlib.util.module_from_spec(spec); spec.loader.exec_module(ops)
 
-PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25", "paper_v106_i26", "paper_v106_i27", "paper_v106_i28", "paper_v106_i31", "paper_v106_i34"]
+PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25", "paper_v106_i26", "paper_v106_i27", "paper_v106_i28", "paper_v106_i31", "paper_v106_i34", "paper_v106_i35"]
 DATE = "2026-11-27"
 AUTHOR = dict(build.AUTHOR, division="Division of Clean Energy Technology Innovation")
 ASSETS = os.path.join(HERE, "..", "..", "..", "assets", "journal", "code")
