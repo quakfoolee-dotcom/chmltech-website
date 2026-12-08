@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.141 — 2026-12-08
+- **Journal Vol. 106, Issue 40 (energy balances): the problem sheet is now two figures, so the text is legible on the page.** The single four-by-two sheet of E1–E8 displayed at about 55% of its drawn size; it is split into Figure 1 (E1–E4) and Figure 2 (E5–E8), two panels by two, drawn by the new `en_sheet_V2.py` with panel text one size larger, and shown at about 90%. The two sheets lift the journal's 520 px figure height cap inline (only these SVGs; the stylesheet is unchanged). Property errors are now Figure 3 and the converter outlet Figure 4. Downloads: `chmltech-energy-sheet-e1-e4.png/.drawio` and `chmltech-energy-sheet-e5-e8.png/.drawio` replace `chmltech-energy-sheet.png/.drawio`; the benchmark zip adds the V2 script and sheets (V1 kept as the record). PDF reprinted (23 pages). No result changed.
+
 ## V5.140 — 2026-12-08
 - **Journal "More from the journal" now lists a paper's own series.** New `SERIES` map and `related_slugs()` in `content/gen/journal_pages.py` (used by `add_journal_paper.py` too): a paper in a series shows the other papers of that series, in reading order, under the heading "More from this series" with the series name as the eyebrow, topped up to three with the newest journal papers if the series is shorter; papers in no series keep the three newest other papers. First series: "Claude AI for process design series" (Vol. 106, Issues 37–40); the four pages are regenerated.
 
