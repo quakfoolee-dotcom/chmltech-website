@@ -1,0 +1,27 @@
+{
+  "process": "P7",
+  "units": [
+    {"tag": "C-101", "type": "absorber", "name": "Absorber"},
+    {"tag": "E-102", "type": "heat_exchanger", "name": "Lean-rich exchanger"},
+    {"tag": "C-103", "type": "stripper", "name": "Stripper"},
+    {"tag": "E-104", "type": "cooler", "name": "Lean water cooler"},
+    {"tag": "E-105", "type": "condenser", "name": "Overhead condenser"},
+    {"tag": "V-106", "type": "separator", "name": "Reflux drum"}
+  ],
+  "streams": [
+    {"id": "S1", "from": "BL", "to": "C-101", "description": "Off-gas containing acetone vapour"},
+    {"id": "S2", "from": "C-101", "to": "BL", "description": "Cleaned gas to atmosphere"},
+    {"id": "S3", "from": "C-101", "to": "E-102", "description": "Rich water to cold side"},
+    {"id": "S4", "from": "E-102", "to": "C-103", "description": "Heated rich water to stripper"},
+    {"id": "S5", "from": "C-103", "to": "E-102", "description": "Hot lean water to hot side"},
+    {"id": "S6", "from": "E-102", "to": "E-104", "description": "Cooled lean water from hot side"},
+    {"id": "S7", "from": "E-104", "to": "C-101", "description": "Lean water to absorber"},
+    {"id": "S8", "from": "BL", "to": "C-101", "description": "Make-up water"},
+    {"id": "S9", "from": "C-103", "to": "E-105", "description": "Acetone vapour from stripper top"},
+    {"id": "S10", "from": "E-105", "to": "V-106", "description": "Condensed acetone"}
+  ],
+  "open_questions": [
+    "The description does not say where the reflux drum's liquid goes. No outlet stream is drawn from V-106: the acetone product destination and any reflux return to the stripper are not stated.",
+    "The stripper reboiler is part of the stripper (C-103) per rule 3, so no separate reboiler or heating medium is drawn."
+  ]
+}
