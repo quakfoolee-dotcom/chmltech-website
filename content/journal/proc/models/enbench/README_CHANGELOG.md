@@ -30,3 +30,5 @@ Requirements: Python 3 with NumPy, SciPy, CoolProp and iapws.
 - V1 (Dec 2026): first issue with the paper.
 
 - Dec 8 2026, at integration: the paper is published as Vol. 106, Issue 40 (built as Issue 38; Issues 35 and 36 went to other papers first). References to the series papers renumbered 35-38 to 37-40; files the agents saw are unchanged. No result changed.
+
+- V2.1 (Dec 8 2026, after publication): Figure 1 split into two sheets for legibility, `en_sheet_V2.py` writes `EN_sheet_E1-E4_V2` and `EN_sheet_E5-E8_V2` (.svg, .drawio); the paper now shows them as Figures 1 and 2 (property errors Figure 3, converter outlet Figure 4). Panel drawings and values unchanged; panel text one size larger. `en_sheet_V1.py` and its single-sheet outputs are kept as the record of the first published version. No result changed.

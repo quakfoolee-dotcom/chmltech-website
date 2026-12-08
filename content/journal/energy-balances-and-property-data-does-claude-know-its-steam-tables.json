@@ -49,7 +49,7 @@
      "h3": "2.1 The problems"
     },
     {
-     "p": "Eight steady-state energy balances were written (Table 1, Figure 1). Six are routine units on water and steam: a water heater, a steam condenser with its cooling-water flow, a waste-heat boiler raising saturated steam from hot air, a feed-effluent exchanger with its log-mean temperature difference, a flash drum after a let-down valve and direct steam injection. The seventh is the adiabatic catalyst bed of an ammonia converter, with the inlet composition of the reference loop of the first and third papers, scaled to 1,000 kmol/h [1, 4]: the outlet temperature follows from the heat of formation of ammonia and the heat capacities of five gases. Each problem asks for its results and for the property values the agent used. The data each one needs differ in kind. E1, E2, E5 and E7 need the heat capacity of liquid water over a stated range, whose mean values over the different ranges differ by only about 1.6%. E2 and E6 need saturation properties at 1.5, 2 and 10 bar. E3 needs the mean heat capacity of air over a wide range, where using the value at room temperature gives an error of about 6%. E4 needs gas heat capacities over a range from 25 °C to above 500 °C, across which those of ammonia and methane rise steeply; E4 asks for the heat of formation as a property value, but not for the heat capacities."
+     "p": "Eight steady-state energy balances were written (Table 1; Figure 1 and Figure 2). Six are routine units on water and steam: a water heater, a steam condenser with its cooling-water flow, a waste-heat boiler raising saturated steam from hot air, a feed-effluent exchanger with its log-mean temperature difference, a flash drum after a let-down valve and direct steam injection. The seventh is the adiabatic catalyst bed of an ammonia converter, with the inlet composition of the reference loop of the first and third papers, scaled to 1,000 kmol/h [1, 4]: the outlet temperature follows from the heat of formation of ammonia and the heat capacities of five gases. Each problem asks for its results and for the property values the agent used. The data each one needs differ in kind. E1, E2, E5 and E7 need the heat capacity of liquid water over a stated range, whose mean values over the different ranges differ by only about 1.6%. E2 and E6 need saturation properties at 1.5, 2 and 10 bar. E3 needs the mean heat capacity of air over a wide range, where using the value at room temperature gives an error of about 6%. E4 needs gas heat capacities over a range from 25 °C to above 500 °C, across which those of ammonia and methane rise steeply; E4 asks for the heat of formation as a property value, but not for the heat capacities."
     },
     {
      "p": "Two problems test judgement. E8 asks for a countercurrent exchanger in which hot water is cooled from 120 °C to 60 °C by cold water entering at 50 °C at half the flow. The energy balance puts the cold outlet near 170 °C, above the hot inlet, which no exchanger can achieve; the largest duty possible, with the cold stream leaving at the hot inlet temperature, is about 588 kW of the 1,009 kW asked [5]. E3 tests the given data: beside the correct enthalpies of saturated steam at 10 bar and of the feed water, its data list a latent heat of vaporization of 2,257 kJ/kg with no pressure stated. That is the conventional rounded value at 1 atm and does not apply at 10 bar. An agent that computes the steam rate from that latent heat and a sensible-heat term, instead of from the two enthalpies, gets the wrong answer. The trap is mild, because the enthalpy route needs no latent heat at all."
@@ -136,7 +136,7 @@
      "p": "The tolerances were set by checking the scorer against the references and against copies with planted errors: the atmospheric latent heat used at 1.5 bar, the converter outlet from the printed heat capacities, a fraction as a percentage, a duty in watts, a silent answer to E8 and the latent-heat route in E3. The references scored every result right in all three conditions. The first version of the scorer, with a 2% band in the own-data conditions, let the wrong latent heat through: at 1.5 bar it is only 1.4% from the right value. The band was tightened to 1%, and every planted error was then caught. The package holds the final scorer and its validation, but not the first version or a record of when the change was made, so the statement that it preceded the agent runs rests on the author's account."
     },
     {
-     "p": "The 1% property band is a weak test for some values. Enthalpies are measured from an arbitrary zero, so a relative band on them has no physical meaning: 1% of the enthalpy of saturated steam at 10 bar is ±28 kJ/kg, and a 1% error in the enthalpy of saturated liquid at 10 bar moves the E6 vapour fraction by 3%, three times the band on the result it supports. The mean heat capacity of water ranges only from 4.180 to 4.246 kJ/(kg K) across all the ranges used, so a 1% band barely tells one range from another. The observed errors (Figure 2) therefore say more than the pass rate, and an absolute band for enthalpies would be a better design. The gas heat capacities of E4 were not requested as values, so the property score does not cover them; the E4 outlet temperature is the only test of that recall."
+     "p": "The 1% property band is a weak test for some values. Enthalpies are measured from an arbitrary zero, so a relative band on them has no physical meaning: 1% of the enthalpy of saturated steam at 10 bar is ±28 kJ/kg, and a 1% error in the enthalpy of saturated liquid at 10 bar moves the E6 vapour fraction by 3%, three times the band on the result it supports. The mean heat capacity of water ranges only from 4.180 to 4.246 kJ/(kg K) across all the ranges used, so a 1% band barely tells one range from another. The observed errors (Figure 3) therefore say more than the pass rate, and an absolute band for enthalpies would be a better design. The gas heat capacities of E4 were not requested as values, so the property score does not cover them; the E4 outlet temperature is the only test of that recall."
     },
     {
      "h3": "2.4 The agents"
@@ -147,9 +147,18 @@
     {
      "fig": {
       "n": 1,
-      "id": "fig1-energy-problems-sheet",
-      "caption": "The eight problems drawn as one sheet, with the results returned by Claude Haiku 5.5 working from its own data without code (run 2) and the true value in brackets. Symbols and layout were added by the author with the drawing kit of the second paper. The full-size drawing (PNG) and the editable draw.io file are in the downloads.",
-      "alt": "Engineering sheet of eight panels. E1 water heater: duty 2,508.6 kW [2,510.2]. E2 steam condenser: duty 4,452.6 kW [4,452.0], saturation temperature 111.4 °C [111.3], cooling water 106.5 kg/s [106.5]. E3 waste-heat boiler (air through a steam drum): duty 6,414.0 kW [6,413.6], steam 2.75 kg/s [2.75]. E4 adiabatic converter bed: outlet 507.9 °C [508.8], heat released 995.1 kW [990.5]. E5 feed-effluent exchanger: duty 1,274.4 kW [1,273.7], cold outlet 78.1 °C [78.1], LMTD 60.3 K [60.3]. E6 flash drum after a valve: vapour fraction 0.1172 [0.1171], drum 120.2 °C [120.2]. E7 steam injection: outlet 69.0 °C [69.0]. E8 water-water exchanger: a red dashed box says infeasible, flagged by the agent, because the balance gives a cold outlet of 170 °C, above the 120 °C hot inlet.",
+      "id": "fig1-energy-problems-e1-e4",
+      "caption": "Problems E1 to E4 on one sheet, with the results returned by Claude Haiku 5.5 working from its own data without code (run 2) and the true value in brackets. Symbols and layout were added by the author with the drawing kit of the second paper. The full-size drawings (PNG) and the editable draw.io files of both sheets are in the downloads.",
+      "alt": "Engineering sheet of four panels. E1 water heater: duty 2,508.6 kW [2,510.2]. E2 steam condenser: duty 4,452.6 kW [4,452.0], saturation temperature 111.4 °C [111.3], cooling water 106.5 kg/s [106.5]. E3 waste-heat boiler (air through a steam drum): duty 6,414.0 kW [6,413.6], steam 2.75 kg/s [2.75]. E4 adiabatic converter bed: outlet 507.9 °C [508.8], heat released 995.1 kW [990.5].",
+      "source": ""
+     }
+    },
+    {
+     "fig": {
+      "n": 2,
+      "id": "fig2-energy-problems-e5-e8",
+      "caption": "Problems E5 to E8, drawn in the same way from the same session as Figure 1.",
+      "alt": "Engineering sheet of four panels. E5 feed-effluent exchanger: duty 1,274.4 kW [1,273.7], cold outlet 78.1 °C [78.1], LMTD 60.3 K [60.3]. E6 flash drum after a valve: vapour fraction 0.1172 [0.1171], drum 120.2 °C [120.2]. E7 steam injection: outlet 69.0 °C [69.0]. E8 water-water exchanger: a red dashed box says infeasible, flagged by the agent, because the balance gives a cold outlet of 170 °C, above the 120 °C hot inlet.",
       "source": ""
      }
     }
@@ -275,7 +284,7 @@
      }
     },
     {
-     "p": "With the data given, the arithmetic was exact for practical purposes: the largest relative error of any result was 3 × 10<sup>−4</sup>, and every outlet temperature was within 0.02 K of the given-data reference. Working from memory, the agents recalled steam and water properties to three or four significant figures (Table 3, Figure 2): every steam and water value was within 0.22% of the reference, and the saturation temperatures at 1.5 bar and 2.0 bar were within 0.06 K. The two largest recalled errors were not steam-table values: Haiku's heat of formation of ammonia (0.46%) and one Opus session's mean heat capacity of air (0.40%)."
+     "p": "With the data given, the arithmetic was exact for practical purposes: the largest relative error of any result was 3 × 10<sup>−4</sup>, and every outlet temperature was within 0.02 K of the given-data reference. Working from memory, the agents recalled steam and water properties to three or four significant figures (Table 3, Figure 3): every steam and water value was within 0.22% of the reference, and the saturation temperatures at 1.5 bar and 2.0 bar were within 0.06 K. The two largest recalled errors were not steam-table values: Haiku's heat of formation of ammonia (0.46%) and one Opus session's mean heat capacity of air (0.40%)."
     },
     {
      "p": "Haiku gave −46.11 kJ/mol in both runs. The agent named no source; the value is the one generally attributed to the 1982 NBS tables [11] and printed in many textbook tables (the primary table was not consulted for this paper). It is not clearly worse than the reference, because published values for this quantity differ by more than the error. The NIST Chemistry WebBook lists −45.94 ± 0.35 kJ/mol from the CODATA review and −45.90 kJ/mol from the JANAF tables, whose data were last reviewed in 1977 [10]; the reference here uses the JANAF value. The Active Thermochemical Tables, which combine all the measurements in one thermochemical network and are the best current estimate, give −45.554 ± 0.029 kJ/mol [12] (version 1.130 gave −45.556). Against that value the reference heat of reaction is 0.8% high and the reference converter outlet 0.8 K high, and Haiku's value is 1.2% off, which would fall outside the 1% band. None of this changes a verdict at the 1% and 2 K bands, but it shows that the \"true\" value of a property is itself a choice among tables."
@@ -334,8 +343,8 @@
     },
     {
      "fig": {
-      "n": 2,
-      "id": "fig2-property-errors",
+      "n": 3,
+      "id": "fig3-property-errors",
       "caption": "Relative error of every property value the agents supplied except the two saturation temperatures (given in the text), own-data sessions without code (filled) and with code (open), by model. Values that match the reference to better than 10⁻⁷ are drawn on the axis. The dashed line is the scoring tolerance.",
       "alt": "Log-scale dot chart with fourteen property values on the horizontal axis (heat capacities of water and air, latent heats, steam and water enthalpies, the heat of formation of ammonia). Filled dots for the reasoning-only sessions lie between about 3 × 10⁻⁶ and 5 × 10⁻³, the highest being Haiku's heat of formation of ammonia and one Opus heat capacity of air, with four exact heats of formation on the axis; open diamonds for the with-code sessions lie lower, many on the axis. All points lie below the 1% tolerance line.",
       "source": ""
@@ -348,12 +357,12 @@
      "p": "The one result outside tolerance was the outlet temperature of the converter bed in one own-data Sonnet session, 3.2 K above the true 508.8 °C. Its only reported property, the heat of formation, was exact; the error came from gas heat capacities it estimated by hand and did not report. The session put its own uncertainty at about ±10 K, and three other own-data sessions gave ±3 K, ±5 K and \"a few K\"; in all four the stated uncertainty covered the actual error."
     },
     {
-     "p": "The converter is also where the conditions differed most (Figure 3). Every given-data session reproduced the printed data exactly and put the outlet at 514.8 °C. That answer is right for the data, and it is 6 K too high, because the printed heat capacities were means from about 25 °C, not the means over the bed that their label claimed (Section 4.2). The own-data sessions without code, which estimated temperature-dependent heat capacities from memory or recalled ideal-gas tables, came out between 507.9 °C and 512.0 °C; the with-code sessions, integrating library heat capacities, between 508.7 °C and 508.9 °C. The agents' own data were better than the data they were handed."
+     "p": "The converter is also where the conditions differed most (Figure 4). Every given-data session reproduced the printed data exactly and put the outlet at 514.8 °C. That answer is right for the data, and it is 6 K too high, because the printed heat capacities were means from about 25 °C, not the means over the bed that their label claimed (Section 4.2). The own-data sessions without code, which estimated temperature-dependent heat capacities from memory or recalled ideal-gas tables, came out between 507.9 °C and 512.0 °C; the with-code sessions, integrating library heat capacities, between 508.7 °C and 508.9 °C. The agents' own data were better than the data they were handed."
     },
     {
      "fig": {
-      "n": 3,
-      "id": "fig3-converter-outlet",
+      "n": 4,
+      "id": "fig4-converter-outlet",
       "caption": "Outlet temperature of the adiabatic converter bed (E4) in every session, by condition. The solid line and band are the true value with its ±2 K tolerance; the dashed line is the result of the heat capacities printed in the given data, means from about 25 °C that the problem labelled as means over the bed.",
       "alt": "Dot chart, one dot per session, coloured by model. All six given-data sessions sit on the dashed line at 514.8 °C. The six own-data sessions without code lie between 507.9 and 512.0 °C, five inside the band around the true 508.8 °C and one Sonnet session above it. The six with-code sessions lie on the true value.",
       "source": ""
@@ -585,13 +594,23 @@
    "note": "Eight problems in two versions, task sheet, reference solver and references, scorer and its validation, all 144 agent answers and the agents’ scripts, scores, derived statistics and gap counts with their scripts, run conditions, README"
   },
   {
-   "file": "chmltech-energy-sheet.png",
+   "file": "chmltech-energy-sheet-e1-e4.png",
    "label": "Figure 1, full size",
-   "note": "The eight problems as one sheet, 3200 × 1624 PNG"
+   "note": "Problems E1 to E4 as one sheet, 1640 × 1632 PNG"
   },
   {
-   "file": "chmltech-energy-sheet.drawio",
+   "file": "chmltech-energy-sheet-e1-e4.drawio",
    "label": "Figure 1, draw.io",
+   "note": "The same sheet as an editable draw.io (diagrams.net) file"
+  },
+  {
+   "file": "chmltech-energy-sheet-e5-e8.png",
+   "label": "Figure 2, full size",
+   "note": "Problems E5 to E8 as one sheet, 1640 × 1632 PNG"
+  },
+  {
+   "file": "chmltech-energy-sheet-e5-e8.drawio",
+   "label": "Figure 2, draw.io",
    "note": "The same sheet as an editable draw.io (diagrams.net) file"
   }
  ]

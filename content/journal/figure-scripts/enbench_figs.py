@@ -1,7 +1,8 @@
 """Figures for Vol. 106, Issue 40: Energy balances and property data: does Claude know its steam tables? V2 (Dec 8 2026: the
 Figure 3 label of the given-data line now says the printed heat capacities were means from 25 °C labelled as bed means).
 Data: content/journal/proc/models/enbench/ (answers/, scores_V1.json, references_V1.json).
-Fig 1 is the sheet drawn by en_sheet_V1.py (pfd_sheet_V3 kit) from Haiku's own-data run 2.  Usage: python3 enbench_figs.py"""
+Fig 1 is the sheet drawn by en_sheet_V1.py (pfd_sheet_V3 kit) from Haiku's own-data run 2.  Usage: python3 enbench_figs.py
+V3 (Dec 8 2026): Figure 1 split into Figures 1 (E1-E4) and 2 (E5-E8), drawn by en_sheet_V2.py; property errors now Figure 3, converter outlet Figure 4."""
 import json, os, sys, shutil, subprocess
 import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -17,12 +18,13 @@ RUNS = ["haiku_r1", "haiku_r2", "sonnet_r1", "sonnet_r2", "opus_r1", "opus_r2"]
 COL = {"haiku": ORANGE, "sonnet": GREEN_D, "opus": BLUE}; NAME = {"haiku": "Haiku", "sonnet": "Sonnet", "opus": "Opus"}
 CONDS = [("given", "Data given,\nreasoning only"), ("own", "Own data,\nreasoning only"), ("code", "Own data,\nwith code")]
 
-# ---------- Figure 1: the eight problems as one sheet ----------
-subprocess.run([sys.executable, "-I", os.path.join(M, "en_sheet_V1.py"), os.path.join(M, "answers", "own", "haiku_r2"),
+# ---------- Figures 1 and 2: the eight problems as two sheets, E1-E4 and E5-E8 (V2: was one sheet) ----------
+subprocess.run([sys.executable, "-I", os.path.join(M, "en_sheet_V2.py"), os.path.join(M, "answers", "own", "haiku_r2"),
                 "Claude Haiku 5.5 working from its own data, no code (run 2)", M], check=True)
-shutil.copy(os.path.join(M, "EN_sheet_V1.svg"), os.path.join(FD, "fig1-energy-problems-sheet.svg"))
+shutil.copy(os.path.join(M, "EN_sheet_E1-E4_V2.svg"), os.path.join(FD, "fig1-energy-problems-e1-e4.svg"))
+shutil.copy(os.path.join(M, "EN_sheet_E5-E8_V2.svg"), os.path.join(FD, "fig2-energy-problems-e5-e8.svg"))
 
-# ---------- Figure 3: E4 outlet temperature, every session ----------
+# ---------- Figure 4: E4 outlet temperature, every session ----------
 fig, ax = plt.subplots(figsize=(8.6, 3.8))
 tt, tg = R["true"]["E4"]["T_out_C"], R["given"]["E4"]["T_out_C"]
 ax.axhspan(tt - 2, tt + 2, color=LIGHT, alpha=0.7, lw=0)
@@ -35,9 +37,9 @@ for g, (c, lab) in enumerate(CONDS):
 ax.set_xticks(range(3)); ax.set_xticklabels([l for _, l in CONDS]); ax.set_xlim(-0.5, 2.6); ax.set_ylim(504, 518)
 ax.set_ylabel("bed outlet temperature (°C)"); ax.grid(axis="x", visible=False)
 ax.legend(loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.14))
-save(fig, SLUG, "fig3-converter-outlet")
+save(fig, SLUG, "fig4-converter-outlet")
 
-# ---------- Figure 2: error of every property value the agents supplied ----------
+# ---------- Figure 3: error of every property value the agents supplied ----------
 PL = [("E1", "cp_mean_water_kJ_per_kgK", "cp water 20–80 °C"), ("E2", "h_fg_kJ_per_kg", "h_fg 1.5 bar"), ("E2", "cp_cw_kJ_per_kgK", "cp water 25–35 °C"),
       ("E3", "cp_mean_air_kJ_per_kgK", "cp air 200–600 °C"), ("E3", "h_sat_vapour_10bar_kJ_per_kg", "h_g 10 bar"), ("E3", "h_feedwater_kJ_per_kg", "h water 105 °C"),
       ("E4", "dHf_NH3_kJ_per_mol", "ΔH_f NH3"), ("E5", "cp_hot_mean_kJ_per_kgK", "cp water 90–150 °C"), ("E5", "cp_cold_mean_kJ_per_kgK", "cp water 40–78 °C"),
@@ -60,5 +62,5 @@ from matplotlib.lines import Line2D
 h = [Line2D([], [], marker="o", ls="", color=COL[m], label=NAME[m]) for m in COL] + \
     [Line2D([], [], marker="o", ls="", color=GREY, label="own data, reasoning only"), Line2D([], [], marker="D", ls="", mfc="white", mec=GREY, label="own data, with code")]
 ax.legend(handles=h, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.16), fontsize=8.6)
-save(fig, SLUG, "fig2-property-errors")
+save(fig, SLUG, "fig3-property-errors")
 print("figures written")
