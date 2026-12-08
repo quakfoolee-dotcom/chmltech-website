@@ -28,7 +28,7 @@ for a, b in [
     ("industries.html#{s}", "{s}.html"),
     ('solutions.html#{s}">{t}<span', '{s}.html">{t}<span'),
     ("        <!-- TODO: confirm exact testimonial wording from the current site -->\n", ""),
-    ('SERVICE_OPTIONS = ["AI Readiness &amp; AI Strategy"', 'SERVICE_OPTIONS = ["Corporate Strategy session (1 hr, CA$450)","Operational Consulting session (1 hr, CA$350)","Project Management session (1 hr, CA$250)","AI Readiness &amp; AI Strategy"'),
+    # V5.136: the paid one-hour sessions are no longer offered, so they are not added to the contact form
     ('<span>© <span data-year>2026</span> Chmltech Ltd. All rights reserved.</span>', '<span>© <span data-year>2026</span> Chmltech Ltd. All rights reserved. · <a href="privacy.html">Privacy</a></span>'),
     (r'f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")', r'f.write(f"User-agent: *\nAllow: /\nDisallow: /assets/journal/pdf/\nSitemap: {SITE_URL}/sitemap.xml\n")'),
     ('<a href="courses.html">Courses</a>\n      <a href="insights.html">Insights</a>', '<a href="courses.html">Free courses</a>\n      <a href="training.html">Free practice exams</a>\n      <a href="insights.html">Insights</a>\n      <a href="funding.html">Funding finder</a>\n      <a href="projects.html">Projects</a>\n      <a href="about.html">About Chmltech</a>'),
@@ -577,15 +577,11 @@ co += f'''
   <div class="section-head"><div class="stack"><p class="eyebrow">Free programs</p><h2 class="h-lg">{len(progs)} free courses</h2></div><p>Each course combines short lessons, knowledge checks, three interactive labs and a final exam. Pass it to earn a Chmltech certificate of completion.</p></div>
   <div class="grid grid-3">{"".join(prog_card(p, i) for i, p in enumerate(progs))}</div>
 </div></section>
-<section class="section sand" id="sessions" style="scroll-margin-top:84px"><div class="container">
-  <div class="section-head"><div class="stack"><p class="eyebrow">Expert sessions</p><h2 class="h-lg">Book a one-hour session</h2></div><p>Need focused expert input? Book a paid one-hour online session.</p></div>
-  <div class="grid grid-3">{"".join(svc_card(s) for s in SERVICES)}</div>
-</div></section>
 <section class="section"><div class="container grid grid-2">
   <div class="card card-dark" style="padding:44px 40px"><p class="eyebrow">In-house training</p><h3 class="h-md">Lean Six Sigma training for your team</h3><p>Programmes built around your own processes and improvement projects.</p><div class="btn-row" style="margin-top:8px"><a class="btn btn-ghost-dark" href="lean-six-sigma-training.html">Learn more</a></div></div>
   <div class="card" style="padding:44px 40px"><p class="eyebrow">Practice</p><h3 class="h-md">{n_exams} free practice exams</h3><p class="muted">Test your knowledge in Lean Six Sigma, ISO 9001, AI, process engineering, PMP and more.</p><div class="btn-row" style="margin-top:8px"><a class="btn btn-ghost" href="training.html">Browse exams</a></div></div>
 </div></section>'''
-page("courses.html", "Free Courses", "Free interactive courses from Chmltech Ltd. on AI awareness, LLMs, AI agents, multi-agent systems, AI operating systems, AI readiness, digital transformation and automation, operational excellence, project leadership and 5S, plus bookable expert sessions.", co)
+page("courses.html", "Free Courses", "Free interactive courses from Chmltech Ltd. on AI awareness, LLMs, AI agents, multi-agent systems, AI operating systems, AI readiness, digital transformation and automation, operational excellence, project leadership and 5S.", co)
 
 for p in progs:
     others = [q for q in progs if q["id"] != p["id"]]
@@ -607,7 +603,7 @@ for p in progs:
     sub_page(f"challenge-page/{p['id']}.html", p["title"], esc(text_excerpt(p["about"], 155)), body)
 
 for s in SERVICES:
-    redirect(f"service-page/{s['slug']}.html", f"courses.html#{s['slug']}", s["title"])
+    redirect(f"service-page/{s['slug']}.html", "book.html", s["title"])  # V5.136: paid sessions retired
 
 # ---------------------------------------------------------------- BOOK: add bookable sessions
 bk = ns["bk_body"]
