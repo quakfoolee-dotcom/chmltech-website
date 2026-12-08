@@ -114,6 +114,32 @@ TOPIC = {
 }
 
 
+# Journal series (V5.140): a paper listed here shows the other papers of its series, in series order, under
+# "More from the journal" instead of the three newest papers. Add a series as name -> slugs in reading order.
+SERIES = {
+    "Claude AI for process design series": [
+        "where-ai-fits-in-process-design-a-capability-map-and-assurance-gate-for-pfds-pids-and-mass-and-energy-balances",  # Issue 37
+        "from-process-description-to-pfd-can-claude-turn-a-narrative-into-a-correct-flowsheet",  # Issue 38
+        "recycle-purge-and-reaction-can-claude-solve-coupled-mass-balances-without-code",  # Issue 39
+        "energy-balances-and-property-data-does-claude-know-its-steam-tables",  # Issue 40
+    ],
+}
+
+
+def series_of(slug):
+    return next((name for name, slugs in SERIES.items() if slug in slugs), None)
+
+
+def related_slugs(slug, J, n=3):
+    """Slugs for "More from the journal": the other papers of the paper's series (all of them, in order), topped up to
+    n with the newest other journal papers; papers in no series get the n newest other papers."""
+    name = series_of(slug)
+    sib = [x for x in SERIES[name] if x != slug and x in J] if name else []
+    newest = [x["slug"] for x in sorted((x for x in J.values() if x["slug"] != slug and x["slug"] not in sib),
+                                        key=lambda x: (x["published"], x["volume"], x["issue"]), reverse=True)]
+    return sib + newest[:max(0, n - len(sib))]
+
+
 def apply_to_posts(POSTS):
     """Use each paper's real title, description and read time on cards and listings."""
     J = load()
@@ -259,7 +285,10 @@ def build(ns):
         refs = "".join(f'<li id="ref-{i}">{r["text"]}' + (f' <a href="{esc(r["url"])}" rel="noopener" target="_blank">{(lambda t: t if len(t) <= 80 else t[:79] + "…")(esc(re.sub(r"^https://(doi.org/)?", "", r["url"])))}</a>' if r.get("url") else "") + '</li>'
                        for i, r in enumerate(d["references"], 1))
         mins = max(1, round(words(d) / 220))
-        others = [q for q in jposts if q["slug"] != slug][:3]
+        rel_slugs = related_slugs(slug, J)
+        others = sorted((q for q in jposts if q["slug"] in rel_slugs), key=lambda q: rel_slugs.index(q["slug"]))
+        ser = series_of(slug)
+        rel_eyebrow, rel_head = (esc(ser), "More from this series") if ser else (JOURNAL, "More from the journal")
         ld = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": re.sub("<[^>]+>", "", d["title"]),
               "name": re.sub("<[^>]+>", "", d["title"]), "abstract": re.sub("<[^>]+>", "", d["abstract"]), "keywords": ", ".join(d["keywords"]),
               "datePublished": d["published"][:10], "dateModified": d["revised"],
@@ -297,7 +326,7 @@ def build(ns):
   </aside>
 </div></section>
 <section class="section sand j-related"><div class="container">
-  <div class="section-head"><div class="stack"><p class="eyebrow">{JOURNAL}</p><h2 class="h-lg">More from the journal</h2></div><a class="btn btn-ghost" href="insights.html#cat=chmltech-online-journal">All journal articles</a></div>
+  <div class="section-head"><div class="stack"><p class="eyebrow">{rel_eyebrow}</p><h2 class="h-lg">{rel_head}</h2></div><a class="btn btn-ghost" href="insights.html#cat=chmltech-online-journal">All journal articles</a></div>
   <div class="grid grid-3">{"".join(card(q) for q in others)}</div>
 </div></section>
 <dialog class="j-dialog" id="jdl" aria-labelledby="jdl-title" data-pdf="../assets/journal/pdf/{pdf_name(d)}" data-fname="Chmltech-Journal-Vol{d["volume"]}-Issue{d["issue"]}.pdf" data-title="{esc(re.sub("<[^>]+>", "", d["title"]))}" data-ref="Vol. {d["volume"]}, Issue {d["issue"]}">

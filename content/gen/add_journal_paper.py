@@ -59,9 +59,9 @@ def main():
     if added:   # journal cards show the volume and issue before the date
         new_listing = new_listing.replace(f'<p class="meta">{aa.nice_date(a["date"])} · {a["read"]}</p></div></article>',
                                           f'<p class="meta">Vol. {d["volume"]}, Issue {d["issue"]} · {aa.nice_date(a["date"])} · {a["read"]}</p></div></article>', 1)
-    # related cards: the three newest other journal papers, as listed on insights.html
+    # related cards: the other papers of the paper's series (V5.140), else the three newest other journal papers
     J = jp.load()
-    others = sorted((x for x in J.values() if x["slug"] != slug), key=lambda x: (x["published"], x["volume"], x["issue"]), reverse=True)[:3]
+    others = [J[x] for x in jp.related_slugs(slug, J)]
     POSTS = [dict(slug=slug)] + [dict(slug=x["slug"]) for x in others]
     ns = dict(sub_page=sub_page, esc=E, card=lambda q: aa.existing_card(q["slug"], listing), POSTS=POSTS, SITE_URL=SITE, OUT=ROOT)
     real_load = jp.load
