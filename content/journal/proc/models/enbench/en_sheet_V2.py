@@ -88,9 +88,9 @@ results(x, y, "E2", [("duty_kW", "Duty", "kW"), ("T_sat_C", "T sat", "°C"), ("c
 x, y = panel(2, "E3  Waste-heat boiler")
 sh.hdrum(x + 132, y + 112, 120, 46)
 sh.stream([(x + 30, y + 135), (x + 132, y + 135)], "gas"); sh.stream([(x + 252, y + 135), (x + W - 30, y + 135)], "gas")
-sh.stream([(x + 170, y + 200), (x + 170, y + 158)], "utility"); sh.stream([(x + 214, y + 86), (x + 214, y + 50)], "utility")
+sh.stream([(x + 170, y + 200), (x + 170, y + 158)], "utility"); sh.stream([(x + 192, y + 88), (x + 192, y + 50)], "utility")   # V2.1: from the top of the dome (was offset to x + 214)
 lab(x + 75, y + 100, ["Air 15.0 kg/s", "600 °C"]); lab(x + W - 70, y + 100, ["200 °C"])
-lab(x + 160, y + 180, ["Feed water", "105 °C, 10 bar"], "end"); lab(x + 224, y + 44, ["Saturated steam, 10 bar"], "start")
+lab(x + 160, y + 180, ["Feed water", "105 °C, 10 bar"], "end"); lab(x + 202, y + 44, ["Saturated steam, 10 bar"], "start")
 results(x, y, "E3", [("duty_kW", "Duty", "kW"), ("steam_kg_s", "Steam", "kg/s")])
 
 # E4 adiabatic converter bed

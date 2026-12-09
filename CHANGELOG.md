@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.142 — 2026-12-09
+- **Journal Vol. 106, Issue 40, Figure 1 (E3 waste-heat boiler):** the saturated-steam line now leaves the top of the drum dome; it was drawn beside the dome and did not touch it. Sheet PNG/draw.io downloads, benchmark zip and PDF updated. No result changed.
+
 ## V5.141 — 2026-12-08
 - **Journal Vol. 106, Issue 40 (energy balances): the problem sheet is now two figures, so the text is legible on the page.** The single four-by-two sheet of E1–E8 displayed at about 55% of its drawn size; it is split into Figure 1 (E1–E4) and Figure 2 (E5–E8), two panels by two, drawn by the new `en_sheet_V2.py` with panel text one size larger, and shown at about 90%. The two sheets lift the journal's 520 px figure height cap inline (only these SVGs; the stylesheet is unchanged). Property errors are now Figure 3 and the converter outlet Figure 4. Downloads: `chmltech-energy-sheet-e1-e4.png/.drawio` and `chmltech-energy-sheet-e5-e8.png/.drawio` replace `chmltech-energy-sheet.png/.drawio`; the benchmark zip adds the V2 script and sheets (V1 kept as the record). PDF reprinted (23 pages). No result changed.
 
