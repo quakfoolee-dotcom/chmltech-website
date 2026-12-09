@@ -4,8 +4,9 @@ from ecommon import (Fig, callout, stats, slider, calc, kpi, plink, cite, svg_op
 
 SLUG = "canadian-economy-2026-what-it-means-for-smes"
 TITLE = "Canada's Economy in 2026: A Split-Screen Year and What It Means for SMEs"
-DESC = ("Canada avoided recession in 2026, but an energy shock, a rate hike, near-zero population growth and a "
+DESC = ("Canada avoided recession in 2026, but an energy shock, two rate hikes, near-zero population growth and a "
         "regional split shape the year for SMEs.")
+AS_OF = "3 December 2026; Bank of Canada rate updated 9 December 2026"
 TAGS = ["Canadian economy 2026", "Canada GDP", "inflation", "Bank of Canada", "interest rates", "SME outlook", "provincial budgets"]
 READ = 11
 
@@ -141,7 +142,7 @@ BODY = f"""
 
 {stats([(f"{D.GDP_Q[-1][1]:+.1f}%", "Real GDP, Q3 2026", "annualized"),
         (f"{D.CPI[0][1]:.1f}%", "Inflation, October", "2.0% excluding energy"),
-        (f"{D.RATE:.2f}%", "Bank of Canada rate", "raised 28 October"),
+        (f"{D.RATE:.2f}%", "Bank of Canada rate", "raised 9 December"),
         (f"{D.UNEMP:.1f}%", "Unemployment, October", f"wages +{D.WAGE_YY:.1f}% a year"),
         (f"+{D.POP_PCT:.1f}%", "Population growth", "year to 1 July"),
         (f"{D.CFIB_3M:.1f}", "CFIB 3-month confidence", "below 50 = more pessimists")])}
@@ -164,8 +165,8 @@ BODY = f"""
 <h2>Prices and interest rates: an energy shock, not an overheating economy</h2>
 <p>Consumer prices rose {D.CPI[0][1]}% in the year to October, the same as in September. Most of the gap above the Bank of Canada's 2% target is energy. Gasoline was up {D.CPI[-1][1]}% on a year earlier, partly because prices had fallen sharply in October 2025. Excluding energy, inflation was {D.CPI[1][1]:.1f}%{cite('sc_cpi')}, and excluding both food and energy it was {D.CPI[2][1]}%{cite('adv_cpi')}.</p>
 {f.figure(fig_cpi(), f"Year-over-year inflation by measure, October 2026. Gasoline's increase is far off the scale and is partly a base effect from a sharp price drop a year earlier.{cite('sc_cpi')}")}
-<p>The price pressure is narrow, but the Bank of Canada decided it could not ignore it. On 28 October it raised its policy rate by a quarter point to {D.RATE:.2f}%, its first increase since 2023, to reduce the risk that high energy prices spread to other prices. It said a further increase could be needed but that it would proceed carefully{cite('boc_rate')}. The Bank projects inflation for 2027 at {D.BOC_CPI_2027[0]}% on an annual-average basis and {D.BOC_CPI_2027[1]}% by the fourth quarter; the Budget's private-sector survey has a much lower {D.BUDGET_CPI_2027}%{cite('boc_proj', 'fin_anx1')}. The next rate decision is on {D.RATE_NEXT}, and the next full forecast on {D.MPR_NEXT}.</p>
-{callout('What the rate hike means in practice', f'<p>Most SME borrowing (operating lines, floating-rate term loans, equipment leases that reset) is priced off prime, which follows the policy rate. A quarter-point move costs $2,500 a year on every $1 million borrowed. The bigger risk is the direction: budget with the rate your lender actually offers, then stress-test a further one-percentage-point rise. That is a planning sensitivity, not a forecast.</p>', 'warn')}
+<p>The price pressure is narrow, but the Bank of Canada decided it could not ignore it. On 28 October it raised its policy rate by a quarter point to {D.RATE_PREV:.2f}%, its first increase since 2023, to reduce the risk that high energy prices spread to other prices{cite('boc_rate')}. On 9 December it raised it again, to {D.RATE:.2f}%, the middle of the range it considers neutral. It pointed to growth of 2.4% at an annual pace over the first three quarters, after upward revisions, which leaves less slack in the economy, and expects growth to slow in the fourth quarter as new US tariffs weigh on exports{cite('boc_dec', 'boc_dec_os')}. The Bank projects inflation for 2027 at {D.BOC_CPI_2027[0]}% on an annual-average basis and {D.BOC_CPI_2027[1]}% by the fourth quarter; the Budget's private-sector survey has a much lower {D.BUDGET_CPI_2027}%{cite('boc_proj', 'fin_anx1')}. The next rate decision, with a new full forecast, is on {D.RATE_NEXT}.</p>
+{callout('What the rate hikes mean in practice', f'<p>Most SME borrowing (operating lines, floating-rate term loans, equipment leases that reset) is priced off prime, which follows the policy rate. The two hikes add half a point, or $5,000 a year on every $1 million borrowed. The bigger risk is the direction: budget with the rate your lender actually offers, then stress-test a further one-percentage-point rise. That is a planning sensitivity, not a forecast.</p>', 'warn')}
 
 <h2>Jobs and wages: slack and shortages at the same time</h2>
 <p>The unemployment rate rose to {D.UNEMP}% in October, its second monthly increase, as more people looked for work and employment was flat. Average hourly wages were up {D.WAGE_YY}% on a year earlier{cite('sc_lfs')}, below the {D.CPI[0][1]}% inflation rate. In other words, the typical worker's pay is losing purchasing power, which weighs on discretionary spending.</p>
@@ -198,7 +199,7 @@ BODY = f"""
 <ul>
 <li>Canada grew in every quarter of 2026: 0.9%, 4.1% and 2.2% annualized. There was no recession, but third-quarter growth leaned on public investment and lower household saving.</li>
 <li>Forecasters expect about 1% growth for 2026 and between {min(x[3] for x in D.FORECASTS):.1f}% and {max(x[3] for x in D.FORECASTS):.1f}% for 2027.</li>
-<li>Inflation is {D.CPI[0][1]}%, driven by energy; excluding energy it is {D.CPI[1][1]:.1f}%. The Bank of Canada raised its rate to {D.RATE:.2f}% and may raise it again.</li>
+<li>Inflation is {D.CPI[0][1]}%, driven by energy; excluding energy it is {D.CPI[1][1]:.1f}%. The Bank of Canada raised its rate twice, to {D.RATE:.2f}% on 9 December; the next decision is on {D.RATE_NEXT}.</li>
 <li>Population growth has slowed to {D.POP_PCT}%, the lowest since 1915–16, so consumer markets are barely growing.</li>
 <li>Wages (+{D.WAGE_YY}%) trail inflation, while specialist skills stay scarce.</li>
 <li>Government finances have split: Alberta expects an $8.5 billion surplus while Ontario, British Columbia and Quebec run deficits, and Ottawa is spending its oil windfall on investment.</li>

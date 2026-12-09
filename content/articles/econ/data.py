@@ -27,9 +27,9 @@ CPI_MOM = 0.2
 GAS_MOM = -2.5
 
 # Policy rate (boc_rate)
-RATE = 2.50
-RATE_PREV = 2.25
-RATE_NEXT = "9 December 2026"
+RATE = 2.75
+RATE_PREV = 2.50
+RATE_NEXT = "27 January 2027"
 MPR_NEXT = "27 January 2027"
 
 # Labour market, October 2026 (sc_lfs)

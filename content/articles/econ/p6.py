@@ -6,6 +6,7 @@ SLUG = "canada-sme-outlook-2027"
 TITLE = "Canada SME Outlook 2027: Three Scenarios, a Watch-List and a 90-Day Plan"
 DESC = ("What 2027 could bring for Canadian SMEs: the forecasts, three scenarios, the dates to watch and a practical "
         "90-day plan, with a scenario stress test.")
+AS_OF = "3 December 2026; Bank of Canada rate updated 9 December 2026"
 TAGS = ["Canada economic outlook 2027", "SME outlook", "scenario planning", "Bank of Canada", "CEBA", "tariffs", "90-day plan"]
 READ = 12
 
@@ -44,7 +45,7 @@ def fig_range():
 
 EVENTS = [  # (day offset from 1 Dec 2026, date, label, kind)
     (3, "4 Dec", "OECD outlook, November jobs", "data"),
-    (8, "9 Dec", "Bank of Canada decision", "rate"),
+    (8, "9 Dec", "Bank of Canada raised rate to 2.75%", "rate"),
     (30, "31 Dec", "CEBA loans due", "cash"),
     (31, "1 Jan", "Threatened 50% US tariff on vehicles, parts, steel", "trade"),
     (57, "27 Jan", "Bank of Canada decision and forecast", "rate"),
@@ -145,7 +146,7 @@ BODY = f"""
 <h3>2. Energy and fuel costs</h3>
 <p>Energy drove most of 2026's inflation. The federal fuel excise tax, suspended since April 2026, returns at half rate on {D.FUEL_HALF} and in full on {D.FUEL_FULL}{cite('fuel')}. That adds about 5 cents a litre on gasoline in February and 10 cents from April (2 cents, then 4 cents, on diesel), before any change in world oil prices. Lower oil would help carriers, manufacturers and households, but would cut energy producers' cash flow and provincial revenues. High energy prices do not help every region equally.</p>
 <h3>3. Interest rates</h3>
-<p>The Bank of Canada raised its rate to {D.RATE:.2f}% in October and said a further increase could be needed{cite('boc_rate')}. Its next decisions are on 9 December 2026, then 27 January and 3 March 2027{cite('boc_2027')}. Budget with the rate your lender actually offers, including your credit spread, and stress-test a further one-percentage-point rise and slower collections. Longer-term borrowing costs can stay high even when the policy rate does not move.</p>
+<p>The Bank of Canada raised its rate to {D.RATE_PREV:.2f}% in October{cite('boc_rate')} and to {D.RATE:.2f}% on 9 December, which puts it in the middle of the range the Bank considers neutral, neither stimulating nor restraining the economy{cite('boc_dec', 'boc_dec_os')}. Its next decisions are on 27 January and 3 March 2027{cite('boc_2027')}. Budget with the rate your lender actually offers, including your credit spread, and stress-test a further one-percentage-point rise and slower collections. Longer-term borrowing costs can stay high even when the policy rate does not move.</p>
 <h3>4. Public investment and tax incentives</h3>
 <p>Budget 2026's proposed Productivity Mega Deduction would permanently allow immediate write-off of most new capital investment. It is in Bill C-43, introduced on 26 November, and is not yet law{cite('fin_c43', 'parl_c43')}. Immediate expensing brings a deduction forward; it does not refund the purchase price, and a business with little taxable income gets less cash benefit right away. Evaluate a project on its own returns first, then add the tax effect. {plink(3, 'Part 3')} covers the details.</p>
 
