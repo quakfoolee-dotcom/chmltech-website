@@ -106,3 +106,8 @@ Rules: prices in USD (convert/mark if only CAD/EUR given: put note in billing_ba
 - New boolean field `canadian_vendor` (true only with evidence of Canadian HQ/founding).
 - Observability/eval cost unit is "per 1,000 traces / spans".
 - Acquired-but-still-sold products: status "active" + status_note naming the acquirer.
+
+## December 2026 addition
+- New L3 `Agentic Development Environments` — apps that run and supervise several coding agents in parallel (usually one git worktree per agent), e.g. Orca, Conductor, Emdash, Vicoa, Herdr. unit: per seat per month. Single coding agents stay in `CLI Coding Agents` / `AI IDEs & Code Assistants`; first-party agent managers (Codex app, Antigravity, Warp) take it as a secondary category.
+- Local ADEs: `canada_data_residency` "unknown" (code and prompts still go to the agent provider), not "self-host".
+- `checked_date` "2026-12" shows as "Checked December 2026" in the drawer (`ck` in the public data).

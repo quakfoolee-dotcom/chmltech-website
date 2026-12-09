@@ -304,7 +304,7 @@
   function priceText(t) {
     if (priced(t)) return "from " + K.usd(t.ep);
     if (t.ep > 0 && t.cur && t.cur !== "USD") return "priced in " + t.cur;
-    return { enterprise: "contact sales", "open-source": "open source", "open-core": "open source + paid cloud", usage: "usage-based", subscription: "see pricing", freemium: "free plan + paid", free: "free" }[t.pm] || "see pricing";
+    return { enterprise: "contact sales", "open-source": "open source", "open-core": "open source + paid cloud", usage: "usage-based", subscription: "see pricing", freemium: "free plan + paid", free: "free", "one-time": "one-time licence" }[t.pm] || "see pricing";
   }
   function caScore(t) { return (t.ca === "yes" ? 4 : t.ca === "self-host" ? 3 : 0) + (t.fr === "yes" ? 2 : 0) + (t.cav ? 1 : 0); }
   function caCoverage() {

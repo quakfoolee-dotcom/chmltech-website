@@ -22,7 +22,7 @@ LAYERS = [
     ("L5", "Creative & Media", "Writing, images, video, voice, music, design and presentations."),
 ]
 PM = {"free": "Free", "freemium": "Free plan + paid", "subscription": "Paid subscription", "usage": "Pay as you go",
-      "open-source": "Open source", "open-core": "Open source + paid cloud", "enterprise": "Contact sales"}
+      "open-source": "Open source", "open-core": "Open source + paid cloud", "enterprise": "Contact sales", "one-time": "One-time licence"}
 DEP = {"saas": "Cloud (SaaS)", "api": "API", "self-hosted": "Self-hosted", "desktop": "Desktop app", "cli": "Command line",
        "ide-extension": "IDE extension", "browser-extension": "Browser extension", "mobile": "Mobile app"}
 
@@ -159,6 +159,8 @@ def build():
             "b": r.get("badge") or "", "sn": r.get("status_note") or "", "ch": r.get("change") or "",
             "ps": r.get("pricing_source_url") or "", "cs": cev[:3],
             "tags": r.get("use_case_tags") or [],
+            # tools checked after the main pass carry their own month (shown in the drawer)
+            "ck": {"2026-12": "December 2026"}.get(r.get("checked_date") or "", ""),
         }
         if not t["cmp"]:
             t["cpu"] = t["cpu"] if t["cur"] == "USD" else None

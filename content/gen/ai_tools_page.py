@@ -181,6 +181,9 @@ def build():
     cap_flow = (f"{F['kept']} of the previous {F['prev_total']} tools were unchanged, {F['updated']} needed updates and {F['prev_removed']} were removed "
                 f"({F['prev_removed_ev']} retired products, {F['prev_removed'] - F['prev_removed_ev']} duplicates or list clean-ups); {F['new']} new tools make up {pct(F['new'], F['total'])}% of this list.")
     n_ev = sum(1 for r in R if r.get("ev"))
+    late = [t for t in T if t.get("ck")]
+    late_cats = sorted({t["c"] for t in late})
+    late_note = (f" The {', '.join(late_cats)} category ({len(late)} tools) was added and checked in {late[0]['ck']}." if late else "")
     n_clean = len(R) - n_ev
 
     # ---------- landscape map (static, crawlable) ----------
@@ -295,7 +298,7 @@ def build():
   <div class="btn-row"><a class="btn" href="#costs">What it costs</a><a class="btn btn-ghost-dark" href="#canada">Canada check</a><a class="btn btn-ghost-dark" href="#map">Explore the map</a></div>
 </div></div></section>
 
-<div class="at-banner"><div class="container"><p><strong>Checked {esc(D["checked"])}.</strong> Every tool was re-checked against its vendor's own site, then by an independent reviewer. {F["new"]} of the {n:,} tools ({pct(F["new"], F["total"])}%) are new since the previous list (<a href="#at-ch-flow">how the list changed</a>). {n_ev} earlier tools have shut down, been folded in, acquired, renamed or are being retired: <a href="#retired">see which</a>.</p></div></div>
+<div class="at-banner"><div class="container"><p><strong>Checked {esc(D["checked"])}.</strong> Every tool was re-checked against its vendor's own site, then by an independent reviewer.{late_note} {F["new"]} of the {n:,} tools ({pct(F["new"], F["total"])}%) are new since the previous list (<a href="#at-ch-flow">how the list changed</a>). {n_ev} earlier tools have shut down, been folded in, acquired, renamed or are being retired: <a href="#retired">see which</a>.</p></div></div>
 
 <section class="section at-sec" id="costs" aria-labelledby="at-costs-h"><div class="container">
   <div class="section-head"><div class="stack"><p class="eyebrow">What it costs</p><h2 class="h-lg" id="at-costs-h">Half of priced AI tools start at {usd(med_all)} a month or less.</h2></div>
