@@ -20,7 +20,7 @@ import ecommon as E
 
 DATE = "2026-12-03"
 CATS = ["economy-outlook", "strategy"]
-NOTE = ('<p class="ec-note"><em>Figures are as published by the sources listed, as of 3 December 2026. The calculator is a '
+NOTE = ('<p class="ec-note"><em>Figures are as published by the sources listed, as of {asof}. The calculator is a '
         'screening tool with illustrative examples and does not replace advice from your accountant or banker.</em></p>'
         '<noscript><p class="ec-note">The calculator on this page needs JavaScript. The text and tables carry every figure.</p></noscript>')
 
@@ -30,7 +30,7 @@ def article(n):
     assert mod.SLUG == E.SLUGS[n], (mod.SLUG, E.SLUGS[n])
     body, order = E.finalize(mod.BODY.strip())
     body = ('<link rel="stylesheet" href="../assets/css/econ.css"><div class="ec">' + E.series_box(n) + body
-            + E.sources_html(order) + E.series_nav(n) + NOTE + '</div>'
+            + E.sources_html(order, getattr(mod, 'AS_OF', '3 December 2026')) + E.series_nav(n) + NOTE.format(asof=getattr(mod, 'AS_OF', '3 December 2026')) + '</div>'
             + (f'\n<script src="../assets/js/econ.js" defer></script>\n<script src="../assets/js/econ{n}.js" defer></script>'
                if getattr(mod, "SCRIPT", "") else ""))
     if getattr(mod, "SCRIPT", ""):

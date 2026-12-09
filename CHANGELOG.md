@@ -1,5 +1,11 @@
 # Changelog
 
+## V5.143 — 2026-12-09
+- **Canada SME outlook series updated for the Bank of Canada decision of 9 December 2026** (policy rate raised 25 basis points to 2.75%, the second increase in a row; next decision 27 January 2027).
+  - Part 1 `post/canadian-economy-2026-what-it-means-for-smes`: rate tile (2.75%, raised 9 December), the prices and rates section (October hike to 2.50%, December hike to 2.75% and the Bank's reasons), "What the rate hikes mean in practice" (half a point, $5,000 a year per $1 million borrowed), key points and the description ("two rate hikes").
+  - Part 6 `post/canada-sme-outlook-2027`: interest-rate section (next decisions 27 January and 3 March 2027) and the 9 December entry on the "Dates to watch" timeline.
+  - Both pages: data note now reads "Data as of 3 December 2026; Bank of Canada rate updated 9 December 2026". New sources `boc_dec` (press release) and `boc_dec_os` (opening statement) in `content/articles/econ/ecommon.py`; `RATE`, `RATE_PREV`, `RATE_NEXT` in `data.py`; per-part `AS_OF` read by `content/articles/econ_articles.py`. Rebuilt with `add_article.py` and `seo_pass.py`.
+
 ## V5.142 — 2026-12-09
 - **Journal Vol. 106, Issue 40, Figure 1 (E3 waste-heat boiler):** the saturated-steam line now leaves the top of the drum dome; it was drawn beside the dome and did not touch it. Sheet PNG/draw.io downloads, benchmark zip and PDF updated. No result changed.
 
