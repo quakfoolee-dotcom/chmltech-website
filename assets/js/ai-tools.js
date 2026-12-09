@@ -220,7 +220,7 @@
       "<h3>Cost per output</h3>" + cost +
       '<div class="at-d-act"><a class="btn" href="' + esc(safeUrl(t.u)) + '" target="_blank" rel="noopener nofollow">Visit ' + esc(t.dom || "website") + "</a>" +
       '<label class="btn btn-ghost at-cmpbox"><input type="checkbox" data-pick="' + esc(id) + '"' + (on ? " checked" : "") + "> Add to compare</label></div>" +
-      '<p class="at-d-src">Checked ' + esc(D.checked) + (t.ps ? ' · price source: <a href="' + esc(safeUrl(t.ps)) + '" target="_blank" rel="noopener nofollow">' + esc(t.ps) + "</a>" : "") +
+      '<p class="at-d-src">Checked ' + esc(t.ck || D.checked) + (t.ps ? ' · price source: <a href="' + esc(safeUrl(t.ps)) + '" target="_blank" rel="noopener nofollow">' + esc(t.ps) + "</a>" : "") +
       ((t.cs || []).length ? ' · Canada evidence: ' + t.cs.map(function (u, i) { return '<a href="' + esc(safeUrl(u)) + '" target="_blank" rel="noopener nofollow">[' + (i + 1) + "]</a>"; }).join(" ") : "") + "</p>";
     var dlg = $("at-drawer");
     if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");

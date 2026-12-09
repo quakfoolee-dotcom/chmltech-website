@@ -278,7 +278,7 @@
   function openPaid(card) {
     var G = [{ k: "open-source", n: "Open source", c: "#2F6B3A" }, { k: "open-core", n: "Open source + paid cloud", c: "#8DC63F", dark: true },
       { k: "freemium", n: "Free plan + paid", c: "#0B6FA4" }, { k: "paid", n: "Paid (subscription or pay as you go)", c: "#071C3D" }, { k: "enterprise", n: "Contact sales", c: "#9AA6B8", dark: true }];
-    var map = { free: "freemium", subscription: "paid", usage: "paid" };
+    var map = { free: "freemium", subscription: "paid", usage: "paid", "one-time": "paid" };
     var rows = D.layers.map(function (l) {
       var ts = D.tools.filter(function (t) { return t.l === l.id; }), v = {};
       ts.forEach(function (t) { var g = map[t.pm] || t.pm; v[g] = (v[g] || 0) + 1; });
