@@ -40,7 +40,8 @@ def article(n):
     rel = [E.SLUGS[p] for p in range(1, E.OF + 1) if p != n]
     return dict(slug=mod.SLUG, title=mod.TITLE, desc=mod.DESC, cats=CATS, tags=mod.TAGS, body=body, date=DATE,
                 author="Quak Foo Lee", read=f"{mod.READ} min read", order=n, cover_label="Canada SME Outlook",
-                related=rel, series={"name": E.SER_NAME, "part": n, "of": E.OF})
+                related=rel, series={"name": E.SER_NAME, "part": n, "of": E.OF},
+                **({"updated": mod.UPDATED} if getattr(mod, "UPDATED", "") else {}))
 
 
 if __name__ == "__main__":

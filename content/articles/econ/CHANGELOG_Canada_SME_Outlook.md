@@ -1,5 +1,8 @@
 # Canada SME outlook series — changelog
 
+## Site V5.146 — 2026-12-10 (Parts 1 and 6)
+- Data note reworded to one sentence: "Data as of 9 December 2026 for the Bank of Canada rate and 3 December 2026 for all other figures." Byline shows "Updated Dec 9, 2026"; publish date stays 3 December.
+
 ## Site V5.143 — 2026-12-09 (Parts 1 and 6)
 - Bank of Canada raised its rate to 2.75% on 9 December 2026 (from 2.50%). Part 1: rate tile, prices-and-rates section, rate-hikes callout, key points, description. Part 6: interest-rate section and timeline label. Next decision 27 January 2027. Data note marks the rate update date.
 
