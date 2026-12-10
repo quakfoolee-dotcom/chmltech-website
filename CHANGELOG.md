@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.145 — 2026-12-09
+- **New Insights article: "Top 10 B.C. Clean Tech to Watch in 2027"** (`post/top-10-bc-clean-tech-to-watch-in-2027`; categories Economy & Outlook and ESG). Three Chmltech rankings of B.C.-headquartered clean tech companies, each with its own weighted rubric, a bar chart, a summary table and a profile per company: ten leaders (Svante first), ten innovators (pH7 Technologies first) and ten next superstars (SenseNet first); no company appears on more than one list. Public sources as of 9 December 2026, linked in the text and listed under Sources. Red-team review applied before publishing: US$ labels, updated facts (federal carbon removal standing offer, Ballard target, XPRIZE results, Trekor Metals, Moment capacity, Ekona pilot), unsupported claims removed or attributed, shared ranks for tied scores, disclosure of Chmltech's engineering work for H2M, and Ostara (now St. Louis-based) replaced by Semios on the superstar list. Source and scores: `content/articles/bc_cleantech_2027_article.py`; rebuilt with `add_article.py` and `seo_pass.py`.
+
 ## V5.144 — 2026-12-09
 - **AI Tools Landscape: new category "Agentic Development Environments" (ADE).** 31 tools that run several coding agents side by side, such as Orca, Herdr, Vicoa, T3 Code, Paseo, Conductor, Emdash, Paradev, cmux and JetBrains Air, researched from vendor pages and checked by an independent red team. The page now lists 1,019 tools in 51 categories; the AI menu count is updated on every page. Details in `content/aitools/CHANGELOG_AI_Tools.md` (V6).
 
