@@ -6,7 +6,8 @@ SLUG = "canadian-economy-2026-what-it-means-for-smes"
 TITLE = "Canada's Economy in 2026: A Split-Screen Year and What It Means for SMEs"
 DESC = ("Canada avoided recession in 2026, but an energy shock, two rate hikes, near-zero population growth and a "
         "regional split shape the year for SMEs.")
-AS_OF = "3 December 2026; Bank of Canada rate updated 9 December 2026"
+AS_OF = "9 December 2026 for the Bank of Canada rate and 3 December 2026 for all other figures"
+UPDATED = "2026-12-09"
 TAGS = ["Canadian economy 2026", "Canada GDP", "inflation", "Bank of Canada", "interest rates", "SME outlook", "provincial budgets"]
 READ = 11
 

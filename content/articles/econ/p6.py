@@ -6,7 +6,8 @@ SLUG = "canada-sme-outlook-2027"
 TITLE = "Canada SME Outlook 2027: Three Scenarios, a Watch-List and a 90-Day Plan"
 DESC = ("What 2027 could bring for Canadian SMEs: the forecasts, three scenarios, the dates to watch and a practical "
         "90-day plan, with a scenario stress test.")
-AS_OF = "3 December 2026; Bank of Canada rate updated 9 December 2026"
+AS_OF = "9 December 2026 for the Bank of Canada rate and 3 December 2026 for all other figures"
+UPDATED = "2026-12-09"
 TAGS = ["Canada economic outlook 2027", "SME outlook", "scenario planning", "Bank of Canada", "CEBA", "tariffs", "90-day plan"]
 READ = 12
 

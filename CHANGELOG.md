@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.146 — 2026-12-10
+- **Canada SME outlook series, Parts 1 and 6: clearer data-date note and an "Updated" date.** The "Sources and data dates" box and the closing note now read "Data as of 9 December 2026 for the Bank of Canada rate and 3 December 2026 for all other figures" (was "Data as of 3 December 2026; Bank of Canada rate updated 9 December 2026"). Both posts keep their 3 December publish date and now show "Updated Dec 9, 2026" in the byline (and `dateModified`). New optional per-part `UPDATED` in `content/articles/econ/p*.py`, read by `content/articles/econ_articles.py`. Rebuilt with `add_article.py` and `seo_pass.py`.
+
 ## V5.145 — 2026-12-09
 - **New Insights article: "Top 10 B.C. Clean Tech to Watch in 2027"** (`post/top-10-bc-clean-tech-to-watch-in-2027`; categories Economy & Outlook and ESG). Three Chmltech rankings of B.C.-headquartered clean tech companies, each with its own weighted rubric, a bar chart, a summary table and a profile per company: ten leaders (Svante first), ten innovators (pH7 Technologies first) and ten next superstars (SenseNet first); no company appears on more than one list. Public sources as of 9 December 2026, linked in the text and listed under Sources. Red-team review applied before publishing: US$ labels, updated facts (federal carbon removal standing offer, Ballard target, XPRIZE results, Trekor Metals, Moment capacity, Ekona pilot), unsupported claims removed or attributed, shared ranks for tied scores, disclosure of Chmltech's engineering work for H2M, and Ostara (now St. Louis-based) replaced by Semios on the superstar list. Source and scores: `content/articles/bc_cleantech_2027_article.py`; rebuilt with `add_article.py` and `seo_pass.py`.
 
