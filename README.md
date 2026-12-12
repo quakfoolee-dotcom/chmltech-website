@@ -1,7 +1,7 @@
 # Chmltech Ltd. website
 
 A static website for Chmltech Ltd. (AI, Digital Transformation & Operational Excellence for Canadian SMEs).
-Version: **V5.145** (see `CHANGELOG.md`).
+Version: **V5.147** (see `CHANGELOG.md`).
 
 Plain HTML, CSS and JavaScript. It has no build step and no dependencies, and runs on any static host.
 
@@ -48,6 +48,7 @@ Plain HTML, CSS and JavaScript. It has no build step and no dependencies, and ru
 | `assets/js/pf1.js` … `pf5.js` | The Profitability series (V5.114, 5 parts, category Financial Management; source `content/articles/pf_articles.py` with `content/articles/pf/`: `pmodel.py` holds every number, `q1.py` … `q5.py` the parts). Uses `wc.css` and `wc.js` from the Working capital series. Rebuild: `python3 content/articles/pf_articles.py`, then `add_article.py` for each slug and `seo_pass.py`. |
 | `assets/js/wc.js`, `wc1.js` … `wc5.js`, `assets/css/wc.css` | The Working capital series (V5.99, 5 parts, category Financial Management; source `content/articles/wc_articles.py` with `content/articles/wc/`: `model.py` holds every number, `p1.py` … `p5.py` the parts). Slider calculators with manufacturer and distributor presets. Rebuild: `python3 content/articles/wc_articles.py`, then `add_article.py` for each slug and `seo_pass.py`. |
 | `assets/js/econ.js`, `econ1.js` … `econ6.js`, `assets/css/econ.css` | The Canada SME outlook series (V5.105, 6 parts, category Economy & Outlook; source `content/articles/econ_articles.py` with `content/articles/econ/`: `data.py` holds every number with its source, `ecommon.py` the citations and figure helpers, `p1.py` … `p6.py` the parts). Slider calculators and the Part 4 sector heatmap. Rebuild: `python3 content/articles/econ_articles.py`, then `content/gen/add_article.py` for each part and `seo_pass.py`. |
+| `assets/js/api-arch.js`, `assets/css/api-arch.css` | Figures 2–4 of the APIs for small businesses post (V5.147, source `content/articles/api_arch_article.py`): Figure 3's layout tour with Compare all; pauses the SVG animations for reduced motion |
 | `assets/js/fp.js` | The yield-gap payback calculator in the first principles thinking article (source: `content/articles/first_principles_article.py`) |
 | `assets/js/bets.js`, `assets/js/stress.js` | The small-tests portfolio calculator (innovation article) and the profit stress-test calculator (uncertain economy article); source: `content/articles/v527_articles.py` |
 | `assets/js/scaleup.js` | The cooling-capacity calculator and chart in Part 1 of the scale-up series (source: `content/articles/process_eng_articles.py`) |

@@ -39,7 +39,7 @@ POST_TITLES = {
     "customization-standardization-and-flexibility-understanding-manufacturing-principles": "MTS, ATO, MTO or ETO: Choosing a Manufacturing Strategy",
     "cybersecurity-for-small-businesses-tips-and-best-practices": "Cybersecurity for Small Businesses in Canada",
     "data-strategy-for-ai-building-the-foundation-for-scalable": "Data Strategy for AI: Building the Foundation",
-    "decoding-the-mysteries-of-api-architecture-a-software-designer-s-guide": "APIs for Small Businesses: How Systems Connect",
+    "decoding-the-mysteries-of-api-architecture-a-software-designer-s-guide": "API Architecture for Small Businesses: How to Wire Systems",
     "demystifying-mrp-a-comprehensive-guide-to-the-material-requirements-planning-process": "MRP Explained with a Worked Example",
     "designing-machine-learning-systems-from-problem-framing-to-production": "Designing ML Systems: From Problem to Production",
     "digital-twins-in-chemical-process-plants-architecture-modeling-and-applications": "Digital Twins in Chemical Process Plants",
