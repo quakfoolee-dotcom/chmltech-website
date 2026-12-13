@@ -1,0 +1,1 @@
+var e=`chemeverse:done:v1`,t=[];function n(){try{let t=JSON.parse(localStorage.getItem(e)||`[]`);return Array.isArray(t)?t:[]}catch{return t}}function r(n){t=n;try{localStorage.setItem(e,JSON.stringify(n))}catch{}}var i=()=>n(),a=e=>n().includes(e);function o(e,t){let i=new Set(n());t?i.add(e):i.delete(e),r([...i])}export{a as n,o as r,i as t};
