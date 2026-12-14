@@ -1,0 +1,1 @@
+import{t as e}from"./view.Bp0SppLI.js";document.querySelectorAll(`.atlas41`).forEach(e);
