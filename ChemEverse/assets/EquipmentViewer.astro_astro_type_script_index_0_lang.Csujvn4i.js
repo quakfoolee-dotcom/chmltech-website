@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./viewer.-rqowzCm.js","./RoomEnvironment.CHEg12V7.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper.Do0izRBh.js";document.querySelectorAll(`.eqv`).forEach(t=>{let n=()=>e(()=>import(`./viewer.-rqowzCm.js`).then(e=>e.mount(t,JSON.parse(t.dataset.models))),__vite__mapDeps([0,1]),import.meta.url),r=new IntersectionObserver(([e])=>{e.isIntersecting&&(r.disconnect(),n())},{rootMargin:`300px`});r.observe(t)});
