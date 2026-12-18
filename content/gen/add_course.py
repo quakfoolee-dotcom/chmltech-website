@@ -62,6 +62,10 @@ CARDS = {
                     icon='<circle cx="12" cy="9" r="6"/><path d="M9 9l2 2 4-4"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/>'),
     "change-adoption": dict(after="choosing-erp-and-business-software",
                             icon='<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/><circle cx="5" cy="20.5" r="1.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="15" cy="20.5" r="1.2"/>'),
+    "change-foundations": dict(after="leading-technology-and-ai-adoption",
+                               icon='<path d="M4 7h6M14 7h6M4 17h6M14 17h6"/><path d="M10 7c2 0 2 10 4 10"/><circle cx="12" cy="12" r="1.5"/>'),
+    "change-stakeholders": dict(after="change-management-foundations",
+                                icon='<circle cx="12" cy="7" r="3"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><path d="M10 9.5L6.5 15M14 9.5l3.5 5.5M7.5 17h9"/>'),
     "feed-process-design": dict(after="oee-equipment-effectiveness",
                                 icon='<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/>'),
 }

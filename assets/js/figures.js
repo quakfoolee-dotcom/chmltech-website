@@ -201,7 +201,7 @@
 
   /* ---------------- compare ---------------- */
   function compare(host, c) {
-    host.innerHTML = '<div class="fig-compare"><div class="cmp-toggle" role="group" aria-label="Switch view"><button type="button" data-side="left" aria-pressed="true">' + esc(c.left.title) + '</button><button type="button" data-side="right" aria-pressed="false">' + esc(c.right.title) + '</button><span class="cmp-thumb" aria-hidden="true"></span></div><div class="cmp-card" aria-live="polite"></div></div>';
+    host.innerHTML = '<div class="fig-compare' + (c.neutral ? ' is-neutral' : '') + '"><div class="cmp-toggle" role="group" aria-label="Switch view"><button type="button" data-side="left" aria-pressed="true">' + esc(c.left.title) + '</button><button type="button" data-side="right" aria-pressed="false">' + esc(c.right.title) + '</button><span class="cmp-thumb" aria-hidden="true"></span></div><div class="cmp-card" aria-live="polite"></div></div>';
     var card = host.querySelector('.cmp-card'), auto = null;
     function set(side) {
       var s = c[side];

@@ -5,7 +5,8 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const SKIP = new Set(['.git', 'assets', 'content', 'node_modules', 'WMS_demo']);
+// ChemEverse/ is a separate Astro build published from its own source, with its own links (V5.150).
+const SKIP = new Set(['.git', 'assets', 'content', 'node_modules', 'WMS_demo', 'ChemEverse']);
 function pages(dir = ROOT, out = []) {
   for (const f of readdirSync(dir)) {
     const p = join(dir, f);

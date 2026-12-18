@@ -103,7 +103,8 @@ def clean_url(rel):
 def pages():
     out = []
     for d, dirs, fs in os.walk(ROOT):
-        dirs[:] = [x for x in dirs if x not in (".git", "assets", "content", "node_modules")]
+        # ChemEverse/ is a separate Astro build published from its own source (noindex for now): leave it untouched (V5.150)
+        dirs[:] = [x for x in dirs if x not in (".git", "assets", "content", "node_modules") and not (d == ROOT and x == "ChemEverse")]
         for f in fs:
             if f.endswith(".html"):
                 out.append(os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/"))
