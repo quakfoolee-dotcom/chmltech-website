@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.150 — 2026-12-18
+- **Site SEO check fixed:** `ChemEverse/` (a separate Astro build, published from its own source and noindex) is now skipped by `content/gen/seo_pass.py` and by the clean-link test in `scripts/site-seo.test.mjs`. The pass had been rewriting ChemEverse's own `.html` links on every run, and the "seo" check on `main` had been failing on them since ChemEverse was added. No page content changes.
+
 ## V5.149 — 2026-12-18
 - **New free course: "Leading Technology and AI Adoption: Change Management for SMEs"** (`challenge-page/leading-technology-and-ai-adoption`), course 2 of a planned three-course "Leading change" path. 16 lessons in 4 modules (why technology changes stall; plan the change before go-live; train, launch and support; measure and make it stick), 5 labs, 5 figures and a 20-question final exam, with a fictional Vancouver manufacturer (Cedarline Windows & Doors) as the running case. Sources: Hughes (2011) on the 70% myth, Prosci Best Practices 12th edition, Statistics Canada AI use Q2 2026, Kotter (HBR 1995), Prosci ADKAR®, Bridges, Cummings et al. (2016); ADKAR® trademark and non-affiliation line in lesson 3. Source `content/courses/src/change_adoption.py`; hero art `content/courses/art/change-adoption.svg`.
 - **Course player:** new lab type `scenario` in `assets/js/course.js` (branching decisions with adoption, trust and spend meters, a projected adoption curve, decision log, outcomes by score, keyboard focus moved to feedback and outcome) and new calculator `adoption_value` (benefit lost to slow or partial adoption and change management payback; optional input maximum). Styles at the end of `assets/css/course.css`.
