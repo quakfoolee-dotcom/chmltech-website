@@ -51,7 +51,7 @@ def fmtnum(v):
 
 
 def figure(f, i):
-    return (f'<figure class="cfig" data-fig="{i}"><figcaption><span class="fig-kicker">{FIG_KICKER[f["type"]]}</span>'
+    return (f'<figure class="cfig" data-fig="{i}"><figcaption><span class="fig-kicker">{esc(f.get("kicker") or FIG_KICKER[f["type"]])}</span>'
             f'<strong>{esc(f["title"])}</strong><span class="fig-cap">{esc(f["caption"])}</span></figcaption>'
             f'<div class="fig-host"></div><ul class="fig-static">{fig_static(f)}</ul></figure>')
 

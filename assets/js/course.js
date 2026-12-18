@@ -206,7 +206,8 @@
       var W = 420, P = 40, s = '<svg viewBox="0 0 ' + (W + 60) + ' ' + (W + 50) + '" role="img" aria-label="Two-by-two matrix of your items">';
       var x0 = P + 20, y0 = 10, S = W - P;
       s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + S + '" height="' + S + '" fill="#fff" stroke="#D9D5CA"/>';
-      s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + S / 2 + '" height="' + S / 2 + '" fill="rgba(141,198,63,.12)"/>';
+      var hl = c.highlight === undefined ? 'top_left' : c.highlight; // V5.151: quadrant to shade (top_left default), or null for none
+      if (hl) s += '<rect x="' + (x0 + (/right/.test(hl) ? S / 2 : 0)) + '" y="' + (y0 + (/bottom/.test(hl) ? S / 2 : 0)) + '" width="' + S / 2 + '" height="' + S / 2 + '" fill="rgba(141,198,63,.12)"/>';
       s += '<line x1="' + (x0 + S / 2) + '" y1="' + y0 + '" x2="' + (x0 + S / 2) + '" y2="' + (y0 + S) + '" stroke="#B9C0CC" stroke-dasharray="4 4"/><line x1="' + x0 + '" y1="' + (y0 + S / 2) + '" x2="' + (x0 + S) + '" y2="' + (y0 + S / 2) + '" stroke="#B9C0CC" stroke-dasharray="4 4"/>';
       var q = c.quadrants;
       s += '<text class="q-label" x="' + (x0 + 10) + '" y="' + (y0 + 22) + '">' + esc(q.top_left) + '</text><text class="q-label" x="' + (x0 + S - 10) + '" y="' + (y0 + 22) + '" text-anchor="end">' + esc(q.top_right) + '</text>';
@@ -216,7 +217,8 @@
       var seen = {};
       items.forEach(function (it, i) {
         var k = it.x + '-' + it.y; seen[k] = (seen[k] || 0) + 1; var off = (seen[k] - 1) * 9;
-        var px = x0 + (it.x - 0.5) / 5 * S + off, py = y0 + S - (it.y - 0.5) / 5 * S + off * 0.4;
+        var nx = it.x === 3 ? 2.75 : it.x, ny = it.y === 3 ? 3.25 : it.y; // a 3 counts as left and top, so draw it just inside that quadrant (V5.151)
+        var px = x0 + (nx - 0.5) / 5 * S + off, py = y0 + S - (ny - 0.5) / 5 * S + off * 0.4;
         s += '<circle cx="' + px + '" cy="' + py + '" r="13" fill="#0B6FA4"/><text x="' + px + '" y="' + (py + 4.5) + '" text-anchor="middle" class="dot-num">' + (i + 1) + '</text>';
       });
       s += '</svg>';
@@ -276,7 +278,8 @@
 
   /* ---------- scenario (V5.149): branching decisions with meters and an adoption curve ----------
      config: start, meters[{key,label,unit,start,money,lower_is_better}], nodes{id:{week,title,text,choices[{label,next,fx{},why}]}},
-     endings[{min,title,text}] (by final adoption, highest min first), note */
+     endings[{min,title,text}] (by final adoption, highest min first), note; optional labels curve_title, curve_start,
+     curve_you, curve_ref, outcome_label (V5.151). Meter keys "adoption" and "trust" drive the curve. */
   function labScenario(L, host) {
     var c = L.config, vals, log, cur, picked;
     var form = el('div', { class: 'lab-form scn' }), out = el('div', { class: 'lab-visual scn-side' });
@@ -295,23 +298,24 @@
     }
     // Adoption over 12 weeks after go-live: logistic curve whose ceiling is the adoption score and whose speed rises with trust.
     function curve(final) {
-      var A = vals.adoption, T = vals.trust, W = 420, H = 190, x0 = 40, y0 = 14, pw = W - x0 - 26, ph = H - y0 - 30, pts = [], ref = [];
+      var A = vals.adoption, T = vals.trust, W = 420, H = 190, x0 = 50, y0 = 14, pw = W - x0 - 26, ph = H - y0 - 30, pts = [], ref = [];
       var k = 0.35 + T / 160, mid = 5.5 - T / 40;
       for (var t = 0; t <= 12; t += 0.25) {
-        var y = A * (1 / (1 + Math.exp(-k * (t - mid))));
+        var s0 = c.curve_from_start ? Math.min(A, c.meters[0].start) : 0; // V5.151: optionally start at the meter's starting value
+        var y = s0 + (A - s0) * (1 / (1 + Math.exp(-k * (t - mid))));
         pts.push((x0 + t / 12 * pw).toFixed(1) + ',' + (y0 + ph - y / 100 * ph).toFixed(1));
-        var r = 85 * (1 / (1 + Math.exp(-0.9 * (t - 3))));
+        var r0 = c.curve_from_start ? c.meters[0].start : 0, r = r0 + (85 - r0) * (1 / (1 + Math.exp(-0.9 * (t - 3))));
         ref.push((x0 + t / 12 * pw).toFixed(1) + ',' + (y0 + ph - r / 100 * ph).toFixed(1));
       }
-      var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Projected adoption over the 12 weeks after go-live">';
+      var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(c.curve_title || 'Projected adoption after go-live') + ', over 12 weeks">';
       [0, 25, 50, 75, 100].forEach(function (g) { var y = y0 + ph - g / 100 * ph; s += '<line x1="' + x0 + '" x2="' + (x0 + pw) + '" y1="' + y + '" y2="' + y + '" stroke="#E6E2D8"/><text x="' + (x0 - 6) + '" y="' + (y + 4) + '" text-anchor="end" class="scn-ax">' + g + '%</text>'; });
-      [0, 4, 8, 12].forEach(function (w) { var x = x0 + w / 12 * pw; s += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="middle" class="scn-ax">' + (w ? 'wk ' + w : 'go-live') + '</text>'; });
+      [0, 4, 8, 12].forEach(function (w) { var x = x0 + w / 12 * pw; s += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="middle" class="scn-ax">' + (w ? 'wk ' + w : esc(c.curve_start || 'go-live')) + '</text>'; });
       s += '<polyline points="' + ref.join(' ') + '" fill="none" stroke="#B9C0CC" stroke-width="2" stroke-dasharray="5 5"/>';
       s += '<polyline class="scn-line' + (final ? ' draw' : '') + '" points="' + pts.join(' ') + '" fill="none" stroke="#0B6FA4" stroke-width="3" stroke-linecap="round"/>';
-      return s + '</svg><p class="scn-legend"><span><i class="k-you"></i>Your projected adoption</span><span><i class="k-ref"></i>A well-led rollout</span></p>';
+      return s + '</svg><p class="scn-legend"><span><i class="k-you"></i>' + esc(c.curve_you || 'Your projected adoption') + '</span><span><i class="k-ref"></i>' + esc(c.curve_ref || 'A well-led rollout') + '</span></p>';
     }
     function side(final) {
-      var h = '<h4 style="margin-top:0">Where you stand</h4>' + meters() + '<h4>Projected adoption after go-live</h4>' + curve(final);
+      var h = '<h4 style="margin-top:0">Where you stand</h4>' + meters() + '<h4>' + esc(c.curve_title || 'Projected adoption after go-live') + '</h4>' + curve(final);
       if (log.length) h += '<h4>Your decisions</h4><ol class="scn-log">' + log.map(function (e) { return '<li><b>' + esc(e.week) + ':</b> ' + esc(e.label) + '</li>'; }).join('') + '</ol>';
       out.innerHTML = h;
     }
@@ -330,7 +334,7 @@
     }
     function finish() {
       var A = vals.adoption, E = c.endings.filter(function (e) { return A >= e.min; })[0] || c.endings[c.endings.length - 1];
-      form.innerHTML = '<p class="scn-step">Outcome · 12 weeks after go-live</p><h3 class="scn-title">' + esc(E.title) + '</h3><p class="scn-text">' + esc(E.text) + '</p>' +
+      form.innerHTML = '<p class="scn-step">' + esc(c.outcome_label || 'Outcome · 12 weeks after go-live') + '</p><h3 class="scn-title">' + esc(E.title) + '</h3><p class="scn-text">' + esc(E.text) + '</p>' +
         '<div class="metric-row">' + c.meters.map(function (m) { return '<div class="metric' + (m.key === 'adoption' ? ' metric-key' : '') + '"><span>' + esc(m.label) + '</span><strong>' + fmtM(m, vals[m.key]) + '</strong></div>'; }).join('') + '</div>' +
         (c.note ? '<p class="lab-note">' + esc(c.note) + '</p>' : '') + '<div class="btn-row" style="margin-top:18px"><button type="button" class="btn btn-ghost" data-restart>Try different choices</button></div>';
       side(true); markLab(L.id);

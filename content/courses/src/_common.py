@@ -37,6 +37,21 @@ def balance_exam(course):
             q["a"] = t
 
 
+def shuffle_keys(course, seed):
+    """Place each correct option at a seeded-random position, with positions used equally often (V5.151).
+    Replaces the fixed cycles of balance_checks/balance_exam, which learners could spot."""
+    import random
+    rnd = random.Random(seed)
+    qs = [st["check"] for m in course["modules"] for st in m["steps"]] + list(course["exam"])
+    qs = [q for q in qs if len(q["opts"]) == 4]
+    slots = [i % 4 for i in range(len(qs))]
+    rnd.shuffle(slots)
+    for q, t in zip(qs, slots):
+        correct = q["opts"].pop(q["a"])
+        q["opts"].insert(t, correct)
+        q["a"] = t
+
+
 def check_lengths(course, slack=12):
     """Fail the build if any correct option is clearly longer than every distractor (a give-away)."""
     bad = []
@@ -51,13 +66,15 @@ def check_lengths(course, slack=12):
     assert longest <= 0.4 * len(items), f"correct option is the longest in {longest} of {len(items)} questions"
 
 
-def write(course, name, src_file, balance=False, balance_ex=False, lengths=False):
+def write(course, name, src_file, balance=False, balance_ex=False, lengths=False, shuffle_seed=None):
     if lengths:
         check_lengths(course)
     if balance:
         balance_checks(course)
     if balance_ex:
         balance_exam(course)
+    if shuffle_seed is not None:
+        shuffle_keys(course, shuffle_seed)
     here = os.path.dirname(os.path.abspath(src_file))
     out = os.path.join(os.path.dirname(here), name + ".json")
     json.dump(course, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
