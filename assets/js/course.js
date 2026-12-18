@@ -1,4 +1,4 @@
-/* Chmltech free course player (V4; one-question exam V4.88; exam unlocks after all lessons V5.83; emailed PDF certificate V5.126; print-safe PDF margins V5.127; US Letter PDF V5.128; certificate by email only V5.129). Lessons are static HTML; labs, exam and progress are driven here. */
+/* Chmltech free course player (V4; one-question exam V4.88; exam unlocks after all lessons V5.83; emailed PDF certificate V5.126; print-safe PDF margins V5.127; US Letter PDF V5.128; certificate by email only V5.129; scenario lab and adoption_value calculator V5.149). Lessons are static HTML; labs, exam and progress are driven here. */
 (function () {
   'use strict';
   var root = document.querySelector('[data-course]');
@@ -126,7 +126,7 @@
     if (labsInit[id]) return; labsInit[id] = true;
     var L = labConf(id), host = view.querySelector('[data-lab-host]');
     if (!L || !host) return;
-    ({ assessment: labAssessment, matrix: labMatrix, classify: labClassify, calc: labCalc })[L.type](L, host);
+    ({ assessment: labAssessment, matrix: labMatrix, classify: labClassify, calc: labCalc, scenario: labScenario })[L.type](L, host);
   }
 
   function radar(dims, scores) {
@@ -273,7 +273,94 @@
     });
   }
 
+
+  /* ---------- scenario (V5.149): branching decisions with meters and an adoption curve ----------
+     config: start, meters[{key,label,unit,start,money,lower_is_better}], nodes{id:{week,title,text,choices[{label,next,fx{},why}]}},
+     endings[{min,title,text}] (by final adoption, highest min first), note */
+  function labScenario(L, host) {
+    var c = L.config, vals, log, cur, picked;
+    var form = el('div', { class: 'lab-form scn' }), out = el('div', { class: 'lab-visual scn-side' });
+    host.appendChild(form); host.appendChild(out);
+    var order = []; (function walk(id) { if (!id || order.indexOf(id) !== -1) return; order.push(id); c.nodes[id].choices.forEach(function (ch) { walk(ch.next); }); })(c.start);
+    function reset() { vals = {}; c.meters.forEach(function (m) { vals[m.key] = m.start; }); log = []; cur = c.start; picked = null; render(); }
+    function clamp(m, v) { return m.money ? Math.max(0, v) : Math.max(m.floor || 0, Math.min(100, v)); }
+    function fmtM(m, v) { return m.money ? money(v) : Math.round(v) + (m.unit === '%' ? '%' : ''); }
+    function meters() {
+      return '<div class="scn-meters">' + c.meters.map(function (m) {
+        var v = vals[m.key], w = m.money ? Math.min(100, v / 400) : v, d = log.length ? log[log.length - 1].fx[m.key] || 0 : 0;
+        var tone = m.money ? 'cost' : (v >= 70 ? 'good' : (v >= 45 ? 'mid' : 'bad'));
+        var delta = d ? '<em class="' + ((d > 0) !== !!m.lower_is_better ? 'up' : 'down') + '">' + (d > 0 ? '+' : '−') + (m.money ? money(Math.abs(d)) : Math.abs(d)) + '</em>' : '';
+        return '<div class="scn-meter tone-' + tone + '"><span>' + esc(m.label) + delta + '</span><strong>' + fmtM(m, v) + (m.money ? '' : (m.unit === '%' ? '' : ' / 100')) + '</strong><i><b style="width:' + w.toFixed(1) + '%"></b></i></div>';
+      }).join('') + '</div>';
+    }
+    // Adoption over 12 weeks after go-live: logistic curve whose ceiling is the adoption score and whose speed rises with trust.
+    function curve(final) {
+      var A = vals.adoption, T = vals.trust, W = 420, H = 190, x0 = 40, y0 = 14, pw = W - x0 - 26, ph = H - y0 - 30, pts = [], ref = [];
+      var k = 0.35 + T / 160, mid = 5.5 - T / 40;
+      for (var t = 0; t <= 12; t += 0.25) {
+        var y = A * (1 / (1 + Math.exp(-k * (t - mid))));
+        pts.push((x0 + t / 12 * pw).toFixed(1) + ',' + (y0 + ph - y / 100 * ph).toFixed(1));
+        var r = 85 * (1 / (1 + Math.exp(-0.9 * (t - 3))));
+        ref.push((x0 + t / 12 * pw).toFixed(1) + ',' + (y0 + ph - r / 100 * ph).toFixed(1));
+      }
+      var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Projected adoption over the 12 weeks after go-live">';
+      [0, 25, 50, 75, 100].forEach(function (g) { var y = y0 + ph - g / 100 * ph; s += '<line x1="' + x0 + '" x2="' + (x0 + pw) + '" y1="' + y + '" y2="' + y + '" stroke="#E6E2D8"/><text x="' + (x0 - 6) + '" y="' + (y + 4) + '" text-anchor="end" class="scn-ax">' + g + '%</text>'; });
+      [0, 4, 8, 12].forEach(function (w) { var x = x0 + w / 12 * pw; s += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="middle" class="scn-ax">' + (w ? 'wk ' + w : 'go-live') + '</text>'; });
+      s += '<polyline points="' + ref.join(' ') + '" fill="none" stroke="#B9C0CC" stroke-width="2" stroke-dasharray="5 5"/>';
+      s += '<polyline class="scn-line' + (final ? ' draw' : '') + '" points="' + pts.join(' ') + '" fill="none" stroke="#0B6FA4" stroke-width="3" stroke-linecap="round"/>';
+      return s + '</svg><p class="scn-legend"><span><i class="k-you"></i>Your projected adoption</span><span><i class="k-ref"></i>A well-led rollout</span></p>';
+    }
+    function side(final) {
+      var h = '<h4 style="margin-top:0">Where you stand</h4>' + meters() + '<h4>Projected adoption after go-live</h4>' + curve(final);
+      if (log.length) h += '<h4>Your decisions</h4><ol class="scn-log">' + log.map(function (e) { return '<li><b>' + esc(e.week) + ':</b> ' + esc(e.label) + '</li>'; }).join('') + '</ol>';
+      out.innerHTML = h;
+    }
+    function render() {
+      if (!cur) return finish();
+      var n = c.nodes[cur], step = order.indexOf(cur) + 1, h = '<p class="scn-step">Decision ' + step + ' of ' + order.length + ' · ' + esc(n.week) + '</p><h3 class="scn-title">' + esc(n.title) + '</h3><p class="scn-text">' + esc(n.text) + '</p>';
+      h += '<div class="scn-choices" role="group" aria-label="Your options">' + n.choices.map(function (ch, i) {
+        var st = picked === null ? '' : (i === picked ? ' is-picked' : ' is-other');
+        return '<button type="button" class="scn-choice' + st + '" data-c="' + i + '"' + (picked !== null ? ' disabled' : '') + '><b>' + String.fromCharCode(65 + i) + '</b><span>' + esc(ch.label) + '</span></button>';
+      }).join('') + '</div>';
+      if (picked !== null) {
+        var ch = n.choices[picked];
+        h += '<div class="scn-why" role="status"><strong>What happened.</strong> ' + esc(ch.why) + '</div><div class="btn-row" style="margin-top:16px"><button type="button" class="btn" data-next>' + (ch.next ? 'Next decision →' : 'See the outcome →') + '</button></div>';
+      }
+      form.innerHTML = h; side(false);
+    }
+    function finish() {
+      var A = vals.adoption, E = c.endings.filter(function (e) { return A >= e.min; })[0] || c.endings[c.endings.length - 1];
+      form.innerHTML = '<p class="scn-step">Outcome · 12 weeks after go-live</p><h3 class="scn-title">' + esc(E.title) + '</h3><p class="scn-text">' + esc(E.text) + '</p>' +
+        '<div class="metric-row">' + c.meters.map(function (m) { return '<div class="metric' + (m.key === 'adoption' ? ' metric-key' : '') + '"><span>' + esc(m.label) + '</span><strong>' + fmtM(m, vals[m.key]) + '</strong></div>'; }).join('') + '</div>' +
+        (c.note ? '<p class="lab-note">' + esc(c.note) + '</p>' : '') + '<div class="btn-row" style="margin-top:18px"><button type="button" class="btn btn-ghost" data-restart>Try different choices</button></div>';
+      side(true); markLab(L.id);
+      var ft = form.querySelector('.scn-title'); if (ft) { ft.setAttribute('tabindex', '-1'); ft.focus({ preventScroll: true }); }
+    }
+    form.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-c]');
+      if (b && picked === null) {
+        picked = +b.getAttribute('data-c'); var n = c.nodes[cur], ch = n.choices[picked];
+        c.meters.forEach(function (m) { vals[m.key] = clamp(m, vals[m.key] + (ch.fx[m.key] || 0)); });
+        log.push({ week: n.week, label: ch.label, fx: ch.fx }); render();
+        var w = form.querySelector('.scn-why'); if (w) { w.setAttribute('tabindex', '-1'); w.focus({ preventScroll: true }); w.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        return;
+      }
+      if (e.target.closest('[data-next]')) { cur = c.nodes[cur].choices[picked].next; picked = null; render(); var t = form.querySelector('.scn-title'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } return; }
+      if (e.target.closest('[data-restart]')) { reset(); var rt = form.querySelector('.scn-title'); if (rt) { rt.setAttribute('tabindex', '-1'); rt.focus({ preventScroll: true }); } }
+    });
+    reset();
+  }
+
   var CALCS = {
+    adoption_value: {
+      inputs: [['benefit', 'Yearly benefit in the business case at full adoption (CA$)', 240000, 1000], ['years', 'Years to compare', 3, 1], ['lowlvl', 'Without a planned people side: adoption reached (%)', 60, 1, 100], ['lowramp', 'Without: months to reach that level', 9, 1], ['hilvl', 'With change management: adoption reached (%)', 90, 1, 100], ['hiramp', 'With: months to reach that level', 4, 1], ['cost', 'Cost of the change management effort, incl. internal time (CA$)', 30000, 500]],
+      calc: function (v) {
+        function got(T, L, R) { L = Math.min(100, L) / 100; var m = v.benefit / 12 * L; if (R <= 0) return m * T; return T <= R ? m * T * T / (2 * R) : m * (R / 2 + T - R); }
+        var T = v.years * 12, full = v.benefit * v.years, lo = got(T, v.lowlvl, v.lowramp), hi = got(T, v.hilvl, v.hiramp), gain = hi - lo, pay = Infinity;
+        if (v.cost <= 0) pay = 0; else for (var t = 0.25; t <= T; t += 0.25) if (got(t, v.hilvl, v.hiramp) - got(t, v.lowlvl, v.lowramp) >= v.cost) { pay = t; break; }
+        return [['Benefit at full adoption over the period', money(full)], ['Realized without a planned people side', money(lo)], ['Realized with change management', money(hi)], ['Lost to slow or partial adoption (without)', money(full - lo)], ['Extra benefit from change management, net of its cost', money(gain - v.cost)], ['Change management pays back (after go-live)', pay === 0 ? 'Immediately' : (isFinite(pay) ? 'in ' + fmt(pay, 1) + ' months' : 'Beyond the period compared')]];
+      }
+    },
     automation_roi: {
       inputs: [['hours', 'Manual hours per week on this task', 20, 1], ['rate', 'Loaded hourly cost (CA$)', 45, 1], ['pct', 'Share of the work automated (%)', 60, 1], ['build', 'One-time build cost (CA$)', 12000, 100], ['run', 'Monthly running cost (CA$)', 150, 10]],
       calc: function (v) {
@@ -413,11 +500,11 @@
     var form = el('div', { class: 'lab-form calc-form' }), out = el('div', { class: 'lab-visual' });
     C.inputs.forEach(function (inp) {
       var id = L.id + '-' + inp[0];
-      form.innerHTML += '<div class="field"><label for="' + id + '">' + esc(inp[1]) + '</label><input id="' + id + '" type="number" min="0" step="' + inp[3] + '" value="' + inp[2] + '" data-k="' + inp[0] + '"></div>';
+      form.innerHTML += '<div class="field"><label for="' + id + '">' + esc(inp[1]) + '</label><input id="' + id + '" type="number" min="0"' + (inp[4] ? ' max="' + inp[4] + '"' : '') + ' step="' + inp[3] + '" value="' + inp[2] + '" data-k="' + inp[0] + '"></div>';
     });
     host.appendChild(form); host.appendChild(out);
     function render() {
-      var v = {}; Array.prototype.forEach.call(form.querySelectorAll('input'), function (i) { v[i.getAttribute('data-k')] = Math.max(0, parseFloat(i.value) || 0); });
+      var v = {}; Array.prototype.forEach.call(form.querySelectorAll('input'), function (i) { var mx = parseFloat(i.getAttribute('max')); v[i.getAttribute('data-k')] = Math.max(0, Math.min(isNaN(mx) ? Infinity : mx, parseFloat(i.value) || 0)); });
       var res = C.calc(v);
       out.innerHTML = '<div class="metric-grid">' + res.map(function (r, i) { return '<div class="metric' + (i === res.length - 1 ? ' metric-key' : '') + '"><span>' + esc(r[0]) + '</span><strong>' + esc(r[1]) + '</strong></div>'; }).join('') + '</div>' +
         (L.config.note ? '<p class="lab-note">' + esc(L.config.note) + '</p>' : '');

@@ -60,6 +60,8 @@ CARDS = {
                 icon='<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>'),
     "iso9001": dict(after="lean-six-sigma-foundations",
                     icon='<circle cx="12" cy="9" r="6"/><path d="M9 9l2 2 4-4"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/>'),
+    "change-adoption": dict(after="choosing-erp-and-business-software",
+                            icon='<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/><circle cx="5" cy="20.5" r="1.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="15" cy="20.5" r="1.2"/>'),
     "feed-process-design": dict(after="oee-equipment-effectiveness",
                                 icon='<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/>'),
 }
@@ -78,13 +80,15 @@ s = open(cp, encoding="utf-8").read()
 for name in NAMES:
     c = json.load(open(os.path.join(CDIR, name + ".json")))
     c["_name"] = name
-    if f'href="challenge-page/{c["id"]}.html"' not in s:
+    if f'href="challenge-page/{c["id"]}.html"' not in s and f'href="challenge-page/{c["id"]}"' not in s:
         after = CARDS[name]["after"]
-        i = s.index(f'href="challenge-page/{after}.html"')
+        i = s.find(f'href="challenge-page/{after}.html"')
+        if i < 0:  # links are clean (no .html) after seo_pass.py
+            i = s.index(f'href="challenge-page/{after}"')
         j = s.index("</article>", i) + len("</article>")
         s = s[:j] + card(c) + s[j:]
     else:  # refresh the card (title, tagline, counts)
-        s = re.sub(r'<article class="program"[^>]*>(?:(?!</article>).)*href="challenge-page/%s\.html".*?</article>' % re.escape(c["id"]),
+        s = re.sub(r'<article class="program"[^>]*>(?:(?!</article>).)*href="challenge-page/%s(?:\.html)?".*?</article>' % re.escape(c["id"]),
                    lambda m: card(c), s, count=1, flags=re.S)
 p0 = s.index('id="programs"')
 total = len(re.findall(r'href="challenge-page/', s[p0:s.index("</section>", p0)]))

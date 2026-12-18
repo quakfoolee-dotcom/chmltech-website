@@ -22,7 +22,7 @@ fd = json.load(open(os.path.join(CDIR, "finder.json")))
 s = open(PAGE, encoding="utf-8").read()
 
 # ---- course catalogue -------------------------------------------------------
-cards = re.findall(r'href="challenge-page/([^".]+)\.html"', s)
+cards = re.findall(r'href="challenge-page/([^".#]+?)(?:\.html)?"', s)  # .html or clean links
 catalog = {}
 for key, meta in fd["courses"].items():
     d = json.load(open(os.path.join(CDIR, key + ".json")))
@@ -99,7 +99,7 @@ s = s[:m.start()] + FILTERS + "\n  " + '<div class="grid grid-3" id="course-grid
 by_id = {c["id"]: (k, c) for k, c in catalog.items()}
 def tag_card(m):
     art = m.group(0)
-    cid = re.search(r'href="challenge-page/([^".]+)\.html"', art).group(1)
+    cid = re.search(r'href="challenge-page/([^".#]+?)(?:\.html)?"', art).group(1)
     k, c = by_id[cid]
     art = re.sub(r'<article class="program"[^>]*>',
                  f'<article class="program" data-key="{k}" data-level="{c["level"]}" data-topic="{c["topic"]}">', art, count=1)
