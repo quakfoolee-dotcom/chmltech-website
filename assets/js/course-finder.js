@@ -116,6 +116,16 @@
       list = ["operational-excellence"].concat(list.filter(function (k) { return k !== "operational-excellence"; }));
       note = "As a leader, you start with the big picture of operational excellence, then the workplace tools.";
     }
+    if (pid === "change") { // V5.152: order the Leading Change path by role
+      var first = { manager: "change-stakeholders", tech: "change-adoption" }[a.role];
+      if (first && list.indexOf(first) >= 0) list = [first].concat(list.filter(function (k) { return k !== first; }));
+      note = {
+        leader: "As a leader, you start with the foundations of leading change, then a system go-live, then bringing people with you.",
+        manager: "As a manager or supervisor, you start with leading your team through change: stakeholders, conversations and resistance.",
+        tech: "As someone who builds or runs systems, you start with getting people to adopt new technology, then the wider foundations.",
+        staff: "You start with how change works and how people experience it, then how new systems are adopted."
+      }[a.role] || "";
+    }
     var extra = D.industry_extra[a.industry];
     if (extra && list.indexOf(extra) >= 0) extra = null;
     return { pid: pid, P: P, list: list, note: note, extra: extra };

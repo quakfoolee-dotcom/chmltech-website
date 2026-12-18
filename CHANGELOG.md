@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.152 — 2026-12-18
+- **Course finder: the "Leading Change" path now follows your role** (`assets/js/course-finder.js`). Managers and supervisors start with "Stakeholders, Communication and Resistance"; engineers, developers and IT start with "Leading Technology and AI Adoption"; owners and staff start with "Change Management Foundations". Each gets a one-line note explaining the order. Other paths are unchanged.
+
 ## V5.151 — 2026-12-18
 - **Two new free courses, completing the "Leading change" path** with "Leading Technology and AI Adoption" (V5.149). Both use the fictional Cedarline Windows & Doors case:
   - "Change Management Foundations" (`challenge-page/change-management-foundations`; source `content/courses/src/change_foundations.py`): 12 lessons (what change is, the change curve, roles, Lewin and Kotter, ADKAR® and Bridges, McKinsey 7-S, impact, readiness, change saturation, communication, reinforcement, measures and a one-page change charter), 4 labs (which model helps most, 7-S alignment check, change priority matrix, reorganization simulation), 4 figures, 16-question exam.
