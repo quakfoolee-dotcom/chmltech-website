@@ -208,7 +208,7 @@ def course_order():
     s = open(os.path.join(ROOT, "courses.html"), encoding="utf-8").read()
     p0 = s.index('id="programs"')
     blk = s[p0:s.index("</section>", p0)]
-    ids = re.findall(r'href="challenge-page/([^".]+)\.html"', blk)
+    ids = re.findall(r'href="challenge-page/([^".#]+?)(?:\.html)?"', blk)  # .html or clean links (seo_pass)
     titles = {}
     for f in os.listdir(CDIR):
         if f.endswith(".json") and f != "finder.json":
