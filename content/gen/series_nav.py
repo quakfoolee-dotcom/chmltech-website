@@ -32,6 +32,9 @@ def short(title):
     return t
 
 
+PLANNED = {}   # V5.148: series name -> declared number of parts ("of"), so a series still being written shows its full length
+
+
 def series():
     out = {}
     for f in glob.glob(os.path.join(ROOT, "content/articles/*.json")):
@@ -42,6 +45,8 @@ def series():
         sr = a.get("series") or {}
         if sr.get("part") and sr.get("name") and os.path.exists(os.path.join(ROOT, "post", a["slug"] + ".html")):
             out.setdefault(sr["name"], {})[int(sr["part"])] = (a["slug"], a["title"])
+            if sr.get("of"):
+                PLANNED[sr["name"]] = max(PLANNED.get(sr["name"], 0), int(sr["of"]))
     return out
 
 
@@ -54,7 +59,7 @@ def card(cls, href, label, title, icon, icon_right=False):
 
 
 def block(name, parts, n):
-    total = max(parts)
+    total = max(max(parts), PLANNED.get(name, 0))
     dots = "".join(
         (f'<span class="sx-dot on" aria-current="page" title="Part {p} (this article)"></span>' if p == n else
          f'<a class="sx-dot" href="{parts[p][0]}" title="Part {p}: {E(short(parts[p][1]))}" aria-label="Part {p}: {E(short(parts[p][1]))}"></a>' if p in parts else
@@ -66,6 +71,8 @@ def block(name, parts, n):
         prev = card("sx-prev sx-quiet", None, "Start of the series", f"Part 1 of {total}", BOOK)
     if n + 1 in parts:
         nxt = card("sx-next", parts[n + 1][0], f"Next · Part {n + 1}", short(parts[n + 1][1]), ARROW_R, True)
+    elif n < total:                                        # V5.148: next part planned but not yet published
+        nxt = card("sx-next sx-quiet", None, f"Coming next · Part {n + 1}", "Not yet published", ARROW_R, True)
     else:
         nxt = card("sx-next sx-end", "../insights", "Series complete", "Browse more articles", CHECK, True)
     return (f'{A}<nav class="sx-nav" aria-label="{E(name)}"><div class="sx-top"><span>{E(name)} · Part {n} of {total}</span>'
