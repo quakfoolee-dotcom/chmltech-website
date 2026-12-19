@@ -90,7 +90,7 @@ def fig_flow():
 JOBS = f.table(
     ["Job", "Lowest layer that does it well", "Why"],
     [["Approve any change to a vendor's bank account", "2 Workflows and approvals", "Fixed rule; must never be skipped"],
-     ["Email the controller when a purchase order is over $5,000", "2 Workflows and approvals", "Threshold rule with an audit trail"],
+     ["Email the controller when a purchase order is over CAD 5,000", "2 Workflows and approvals", "Threshold rule with an audit trail"],
      ["Run the nightly cost adjustment and post inventory cost to the G/L", "1 Core (job queue)", "Scheduled system task, no judgement"],
      ["Tell the warehouse in Teams that a rush order is ready", "3 Power Automate", "Event in one app, action in another"],
      ["Alert the controller in Teams when a new vendor is created", "3 Power Automate", "Cross-app notification, rules only"],
@@ -134,7 +134,7 @@ GOV = f.table(
 
 COAST = f.table(
     ["Coastline pain point", "Layer", "Part"],
-    [["Owner approves POs by replying \u201cok\u201d to emails", "2 Approval workflow with a $5,000 threshold", plink(5, "Part 5")],
+    [["Owner approves POs by replying \u201cok\u201d to emails", "2 Approval workflow with a CAD 5,000 threshold, later moved to a Teams approval flow (3)", plink(5, "Part 5")],
      ["Anyone can change vendor bank details", "Permission sets on the Vendor Bank Account card, plus a vendor bank approval app (Layer 2 with an AppSource app)", "This part"],
      ["Margins wrong because cost adjustment is run by hand", "1 Job queue for cost adjustment and posting", "This part"],
      ["Warehouse learns about rush orders by phone", "3 Instant flow from the sales order to Teams", "This part"],

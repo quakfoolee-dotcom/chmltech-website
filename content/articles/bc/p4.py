@@ -388,5 +388,5 @@ invoices, and leaves the Sales Order Agent aside: its custom, engineered orders 
 <li>From January 2027 an agent task costs about 10 to 300 credits depending on the agent and complexity, roughly US$0.10 to US$3.00 pay-as-you-go; start on pay-as-you-go, then size capacity packs.</li>
 <li>Measure no-edit rate, redone rate and credits per task every week.</li>
 </ul>
-<p>Next, Part 5 builds five Power Automate flows around Business Central, from purchase approvals in Teams to a month-end checklist.</p>
+<p>Next, Part 5 builds five Power Automate flows around Business Central, from purchase order approvals in Teams to a Monday overdue receivables digest.</p>
 """
