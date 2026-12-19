@@ -9,6 +9,17 @@ Status: published as Vol. 106, Issue 45 (site V5.154; Section 8 revised in V5.15
 - PDF: `python3 content/journal/proc/print_pdf.py . <slug> 106 45 <out.pdf>`.
 
 ## Changelog
+- **V5.1 (2026-12-19)**: red-team and fact/reference-check fixes on V5.
+  - Section 5.4 no longer calls Zhipu's flagship open; the abstract's price claim is limited to labs with API prices; "flagship" defined as the most capable generally available model; "as of the cut-off" added for Zhipu's closed status.
+  - DeepSeek: V4-Pro (GA August 13, 2026) is the flagship at USD 1.32 / 3.96 peak; V4.1-Flash is the low-cost tier; routing claim removed (pricing page now serves V4-Pro-0813). New reference ds_v4pro.
+  - Amazon: Nova 2.5 Sonic added (catalog now 172 entries); Ergo facts sourced to the Bedrock model card (replaces the Apidog page); Nova 2 reference swapped to the AWS What's New page.
+  - Mistral Medium 3.5 marked open weights (API retired October 31); Cohere Command R+/A and Mistral Large 2 shown as open in Figure 1a, matching Figure 3; footnote notes non-commercial terms.
+  - Moonshot: Kimi-Audio counted for speech output (Figure 2); price source swapped to a page that shows the prices; unsupported license and context claims removed.
+  - Zhipu: GLM-5 date corrected to February 12; unsupported MIT and GLM-5.3-Flash price claims removed.
+  - Alibaba cadence: Qwen3.8 and its open release merged (four 2026 releases, about 3.2 months apart).
+  - Open-weight column now "in the catalog"; OpenAI gpt-oss and Microsoft Phi noted as outside the cataloged families. Muse Wonder, Ergo and Kimi K3.1 Pro added to Table 6. Anecdotal lock-in clause and the in-text reference-limit note removed.
+  - American spelling (license, catalog, data-center). Figure 4 labels de-cluttered; Figure 3 markers within 25 days staggered; Figure 1 end labels kept inside panels; "GPT-Live" label.
+  - References: 45 (approved exception to the 30-reference cap). Body 4,328 words; abstract 249.
 - **V5 (2026-12-19)**: revision extending the review from 8 to 15 labs (Amazon, Apple, Cohere, DeepSeek, Mistral AI, Moonshot AI and Zhipu AI added to every section). Same issue and slug; title now "…of Fifteen Labs'…".
   - Catalogue: 171 lineage releases in 55 families; 5 announced or preview (Amazon Nova 2 Pro and Omni added), 4 with official names that differ.
   - Figure 1 split into 1a (Alibaba to Meta) and 1b (Microsoft to Zhipu AI); Figures 2 to 4 and Tables 1 to 5 extended to 15 labs. Crowded lineage rows stagger their labels.
