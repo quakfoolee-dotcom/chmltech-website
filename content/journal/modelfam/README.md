@@ -1,6 +1,6 @@
 # Vol. 106, Issue 45 (provisional): Frontier AI Model Families in 2026 (build notes)
 
-Status: Draft V3, December 19, 2026. Not committed or published. The issue number is provisional, because Issues 41–44 are reserved for the AI for smart manufacturing drafts.
+Status: published as Vol. 106, Issue 45 (site V5.154; Section 8 revised in V5.155). The issue number is provisional, because Issues 41–44 are reserved for the AI for smart manufacturing drafts.
 
 - `paper_v106_i45.py` writes `content/journal/<slug>.json` (citations as `[@key]`, numbered by `agentic/jmark.number_refs`). Run: `python3 -I paper_v106_i45.py <repo>`.
 - `../figure-scripts/modelfam_figs.py` writes `content/journal/figures/<slug>/fig1..fig4.svg` in the journal style (`style.py`) and the chart data to `../figure-scripts/data/modelfam/*.csv`. Fig 1 carries an inline `max-height:none` so the tall lineage chart is not capped at 520 px by `journal.css`.
@@ -9,6 +9,8 @@ Status: Draft V3, December 19, 2026. Not committed or published. The issue numbe
 - PDF: `python3 content/journal/proc/print_pdf.py . <slug> 106 45 <out.pdf>`.
 
 ## Changelog
+- **V4.1 (2026-12-19)**: Section 8 trimmed to four items ("One reviewer" and "Competing interests and AI assistance" removed at the author's request); "Purposive scope" reworded. Published as site V5.155.
+- **V4 (2026-12-19)**: final red-team and reference-check fixes; published as Vol. 106, Issue 45 (site V5.154, PR #107).
 - **V3 (2026-12-19)**: rebuilt in the site's journal format. Applies the red-team review and the fact and reference check of V2.
   - **Method**
     - Lab selection stated as purposive, with criteria.
