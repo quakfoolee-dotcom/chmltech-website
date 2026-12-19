@@ -119,6 +119,7 @@ POST_TITLES = {
     "can-an-ai-agent-set-up-and-run-a-cfd-case-fifteen-attempts-at-five-problems-in-openfoam": "Can an AI Agent Run a CFD Case? 15 Attempts Tested",
     "can-a-physics-informed-neural-network-replace-a-cfd-solver-three-tests-against-a-conventional-solver": "Can a PINN Replace a CFD Solver? Three Tests",
     "do-ai-systems-speak-their-own-language-separating-evidence-from-hype-2016-2026": "Do AI Systems Speak Their Own Language?",
+    "frontier-ai-model-families-in-2026-a-literature-review-of-eight-labs-release-lineages-modalities-and-market-positioning": "Frontier AI Model Families in 2026: Eight Labs Compared",
     "from-sop-to-working-agent-building-a-quote-request-agent-for-a-small-fabrication-shop": "Build a Quote-Request AI Agent for a Small Shop",
     "build-buy-or-configure-choosing-how-a-small-firm-gets-its-first-ai-agent": "Build, Buy or Configure Your First AI Agent?",
     "can-ai-be-as-creative-as-humans-a-review-and-critique-of-relative-and-statistical-creativity": "Can AI Be as Creative as Humans? A Critical Review",

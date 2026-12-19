@@ -1,0 +1,219 @@
+"""Figures for "Frontier AI Model Families in 2026: A Literature Review of Eight Labs' Release Lineages,
+Modalities and Market Positioning" (Vol. 106, Issue 45 provisional). Draft V3, Dec 19 2026.
+Evidence status as of 19 Dec 2026. Data are written to data/modelfam/*.csv by this script.
+Run: python3 -I modelfam_figs.py   (writes content/journal/figures/<slug>/fig1..fig4.svg)"""
+import csv, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import matplotlib.pyplot as plt
+from matplotlib.gridspec import GridSpec
+from matplotlib.lines import Line2D
+from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
+import datetime as dt
+from style import *
+import style
+style.OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures")
+
+SLUG = "frontier-ai-model-families-in-2026-a-literature-review-of-eight-labs-release-lineages-modalities-and-market-positioning"
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "modelfam"); os.makedirs(D, exist_ok=True)
+INK2 = "#4A5568"
+LABS = ["Alibaba", "Anthropic", "Google DeepMind", "Meta", "Microsoft", "NVIDIA", "OpenAI", "SpaceXSI"]   # alphabetical throughout
+LC = {"Alibaba": "#E07A3A", "Anthropic": "#8C5A2B", "Google DeepMind": "#0B6FA4", "Meta": "#6B4FA0",
+      "Microsoft": "#138A7E", "NVIDIA": "#4D7F12", "OpenAI": "#0B2A5A", "SpaceXSI": "#5A6372"}
+MK = {"Alibaba": "o", "Anthropic": "s", "Google DeepMind": "^", "Meta": "v", "Microsoft": "P", "NVIDIA": "D", "OpenAI": "X", "SpaceXSI": "h"}
+
+def wcsv(name, head, rows):
+    with open(os.path.join(D, name + ".csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f); w.writerow(head); w.writerows(rows)
+
+# ------------------------------------------------------------------ Figure 1: lineages
+C, N, A = "released", "official name differs", "announced or preview"
+FAM = {
+ "Alibaba": [("Text LLM", [("Qwen 2.5", C), ("3", C), ("3.5", C), ("3.8", C), ("4", C)]),
+             ("Image + video", [("Wan 2.1", C), ("Wan 3.0", C), ("Qwen-Image 3.0", C)]),
+             ("Audio", [("Qwen-Audio 3.0", C), ("3.1", C)])],
+ "Anthropic": [("Haiku", [("3", C), ("3.5", C), ("4.5", C), ("5.5", C)]),
+               ("Sonnet", [("3.5", C), ("4", C), ("4.5", C), ("5", C), ("5.5", C)]),
+               ("Opus", [("3", C), ("4", C), ("4.5", C), ("5", C), ("5.5", C)]),
+               ("Fable / Mythos", [("Preview", C), ("5", C), ("5.1", C), ("5.2", C)])],
+ "Google DeepMind": [("Gemini", [("2.5", C), ("3", C), ("3.8", C)]),
+                     ("Gemini 4", [("Argon‡", C), ("Carbon", C), ("Hydrogen", C), ("Neon", C)]),
+                     ("Gemma (open)", [("2", C), ("3", C), ("4", C)]),
+                     ("Image + video", [("Veo 3.1", C), ("Omni 1.2 Flash", N), ("Nano Banana 3", C)]),
+                     ("Audio", [("Lyria 3.5", C), ("Lyria 4", C), ("Gemini 4 Audio", C)]),
+                     ("World", [("Genie 2", C), ("3", C), ("4", C)])],
+ "Meta": [("Llama (open)", [("2", C), ("3", C), ("4", C)]),
+          ("Muse (*open)", [("Spark", C), ("Glimmer*", C), ("Wonder", C), ("Spark Open*", C)]),
+          ("Image + video", [("Muse Image", C), ("Muse Video", A)])],
+ "Microsoft": [("Reasoning", [("MAI-1", C), ("Thinking-1", C)]),
+               ("Code", [("Code-1-Flash", N), ("Code 2", C)]),
+               ("Image", [("MAI-Image-1", C), ("2", C), ("2.5", C), ("2.7", C)]),
+               ("Audio", [("Voice 1", C), ("Voice 2", C), ("Realtime 1", C)])],
+ "NVIDIA": [("Text LLM (open)", [("Llama Nemotron", C), ("Nemotron 3", C), ("4 (2027)", A)]),
+            ("Speech", [("Nemotron Speech", C)]),
+            ("World", [("Cosmos 1", C), ("Predict 2.5", N), ("3", C)]),
+            ("Robotics", [("GR00T N1", C), ("N1.7", C), ("GR00T 2", A)]),
+            ("Driving", [("Alpamayo 1", C), ("1.5", C), ("2 Edge", C)])],
+ "OpenAI": [("Text LLM", [("GPT-3.5", C), ("4o", C), ("5", C), ("5.5", C), ("5.6", C)]),
+            ("GPT-6 tiers†", [("Luna 6", C), ("Terra 6.1", C), ("Sol 6.2", C), ("Astra 6.3", C)]),
+            ("Image + video", [("DALL·E 3", C), ("Sora 2", C), ("GPT Image 2.6", C)]),
+            ("Audio", [("Voice Mode", C), ("Realtime 2.1", C), ("GPT-Live 1.2", N)])],
+ "SpaceXSI": [("Text LLM", [("Grok 2", C), ("3", C), ("4", C), ("4.6", C), ("4.7", C)]),
+              ("Image + video", [("Aurora", C), ("Imagine Video 1.5", C), ("Image 2.0", C)]),
+              ("Audio", [("Voice 1.0", C), ("2.0", C), ("3", C)])],
+}
+wcsv("fig1_lineage_nodes", ["lab", "family_row", "label", "status"],
+     [(lab, r, l.replace("\n", " "), s) for lab in LABS for r, nodes in FAM[lab] for l, s in nodes])
+cnt = {s: sum(1 for lab in LABS for _, n in FAM[lab] for _, t in n if t == s) for s in (C, N, A)}
+print("fig1 nodes", sum(cnt.values()), cnt)
+
+order = [("Alibaba", "Anthropic"), ("Google DeepMind", "Meta"), ("Microsoft", "NVIDIA"), ("OpenAI", "SpaceXSI")]
+hr = [max(len(FAM[a]), len(FAM[b])) + 1.0 for a, b in order]
+fig = plt.figure(figsize=(10, 11.6))
+gs = GridSpec(4, 2, figure=fig, height_ratios=hr, hspace=0.10, wspace=0.04, left=0.01, right=0.99, top=0.955, bottom=0.03)
+def panel(ax, lab):
+    rows = FAM[lab]; n = len(rows); col = LC[lab]
+    ax.set_xlim(0, 1); ax.set_ylim(-0.8, n + 0.15); ax.axis("off")
+    ax.add_patch(plt.Rectangle((0, -0.75), 1, n + 0.82, fill=False, ec="#C9D3DF", lw=0.8))
+    ax.text(0.02, n - 0.1, lab, fontsize=12, fontweight="bold", color=col, va="center")
+    for i, (cat, nodes) in enumerate(rows):
+        y = n - 1 - i - 0.2
+        ax.text(0.02, y, cat, fontsize=10, color=INK2, va="center")
+        k = len(nodes); xs = [0.36 + 0.54 * j / max(k - 1, 1) for j in range(k)] if k > 1 else [0.36]
+        ax.plot([0.33, xs[-1]], [y, y], color=col, lw=1.3, alpha=0.5, zorder=1)
+        for xx, (l, s) in zip(xs, nodes):
+            if s == C: kw = dict(marker="o", ms=7, mfc=col, mec=col)
+            elif s == N: kw = dict(marker="o", ms=8, mfc="white", mec=col, mew=2.0)
+            else: kw = dict(marker="o", ms=7, mfc="white", mec="#8A94A6", mew=1.2)
+            ax.plot([xx], [y], ls="none", zorder=3, **kw)
+            ax.text(xx, y + 0.19, l, fontsize=9.8, ha="center", va="bottom", linespacing=0.95,
+                    color="#6B7280" if s == A else NAVY, style="italic" if s == A else "normal")
+for r, (a, b) in enumerate(order):
+    panel(fig.add_subplot(gs[r, 0]), a); panel(fig.add_subplot(gs[r, 1]), b)
+h = [Line2D([], [], marker="o", ls="none", ms=7, mfc=INK2, mec=INK2, label="Released"),
+     Line2D([], [], marker="o", ls="none", ms=8, mfc="white", mec=INK2, mew=2, label="Released; official name differs from common usage (Table 2)"),
+     Line2D([], [], marker="o", ls="none", ms=7, mfc="white", mec="#8A94A6", label="Announced or preview only (italic)")]
+fig.legend(handles=h, loc="upper center", ncol=3, fontsize=9.5, bbox_to_anchor=(0.5, 0.997), handletextpad=0.3, columnspacing=1.6)
+fig.text(0.01, 0.006, "Releases in order, not to time scale.  * Open weights.  † Latest version of each tier; the tiers run in parallel.  "
+         "‡ API requests routed to Carbon from December 15, 2026.  Status as of December 19, 2026.", fontsize=9, color=INK2)
+f1 = save(fig, SLUG, "fig1")
+# tall figure: lift the stylesheet's 520 px height cap for this one SVG (inline style wins over journal.css)
+_s = open(f1).read(); open(f1, "w").write(_s.replace("<svg ", '<svg style="max-height:none" ', 1))
+
+# ------------------------------------------------------------------ Figure 2: output modalities
+COLS = ["Text", "Image", "Video", "Music", "Speech /\nrealtime", "World\nmodel", "Robotics", "Driving"]
+# 2 = released first-party family; 1 = preview or announced only; 0 = none in this catalogue
+MOD = {"Alibaba": [2, 2, 2, 0, 2, 0, 0, 0], "Anthropic": [2, 0, 0, 0, 0, 0, 0, 0],
+       "Google DeepMind": [2, 2, 2, 2, 2, 2, 0, 0], "Meta": [2, 2, 1, 0, 0, 0, 0, 0],
+       "Microsoft": [2, 2, 0, 0, 2, 0, 0, 0], "NVIDIA": [2, 0, 0, 0, 2, 2, 2, 2],
+       "OpenAI": [2, 2, 2, 0, 2, 0, 0, 0], "SpaceXSI": [2, 2, 2, 0, 2, 0, 0, 0]}
+OPEN = {"Alibaba": 1, "Anthropic": 0, "Google DeepMind": 1, "Meta": 1, "Microsoft": 0, "NVIDIA": 1, "OpenAI": 0, "SpaceXSI": 0}
+BASIS = {"Alibaba": "Qwen4; Qwen-Image 3.0; Wan 3.0; Qwen-Audio 3.1", "Anthropic": "Claude (text output only)",
+         "Google DeepMind": "Gemini 4; Nano Banana 3; Veo 3.1, Omni 1.2 Flash; Lyria 4; Gemini 4 Audio; Genie 4",
+         "Meta": "Muse Spark/Wonder; Muse Image; Muse Video in preview", "Microsoft": "MAI-Thinking-1, MAI Code 2; MAI-Image-2.7; MAI-Voice-2, MAI Realtime 1",
+         "NVIDIA": "Nemotron 3; Nemotron Speech; Cosmos 3; GR00T N1.7; Alpamayo 1.5 / 2 Edge",
+         "OpenAI": "GPT-6; GPT Image 2.6; Sora 2; gpt-realtime-2.1, GPT-Live", "SpaceXSI": "Grok 4.7; Imagine Image 2.0; Imagine Video 1.5; Grok Voice 3"}
+wcsv("fig2_output_modalities", ["lab"] + [c.replace("\n", " ") for c in COLS] + ["count_released", "current_open_weights", "basis"],
+     [[lab] + MOD[lab] + [sum(v == 2 for v in MOD[lab]), OPEN[lab], BASIS[lab]] for lab in LABS])
+print("fig2 counts", {lab: sum(v == 2 for v in MOD[lab]) for lab in LABS})
+fig, ax = plt.subplots(figsize=(9.6, 4.4)); ax.grid(False)
+for i, lab in enumerate(LABS):
+    for j, v in enumerate(MOD[lab]):
+        if v == 2: ax.plot(j, i, "s", ms=17, mfc=BLUE, mec=BLUE)
+        elif v == 1: ax.plot(j, i, "s", ms=17, mfc="white", mec=GREY, mew=1.2)
+        else: ax.plot(j, i, ".", ms=4, color="#C8D1DC")
+    ax.text(8.0, i, "open weights" if OPEN[lab] else "—", fontsize=9.5, va="center", ha="left", color=GREEN_D if OPEN[lab] else GREY)
+ax.set_xticks(range(len(COLS))); ax.set_xticklabels(COLS, fontsize=9.5)
+ax.set_yticks(range(len(LABS))); ax.set_yticklabels([f"{l}  ({sum(v == 2 for v in MOD[l])})" for l in LABS])
+ax.xaxis.tick_top(); ax.tick_params(length=0)
+for s in ax.spines.values(): s.set_visible(False)
+ax.set_xlim(-0.6, 9.3); ax.set_ylim(len(LABS) - 0.5, -0.6)
+ax.axvline(7.6, color="#C9D3DF", lw=0.8)
+ax.text(8.0, -0.95, "Current open-\nweight model", fontsize=9.5, ha="left", va="bottom", color=NAVY)
+h = [Line2D([], [], marker="s", ls="none", ms=10, mfc=BLUE, mec=BLUE, label="Released first-party model family"),
+     Line2D([], [], marker="s", ls="none", ms=10, mfc="white", mec=GREY, label="Preview or announced only"),
+     Line2D([], [], marker=".", ls="none", ms=5, color="#C8D1DC", label="None in this catalogue")]
+ax.legend(handles=h, loc="upper center", bbox_to_anchor=(0.45, -0.02), ncol=3, fontsize=9.5)
+save(fig, SLUG, "fig2")
+
+# ------------------------------------------------------------------ Figure 3: release timeline (text models)
+T = [("OpenAI", "GPT-4o", "2024-05-13", 0), ("OpenAI", "GPT-5", "2025-08-07", 0), ("OpenAI", "GPT-5.5", "2026-04-23", 0),
+     ("OpenAI", "GPT-5.6", "2026-07-09", 0), ("OpenAI", "GPT-6 Astra", "2026-09-03", 0), ("OpenAI", "GPT-6.1 Terra", "2026-10-26", 0),
+     ("OpenAI", "GPT-6.2 Astra/Sol", "2026-11-17", 0), ("OpenAI", "GPT-6.3 Astra", "2026-12-11", 0),
+     ("Anthropic", "Claude 3", "2024-03-04", 0), ("Anthropic", "Claude 3.5 Sonnet", "2024-06-20", 0), ("Anthropic", "Claude 4", "2025-05-22", 0),
+     ("Anthropic", "Claude 4.5", "2025-10-15", 0), ("Anthropic", "Mythos Preview", "2026-04-07", 0), ("Anthropic", "Fable 5", "2026-06-09", 0),
+     ("Anthropic", "Opus 5", "2026-07-24", 0), ("Anthropic", "Fable 5.1", "2026-09-01", 0), ("Anthropic", "Claude 5.5 family", "2026-09-22", 0),
+     ("Anthropic", "Fable 5.2", "2026-11-09", 0),
+     ("Google DeepMind", "Gemma 2", "2024-06-27", 1), ("Google DeepMind", "Gemini 2.5", "2025-03-25", 0), ("Google DeepMind", "Gemma 3", "2025-03-12", 1),
+     ("Google DeepMind", "Gemini 3", "2025-11-18", 0), ("Google DeepMind", "Gemma 4", "2026-04-02", 1), ("Google DeepMind", "Gemini 3.8", "2026-09-02", 0),
+     ("Google DeepMind", "Gemini 4 Argon", "2026-10-13", 0), ("Google DeepMind", "Gemini 4 Carbon", "2026-11-10", 0), ("Google DeepMind", "Gemini 4 Hydrogen", "2026-11-12", 0), ("Google DeepMind", "Gemini 4 Neon", "2026-11-18", 0),
+     ("NVIDIA", "Llama Nemotron", "2025-03-18", 1), ("NVIDIA", "Nemotron 3", "2026-03-16", 1),
+     ("SpaceXSI", "Grok-2", "2024-08-13", 1), ("SpaceXSI", "Grok 3", "2025-02-17", 0), ("SpaceXSI", "Grok 4", "2025-07-09", 0),
+     ("SpaceXSI", "Grok 4.6", "2026-08-12", 0), ("SpaceXSI", "Grok 4.7", "2026-09-21", 0),
+     ("Meta", "Llama 2", "2023-07-18", 1), ("Meta", "Llama 3", "2024-04-18", 1), ("Meta", "Llama 4", "2025-04-05", 1), ("Meta", "Muse Spark", "2026-04-08", 0),
+     ("Meta", "Muse Glimmer", "2026-08-15", 1), ("Meta", "Muse Wonder", "2026-10-12", 0), ("Meta", "Muse Spark Open", "2026-10-15", 1),
+     ("Microsoft", "MAI-1-preview", "2025-08-28", 0), ("Microsoft", "MAI-Thinking-1", "2026-06-02", 0), ("Microsoft", "MAI Code 2", "2026-11-17", 0),
+     ("Alibaba", "Qwen2.5", "2024-09-19", 1), ("Alibaba", "Qwen3", "2025-04-29", 1), ("Alibaba", "Qwen3.5", "2026-02-15", 1),
+     ("Alibaba", "Qwen3.8", "2026-08-03", 0), ("Alibaba", "Qwen3.8 open", "2026-08-12", 1), ("Alibaba", "Qwen4-Max", "2026-11-16", 0), ("Alibaba", "Qwen4-35B-A3B", "2026-12-04", 1)]
+wcsv("fig3_text_model_releases", ["lab", "model", "date", "open_weights"], T)
+yr = lambda s: (lambda d: d.year + (d.timetuple().tm_yday - 1) / 365.25)(dt.date.fromisoformat(s))
+# interval between successive major releases in 2026, per lab (months)
+gap = {}
+for lab in LABS:
+    ds = sorted(dt.date.fromisoformat(d) for l, m, d, o in T if l == lab and d.startswith("2026"))
+    gap[lab] = (round(sum((b - a).days for a, b in zip(ds, ds[1:])) / max(len(ds) - 1, 1) / 30.4, 1) if len(ds) > 1 else None, len(ds))
+print("2026 releases and mean interval (months):", gap)
+fig, ax = plt.subplots(figsize=(9.6, 4.6)); ax.grid(axis="y", visible=False)
+for i, lab in enumerate(LABS):
+    rows = sorted((r for r in T if r[0] == lab), key=lambda r: r[2])
+    ax.plot([2023.45, 2027.0], [i, i], color="#E6ECF3", lw=0.8, zorder=0)
+    for l, m, d, o in rows:
+        if o: ax.plot(yr(d), i, MK[lab], ms=7, mfc="white", mec=LC[lab], mew=1.6, zorder=3)
+        else: ax.plot(yr(d), i, MK[lab], ms=7, color=LC[lab], zorder=3)
+    ax.text(yr(rows[-1][2]) + 0.05, i, rows[-1][1], fontsize=9, va="center", color=NAVY)
+ax.set_yticks(range(len(LABS))); ax.set_yticklabels(LABS); ax.set_ylim(len(LABS) - 0.5, -0.9)
+ax.set_xticks([2024, 2025, 2026, 2027]); ax.xaxis.set_minor_locator(NullLocator()); ax.set_xlim(2023.45, 2027.45)
+ax.axvspan(2026, 2027, color="#F4F1EA", zorder=-1)
+ax.set_xlabel("Release date"); ax.tick_params(axis="y", length=0); ax.spines["left"].set_visible(False)
+h = [Line2D([], [], marker="o", ls="none", ms=7, color=INK2, label="Closed (API or app only); marker shape identifies the lab"),
+     Line2D([], [], marker="o", ls="none", ms=7, mfc="white", mec=INK2, mew=1.6, label="Open weights published")]
+ax.legend(handles=h, loc="lower left", fontsize=9.5, ncol=2, bbox_to_anchor=(0.0, 0.995))
+save(fig, SLUG, "fig3")
+
+# ------------------------------------------------------------------ Figure 4: API list prices
+P = [("OpenAI", "GPT-6.3 Astra", 8, 40), ("OpenAI", "GPT-6.2 Sol", 2, 10), ("OpenAI", "GPT-6.1 Terra", 1, 5), ("OpenAI", "GPT-6 Luna", 0.10, 0.50),
+     ("Anthropic", "Claude Fable 5.2", 8, 40), ("Anthropic", "Claude Opus 5.5", 4, 20), ("Anthropic", "Claude Sonnet 5.5", 2, 10), ("Anthropic", "Claude Haiku 5.5", 0.10, 0.50),
+     ("Google DeepMind", "Gemini 4 Carbon", 4, 20), ("Google DeepMind", "Gemini 4 Neon", 3, 15), ("Google DeepMind", "Gemini 4 Hydrogen", 1.5, 7.5),
+     ("SpaceXSI", "Grok 4.7", 2, 6)]
+wcsv("fig4_api_list_prices", ["lab", "model", "input_usd_per_m", "output_usd_per_m"], P)
+# models sharing a price point are offset sideways so each lab's marker stays visible
+from collections import defaultdict
+grp = defaultdict(list)
+for p in P: grp[(p[2], p[3])].append(p)
+fig, ax = plt.subplots(figsize=(9.6, 4.8))
+ax.plot([0.05, 52], [0.25, 260], ":", color="#AAB4C2", lw=1, zorder=1)
+ax.plot([0.05, 60], [0.10, 120], "--", color="#AAB4C2", lw=1, zorder=1)
+ax.text(0.2, 1.7, "output = 5 × input", fontsize=9, color=INK2)
+ax.text(16, 11.5, "output = 2 × input", fontsize=9, color=INK2)
+LBL = {"GPT-6.3 Astra": (10.5, 52, "left"), "Claude Fable 5.2": (10.5, 30, "left"), "Claude Opus 5.5": (5.6, 26.5, "left"),
+       "Gemini 4 Carbon": (5.6, 16, "left"), "Gemini 4 Neon": (2.5, 19, "right"), "GPT-6.2 Sol": (0.30, 14.5, "left"),
+       "Claude Sonnet 5.5": (0.30, 10.0, "left"), "Gemini 4 Hydrogen": (0.30, 6.6, "left"), "MAI-Thinking-1": (3.7, 9.2, "left"),
+       "Grok 4.7": (3.7, 6.4, "left"), "GPT-6.1 Terra": (1.25, 3.4, "left"), "GPT-6 Luna": (0.135, 0.85, "left"),
+       "Claude Haiku 5.5": (0.135, 0.55, "left"), "Muse Spark 1.3 Contributor*": (0.135, 0.17, "left")}
+for (xi, yo), ps in grp.items():
+    k = len(ps)
+    for j, (lab, m, i_, o) in enumerate(ps):
+        x = xi * (1.09 ** (j - (k - 1) / 2))
+        ax.plot(x, o, MK[lab], ms=8, color=LC[lab], zorder=3)
+        tx, ty, ha = LBL[m]
+        ax.annotate(m, (x, o), xytext=(tx, ty), fontsize=9, ha=ha, va="center", color=NAVY,
+                    arrowprops=dict(arrowstyle="-", color="#9AA8BA", lw=0.6, shrinkA=1, shrinkB=4))
+ax.set_xscale("log"); ax.set_yscale("log")
+fmt = FuncFormatter(lambda v, p: f"${v:g}")
+ax.xaxis.set_major_locator(FixedLocator([0.1, 0.3, 1, 3, 10, 30])); ax.xaxis.set_major_formatter(fmt); ax.xaxis.set_minor_locator(NullLocator())
+ax.yaxis.set_major_locator(FixedLocator([0.1, 0.3, 1, 3, 10, 30, 100])); ax.yaxis.set_major_formatter(fmt); ax.yaxis.set_minor_locator(NullLocator())
+ax.set_xlim(0.05, 40); ax.set_ylim(0.09, 120)
+ax.set_xlabel("Input price (USD per million tokens, log scale)"); ax.set_ylabel("Output price (USD per million tokens, log scale)")
+labs4 = [l for l in LABS if any(p[0] == l for p in P)]
+ax.legend(handles=[Line2D([], [], marker=MK[l], ls="none", ms=7, color=LC[l], label=l) for l in labs4], loc="lower right", fontsize=9.5, ncol=2)
+save(fig, SLUG, "fig4")
+print("figures written to", os.path.join(style.OUT, SLUG))
