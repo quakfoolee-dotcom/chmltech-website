@@ -1,14 +1,21 @@
-# Vol. 106, Issue 45 (provisional): Frontier AI Model Families in 2026 (build notes)
+# Vol. 106, Issue 45 (revised): Frontier AI Model Families in 2026 (build notes)
 
 Status: published as Vol. 106, Issue 45 (site V5.154; Section 8 revised in V5.155). The issue number is provisional, because Issues 41–44 are reserved for the AI for smart manufacturing drafts.
 
 - `paper_v106_i45.py` writes `content/journal/<slug>.json` (citations as `[@key]`, numbered by `agentic/jmark.number_refs`). Run: `python3 -I paper_v106_i45.py <repo>`.
-- `../figure-scripts/modelfam_figs.py` writes `content/journal/figures/<slug>/fig1..fig4.svg` in the journal style (`style.py`) and the chart data to `../figure-scripts/data/modelfam/*.csv`. Fig 1 carries an inline `max-height:none` so the tall lineage chart is not capped at 520 px by `journal.css`.
+- `../figure-scripts/modelfam_figs.py` writes `content/journal/figures/<slug>/fig1a, fig1b, fig2..fig4.svg` in the journal style (`style.py`) and the chart data to `../figure-scripts/data/modelfam/*.csv`. Figs 1a and 1b carry an inline `max-height:none` so the tall lineage chart is not capped at 520 px by `journal.css`.
 - Data download: `assets/journal/code/modelfam_data_v106_i45.zip` (the four CSVs).
 - Page: slug added to `TOPIC` in `content/gen/journal_pages.py` (artificial-intelligence); then `python3 content/gen/add_journal_paper.py <slug>`.
 - PDF: `python3 content/journal/proc/print_pdf.py . <slug> 106 45 <out.pdf>`.
 
 ## Changelog
+- **V5 (2026-12-19)**: revision extending the review from 8 to 15 labs (Amazon, Apple, Cohere, DeepSeek, Mistral AI, Moonshot AI and Zhipu AI added to every section). Same issue and slug; title now "…of Fifteen Labs'…".
+  - Catalogue: 171 lineage releases in 55 families; 5 announced or preview (Amazon Nova 2 Pro and Omni added), 4 with official names that differ.
+  - Figure 1 split into 1a (Alibaba to Meta) and 1b (Microsoft to Zhipu AI); Figures 2 to 4 and Tables 1 to 5 extended to 15 labs. Crowded lineage rows stagger their labels.
+  - Licensing finding revised: nine labs keep the flagship closed; six publish their flagship's weights (Amazon, Cohere, DeepSeek, Mistral AI, Moonshot AI, NVIDIA).
+  - Pricing finding revised: hosted open-weight flagships sit near 3× output/input, closed flagships of Anthropic, Google DeepMind and OpenAI at 5×.
+  - Old Section 6.6 and Table 6 (labs outside scope) replaced by a short note on other developers; old Table 7 is now Table 6.
+  - References: 44 (14 added), an approved exception to the 30-reference cap. Revision note added at the top of Section 1.
 - **V4.1 (2026-12-19)**: Section 8 trimmed to four items ("One reviewer" and "Competing interests and AI assistance" removed at the author's request); "Purposive scope" reworded. Published as site V5.155.
 - **V4 (2026-12-19)**: final red-team and reference-check fixes; published as Vol. 106, Issue 45 (site V5.154, PR #107).
 - **V3 (2026-12-19)**: rebuilt in the site's journal format. Applies the red-team review and the fact and reference check of V2.
