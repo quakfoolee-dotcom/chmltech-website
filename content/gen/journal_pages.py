@@ -40,6 +40,7 @@ JOURNAL_CAT = "chmltech-online-journal"
 # Each paper is listed under the journal and under its subject category (V4.18).
 # Process plant papers are also listed under Process Engineering (V4.40).
 TOPIC = {
+    "frontier-ai-model-families-in-2026-a-literature-review-of-eight-labs-release-lineages-modalities-and-market-positioning": ["artificial-intelligence"],  # Issue 45
     # Volume 106, Issues 19-23: process and operations papers under uncertainty (V5.85, Nov 27 2026)
     "stocking-critical-spare-parts-under-uncertainty-when-abc-analysis-and-safety-stock-formulas-fail": ["inventory-management", "operational-efficiency"],
     "setting-cost-contingency-by-monte-carlo-p50-p80-and-the-risks-behind-them-for-a-100-million-process-plant": ["process-engineering", "operational-efficiency"],
@@ -300,7 +301,7 @@ def build(ns):
         body = f'''<section class="page-hero dark j-hero">
   <div class="container stack-lg">
     <p class="crumbs"><a href="index.html">Home</a> / <a href="insights.html">Insights</a> / <a href="insights.html#cat=chmltech-online-journal">{JOURNAL}</a></p>
-    <p class="j-masthead"><span>{JOURNAL}</span><span>Volume {d["volume"]}, Issue {d["issue"]}</span><span>Research article</span></p>
+    <p class="j-masthead"><span>{JOURNAL}</span><span>Volume {d["volume"]}, Issue {d["issue"]}</span><span>{d.get("article_type", "Research article")}</span></p>
     <h1 class="h-xl j-title">{d["title"]}</h1>
     <div class="j-author"><strong>{esc(A["name"])}</strong><span>{esc(A["role"])}, {esc(A["org"])}</span><span>{esc(A["division"])} · {esc(A.get("location", ""))}</span></div>
     <p class="post-meta"><span>Published {_date(d["published"])}</span>{f'<span>Revised {_date(d["revised"])}</span>' if is_rev else ''}<span>{mins} min read</span></p>

@@ -1,5 +1,10 @@
 # Changelog
 
+## V5.154 — 2026-12-19
+- **New Chmltech Online Journal paper: Vol. 106, Issue 45, "Frontier AI Model Families in 2026: A Literature Review of Eight Labs' Release Lineages, Modalities and Market Positioning"** (`post/frontier-ai-model-families-in-2026-a-literature-review-of-eight-labs-release-lineages-modalities-and-market-positioning`; Division of Artificial Intelligence and Machine Learning, topic artificial-intelligence; Insights goal "Lead and manage AI in the business"). A sourced catalogue of 106 lineage releases across Alibaba, Anthropic, Google DeepMind, Meta, Microsoft, NVIDIA, OpenAI and SpaceXSI (3 announced or preview, 4 with official names that differ from common usage), with comparisons of output modalities, release cadence, licensing, list prices, context windows and Arena position, trends, SME guidance and Canadian privacy notes (OPC cross-border guidelines, Quebec Law 25 s. 17). Four figures drawn in the journal style (`content/journal/figure-scripts/modelfam_figs.py`; Figure 1 lifts the 520 px figure-height cap for itself only), seven tables, 30 references with Tier 2 and Tier 3 sources marked, data download `modelfam_data_v106_i45.zip`, PDF (23 pages). Three red-team rounds and two fact and reference checks; build notes and changelog in `content/journal/modelfam/README.md`. Issue 45 leaves Issues 41–44 for the AI for smart manufacturing papers in review.
+- **Journal masthead article type:** a paper can set `article_type` (for example "Literature review"); papers without it keep "Research article" (`content/gen/journal_pages.py`).
+- Listing counts (270 articles), sitemap, llms.txt and Insights finder updated.
+
 ## V5.152 — 2026-12-18
 - **Course finder: the "Leading Change" path now follows your role** (`assets/js/course-finder.js`). Managers and supervisors start with "Stakeholders, Communication and Resistance"; engineers, developers and IT start with "Leading Technology and AI Adoption"; owners and staff start with "Change Management Foundations". Each gets a one-line note explaining the order. Other paths are unchanged.
 
