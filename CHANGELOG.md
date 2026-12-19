@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.156 — 2026-12-19
+- **Journal Vol. 106, Issue 45 revised ("Frontier AI Model Families in 2026"): extended from eight to fifteen labs.** Amazon, Apple, Cohere, DeepSeek, Mistral AI, Moonshot AI and Zhipu AI added to every section; title now "…A Literature Review of Fifteen Labs' Release Lineages, Modalities and Market Positioning" (same issue and URL). Catalog of 172 lineage releases; Figure 1 split into 1a and 1b; Figures 2–4 and Tables 1–5 extended; former Table 6 (labs outside scope) replaced by a short note, former Table 7 now Table 6. Licensing finding revised (nine closed flagships, six with published weights). 45 references (approved exception to the 30-reference cap). Red-team and fact/reference-check fixes applied (draft V5.1). Revision note at the top of Section 1; data download and PDF rebuilt (`content/journal/modelfam/paper_v106_i45.py`, `content/journal/figure-scripts/modelfam_figs.py`).
+
 ## V5.155 — 2026-12-19
 - **Journal Vol. 106, Issue 45 ("Frontier AI Model Families in 2026"), Section 8 Limitations revised:** the "One reviewer" and "Competing interests and AI assistance" items removed; "Purposive scope" reworded to say that other notable labs are discussed in Section 6.6 and Table 6 but were not catalogued release by release. Page and PDF rebuilt (`content/journal/modelfam/paper_v106_i45.py`).
 
