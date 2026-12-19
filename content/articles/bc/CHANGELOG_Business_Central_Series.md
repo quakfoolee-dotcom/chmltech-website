@@ -102,3 +102,82 @@ after fixes (6 Major, 10 Minor); Part 3 not ready (2 Critical, 7 Major, 13 Minor
   a permission set; add a vendor bank approval app (example listing about US$266 a year per company), tested by the partner
   in a sandbox at installation; set up its workflow, approvers and notifications; standard field-change approval for fields
   on the vendor card; call-back rule. Coastline table, callout and figure caption updated; two sources added.
+
+## V5.148 published (17 December 2026)
+Parts 1–4 live on chmltech.com (website PR #101).
+
+## Part 5 Draft V1 (18 December 2026, not yet published)
+"Power Automate and Business Central: Five Flows Every SME Should Build, Step by Step" (about 4,200 words).
+- Six ground rules (service account, solution-aware flows, co-owners, environment and company, licence in app context,
+  error handling); trigger chooser table; Try/Catch error-handling figure.
+- Five flows built step by step: new vendor/customer alert; purchase order approval in Teams and Outlook (before/after
+  swim lanes, PNGs); credit limit exceeded alert (business event, preview); Monday overdue receivables digest
+  (agedAccountsReceivables API); Harbourline material received (business event Purchase receipt posted).
+- Limits table, failure modes, flow register, payback calculator (three presets), twelve-week rollout.
+- Part 2: Coastline's PO approval row now notes the move to a Teams approval flow in Part 5.
+- Builder: swim lane legend label can be set per part ("Power Automate" in Part 5).
+
+### Part 5 red team fixes (18 December 2026)
+One independent reviewer: ready after fixes (7 Major, 15 Minor; calculator and limits verified correct). Applied:
+- Flow 1: no "created by" in the API (message now asks); Get url (V3) needs page 26 or 21; bulk imports over 1,000
+  records in 30 seconds don't trigger flows.
+- Flow 2: threshold moved into the trigger's header condition; template name corrected (link removed, it redirects);
+  Teams, Outlook and mobile approvals cited to Microsoft's approvals docs; no longer claims Business Central keeps
+  the approval history (status changes in BC; who approved is in the Power Automate approvals history; log it to
+  SharePoint); swim lane box updated.
+- Flow 3: honest timing (the event fires on a posted invoice, after shipment at a distributor; keep the
+  order-entry Credit Warnings on, now cited); no "category" field on the connector trigger; permission set worded
+  as Microsoft's business events guidance; salesperson mapping; inspect the event payload first.
+- Flow 5: reads posted receipts and receipt lines; production order link needs a small custom API from the partner.
+- Register adds Harbourline's flows 2 and 4; ownership, failure-email, approver and "replaces" wording corrected;
+  gender-neutral; Part 4's closing line now matches Part 5.
+
+## Part 5 Draft V2 (18 December 2026): second red team
+A fresh independent reviewer: publishable after fixes (3 Major, 20 Minor; arithmetic, limits and register verified).
+- PO approval: the purchase order moves from Pending Approval to Released (there is no "Approved" status); after swim
+  lane reordered (status changes, then the buyer sends the released PO); Business Central's Flow entries list records
+  each request and its status, while the approver's name and comment are kept in full in the Power Automate
+  approvals history (SharePoint log advice kept); threshold entered as >=5000 in the header condition, in the order's
+  currency; three largest lines read from the workflow purchase document lines; first-to-respond, template name and
+  mobile app now cited to the right Microsoft pages.
+- Harbourline BOM-change instant flow added as a variant of flow 1 (Part 2 links to it).
+- Flow 1: no creation time in the API (message uses the run time); payment terms read via paymentTermsId; Get url
+  page numbers cited; bulk-import caveat narrowed. Flow 5: receipt ID to purchaseReceipts / receiptLines mapping;
+  production order link field depends on setup.
+- Trigger, ground-rule, limits (Dynamics 365 licences 40,000/day; transition period from April 2027) and flow-type
+  wording corrected; orphaned flows "can fail"; rollout puts the Monday digest before the credit-limit pilot;
+  duplicated preview/approval text trimmed. Part 2 now writes CAD 5,000.
+
+## Parts 6–8 Draft V1 (19 December 2026, not yet published)
+- Part 6, "Business Central MCP Server: Connecting Copilot Studio, Claude and Your Own AI Agents Safely" (~4,100 words):
+  MCP server explained (one endpoint, Entra sign-in, user's own permissions); three ways to build (agent designer,
+  Copilot Studio, any MCP client); jobs-fit table; configuration settings and step-by-step build; configurations for
+  both companies; Copilot Studio connection with before/after swim lanes (PNGs); instructions and a test set;
+  Harbourline's estimating agent in two stages; Claude/ChatGPT connection via Entra app registration; write access
+  only to drafts; risk table; telemetry; running-cost calculator; 90-day rollout.
+- Part 7, "Business Central Integration Patterns: Shopify, WMS, CRM, EDI, Banking and Power BI for SMEs" (~3,850 words):
+  system-of-record table; integration map; patterns table; point-to-point vs hub; integration users; limits table;
+  API load calculator; Shopify Connector setup with before/after swim lanes (PNGs); 3PL, CRM, EDI and e-documents,
+  banking, Power BI apps; Harbourline's integrations; effort ranges; failures; six go-live tests; 12-month plan.
+- Part 8, "Business Central AI Governance, Cost and ROI" (~3,650 words): RACI; one-page AI policy; admin controls;
+  credit budget worked example; Canadian legal context; whole-layer monthly model for both companies; capture-rate
+  bar chart; ROI calculator; monthly review agenda; training; partner agreement checklist; KPI scorecard; risk
+  register; 12-month roadmap; series summary.
+
+### Parts 6–8 red team fixes (19 December 2026)
+Three independent reviewers (interrupted by several session restarts, resumed from saved transcripts).
+- Part 6 (ready after fixes; 4 Major, 11 Minor): make the narrowest configuration the default (the built-in default reads
+  every eligible API); Copilot Studio tool connection set to end-user credentials, not the maker's; estimating
+  configuration adds purchase order lines and posted purchase invoices; a second custom API for production history;
+  reps' configuration adds purchase orders; prompt-injection example and defence corrected; agent designer GA wording;
+  packs billed annually; maker licence; server names tools; Financials.ReadWrite.All; telemetry wording; swim lane labels.
+- Part 7 (not ready, now fixed; 1 Critical, 3 Major, 11 Minor): API load calculator divided a day by 96 instead of 288
+  five-minute windows (all per-5-minute figures were 3x too high; text corrected); virtual-table user rule; Q3 plan no
+  longer builds an API Part 5 already had; Shopify setting "Auto Create Sales Documents" and location mapping; before
+  swim lane matches Part 2 (CSV export); webhooks only for some entities; uncited claims softened; bank formats wording;
+  effort total 85–175 h; WMS/3PL, CRM and banking sections deepened.
+- Part 8 (pass with revisions; 3 Major, 17 Minor): credit tables reconciled with stated FX (1.44); 110 credits labelled as
+  the January 2027 mid-range; packs billed annually; data-movement off disables Copilot and agents in Canada; BC and
+  Alberta PIPA added; Bill C-36 at second reading; capture rate labelled as Chmltech's term with 50% explained; price
+  sensitivity sentence; fictional outcomes reworded as expectations; Entra consent row corrected.
+- Publishing note: set LIVE = {1..8} in bcommon.py when Parts 5–8 go live, so series boxes and links update.

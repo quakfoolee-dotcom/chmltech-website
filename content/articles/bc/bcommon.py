@@ -13,7 +13,7 @@ SLUGS = {1: "is-business-central-the-right-erp-for-your-sme", 2: "business-centr
          3: "copilot-in-business-central-what-saves-time", 4: "business-central-agents-sales-order-and-payables",
          5: "power-automate-business-central-five-flows", 6: "business-central-mcp-server-ai-agents",
          7: "business-central-integration-patterns", 8: "business-central-ai-governance-cost-roi"}
-LIVE = {1, 2, 3, 4}          # parts that exist; the others show as "coming next" with no link
+LIVE = {1, 2, 3, 4, 5, 6, 7, 8}
 PARTS = [(1, "Is Business Central the right ERP for your SME?"), (2, "The automation stack, layer by layer"),
          (3, "Copilot in daily work: what saves time"), (4, "Agents that take orders and pay bills"),
          (5, "Power Automate: five flows every SME should build"), (6, "Connecting your own AI agents through MCP"),
@@ -137,6 +137,46 @@ SOURCES = {
     "msrc_xpia": ("Microsoft Security Response Center blog: How Microsoft defends against indirect prompt injection attacks (July 2025)", "https://www.microsoft.com/msrc/blog/2025/07/how-microsoft-defends-against-indirect-prompt-injection-attacks"),
     "vba_app": ("Microsoft AppSource: Vendor Bank Approvals for Business Central (an example of a third-party approval app)", "https://appsource.microsoft.com/product/dynamics-365-business-central/PUBID.asqit%7CAID.vendor-bank-approvals%7CPAPPID.bbc8c4f4-7736-4a96-a387-637585f36614"),
     "fo_vba": ("Microsoft Learn: Vendor bank account workflow (Dynamics 365 Finance, a different product)", "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-bank-account-workflow"),
+    "pa_approvals": ("Microsoft Learn: Get started with Power Automate approvals (Teams, Outlook and the mobile app)", "https://learn.microsoft.com/en-us/power-automate/get-started-approvals"),
+    "flow_trouble": ("Microsoft Learn: Troubleshoot Power Automate flows with Business Central (bulk changes, webhooks)", ML + "business-central/across-flow-troubleshoot"),
+    "credit_warn": ("Microsoft Learn training: Set up sales and receivables (Credit Warnings field)", "https://learn.microsoft.com/en-us/training/modules/trade-set-up-dynamics-365-business-central/1-sales-receivables"),
+    "manage_flows": ("Microsoft Learn: Manage Power Automate flows in Business Central (Flow entries)", ML + "business-central/dev-itpro/powerplatform/manage-power-automate-flows"),
+    "pa_train_doc": ("Microsoft Learn training: Create document approvals with Power Automate", "https://learn.microsoft.com/en-us/training/modules/use-power-automate/6-document-approvals"),
+    "pa_mobile": ("Microsoft Learn: Approve requests on your mobile device with Power Automate", "https://learn.microsoft.com/en-us/power-automate/mobile-approvals"),
+    "api_rcpt": ("Microsoft Learn: Business Central API v2.0, purchaseReceipt and purchaseReceiptLine resources", ML + "business-central/dev-itpro/api-reference/v2.0/resources/dynamics_purchasereceiptline"),
+    "mcp_nonms": ("Microsoft Learn: Connect to the Business Central MCP server with GitHub Copilot CLI and non-Microsoft hosts", ML + "business-central/dev-itpro/ai/use-mcp-server-non-microsoft"),
+    "cs_rates": ("Microsoft Learn: Copilot Studio billing rates and management (updated November 2026)", "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management"),
+    "telemetry": ("Microsoft Learn: Business Central telemetry overview (Azure Application Insights signals)", ML + "business-central/dev-itpro/administration/telemetry-overview"),
+    "op_limits": ("Microsoft Learn: Operational limits for Business Central online (API, OData, webhooks)", ML + "business-central/dev-itpro/administration/operational-limits-online"),
+    "webhooks": ("Microsoft Learn: Working with webhooks in Business Central (API v2.0 subscriptions)", ML + "business-central/dev-itpro/api-reference/v2.0/dynamics-subscriptions"),
+    "shopify": ("Microsoft Learn: Shopify Connector overview", ML + "business-central/shopify/shopify-connector-overview"),
+    "shopify_orders": ("Microsoft Learn: Synchronize and fulfill sales orders (Shopify Connector)", ML + "business-central/shopify/synchronize-orders"),
+    "shopify_faq": ("Microsoft Learn: Shopify Connector FAQ for technical details", ML + "business-central/shopify/shopify-faq"),
+    "vt_overview": ("Microsoft Learn: Power Platform integration with Business Central via virtual tables", ML + "business-central/dev-itpro/powerplatform/powerplat-overview"),
+    "vt_faq": ("Microsoft Learn: Business Central virtual tables FAQ", ML + "business-central/dev-itpro/powerplatform/powerplat-faq"),
+    "edoc_setup": ("Microsoft Learn: Set up e-documents (E-Documents framework, PEPPOL)", ML + "business-central/finance-how-setup-edocuments"),
+    "edoc_over": ("Microsoft Learn: E-documents overview (supported localizations)", ML + "business-central/finance-edocuments-overview"),
+    "pbi_apps": ("Microsoft Learn: Power BI apps by functional area in Business Central", ML + "business-central/across-powerbi-apps-by-functional-area"),
+    "pbi_faq": ("Microsoft Learn: Power BI apps for Business Central, installation and licences", ML + "business-central/across-working-with-powerbi"),
+    "aida": ("Lexpert: AI laws update, what now after the Artificial Intelligence and Data Act (2026)", "https://www.lexpert.ca/news/technology-law/ai-laws-update-what-now-after-artificial-intelligence-and-data-act/394712"),
+    "c36": ("DLA Piper: Canada tables Bill C-36, the Protecting Privacy and Consumer Data Act (17 June 2026)", "https://www.dlapiper.com/en-us/insights/publications/2026/06/canada-tables-bill-c36-the-protecting-privacy-and-consumer-data-act"),
+    "ai_for_all": ("Fasken: Canada's National AI Strategy, AI for All (August 2026)", "https://www.fasken.com/en/knowledge/2026/08/canada-s-national-ai-strategy"),
+    "vt_admin": ("Microsoft Learn: Business Central virtual table for Dataverse admin reference (Microsoft Entra applications page)", ML + "business-central/dev-itpro/powerplatform/powerplat-admin-reference"),
+    "enable_ai": ("Microsoft Learn: Configure Copilot and agent capabilities (Copilot & agent capabilities page)", ML + "business-central/enable-ai"),
+    "c36_status": ("LEGISinfo: Bill C-36 (45th Parliament, 1st session), status December 2026", "https://www.parl.ca/legisinfo/en/bill/45-1/c-36"),
+    "ai_for_all_dla": ("DLA Piper: Canada unveils national AI strategy (June 2026)", "https://www.dlapiper.com/en-us/insights/publications/2026/06/canada-unveils-national-ai-strategy"),
+    "bc_pipa": ("Office of the Information and Privacy Commissioner for British Columbia: Personal Information Protection Act (PIPA)", "https://www.oipc.bc.ca/for-private-organizations/"),
+    "shopify_start": ("Microsoft Learn: Get started with the Shopify Connector", ML + "business-central/shopify/get-started"),
+    "cs_nomaker": ("Microsoft Learn: Configure Copilot Studio agents to use end-user credentials instead of maker credentials", "https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-no-maker-authentication"),
+    "be_overview": ("Microsoft Learn: Business events overview (Business Central catalog of business events)", ML + "business-central/dev-itpro/developer/business-events-overview"),
+    "pa_train_appr": ("Microsoft Learn training: Create customer, vendor and item approvals in Power Automate", "https://learn.microsoft.com/en-us/training/modules/use-power-automate/4-item-approvals"),
+    "po_walk": ("Microsoft Learn: Walkthrough, set up and use a purchase approval workflow", ML + "business-central/walkthrough-setting-up-and-using-a-purchase-approval-workflow"),
+    "pa_errors": ("Microsoft Learn: Power Automate coding guidelines, error handling", "https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/error-handling"),
+    "pa_owner": ("Microsoft Learn: Change the owner of a cloud flow", "https://learn.microsoft.com/en-us/power-automate/change-cloud-flow-owner"),
+    "pa_orphan": ("Microsoft Learn: Manage orphaned flows when the owner leaves the organization", "https://learn.microsoft.com/en-us/troubleshoot/power-platform/power-automate/flow-management/manage-orphan-flow-when-owner-leaves-org"),
+    "pa_access": ("Microsoft Learn: Understand flow ownership and access (user or service principal)", "https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/understand-access-to-flows"),
+    "pp_limits": ("Microsoft Learn: Power Platform request limits and allocations (updated November 2026)", "https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations"),
+    "api_aged": ("Microsoft Learn: Business Central API v2.0, agedAccountsReceivables resource", ML + "business-central/dev-itpro/api-reference/v2.0/resources/dynamics_agedaccountsreceivable"),
     "defender_pi": ("Microsoft Tech Community: Defending the inbox against prompt injection attacks (Defender for Office 365)",
                     "https://techcommunity.microsoft.com/t5/microsoft-defender-for-office/defending-the-inbox-against-prompt-injection-attacks/ba-p/4534636"),
     "copilot_over": ("Microsoft Learn: Copilot in Business Central overview and FAQ", ML + "business-central/copilot-overview"),
@@ -354,7 +394,7 @@ def path(points, uid, color=None, sw=1.5, dash=""):
             f'marker-end="url(#ah-{uid})"/>')
 
 
-def swimlane(uid, label, lanes, steps, edges, cols, lane_h=88, col_w=134, bw=100, bh=66, head=102, top=8, fs=13.5, key=True):
+def swimlane(uid, label, lanes, steps, edges, cols, lane_h=88, col_w=134, bw=100, bh=66, head=102, top=8, fs=13.5, key=True, ai_label="Agent"):
     """Swim lane diagram. lanes: names top to bottom. steps: {id: (lane, col, text, kind)} with kind in
     '', 'sys', 'ai', 'human', 'end'. edges: [(a, b, label)]: right face to left face, right-angle legs;
     a step in the same column (other lane) is joined bottom/top."""
@@ -397,7 +437,7 @@ def swimlane(uid, label, lanes, steps, edges, cols, lane_h=88, col_w=134, bw=100
             s += path(pts, uid)
             if lab: s += txt((x1 + x2) / 2, min(y1, y2) - 6, lab, 10.5, C["mute"], "middle")
     if key:
-        lg, _ = legend([("#ffffff", C["navy"], "Person, manual"), ("#e6f4f1", C["teal"], "Agent"),
+        lg, _ = legend([("#ffffff", C["navy"], "Person, manual"), ("#e6f4f1", C["teal"], ai_label),
                         ("#fff7e6", C["amber"], "Person reviews or approves"), ("#eef3fb", C["blue"], "Business Central")],
                        head, H - 12, 13)
         s += lg
