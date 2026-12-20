@@ -9,6 +9,7 @@ Status: published as Vol. 106, Issue 45 (site V5.154; Section 8 revised in V5.15
 - PDF: `python3 content/journal/proc/print_pdf.py . <slug> 106 45 <out.pdf>`.
 
 ## Changelog
+- **V5.2 (2026-12-20)**: revision note removed from Section 1; Figure 1a footnote wrapped to two lines so Figure 1a renders at the same width as Figure 1b.
 - **V5.1 (2026-12-19)**: red-team and fact/reference-check fixes on V5.
   - Section 5.4 no longer calls Zhipu's flagship open; the abstract's price claim is limited to labs with API prices; "flagship" defined as the most capable generally available model; "as of the cut-off" added for Zhipu's closed status.
   - DeepSeek: V4-Pro (GA August 13, 2026) is the flagship at USD 1.32 / 3.96 peak; V4.1-Flash is the low-cost tier; routing claim removed (pricing page now serves V4-Pro-0813). New reference ds_v4pro.

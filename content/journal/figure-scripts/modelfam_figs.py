@@ -1,5 +1,5 @@
 """Figures for "Frontier AI Model Families in 2026: A Literature Review of Fifteen Labs' Release Lineages,
-Modalities and Market Positioning" (Vol. 106, Issue 45, revised). Draft V5.1, Dec 19 2026: extended from 8 to 15 labs; review fixes.
+Modalities and Market Positioning" (Vol. 106, Issue 45, revised). V5.2, Dec 20 2026: Fig 1a footnote on two lines so the figure fills the column like Fig 1b.
 Evidence status as of 19 Dec 2026. Data are written to data/modelfam/*.csv by this script.
 Run: python3 -I modelfam_figs.py   (writes content/journal/figures/<slug>/fig1a, fig1b, fig2..fig4.svg)"""
 import csv, os, sys
@@ -124,7 +124,7 @@ def lineage(labs, name, foot):
     hr = [max(len(FAM[l]) + (0.4 if any(crowded(nd) for _, nd in FAM[l]) else 0) for l in p) + 1.0 for p in pairs]
     fig = plt.figure(figsize=(10, 0.62 * sum(hr) + 0.9))
     gs = GridSpec(len(pairs), 2, figure=fig, height_ratios=hr, hspace=0.10, wspace=0.04, left=0.01, right=0.99,
-                  top=1 - 0.55 / fig.get_figheight(), bottom=0.32 / fig.get_figheight())
+                  top=1 - 0.55 / fig.get_figheight(), bottom=(0.50 if "\n" in foot else 0.32) / fig.get_figheight())
     for r, p in enumerate(pairs):
         for c, lab in enumerate(p): panel(fig.add_subplot(gs[r, c]), lab)
     fig.legend(handles=LEG, loc="upper center", ncol=3, fontsize=9.5, bbox_to_anchor=(0.5, 1.0), handletextpad=0.3, columnspacing=1.6)
@@ -132,7 +132,7 @@ def lineage(labs, name, foot):
     f = save(fig, SLUG, name)
     # tall figure: lift the stylesheet's 520 px height cap for this one SVG (inline style wins over journal.css)
     _s = open(f).read(); open(f, "w").write(_s.replace("<svg ", '<svg style="max-height:none" ', 1))
-lineage(LABS[:8], "fig1a", "Releases in order, not to time scale.  * Open weights (some under non-commercial terms).  ‡ API requests routed to Carbon from December 15, 2026.  "
+lineage(LABS[:8], "fig1a", "Releases in order, not to time scale.  * Open weights (some under non-commercial terms).  ‡ API requests routed to Carbon from December 15, 2026.\n"
         "§ Retired September 30, 2026.  Status as of December 19, 2026.")
 lineage(LABS[8:], "fig1b", "Releases in order, not to time scale.  * Open weights.  † Latest version of each tier; the tiers run in parallel.  "
         "Status as of December 19, 2026.")
