@@ -1,4 +1,4 @@
-/* Chmltech free course player (V4; one-question exam V4.88; exam unlocks after all lessons V5.83; emailed PDF certificate V5.126; print-safe PDF margins V5.127; US Letter PDF V5.128; certificate by email only V5.129; scenario lab and adoption_value calculator V5.149). Lessons are static HTML; labs, exam and progress are driven here. */
+/* Chmltech free course player (V4; one-question exam V4.88; exam unlocks after all lessons V5.83; emailed PDF certificate V5.126; print-safe PDF margins V5.127; US Letter PDF V5.128; certificate by email only V5.129; scenario lab and adoption_value calculator V5.149; ai_automation_payback and erp_weights calculators and AI line in tco V5.160). Lessons are static HTML; labs, exam and progress are driven here. */
 (function () {
   'use strict';
   var root = document.querySelector('[data-course]');
@@ -460,11 +460,30 @@
       }
     },
     tco: {
-      inputs: [['users', 'Number of users', 25, 1], ['sub', 'Subscription per user per month (CA$)', 110, 1], ['impl', 'Implementation partner fees, one-time (CA$)', 60000, 500], ['internal', 'Internal staff time, one-time (CA$)', 25000, 500], ['annual', 'Other annual costs: add-ons, support, integrations (CA$)', 6000, 100], ['years', 'Years to compare', 5, 1]],
+      inputs: [['users', 'Number of users', 25, 1], ['sub', 'Subscription per user per month (CA$)', 110, 1], ['impl', 'Implementation partner fees, one-time (CA$)', 60000, 500], ['internal', 'Internal staff time, one-time (CA$)', 25000, 500], ['annual', 'Other annual costs: add-ons, support, integrations (CA$)', 6000, 100], ['ai', 'AI add-ons and usage per year (CA$)', 4000, 100], ['years', 'Years to compare', 5, 1]],
       calc: function (v) {
-        var subs = v.users * v.sub * 12, one = v.impl + v.internal, tot = one + (subs + v.annual) * v.years;
+        var subs = v.users * v.sub * 12, rec = subs + v.annual + v.ai, one = v.impl + v.internal, tot = one + rec * v.years;
         var per = v.users > 0 && v.years > 0 ? tot / (v.users * v.years * 12) : 0;
-        return [['One-time costs', money(one)], ['Recurring cost per year', money(subs + v.annual)], ['Year-1 cost', money(one + subs + v.annual)], ['Total cost of ownership', money(tot)], ['Cost per user per month over the period', money(per)]];
+        return [['One-time costs', money(one)], ['Recurring cost per year', money(rec)], ['Year-1 cost', money(one + rec)], ['Total cost of ownership', money(tot)], ['Cost per user per month over the period', money(per)]];
+      }
+    },
+    erp_weights: {
+      inputs: [['fit', 'Weight: fit to must-have scenarios (%)', 35, 1, 100], ['use', 'Weight: usability (%)', 15, 1, 100], ['partner', 'Weight: partner and references (%)', 20, 1, 100], ['cost', 'Weight: five-year total cost (%)', 20, 1, 100], ['tech', 'Weight: technology, integration, security and AI (%)', 10, 1, 100]],
+      calc: function (v) {
+        // Cedar Ridge scores from content/courses/src/erp_selection.py (lessons 9 and 19): change both together.
+        var S = { A: [4, 4, 4, 3, 4], B: [5, 3, 3, 4, 3], C: [3, 4, 3, 5, 3] }, w = [v.fit, v.use, v.partner, v.cost, v.tech], t = w.reduce(function (a, b) { return a + b; }, 0);
+        if (t <= 0) return [['Weights entered', '0%'], ['Result', 'Enter at least one weight']];
+        var r = {}; Object.keys(S).forEach(function (k) { r[k] = S[k].reduce(function (a, x, i) { return a + x * w[i] / t; }, 0); });
+        var top = Object.keys(r).sort(function (a, b) { return r[b] - r[a]; }), lead = Math.abs(r[top[0]] - r[top[1]]) < 0.005 ? 'Tie: ' + top[0] + ' and ' + top[1] : 'System ' + top[0] + ' by ' + fmt(r[top[0]] - r[top[1]], 2);
+        return [['Your weights add up to', fmt(t, 0) + '%'], ['System A', fmt(r.A, 2)], ['System B', fmt(r.B, 2)], ['System C', fmt(r.C, 2)], ['Leader', lead]];
+      }
+    },
+    ai_automation_payback: {
+      inputs: [['hours', 'Hours per week the task takes today', 12, 0.5], ['pct', 'Share of that work the AI or flow handles (%)', 70, 1, 100], ['review', 'Hours per week people spend checking the output', 2, 0.5], ['rate', 'Loaded hourly cost (CA$)', 38, 1], ['weeks', 'Working weeks per year', 48, 1, 52], ['build', 'One-time setup cost (CA$)', 6000, 100], ['run', 'Monthly cost: licences, usage credits, connectors (CA$)', 250, 10]],
+      calc: function (v) {
+        var gross = v.hours * v.pct / 100, net = gross - v.review, hrs = net * v.weeks, value = hrs * v.rate, yearly = value - v.run * 12;
+        var pay = yearly > 0 ? v.build / (yearly / 12) : Infinity;
+        return [['Hours handled per week', fmt(gross, 1)], ['Net hours freed per week after checking', fmt(net, 1)], ['Net hours freed per year', fmt(hrs, 0)], ['Net yearly saving after running costs', money(yearly)], ['Three-year net benefit after setup', money(yearly * 3 - v.build)], ['Payback', v.build <= 0 && yearly > 0 ? 'Immediately' : (isFinite(pay) ? fmt(pay, 1) + ' months' : 'Not reached')]];
       }
     },
     local_ai_cost: {
