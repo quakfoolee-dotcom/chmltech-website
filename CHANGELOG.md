@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.162 — 2026-12-22
+- **Header: the logo no longer gets squeezed** now that the menu has "Toolkits". The logo keeps its full width (`.brand{flex-shrink:0}`), and the menu gaps are tighter: 22px on wide screens; 11px with 14px text from 1121 to 1260px; 9px with 13.5px text and a slightly smaller logo from 981 to 1120px. Checked at every 10px from 981 to 1500px and at 1920px: the logo is never narrower than its natural width, and the menu never runs past the header (`assets/css/styles.css`; asset versions restamped).
+
 ## V5.161 — 2026-12-22
 - **Four free SME toolkits, each with an interactive tool, an emailed one-page plan (PDF) and a free Excel workbook (download with name and email):**
   - **Business Strategy Toolkit** (`business-strategy-toolkit`; `assets/js/bs-toolkit.js`): PESTLE with Canadian factors, Five Forces, competitor matrix, SWOT, TOWS and a Strategy on a Page (report_kind=strategy).
