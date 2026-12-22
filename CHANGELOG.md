@@ -1,5 +1,18 @@
 # Changelog
 
+## V5.163 — 2026-12-22
+- **Seven new Chmltech Online Journal papers: Vol. 106, Issues 41–44 and 46–48, the plant-floor track of the "AI for smart manufacturing" series** (Division of Artificial Intelligence and Machine Learning; categories Artificial Intelligence and Operational Efficiency). Each has a downloadable Python model, a PDF and a cover, and was checked by a reference check and a red team.
+  - **Issue 41, "The Smart Manufacturing AI Stack for SMEs"** (`post/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map`): a five-layer architecture and a value map of 14 use cases for three example firms.
+  - **Issue 42, "Predictive Maintenance When Failures Are Rare"** (`post/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost`): condition alarms, remaining-life models and fixed intervals compared on cost (NASA C-MAPSS).
+  - **Issue 43, "Visual Inspection with Few Defects"** (`post/visual-inspection-with-few-defects-golden-images-anomaly-detection-and-supervised-classifiers-compared-on-cost`): golden images, anomaly detection and supervised classifiers compared on cost (VisA).
+  - **Issue 44, "Soft Sensors When Lab Samples Are Few"** (`post/soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it`): how many lab results a model needs and when to recalibrate it (Tennessee Eastman).
+  - **Issue 46, "Bayesian Optimization or Designed Experiments?"** (`post/bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit`): tuning a simulated batch recipe with few trials and a runaway limit.
+  - **Issue 47, "Cutting the Demand Charge at a Small Plant"** (`post/cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared`): load forecasts, battery peak shaving and power factor correction on BC Hydro's rate (UCI steel plant data).
+  - **Issue 48, "Keeping Plant AI Alive"** (`post/keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs`): 25 ways of looking after three plant models, over 1,000 sets of assumptions. The published version followed a second red team; it has not had a third review.
+  - Paper A6 of the series is the earlier Issue 23 (hybrid digital twins).
+- **Journal PDFs** (`content/journal/proc/print_pdf.py`): headings stay with their text, table rows and the "How to cite" box are not split across pages. Applies to PDFs built from now on.
+- Insights finder: the seven papers open the "Apply AI on the plant floor" list, with a new description. Listing counts (277 articles), sitemap and llms.txt updated.
+
 ## V5.162 — 2026-12-22
 - **Header: the logo no longer gets squeezed** now that the menu has "Toolkits". The logo keeps its full width (`.brand{flex-shrink:0}`), and the menu gaps are tighter: 22px on wide screens; 11px with 14px text from 1121 to 1260px; 9px with 13.5px text and a slightly smaller logo from 981 to 1120px. Checked at every 10px from 981 to 1500px and at 1920px: the logo is never narrower than its natural width, and the menu never runs past the header (`assets/css/styles.css`; asset versions restamped).
 

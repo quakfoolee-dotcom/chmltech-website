@@ -47,6 +47,13 @@ TOPIC = {
     "sizing-the-feed-preheater-under-fouling-uncertainty-area-margin-cleaning-and-condensate-stall": ["process-engineering"],
     "can-an-ai-agent-do-process-engineering-calculations-a-benchmark-of-three-models-with-and-without-code": ["artificial-intelligence", "process-engineering"],
     "where-ai-fits-in-process-design-a-capability-map-and-assurance-gate-for-pfds-pids-and-mass-and-energy-balances": ["artificial-intelligence", "process-engineering"],
+    "the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map": ["artificial-intelligence", "operational-efficiency"],  # Issue 41
+    "predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost": ["artificial-intelligence", "operational-efficiency"],  # Issue 42
+    "visual-inspection-with-few-defects-golden-images-anomaly-detection-and-supervised-classifiers-compared-on-cost": ["artificial-intelligence", "operational-efficiency"],  # Issue 43
+    "soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it": ["artificial-intelligence", "operational-efficiency"],  # Issue 44
+    "bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit": ["artificial-intelligence", "operational-efficiency"],  # Issue 46
+    "cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared": ["artificial-intelligence", "operational-efficiency"],  # Issue 47
+    "keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs": ["artificial-intelligence", "operational-efficiency"],  # Issue 48
     "from-process-description-to-pfd-can-claude-turn-a-narrative-into-a-correct-flowsheet": ["artificial-intelligence", "process-engineering"],
     "recycle-purge-and-reaction-can-claude-solve-coupled-mass-balances-without-code": ["artificial-intelligence", "process-engineering"],
     "energy-balances-and-property-data-does-claude-know-its-steam-tables": ["artificial-intelligence", "process-engineering"],
@@ -123,6 +130,15 @@ SERIES = {
         "from-process-description-to-pfd-can-claude-turn-a-narrative-into-a-correct-flowsheet",  # Issue 38
         "recycle-purge-and-reaction-can-claude-solve-coupled-mass-balances-without-code",  # Issue 39
         "energy-balances-and-property-data-does-claude-know-its-steam-tables",  # Issue 40
+    ],
+    "AI for smart manufacturing series": [
+        "the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map",  # Issue 41, Paper A1
+        "predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost",  # Issue 42, Paper A2
+        "visual-inspection-with-few-defects-golden-images-anomaly-detection-and-supervised-classifiers-compared-on-cost",  # Issue 43, Paper A3
+        "soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it",  # Issue 44, Paper A4
+        "bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit",  # Issue 46, Paper A5
+        "cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared",  # Issue 47, Paper A7
+        "keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs",  # Issue 48, Paper A8
     ],
 }
 
