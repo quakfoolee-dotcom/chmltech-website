@@ -1,5 +1,21 @@
 # Changelog
 
+## V5.161 — 2026-12-22
+- **Four free SME toolkits, each with an interactive tool, an emailed one-page plan (PDF) and a free Excel workbook (download with name and email):**
+  - **Business Strategy Toolkit** (`business-strategy-toolkit`; `assets/js/bs-toolkit.js`): PESTLE with Canadian factors, Five Forces, competitor matrix, SWOT, TOWS and a Strategy on a Page (report_kind=strategy).
+  - **Digital & AI Adoption Toolkit** (`digital-ai-adoption-toolkit`; `assets/js/ai-adopt-toolkit.js`): links to the Digital Assessment and AI Leadership Scorecard, a readiness check, 34 SME AI use cases scored for value, effort and risk, and a three-pilot plan with guardrails (report_kind=aiadopt).
+  - **Operations Excellence Toolkit** (`operations-excellence-toolkit`; `assets/js/ops-toolkit.js`): OEE for up to three lines with the value of a target, an eight-wastes walk and 5-Why root cause, ending in an improvement plan (report_kind=opsex).
+  - **Financial Health & Cash Toolkit** (`financial-health-toolkit`; `assets/js/cash-toolkit.js`): cash conversion cycle with targets and the cash each lever frees, an eight-ratio check (rules of thumb, not benchmarks) and a 13-week cash flow (report_kind=cash). Its example is Fraser Precision Fabricators from the Working capital series.
+- **Shared code:**
+  - pages are built by `content/gen/toolkit_common.py` and one generator per toolkit (`strategy_toolkit_page.py`, `ai_adopt_toolkit_page.py`, `ops_toolkit_page.py`, `cash_toolkit_page.py`; content in `content/toolkits/`);
+  - styles in `assets/css/toolkit.css`;
+  - workbooks in `assets/downloads/`, with their build scripts in `content/toolkits/`.
+- **Toolkits menu:** a "Toolkits" dropdown after "AI" on every page, and "SME toolkits" in the footer's Explore column (`content/gen/nav_toolkits_dropdown.py`).
+- **Article links:** 26 related posts (working capital and profitability, OEE and Lean, AI leadership, strategy) get a sidebar card linking to their toolkit (`content/gen/toolkit_links.py`).
+- **Report worker V36** (`content/worker/chmltech-report-worker.js`) adds the strategy, aiadopt, opsex and cash report kinds. It must be deployed in Cloudflare for the toolkit emails.
+- Every toolkit had independent red-team reviews of the page and the workbook before publishing.
+- Sitemap and llms.txt updated.
+
 ## V5.157 — 2026-12-20
 - **Journal Vol. 106, Issue 45 ("Frontier AI Model Families in 2026"):** revision note removed from the start of Section 1; Figure 1a's footnote set on two lines so the figure fills the column at the same width as Figure 1b. Page and PDF rebuilt.
 
