@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.164 — 2026-12-22
+- **Journal Vol. 106, Issue 41: tables easier to read.** Table 2 gives the criterion codes (H, A, S, O, K) their own column; Table 3 names each use case and criterion; Tables 4 and 5 explain their codes. No scores or results changed. Page and PDF rebuilt.
+
 ## V5.163 — 2026-12-22
 - **Seven new Chmltech Online Journal papers: Vol. 106, Issues 41–44 and 46–48, the plant-floor track of the "AI for smart manufacturing" series** (Division of Artificial Intelligence and Machine Learning; categories Artificial Intelligence and Operational Efficiency). Each has a downloadable Python model, a PDF and a cover, and was checked by a reference check and a red team.
   - **Issue 41, "The Smart Manufacturing AI Stack for SMEs"** (`post/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map`): a five-layer architecture and a value map of 14 use cases for three example firms.
