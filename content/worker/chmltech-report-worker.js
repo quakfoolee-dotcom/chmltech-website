@@ -1,6 +1,6 @@
 /**
- * chmltech-report — Cloudflare Worker (V32)
- * Receives Digital Assessment, Funding Match, Cyber Readiness and AI Leadership Readiness reports (PDF + text; report_kind=funding for Funding Match,
+ * chmltech-report — Cloudflare Worker (V36)
+ * Receives Digital Assessment, Funding Match, Cyber Readiness, AI Leadership Readiness, Business Strategy Toolkit and Digital & AI Adoption Toolkit reports (PDF + text; report_kind=funding for Funding Match,
  * report_kind=aileader for the AI Leadership Readiness Scorecard, added in V30; report_kind=cyber for the Cyber Readiness Assessment, added in V28; V28 also checks the Turnstile hostname; V29 fails closed on a missing hostname, rate-limits by IP and email when an RL binding exists, and rejects PDFs with active content)
  * from www.chmltech.com and emails them via Resend:
  *   1) to the visitor (PDF attached), reply-to info@chmltech.com
@@ -26,6 +26,12 @@
  *   Turnstile token. The worker reads the exam id and title from the live exam page (<script id="exam-cert-data">,
  *   added by content/gen/exam_cert.py), requires 70% or more, recomputes the certificate number and stores the
  *   score with the record. Verification shows the score for exam certificates.
+ *
+ * V33 (Dec 2026): Business Strategy Toolkit reports (report_kind=strategy). Same fields, checks and two emails as the
+ *   other reports (visitor gets the PDF; OWNER gets the PDF and the full text). No new secrets or bindings.
+ * V34 (Dec 2026): Digital & AI Adoption Toolkit reports (report_kind=aiadopt), same pattern as V33. No new secrets or bindings.
+ * V35 (Dec 2026): Operations Excellence Toolkit reports (report_kind=opsex), same pattern as V33. No new secrets or bindings.
+ * V36 (Dec 2026): Financial Health & Cash Toolkit reports (report_kind=cash), same pattern as V33. No new secrets or bindings.
  */
 const DEFAULTS = {
   FROM: 'Chmltech <reports@mail.chmltech.com>',
@@ -294,11 +300,15 @@ export default {
     const text = String(fd.get('report_text') || '').slice(0, MAX_TEXT);
     const industry = clean(fd.get('industry'), 120);
     const rk = clean(fd.get('report_kind'), 20);
-    const kind = rk === 'funding' || rk === 'cyber' || rk === 'aileader' ? rk : 'digital';
+    const kind = rk === 'funding' || rk === 'cyber' || rk === 'aileader' || rk === 'strategy' || rk === 'aiadopt' || rk === 'opsex' || rk === 'cash' ? rk : 'digital';
     const KINDS = {
       funding: { tool: 'Funding Match', doc: 'Funding Match', covers: 'best-fit grants, tax credits and loans for your project, a funding stack to explore, near misses to plan for and a readiness checklist', review: 'funding review', subj: 'Your Funding Match from Chmltech', owner: 'Funding match report', def: 'Chmltech_Funding_Match.pdf', note: 'Results are a starting point, not a decision on eligibility; confirm each program on its official page.' },
       cyber: { tool: 'Cyber Readiness Assessment', doc: 'Cyber Readiness Report', covers: 'your score by area, your top priorities with how to fix them, a 90-day plan, the controls insurers commonly ask about and the obligations to check', review: 'cyber readiness review', subj: 'Your Cyber Readiness Report from Chmltech', owner: 'Cyber readiness report', def: 'Chmltech_Cyber_Readiness.pdf', note: 'This is a self-assessment based on your answers, not an audit, a certification or legal advice.' },
       aileader: { tool: 'AI Leadership Readiness Scorecard', doc: 'AI Leadership Readiness Report', covers: 'your score in six areas of AI leadership, your top priorities with how to fix them, a 90-day plan and links to the AI Leadership series', review: 'AI leadership review', subj: 'Your AI Leadership Readiness Report from Chmltech', owner: 'AI leadership readiness report', def: 'Chmltech_AI_Leadership.pdf', note: 'This is a self-assessment based on your answers, not an audit, a certification or legal advice.' },
+      strategy: { tool: 'Business Strategy Toolkit', doc: 'Strategy on a Page', covers: 'your three-year goal, your strategic priorities (up to three) with first 90-day actions and owners, where you stand (SWOT), the forces to watch, your market and competitive position, and all your strategy options', review: 'strategy review', subj: 'Your Strategy on a Page from Chmltech', owner: 'Business strategy toolkit report', def: 'Chmltech_Strategy_on_a_Page.pdf', note: 'This is a planning aid based on your answers, not financial, legal or tax advice.' },
+      aiadopt: { tool: 'Digital &amp; AI Adoption Toolkit', doc: 'AI Pilot Plan', covers: 'your readiness check, your AI pilots (up to three) with approach, owner, measure and guardrails, a 90-day plan for each, and all the use cases you scored', review: 'AI adoption review', subj: 'Your AI Pilot Plan from Chmltech', owner: 'Digital and AI adoption toolkit report', def: 'Chmltech_AI_Pilot_Plan.pdf', note: 'This is a planning aid based on your answers; hours and dollar values are rough estimates. It is not legal, privacy or financial advice.' },
+      opsex: { tool: 'Operations Excellence Toolkit', doc: 'Operations Improvement Plan', covers: 'your OEE results and the value of reaching your target, your waste walk hot spots, the root causes you found with 5-Why, your improvement actions with owners and dates, and a 90-day plan', review: 'operations review', subj: 'Your Operations Improvement Plan from Chmltech', owner: 'Operations excellence toolkit report', def: 'Chmltech_Operations_Improvement_Plan.pdf', note: 'This is a planning aid based on your answers; OEE values and dollar figures are estimates from the numbers you entered. It is not engineering, safety or financial advice.' },
+      cash: { tool: 'Financial Health &amp; Cash Toolkit', doc: 'Cash Health Plan', covers: 'your key numbers, your cash conversion cycle and the cash your targets free, the eight-ratio health check, your 13-week cash low point, your actions and a 90-day plan', review: 'cash and financing review', subj: 'Your Cash Health Plan from Chmltech', owner: 'Financial health and cash toolkit report', def: 'Chmltech_Cash_Health_Plan.pdf', note: 'This is a planning aid based on the numbers you entered; the ratio bands are general rules of thumb, not industry benchmarks or lender covenants. It is not accounting, tax, legal or financial advice.' },
       digital: { tool: 'Digital Needs Assessment', doc: 'Digital Roadmap', covers: 'your technology priorities, a first project, software options with demo questions, a 90-day action plan, AI tools to try and funding', review: 'roadmap review', subj: 'Your Digital Roadmap from Chmltech', owner: 'Digital Assessment report', def: 'Chmltech_Digital_Roadmap.pdf', note: 'Scores are our analyst rating from vendor information; confirm them in a demo.' } };
     const K = KINDS[kind];
 
