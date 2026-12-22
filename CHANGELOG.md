@@ -1,5 +1,10 @@
 # Changelog
 
+## V5.165 — 2026-12-22
+- **New Chmltech Online Journal paper: Vol. 106, Issue 49, "The Forward Deployed Engineer: How to Become One and How to Hire One, with Evidence from 319 Job Openings"** (`post/the-forward-deployed-engineer-how-to-become-one-and-how-to-hire-one`; Division of Artificial Intelligence and Machine Learning; category Artificial Intelligence). It analyzes 319 live openings at 56 employers read on December 22, 2026, and gives a candidate roadmap, a selection process with a scorecard, and Canadian hiring and title rules. PDF, cover and data download (`fde_postings_v106_i49.zip`) included.
+  - Draft V1 had an independent reference check and red team; the published text is Draft V2 with their fixes (reports and changelog in `content/journal/fde/`). V2 has not had a second review.
+- Insights finder: the paper follows "AI skills by role" in the "Lead and manage AI in the business" list. Listing counts (278 articles), sitemap and llms.txt updated.
+
 ## V5.164 — 2026-12-22
 - **Journal Vol. 106, Issue 41: tables easier to read.** Table 2 gives the criterion codes (H, A, S, O, K) their own column; Table 3 names each use case and criterion; Tables 4 and 5 explain their codes. No scores or results changed. Page and PDF rebuilt.
 

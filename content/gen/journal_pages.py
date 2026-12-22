@@ -54,6 +54,7 @@ TOPIC = {
     "bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit": ["artificial-intelligence", "operational-efficiency"],  # Issue 46
     "cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared": ["artificial-intelligence", "operational-efficiency"],  # Issue 47
     "keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs": ["artificial-intelligence", "operational-efficiency"],  # Issue 48
+    "the-forward-deployed-engineer-how-to-become-one-and-how-to-hire-one": ["artificial-intelligence"],  # Issue 49
     "from-process-description-to-pfd-can-claude-turn-a-narrative-into-a-correct-flowsheet": ["artificial-intelligence", "process-engineering"],
     "recycle-purge-and-reaction-can-claude-solve-coupled-mass-balances-without-code": ["artificial-intelligence", "process-engineering"],
     "energy-balances-and-property-data-does-claude-know-its-steam-tables": ["artificial-intelligence", "process-engineering"],
