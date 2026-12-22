@@ -140,6 +140,7 @@ POST_TITLES = {
     "soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it": "Soft Sensors When Lab Samples Are Few",
     "bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit": "Bayesian Optimization vs Design of Experiments",
     "cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared": "Cutting Demand Charges at a Small Plant",
+    "the-forward-deployed-engineer-how-to-become-one-and-how-to-hire-one": "Forward Deployed Engineer: Become One, Hire One",
     "keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs": "Keeping Plant AI Alive: What Upkeep Pays",
     "hybrid-digital-twins-for-heat-exchanger-fouling-physics-machine-learning-and-the-combination-tested-on-a-steam-preheater": "Hybrid Digital Twins for Exchanger Fouling",
     "when-should-you-clean-a-heat-exchanger-fouling-margin-and-a-simple-digital-twin": "When Should You Clean a Heat Exchanger?",
