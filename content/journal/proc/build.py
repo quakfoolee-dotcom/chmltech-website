@@ -25,6 +25,20 @@ Reuses the operations builder (content/journal/ops/build.py: TEX equations, CODE
       figures from figure-scripts/mebbench_figs.py)
   i40 Energy balances and property data (Draft V2.3; renumbered from 38; package in models/enbench/,
       figures from figure-scripts/enbench_figs.py)
+  i41 The smart manufacturing AI stack for SMEs: reference architecture and value map (Draft V1, Dec 13 2026; model in models/valuemap/, figures from figure-scripts/valuemap_figs.py). Paper 1 of the AI for smart manufacturing series.
+  i42 Predictive maintenance when failures are rare (Draft V1, Dec 14 2026; model in models/pdm/,
+      figures from figure-scripts/pdm_figs.py, data NASA C-MAPSS). Paper A2 of the AI for smart manufacturing series.
+  i43 Visual inspection with few defects (Draft V1, Dec 14 2026; model in models/visinspect/,
+      figures in figure-scripts/visinspect_figs.py)
+  i44 Soft sensors when lab samples are few (Draft V3; model in models/softsensor/,
+      figures from figure-scripts/softsensor_figs.py). Paper A4 of the AI for smart manufacturing series.
+  i46 Bayesian optimization or designed experiments (Draft V3.1, renumbered from 45 because Issue 45
+      is the model-families review in content/journal/modelfam/; model in models/recipeopt/, figures from
+      figure-scripts/recipeopt_figs.py). Paper A5 of the AI for smart manufacturing series.
+  i47 Cutting the demand charge at a small plant (Draft V2, Dec 22 2026; model and data (UCI 851,
+      CC BY 4.0) in models/peakshave/, figures from figure-scripts/peakshave_figs.py). Paper A7 of the series (A6 is Issue 23).
+  i48 Keeping plant AI alive (Draft V3, Dec 22 2026; model in models/lifecycle/, reads the A3 and A4
+      result files; figures from figure-scripts/lifecycle_figs.py). Paper A8 of the series.
 Models and downloadable code in content/journal/proc/models/<name>/.
 """
 import importlib.util, json, os, sys
@@ -34,7 +48,7 @@ import jmark, build
 spec = importlib.util.spec_from_file_location("opsbuild", os.path.join(HERE, "..", "ops", "build.py"))
 ops = importlib.util.module_from_spec(spec); spec.loader.exec_module(ops)
 
-PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25", "paper_v106_i26", "paper_v106_i27", "paper_v106_i28", "paper_v106_i31", "paper_v106_i34", "paper_v106_i35", "paper_v106_i37", "paper_v106_i38", "paper_v106_i39", "paper_v106_i40"]
+PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25", "paper_v106_i26", "paper_v106_i27", "paper_v106_i28", "paper_v106_i31", "paper_v106_i34", "paper_v106_i35", "paper_v106_i37", "paper_v106_i38", "paper_v106_i39", "paper_v106_i40", "paper_v106_i41", "paper_v106_i42", "paper_v106_i43", "paper_v106_i44", "paper_v106_i46", "paper_v106_i47", "paper_v106_i48"]
 DATE = "2026-11-27"
 AUTHOR = dict(build.AUTHOR, division="Division of Clean Energy Technology Innovation")
 ASSETS = os.path.join(HERE, "..", "..", "..", "assets", "journal", "code")

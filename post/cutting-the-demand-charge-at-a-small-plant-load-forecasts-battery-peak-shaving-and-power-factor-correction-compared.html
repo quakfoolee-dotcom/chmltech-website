@@ -1,0 +1,2128 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cutting Demand Charges at a Small Plant</title>
+<meta name="description" content="A year of 15-minute data from a small steel plant: what a battery saves on the demand charge, whether a load forecast helps, and what the power factor costs.">
+<link rel="canonical" href="https://www.chmltech.com/post/cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chmltech Ltd.">
+<meta property="og:title" content="Cutting Demand Charges at a Small Plant">
+<meta property="og:description" content="A year of 15-minute data from a small steel plant: what a battery saves on the demand charge, whether a load forecast helps, and what the power factor costs.">
+<meta property="og:image" content="https://www.chmltech.com/assets/media/covers/cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/styles.css?v=0ea1fd53">
+<meta property="og:url" content="https://www.chmltech.com/post/cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared">
+<meta property="og:locale" content="en_CA">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:author" content="https://www.chmltech.com/about">
+<script type="application/ld+json" data-seo="v1">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.chmltech.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://www.chmltech.com/insights"},{"@type":"ListItem","position":3,"name":"Cutting Demand Charges at a Small Plant","item":"https://www.chmltech.com/post/cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared"}]}]}</script>
+<link rel="stylesheet" href="../assets/css/journal.css?v=684f952a">
+<link rel="stylesheet" href="../assets/js/vendor/katex/katex.min.css">
+<meta name="citation_title" content="Cutting the Demand Charge at a Small Plant: Load Forecasts, Battery Peak Shaving and Power Factor Correction Compared">
+<meta name="citation_author" content="Quak Foo Lee">
+<meta name="citation_publication_date" content="2026/12/21">
+<meta name="citation_journal_title" content="Chmltech Online Journal">
+<meta name="citation_volume" content="106">
+<meta name="citation_issue" content="47">
+<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)chmltech\.com$/.test(l.location.hostname))return;try{var q=new URLSearchParams(l.location.search).get("notrack");if(q==="on")localStorage.setItem("chm_notrack","1");if(q==="off")localStorage.removeItem("chm_notrack");if(q)alert("Chmltech analytics "+(q==="on"?"OFF":"ON")+" for this browser.");if(localStorage.getItem("chm_notrack")==="1")return;}catch(e){}c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zcd5uqw2cz");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../"><img src="../assets/img/chmltech-logo.png" alt="Chmltech" width="85" height="62"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Primary">
+      <a href="../">Home</a>
+      <a href="../industries">Industries</a>
+      <a href="../solutions">Solutions</a>
+      <a href="../training">Training</a>
+      <a href="../insights">Insights</a>
+      <a href="../courses">Courses</a>
+      <div class="nav-dd" data-nav-dd><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-ai">AI<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-dd-menu" id="nav-dd-ai"><a href="../llm-leaderboard"><strong>AI Models</strong><span>LLM leaderboard: scores and cost</span></a><a href="../open-source-llm-leaderboard"><strong>Open-Source Models</strong><span>Hugging Face models you can run yourself</span></a><a href="../ai-tools"><strong>AI Tools Landscape</strong><span>1,019 tools mapped, with cost per output</span></a><a href="../post/ai-is-a-leadership-decision-not-an-it-project" class="nav-dd-sep"><strong>AI Leadership series</strong><span>11 guides for owners: strategy, budget, rules, people</span></a></div></div>
+      <div class="nav-dd" data-nav-dd><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-tk">Toolkits<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-dd-menu" id="nav-dd-tk"><a href="../business-strategy-toolkit"><strong>Business Strategy</strong><span>PESTLE, Five Forces, competitors, SWOT, TOWS</span></a><a href="../digital-ai-adoption-toolkit"><strong>Digital &amp; AI Adoption</strong><span>AI use cases, scoring and a three-pilot plan</span></a><a href="../operations-excellence-toolkit"><strong>Operations Excellence</strong><span>OEE, waste walk, 5-Why and an improvement plan</span></a><a href="../financial-health-toolkit"><strong>Financial Health &amp; Cash</strong><span>Cash cycle, ratio check and a 13-week cash flow</span></a></div></div>
+      <a href="../digital-assessment">Digital Assessment</a>
+      <a href="../funding">Funding</a>
+      <a href="../contact">Contact</a>
+      <a class="btn" href="../book">Book Online</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark j-hero">
+  <div class="container stack-lg">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../insights">Insights</a> / <a href="../insights#cat=chmltech-online-journal">Chmltech Online Journal</a></p>
+    <p class="j-masthead"><span>Chmltech Online Journal</span><span>Volume 106, Issue 47</span><span>Research article</span></p>
+    <h1 class="h-xl j-title">Cutting the Demand Charge at a Small Plant: Load Forecasts, Battery Peak Shaving and Power Factor Correction Compared</h1>
+    <div class="j-author"><strong>Quak Foo Lee</strong><span>Chief Technology Officer, Chmltech Ltd.</span><span>Division of Artificial Intelligence and Machine Learning · Vancouver, BC, Canada</span></div>
+    <p class="post-meta"><span>Published December 21, 2026</span><span>16 min read</span></p>
+  </div>
+</section>
+<section class="section j-wrap"><div class="container layout-aside">
+  <article class="prose j-paper">
+    <section class="j-abstract" id="abstract"><h2>Abstract</h2><p>A small plant on a commercial electricity rate pays a monthly demand charge on its highest 15-minute demand, and a battery steered by a load forecast is often proposed to cut it. This paper tests that proposal on a public year of 15-minute electricity data from a small steel plant, priced on BC Hydro's Large General Service rate ($13.83 per kW-month). Five day-ahead forecasts, from the same day last week to gradient-boosted trees, steered a battery of 25 to 400 kWh through threshold rules, compared with a rule that uses no forecast and with perfect foresight. Up to 100 kWh, the rule with no forecast captured 99% of the perfect-foresight saving, because the battery's power, not the timing, was the limit. Gradient boosting forecast the load no better than a four-week weekday profile and under-forecast the daily peak; for batteries of 200 kWh and more, every rule captured only 48% to 75% of the perfect-foresight saving, with overlapping intervals from resampling the months. No battery repaid its annual cost at this rate, even with perfect foresight; a 100 kWh battery would need a demand charge of about $19 per kW-month. On the tariff's definition the power factor was below 90% in 7 of twelve months, a $2,500-a-year surcharge that depends on how reactive energy is counted. The data are one plant and one year, so the numbers are indicative.</p>
+      <p class="j-keywords"><strong>Keywords:</strong> peak shaving; demand charge; battery energy storage; load forecasting; gradient boosting; power factor correction; energy management; small and medium-sized enterprises</p></section>
+    <aside class="j-dl-box"><div><strong>Download this paper as a PDF</strong> <span>Free. Formatted for printing, with all figures and references.</span></div>
+      <button type="button" class="btn" data-jdl>Download PDF</button></aside>
+    <aside class="j-code-box" id="code"><div><strong>Download the Python code</strong> <span>Free, no sign-up. Run it on your own data before changing anything in the plant.</span></div><ul><li><a href="../assets/journal/code/peak_shaving_comparison.py" download><strong>Peak shaving model</strong> <code>peak_shaving_comparison.py</code></a><span>peakshave_V2.py: forecasts, battery dispatch, bills and power factor check on the plant&#x27;s 15-minute data (Python 3 with numpy, pandas, scikit-learn; numba optional)</span></li><li><a href="../assets/journal/code/chmltech-peak-shaving-model.zip" download><strong>Model package</strong> <code>chmltech-peak-shaving-model.zip</code></a><span>Model, data (CC BY 4.0), results and README</span></li></ul></aside>
+    <section class="j-sec" id="sec-1"><h2><span class="j-num">1.</span> Introduction</h2><p>A small plant on a commercial electricity rate pays twice for electricity: once for the energy it uses and once for the highest demand it reaches in the month. The demand charge is set by a single 15-minute interval. A furnace, a compressor and a crane starting together for a quarter of an hour can set the charge for the whole month, and a plant that runs its large loads in short bursts pays more for its peaks than for much of its energy.</p><p>There are three ways to lower that charge. The plant can change when its large loads run, so that they overlap less. It can install a battery that supplies part of the load during the peaks and recharges in between, which is called peak shaving [<a href="#ref-1" class="j-cite">1</a>, <a href="#ref-2" class="j-cite">2</a>]. Or it can look for charges on the bill that are not about peaks at all. The battery is where AI usually enters the conversation: the battery must decide each day how low it can hold the demand, and that decision seems to call for a forecast of the next day's load [<a href="#ref-3" class="j-cite">3</a>]. A study of 98 commercial facilities by the U.S. National Renewable Energy Laboratory assumed perfect 48-hour load forecasts and warned that the savings could be highly sensitive to forecast errors, which it did not test; it also found that a controller looking only 24 hours ahead sometimes discharged too early and was left short for a later peak [<a href="#ref-4" class="j-cite">4</a>].</p><p>The first paper of this series ranked energy management among the projects a small process firm can start soonest, because it needs only a meter and a tariff [<a href="#ref-5" class="j-cite">5</a>]. This paper asks the questions a plant manager would ask before buying a battery. How much of the demand charge can a battery remove? How good does the load forecast that steers it need to be, and does machine learning help? Does it pay, and what else on the bill is worth fixing? It answers them on a year of real 15-minute electricity data from a small steel plant, priced on a Canadian commercial rate.</p></section><section class="j-sec" id="sec-2"><h2><span class="j-num">2.</span> The Plant and Its Bill</h2><p>The data are a public record of the electricity used by a small steel plant in Gwangyang, South Korea, which makes coils, steel plates and iron plates, for every 15 minutes of 2018, with the lagging and leading reactive energy drawn in each interval [<a href="#ref-6" class="j-cite">6</a>, <a href="#ref-7" class="j-cite">7</a>]. The plant used 960 MWh in the year, an average demand of 110 kW, and its monthly peak demand ranged from 487 to 629 kW. Its load is almost nothing at night, a working day from about 8:00 to 21:00 with a break at noon, light weekends, and sharp short peaks when several large machines run together. The daily peak averaged 332 kW, three times the average demand.</p><p>To put the plant in a Canadian setting, its load was priced on BC Hydro's Large General Service rate, which applies to business customers whose billing demand reaches 150 kW or who use more than 550,000 kWh in a year; the plant meets both tests [<a href="#ref-8" class="j-cite">8</a>]. The rate in effect since April 1, 2026 has a demand charge of $13.83 per kW of the highest demand in each billing month, measured over 15-minute intervals, an energy charge of 6.79¢ per kWh and a small daily basic charge. When the average power factor in a billing period falls below 90%, BC Hydro can also increase all the other charges on the bill by a percentage that grows as the power factor falls, from 2% just below 90% to 9% between 80% and 85% [<a href="#ref-9" class="j-cite">9</a>]. The tariff computes that power factor from the month's total kWh and lagging kVArh. The monthly bill is</p><div class="j-eq j-tex" role="math"><span class="j-eq-body">\[\text{bill} = \left(c_D \max_{t} P_t + c_E \sum_t P_t\,\Delta t + c_B\,d\right)\left(1 + s(\text{PF})\right)\]</span><span class="j-eq-n">(1)</span></div><p>where P<sub>t</sub> is the demand in interval t, Δt a quarter of an hour, c<sub>D</sub>, c<sub>E</sub> and c<sub>B</sub> the demand, energy and daily basic charges, d the days in the month and s(PF) the surcharge for the month's power factor. Eq. (1) is why the peaks matter: a single interval of 629 kW costs as much in a month as running 629 kW for about 204 hours, more than a month of 40-hour working weeks, would cost in energy.</p><figure class="j-table" id="table-1"><figcaption><strong>Table 1.</strong> The plant's electricity bill for 2018 on BC Hydro's Large General Service rate.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Item</th><th>Charge</th><th>Dollars a year</th><th>Share</th></tr></thead><tbody><tr><td>Demand charge</td><td>$13.83 per kW of the month's highest 15-minute demand</td><td>93,583</td><td>58%</td></tr><tr><td>Energy charge</td><td>6.79¢ per kWh</td><td>65,159</td><td>40%</td></tr><tr><td>Basic charge</td><td>29.99¢ per day</td><td>109</td><td>under 1%</td></tr><tr><td>Power factor surcharge</td><td>2% to 9% of the other charges in months below 90%</td><td>2,498</td><td>2%</td></tr><tr><td>Total</td><td></td><td>161,350</td><td>100%</td></tr></tbody></table></div><p class="j-table-note">All twelve months. The demand charge is set by one 15-minute interval per month; the power factor is computed as the tariff defines it.</p></figure><p>The demand charge was 59% of the bill before the surcharge, and the power factor was below 90% in 7 of the twelve months, adding $2,500 in the year (Table 1).</p></section><section class="j-sec" id="sec-3"><h2><span class="j-num">3.</span> Methods</h2><h3>3.1 Load forecasts</h3><p>Each forecast is made at midnight for the 96 intervals of the next day, using only the data up to midnight, and each was tested on every day from March to December [<a href="#ref-10" class="j-cite">10</a>]:</p><ul><li><strong>Same day last week.</strong> The load in each interval seven days earlier.</li><li><strong>Weekday profile.</strong> The average of the same weekday over the previous four weeks, with public holidays treated as Sundays.</li><li><strong>Four-week maximum.</strong> The highest load in each interval on the same weekday over the previous four weeks.</li><li><strong>Gradient boosting.</strong> Gradient-boosted decision trees [<a href="#ref-11" class="j-cite">11</a>], fitted with scikit-learn [<a href="#ref-12" class="j-cite">12</a>] on the interval of the day, the weekday, a holiday flag, the month, the weekday profile, the load in the same interval one and seven days earlier, and the previous day's average and peak; retrained every Monday on all earlier days.</li><li><strong>Gradient boosting, 90th percentile.</strong> The same model trained to predict the 90th percentile of the load instead of its mean, using the quantile loss [<a href="#ref-13" class="j-cite">13</a>], so that it errs towards higher loads.</li></ul><h3>3.2 Battery dispatch</h3><p>The battery supplies the load when the demand would exceed a threshold and recharges below it, never raising the demand above the threshold (Figure 1). Its usable energy E ranges from 25 to 400 kWh; its power is E kW, so it can deliver its full energy in an hour; and 10% of the energy put in is lost on the round trip. In each interval,</p><div class="j-eq j-tex" role="math"><span class="j-eq-body">\[P^{\text{grid}}_t = \begin{cases} P_t - \min\left(P_{\max},\, P_t - T,\, \text{stored energy}/\Delta t\right) &amp; P_t &gt; T \\ P_t + \min\left(P_{\max},\, T - P_t,\, \text{room}/\Delta t\right) &amp; P_t \le T \end{cases}\]</span><span class="j-eq-n">(2)</span></div><p>where T is the threshold and P<sub>max</sub> the battery's power. Once the month's peak has risen above the threshold, Eq. (2) uses that peak as the threshold, since holding the demand below a peak already set saves nothing. The rules differ only in how they choose the threshold:</p><ul><li><strong>No forecast.</strong> Each month starts at half of last month's peak, and the threshold then rises with the month's running peak.</li><li><strong>Last month's peak.</strong> No forecast: last month's peak less three quarters of the battery's power, the baseline of the first draft of this paper, kept for comparison.</li><li><strong>Forecast threshold.</strong> Each midnight, the lowest threshold the battery could hold through the forecast day, from its state of charge at midnight, found by trial on the forecast, never below the month's peak so far; tested with each forecast, and with gradient boosting also with a margin of 25 or 50 kW added before that floor.</li><li><strong>Hourly re-planning.</strong> The forecast threshold recomputed every hour for the rest of the day, with the forecast shifted by the latest forecast error, a simple form of model predictive control [<a href="#ref-14" class="j-cite">14</a>].</li><li><strong>Perfect foresight.</strong> The lowest monthly threshold the battery could hold, knowing the whole month's load in advance; no real controller can do better, and a linear program gave the same monthly peaks in a check.</li></ul><h3>3.3 Economics</h3><p>The battery's installed cost was taken as C$450 per kWh of energy, C$550 per kW of power and C$40,000 fixed for design, connection and commissioning: C$140,000 for a 100 kWh, 100 kW system, or C$1,400 per kW. This is illustrative and, if anything, generous to the battery: NREL's 2024 Annual Technology Baseline puts a one-hour commercial battery at about US$1,260 per kW in 2024, about C$1,700 [<a href="#ref-15" class="j-cite">15</a>], and small commercial projects carry a large fixed share of cost [<a href="#ref-16" class="j-cite">16</a>]. Its annual cost is</p><div class="j-eq j-tex" role="math"><span class="j-eq-body">\[C_{\text{year}} = C_{\text{installed}}\left(\frac{r(1+r)^n}{(1+r)^n - 1} + m\right)\]</span><span class="j-eq-n">(3)</span></div><p>with a discount rate r of 7%, a life n of 10 years and upkeep m of 2% of the installed cost a year. Eq. (3) gives an annual cost of 16% of the installed cost. Energy lost in the battery was charged at the energy rate. The battery does not change the power factor in this model.</p></section><section class="j-sec" id="sec-4"><h2><span class="j-num">4.</span> Evaluation Design</h2><p>The forecasts and dispatch rules were run on the ten months from March to December 2018; January and February trained the first forecasts and set the first month's starting threshold. Each rule was simulated interval by interval on the actual load, and each month's demand charge was computed from Eq. (1). Battery savings are given per year, scaled from the ten test months; the bill and the power factor in Table 1 use all twelve. Forecasts were scored by their mean absolute error over all intervals and by their error in each day's peak, which is what the battery needs to know. Because the data are one plant and one year, the uncertainty of each rule's share of the perfect-foresight saving was estimated by resampling the ten months with replacement (4,000 resamples), giving 95% intervals; the comparisons are paired, since every rule saw the same days.</p></section><section class="j-sec" id="sec-5"><h2><span class="j-num">5.</span> Results</h2><h3>5.1 How well the load can be forecast</h3><figure class="j-table" id="table-2"><figcaption><strong>Table 2.</strong> Accuracy of the day-ahead load forecasts, March to December.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Forecast</th><th>Mean absolute error (kW)</th><th>Daily peak: mean absolute error (kW)</th><th>Daily peak: average bias (kW)</th><th>Days with peak under-forecast by more than 25 kW</th></tr></thead><tbody><tr><td>Same day last week</td><td>52</td><td>132</td><td>+7</td><td>36%</td></tr><tr><td>Weekday profile</td><td>44</td><td>121</td><td>-42</td><td>52%</td></tr><tr><td>Four-week maximum</td><td>75</td><td>148</td><td>+124</td><td>12%</td></tr><tr><td>Gradient boosting</td><td>44</td><td>129</td><td>-79</td><td>63%</td></tr><tr><td>Gradient boosting, 90th percentile</td><td>63</td><td>111</td><td>+5</td><td>45%</td></tr></tbody></table></div><p class="j-table-note">Mean absolute error over all 15-minute intervals, and error in each day's peak demand. Average demand 101 kW; average daily peak 332 kW.</p></figure><p>The weekday profile and gradient boosting forecast the load equally well, with a mean absolute error of about 44 kW, against 52 kW for the same day last week (Table 2). None forecast the daily peak well. The error in the day's peak was 111 to 148 kW, about a third of the average daily peak; gradient boosting under-forecast it by 79 kW on average, smoothing out the short bursts that set the peak (Figure 1), while the four-week maximum over-forecast it by 124 kW. The 90th-percentile model was nearly unbiased for the daily peak, at the cost of a larger error over the day. On this plant, the extra inputs that gradient boosting uses did not improve on a simple weekday profile.</p><figure class="j-fig" id="figure-1"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-1-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 708.838477 330.392" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-1-t">A step chart of demand over 24 hours. The load is near zero overnight, rises at 8:00 to about 450 to 630 kW with short spikes until noon, falls at noon, and runs at 300 to 400 kW in the afternoon and evening until 21:00. The gradient-boosting forecast follows the shape but sits about 230 kW below the morning peak; the 90th-percentile forecast sits higher, near the morning load. With the battery, the grid demand is clipped up to 100 kW below the load spikes between 8:30 and 10:00, and rises up to 100 kW above the load between 10:15 and 11:45 while the battery recharges; it stays at the load the rest of the day.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 330.392 
+L 708.838477 330.392 
+L 708.838477 0 
+L 0 0 
+L 0 330.392 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 49.496621 234.81482 
+L 696.567656 234.81482 
+L 696.567656 5.76 
+L 49.496621 5.76 
+L 49.496621 234.81482 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<defs>
+<path id="ma7a447c3ed" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#ma7a447c3ed" x="49.496621" y="234.81482" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="49.496621" y="251.986695" transform="rotate(-0 49.496621 251.986695)">0</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_2">
+<g>
+<use xlink:href="#ma7a447c3ed" x="130.3805" y="234.81482" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="130.3805" y="251.986695" transform="rotate(-0 130.3805 251.986695)">3</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_3">
+<g>
+<use xlink:href="#ma7a447c3ed" x="211.26438" y="234.81482" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="211.26438" y="251.986695" transform="rotate(-0 211.26438 251.986695)">6</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_4">
+<g>
+<use xlink:href="#ma7a447c3ed" x="292.148259" y="234.81482" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="292.148259" y="251.986695" transform="rotate(-0 292.148259 251.986695)">9</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_5">
+<g>
+<use xlink:href="#ma7a447c3ed" x="373.032139" y="234.81482" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="373.032139" y="251.986695" transform="rotate(-0 373.032139 251.986695)">12</text>
+</g>
+</g>
+<g id="xtick_6">
+<g id="line2d_6">
+<g>
+<use xlink:href="#ma7a447c3ed" x="453.916018" y="234.81482" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="453.916018" y="251.986695" transform="rotate(-0 453.916018 251.986695)">15</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_7">
+<g>
+<use xlink:href="#ma7a447c3ed" x="534.799897" y="234.81482" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="534.799897" y="251.986695" transform="rotate(-0 534.799897 251.986695)">18</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_8">
+<g>
+<use xlink:href="#ma7a447c3ed" x="615.683777" y="234.81482" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="615.683777" y="251.986695" transform="rotate(-0 615.683777 251.986695)">21</text>
+</g>
+</g>
+<g id="xtick_9">
+<g id="line2d_9">
+<g>
+<use xlink:href="#ma7a447c3ed" x="696.567656" y="234.81482" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="696.567656" y="251.986695" transform="rotate(-0 696.567656 251.986695)">24</text>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="373.032139" y="268.691285" transform="rotate(-0 373.032139 268.691285)">Hour of the day (2018-11-22)</text>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_10">
+<defs>
+<path id="mf1b4bfcf1b" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#mf1b4bfcf1b" x="49.496621" y="234.81482" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="42.496621" y="239.900758" transform="rotate(-0 42.496621 239.900758)">0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_11">
+<g>
+<use xlink:href="#mf1b4bfcf1b" x="49.496621" y="200.084549" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="42.496621" y="205.170487" transform="rotate(-0 42.496621 205.170487)">100</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_12">
+<g>
+<use xlink:href="#mf1b4bfcf1b" x="49.496621" y="165.354278" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_13">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="42.496621" y="170.440216" transform="rotate(-0 42.496621 170.440216)">200</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_13">
+<g>
+<use xlink:href="#mf1b4bfcf1b" x="49.496621" y="130.624007" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_14">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="42.496621" y="135.709945" transform="rotate(-0 42.496621 135.709945)">300</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_14">
+<g>
+<use xlink:href="#mf1b4bfcf1b" x="49.496621" y="95.893736" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_15">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="42.496621" y="100.979674" transform="rotate(-0 42.496621 100.979674)">400</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_15">
+<g>
+<use xlink:href="#mf1b4bfcf1b" x="49.496621" y="61.163465" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_16">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="42.496621" y="66.249402" transform="rotate(-0 42.496621 66.249402)">500</text>
+</g>
+</g>
+<g id="ytick_7">
+<g id="line2d_16">
+<g>
+<use xlink:href="#mf1b4bfcf1b" x="49.496621" y="26.433194" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_17">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="42.496621" y="31.519131" transform="rotate(-0 42.496621 31.519131)">600</text>
+</g>
+</g>
+<g id="text_18">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="15.931875" y="120.28741" transform="rotate(-90 15.931875 120.28741)">Demand (kW, 15-minute average)</text>
+</g>
+</g>
+<g id="line2d_17">
+<path d="M 49.496621 229.501089 
+L 56.236944 229.501089 
+L 56.236944 229.67474 
+L 76.457914 229.60528 
+L 76.457914 229.466359 
+L 89.938561 229.501089 
+L 89.938561 229.60528 
+L 96.678884 229.60528 
+L 96.678884 228.32026 
+L 103.419207 228.32026 
+L 103.419207 228.806483 
+L 110.159531 228.806483 
+L 110.159531 229.67474 
+L 116.899854 229.67474 
+L 116.899854 230.022043 
+L 123.640177 230.022043 
+L 123.640177 230.404076 
+L 177.562763 230.369346 
+L 177.562763 230.056773 
+L 184.303087 230.056773 
+L 184.303087 229.570549 
+L 191.04341 229.570549 
+L 191.04341 228.702293 
+L 197.783733 228.702293 
+L 197.783733 229.952582 
+L 204.524057 229.952582 
+L 204.524057 230.508267 
+L 251.70632 230.404076 
+L 251.70632 228.146608 
+L 258.446643 228.146608 
+L 258.446643 226.062792 
+L 265.186966 226.062792 
+L 265.186966 177.16257 
+L 271.927289 177.16257 
+L 271.927289 93.84465 
+L 278.667613 93.84465 
+L 278.667613 67.171802 
+L 285.407936 67.171802 
+L 285.407936 61.85807 
+L 292.148259 61.85807 
+L 292.148259 40.880987 
+L 298.888583 40.880987 
+L 298.888583 66.96342 
+L 305.628906 66.96342 
+L 305.628906 16.465606 
+L 312.369229 16.465606 
+L 312.369229 45.326461 
+L 319.109552 45.326461 
+L 319.109552 40.915717 
+L 325.849876 40.915717 
+L 325.849876 91.031498 
+L 332.590199 91.031498 
+L 332.590199 76.618436 
+L 339.330522 76.618436 
+L 339.330522 49.876127 
+L 346.070846 49.876127 
+L 346.070846 47.827041 
+L 352.811169 47.827041 
+L 352.811169 100.582323 
+L 359.551492 100.582323 
+L 359.551492 136.701805 
+L 366.291815 136.701805 
+L 366.291815 157.435776 
+L 373.032139 157.435776 
+L 373.032139 227.556194 
+L 379.772462 227.556194 
+L 379.772462 225.85441 
+L 386.512785 225.85441 
+L 386.512785 225.611298 
+L 399.993432 225.715489 
+L 399.993432 176.641616 
+L 406.733755 176.641616 
+L 406.733755 130.137783 
+L 413.474078 130.137783 
+L 413.474078 104.680495 
+L 420.214402 104.680495 
+L 420.214402 118.642064 
+L 426.954725 118.642064 
+L 426.954725 112.876839 
+L 433.695048 112.876839 
+L 433.695048 111.105595 
+L 440.435372 111.105595 
+L 440.435372 115.967833 
+L 447.175695 115.967833 
+L 447.175695 136.840726 
+L 453.916018 136.840726 
+L 453.916018 124.58094 
+L 460.656341 124.58094 
+L 460.656341 123.33065 
+L 467.396665 123.33065 
+L 467.396665 122.879157 
+L 474.136988 122.879157 
+L 474.136988 124.233637 
+L 480.877311 124.233637 
+L 480.877311 122.184551 
+L 487.617634 122.184551 
+L 487.617634 98.741618 
+L 494.357958 98.741618 
+L 494.357958 102.77033 
+L 501.098281 102.77033 
+L 501.098281 117.183392 
+L 507.838604 117.183392 
+L 507.838604 154.136401 
+L 514.578928 154.136401 
+L 514.578928 170.73747 
+L 521.319251 170.73747 
+L 521.319251 189.040323 
+L 534.799897 189.144514 
+L 534.799897 171.362615 
+L 541.540221 171.362615 
+L 541.540221 137.36168 
+L 548.280544 137.36168 
+L 548.280544 140.626325 
+L 555.020867 140.626325 
+L 555.020867 120.378577 
+L 561.761191 120.378577 
+L 561.761191 141.459852 
+L 568.501514 141.459852 
+L 568.501514 135.208403 
+L 575.241837 135.208403 
+L 575.241837 129.894671 
+L 581.98216 129.894671 
+L 581.98216 135.104212 
+L 588.722484 135.104212 
+L 588.722484 133.61081 
+L 595.462807 133.61081 
+L 595.462807 130.797658 
+L 602.20313 130.797658 
+L 602.20313 138.994002 
+L 608.943454 138.994002 
+L 608.943454 174.245228 
+L 615.683777 174.245228 
+L 615.683777 208.906038 
+L 622.4241 208.906038 
+L 622.4241 227.903496 
+L 629.164423 227.903496 
+L 629.164423 229.153786 
+L 642.64507 229.153786 
+L 642.64507 229.60528 
+L 689.827333 229.60528 
+L 689.827333 229.570549 
+" clip-path="url(#pea6d5621f1)" style="fill: none; stroke: #8a94a6; stroke-width: 1.6; stroke-linecap: square"/>
+</g>
+<g id="line2d_18">
+<path d="M 49.496621 228.077148 
+L 56.236944 228.737023 
+L 62.977268 228.945405 
+L 69.717591 228.945405 
+L 76.457914 229.570549 
+L 83.198238 229.744201 
+L 89.938561 229.952582 
+L 96.678884 229.952582 
+L 103.419207 229.952582 
+L 110.159531 229.952582 
+L 116.899854 229.119056 
+L 123.640177 229.64001 
+L 130.3805 229.952582 
+L 137.120824 229.952582 
+L 143.861147 229.431628 
+L 150.60147 229.535819 
+L 157.341794 229.535819 
+L 164.082117 229.744201 
+L 170.82244 229.952582 
+L 177.562763 229.952582 
+L 184.303087 229.952582 
+L 191.04341 229.952582 
+L 197.783733 229.952582 
+L 204.524057 229.952582 
+L 211.26438 229.952582 
+L 218.004703 229.64001 
+L 224.745026 229.952582 
+L 231.48535 229.952582 
+L 238.225673 229.952582 
+L 244.965996 229.466359 
+L 251.70632 226.653207 
+L 258.446643 226.653207 
+L 265.186966 161.533948 
+L 271.927289 106.139166 
+L 278.667613 97.456598 
+L 285.407936 108.222982 
+L 292.148259 106.173896 
+L 298.888583 98.255394 
+L 305.628906 108.605015 
+L 312.369229 110.619371 
+L 319.109552 115.203767 
+L 325.849876 114.40497 
+L 332.590199 119.40613 
+L 339.330522 110.654101 
+L 346.070846 111.487628 
+L 352.811169 118.989366 
+L 359.551492 112.807378 
+L 366.291815 128.540191 
+L 373.032139 223.319101 
+L 379.772462 223.770594 
+L 386.512785 223.666403 
+L 393.253109 223.666403 
+L 399.993432 156.741171 
+L 406.733755 124.824052 
+L 413.474078 127.18571 
+L 420.214402 123.921065 
+L 426.954725 122.254012 
+L 433.695048 120.378577 
+L 440.435372 122.462393 
+L 447.175695 128.40127 
+L 453.916018 134.513797 
+L 460.656341 134.965291 
+L 467.396665 127.394092 
+L 474.136988 126.456375 
+L 480.877311 126.421644 
+L 487.617634 126.768947 
+L 494.357958 126.664756 
+L 501.098281 134.479067 
+L 507.838604 131.283882 
+L 514.578928 136.250311 
+L 521.319251 178.968544 
+L 528.059574 185.845138 
+L 534.799897 176.085932 
+L 541.540221 171.501536 
+L 548.280544 166.708759 
+L 555.020867 167.229713 
+L 561.761191 167.715937 
+L 568.501514 164.972245 
+L 575.241837 165.180627 
+L 581.98216 167.993779 
+L 588.722484 167.577016 
+L 595.462807 163.895607 
+L 602.20313 166.743489 
+L 608.943454 182.406841 
+L 615.683777 215.643711 
+L 622.4241 227.625654 
+L 629.164423 227.625654 
+L 635.904747 228.35499 
+L 642.64507 229.431628 
+L 649.385393 230.438806 
+L 656.125717 230.438806 
+L 662.86604 229.362168 
+L 669.606363 230.438806 
+L 676.346686 230.438806 
+L 683.08701 230.438806 
+L 689.827333 230.438806 
+" clip-path="url(#pea6d5621f1)" style="fill: none; stroke: #0b6fa4; stroke-width: 2; stroke-linecap: square"/>
+</g>
+<g id="line2d_19">
+<path d="M 49.496621 222.693956 
+L 56.236944 227.06997 
+L 62.977268 226.583746 
+L 69.717591 226.549016 
+L 76.457914 229.084326 
+L 83.198238 229.119056 
+L 89.938561 229.64001 
+L 96.678884 229.431628 
+L 103.419207 229.396898 
+L 110.159531 229.431628 
+L 116.899854 227.625654 
+L 123.640177 227.729845 
+L 130.3805 229.431628 
+L 137.120824 229.501089 
+L 143.861147 229.362168 
+L 150.60147 228.945405 
+L 157.341794 228.875944 
+L 164.082117 229.466359 
+L 170.82244 229.466359 
+L 177.562763 229.362168 
+L 184.303087 229.744201 
+L 191.04341 229.501089 
+L 197.783733 229.778931 
+L 204.524057 229.327437 
+L 211.26438 228.493911 
+L 218.004703 228.528641 
+L 224.745026 228.563372 
+L 231.48535 228.841214 
+L 238.225673 228.528641 
+L 244.965996 227.729845 
+L 251.70632 225.194535 
+L 258.446643 224.777772 
+L 265.186966 126.525835 
+L 271.927289 65.921512 
+L 278.667613 63.733505 
+L 285.407936 68.317901 
+L 292.148259 68.422092 
+L 298.888583 66.407736 
+L 305.628906 75.159764 
+L 312.369229 73.596902 
+L 319.109552 74.222047 
+L 325.849876 77.799265 
+L 332.590199 74.812461 
+L 339.330522 74.256777 
+L 346.070846 72.589724 
+L 352.811169 74.743001 
+L 359.551492 75.194494 
+L 366.291815 83.703411 
+L 373.032139 213.455704 
+L 379.772462 221.408936 
+L 386.512785 223.145449 
+L 393.253109 223.145449 
+L 399.993432 102.77033 
+L 406.733755 82.105818 
+L 413.474078 78.841173 
+L 420.214402 79.292666 
+L 426.954725 88.912952 
+L 433.695048 85.683036 
+L 440.435372 89.711748 
+L 447.175695 90.892577 
+L 453.916018 97.491328 
+L 460.656341 95.199131 
+L 467.396665 90.892577 
+L 474.136988 91.34407 
+L 480.877311 91.30934 
+L 487.617634 87.41955 
+L 494.357958 91.34407 
+L 501.098281 98.880539 
+L 507.838604 94.226683 
+L 514.578928 97.005105 
+L 521.319251 137.639522 
+L 528.059574 175.356596 
+L 534.799897 113.11995 
+L 541.540221 106.034975 
+L 548.280544 105.40983 
+L 555.020867 105.236179 
+L 561.761191 106.69485 
+L 568.501514 105.236179 
+L 575.241837 104.472113 
+L 581.98216 105.548751 
+L 588.722484 106.173896 
+L 595.462807 104.09008 
+L 602.20313 102.83979 
+L 608.943454 128.991684 
+L 615.683777 198.93845 
+L 622.4241 205.884505 
+L 629.164423 205.29409 
+L 635.904747 209.044959 
+L 642.64507 211.510808 
+L 649.385393 211.580269 
+L 656.125717 211.892841 
+L 662.86604 215.782632 
+L 669.606363 211.71919 
+L 676.346686 213.177861 
+L 683.08701 213.316783 
+L 689.827333 213.212592 
+" clip-path="url(#pea6d5621f1)" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #0b6fa4; stroke-width: 1.4"/>
+</g>
+<g id="line2d_20">
+<path d="M 49.496621 229.501089 
+L 56.236944 229.501089 
+L 56.236944 229.67474 
+L 76.457914 229.60528 
+L 76.457914 229.466359 
+L 89.938561 229.501089 
+L 89.938561 229.60528 
+L 96.678884 229.60528 
+L 96.678884 228.32026 
+L 103.419207 228.32026 
+L 103.419207 228.806483 
+L 110.159531 228.806483 
+L 110.159531 229.67474 
+L 116.899854 229.67474 
+L 116.899854 230.022043 
+L 123.640177 230.022043 
+L 123.640177 230.404076 
+L 177.562763 230.369346 
+L 177.562763 230.056773 
+L 184.303087 230.056773 
+L 184.303087 229.570549 
+L 191.04341 229.570549 
+L 191.04341 228.702293 
+L 197.783733 228.702293 
+L 197.783733 229.952582 
+L 204.524057 229.952582 
+L 204.524057 230.508267 
+L 251.70632 230.404076 
+L 251.70632 228.146608 
+L 258.446643 228.146608 
+L 258.446643 226.062792 
+L 265.186966 226.062792 
+L 265.186966 177.16257 
+L 271.927289 177.16257 
+L 271.927289 93.84465 
+L 278.667613 93.84465 
+L 278.667613 84.189635 
+L 292.148259 84.189635 
+L 292.148259 75.611258 
+L 305.628906 75.611258 
+L 305.628906 51.195877 
+L 319.109552 51.195877 
+L 319.109552 49.424633 
+L 325.849876 49.424633 
+L 325.849876 56.301227 
+L 332.590199 56.301227 
+L 332.590199 49.424633 
+L 352.811169 49.424633 
+L 352.811169 65.852052 
+L 359.551492 65.852052 
+L 359.551492 101.971533 
+L 366.291815 101.971533 
+L 366.291815 141.077819 
+L 373.032139 141.077819 
+L 373.032139 227.556194 
+L 379.772462 227.556194 
+L 379.772462 225.85441 
+L 386.512785 225.85441 
+L 386.512785 225.611298 
+L 399.993432 225.715489 
+L 399.993432 176.641616 
+L 406.733755 176.641616 
+L 406.733755 130.137783 
+L 413.474078 130.137783 
+L 413.474078 104.680495 
+L 420.214402 104.680495 
+L 420.214402 118.642064 
+L 426.954725 118.642064 
+L 426.954725 112.876839 
+L 433.695048 112.876839 
+L 433.695048 111.105595 
+L 440.435372 111.105595 
+L 440.435372 115.967833 
+L 447.175695 115.967833 
+L 447.175695 136.840726 
+L 453.916018 136.840726 
+L 453.916018 124.58094 
+L 460.656341 124.58094 
+L 460.656341 123.33065 
+L 467.396665 123.33065 
+L 467.396665 122.879157 
+L 474.136988 122.879157 
+L 474.136988 124.233637 
+L 480.877311 124.233637 
+L 480.877311 122.184551 
+L 487.617634 122.184551 
+L 487.617634 98.741618 
+L 494.357958 98.741618 
+L 494.357958 102.77033 
+L 501.098281 102.77033 
+L 501.098281 117.183392 
+L 507.838604 117.183392 
+L 507.838604 154.136401 
+L 514.578928 154.136401 
+L 514.578928 170.73747 
+L 521.319251 170.73747 
+L 521.319251 189.040323 
+L 534.799897 189.144514 
+L 534.799897 171.362615 
+L 541.540221 171.362615 
+L 541.540221 137.36168 
+L 548.280544 137.36168 
+L 548.280544 140.626325 
+L 555.020867 140.626325 
+L 555.020867 120.378577 
+L 561.761191 120.378577 
+L 561.761191 141.459852 
+L 568.501514 141.459852 
+L 568.501514 135.208403 
+L 575.241837 135.208403 
+L 575.241837 129.894671 
+L 581.98216 129.894671 
+L 581.98216 135.104212 
+L 588.722484 135.104212 
+L 588.722484 133.61081 
+L 595.462807 133.61081 
+L 595.462807 130.797658 
+L 602.20313 130.797658 
+L 602.20313 138.994002 
+L 608.943454 138.994002 
+L 608.943454 174.245228 
+L 615.683777 174.245228 
+L 615.683777 208.906038 
+L 622.4241 208.906038 
+L 622.4241 227.903496 
+L 629.164423 227.903496 
+L 629.164423 229.153786 
+L 642.64507 229.153786 
+L 642.64507 229.60528 
+L 689.827333 229.60528 
+L 689.827333 229.570549 
+" clip-path="url(#pea6d5621f1)" style="fill: none; stroke: #e07a3a; stroke-width: 2; stroke-linecap: square"/>
+</g>
+<g id="patch_3">
+<path d="M 49.496621 234.81482 
+L 49.496621 5.76 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_4">
+<path d="M 49.496621 234.81482 
+L 696.567656 234.81482 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+</g>
+<g id="legend_1">
+<g id="line2d_21">
+<path d="M 167.687609 301.401922 
+L 176.287609 301.401922 
+L 176.287609 301.401922 
+L 184.887609 301.401922 
+L 184.887609 301.401922 
+" style="fill: none; stroke: #8a94a6; stroke-width: 1.6; stroke-linecap: square"/>
+</g>
+<g id="text_19">
+<text style="font-size: 8.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="191.767609" y="304.411922" transform="rotate(-0 191.767609 304.411922)">Actual load</text>
+</g>
+<g id="line2d_22">
+<path d="M 167.687609 316.107586 
+L 176.287609 316.107586 
+L 184.887609 316.107586 
+" style="fill: none; stroke: #0b6fa4; stroke-width: 2; stroke-linecap: square"/>
+</g>
+<g id="text_20">
+<text style="font-size: 8.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="191.767609" y="319.117586" transform="rotate(-0 191.767609 319.117586)">Day-ahead forecast (gradient boosting)</text>
+</g>
+<g id="line2d_23">
+<path d="M 369.213828 301.401922 
+L 377.813828 301.401922 
+L 386.413828 301.401922 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #0b6fa4; stroke-width: 1.4"/>
+</g>
+<g id="text_21">
+<text style="font-size: 8.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="393.293828" y="304.411922" transform="rotate(-0 393.293828 304.411922)">Day-ahead 90th-percentile forecast</text>
+</g>
+<g id="line2d_24">
+<path d="M 369.213828 316.107586 
+L 377.813828 316.107586 
+L 377.813828 316.107586 
+L 386.413828 316.107586 
+L 386.413828 316.107586 
+" style="fill: none; stroke: #e07a3a; stroke-width: 2; stroke-linecap: square"/>
+</g>
+<g id="text_22">
+<text style="font-size: 8.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="393.293828" y="319.117586" transform="rotate(-0 393.293828 319.117586)">Grid demand with a 100 kWh battery</text>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="pea6d5621f1">
+<rect x="49.496621" y="5.76" width="647.071035" height="229.05482"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 1.</strong> The day of the highest demand in the test period: actual load, the day-ahead forecasts, and the grid demand with a 100 kWh battery steered by the gradient-boosting forecast.</figcaption></figure><h3>5.2 What a battery saves, and when the forecast matters</h3><figure class="j-table" id="table-3"><figcaption><strong>Table 3.</strong> Annual demand-charge saving by battery size and dispatch rule, and the battery's annual cost.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Rule</th><th>25 kWh</th><th>50 kWh</th><th>100 kWh</th><th>200 kWh</th><th>400 kWh</th></tr></thead><tbody><tr><td>No forecast (running monthly peak)</td><td>4.1 (100%)</td><td>8.3 (100%)</td><td>16.5 (99%)</td><td>18.6 (65%)</td><td>20.2 (55%)</td></tr><tr><td>Last month's peak less 75% of power</td><td>2.0 (49%)</td><td>4.5 (55%)</td><td>11.2 (67%)</td><td>19.1 (66%)</td><td>18.4 (50%)</td></tr><tr><td>Same day last week</td><td>4.1 (100%)</td><td>8.3 (100%)</td><td>15.8 (95%)</td><td>18.4 (64%)</td><td>22.4 (61%)</td></tr><tr><td>Weekday profile</td><td>4.1 (100%)</td><td>8.3 (100%)</td><td>16.5 (99%)</td><td>19.1 (66%)</td><td>20.8 (57%)</td></tr><tr><td>Four-week maximum</td><td>3.8 (92%)</td><td>7.2 (87%)</td><td>14.5 (88%)</td><td>20.9 (73%)</td><td>27.5 (75%)</td></tr><tr><td>Gradient boosting</td><td>4.1 (100%)</td><td>8.3 (100%)</td><td>15.9 (96%)</td><td>17.6 (61%)</td><td>18.6 (51%)</td></tr><tr><td>Gradient boosting, 25 kW margin</td><td>4.1 (100%)</td><td>8.3 (100%)</td><td>16.5 (99%)</td><td>20.0 (70%)</td><td>17.7 (48%)</td></tr><tr><td>90th percentile</td><td>4.1 (100%)</td><td>8.3 (100%)</td><td>15.9 (96%)</td><td>20.6 (72%)</td><td>22.4 (61%)</td></tr><tr><td>90th percentile, re-planned hourly</td><td>4.1 (100%)</td><td>8.3 (100%)</td><td>16.0 (97%)</td><td>17.5 (61%)</td><td>27.0 (73%)</td></tr><tr><td>Perfect foresight</td><td>4.1</td><td>8.3</td><td>16.6</td><td>28.7</td><td>36.7</td></tr><tr><td>Battery's annual cost</td><td>10.6</td><td>14.6</td><td>22.7</td><td>39.0</td><td>71.4</td></tr></tbody></table></div><p class="j-table-note">Thousand dollars a year, scaled from March to December 2018. Battery power in kW equals its energy in kWh. Share of the perfect-foresight saving in brackets.</p></figure><p>A small battery needed no forecast at all (Table 3, Figure 2). Up to 100 kWh, the rule with no forecast, which starts each month at half of last month's peak and lets the month's running peak take over, captured 99% of the perfect-foresight saving, and so did most forecast rules. The battery's power, not its energy, was the limit: on the peak day of each month the battery simply took its full power off the peak for as long as the peak lasted, and any rule that kept the threshold low enough to use it did as well as perfect foresight. The four-week maximum, which over-forecast the peak, set its threshold too high and captured 87% at 50 kWh. Last month's peak less three quarters of the battery's power did worst, 55% at 50 kWh: when this month's peak was lower than last month's, the threshold sat above it and the battery never ran.</p><figure class="j-fig" id="figure-2"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-2-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 708.837188 359.58" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-2-t">A line chart with battery energy from 25 to 400 kWh on the x-axis and thousand dollars a year on the y-axis. All rules but the four-week maximum rise together to about 17 thousand dollars at 100 kWh. Beyond 100 kWh, perfect foresight keeps rising to about 37 thousand dollars at 400 kWh, while the other rules level off between about 18 and 28 thousand, the four-week maximum highest. The battery&#x27;s annual cost, a dotted line, rises from about 11 thousand dollars at 25 kWh to about 71 thousand at 400 kWh and lies above every saving curve.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 359.58 
+L 708.837188 359.58 
+L 708.837188 0 
+L 0 0 
+L 0 359.58 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 42.871777 252.67082 
+L 703.077187 252.67082 
+L 703.077187 5.76 
+L 42.871777 5.76 
+L 42.871777 252.67082 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<defs>
+<path id="m051c1d3941" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m051c1d3941" x="42.871777" y="252.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="42.871777" y="269.842695" transform="rotate(-0 42.871777 269.842695)">0</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_2">
+<g>
+<use xlink:href="#m051c1d3941" x="123.384632" y="252.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="123.384632" y="269.842695" transform="rotate(-0 123.384632 269.842695)">50</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_3">
+<g>
+<use xlink:href="#m051c1d3941" x="203.897487" y="252.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="203.897487" y="269.842695" transform="rotate(-0 203.897487 269.842695)">100</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_4">
+<g>
+<use xlink:href="#m051c1d3941" x="284.410342" y="252.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="284.410342" y="269.842695" transform="rotate(-0 284.410342 269.842695)">150</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_5">
+<g>
+<use xlink:href="#m051c1d3941" x="364.923197" y="252.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="364.923197" y="269.842695" transform="rotate(-0 364.923197 269.842695)">200</text>
+</g>
+</g>
+<g id="xtick_6">
+<g id="line2d_6">
+<g>
+<use xlink:href="#m051c1d3941" x="445.436052" y="252.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="445.436052" y="269.842695" transform="rotate(-0 445.436052 269.842695)">250</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_7">
+<g>
+<use xlink:href="#m051c1d3941" x="525.948907" y="252.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="525.948907" y="269.842695" transform="rotate(-0 525.948907 269.842695)">300</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_8">
+<g>
+<use xlink:href="#m051c1d3941" x="606.461762" y="252.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="606.461762" y="269.842695" transform="rotate(-0 606.461762 269.842695)">350</text>
+</g>
+</g>
+<g id="xtick_9">
+<g id="line2d_9">
+<g>
+<use xlink:href="#m051c1d3941" x="686.974617" y="252.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="686.974617" y="269.842695" transform="rotate(-0 686.974617 269.842695)">400</text>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="372.974482" y="286.547285" transform="rotate(-0 372.974482 286.547285)">Battery energy (kWh; power in kW equal to energy)</text>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_10">
+<defs>
+<path id="mec0dfdb897" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#mec0dfdb897" x="42.871777" y="252.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="257.756758" transform="rotate(-0 35.871777 257.756758)">0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_11">
+<g>
+<use xlink:href="#mec0dfdb897" x="42.871777" y="219.673097" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="224.759034" transform="rotate(-0 35.871777 224.759034)">10</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_12">
+<g>
+<use xlink:href="#mec0dfdb897" x="42.871777" y="186.675374" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_13">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="191.761311" transform="rotate(-0 35.871777 191.761311)">20</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_13">
+<g>
+<use xlink:href="#mec0dfdb897" x="42.871777" y="153.67765" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_14">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="158.763588" transform="rotate(-0 35.871777 158.763588)">30</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_14">
+<g>
+<use xlink:href="#mec0dfdb897" x="42.871777" y="120.679927" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_15">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="125.765864" transform="rotate(-0 35.871777 125.765864)">40</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_15">
+<g>
+<use xlink:href="#mec0dfdb897" x="42.871777" y="87.682203" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_16">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="92.768141" transform="rotate(-0 35.871777 92.768141)">50</text>
+</g>
+</g>
+<g id="ytick_7">
+<g id="line2d_16">
+<g>
+<use xlink:href="#mec0dfdb897" x="42.871777" y="54.68448" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_17">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="59.770418" transform="rotate(-0 35.871777 59.770418)">60</text>
+</g>
+</g>
+<g id="ytick_8">
+<g id="line2d_17">
+<g>
+<use xlink:href="#mec0dfdb897" x="42.871777" y="21.686757" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_18">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="26.772694" transform="rotate(-0 35.871777 26.772694)">70</text>
+</g>
+</g>
+<g id="text_19">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="15.931875" y="129.21541" transform="rotate(-90 15.931875 129.21541)">Thousand dollars per year</text>
+</g>
+</g>
+<g id="line2d_18">
+<path d="M 83.128205 238.980065 
+L 123.384632 225.289309 
+L 163.64106 211.598554 
+L 203.897487 198.186361 
+L 284.410342 187.249469 
+L 364.923197 191.331202 
+L 525.948907 177.793021 
+L 686.974617 185.880294 
+" clip-path="url(#p21c0f2914a)" style="fill: none; stroke: #8a94a6; stroke-width: 1.9; stroke-linecap: square"/>
+<defs>
+<path id="mfae0d6c2d1" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #8a94a6"/>
+</defs>
+<g clip-path="url(#p21c0f2914a)">
+<use xlink:href="#mfae0d6c2d1" x="83.128205" y="238.980065" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#mfae0d6c2d1" x="123.384632" y="225.289309" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#mfae0d6c2d1" x="163.64106" y="211.598554" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#mfae0d6c2d1" x="203.897487" y="198.186361" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#mfae0d6c2d1" x="284.410342" y="187.249469" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#mfae0d6c2d1" x="364.923197" y="191.331202" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#mfae0d6c2d1" x="525.948907" y="177.793021" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#mfae0d6c2d1" x="686.974617" y="185.880294" style="fill: #8a94a6; stroke: #8a94a6"/>
+</g>
+</g>
+<g id="line2d_19">
+<path d="M 83.128205 238.980065 
+L 123.384632 225.289309 
+L 163.64106 211.598554 
+L 203.897487 198.186361 
+L 284.410342 190.121321 
+L 364.923197 189.705217 
+L 525.948907 193.094426 
+L 686.974617 184.111449 
+" clip-path="url(#p21c0f2914a)" style="fill: none; stroke-dasharray: 7.03,3.04; stroke-dashoffset: 0; stroke: #4d7f12; stroke-width: 1.9"/>
+<defs>
+<path id="mceb4e7512d" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #4d7f12"/>
+</defs>
+<g clip-path="url(#p21c0f2914a)">
+<use xlink:href="#mceb4e7512d" x="83.128205" y="238.980065" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mceb4e7512d" x="123.384632" y="225.289309" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mceb4e7512d" x="163.64106" y="211.598554" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mceb4e7512d" x="203.897487" y="198.186361" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mceb4e7512d" x="284.410342" y="190.121321" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mceb4e7512d" x="364.923197" y="189.705217" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mceb4e7512d" x="525.948907" y="193.094426" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mceb4e7512d" x="686.974617" y="184.111449" style="fill: #4d7f12; stroke: #4d7f12"/>
+</g>
+</g>
+<g id="line2d_20">
+<path d="M 83.128205 240.013991 
+L 123.384632 228.82262 
+L 163.64106 216.525035 
+L 203.897487 204.748795 
+L 284.410342 187.670595 
+L 364.923197 183.855646 
+L 525.948907 171.973926 
+L 686.974617 161.939147 
+" clip-path="url(#p21c0f2914a)" style="fill: none; stroke-dasharray: 12.16,3.04,1.9,3.04; stroke-dashoffset: 0; stroke: #8e6ccf; stroke-width: 1.9"/>
+<defs>
+<path id="m2ddd154677" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #8e6ccf"/>
+</defs>
+<g clip-path="url(#p21c0f2914a)">
+<use xlink:href="#m2ddd154677" x="83.128205" y="240.013991" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m2ddd154677" x="123.384632" y="228.82262" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m2ddd154677" x="163.64106" y="216.525035" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m2ddd154677" x="203.897487" y="204.748795" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m2ddd154677" x="284.410342" y="187.670595" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m2ddd154677" x="364.923197" y="183.855646" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m2ddd154677" x="525.948907" y="171.973926" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m2ddd154677" x="686.974617" y="161.939147" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+</g>
+</g>
+<g id="line2d_21">
+<path d="M 83.128205 238.980065 
+L 123.384632 225.289309 
+L 163.64106 211.968752 
+L 203.897487 200.054816 
+L 284.410342 192.898559 
+L 364.923197 194.552674 
+L 525.948907 187.312932 
+L 686.974617 191.156329 
+" clip-path="url(#p21c0f2914a)" style="fill: none; stroke: #0b6fa4; stroke-width: 1.9; stroke-linecap: square"/>
+<defs>
+<path id="m0c43a94cb4" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #0b6fa4"/>
+</defs>
+<g clip-path="url(#p21c0f2914a)">
+<use xlink:href="#m0c43a94cb4" x="83.128205" y="238.980065" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m0c43a94cb4" x="123.384632" y="225.289309" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m0c43a94cb4" x="163.64106" y="211.968752" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m0c43a94cb4" x="203.897487" y="200.054816" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m0c43a94cb4" x="284.410342" y="192.898559" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m0c43a94cb4" x="364.923197" y="194.552674" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m0c43a94cb4" x="525.948907" y="187.312932" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m0c43a94cb4" x="686.974617" y="191.156329" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+</g>
+</g>
+<g id="line2d_22">
+<path d="M 83.128205 238.980065 
+L 123.384632 225.289309 
+L 163.64106 211.598554 
+L 203.897487 200.212443 
+L 284.410342 192.182397 
+L 364.923197 184.69246 
+L 525.948907 182.051185 
+L 686.974617 178.755029 
+" clip-path="url(#p21c0f2914a)" style="fill: none; stroke-dasharray: 7.03,3.04; stroke-dashoffset: 0; stroke: #0a9ad8; stroke-width: 1.9"/>
+<defs>
+<path id="m5f51a64c3f" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #0a9ad8"/>
+</defs>
+<g clip-path="url(#p21c0f2914a)">
+<use xlink:href="#m5f51a64c3f" x="83.128205" y="238.980065" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m5f51a64c3f" x="123.384632" y="225.289309" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m5f51a64c3f" x="163.64106" y="211.598554" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m5f51a64c3f" x="203.897487" y="200.212443" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m5f51a64c3f" x="284.410342" y="192.182397" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m5f51a64c3f" x="364.923197" y="184.69246" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m5f51a64c3f" x="525.948907" y="182.051185" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m5f51a64c3f" x="686.974617" y="178.755029" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+</g>
+</g>
+<g id="line2d_23">
+<path d="M 83.128205 238.980065 
+L 123.384632 225.289309 
+L 163.64106 211.598554 
+L 203.897487 197.907799 
+L 284.410342 173.607381 
+L 364.923197 157.824172 
+L 525.948907 143.268106 
+L 686.974617 131.453071 
+" clip-path="url(#p21c0f2914a)" style="fill: none; stroke: #e07a3a; stroke-width: 2.4; stroke-linecap: square"/>
+<defs>
+<path id="m993b78230f" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #e07a3a"/>
+</defs>
+<g clip-path="url(#p21c0f2914a)">
+<use xlink:href="#m993b78230f" x="83.128205" y="238.980065" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m993b78230f" x="123.384632" y="225.289309" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m993b78230f" x="163.64106" y="211.598554" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m993b78230f" x="203.897487" y="197.907799" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m993b78230f" x="284.410342" y="173.607381" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m993b78230f" x="364.923197" y="157.824172" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m993b78230f" x="525.948907" y="143.268106" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m993b78230f" x="686.974617" y="131.453071" style="fill: #e07a3a; stroke: #e07a3a"/>
+</g>
+</g>
+<g id="line2d_24">
+<path d="M 83.128205 217.843249 
+L 123.384632 204.448029 
+L 163.64106 191.052809 
+L 203.897487 177.657589 
+L 284.410342 150.86715 
+L 364.923197 124.07671 
+L 525.948907 70.495831 
+L 686.974617 16.914952 
+" clip-path="url(#p21c0f2914a)" style="fill: none; stroke-dasharray: 2,3.3; stroke-dashoffset: 0; stroke: #b23a48; stroke-width: 2"/>
+</g>
+<g id="patch_3">
+<path d="M 42.871777 252.67082 
+L 42.871777 5.76 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_4">
+<path d="M 42.871777 252.67082 
+L 703.077187 252.67082 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+</g>
+<g id="legend_1">
+<g id="line2d_25">
+<path d="M 94.718719 316.766484 
+L 103.118719 316.766484 
+L 111.518719 316.766484 
+" style="fill: none; stroke: #8a94a6; stroke-width: 1.9; stroke-linecap: square"/>
+<g>
+<use xlink:href="#mfae0d6c2d1" x="103.118719" y="316.766484" style="fill: #8a94a6; stroke: #8a94a6"/>
+</g>
+</g>
+<g id="text_20">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="118.238719" y="319.706484" transform="rotate(-0 118.238719 319.706484)">No forecast (running monthly peak)</text>
+</g>
+<g id="line2d_26">
+<path d="M 94.718719 331.130156 
+L 103.118719 331.130156 
+L 111.518719 331.130156 
+" style="fill: none; stroke-dasharray: 7.03,3.04; stroke-dashoffset: 0; stroke: #4d7f12; stroke-width: 1.9"/>
+<g>
+<use xlink:href="#mceb4e7512d" x="103.118719" y="331.130156" style="fill: #4d7f12; stroke: #4d7f12"/>
+</g>
+</g>
+<g id="text_21">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="118.238719" y="334.070156" transform="rotate(-0 118.238719 334.070156)">Weekday profile forecast</text>
+</g>
+<g id="line2d_27">
+<path d="M 94.718719 345.493828 
+L 103.118719 345.493828 
+L 111.518719 345.493828 
+" style="fill: none; stroke-dasharray: 12.16,3.04,1.9,3.04; stroke-dashoffset: 0; stroke: #8e6ccf; stroke-width: 1.9"/>
+<g>
+<use xlink:href="#m2ddd154677" x="103.118719" y="345.493828" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+</g>
+</g>
+<g id="text_22">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="118.238719" y="348.433828" transform="rotate(-0 118.238719 348.433828)">Four-week maximum forecast</text>
+</g>
+<g id="line2d_28">
+<path d="M 276.104906 316.766484 
+L 284.504906 316.766484 
+L 292.904906 316.766484 
+" style="fill: none; stroke: #0b6fa4; stroke-width: 1.9; stroke-linecap: square"/>
+<g>
+<use xlink:href="#m0c43a94cb4" x="284.504906" y="316.766484" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+</g>
+</g>
+<g id="text_23">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="299.624906" y="319.706484" transform="rotate(-0 299.624906 319.706484)">Gradient-boosting forecast</text>
+</g>
+<g id="line2d_29">
+<path d="M 276.104906 331.130156 
+L 284.504906 331.130156 
+L 292.904906 331.130156 
+" style="fill: none; stroke-dasharray: 7.03,3.04; stroke-dashoffset: 0; stroke: #0a9ad8; stroke-width: 1.9"/>
+<g>
+<use xlink:href="#m5f51a64c3f" x="284.504906" y="331.130156" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+</g>
+</g>
+<g id="text_24">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="299.624906" y="334.070156" transform="rotate(-0 299.624906 334.070156)">90th-percentile forecast</text>
+</g>
+<g id="line2d_30">
+<path d="M 423.569531 316.766484 
+L 431.969531 316.766484 
+L 440.369531 316.766484 
+" style="fill: none; stroke: #e07a3a; stroke-width: 2.4; stroke-linecap: square"/>
+<g>
+<use xlink:href="#m993b78230f" x="431.969531" y="316.766484" style="fill: #e07a3a; stroke: #e07a3a"/>
+</g>
+</g>
+<g id="text_25">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="447.089531" y="319.706484" transform="rotate(-0 447.089531 319.706484)">Perfect foresight</text>
+</g>
+<g id="line2d_31">
+<path d="M 423.569531 331.130156 
+L 431.969531 331.130156 
+L 440.369531 331.130156 
+" style="fill: none; stroke-dasharray: 2,3.3; stroke-dashoffset: 0; stroke: #b23a48; stroke-width: 2"/>
+</g>
+<g id="text_26">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="447.089531" y="334.070156" transform="rotate(-0 447.089531 334.070156)">Battery's annual cost (capital and upkeep)</text>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="p21c0f2914a">
+<rect x="42.871777" y="5.76" width="660.20541" height="246.91082"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 2.</strong> Annual demand-charge saving against battery size for each dispatch rule, with the battery's annual cost.</figcaption></figure><p>For larger batteries no rule came close to perfect foresight, and none was reliably better than the others. With perfect foresight the saving kept rising, to $36.7k a year at 400 kWh, as the battery spent its energy on exactly the right intervals. The rules without perfect foresight captured 61% to 73% of that at 200 kWh and 48% to 75% at 400 kWh (Figure 3). The month-level intervals overlap: at 200 kWh the rule with no forecast captured 65% (53% to 75%) and gradient boosting 61% (46% to 76%). The simplest forecast that errs high, the four-week maximum, captured the most at 300 and 400 kWh, 75% at 400 kWh (63% to 86%); re-planning hourly with the 90th-percentile forecast came close at 400 kWh. The failure was the same for every forecast: when the forecast peak was too low, the controller set an ambitious threshold, spent the battery on the morning's ordinary load and had nothing left for the spike that came later.</p><p>A margin added to the gradient-boosting threshold, which makes the battery more cautious, had mixed effects: 25 kW raised the 150 kWh saving from $18.1k to $20.2k a year but lowered it at 400 kWh, and 50 kW did the reverse. No single margin helped at every size.</p><figure class="j-fig" id="figure-3"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-3-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 707.281375 315.948" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-3-t">Two line charts with battery energy from 25 to 400 kWh. Left, power equal to energy: all rules but the four-week maximum capture nearly all of the possible saving up to 100 kWh, then fall to between about 50% and 75% by 400 kWh, all within or near the grey band of the rule with no forecast; the four-week maximum starts lower, near 90%, and ends highest, near 75%. Right, power half the energy: the rule with no forecast and the 90th-percentile forecast capture all of the saving up to 200 kWh and fall to about 66% and 79% at 400 kWh.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 315.948 
+L 707.281375 315.948 
+L 707.281375 0 
+L 0 0 
+L 0 315.948 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 45.631309 219.11882 
+L 363.104016 219.11882 
+L 363.104016 21.64125 
+L 45.631309 21.64125 
+L 45.631309 219.11882 
+z
+" style="fill: none"/>
+</g>
+<g id="FillBetweenPolyCollection_1">
+<defs>
+<path id="m525ea45b4d" d="M 64.989401 -279.678782 
+L 64.989401 -279.678782 
+L 84.347492 -279.678782 
+L 103.705584 -279.678782 
+L 123.063676 -276.888489 
+L 161.77986 -231.25422 
+L 200.496044 -193.152448 
+L 277.928412 -199.126501 
+L 355.36078 -176.808387 
+L 355.36078 -220.867484 
+L 355.36078 -220.867484 
+L 277.928412 -242.855015 
+L 200.496044 -234.449173 
+L 161.77986 -263.286171 
+L 123.063676 -279.678782 
+L 103.705584 -279.678782 
+L 84.347492 -279.678782 
+L 64.989401 -279.678782 
+z
+"/>
+</defs>
+<g clip-path="url(#p857ca9661b)">
+<use xlink:href="#m525ea45b4d" x="0" y="315.948" style="fill: #8a94a6; fill-opacity: 0.18"/>
+</g>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<defs>
+<path id="mc49fd3ac58" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#mc49fd3ac58" x="45.631309" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="45.631309" y="236.290695" transform="rotate(-0 45.631309 236.290695)">0</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_2">
+<g>
+<use xlink:href="#mc49fd3ac58" x="84.347492" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="84.347492" y="236.290695" transform="rotate(-0 84.347492 236.290695)">50</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_3">
+<g>
+<use xlink:href="#mc49fd3ac58" x="123.063676" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="123.063676" y="236.290695" transform="rotate(-0 123.063676 236.290695)">100</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_4">
+<g>
+<use xlink:href="#mc49fd3ac58" x="161.77986" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="161.77986" y="236.290695" transform="rotate(-0 161.77986 236.290695)">150</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_5">
+<g>
+<use xlink:href="#mc49fd3ac58" x="200.496044" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="200.496044" y="236.290695" transform="rotate(-0 200.496044 236.290695)">200</text>
+</g>
+</g>
+<g id="xtick_6">
+<g id="line2d_6">
+<g>
+<use xlink:href="#mc49fd3ac58" x="239.212228" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="239.212228" y="236.290695" transform="rotate(-0 239.212228 236.290695)">250</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_7">
+<g>
+<use xlink:href="#mc49fd3ac58" x="277.928412" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="277.928412" y="236.290695" transform="rotate(-0 277.928412 236.290695)">300</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_8">
+<g>
+<use xlink:href="#mc49fd3ac58" x="316.644596" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="316.644596" y="236.290695" transform="rotate(-0 316.644596 236.290695)">350</text>
+</g>
+</g>
+<g id="xtick_9">
+<g id="line2d_9">
+<g>
+<use xlink:href="#mc49fd3ac58" x="355.36078" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="355.36078" y="236.290695" transform="rotate(-0 355.36078 236.290695)">400</text>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="204.367663" y="252.995285" transform="rotate(-0 204.367663 252.995285)">Battery energy (kWh)</text>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_10">
+<defs>
+<path id="m662a42ba5e" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m662a42ba5e" x="45.631309" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="224.204758" transform="rotate(-0 38.631309 224.204758)">0.0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_11">
+<g>
+<use xlink:href="#m662a42ba5e" x="45.631309" y="182.5489" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="187.634837" transform="rotate(-0 38.631309 187.634837)">0.2</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_12">
+<g>
+<use xlink:href="#m662a42ba5e" x="45.631309" y="145.978979" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_13">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="151.064917" transform="rotate(-0 38.631309 151.064917)">0.4</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_13">
+<g>
+<use xlink:href="#m662a42ba5e" x="45.631309" y="109.409059" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_14">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="114.494997" transform="rotate(-0 38.631309 114.494997)">0.6</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_14">
+<g>
+<use xlink:href="#m662a42ba5e" x="45.631309" y="72.839139" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_15">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="77.925076" transform="rotate(-0 38.631309 77.925076)">0.8</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_15">
+<g>
+<use xlink:href="#m662a42ba5e" x="45.631309" y="36.269218" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_16">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="41.355156" transform="rotate(-0 38.631309 41.355156)">1.0</text>
+</g>
+</g>
+<g id="text_17">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="15.931875" y="120.380035" transform="rotate(-90 15.931875 120.380035)">Share of the perfect-foresight saving</text>
+</g>
+</g>
+<g id="line2d_16">
+<path d="M 64.989401 36.269218 
+L 84.347492 36.269218 
+L 103.705584 36.269218 
+L 123.063676 37.199316 
+L 161.77986 67.819203 
+L 200.496044 100.865567 
+L 277.928412 93.972239 
+L 355.36078 118.369374 
+" clip-path="url(#p857ca9661b)" style="fill: none; stroke: #8a94a6; stroke-width: 1.9; stroke-linecap: square"/>
+<defs>
+<path id="m928753ae7a" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #8a94a6"/>
+</defs>
+<g clip-path="url(#p857ca9661b)">
+<use xlink:href="#m928753ae7a" x="64.989401" y="36.269218" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#m928753ae7a" x="84.347492" y="36.269218" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#m928753ae7a" x="103.705584" y="36.269218" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#m928753ae7a" x="123.063676" y="37.199316" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#m928753ae7a" x="161.77986" y="67.819203" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#m928753ae7a" x="200.496044" y="100.865567" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#m928753ae7a" x="277.928412" y="93.972239" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#m928753ae7a" x="355.36078" y="118.369374" style="fill: #8a94a6; stroke: #8a94a6"/>
+</g>
+</g>
+<g id="line2d_17">
+<path d="M 64.989401 36.269218 
+L 84.347492 36.269218 
+L 103.705584 36.269218 
+L 123.063676 37.199316 
+L 161.77986 74.460919 
+L 200.496044 97.73092 
+L 277.928412 119.546154 
+L 355.36078 115.701178 
+" clip-path="url(#p857ca9661b)" style="fill: none; stroke-dasharray: 7.03,3.04; stroke-dashoffset: 0; stroke: #4d7f12; stroke-width: 1.9"/>
+<defs>
+<path id="m671f6f1856" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #4d7f12"/>
+</defs>
+<g clip-path="url(#p857ca9661b)">
+<use xlink:href="#m671f6f1856" x="64.989401" y="36.269218" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#m671f6f1856" x="84.347492" y="36.269218" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#m671f6f1856" x="103.705584" y="36.269218" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#m671f6f1856" x="123.063676" y="37.199316" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#m671f6f1856" x="161.77986" y="74.460919" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#m671f6f1856" x="200.496044" y="97.73092" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#m671f6f1856" x="277.928412" y="119.546154" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#m671f6f1856" x="355.36078" y="115.701178" style="fill: #4d7f12; stroke: #4d7f12"/>
+</g>
+</g>
+<g id="line2d_18">
+<path d="M 64.989401 50.07802 
+L 84.347492 59.864131 
+L 103.705584 58.201418 
+L 123.063676 59.11079 
+L 161.77986 68.793139 
+L 200.496044 86.453856 
+L 277.928412 84.246527 
+L 355.36078 82.255609 
+" clip-path="url(#p857ca9661b)" style="fill: none; stroke-dasharray: 12.16,3.04,1.9,3.04; stroke-dashoffset: 0; stroke: #8e6ccf; stroke-width: 1.9"/>
+<defs>
+<path id="m2316060774" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #8e6ccf"/>
+</defs>
+<g clip-path="url(#p857ca9661b)">
+<use xlink:href="#m2316060774" x="64.989401" y="50.07802" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m2316060774" x="84.347492" y="59.864131" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m2316060774" x="103.705584" y="58.201418" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m2316060774" x="123.063676" y="59.11079" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m2316060774" x="161.77986" y="68.793139" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m2316060774" x="200.496044" y="86.453856" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m2316060774" x="277.928412" y="84.246527" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m2316060774" x="355.36078" y="82.255609" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+</g>
+</g>
+<g id="line2d_19">
+<path d="M 64.989401 36.269218 
+L 84.347492 36.269218 
+L 103.705584 37.917303 
+L 123.063676 43.437947 
+L 161.77986 80.883824 
+L 200.496044 107.076063 
+L 277.928412 109.883287 
+L 355.36078 126.327951 
+" clip-path="url(#p857ca9661b)" style="fill: none; stroke: #0b6fa4; stroke-width: 1.9; stroke-linecap: square"/>
+<defs>
+<path id="m4082924dbf" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #0b6fa4"/>
+</defs>
+<g clip-path="url(#p857ca9661b)">
+<use xlink:href="#m4082924dbf" x="64.989401" y="36.269218" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m4082924dbf" x="84.347492" y="36.269218" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m4082924dbf" x="103.705584" y="37.917303" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m4082924dbf" x="123.063676" y="43.437947" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m4082924dbf" x="161.77986" y="80.883824" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m4082924dbf" x="200.496044" y="107.076063" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m4082924dbf" x="277.928412" y="109.883287" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m4082924dbf" x="355.36078" y="126.327951" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+</g>
+</g>
+<g id="line2d_20">
+<path d="M 64.989401 36.269218 
+L 84.347492 36.269218 
+L 103.705584 36.269218 
+L 123.063676 43.964253 
+L 161.77986 79.22756 
+L 200.496044 88.067102 
+L 277.928412 101.089096 
+L 355.36078 107.621344 
+" clip-path="url(#p857ca9661b)" style="fill: none; stroke-dasharray: 7.03,3.04; stroke-dashoffset: 0; stroke: #0a9ad8; stroke-width: 1.9"/>
+<defs>
+<path id="m3a864bff5b" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #0a9ad8"/>
+</defs>
+<g clip-path="url(#p857ca9661b)">
+<use xlink:href="#m3a864bff5b" x="64.989401" y="36.269218" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m3a864bff5b" x="84.347492" y="36.269218" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m3a864bff5b" x="103.705584" y="36.269218" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m3a864bff5b" x="123.063676" y="43.964253" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m3a864bff5b" x="161.77986" y="79.22756" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m3a864bff5b" x="200.496044" y="88.067102" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m3a864bff5b" x="277.928412" y="101.089096" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m3a864bff5b" x="355.36078" y="107.621344" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+</g>
+</g>
+<g id="line2d_21">
+<path d="M 45.631309 36.269218 
+L 363.104016 36.269218 
+" clip-path="url(#p857ca9661b)" style="fill: none; stroke-dasharray: 0.9,1.485; stroke-dashoffset: 0; stroke: #4a5568; stroke-width: 0.9"/>
+</g>
+<g id="patch_3">
+<path d="M 45.631309 219.11882 
+L 45.631309 21.64125 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_4">
+<path d="M 45.631309 219.11882 
+L 363.104016 219.11882 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_18">
+<text style="font-weight: 600; font-size: 10.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="204.367663" y="15.64125" transform="rotate(-0 204.367663 15.64125)">Power equal to energy (1 hour)</text>
+</g>
+</g>
+<g id="axes_2">
+<g id="patch_5">
+<path d="M 381.775889 219.11882 
+L 699.248597 219.11882 
+L 699.248597 21.64125 
+L 381.775889 21.64125 
+L 381.775889 219.11882 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_3">
+<g id="xtick_10">
+<g id="line2d_22">
+<g>
+<use xlink:href="#mc49fd3ac58" x="381.775889" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_19">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="381.775889" y="236.290695" transform="rotate(-0 381.775889 236.290695)">0</text>
+</g>
+</g>
+<g id="xtick_11">
+<g id="line2d_23">
+<g>
+<use xlink:href="#mc49fd3ac58" x="420.492073" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_20">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="420.492073" y="236.290695" transform="rotate(-0 420.492073 236.290695)">50</text>
+</g>
+</g>
+<g id="xtick_12">
+<g id="line2d_24">
+<g>
+<use xlink:href="#mc49fd3ac58" x="459.208256" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_21">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="459.208256" y="236.290695" transform="rotate(-0 459.208256 236.290695)">100</text>
+</g>
+</g>
+<g id="xtick_13">
+<g id="line2d_25">
+<g>
+<use xlink:href="#mc49fd3ac58" x="497.92444" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_22">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="497.92444" y="236.290695" transform="rotate(-0 497.92444 236.290695)">150</text>
+</g>
+</g>
+<g id="xtick_14">
+<g id="line2d_26">
+<g>
+<use xlink:href="#mc49fd3ac58" x="536.640624" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_23">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="536.640624" y="236.290695" transform="rotate(-0 536.640624 236.290695)">200</text>
+</g>
+</g>
+<g id="xtick_15">
+<g id="line2d_27">
+<g>
+<use xlink:href="#mc49fd3ac58" x="575.356808" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_24">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="575.356808" y="236.290695" transform="rotate(-0 575.356808 236.290695)">250</text>
+</g>
+</g>
+<g id="xtick_16">
+<g id="line2d_28">
+<g>
+<use xlink:href="#mc49fd3ac58" x="614.072992" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_25">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="614.072992" y="236.290695" transform="rotate(-0 614.072992 236.290695)">300</text>
+</g>
+</g>
+<g id="xtick_17">
+<g id="line2d_29">
+<g>
+<use xlink:href="#mc49fd3ac58" x="652.789176" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_26">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="652.789176" y="236.290695" transform="rotate(-0 652.789176 236.290695)">350</text>
+</g>
+</g>
+<g id="xtick_18">
+<g id="line2d_30">
+<g>
+<use xlink:href="#mc49fd3ac58" x="691.50536" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_27">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="691.50536" y="236.290695" transform="rotate(-0 691.50536 236.290695)">400</text>
+</g>
+</g>
+<g id="text_28">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="540.512243" y="252.995285" transform="rotate(-0 540.512243 252.995285)">Battery energy (kWh)</text>
+</g>
+</g>
+<g id="matplotlib.axis_4">
+<g id="ytick_7">
+<g id="line2d_31">
+<g>
+<use xlink:href="#m662a42ba5e" x="381.775889" y="219.11882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+<g id="ytick_8">
+<g id="line2d_32">
+<g>
+<use xlink:href="#m662a42ba5e" x="381.775889" y="182.5489" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+<g id="ytick_9">
+<g id="line2d_33">
+<g>
+<use xlink:href="#m662a42ba5e" x="381.775889" y="145.978979" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+<g id="ytick_10">
+<g id="line2d_34">
+<g>
+<use xlink:href="#m662a42ba5e" x="381.775889" y="109.409059" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+<g id="ytick_11">
+<g id="line2d_35">
+<g>
+<use xlink:href="#m662a42ba5e" x="381.775889" y="72.839139" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+<g id="ytick_12">
+<g id="line2d_36">
+<g>
+<use xlink:href="#m662a42ba5e" x="381.775889" y="36.269218" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+</g>
+<g id="line2d_37">
+<path d="M 401.133981 36.269218 
+L 420.492073 36.269218 
+L 439.850164 36.269218 
+L 459.208256 36.269218 
+L 497.92444 36.269218 
+L 536.640624 36.269218 
+L 614.072992 49.728993 
+L 691.50536 98.709417 
+" clip-path="url(#p9ca91024d4)" style="fill: none; stroke: #8a94a6; stroke-width: 1.9; stroke-linecap: square"/>
+<g clip-path="url(#p9ca91024d4)">
+<use xlink:href="#m928753ae7a" x="401.133981" y="36.269218" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#m928753ae7a" x="420.492073" y="36.269218" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#m928753ae7a" x="439.850164" y="36.269218" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#m928753ae7a" x="459.208256" y="36.269218" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#m928753ae7a" x="497.92444" y="36.269218" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#m928753ae7a" x="536.640624" y="36.269218" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#m928753ae7a" x="614.072992" y="49.728993" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#m928753ae7a" x="691.50536" y="98.709417" style="fill: #8a94a6; stroke: #8a94a6"/>
+</g>
+</g>
+<g id="line2d_38">
+<path d="M 401.133981 36.269218 
+L 420.492073 36.269218 
+L 439.850164 36.269218 
+L 459.208256 36.269218 
+L 497.92444 36.269218 
+L 536.640624 39.194753 
+L 614.072992 51.375675 
+L 691.50536 74.427317 
+" clip-path="url(#p9ca91024d4)" style="fill: none; stroke-dasharray: 7.03,3.04; stroke-dashoffset: 0; stroke: #0a9ad8; stroke-width: 1.9"/>
+<g clip-path="url(#p9ca91024d4)">
+<use xlink:href="#m3a864bff5b" x="401.133981" y="36.269218" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m3a864bff5b" x="420.492073" y="36.269218" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m3a864bff5b" x="439.850164" y="36.269218" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m3a864bff5b" x="459.208256" y="36.269218" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m3a864bff5b" x="497.92444" y="36.269218" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m3a864bff5b" x="536.640624" y="39.194753" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m3a864bff5b" x="614.072992" y="51.375675" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m3a864bff5b" x="691.50536" y="74.427317" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+</g>
+</g>
+<g id="line2d_39">
+<path d="M 381.775889 36.269218 
+L 699.248597 36.269218 
+" clip-path="url(#p9ca91024d4)" style="fill: none; stroke-dasharray: 0.9,1.485; stroke-dashoffset: 0; stroke: #4a5568; stroke-width: 0.9"/>
+</g>
+<g id="patch_6">
+<path d="M 381.775889 219.11882 
+L 381.775889 21.64125 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_7">
+<path d="M 381.775889 219.11882 
+L 699.248597 219.11882 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_29">
+<text style="font-weight: 600; font-size: 10.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="540.512243" y="15.64125" transform="rotate(-0 540.512243 15.64125)">Power half the energy (2 hours)</text>
+</g>
+</g>
+<g id="legend_1">
+<g id="line2d_40">
+<path d="M 124.424531 287.498156 
+L 132.824531 287.498156 
+L 141.224531 287.498156 
+" style="fill: none; stroke: #8a94a6; stroke-width: 1.9; stroke-linecap: square"/>
+<g>
+<use xlink:href="#m928753ae7a" x="132.824531" y="287.498156" style="fill: #8a94a6; stroke: #8a94a6"/>
+</g>
+</g>
+<g id="text_30">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="147.944531" y="290.438156" transform="rotate(-0 147.944531 290.438156)">No forecast (running monthly peak)</text>
+</g>
+<g id="line2d_41">
+<path d="M 124.424531 301.861828 
+L 132.824531 301.861828 
+L 141.224531 301.861828 
+" style="fill: none; stroke-dasharray: 7.03,3.04; stroke-dashoffset: 0; stroke: #4d7f12; stroke-width: 1.9"/>
+<g>
+<use xlink:href="#m671f6f1856" x="132.824531" y="301.861828" style="fill: #4d7f12; stroke: #4d7f12"/>
+</g>
+</g>
+<g id="text_31">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="147.944531" y="304.801828" transform="rotate(-0 147.944531 304.801828)">Weekday profile forecast</text>
+</g>
+<g id="line2d_42">
+<path d="M 305.810719 287.498156 
+L 314.210719 287.498156 
+L 322.610719 287.498156 
+" style="fill: none; stroke-dasharray: 12.16,3.04,1.9,3.04; stroke-dashoffset: 0; stroke: #8e6ccf; stroke-width: 1.9"/>
+<g>
+<use xlink:href="#m2316060774" x="314.210719" y="287.498156" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+</g>
+</g>
+<g id="text_32">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="329.330719" y="290.438156" transform="rotate(-0 329.330719 290.438156)">Four-week maximum forecast</text>
+</g>
+<g id="line2d_43">
+<path d="M 305.810719 301.861828 
+L 314.210719 301.861828 
+L 322.610719 301.861828 
+" style="fill: none; stroke: #0b6fa4; stroke-width: 1.9; stroke-linecap: square"/>
+<g>
+<use xlink:href="#m4082924dbf" x="314.210719" y="301.861828" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+</g>
+</g>
+<g id="text_33">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="329.330719" y="304.801828" transform="rotate(-0 329.330719 304.801828)">Gradient-boosting forecast</text>
+</g>
+<g id="line2d_44">
+<path d="M 464.285906 287.498156 
+L 472.685906 287.498156 
+L 481.085906 287.498156 
+" style="fill: none; stroke-dasharray: 7.03,3.04; stroke-dashoffset: 0; stroke: #0a9ad8; stroke-width: 1.9"/>
+<g>
+<use xlink:href="#m3a864bff5b" x="472.685906" y="287.498156" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+</g>
+</g>
+<g id="text_34">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="487.805906" y="290.438156" transform="rotate(-0 487.805906 290.438156)">90th-percentile forecast</text>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="p857ca9661b">
+<rect x="45.631309" y="21.64125" width="317.472708" height="197.47757"/>
+</clipPath>
+<clipPath id="p9ca91024d4">
+<rect x="381.775889" y="21.64125" width="317.472708" height="197.47757"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 3.</strong> Share of the perfect-foresight saving captured by each rule, for a battery whose power equals its energy and for a slower one whose power is half its energy. The grey band is the 95% interval for the rule with no forecast, from resampling the ten months.</figcaption></figure><p>A slower battery, with power half its energy, was limited by its power up to 200 kWh, and there the rule with no forecast captured all of the possible saving (Figure 3, right). The forecast can matter only once the battery holds more energy than its power can deliver in a peak, and then the short, irregular peaks of a small plant are hard to anticipate a day ahead, with or without machine learning.</p><h3>5.3 Does the battery pay?</h3><p>No battery paid for itself at these costs and this rate (Figure 2). Even with perfect foresight, the saving was below the annual cost at every size: $8.3k a year against $14.6k for 50 kWh, and $16.6k against $22.7k for 100 kWh. With perfect dispatch, a 100 kWh battery would pay if it cost no more than about C$102k installed instead of C$140k, or if the demand charge were about $19 per kW-month instead of $13.83; the best case, at 100 to 200 kWh, needs a demand charge of about $18. The fixed cost of a small installation weighs most on the smallest batteries, which are the ones that need no forecast. A plant with a higher demand charge, a cheaper battery or a battery that earns from other services as well could find otherwise, and the model lets it test its own numbers.</p><h3>5.4 The power factor</h3><p>Under the tariff's definition, the plant's power factor was 86% to 93% month by month, and below 90% in 7 of the twelve months, costing $2,500 in 2018. The answer depends on how reactive energy is counted (Table 4). The data also record 136 thousand kVArh of leading reactive energy, 30% of the lagging amount, mostly at the noon break and the ends of shifts. That pattern suggests capacitors that already over-correct when the load is light. The tariff counts only lagging kVArh, and the surcharge does not apply to a leading power factor, so on its definition leading kVArh does not count.</p><figure class="j-table" id="table-4"><figcaption><strong>Table 4.</strong> The power factor surcharge for 2018 under three ways of counting reactive energy.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Convention</th><th>Months below 90%</th><th>Lowest monthly power factor</th><th>Surcharge for the year</th></tr></thead><tbody><tr><td>Monthly totals of kWh and lagging kVArh (tariff)</td><td>7 of 12</td><td>86%</td><td>$2,498</td></tr><tr><td>Interval by interval, lagging kVArh only</td><td>8 of 12</td><td>84%</td><td>$4,728</td></tr><tr><td>Interval by interval, lagging less leading kVArh</td><td>12 of 12</td><td>76%</td><td>$17,668</td></tr></tbody></table></div><p class="j-table-note">The first is the tariff's definition. The others show how much the answer depends on the convention.</p></figure><p>On the tariff's definition, a fixed bank of capacitors of 15 kVAr, in parallel with the plant's load, would have raised every month to at least 90% and removed the surcharge; 50 kVAr would have reached 95%. At $2,500 a year, such a bank pays back within three years if it costs less than about $7,000. A fixed bank would push the plant to a leading power factor at night and at the noon break, when the load is light, which the tariff's power factor requirement also covers, so the bank should switch automatically with the load. Before buying one, a plant should check its bills for the surcharge, confirm with the utility how its meter counts reactive energy, and have an electrician look at any capacitors it already has.</p></section><section class="j-sec" id="sec-6"><h2><span class="j-num">6.</span> Discussion</h2><h3>6.1 What it means for a small plant</h3><aside class="j-callout"><p>On this plant's load and BC Hydro's commercial rate, a battery of up to 100 kWh takes its full power off every monthly peak with no forecast at all, but at today's small-system costs it does not repay its cost. Larger batteries need to know when the daily peak will come, which no forecast tested here could tell reliably. The power factor surcharge is smaller, about $2,500 a year, and a small, automatically switched capacitor bank removes it if the meter counts reactive energy as the tariff says.</p></aside><p>Three findings matter for a plant. First, for the battery sizes a small plant would consider, the forecast did not matter: a rule that simply starts low each month and follows the month's running peak captured nearly all of the possible saving, because the battery's power, not the timing, was the limit. Second, where the forecast could matter, the day-ahead forecasts tested here, machine learning among them, did not reliably beat a rule with no forecast; gradient boosting forecast the load no better than a four-week weekday profile, and none could time the 15-minute spikes that set the charge. A plant's load is driven by its production schedule, and a forecast that knows tomorrow's schedule would likely do better than one that knows only the past load. Third, the battery did not pay at this demand charge, and the power factor surcharge was small and depended on how the meter counts reactive energy.</p><p>The same logic applies to shifting loads, which needs no battery. Staggering the start of two large machines by a quarter of an hour, or interlocking them so that they cannot run together, takes kilowatts off the peak in the same way as a battery's power. On this plant, every 50 kW taken off every monthly peak is worth about $8.3k a year, if the process can bear the delay.</p><h3>6.2 Limitations</h3><ul><li><strong>One plant, one year.</strong> The data are one Korean steel plant in 2018, priced on a Canadian rate the plant was never on; battery savings are scaled from ten months to a year, and the intervals come from resampling only ten months. A plant with longer, steadier peaks, or with a peak set by one predictable process, would benefit more from a battery and from a forecast.</li><li><strong>Simple dispatch.</strong> The rules set a threshold and follow it greedily. An optimizing controller with probabilistic forecasts might recover more of the perfect-foresight saving for large batteries [<a href="#ref-3" class="j-cite">3</a>], though the gap here came from forecasts of the daily peak, not from the dispatch. Caution in the dispatch protects against forecast error but gives up savings [<a href="#ref-4" class="j-cite">4</a>], as the mixed results with a margin showed.</li><li><strong>Illustrative costs.</strong> The battery cost, discount rate and life are illustrative, and incentives, battery ageing, other services a battery can sell, a battery inverter's ability to supply reactive power, and the minimum charge in the tariff are not modelled.</li><li><strong>Power factor convention.</strong> The surcharge was computed as the tariff defines it, from the data's lagging reactive energy; how a real meter and BC Hydro would treat this plant's leading reactive energy should be confirmed before acting.</li><li><strong>Forecast inputs.</strong> The forecasts knew only the past load and the calendar, not the production schedule, the weather or the plant's own knowledge of its next day.</li></ul><h3>6.3 A practical sequence</h3><ul><li>Get a year of interval data from the utility's meter, and price it on the plant's own tariff with Eq. (1), to see how much of the bill is the demand charge and whether a power factor surcharge applies.</li><li>If a surcharge applies, confirm how the meter counts reactive energy and check existing capacitors before sizing a switched bank.</li><li>Find out which machines set the monthly peaks, and whether their starts can be staggered or interlocked.</li><li>Before buying a battery, simulate it on the plant's own data with the simple running-peak rule, and compare its saving with its annual cost from Eq. (3); a battery that pays only with perfect foresight will not pay.</li><li>If a larger battery is bought, steer it with a forecast that errs high, and add the production schedule to the forecast before adding model complexity.</li></ul></section><section class="j-sec" id="sec-7"><h2><span class="j-num">7.</span> Conclusions</h2><p>This paper used a year of 15-minute data from a small steel plant, priced on BC Hydro's Large General Service rate, to test what a battery and a load forecast can do about the demand charge.</p><ul><li>The demand charge was 59% of the bill before the power factor surcharge.</li><li>Up to 100 kWh, a battery steered by a rule with no forecast at all captured 99% of the perfect-foresight saving; forecasts added nothing, and a threshold set from last month's peak did worse.</li><li>Gradient boosting forecast the load no better than a four-week weekday profile and under-forecast the daily peak by 79 kW on average; for batteries of 200 kWh and more, every rule captured only 48% to 75% of the perfect-foresight saving, with overlapping month-level intervals.</li><li>No battery repaid its annual cost at this rate, even with perfect foresight; a 100 kWh battery would need a demand charge of about $19 per kW-month.</li><li>The power factor was below 90% in 7 of twelve months on the tariff's definition, a $2,500-a-year surcharge that a small, automatically switched capacitor bank could remove; the amount depends on how reactive energy is counted.</li></ul><p>The data are one plant and one year, so the numbers are indicative. The model is available for download so that a plant can replace the data with its own meter export and the tariff with its own.</p><p><strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. One of the references is the author's own paper in this journal.</p><p><strong>Data.</strong> The electricity data are from the UCI Machine Learning Repository, dataset 851, licensed CC BY 4.0, and are included unchanged in the download.</p><p><strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the questions and the method and checked the results.</p></section>
+    <section class="j-sec j-refs" id="references"><h2>References</h2><ol><li id="ref-1">Oudalov, A., Cherkaoui, R., &amp; Beguin, A. (2007). Sizing and optimal operation of battery energy storage system for peak shaving application. In <em>2007 IEEE Lausanne Power Tech</em> (pp. 621–625). IEEE. <a href="https://doi.org/10.1109/PCT.2007.4538388" rel="noopener" target="_blank">10.1109/PCT.2007.4538388</a></li><li id="ref-2">Uddin, M., Romlie, M. F., Abdullah, M. F., Abd Halim, S., Abu Bakar, A. H., &amp; Chia Kwang, T. (2018). A review on peak load shaving strategies. <em>Renewable and Sustainable Energy Reviews, 82</em>, 3323–3332. <a href="https://doi.org/10.1016/j.rser.2017.10.056" rel="noopener" target="_blank">10.1016/j.rser.2017.10.056</a></li><li id="ref-3">Hong, T., &amp; Fan, S. (2016). Probabilistic electric load forecasting: A tutorial review. <em>International Journal of Forecasting, 32</em>(3), 914–938. <a href="https://doi.org/10.1016/j.ijforecast.2015.11.011" rel="noopener" target="_blank">10.1016/j.ijforecast.2015.11.011</a></li><li id="ref-4">Neubauer, J., &amp; Simpson, M. (2015). <em>Deployment of behind-the-meter energy storage for demand charge reduction</em> (NREL/TP-5400-63162). National Renewable Energy Laboratory. <a href="https://doi.org/10.2172/1168774" rel="noopener" target="_blank">10.2172/1168774</a></li><li id="ref-5">Lee, Q. F. (2026). The smart manufacturing AI stack for SMEs: A reference architecture and value map. <em>Chmltech Online Journal, 106</em>(41). <a href="https://www.chmltech.com/post/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map" rel="noopener" target="_blank">www.chmltech.com/post/the-smart-manufacturing-ai-stack-for-smes-a-reference-arc…</a></li><li id="ref-6">V E, S., Shin, C., &amp; Cho, Y. (2021). <em>Steel industry energy consumption</em> [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C52G8C" rel="noopener" target="_blank">10.24432/C52G8C</a></li><li id="ref-7">V E, S., Shin, C., &amp; Cho, Y. (2021). Efficient energy consumption prediction model for a data analytic-enabled industry building in a smart city. <em>Building Research &amp; Information, 49</em>(1), 127–143. <a href="https://doi.org/10.1080/09613218.2020.1809983" rel="noopener" target="_blank">10.1080/09613218.2020.1809983</a></li><li id="ref-8">BC Hydro. (2026). <em>Electric tariff: Rate Schedules 1600, 1601, 1610, 1611 – Large General Service (150 kW and over)</em> (Revision 16, effective April 1, 2026; BCUC Order G-76-25). <a href="https://www.bchydro.com/content/dam/BCHydro/customer-portal/documents/corporate/tariff-filings/electric-tariff/bchydro-electric-tariff.pdf" rel="noopener" target="_blank">www.bchydro.com/content/dam/BCHydro/customer-portal/documents/corporate/tariff-…</a></li><li id="ref-9">BC Hydro. (2026). <em>Power factor and your bill</em>. Retrieved December 21, 2026. <a href="https://app.bchydro.com/accounts-billing/rates-energy-use/electricity-rates/power-factor.html" rel="noopener" target="_blank">app.bchydro.com/accounts-billing/rates-energy-use/electricity-rates/power-facto…</a></li><li id="ref-10">Hyndman, R. J., &amp; Athanasopoulos, G. (2021). <em>Forecasting: Principles and practice</em> (3rd ed.). OTexts. <a href="https://otexts.com/fpp3/" rel="noopener" target="_blank">otexts.com/fpp3/</a></li><li id="ref-11">Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. <em>Annals of Statistics, 29</em>(5), 1189–1232. <a href="https://doi.org/10.1214/aos/1013203451" rel="noopener" target="_blank">10.1214/aos/1013203451</a></li><li id="ref-12">Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., &amp; Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. <em>Journal of Machine Learning Research, 12</em>, 2825–2830. <a href="https://jmlr.org/papers/v12/pedregosa11a.html" rel="noopener" target="_blank">jmlr.org/papers/v12/pedregosa11a.html</a></li><li id="ref-13">Koenker, R., &amp; Bassett, G. (1978). Regression quantiles. <em>Econometrica, 46</em>(1), 33–50. <a href="https://doi.org/10.2307/1913643" rel="noopener" target="_blank">10.2307/1913643</a></li><li id="ref-14">Camacho, E. F., &amp; Bordons, C. (2007). <em>Model predictive control</em> (2nd ed.). Springer. <a href="https://doi.org/10.1007/978-0-85729-398-5" rel="noopener" target="_blank">10.1007/978-0-85729-398-5</a></li><li id="ref-15">National Renewable Energy Laboratory. (2024). <em>Commercial battery storage</em>. Annual Technology Baseline 2024. <a href="https://atb.nrel.gov/electricity/2024/commercial_battery_storage" rel="noopener" target="_blank">atb.nrel.gov/electricity/2024/commercial_battery_storage</a></li><li id="ref-16">McLaren, J., Gagnon, P., Anderson, K., Elgqvist, E., Fu, R., &amp; Remo, T. (2016). <em>Battery energy storage market: Commercial scale, lithium-ion projects in the U.S.</em> [Presentation slides] (NREL/PR-6A20-67235). National Renewable Energy Laboratory. <a href="https://www.osti.gov/biblio/1337480" rel="noopener" target="_blank">www.osti.gov/biblio/1337480</a></li></ol></section>
+    <section class="j-cite-box"><h2>How to cite this article</h2><p>Lee, Q. F. (2026). Cutting the Demand Charge at a Small Plant: Load Forecasts, Battery Peak Shaving and Power Factor Correction Compared. <em>Chmltech Online Journal</em>, <em>106</em>(47). https://www.chmltech.com/post/cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared</p>
+      </section>
+  </article>
+  <aside class="aside-sticky j-aside">
+    <nav class="card j-toc" aria-label="Contents"><p class="eyebrow">Contents</p><ol><li><a href="#abstract">Abstract</a></li><li><a href="#sec-1">1. Introduction</a></li><li><a href="#sec-2">2. The Plant and Its Bill</a></li><li><a href="#sec-3">3. Methods</a></li><li><a href="#sec-4">4. Evaluation Design</a></li><li><a href="#sec-5">5. Results</a></li><li><a href="#sec-6">6. Discussion</a></li><li><a href="#sec-7">7. Conclusions</a></li><li><a href="#references">References</a></li></ol></nav>
+    <div class="card" style="padding:22px"><p class="eyebrow">Article</p><p style="font-size:14.5px;margin:6px 0 14px">Chmltech Online Journal<br>Volume 106, Issue 47</p>
+      <button type="button" class="btn btn-ghost" data-jdl>Download PDF</button><a class="btn btn-ghost" href="#code" style="margin-top:10px;justify-content:center;text-align:center">Python code</a></div>
+    <!--ail-side--><div class="card ail-side"><p class="eyebrow">AI Leadership series</p><h3>Leading AI in a small business</h3><p>Eleven short guides for owners: strategy, budget, rules, people and results.</p><a class="btn" href="../post/ai-is-a-leadership-decision-not-an-it-project">Start with Part 1</a><a class="ail-side-link" href="../ai-leadership-scorecard">Or take the free 24-question scorecard →</a></div><!--/ail-side-->
+    <div class="card card-dark" style="padding:24px"><p class="eyebrow">Work with Chmltech</p><h3 style="font-size:20px">Discuss this research</h3><p>Talk to us about applying it in your organization.</p><a class="btn" href="../contact" style="align-self:flex-start">Contact us</a></div>
+  </aside>
+</div></section>
+<section class="section sand j-related"><div class="container">
+  <div class="section-head"><div class="stack"><p class="eyebrow">AI for smart manufacturing series</p><h2 class="h-lg">More from this series</h2></div><a class="btn btn-ghost" href="../insights#cat=chmltech-online-journal">All journal articles</a></div>
+  <div class="grid grid-3"><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="the smart manufacturing ai stack for smes: a reference architecture and value map which ai uses pay back for a small manufacturer, and what each needs first: a five-layer architecture, a 14-use-case value map and a free scoring tool. smart manufacturing artificial intelligence small and medium-sized enterprises reference architecture ai readiness use-case prioritization multi-criteria decision analysis sensitivity analysis"><div class="thumb"><img src="../assets/media/covers/thumbs/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map">The Smart Manufacturing AI Stack for SMEs: A Reference Architecture and Value Map</a></h3><p class="muted">Which AI uses pay back for a small manufacturer, and what each needs first: a five-layer architecture, a 14-use-case value map and a free scoring tool.</p><p class="meta">Vol. 106, Issue 41 · Dec 21, 2026 · 21 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="predictive maintenance when failures are rare: condition alarms, remaining-life models and fixed intervals compared on cost how many recorded failures does predictive maintenance need before it beats a fixed overhaul interval? five policies compared on cost on nasa run-to-failure data. predictive maintenance condition-based maintenance remaining useful life health indicator preventive maintenance c-mapss small and medium-sized enterprises maintenance cost"><div class="thumb"><img src="../assets/media/covers/thumbs/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost">Predictive Maintenance When Failures Are Rare: Condition Alarms, Remaining-Life Models and Fixed Intervals Compared on Cost</a></h3><p class="muted">How many recorded failures does predictive maintenance need before it beats a fixed overhaul interval? Five policies compared on cost on NASA run-to-failure data.</p><p class="meta">Vol. 106, Issue 42 · Dec 21, 2026 · 20 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="visual inspection with few defects: golden images, anomaly detection and supervised classifiers compared on cost how many good parts and how many defect pictures does automated visual inspection need before it pays? three methods compared on cost on the visa images. visual inspection anomaly detection machine vision quality control patchcore visa small and medium-sized enterprises cost of quality"><div class="thumb"><img src="../assets/media/covers/thumbs/visual-inspection-with-few-defects-golden-images-anomaly-detection-and-supervised-classifiers-compared-on-cost.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/visual-inspection-with-few-defects-golden-images-anomaly-detection-and-supervised-classifiers-compared-on-cost">Visual Inspection with Few Defects: Golden Images, Anomaly Detection and Supervised Classifiers Compared on Cost</a></h3><p class="muted">How many good parts and how many defect pictures does automated visual inspection need before it pays? Three methods compared on cost on the VisA images.</p><p class="meta">Vol. 106, Issue 43 · Dec 21, 2026 · 19 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="soft sensors when lab samples are few: how many lab results a model needs, and when to recalibrate it how many lab results a soft sensor needs to beat the last lab result, and how to keep it right as instruments drift, tested on the tennessee eastman plant. soft sensor inferential sensor partial least squares tennessee eastman process process analytics model recalibration small and medium-sized enterprises process manufacturing"><div class="thumb"><img src="../assets/media/covers/thumbs/soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it">Soft Sensors When Lab Samples Are Few: How Many Lab Results a Model Needs, and When to Recalibrate It</a></h3><p class="muted">How many lab results a soft sensor needs to beat the last lab result, and how to keep it right as instruments drift, tested on the Tennessee Eastman plant.</p><p class="meta">Vol. 106, Issue 44 · Dec 21, 2026 · 16 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="bayesian optimization or designed experiments? tuning a batch recipe with few trials and a runaway limit how many trial batches each way of tuning a recipe needs, and how many it trips, on a simulated exothermic batch reactor with a cooling limit. bayesian optimization design of experiments response surface recipe optimization batch reactor thermal runaway gaussian process small and medium-sized enterprises"><div class="thumb"><img src="../assets/media/covers/thumbs/bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit">Bayesian Optimization or Designed Experiments? Tuning a Batch Recipe with Few Trials and a Runaway Limit</a></h3><p class="muted">How many trial batches each way of tuning a recipe needs, and how many it trips, on a simulated exothermic batch reactor with a cooling limit.</p><p class="meta">Vol. 106, Issue 46 · Dec 21, 2026 · 19 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="keeping plant ai alive: what upkeep three models need over three years, and what it costs every combination of four kinds of upkeep for three plant models, over 1,000 sets of assumptions: alarms and change control usually earn their keep. mlops model monitoring concept drift model maintenance predictive maintenance soft sensor visual inspection small and medium-sized enterprises"><div class="thumb"><img src="../assets/media/covers/thumbs/keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs">Keeping Plant AI Alive: What Upkeep Three Models Need Over Three Years, and What It Costs</a></h3><p class="muted">Every combination of four kinds of upkeep for three plant models, over 1,000 sets of assumptions: alarms and change control usually earn their keep.</p><p class="meta">Vol. 106, Issue 48 · Dec 21, 2026 · 16 min read</p></div></article></div>
+</div></section>
+<dialog class="j-dialog" id="jdl" aria-labelledby="jdl-title" data-pdf="../assets/journal/pdf/chmltech-journal-vol106-issue47.pdf" data-fname="Chmltech-Journal-Vol106-Issue47.pdf" data-title="Cutting the Demand Charge at a Small Plant: Load Forecasts, Battery Peak Shaving and Power Factor Correction Compared" data-ref="Vol. 106, Issue 47">
+  <form method="dialog" class="form j-dl-form" novalidate>
+    <button type="button" class="j-dl-close" aria-label="Close">×</button>
+    <p class="eyebrow">Chmltech Online Journal · Vol. 106, Issue 47</p>
+    <h2 class="h-md" id="jdl-title">Download the PDF</h2>
+    <p class="muted j-dl-paper">Cutting the Demand Charge at a Small Plant: Load Forecasts, Battery Peak Shaving and Power Factor Correction Compared</p>
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="field"><label for="jdl-name">Full name</label><input id="jdl-name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="jdl-email">Work email</label><input id="jdl-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="jdl-company">Company <span class="hint">(optional)</span></label><input id="jdl-company" name="company" autocomplete="organization"></div>
+    <label class="j-dl-consent"><input type="checkbox" name="updates" value="Yes"> Send me occasional updates on new Chmltech research and services. I can unsubscribe at any time.</label>
+    <p class="j-dl-note">We use your details to record this request and may follow up about it. See our <a href="../privacy" target="_blank" rel="noopener">privacy notice</a>.</p>
+    <button type="submit" class="btn">Download PDF</button>
+    <p class="form-status" role="status" tabindex="-1"></p>
+  </form>
+</dialog>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Cutting the Demand Charge at a Small Plant: Load Forecasts, Battery Peak Shaving and Power Factor Correction Compared", "name": "Cutting the Demand Charge at a Small Plant: Load Forecasts, Battery Peak Shaving and Power Factor Correction Compared", "abstract": "A small plant on a commercial electricity rate pays a monthly demand charge on its highest 15-minute demand, and a battery steered by a load forecast is often proposed to cut it. This paper tests that proposal on a public year of 15-minute electricity data from a small steel plant, priced on BC Hydro's Large General Service rate ($13.83 per kW-month). Five day-ahead forecasts, from the same day last week to gradient-boosted trees, steered a battery of 25 to 400 kWh through threshold rules, compared with a rule that uses no forecast and with perfect foresight. Up to 100 kWh, the rule with no forecast captured 99% of the perfect-foresight saving, because the battery's power, not the timing, was the limit. Gradient boosting forecast the load no better than a four-week weekday profile and under-forecast the daily peak; for batteries of 200 kWh and more, every rule captured only 48% to 75% of the perfect-foresight saving, with overlapping intervals from resampling the months. No battery repaid its annual cost at this rate, even with perfect foresight; a 100 kWh battery would need a demand charge of about $19 per kW-month. On the tariff's definition the power factor was below 90% in 7 of twelve months, a $2,500-a-year surcharge that depends on how reactive energy is counted. The data are one plant and one year, so the numbers are indicative.", "keywords": "peak shaving, demand charge, battery energy storage, load forecasting, gradient boosting, power factor correction, energy management, small and medium-sized enterprises", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Person", "@id": "https://www.chmltech.com/about#quak-foo-lee", "name": "Quak Foo Lee", "url": "https://www.chmltech.com/about"}, "publisher": {"@type": "Organization", "@id": "https://www.chmltech.com/#organization", "name": "Chmltech Ltd.", "logo": {"@type": "ImageObject", "url": "https://www.chmltech.com/assets/img/chmltech-logo.png"}}, "isPartOf": {"@type": "PublicationIssue", "issueNumber": "47", "isPartOf": {"@type": "PublicationVolume", "volumeNumber": "106", "isPartOf": {"@type": "Periodical", "name": "Chmltech Online Journal"}}}, "mainEntityOfPage": "https://www.chmltech.com/post/cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared", "citation": ["Oudalov, A., Cherkaoui, R., &amp; Beguin, A. (2007). Sizing and optimal operation of battery energy storage system for peak shaving application. In 2007 IEEE Lausanne Power Tech (pp. 621–625). IEEE.", "Uddin, M., Romlie, M. F., Abdullah, M. F., Abd Halim, S., Abu Bakar, A. H., &amp; Chia Kwang, T. (2018). A review on peak load shaving strategies. Renewable and Sustainable Energy Reviews, 82, 3323–3332.", "Hong, T., &amp; Fan, S. (2016). Probabilistic electric load forecasting: A tutorial review. International Journal of Forecasting, 32(3), 914–938.", "Neubauer, J., &amp; Simpson, M. (2015). Deployment of behind-the-meter energy storage for demand charge reduction (NREL/TP-5400-63162). National Renewable Energy Laboratory.", "Lee, Q. F. (2026). The smart manufacturing AI stack for SMEs: A reference architecture and value map. Chmltech Online Journal, 106(41).", "V E, S., Shin, C., &amp; Cho, Y. (2021). Steel industry energy consumption [Dataset]. UCI Machine Learning Repository.", "V E, S., Shin, C., &amp; Cho, Y. (2021). Efficient energy consumption prediction model for a data analytic-enabled industry building in a smart city. Building Research &amp; Information, 49(1), 127–143.", "BC Hydro. (2026). Electric tariff: Rate Schedules 1600, 1601, 1610, 1611 – Large General Service (150 kW and over) (Revision 16, effective April 1, 2026; BCUC Order G-76-25).", "BC Hydro. (2026). Power factor and your bill. Retrieved December 21, 2026.", "Hyndman, R. J., &amp; Athanasopoulos, G. (2021). Forecasting: Principles and practice (3rd ed.). OTexts.", "Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. Annals of Statistics, 29(5), 1189–1232.", "Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., &amp; Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning Research, 12, 2825–2830.", "Koenker, R., &amp; Bassett, G. (1978). Regression quantiles. Econometrica, 46(1), 33–50.", "Camacho, E. F., &amp; Bordons, C. (2007). Model predictive control (2nd ed.). Springer.", "National Renewable Energy Laboratory. (2024). Commercial battery storage. Annual Technology Baseline 2024.", "McLaren, J., Gagnon, P., Anderson, K., Elgqvist, E., Fu, R., &amp; Remo, T. (2016). Battery energy storage market: Commercial scale, lithium-ion projects in the U.S. [Presentation slides] (NREL/PR-6A20-67235). National Renewable Energy Laboratory."], "image": "https://www.chmltech.com/assets/media/covers/cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared.jpg"}</script>
+<!--exam-hub:post--><section class="section xc-sec"><div class="container stack"><p class="eyebrow">Test what you have read</p><h2 class="h-md">Free AI &amp; Agents practice exams</h2><p class="muted">Interactive exams with an explanation for every answer. No sign-up.</p><div class="xc-grid"><a class="xc" href="../exams/ai-agents/AI_Engineer_Qualification_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 11l1.6 1.6L13 9.7M8.5 16.5h7"/></svg></span><b>AI Engineer Qualification Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc" href="../exams/ai-agents/AI_API_Coding_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><b>AI API Coding Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc" href="../exams/ai-agents/AI_Business_Automation_Engineer_Qualification_Exam_100Q_V2"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 11l1.6 1.6L13 9.7M8.5 16.5h7"/></svg></span><b>AI Business Automation Engineer Qualification Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc xc-all" href="../ai-practice-exams"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.6-.9 3 15.5-3.6.9z"/></svg></span><b>All 24 AI &amp; Agents practice exams</b><span class="xc-m">The full exam library</span><span class="xc-b">Browse all</span></a></div></div></section>
+<!--/exam-hub:post-->
+</main>
+<footer class="site-footer">
+  <div class="container top">
+    <div class="col">
+      <span class="brandline"><img src="../assets/img/chmltech-mark.png" alt="" width="44" height="44"><span>Chmltech</span></span>
+      <span>AI, Digital Transformation &amp; Operational Excellence for Canadian SMEs.</span>
+    </div>
+    <div class="col">
+      <span class="title">Explore</span>
+      <a href="../industries">Industries</a>
+      <a href="../solutions">Solutions</a>
+      <a href="../training">Training</a>
+      <a href="../courses">Free courses</a>
+      <a href="../training">Free practice exams</a>
+      <a href="../insights">Insights</a>
+      <a href="../funding">Funding finder</a>
+      <a href="../business-strategy-toolkit">SME toolkits</a>
+      <a href="../ai-tools">AI tools landscape</a>
+      <a href="../open-source-llm-leaderboard">Open-source models</a>
+      <a href="../projects">Projects</a>
+      <a href="../about">About Chmltech</a>
+    </div>
+    <div class="col">
+      <span class="title">Contact</span>
+      <span>Chmltech Ltd.</span>
+      <span>Vancouver, British Columbia, Canada</span>
+      <a href="mailto:info@chmltech.com">info@chmltech.com</a>
+      <a href="../book">Book a strategy call</a>
+    </div>
+    <div class="col">
+      <span class="title">Follow</span>
+      <!-- TODO: replace with Chmltech profile URLs -->
+      <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
+      <a href="https://twitter.com/" rel="noopener">X (Twitter)</a>
+    </div>
+  </div>
+  <div class="container bottom">
+    <span>© <span data-year>2026</span> Chmltech Ltd. All rights reserved. · <a href="../privacy">Privacy</a></span>
+    <span>Advisory Services · Business Consulting · Executive Coaching</span>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=60d2bb4b" defer></script>
+<script src="../assets/js/journal.js?v=ef88a89c" defer></script>
+<script src="../assets/js/vendor/katex/katex.min.js" defer></script>
+<script src="../assets/js/vendor/katex/auto-render.min.js" defer></script>
+<script src="../assets/js/math.js?v=32bece4b" defer></script>
+</body>
+</html>

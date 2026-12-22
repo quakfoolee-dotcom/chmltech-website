@@ -1,0 +1,2387 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Predictive Maintenance When Failures Are Rare</title>
+<meta name="description" content="How many recorded failures does predictive maintenance need before it beats a fixed overhaul interval?">
+<link rel="canonical" href="https://www.chmltech.com/post/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chmltech Ltd.">
+<meta property="og:title" content="Predictive Maintenance When Failures Are Rare">
+<meta property="og:description" content="How many recorded failures does predictive maintenance need before it beats a fixed overhaul interval?">
+<meta property="og:image" content="https://www.chmltech.com/assets/media/covers/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/styles.css?v=0ea1fd53">
+<meta property="og:url" content="https://www.chmltech.com/post/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost">
+<meta property="og:locale" content="en_CA">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:author" content="https://www.chmltech.com/about">
+<script type="application/ld+json" data-seo="v1">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.chmltech.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://www.chmltech.com/insights"},{"@type":"ListItem","position":3,"name":"Predictive Maintenance When Failures Are Rare","item":"https://www.chmltech.com/post/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost"}]}]}</script>
+<link rel="stylesheet" href="../assets/css/journal.css?v=684f952a">
+<link rel="stylesheet" href="../assets/js/vendor/katex/katex.min.css">
+<meta name="citation_title" content="Predictive Maintenance When Failures Are Rare: Condition Alarms, Remaining-Life Models and Fixed Intervals Compared on Cost">
+<meta name="citation_author" content="Quak Foo Lee">
+<meta name="citation_publication_date" content="2026/12/21">
+<meta name="citation_journal_title" content="Chmltech Online Journal">
+<meta name="citation_volume" content="106">
+<meta name="citation_issue" content="42">
+<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)chmltech\.com$/.test(l.location.hostname))return;try{var q=new URLSearchParams(l.location.search).get("notrack");if(q==="on")localStorage.setItem("chm_notrack","1");if(q==="off")localStorage.removeItem("chm_notrack");if(q)alert("Chmltech analytics "+(q==="on"?"OFF":"ON")+" for this browser.");if(localStorage.getItem("chm_notrack")==="1")return;}catch(e){}c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zcd5uqw2cz");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../"><img src="../assets/img/chmltech-logo.png" alt="Chmltech" width="85" height="62"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Primary">
+      <a href="../">Home</a>
+      <a href="../industries">Industries</a>
+      <a href="../solutions">Solutions</a>
+      <a href="../training">Training</a>
+      <a href="../insights">Insights</a>
+      <a href="../courses">Courses</a>
+      <div class="nav-dd" data-nav-dd><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-ai">AI<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-dd-menu" id="nav-dd-ai"><a href="../llm-leaderboard"><strong>AI Models</strong><span>LLM leaderboard: scores and cost</span></a><a href="../open-source-llm-leaderboard"><strong>Open-Source Models</strong><span>Hugging Face models you can run yourself</span></a><a href="../ai-tools"><strong>AI Tools Landscape</strong><span>1,019 tools mapped, with cost per output</span></a><a href="../post/ai-is-a-leadership-decision-not-an-it-project" class="nav-dd-sep"><strong>AI Leadership series</strong><span>11 guides for owners: strategy, budget, rules, people</span></a></div></div>
+      <div class="nav-dd" data-nav-dd><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-tk">Toolkits<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-dd-menu" id="nav-dd-tk"><a href="../business-strategy-toolkit"><strong>Business Strategy</strong><span>PESTLE, Five Forces, competitors, SWOT, TOWS</span></a><a href="../digital-ai-adoption-toolkit"><strong>Digital &amp; AI Adoption</strong><span>AI use cases, scoring and a three-pilot plan</span></a><a href="../operations-excellence-toolkit"><strong>Operations Excellence</strong><span>OEE, waste walk, 5-Why and an improvement plan</span></a><a href="../financial-health-toolkit"><strong>Financial Health &amp; Cash</strong><span>Cash cycle, ratio check and a 13-week cash flow</span></a></div></div>
+      <a href="../digital-assessment">Digital Assessment</a>
+      <a href="../funding">Funding</a>
+      <a href="../contact">Contact</a>
+      <a class="btn" href="../book">Book Online</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark j-hero">
+  <div class="container stack-lg">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../insights">Insights</a> / <a href="../insights#cat=chmltech-online-journal">Chmltech Online Journal</a></p>
+    <p class="j-masthead"><span>Chmltech Online Journal</span><span>Volume 106, Issue 42</span><span>Research article</span></p>
+    <h1 class="h-xl j-title">Predictive Maintenance When Failures Are Rare: Condition Alarms, Remaining-Life Models and Fixed Intervals Compared on Cost</h1>
+    <div class="j-author"><strong>Quak Foo Lee</strong><span>Chief Technology Officer, Chmltech Ltd.</span><span>Division of Artificial Intelligence and Machine Learning · Vancouver, BC, Canada</span></div>
+    <p class="post-meta"><span>Published December 21, 2026</span><span>20 min read</span></p>
+  </div>
+</section>
+<section class="section j-wrap"><div class="container layout-aside">
+  <article class="prose j-paper">
+    <section class="j-abstract" id="abstract"><h2>Abstract</h2><p>Small plants usually maintain machines at fixed intervals or run them to failure, and predictive maintenance needs a failure history that most of them lack. This paper compares five maintenance policies on cost rather than prediction accuracy, using NASA's simulated C-MAPSS turbofan run-to-failure data (FD001 and FD003, 100 engines each): run to failure, a fixed interval set from recorded failure ages, a health-indicator alarm set without failures, the same alarm tuned on recorded failures, and a gradient-boosted remaining-useful-life model. With a planned job costing 1, a failure 5 and a five-cycle lead time from alarm to maintenance, the remaining-life model cost 36% less than a cost-optimized fixed interval on FD001 and 43% less on FD003, by acting close to each machine's own end of life. The alarm set without failures cost more than the fixed interval (clearly on FD001, marginally on FD003), because an alarm level read from healthy data fires as soon as a machine differs from new. A learning curve over 2 to 80 recorded failures showed the remaining-life model beating a fixed interval set from the same failures in at least 80% of runs from 5 failures, and the tuned alarm only from 12 to 20. Few machines of one kind, and the failures a fixed interval prevents, mean most small plants will collect such histories slowly. The first step is a dated failure log and the condition signals the machines already produce. The data are simulated and favourable to prediction, so the savings are best cases.</p>
+      <p class="j-keywords"><strong>Keywords:</strong> predictive maintenance; condition-based maintenance; remaining useful life; health indicator; preventive maintenance; C-MAPSS; small and medium-sized enterprises; maintenance cost</p></section>
+    <aside class="j-dl-box"><div><strong>Download this paper as a PDF</strong> <span>Free. Formatted for printing, with all figures and references.</span></div>
+      <button type="button" class="btn" data-jdl>Download PDF</button></aside>
+    <aside class="j-code-box" id="code"><div><strong>Download the Python code</strong> <span>Free, no sign-up. Run it on your own data before changing anything in the plant.</span></div><ul><li><a href="../assets/journal/code/predictive_maintenance_policies.py" download><strong>Policy comparison model</strong> <code>predictive_maintenance_policies.py</code></a><span>pdm_V2.py: the five policies, cost scoring and all experiments (Python 3 with numpy, pandas, scikit-learn). Needs the NASA C-MAPSS files, included in the package</span></li><li><a href="../assets/journal/code/chmltech-predictive-maintenance-model.zip" download><strong>Model package</strong> <code>chmltech-predictive-maintenance-model.zip</code></a><span>Model, results, README and the NASA C-MAPSS files used</span></li></ul></aside>
+    <section class="j-sec" id="sec-1"><h2><span class="j-num">1.</span> Introduction</h2><p>Most small plants maintain their machines in one of two ways. They run equipment until it breaks and then repair it, or they service it at fixed intervals set by the manufacturer's manual or by experience. Both have well-known costs. Running to failure turns every breakdown into an unplanned stop, often with secondary damage, overtime and rush shipping of parts. Fixed intervals avoid most failures but throw away the useful life left in parts that would have run much longer, and they still miss the machines that fail early. Reliability studies in airline maintenance found that most components did not show the steady wear-out with age on which fixed overhaul intervals depend [<a href="#ref-1" class="j-cite">1</a>].</p><p>Condition-based maintenance promises a third way: watch the machine and act when its condition says so. Its machinery, condition monitoring, diagnostics and prognostics, is well described in the research literature [<a href="#ref-2" class="j-cite">2</a>, <a href="#ref-3" class="j-cite">3</a>], and machine learning has become a common way of turning sensor data into a maintenance decision [<a href="#ref-4" class="j-cite">4</a>, <a href="#ref-5" class="j-cite">5</a>]. ISO 17359 sets out the general procedure for setting up a condition monitoring program [<a href="#ref-6" class="j-cite">6</a>]. What the literature rarely answers is the question a small plant must answer first: how much history does it need before a model does better than the fixed interval it already runs?</p><p>The first paper of this series scored predictive maintenance against the data a firm already has [<a href="#ref-7" class="j-cite">7</a>]. For its example metal fabricator the use case was blocked, because the shop had no condition data and no dated record of failures; for the other two firms it was not blocked but was not among the projects they should start with. This paper puts numbers on the fabricator's gap. It compares five maintenance policies on a public run-to-failure data set, scores every policy on maintenance cost rather than prediction accuracy, and asks how many recorded failures each policy needs before it pays.</p><p>The contributions are three. First, a like-for-like cost comparison of run to failure, a fixed interval, two forms of condition alarm and a remaining-useful-life model, under the same lead time and cost assumptions, with uncertainty intervals. Second, a learning curve that shows how the cost of each policy falls as recorded failures accumulate. Third, a downloadable model that a plant can rerun with its own cost of failure and lead time.</p></section><section class="j-sec" id="sec-2"><h2><span class="j-num">2.</span> Data</h2><p>NASA's C-MAPSS data sets simulate a fleet of turbofan engines, each starting with a different amount of unknown wear and running until a fault grows to failure, with 21 sensor readings recorded every operating cycle [<a href="#ref-8" class="j-cite">8</a>, <a href="#ref-9" class="j-cite">9</a>]. They are a standard benchmark for prognostics, used in more than seventy publications by 2014 [<a href="#ref-10" class="j-cite">10</a>]. This paper uses two of the four subsets: FD001, with one operating condition and one fault mode, and FD003, with one operating condition and two fault modes. Each training subset holds 100 engines run to failure. In FD001 the engines lasted from 128 to 362 cycles (median 199); in FD003 from 145 to 525 (median 220). That spread, a coefficient of variation (the spread of lives relative to their average) of 22% and 35%, is what makes a fixed interval costly: an interval short enough to catch the early failures retires most machines long before they need it.</p><p>The engines stand in for a small fleet of similar machines, such as a set of compressors, pumps or press brakes. This paper reads one cycle as about one operating week, so that a median life of about 199 cycles is a little under four years, the five-cycle lead time below is five weeks and the longest lead time tested, 30 cycles, is about seven months. Only the ratios matter to the results; the mapping is there to make the examples concrete. The stand-in has limits that Section 6 discusses: the data are simulated, every engine fails in one or two well-defined ways, and degradation is gradual and recorded by sensors that already exist. Fourteen of the 21 sensors vary in these subsets and were used; the others are constant.</p></section><section class="j-sec" id="sec-3"><h2><span class="j-num">3.</span> Maintenance Policies</h2><p>Table 1 summarizes the five policies. Each decides, at every cycle, using only data up to that cycle.</p><figure class="j-table" id="table-1"><figcaption><strong>Table 1.</strong> The five maintenance policies, the history each needs and its decision rule.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Policy</th><th>History needed</th><th>Decision rule</th></tr></thead><tbody><tr><td>Run to failure</td><td>None</td><td>No maintenance until the machine fails</td></tr><tr><td>Fixed interval</td><td>Failure ages of similar machines</td><td>Overhaul at age T, with T chosen to minimize cost over the recorded failure ages</td></tr><tr><td>Health alarm, no failures used</td><td>Healthy data from commissioning only</td><td>Alarm when the health indicator passes the 99.5th percentile of its healthy values</td></tr><tr><td>Health alarm, tuned on failures</td><td>Healthy data and recorded failures</td><td>Alarm when the health indicator passes a level chosen to minimize cost on the recorded failures</td></tr><tr><td>Remaining-life model</td><td>Full sensor histories up to recorded failures</td><td>Act when the model's estimate of remaining life falls to a level chosen to minimize cost</td></tr></tbody></table></div><p class="j-table-note">All condition policies act on a value that must stay past its threshold for three cycles in a row, to avoid acting on a single noisy reading.</p></figure><p><strong>Fixed interval.</strong> The classical age-replacement policy overhauls a machine at age T or at failure, whichever comes first [<a href="#ref-11" class="j-cite">11</a>]. With failure costing C<sub>f</sub> and a planned overhaul C<sub>p</sub>, the long-run cost per operating cycle for an interval T is</p><div class="j-eq j-tex" role="math"><span class="j-eq-body">\[g(T) = \frac{C_p\, P(L &gt; T) + C_f\, P(L \le T)}{E[\min(L, T)]}\]</span><span class="j-eq-n">(1)</span></div><p>where L is a machine's life. T is chosen to minimize Eq. (1) over the failure ages in the training data, so the policy needs nothing but dates of past failures. It is a cost-optimized interval estimated from those failures, not the best interval in hindsight.</p><p><strong>Health indicator.</strong> Each machine's sensors are smoothed over ten cycles and compared with the same machine's own first 30 cycles, treated as its healthy commissioning baseline. (C-MAPSS engines start with some unknown wear, so "healthy" here means "as commissioned".) The distance from that baseline is a Mahalanobis distance, a distance that allows for how much each sensor normally varies and how the sensors move together:</p><div class="j-eq j-tex" role="math"><span class="j-eq-body">\[h_t = \sqrt{(\mathbf{x}_t - \boldsymbol{\mu}_0)^\top \mathbf{S}^{-1} (\mathbf{x}_t - \boldsymbol{\mu}_0)}\]</span><span class="j-eq-n">(2)</span></div><p>Eq. (2) measures how far a machine has moved from its own healthy state: x<sub>t</sub> holds the smoothed, scaled sensor values at cycle t, μ<sub>0</sub> the machine's own baseline, and S the covariance of healthy deviations pooled over the training machines, estimated with Ledoit-Wolf shrinkage, a correction that keeps the estimate stable with few observations [<a href="#ref-12" class="j-cite">12</a>]. The indicator needs no failures at all. Its weak point is the alarm level. Without failures, the only defensible level is a statistical one, here the 99.5th percentile of healthy scores. Those scores must come from cycles that were not used to form the baseline, or the level comes out too low: here they are the 20 cycles after each reference machine's baseline, taken from every machine available, failed or not. With failures, the level can instead be tuned to minimize cost. Both versions are tested.</p><p><strong>Remaining-life model.</strong> A gradient-boosted tree model [<a href="#ref-13" class="j-cite">13</a>], implemented in scikit-learn [<a href="#ref-14" class="j-cite">14</a>], estimates remaining useful life from the smoothed sensor values, their recent slopes and the machine's age. A gradient-boosted model adds up many small decision trees, each correcting the errors of the ones before. Following the capped target introduced for the PHM 2008 challenge version of these data [<a href="#ref-15" class="j-cite">15</a>], remaining life is capped at 125 cycles, so that the model is not asked to tell a new machine from a nearly new one. The plant acts when the estimate falls to a threshold tuned to minimize cost. To keep the threshold honest, it is tuned on estimates made by models that did not see the machines being scored (out-of-fold estimates, made within the training set by models trained without those machines).</p><p><strong>Lead time and cost.</strong> A condition alarm leads to maintenance five cycles later, the time to order parts and schedule the stop; if the machine fails first, the failure counts. A fixed overhaul is planned in advance and has no lead time. A planned job costs 1 unit and a failure 5 units in the base case, covering downtime, damage and expediting. Each policy is scored on its long-run cost per 1,000 operating cycles over the machines it did not see during set-up,</p><div class="j-eq j-tex" role="math"><span class="j-eq-body">\[\text{cost rate} = 1000 \times \frac{\sum_i c_i}{\sum_i \tau_i}\]</span><span class="j-eq-n">(3)</span></div><p>where c<sub>i</sub> is 1 for a planned job on machine i or the failure-cost ratio (5 in the base case) for a failure, and τ<sub>i</sub> the cycles it ran before maintenance or failure. Eq. (3) is the same long-run cost rate as Eq. (1), measured on machines the policy did not see. Cost per operating cycle, not the number of failures, is the fair score: a policy that overhauls every machine at half its life prevents all failures and still wastes half the fleet's life. The cost of monitoring itself is left out of Eq. (3) and taken up in Section 6.</p></section><section class="j-sec" id="sec-4"><h2><span class="j-num">4.</span> Evaluation Design</h2><p><strong>Main comparison.</strong> The 100 engines of each subset were split into five groups. Each policy was set up on four groups and scored on the fifth, in turn, so that every engine is scored once by a policy that never saw it. Uncertainty in the savings was estimated with a paired bootstrap: the scored engines were resampled with replacement 2,000 times, with every policy kept on the same resampled engines, and the 2.5th and 97.5th percentiles of each saving give a 95% interval.</p><p><strong>How many failures are needed.</strong> For FD001, 20 engines were held out for scoring, and each policy was set up from n engines of the remaining 80, for n from 2 to 80. Each of these n engines is a full sensor history from commissioning to failure. Small n were drawn six times, and the whole procedure was repeated over four different held-out sets, giving 24 runs for each n below 80. For every run, the fixed interval, the tuned health alarm and the remaining-life model were set up from the same n failures and scored on the same held-out engines, so that their costs can be compared run by run. The label-free alarm needs no failures, so its healthy data came from all 80 machines in every run, as a plant's would come from all its machines.</p><p><strong>Sensitivity.</strong> The main comparison was repeated with the cost of a failure from 2 to 20 times a planned job, and with lead times from 0 to 30 cycles.</p><p><strong>Check on the model.</strong> As a check that the remaining-life model is a reasonable one, it was trained on all 100 FD001 training engines and scored on the official FD001 test set, where each engine's record stops some time before failure.</p></section><section class="j-sec" id="sec-5"><h2><span class="j-num">5.</span> Results</h2><h3>5.1 The five policies compared</h3><figure class="j-table" id="table-2"><figcaption><strong>Table 2.</strong> Cost of each policy with all training failures available (cost of failure = 5, lead time = 5 cycles).</figcaption><div class="j-table-scroll"><table><thead><tr><th>Policy</th><th>FD001 cost</th><th>FD001 failures prevented</th><th>FD001 unused life</th><th>FD003 cost</th><th>FD003 failures prevented</th><th>FD003 unused life</th></tr></thead><tbody><tr><td>Run to failure</td><td>24.24</td><td>0%</td><td>0</td><td>20.23</td><td>0%</td><td>0</td></tr><tr><td>Fixed interval</td><td>8.23</td><td>97%</td><td>72</td><td>7.67</td><td>97%</td><td>104</td></tr><tr><td>Health alarm, no failures used</td><td>11.93</td><td>100%</td><td>123</td><td>8.65</td><td>100%</td><td>132</td></tr><tr><td>Health alarm, tuned on failures</td><td>5.88</td><td>99%</td><td>30</td><td>5.30</td><td>99%</td><td>51</td></tr><tr><td>Remaining-life model</td><td>5.29</td><td>99%</td><td>10</td><td>4.36</td><td>99%</td><td>9</td></tr></tbody></table></div><p class="j-table-note">Cost per 1,000 operating cycles, lower is better. Unused life: average cycles left on a machine maintained before failure. Five-fold cross-validation over 100 engines per subset.</p></figure><figure class="j-fig" id="figure-1"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-1-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 737.640703 320.04" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-1-t">Two bar charts of cost per 1,000 operating cycles for five policies. In FD001: run to failure 24.2, fixed interval 8.2, health alarm with no failures used 11.9, health alarm tuned on failures 5.9, remaining-life model 5.3. In FD003: 20.2, 7.7, 8.7, 5.3 and 4.4. Above each bar, the share of failures prevented and the average unused life.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 320.04 
+L 737.640703 320.04 
+L 737.640703 0 
+L 0 0 
+L 0 320.04 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 55.197383 287.920625 
+L 386.013665 287.920625 
+L 386.013665 21.64125 
+L 55.197383 21.64125 
+L 55.197383 287.920625 
+z
+" style="fill: none"/>
+</g>
+<g id="patch_3">
+<path d="M 70.234487 287.920625 
+L 112.828858 287.920625 
+L 112.828858 48.906542 
+L 70.234487 48.906542 
+z
+" clip-path="url(#p5b155fa90f)" style="fill: #8a94a6"/>
+</g>
+<g id="patch_4">
+<path d="M 134.771413 287.920625 
+L 177.365784 287.920625 
+L 177.365784 206.786036 
+L 134.771413 206.786036 
+z
+" clip-path="url(#p5b155fa90f)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_5">
+<path d="M 199.308339 287.920625 
+L 241.90271 287.920625 
+L 241.90271 170.21924 
+L 199.308339 170.21924 
+z
+" clip-path="url(#p5b155fa90f)" style="fill: #9aa8ba"/>
+</g>
+<g id="patch_6">
+<path d="M 263.845264 287.920625 
+L 306.439636 287.920625 
+L 306.439636 229.960142 
+L 263.845264 229.960142 
+z
+" clip-path="url(#p5b155fa90f)" style="fill: #4d7f12"/>
+</g>
+<g id="patch_7">
+<path d="M 328.38219 287.920625 
+L 370.976562 287.920625 
+L 370.976562 235.776817 
+L 328.38219 235.776817 
+z
+" clip-path="url(#p5b155fa90f)" style="fill: #0b6fa4"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<defs>
+<path id="m45993ee83b" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m45993ee83b" x="91.531672" y="287.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="91.531672" y="302.670625" transform="rotate(-0 91.531672 302.670625)">Run to failure</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_2">
+<g>
+<use xlink:href="#m45993ee83b" x="156.068598" y="287.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="156.068598" y="302.670625" transform="rotate(-0 156.068598 302.670625)">Fixed interval</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_3">
+<g>
+<use xlink:href="#m45993ee83b" x="220.605524" y="287.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(195.503649 302.670625)">Health alarm,</text>
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(190.486774 312.350312)">no failures used</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_4">
+<g>
+<use xlink:href="#m45993ee83b" x="285.14245" y="287.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(260.040575 302.670625)">Health alarm,</text>
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(253.463075 312.350312)">tuned on failures</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_5">
+<g>
+<use xlink:href="#m45993ee83b" x="349.679376" y="287.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(322.491876 302.670625)">Remaining-life</text>
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(338.026876 312.350312)">model</text>
+</g>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_6">
+<defs>
+<path id="m3fc28fc955" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m3fc28fc955" x="55.197383" y="287.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.197383" y="293.006562" transform="rotate(-0 48.197383 293.006562)">0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_7">
+<g>
+<use xlink:href="#m3fc28fc955" x="55.197383" y="238.60963" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.197383" y="243.695567" transform="rotate(-0 48.197383 243.695567)">5</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_8">
+<g>
+<use xlink:href="#m3fc28fc955" x="55.197383" y="189.298634" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.197383" y="194.384572" transform="rotate(-0 48.197383 194.384572)">10</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_9">
+<g>
+<use xlink:href="#m3fc28fc955" x="55.197383" y="139.987639" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.197383" y="145.073576" transform="rotate(-0 48.197383 145.073576)">15</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_10">
+<g>
+<use xlink:href="#m3fc28fc955" x="55.197383" y="90.676644" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.197383" y="95.762581" transform="rotate(-0 48.197383 95.762581)">20</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_11">
+<g>
+<use xlink:href="#m3fc28fc955" x="55.197383" y="41.365648" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.197383" y="46.451586" transform="rotate(-0 48.197383 46.451586)">25</text>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #0b2a5a" transform="translate(15.931875 233.368516) rotate(-90)">Cost per 1,000 operating cycles</text>
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #0b2a5a" transform="translate(28.636465 224.209727) rotate(-90)">(planned job = 1, failure = 5)</text>
+</g>
+</g>
+<g id="patch_8">
+<path d="M 55.197383 287.920625 
+L 55.197383 21.64125 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_9">
+<path d="M 55.197383 287.920625 
+L 386.013665 287.920625 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_13">
+<text style="font-weight: 600; font-size: 9.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="91.531672" y="43.632258" transform="rotate(-0 91.531672 43.632258)">24.2</text>
+</g>
+<g id="text_14">
+<text style="font-weight: 600; font-size: 9.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="156.068598" y="201.511751" transform="rotate(-0 156.068598 201.511751)">8.2</text>
+</g>
+<g id="text_15">
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(130.168848 176.920833)">97% prevented</text>
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(126.357348 186.916809)">72 cycles unused</text>
+</g>
+<g id="text_16">
+<text style="font-weight: 600; font-size: 9.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="220.605524" y="164.944955" transform="rotate(-0 220.605524 164.944955)">11.9</text>
+</g>
+<g id="text_17">
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(192.898462 140.352349)">100% prevented</text>
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(189.243899 150.350013)">123 cycles unused</text>
+</g>
+<g id="text_18">
+<text style="font-weight: 600; font-size: 9.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="285.14245" y="224.685857" transform="rotate(-0 285.14245 224.685857)">5.9</text>
+</g>
+<g id="text_19">
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(258.9772 200.094939)">99% prevented</text>
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(255.169075 210.090915)">30 cycles unused</text>
+</g>
+<g id="text_20">
+<text style="font-weight: 600; font-size: 9.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="349.679376" y="230.502532" transform="rotate(-0 349.679376 230.502532)">5.3</text>
+</g>
+<g id="text_21">
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(323.514126 205.911614)">99% prevented</text>
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(320.465376 215.90759)">10 cycles unused</text>
+</g>
+<g id="text_22">
+<text style="font-weight: 600; font-size: 10.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="220.605524" y="15.64125" transform="rotate(-0 220.605524 15.64125)">FD001: one fault mode</text>
+</g>
+</g>
+<g id="axes_2">
+<g id="patch_10">
+<path d="M 401.064421 287.920625 
+L 731.880703 287.920625 
+L 731.880703 21.64125 
+L 401.064421 21.64125 
+L 401.064421 287.920625 
+z
+" style="fill: none"/>
+</g>
+<g id="patch_11">
+<path d="M 416.101524 287.920625 
+L 458.695895 287.920625 
+L 458.695895 88.442488 
+L 416.101524 88.442488 
+z
+" clip-path="url(#p1c5a3e2e99)" style="fill: #8a94a6"/>
+</g>
+<g id="patch_12">
+<path d="M 480.63845 287.920625 
+L 523.232821 287.920625 
+L 523.232821 212.234295 
+L 480.63845 212.234295 
+z
+" clip-path="url(#p1c5a3e2e99)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_13">
+<path d="M 545.175376 287.920625 
+L 587.769747 287.920625 
+L 587.769747 202.592722 
+L 545.175376 202.592722 
+z
+" clip-path="url(#p1c5a3e2e99)" style="fill: #9aa8ba"/>
+</g>
+<g id="patch_14">
+<path d="M 609.712302 287.920625 
+L 652.306673 287.920625 
+L 652.306673 235.670564 
+L 609.712302 235.670564 
+z
+" clip-path="url(#p1c5a3e2e99)" style="fill: #4d7f12"/>
+</g>
+<g id="patch_15">
+<path d="M 674.249228 287.920625 
+L 716.843599 287.920625 
+L 716.843599 244.95708 
+L 674.249228 244.95708 
+z
+" clip-path="url(#p1c5a3e2e99)" style="fill: #0b6fa4"/>
+</g>
+<g id="matplotlib.axis_3">
+<g id="xtick_6">
+<g id="line2d_12">
+<g>
+<use xlink:href="#m45993ee83b" x="437.39871" y="287.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_23">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="437.39871" y="302.670625" transform="rotate(-0 437.39871 302.670625)">Run to failure</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_13">
+<g>
+<use xlink:href="#m45993ee83b" x="501.935636" y="287.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_24">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="501.935636" y="302.670625" transform="rotate(-0 501.935636 302.670625)">Fixed interval</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_14">
+<g>
+<use xlink:href="#m45993ee83b" x="566.472562" y="287.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_25">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(541.370687 302.670625)">Health alarm,</text>
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(536.353812 312.350312)">no failures used</text>
+</g>
+</g>
+<g id="xtick_9">
+<g id="line2d_15">
+<g>
+<use xlink:href="#m45993ee83b" x="631.009488" y="287.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_26">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(605.907613 302.670625)">Health alarm,</text>
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(599.330113 312.350312)">tuned on failures</text>
+</g>
+</g>
+<g id="xtick_10">
+<g id="line2d_16">
+<g>
+<use xlink:href="#m45993ee83b" x="695.546414" y="287.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_27">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(668.358914 302.670625)">Remaining-life</text>
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(683.893914 312.350312)">model</text>
+</g>
+</g>
+</g>
+<g id="matplotlib.axis_4">
+<g id="ytick_7">
+<g id="line2d_17">
+<g>
+<use xlink:href="#m3fc28fc955" x="401.064421" y="287.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+<g id="ytick_8">
+<g id="line2d_18">
+<g>
+<use xlink:href="#m3fc28fc955" x="401.064421" y="238.60963" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+<g id="ytick_9">
+<g id="line2d_19">
+<g>
+<use xlink:href="#m3fc28fc955" x="401.064421" y="189.298634" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+<g id="ytick_10">
+<g id="line2d_20">
+<g>
+<use xlink:href="#m3fc28fc955" x="401.064421" y="139.987639" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+<g id="ytick_11">
+<g id="line2d_21">
+<g>
+<use xlink:href="#m3fc28fc955" x="401.064421" y="90.676644" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+<g id="ytick_12">
+<g id="line2d_22">
+<g>
+<use xlink:href="#m3fc28fc955" x="401.064421" y="41.365648" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+</g>
+<g id="patch_16">
+<path d="M 401.064421 287.920625 
+L 401.064421 21.64125 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_17">
+<path d="M 401.064421 287.920625 
+L 731.880703 287.920625 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_28">
+<text style="font-weight: 600; font-size: 9.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="437.39871" y="83.168204" transform="rotate(-0 437.39871 83.168204)">20.2</text>
+</g>
+<g id="text_29">
+<text style="font-weight: 600; font-size: 9.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="501.935636" y="206.960011" transform="rotate(-0 501.935636 206.960011)">7.7</text>
+</g>
+<g id="text_30">
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(476.035886 182.369092)">97% prevented</text>
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(470.396261 192.365069)">104 cycles unused</text>
+</g>
+<g id="text_31">
+<text style="font-weight: 600; font-size: 9.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="566.472562" y="197.318437" transform="rotate(-0 566.472562 197.318437)">8.7</text>
+</g>
+<g id="text_32">
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(538.765499 172.725831)">100% prevented</text>
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(535.110937 182.723495)">132 cycles unused</text>
+</g>
+<g id="text_33">
+<text style="font-weight: 600; font-size: 9.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="631.009488" y="230.396279" transform="rotate(-0 631.009488 230.396279)">5.3</text>
+</g>
+<g id="text_34">
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(604.844238 205.80536)">99% prevented</text>
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(601.878175 215.765899)">51 cycles unused</text>
+</g>
+<g id="text_35">
+<text style="font-weight: 600; font-size: 9.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="695.546414" y="239.682796" transform="rotate(-0 695.546414 239.682796)">4.4</text>
+</g>
+<g id="text_36">
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(669.381164 215.091877)">99% prevented</text>
+<text style="font-size: 7.2px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(667.835414 225.096291)">9 cycles unused</text>
+</g>
+<g id="text_37">
+<text style="font-weight: 600; font-size: 10.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="566.472562" y="15.64125" transform="rotate(-0 566.472562 15.64125)">FD003: two fault modes</text>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="p5b155fa90f">
+<rect x="55.197383" y="21.64125" width="330.816283" height="266.279375"/>
+</clipPath>
+<clipPath id="p1c5a3e2e99">
+<rect x="401.064421" y="21.64125" width="330.816283" height="266.279375"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 1.</strong> Long-run cost of each maintenance policy on FD001 and FD003 with all training failures available, with the share of failures prevented and the average useful life left unused.</figcaption></figure><p>With a full history of failures, condition-based maintenance won clearly (Table 2, Figure 1). On FD001 the remaining-life model cost 5.3 per 1,000 cycles, 36% less than the cost-optimized fixed interval (95% interval 25% to 44%) and 78% less than running to failure. On FD003, with two fault modes, it cost 4.4 against 7.7, 43% less (95% interval 34% to 51%). The tuned health alarm also beat the fixed interval on both subsets, by 29% (18% to 38%) and 31% (24% to 38%).</p><p>Between the two condition policies the picture differs by subset. On FD001, with one fault mode, the tuned alarm cost 5.9 against the model's 5.3, and the interval for the model's saving over the alarm, 0% to 19%, includes zero: on these data the two are not clearly different. On FD003, with two fault modes, the model was clearly better, 18% cheaper than the tuned alarm (95% interval 8% to 26%). A single alarm level on a single indicator struggles when machines can fail in more than one way; a model that reads the sensors separately does not.</p><p>The difference from the fixed interval lies in the unused life, not in failures prevented. All three planned policies prevented nearly every failure. The fixed interval did so by overhauling machines a long way short of their lives, 72 cycles on average on FD001, because it had to cover the early failures. The remaining-life model acted on each machine close to its own end, leaving 10 cycles unused.</p><p>The health alarm set without any failures did worse than the fixed interval. It prevented every failure but left 123 cycles of unused life on FD001 and cost 11.9, 45% more than the fixed interval (95% interval 29% to 61% more). On FD003 it cost 8.7 against 7.7, a smaller gap that the bootstrap cannot separate from zero (-1% to 27% more). Two things push it early. A level set from the healthy scatter answers the question "is this machine different from new?", which every machine soon is; the level that matters, "is this machine close to failing?", cannot be read from healthy data. And the level is sensitive to how it is calibrated: set on healthy scores that had also formed the baseline, the level comes out too low, and on FD001 that error alone raised the cost to 17.6. Raising the level from the 99.5th to the 99.9th percentile reduced the cost only to 11.5; a level of twice the 99.9th percentile brought it to 7.7, below the fixed interval. But that last level was picked after seeing the results, which no plant can do; it shows how arbitrary the choice is without failures to calibrate it.</p><h3>5.2 One machine</h3><figure class="j-fig" id="figure-2"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-2-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 622.437188 420.84" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-2-t">Two line charts sharing an x-axis of machine age in cycles. The top chart shows the health indicator rising slowly and then steeply towards failure at cycle 213, with a dotted low alarm level from healthy data and a dashed higher level tuned on failures. The bottom chart shows the true remaining life (capped at 125) and the model&#x27;s estimate, which follows it down to the action threshold. Vertical lines mark the fixed overhaul at cycle 134, the untuned alarm at cycle 98, the tuned alarm at cycle 182 and the model&#x27;s alarm at cycle 198.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 420.84 
+L 622.437188 420.84 
+L 622.437188 0 
+L 0 0 
+L 0 420.84 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 55.576367 184.79541 
+L 616.677187 184.79541 
+L 616.677187 5.76 
+L 55.576367 5.76 
+L 55.576367 184.79541 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<defs>
+<path id="m06bd038954" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m06bd038954" x="78.674857" y="184.79541" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_2">
+<g>
+<use xlink:href="#m06bd038954" x="198.979493" y="184.79541" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_3">
+<g>
+<use xlink:href="#m06bd038954" x="319.284128" y="184.79541" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_4">
+<g>
+<use xlink:href="#m06bd038954" x="439.588764" y="184.79541" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_5">
+<g>
+<use xlink:href="#m06bd038954" x="559.8934" y="184.79541" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_6">
+<defs>
+<path id="m6664fa9419" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m6664fa9419" x="55.576367" y="176.657437" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.576367" y="181.743374" transform="rotate(-0 48.576367 181.743374)">0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_7">
+<g>
+<use xlink:href="#m6664fa9419" x="55.576367" y="148.138233" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.576367" y="153.224171" transform="rotate(-0 48.576367 153.224171)">10</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_8">
+<g>
+<use xlink:href="#m6664fa9419" x="55.576367" y="119.619029" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.576367" y="124.704967" transform="rotate(-0 48.576367 124.704967)">20</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_9">
+<g>
+<use xlink:href="#m6664fa9419" x="55.576367" y="91.099825" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.576367" y="96.185763" transform="rotate(-0 48.576367 96.185763)">30</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_10">
+<g>
+<use xlink:href="#m6664fa9419" x="55.576367" y="62.580622" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.576367" y="67.666559" transform="rotate(-0 48.576367 67.666559)">40</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_11">
+<g>
+<use xlink:href="#m6664fa9419" x="55.576367" y="34.061418" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.576367" y="39.147355" transform="rotate(-0 48.576367 39.147355)">50</text>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #0b2a5a" transform="translate(15.931875 134.536221) rotate(-90)">Health indicator</text>
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #0b2a5a" transform="translate(28.636465 167.310986) rotate(-90)">(distance from own baseline)</text>
+</g>
+</g>
+<g id="line2d_12">
+<path d="M 81.08095 176.657437 
+L 155.669824 176.657437 
+L 158.075917 168.610358 
+L 162.888102 168.610358 
+L 165.294195 167.223991 
+L 167.700288 167.762296 
+L 170.10638 167.878776 
+L 172.512473 167.878776 
+L 174.918566 167.993099 
+L 179.730751 167.993099 
+L 182.136844 167.766983 
+L 184.542937 167.341997 
+L 186.949029 167.367526 
+L 189.355122 167.530455 
+L 194.167307 167.530455 
+L 196.5734 165.646752 
+L 198.979493 165.86636 
+L 203.791678 165.86636 
+L 206.197771 165.541853 
+L 208.603864 165.058956 
+L 211.009956 165.058956 
+L 213.416049 164.309557 
+L 215.822142 166.377132 
+L 218.228234 167.058454 
+L 223.04042 167.058454 
+L 227.852605 165.322705 
+L 230.258698 166.190233 
+L 232.664791 166.704174 
+L 239.883069 166.631564 
+L 242.289162 167.558717 
+L 244.695254 167.689235 
+L 247.101347 168.52582 
+L 251.913532 168.52582 
+L 254.319625 168.090513 
+L 256.725718 168.090513 
+L 259.131811 167.094207 
+L 261.537903 166.888313 
+L 266.350089 166.888313 
+L 268.756181 165.403838 
+L 271.162274 164.46959 
+L 278.380552 164.490609 
+L 280.786645 163.159172 
+L 285.59883 163.113861 
+L 288.004923 163.96156 
+L 292.817109 163.96156 
+L 295.223201 163.02667 
+L 297.629294 161.680165 
+L 300.035387 161.9941 
+L 302.441479 162.892996 
+L 307.253665 162.892996 
+L 309.659758 162.189407 
+L 314.471943 157.557858 
+L 319.284128 157.553934 
+L 321.690221 155.907509 
+L 324.096314 154.555693 
+L 326.502406 153.06787 
+L 331.314592 153.06787 
+L 333.720685 153.955468 
+L 338.53287 153.955468 
+L 340.938963 153.472116 
+L 343.345055 153.205947 
+L 345.751148 154.264188 
+L 348.157241 154.582363 
+L 355.375519 154.556277 
+L 357.781612 153.90705 
+L 360.187704 153.596006 
+L 362.593797 153.459068 
+L 364.99989 152.681496 
+L 367.405983 152.681496 
+L 369.812075 151.877496 
+L 372.218168 151.750197 
+L 374.624261 151.473736 
+L 377.030353 148.985943 
+L 381.842539 148.985943 
+L 384.248632 148.681248 
+L 386.654724 146.843118 
+L 389.060817 146.644547 
+L 391.46691 144.515927 
+L 393.873002 144.515927 
+L 396.279095 141.716286 
+L 401.091281 141.716286 
+L 403.497373 138.178911 
+L 405.903466 137.537501 
+L 408.309559 135.578295 
+L 410.715651 135.578295 
+L 413.121744 134.879968 
+L 415.527837 134.879968 
+L 417.93393 133.48131 
+L 420.340022 132.477821 
+L 422.746115 131.638412 
+L 427.5583 131.638412 
+L 429.964393 131.062065 
+L 432.370486 131.062065 
+L 434.776579 129.649007 
+L 437.182671 129.455573 
+L 439.588764 130.799976 
+L 444.400949 130.799976 
+L 446.807042 129.91687 
+L 449.213135 128.133058 
+L 451.619227 127.94076 
+L 456.431413 125.147301 
+L 458.837506 123.461474 
+L 461.243598 121.977242 
+L 463.649691 119.638787 
+L 466.055784 118.137389 
+L 468.461876 115.177704 
+L 470.867969 113.126521 
+L 473.274062 111.839521 
+L 475.680155 111.535024 
+L 478.086247 109.807557 
+L 480.49234 107.408699 
+L 482.898433 107.04662 
+L 485.304525 105.270345 
+L 487.710618 101.95398 
+L 490.116711 100.677971 
+L 492.522804 99.21942 
+L 494.928896 99.21942 
+L 497.334989 98.340468 
+L 499.741082 95.273337 
+L 502.147174 93.738824 
+L 504.553267 91.561627 
+L 506.95936 89.727702 
+L 509.365453 86.50272 
+L 511.771545 85.949254 
+L 516.583731 83.415661 
+L 518.989823 80.363235 
+L 521.395916 78.667503 
+L 523.802009 77.72281 
+L 526.208102 77.316032 
+L 528.614194 77.316032 
+L 531.020287 76.347089 
+L 533.42638 75.973801 
+L 535.832472 74.382994 
+L 538.238565 72.542673 
+L 540.644658 71.773655 
+L 543.050751 69.169506 
+L 547.862936 64.477481 
+L 550.269029 62.274106 
+L 552.675121 59.287443 
+L 555.081214 54.435935 
+L 557.487307 52.343196 
+L 559.8934 50.664673 
+L 562.299492 47.762588 
+L 564.705585 44.551106 
+L 567.111678 43.023742 
+L 569.51777 40.545589 
+L 571.923863 37.164423 
+L 574.329956 33.543128 
+L 579.142141 30.880881 
+L 581.548234 24.381389 
+L 583.954327 23.015686 
+L 586.360419 19.987134 
+L 588.766512 17.383756 
+L 591.172605 13.897973 
+L 591.172605 13.897973 
+" clip-path="url(#pd51fa3f870)" style="fill: none; stroke: #4d7f12; stroke-width: 1.6; stroke-linecap: square"/>
+</g>
+<g id="line2d_13">
+<path d="M 55.576367 83.510625 
+L 616.677187 83.510625 
+" clip-path="url(#pd51fa3f870)" style="fill: none; stroke-dasharray: 4.07,1.76; stroke-dashoffset: 0; stroke: #4d7f12; stroke-width: 1.1"/>
+</g>
+<g id="line2d_14">
+<path d="M 55.576367 159.091952 
+L 616.677187 159.091952 
+" clip-path="url(#pd51fa3f870)" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #8a97a8; stroke-width: 1.2"/>
+</g>
+<g id="line2d_15">
+<path d="M 591.172605 184.79541 
+L 591.172605 5.76 
+" clip-path="url(#pd51fa3f870)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.4; stroke-linecap: square"/>
+</g>
+<g id="line2d_16">
+<path d="M 401.091281 184.79541 
+L 401.091281 5.76 
+" clip-path="url(#pd51fa3f870)" style="fill: none; stroke: #e07a3a; stroke-opacity: 0.9; stroke-linecap: square"/>
+</g>
+<g id="line2d_17">
+<path d="M 314.471943 184.79541 
+L 314.471943 5.76 
+" clip-path="url(#pd51fa3f870)" style="fill: none; stroke: #8a97a8; stroke-opacity: 0.9; stroke-linecap: square"/>
+</g>
+<g id="line2d_18">
+<path d="M 516.583731 184.79541 
+L 516.583731 5.76 
+" clip-path="url(#pd51fa3f870)" style="fill: none; stroke: #4d7f12; stroke-opacity: 0.9; stroke-linecap: square"/>
+</g>
+<g id="line2d_19">
+<path d="M 555.081214 184.79541 
+L 555.081214 5.76 
+" clip-path="url(#pd51fa3f870)" style="fill: none; stroke: #0b6fa4; stroke-opacity: 0.9; stroke-linecap: square"/>
+</g>
+<g id="patch_3">
+<path d="M 55.576367 184.79541 
+L 55.576367 5.76 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_4">
+<path d="M 55.576367 184.79541 
+L 616.677187 184.79541 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_8">
+<text style="font-size: 8.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4d7f12" x="88.299228" y="77.806785" transform="rotate(-0 88.299228 77.806785)">Alarm level tuned on recorded failures</text>
+</g>
+<g id="text_9">
+<text style="font-size: 8.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4a5568" x="88.299228" y="153.388111" transform="rotate(-0 88.299228 153.388111)">Alarm level from healthy data only (99.5th percentile)</text>
+</g>
+<g id="text_10">
+<text style="font-weight: 600; font-size: 8.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #0b2a5a" x="586.360419" y="19.431795" transform="rotate(-0 586.360419 19.431795)">Failure</text>
+</g>
+<g id="text_11">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #e07a3a" transform="translate(412.45042 95.270737) rotate(-90)">Fixed overhaul</text>
+</g>
+<g id="text_12">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(325.831082 119.497629) rotate(-90)">Untuned alarm</text>
+</g>
+<g id="text_13">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4d7f12" transform="translate(511.044904 86.848237) rotate(-90)">Tuned alarm</text>
+</g>
+<g id="text_14">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; fill: #0b6fa4" transform="translate(566.440353 105.463879) rotate(-90)">Model acts</text>
+</g>
+</g>
+<g id="axes_2">
+<g id="patch_5">
+<path d="M 55.576367 378.67082 
+L 616.677187 378.67082 
+L 616.677187 199.63541 
+L 55.576367 199.63541 
+L 55.576367 378.67082 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_3">
+<g id="xtick_6">
+<g id="line2d_20">
+<g>
+<use xlink:href="#m06bd038954" x="78.674857" y="378.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_15">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="78.674857" y="395.842695" transform="rotate(-0 78.674857 395.842695)">0</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_21">
+<g>
+<use xlink:href="#m06bd038954" x="198.979493" y="378.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_16">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="198.979493" y="395.842695" transform="rotate(-0 198.979493 395.842695)">50</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_22">
+<g>
+<use xlink:href="#m06bd038954" x="319.284128" y="378.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_17">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="319.284128" y="395.842695" transform="rotate(-0 319.284128 395.842695)">100</text>
+</g>
+</g>
+<g id="xtick_9">
+<g id="line2d_23">
+<g>
+<use xlink:href="#m06bd038954" x="439.588764" y="378.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_18">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="439.588764" y="395.842695" transform="rotate(-0 439.588764 395.842695)">150</text>
+</g>
+</g>
+<g id="xtick_10">
+<g id="line2d_24">
+<g>
+<use xlink:href="#m06bd038954" x="559.8934" y="378.67082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_19">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="559.8934" y="395.842695" transform="rotate(-0 559.8934 395.842695)">200</text>
+</g>
+</g>
+<g id="text_20">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="336.126777" y="412.547285" transform="rotate(-0 336.126777 412.547285)">Machine age (operating cycles)</text>
+</g>
+</g>
+<g id="matplotlib.axis_4">
+<g id="ytick_7">
+<g id="line2d_25">
+<g>
+<use xlink:href="#m6664fa9419" x="55.576367" y="370.532847" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_21">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.576367" y="375.618785" transform="rotate(-0 48.576367 375.618785)">0</text>
+</g>
+</g>
+<g id="ytick_8">
+<g id="line2d_26">
+<g>
+<use xlink:href="#m6664fa9419" x="55.576367" y="344.759948" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_22">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.576367" y="349.845885" transform="rotate(-0 48.576367 349.845885)">20</text>
+</g>
+</g>
+<g id="ytick_9">
+<g id="line2d_27">
+<g>
+<use xlink:href="#m6664fa9419" x="55.576367" y="318.987049" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_23">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.576367" y="324.072986" transform="rotate(-0 48.576367 324.072986)">40</text>
+</g>
+</g>
+<g id="ytick_10">
+<g id="line2d_28">
+<g>
+<use xlink:href="#m6664fa9419" x="55.576367" y="293.214149" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_24">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.576367" y="298.300087" transform="rotate(-0 48.576367 298.300087)">60</text>
+</g>
+</g>
+<g id="ytick_11">
+<g id="line2d_29">
+<g>
+<use xlink:href="#m6664fa9419" x="55.576367" y="267.44125" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_25">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.576367" y="272.527188" transform="rotate(-0 48.576367 272.527188)">80</text>
+</g>
+</g>
+<g id="ytick_12">
+<g id="line2d_30">
+<g>
+<use xlink:href="#m6664fa9419" x="55.576367" y="241.668351" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_26">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.576367" y="246.754288" transform="rotate(-0 48.576367 246.754288)">100</text>
+</g>
+</g>
+<g id="ytick_13">
+<g id="line2d_31">
+<g>
+<use xlink:href="#m6664fa9419" x="55.576367" y="215.895452" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_27">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="48.576367" y="220.981389" transform="rotate(-0 48.576367 220.981389)">120</text>
+</g>
+</g>
+<g id="text_28">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="24.523418" y="289.153115" transform="rotate(-90 24.523418 289.153115)">Remaining life (cycles)</text>
+</g>
+</g>
+<g id="line2d_32">
+<path d="M 81.08095 209.452227 
+L 290.411016 209.452227 
+L 591.172605 370.532847 
+L 591.172605 370.532847 
+" clip-path="url(#p23040afca1)" style="fill: none; stroke-dasharray: 4.81,2.08; stroke-dashoffset: 0; stroke: #8a94a6; stroke-width: 1.3"/>
+</g>
+<g id="line2d_33">
+<path d="M 81.08095 209.485874 
+L 83.487043 208.751306 
+L 85.893135 208.751306 
+L 88.299228 207.773383 
+L 93.111413 207.773383 
+L 95.517506 209.323282 
+L 100.329692 209.405 
+L 105.141877 210.295647 
+L 107.54797 210.295647 
+L 109.954062 210.593466 
+L 112.360155 210.593466 
+L 114.766248 212.186277 
+L 117.172341 211.869396 
+L 119.578433 211.155112 
+L 124.390619 211.155112 
+L 126.796711 211.935314 
+L 134.01499 211.925811 
+L 136.421082 212.300484 
+L 138.827175 211.276923 
+L 141.233268 208.875153 
+L 143.63936 208.604327 
+L 148.451546 208.604327 
+L 150.857639 210.942108 
+L 153.263731 210.942108 
+L 155.669824 213.377988 
+L 158.075917 213.377988 
+L 160.482009 213.170289 
+L 165.294195 213.170289 
+L 167.700288 214.282204 
+L 170.10638 214.282204 
+L 172.512473 214.813316 
+L 174.918566 214.813316 
+L 177.324658 215.968457 
+L 179.730751 215.968457 
+L 182.136844 211.921351 
+L 186.949029 211.921351 
+L 189.355122 212.739672 
+L 191.761215 212.739672 
+L 194.167307 211.523581 
+L 196.5734 211.295974 
+L 201.385586 211.295974 
+L 203.791678 211.440137 
+L 206.197771 211.46582 
+L 208.603864 210.961789 
+L 218.228234 210.966663 
+L 220.634327 216.775906 
+L 223.04042 216.775906 
+L 225.446513 220.553723 
+L 227.852605 221.743279 
+L 232.664791 221.743279 
+L 235.070883 223.974494 
+L 237.476976 227.195498 
+L 239.883069 218.663398 
+L 244.695254 218.663398 
+L 247.101347 221.187527 
+L 249.50744 222.767377 
+L 251.913532 222.767377 
+L 254.319625 222.626417 
+L 263.943996 222.523458 
+L 266.350089 226.534723 
+L 268.756181 228.751021 
+L 271.162274 232.812056 
+L 273.568367 228.527794 
+L 278.380552 228.527794 
+L 280.786645 232.972715 
+L 283.192738 243.301477 
+L 285.59883 251.382119 
+L 288.004923 253.29919 
+L 290.411016 253.29919 
+L 292.817109 236.998802 
+L 295.223201 235.986469 
+L 297.629294 233.181362 
+L 302.441479 233.181362 
+L 304.847572 232.65595 
+L 309.659758 232.65595 
+L 312.06585 233.917918 
+L 314.471943 248.049666 
+L 316.878036 257.556102 
+L 319.284128 260.854551 
+L 321.690221 266.603821 
+L 324.096314 268.66873 
+L 326.502406 268.66873 
+L 328.908499 274.309149 
+L 331.314592 268.73704 
+L 333.720685 253.504564 
+L 336.126777 249.368684 
+L 338.53287 249.368684 
+L 340.938963 248.686956 
+L 343.345055 245.190927 
+L 348.157241 245.190927 
+L 350.563334 237.336572 
+L 352.969426 236.226087 
+L 355.375519 235.454513 
+L 357.781612 234.102745 
+L 362.593797 234.102745 
+L 364.99989 235.166183 
+L 367.405983 235.166183 
+L 369.812075 235.496085 
+L 372.218168 235.496085 
+L 374.624261 244.055641 
+L 377.030353 258.176132 
+L 379.436446 249.260829 
+L 384.248632 249.260829 
+L 386.654724 260.28586 
+L 389.060817 264.380535 
+L 391.46691 288.498587 
+L 393.873002 288.498587 
+L 396.279095 298.076972 
+L 398.685188 291.543319 
+L 401.091281 287.16259 
+L 403.497373 284.854052 
+L 405.903466 264.822138 
+L 410.715651 264.822138 
+L 413.121744 262.72755 
+L 415.527837 262.72755 
+L 417.93393 256.330593 
+L 420.340022 256.330593 
+L 422.746115 253.720806 
+L 425.152208 249.234171 
+L 427.5583 247.802834 
+L 432.370486 247.802834 
+L 434.776579 249.444837 
+L 437.182671 246.089337 
+L 439.588764 236.809836 
+L 444.400949 236.809836 
+L 446.807042 239.936561 
+L 449.213135 241.376347 
+L 451.619227 258.14494 
+L 454.02532 270.259242 
+L 456.431413 280.39197 
+L 458.837506 280.39197 
+L 461.243598 287.884531 
+L 463.649691 287.884531 
+L 466.055784 289.487077 
+L 468.461876 293.857795 
+L 470.867969 297.673496 
+L 473.274062 297.673496 
+L 475.680155 300.548137 
+L 478.086247 309.262099 
+L 480.49234 312.342857 
+L 482.898433 312.342857 
+L 485.304525 328.456898 
+L 487.710618 328.456898 
+L 490.116711 310.104181 
+L 492.522804 309.663749 
+L 497.334989 309.663749 
+L 499.741082 312.091148 
+L 502.147174 314.916544 
+L 504.553267 319.008819 
+L 506.95936 319.947708 
+L 509.365453 328.050548 
+L 511.771545 327.603719 
+L 516.583731 327.603719 
+L 518.989823 321.632324 
+L 523.802009 321.632324 
+L 526.208102 322.632275 
+L 528.614194 320.800279 
+L 533.42638 320.800279 
+L 535.832472 327.31124 
+L 540.644658 327.31124 
+L 543.050751 322.919616 
+L 547.862936 322.919616 
+L 550.269029 330.082885 
+L 552.675121 334.943137 
+L 555.081214 345.868752 
+L 557.487307 353.540514 
+L 559.8934 353.540514 
+L 562.299492 358.019221 
+L 564.705585 359.371428 
+L 567.111678 359.371428 
+L 569.51777 359.813425 
+L 571.923863 361.41401 
+L 574.329956 358.287187 
+L 579.142141 358.287187 
+L 581.548234 364.282665 
+L 583.954327 364.282665 
+L 586.360419 368.786744 
+L 591.172605 368.786744 
+L 591.172605 368.786744 
+" clip-path="url(#p23040afca1)" style="fill: none; stroke: #0b6fa4; stroke-width: 1.6; stroke-linecap: square"/>
+</g>
+<g id="line2d_34">
+<path d="M 55.576367 343.471303 
+L 616.677187 343.471303 
+" clip-path="url(#p23040afca1)" style="fill: none; stroke-dasharray: 1.1,1.815; stroke-dashoffset: 0; stroke: #0b6fa4; stroke-width: 1.1"/>
+</g>
+<g id="line2d_35">
+<path d="M 591.172605 378.67082 
+L 591.172605 199.63541 
+" clip-path="url(#p23040afca1)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.4; stroke-linecap: square"/>
+</g>
+<g id="line2d_36">
+<path d="M 401.091281 378.67082 
+L 401.091281 199.63541 
+" clip-path="url(#p23040afca1)" style="fill: none; stroke: #e07a3a; stroke-opacity: 0.9; stroke-linecap: square"/>
+</g>
+<g id="line2d_37">
+<path d="M 314.471943 378.67082 
+L 314.471943 199.63541 
+" clip-path="url(#p23040afca1)" style="fill: none; stroke: #8a97a8; stroke-opacity: 0.9; stroke-linecap: square"/>
+</g>
+<g id="line2d_38">
+<path d="M 516.583731 378.67082 
+L 516.583731 199.63541 
+" clip-path="url(#p23040afca1)" style="fill: none; stroke: #4d7f12; stroke-opacity: 0.9; stroke-linecap: square"/>
+</g>
+<g id="line2d_39">
+<path d="M 555.081214 378.67082 
+L 555.081214 199.63541 
+" clip-path="url(#p23040afca1)" style="fill: none; stroke: #0b6fa4; stroke-opacity: 0.9; stroke-linecap: square"/>
+</g>
+<g id="patch_6">
+<path d="M 55.576367 378.67082 
+L 55.576367 199.63541 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_7">
+<path d="M 55.576367 378.67082 
+L 616.677187 378.67082 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_29">
+<text style="font-size: 8.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #0b6fa4" x="88.299228" y="339.605368" transform="rotate(-0 88.299228 339.605368)">Act when the estimate falls to 21 cycles</text>
+</g>
+<g id="legend_1">
+<g id="line2d_40">
+<path d="M 443.751344 212.69666 
+L 452.351344 212.69666 
+L 460.951344 212.69666 
+" style="fill: none; stroke-dasharray: 4.81,2.08; stroke-dashoffset: 0; stroke: #8a94a6; stroke-width: 1.3"/>
+</g>
+<g id="text_30">
+<text style="font-size: 8.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="467.831344" y="215.70666" transform="rotate(-0 467.831344 215.70666)">True remaining life (capped at 125)</text>
+</g>
+<g id="line2d_41">
+<path d="M 443.751344 227.402324 
+L 452.351344 227.402324 
+L 460.951344 227.402324 
+" style="fill: none; stroke: #0b6fa4; stroke-width: 1.6; stroke-linecap: square"/>
+</g>
+<g id="text_31">
+<text style="font-size: 8.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="467.831344" y="230.412324" transform="rotate(-0 467.831344 230.412324)">Model's estimate</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="pd51fa3f870">
+<rect x="55.576367" y="5.76" width="561.10082" height="179.03541"/>
+</clipPath>
+<clipPath id="p23040afca1">
+<rect x="55.576367" y="199.63541" width="561.10082" height="179.03541"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 2.</strong> One held-out FD001 engine, the median-life engine of a 20-engine held-out set (213 cycles), with the health indicator and its two alarm levels (top) and the remaining-life model's estimate (bottom). Vertical lines mark when the fixed overhaul is due, when each condition policy raises its alarm and when the machine fails; the condition policies' maintenance follows their alarms by the 5-cycle lead time.</figcaption></figure><p>Figure 2 shows why. For this engine the untuned alarm fired at cycle 98, when the indicator first rose clearly above its healthy scatter; the fixed interval overhauled the engine at cycle 134; the tuned alarm fired at cycle 182; and the remaining-life model raised its alarm at cycle 198, with maintenance five cycles later, before the failure at cycle 213. Across the FD001 fleet the untuned alarm fired at a median of 40% of a machine's life. The indicator itself is informative. What the plant lacks without failures is a calibrated sense of how high is too high.</p><h3>5.3 How many failures are needed</h3><figure class="j-table" id="table-3"><figcaption><strong>Table 3.</strong> Cost of each policy by the number of machine histories run to failure, with condition data, used to set it up (FD001), and the share of paired runs in which each condition policy cost less than the fixed interval set up from the same failures.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Recorded failures</th><th>Fixed interval</th><th>Health alarm, tuned</th><th>Remaining-life model</th><th>Tuned alarm beats fixed</th><th>Model beats fixed</th></tr></thead><tbody><tr><td>2</td><td>11.82</td><td>9.89</td><td>10.17</td><td>58%</td><td>67%</td></tr><tr><td>3</td><td>11.44</td><td>11.13</td><td>9.03</td><td>46%</td><td>79%</td></tr><tr><td>5</td><td>9.44</td><td>8.29</td><td>6.86</td><td>67%</td><td>83%</td></tr><tr><td>8</td><td>8.89</td><td>7.71</td><td>6.36</td><td>67%</td><td>88%</td></tr><tr><td>12</td><td>8.51</td><td>7.03</td><td>5.62</td><td>79%</td><td>96%</td></tr><tr><td>20</td><td>7.85</td><td>6.09</td><td>5.39</td><td>92%</td><td>100%</td></tr><tr><td>40</td><td>7.72</td><td>5.56</td><td>5.38</td><td>100%</td><td>100%</td></tr><tr><td>80</td><td>7.80</td><td>5.57</td><td>5.30</td><td>100%</td><td>100%</td></tr></tbody></table></div><p class="j-table-note">Mean cost per 1,000 operating cycles; 24 runs per row (4 at 80 failures, where the whole pool is used). Run to failure costs 23.9 throughout; the health alarm with no failures used, set from the healthy data of all 80 pool machines, costs 11.5 on average.</p></figure><figure class="j-fig" id="figure-3"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-3-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 627.444703 351.165687" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-3-t">Line chart with a logarithmic x-axis of recorded failures from 2 to 80 and cost per 1,000 cycles on the y-axis. All three policies get cheaper and more consistent as failures accumulate. The remaining-life model falls from about 10.2 at 2 failures to about 5.4 at 20; the tuned alarm from about 9.9 to 6.1; the fixed interval from about 11.8 to 7.9. A dashed line at 23.9 marks run to failure. The bands are wide below 5 failures and narrow above 20.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 351.165687 
+L 627.444703 351.165687 
+L 627.444703 -0 
+L 0 -0 
+L 0 351.165687 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 42.492793 292.27082 
+L 616.680703 292.27082 
+L 616.680703 5.76 
+L 42.492793 5.76 
+L 42.492793 292.27082 
+z
+" style="fill: none"/>
+</g>
+<g id="FillBetweenPolyCollection_1">
+<defs>
+<path id="m9629660a37" d="M 68.592243 -237.690422 
+L 68.592243 -132.435298 
+L 125.966937 -142.41853 
+L 198.250503 -131.564927 
+L 264.757618 -140.114346 
+L 322.132312 -140.114346 
+L 394.415878 -134.551368 
+L 492.498565 -140.114346 
+L 590.581253 -141.326577 
+L 590.581253 -151.873834 
+L 590.581253 -151.873834 
+L 492.498565 -150.025971 
+L 394.415878 -156.394087 
+L 322.132312 -184.236387 
+L 264.757618 -198.337261 
+L 198.250503 -192.513588 
+L 125.966937 -246.384034 
+L 68.592243 -237.690422 
+z
+"/>
+</defs>
+<g clip-path="url(#pb7ba6bc362)">
+<use xlink:href="#m9629660a37" x="0" y="351.165687" style="fill: #e07a3a; fill-opacity: 0.14"/>
+</g>
+</g>
+<g id="FillBetweenPolyCollection_2">
+<defs>
+<path id="m6860d2f02f" d="M 68.592243 -227.480998 
+L 68.592243 -120.717472 
+L 125.966937 -126.179295 
+L 198.250503 -120.323507 
+L 264.757618 -118.891403 
+L 322.132312 -118.593199 
+L 394.415878 -119.656111 
+L 492.498565 -117.086166 
+L 590.581253 -118.078598 
+L 590.581253 -122.210003 
+L 590.581253 -122.210003 
+L 492.498565 -122.789901 
+L 394.415878 -138.259825 
+L 322.132312 -167.824738 
+L 264.757618 -177.66497 
+L 198.250503 -185.601588 
+L 125.966937 -228.733408 
+L 68.592243 -227.480998 
+z
+"/>
+</defs>
+<g clip-path="url(#pb7ba6bc362)">
+<use xlink:href="#m6860d2f02f" x="0" y="351.165687" style="fill: #4d7f12; fill-opacity: 0.14"/>
+</g>
+</g>
+<g id="FillBetweenPolyCollection_3">
+<defs>
+<path id="m029fc9ffc7" d="M 68.592243 -259.156471 
+L 68.592243 -127.324665 
+L 125.966937 -118.205 
+L 198.250503 -116.296179 
+L 264.757618 -113.921386 
+L 322.132312 -111.934048 
+L 394.415878 -111.614742 
+L 492.498565 -111.310769 
+L 590.581253 -112.145409 
+L 590.581253 -124.66349 
+L 590.581253 -124.66349 
+L 492.498565 -128.285802 
+L 394.415878 -126.853799 
+L 322.132312 -132.767357 
+L 264.757618 -153.635013 
+L 198.250503 -157.410258 
+L 125.966937 -236.858885 
+L 68.592243 -259.156471 
+z
+"/>
+</defs>
+<g clip-path="url(#pb7ba6bc362)">
+<use xlink:href="#m029fc9ffc7" x="0" y="351.165687" style="fill: #0b6fa4; fill-opacity: 0.14"/>
+</g>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<defs>
+<path id="m78fdf54f56" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m78fdf54f56" x="68.592243" y="292.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="68.592243" y="309.442695" transform="rotate(-0 68.592243 309.442695)">2</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_2">
+<g>
+<use xlink:href="#m78fdf54f56" x="125.966937" y="292.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="125.966937" y="309.442695" transform="rotate(-0 125.966937 309.442695)">3</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_3">
+<g>
+<use xlink:href="#m78fdf54f56" x="198.250503" y="292.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="198.250503" y="309.442695" transform="rotate(-0 198.250503 309.442695)">5</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_4">
+<g>
+<use xlink:href="#m78fdf54f56" x="264.757618" y="292.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="264.757618" y="309.442695" transform="rotate(-0 264.757618 309.442695)">8</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_5">
+<g>
+<use xlink:href="#m78fdf54f56" x="322.132312" y="292.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="322.132312" y="309.442695" transform="rotate(-0 322.132312 309.442695)">12</text>
+</g>
+</g>
+<g id="xtick_6">
+<g id="line2d_6">
+<g>
+<use xlink:href="#m78fdf54f56" x="394.415878" y="292.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="394.415878" y="309.442695" transform="rotate(-0 394.415878 309.442695)">20</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_7">
+<g>
+<use xlink:href="#m78fdf54f56" x="492.498565" y="292.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="492.498565" y="309.442695" transform="rotate(-0 492.498565 309.442695)">40</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_8">
+<g>
+<use xlink:href="#m78fdf54f56" x="590.581253" y="292.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="590.581253" y="309.442695" transform="rotate(-0 590.581253 309.442695)">80</text>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="329.586748" y="326.147285" transform="rotate(-0 329.586748 326.147285)">Machine histories run to failure, with condition data, used to set up the policy (log scale)</text>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_9">
+<defs>
+<path id="m321e8e7341" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m321e8e7341" x="42.492793" y="292.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.492793" y="297.356758" transform="rotate(-0 35.492793 297.356758)">0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_10">
+<g>
+<use xlink:href="#m321e8e7341" x="42.492793" y="237.041574" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.492793" y="242.127512" transform="rotate(-0 35.492793 242.127512)">5</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_11">
+<g>
+<use xlink:href="#m321e8e7341" x="42.492793" y="181.812329" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.492793" y="186.898266" transform="rotate(-0 35.492793 186.898266)">10</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_12">
+<g>
+<use xlink:href="#m321e8e7341" x="42.492793" y="126.583083" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_13">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.492793" y="131.66902" transform="rotate(-0 35.492793 131.66902)">15</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_13">
+<g>
+<use xlink:href="#m321e8e7341" x="42.492793" y="71.353837" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_14">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.492793" y="76.439775" transform="rotate(-0 35.492793 76.439775)">20</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_14">
+<g>
+<use xlink:href="#m321e8e7341" x="42.492793" y="16.124591" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_15">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.492793" y="21.210529" transform="rotate(-0 35.492793 21.210529)">25</text>
+</g>
+</g>
+<g id="text_16">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="15.931875" y="149.01541" transform="rotate(-90 15.931875 149.01541)">Cost per 1,000 operating cycles</text>
+</g>
+</g>
+<g id="line2d_15">
+<path d="M 68.592243 161.739596 
+L 125.966937 165.921251 
+L 198.250503 188.011293 
+L 264.757618 194.082016 
+L 322.132312 198.227502 
+L 394.415878 205.537474 
+L 492.498565 206.983668 
+L 590.581253 206.072233 
+" clip-path="url(#pb7ba6bc362)" style="fill: none; stroke: #e07a3a; stroke-width: 2; stroke-linecap: square"/>
+<defs>
+<path id="m115d4c2d60" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: #e07a3a"/>
+</defs>
+<g clip-path="url(#pb7ba6bc362)">
+<use xlink:href="#m115d4c2d60" x="68.592243" y="161.739596" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m115d4c2d60" x="125.966937" y="165.921251" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m115d4c2d60" x="198.250503" y="188.011293" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m115d4c2d60" x="264.757618" y="194.082016" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m115d4c2d60" x="322.132312" y="198.227502" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m115d4c2d60" x="394.415878" y="205.537474" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m115d4c2d60" x="492.498565" y="206.983668" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m115d4c2d60" x="590.581253" y="206.072233" style="fill: #e07a3a; stroke: #e07a3a"/>
+</g>
+</g>
+<g id="line2d_16">
+<path d="M 68.592243 182.974467 
+L 125.966937 169.306159 
+L 198.250503 200.72139 
+L 264.757618 207.098251 
+L 322.132312 214.564415 
+L 394.415878 225.019472 
+L 492.498565 230.862894 
+L 590.581253 230.73601 
+" clip-path="url(#pb7ba6bc362)" style="fill: none; stroke: #4d7f12; stroke-width: 2; stroke-linecap: square"/>
+<defs>
+<path id="md6c59fdf00" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: #4d7f12"/>
+</defs>
+<g clip-path="url(#pb7ba6bc362)">
+<use xlink:href="#md6c59fdf00" x="68.592243" y="182.974467" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#md6c59fdf00" x="125.966937" y="169.306159" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#md6c59fdf00" x="198.250503" y="200.72139" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#md6c59fdf00" x="264.757618" y="207.098251" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#md6c59fdf00" x="322.132312" y="214.564415" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#md6c59fdf00" x="394.415878" y="225.019472" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#md6c59fdf00" x="492.498565" y="230.862894" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#md6c59fdf00" x="590.581253" y="230.73601" style="fill: #4d7f12; stroke: #4d7f12"/>
+</g>
+</g>
+<g id="line2d_17">
+<path d="M 68.592243 179.936305 
+L 125.966937 192.517622 
+L 198.250503 216.47074 
+L 264.757618 222.013721 
+L 322.132312 230.234385 
+L 394.415878 232.680251 
+L 492.498565 232.80006 
+L 590.581253 233.712105 
+" clip-path="url(#pb7ba6bc362)" style="fill: none; stroke: #0b6fa4; stroke-width: 2; stroke-linecap: square"/>
+<defs>
+<path id="m272cbb731c" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: #0b6fa4"/>
+</defs>
+<g clip-path="url(#pb7ba6bc362)">
+<use xlink:href="#m272cbb731c" x="68.592243" y="179.936305" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m272cbb731c" x="125.966937" y="192.517622" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m272cbb731c" x="198.250503" y="216.47074" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m272cbb731c" x="264.757618" y="222.013721" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m272cbb731c" x="322.132312" y="230.234385" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m272cbb731c" x="394.415878" y="232.680251" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m272cbb731c" x="492.498565" y="232.80006" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#m272cbb731c" x="590.581253" y="233.712105" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+</g>
+</g>
+<g id="line2d_18">
+<path d="M 42.492793 27.851698 
+L 616.680703 27.851698 
+" clip-path="url(#pb7ba6bc362)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #8a94a6; stroke-width: 1.2"/>
+</g>
+<g id="patch_3">
+<path d="M 42.492793 292.27082 
+L 42.492793 5.76 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_4">
+<path d="M 42.492793 292.27082 
+L 616.680703 292.27082 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_17">
+<text style="font-size: 8.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="590.581253" y="42.810458" transform="rotate(-0 590.581253 42.810458)">Run to failure</text>
+</g>
+<g id="legend_1">
+<g id="line2d_19">
+<path d="M 456.726953 70.696948 
+L 465.526953 70.696948 
+L 474.326953 70.696948 
+" style="fill: none; stroke: #e07a3a; stroke-width: 2; stroke-linecap: square"/>
+<g>
+<use xlink:href="#m115d4c2d60" x="465.526953" y="70.696948" style="fill: #e07a3a; stroke: #e07a3a"/>
+</g>
+</g>
+<g id="text_18">
+<text style="font-size: 8.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="481.366953" y="73.776948" transform="rotate(-0 481.366953 73.776948)">Fixed interval</text>
+</g>
+<g id="line2d_20">
+<path d="M 456.726953 85.744604 
+L 465.526953 85.744604 
+L 474.326953 85.744604 
+" style="fill: none; stroke: #4d7f12; stroke-width: 2; stroke-linecap: square"/>
+<g>
+<use xlink:href="#md6c59fdf00" x="465.526953" y="85.744604" style="fill: #4d7f12; stroke: #4d7f12"/>
+</g>
+</g>
+<g id="text_19">
+<text style="font-size: 8.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="481.366953" y="88.824604" transform="rotate(-0 481.366953 88.824604)">Health alarm, tuned on failures</text>
+</g>
+<g id="line2d_21">
+<path d="M 456.726953 100.79226 
+L 465.526953 100.79226 
+L 474.326953 100.79226 
+" style="fill: none; stroke: #0b6fa4; stroke-width: 2; stroke-linecap: square"/>
+<g>
+<use xlink:href="#m272cbb731c" x="465.526953" y="100.79226" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+</g>
+</g>
+<g id="text_20">
+<text style="font-size: 8.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="481.366953" y="103.87226" transform="rotate(-0 481.366953 103.87226)">Remaining-life model</text>
+</g>
+</g>
+</g>
+<g id="text_21">
+<text style="font-size: 8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="621.684703" y="343.476" transform="rotate(-0 621.684703 343.476)">Lines: mean of the runs; bands: 10th to 90th percentile across training sets</text>
+</g>
+</g>
+<defs>
+<clipPath id="pb7ba6bc362">
+<rect x="42.492793" y="5.76" width="574.18791" height="286.51082"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 3.</strong> Cost of the fixed interval, the tuned health alarm and the remaining-life model as the number of machine histories run to failure used to set them up grows (FD001). Lines are means over the runs; bands span the 10th to 90th percentile across different training sets.</figcaption></figure><p>The learning curves in Table 3 and Figure 3 answer the paper's question. Every policy that uses failures got cheaper as failures accumulated, the fixed interval included, because a fixed interval set from two failure ages is a guess too. With two or three failures the remaining-life model was cheaper than the fixed interval on average but not reliably: it beat the fixed interval set from the same failures in only 67% of runs at two failures. From 5 recorded failures it beat the fixed interval in at least 80% of runs, and by about 20 failures it was within 2% of the cost it reached with 80. The tuned health alarm needed more. At three failures it was only marginally cheaper than the fixed interval on average and won in 46% of runs; it reached 80% of runs only between 12 and 20 failures (79% at 12, 92% at 20), because its single alarm level is easily mis-set from a few examples. With 24 runs per row, these shares are themselves uncertain by several points. The label-free alarm cost between 11.2 and 11.7 whatever the count, since it uses no failures. That was slightly less than a fixed interval set from the same runs' two or three failures (11.8 and 11.4), but more than one set from five or more: with no failure history, a carefully calibrated label-free alarm is a fair alternative to a guessed interval, but not to an interval set from a real failure log.</p><p>Each "recorded failure" here is a machine followed from commissioning to failure with its condition data. A plant will collect these more slowly than the counts suggest, for two reasons. The first is fleet size. Take the fabricator of the first paper with three press brakes, and read a cycle as a working week, so that each machine lasts about four years if left to run. The three would fail about once every 16 months between them: five failures of one kind would take six to seven years and twenty more than 25. A plant with twelve similar pumps would reach five in under two years and twenty in about seven. The first paper's estimate that predictive maintenance needs a year or more of condition data and dated repairs was optimistic for a shop with only a few machines of one kind. The second reason is censoring. A plant that runs a fixed interval prevents most of the failures it would learn from: here the fixed interval prevented 97% of them. Most of its records will be overhauls before failure, which reliability engineers count as suspensions, lives known only to exceed the overhaul age, rather than as failures. Suspensions still inform the interval through standard reliability fitting, and the as-found condition at each overhaul can help set an alarm level, but they do not give a remaining-life model the end-of-life histories it learns from. For most small plants, the practical routes to enough histories are pooling them across sites or with the equipment maker, and starting the record now.</p><h3>5.4 Cost of failure and lead time</h3><figure class="j-fig" id="figure-4"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-4-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 723.237187 291.24" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-4-t">Two line charts. Left: savings against the fixed interval for the tuned health alarm and the remaining-life model across failure-cost ratios of 2 to 20; the remaining-life model saves 29% at a ratio of 2, 36% at 5 and 35% at 20. Right: costs against lead time for the label-free alarm, the fixed interval, the tuned alarm and the remaining-life model; the label-free alarm falls from 12.7 to 9.2 as lead time grows, and the tuned alarm and the model stay well below the fixed interval up to 30 cycles.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 291.24 
+L 723.237187 291.24 
+L 723.237187 0 
+L 0 0 
+L 0 291.24 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 42.871777 249.07082 
+L 357.207187 249.07082 
+L 357.207187 21.4475 
+L 42.871777 21.4475 
+L 42.871777 249.07082 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<defs>
+<path id="mdd0e1cf3e9" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#mdd0e1cf3e9" x="57.159751" y="249.07082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="57.159751" y="266.242695" transform="rotate(-0 57.159751 266.242695)">2</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_2">
+<g>
+<use xlink:href="#mdd0e1cf3e9" x="107.479494" y="249.07082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="107.479494" y="266.242695" transform="rotate(-0 107.479494 266.242695)">3</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_3">
+<g>
+<use xlink:href="#mdd0e1cf3e9" x="170.874874" y="249.07082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="170.874874" y="266.242695" transform="rotate(-0 170.874874 266.242695)">5</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_4">
+<g>
+<use xlink:href="#mdd0e1cf3e9" x="256.897044" y="249.07082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="256.897044" y="266.242695" transform="rotate(-0 256.897044 266.242695)">10</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_5">
+<g>
+<use xlink:href="#mdd0e1cf3e9" x="342.919214" y="249.07082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="342.919214" y="266.242695" transform="rotate(-0 342.919214 266.242695)">20</text>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="200.039482" y="282.947285" transform="rotate(-0 200.039482 282.947285)">Cost of a failure / cost of a planned job</text>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_6">
+<defs>
+<path id="m440687b930" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m440687b930" x="42.871777" y="236.186481" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="241.272419" transform="rotate(-0 35.871777 241.272419)">0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_7">
+<g>
+<use xlink:href="#m440687b930" x="42.871777" y="193.238685" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="198.324623" transform="rotate(-0 35.871777 198.324623)">10</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_8">
+<g>
+<use xlink:href="#m440687b930" x="42.871777" y="150.290889" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="155.376826" transform="rotate(-0 35.871777 155.376826)">20</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_9">
+<g>
+<use xlink:href="#m440687b930" x="42.871777" y="107.343093" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="112.42903" transform="rotate(-0 35.871777 112.42903)">30</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_10">
+<g>
+<use xlink:href="#m440687b930" x="42.871777" y="64.395296" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="69.481234" transform="rotate(-0 35.871777 69.481234)">40</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_11">
+<g>
+<use xlink:href="#m440687b930" x="42.871777" y="21.4475" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="26.533437" transform="rotate(-0 35.871777 26.533437)">50</text>
+</g>
+</g>
+<g id="text_13">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="15.931875" y="135.25916" transform="rotate(-90 15.931875 135.25916)">Saving against the fixed interval (%)</text>
+</g>
+</g>
+<g id="line2d_12">
+<path d="M 57.159751 154.665754 
+L 107.479494 157.941606 
+L 170.874874 113.51663 
+L 256.897044 118.186829 
+L 342.919214 118.186829 
+" clip-path="url(#pd2a9255f0e)" style="fill: none; stroke: #4d7f12; stroke-width: 2; stroke-linecap: square"/>
+<defs>
+<path id="mf746b5aa6a" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #4d7f12"/>
+</defs>
+<g clip-path="url(#pd2a9255f0e)">
+<use xlink:href="#mf746b5aa6a" x="57.159751" y="154.665754" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mf746b5aa6a" x="107.479494" y="157.941606" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mf746b5aa6a" x="170.874874" y="113.51663" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mf746b5aa6a" x="256.897044" y="118.186829" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mf746b5aa6a" x="342.919214" y="118.186829" style="fill: #4d7f12; stroke: #4d7f12"/>
+</g>
+</g>
+<g id="line2d_13">
+<path d="M 57.159751 113.009185 
+L 107.479494 106.808156 
+L 170.874874 82.726635 
+L 256.897044 86.928151 
+L 342.919214 86.928151 
+" clip-path="url(#pd2a9255f0e)" style="fill: none; stroke: #0b6fa4; stroke-width: 2; stroke-linecap: square"/>
+<defs>
+<path id="mcbf299de54" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #0b6fa4"/>
+</defs>
+<g clip-path="url(#pd2a9255f0e)">
+<use xlink:href="#mcbf299de54" x="57.159751" y="113.009185" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mcbf299de54" x="107.479494" y="106.808156" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mcbf299de54" x="170.874874" y="82.726635" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mcbf299de54" x="256.897044" y="86.928151" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mcbf299de54" x="342.919214" y="86.928151" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+</g>
+</g>
+<g id="line2d_14">
+<path d="M 42.871777 236.186481 
+L 357.207187 236.186481 
+" clip-path="url(#pd2a9255f0e)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #e07a3a; stroke-width: 1.2"/>
+</g>
+<g id="patch_3">
+<path d="M 42.871777 249.07082 
+L 42.871777 21.4475 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_4">
+<path d="M 42.871777 249.07082 
+L 357.207187 249.07082 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_14">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #e07a3a" x="57.159751" y="231.032746" transform="rotate(-0 57.159751 231.032746)">Fixed interval (zero line)</text>
+</g>
+<g id="text_15">
+<text style="font-weight: 600; font-size: 10px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="200.039482" y="15.4475" transform="rotate(-0 200.039482 15.4475)">Saving against the fixed interval stays roughly flat</text>
+</g>
+<g id="legend_1">
+<g id="line2d_15">
+<path d="M 204.524062 194.866178 
+L 212.924062 194.866178 
+L 221.324062 194.866178 
+" style="fill: none; stroke: #4d7f12; stroke-width: 2; stroke-linecap: square"/>
+<g>
+<use xlink:href="#mf746b5aa6a" x="212.924062" y="194.866178" style="fill: #4d7f12; stroke: #4d7f12"/>
+</g>
+</g>
+<g id="text_16">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="228.044062" y="197.806178" transform="rotate(-0 228.044062 197.806178)">Health alarm, tuned on failures</text>
+</g>
+<g id="line2d_16">
+<path d="M 204.524062 209.22985 
+L 212.924062 209.22985 
+L 221.324062 209.22985 
+" style="fill: none; stroke: #0b6fa4; stroke-width: 2; stroke-linecap: square"/>
+<g>
+<use xlink:href="#mcbf299de54" x="212.924062" y="209.22985" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+</g>
+</g>
+<g id="text_17">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="228.044062" y="212.16985" transform="rotate(-0 228.044062 212.16985)">Remaining-life model</text>
+</g>
+</g>
+</g>
+<g id="axes_2">
+<g id="patch_5">
+<path d="M 403.141777 249.07082 
+L 717.477187 249.07082 
+L 717.477187 21.4475 
+L 403.141777 21.4475 
+L 403.141777 249.07082 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_3">
+<g id="xtick_6">
+<g id="line2d_17">
+<g>
+<use xlink:href="#mdd0e1cf3e9" x="417.429751" y="249.07082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_18">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="417.429751" y="266.242695" transform="rotate(-0 417.429751 266.242695)">0</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_18">
+<g>
+<use xlink:href="#mdd0e1cf3e9" x="465.056328" y="249.07082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_19">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="465.056328" y="266.242695" transform="rotate(-0 465.056328 266.242695)">5</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_19">
+<g>
+<use xlink:href="#mdd0e1cf3e9" x="512.682905" y="249.07082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_20">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="512.682905" y="266.242695" transform="rotate(-0 512.682905 266.242695)">10</text>
+</g>
+</g>
+<g id="xtick_9">
+<g id="line2d_20">
+<g>
+<use xlink:href="#mdd0e1cf3e9" x="560.309482" y="249.07082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_21">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="560.309482" y="266.242695" transform="rotate(-0 560.309482 266.242695)">15</text>
+</g>
+</g>
+<g id="xtick_10">
+<g id="line2d_21">
+<g>
+<use xlink:href="#mdd0e1cf3e9" x="607.93606" y="249.07082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_22">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="607.93606" y="266.242695" transform="rotate(-0 607.93606 266.242695)">20</text>
+</g>
+</g>
+<g id="xtick_11">
+<g id="line2d_22">
+<g>
+<use xlink:href="#mdd0e1cf3e9" x="655.562637" y="249.07082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_23">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="655.562637" y="266.242695" transform="rotate(-0 655.562637 266.242695)">25</text>
+</g>
+</g>
+<g id="xtick_12">
+<g id="line2d_23">
+<g>
+<use xlink:href="#mdd0e1cf3e9" x="703.189214" y="249.07082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_24">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="703.189214" y="266.242695" transform="rotate(-0 703.189214 266.242695)">30</text>
+</g>
+</g>
+<g id="text_25">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="560.309482" y="282.947285" transform="rotate(-0 560.309482 282.947285)">Lead time from alarm to maintenance (cycles)</text>
+</g>
+</g>
+<g id="matplotlib.axis_4">
+<g id="ytick_7">
+<g id="line2d_24">
+<g>
+<use xlink:href="#m440687b930" x="403.141777" y="249.07082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_26">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="396.141777" y="254.156758" transform="rotate(-0 396.141777 254.156758)">0</text>
+</g>
+</g>
+<g id="ytick_8">
+<g id="line2d_25">
+<g>
+<use xlink:href="#m440687b930" x="403.141777" y="214.22608" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_27">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="396.141777" y="219.312018" transform="rotate(-0 396.141777 219.312018)">2</text>
+</g>
+</g>
+<g id="ytick_9">
+<g id="line2d_26">
+<g>
+<use xlink:href="#m440687b930" x="403.141777" y="179.381341" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_28">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="396.141777" y="184.467278" transform="rotate(-0 396.141777 184.467278)">4</text>
+</g>
+</g>
+<g id="ytick_10">
+<g id="line2d_27">
+<g>
+<use xlink:href="#m440687b930" x="403.141777" y="144.536601" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_29">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="396.141777" y="149.622538" transform="rotate(-0 396.141777 149.622538)">6</text>
+</g>
+</g>
+<g id="ytick_11">
+<g id="line2d_28">
+<g>
+<use xlink:href="#m440687b930" x="403.141777" y="109.691861" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_30">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="396.141777" y="114.777798" transform="rotate(-0 396.141777 114.777798)">8</text>
+</g>
+</g>
+<g id="ytick_12">
+<g id="line2d_29">
+<g>
+<use xlink:href="#m440687b930" x="403.141777" y="74.847121" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_31">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="396.141777" y="79.933059" transform="rotate(-0 396.141777 79.933059)">10</text>
+</g>
+</g>
+<g id="ytick_13">
+<g id="line2d_30">
+<g>
+<use xlink:href="#m440687b930" x="403.141777" y="40.002381" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_32">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="396.141777" y="45.088319" transform="rotate(-0 396.141777 45.088319)">12</text>
+</g>
+</g>
+<g id="text_33">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="378.713672" y="135.25916" transform="rotate(-90 378.713672 135.25916)">Cost per 1,000 operating cycles</text>
+</g>
+</g>
+<g id="line2d_31">
+<path d="M 417.429751 27.946694 
+L 465.056328 41.141832 
+L 512.682905 52.850864 
+L 607.93606 72.713194 
+L 703.189214 88.924024 
+" clip-path="url(#p179dacef12)" style="fill: none; stroke: #9aa8ba; stroke-width: 2; stroke-linecap: square"/>
+<defs>
+<path id="mddc104082b" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #9aa8ba"/>
+</defs>
+<g clip-path="url(#p179dacef12)">
+<use xlink:href="#mddc104082b" x="417.429751" y="27.946694" style="fill: #9aa8ba; stroke: #9aa8ba"/>
+<use xlink:href="#mddc104082b" x="465.056328" y="41.141832" style="fill: #9aa8ba; stroke: #9aa8ba"/>
+<use xlink:href="#mddc104082b" x="512.682905" y="52.850864" style="fill: #9aa8ba; stroke: #9aa8ba"/>
+<use xlink:href="#mddc104082b" x="607.93606" y="72.713194" style="fill: #9aa8ba; stroke: #9aa8ba"/>
+<use xlink:href="#mddc104082b" x="703.189214" y="88.924024" style="fill: #9aa8ba; stroke: #9aa8ba"/>
+</g>
+</g>
+<g id="line2d_32">
+<path d="M 417.429751 105.740026 
+L 465.056328 105.740026 
+L 512.682905 105.740026 
+L 607.93606 105.740026 
+L 703.189214 105.740026 
+" clip-path="url(#p179dacef12)" style="fill: none; stroke: #e07a3a; stroke-width: 2; stroke-linecap: square"/>
+<defs>
+<path id="mf999e1df33" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #e07a3a"/>
+</defs>
+<g clip-path="url(#p179dacef12)">
+<use xlink:href="#mf999e1df33" x="417.429751" y="105.740026" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#mf999e1df33" x="465.056328" y="105.740026" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#mf999e1df33" x="512.682905" y="105.740026" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#mf999e1df33" x="607.93606" y="105.740026" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#mf999e1df33" x="703.189214" y="105.740026" style="fill: #e07a3a; stroke: #e07a3a"/>
+</g>
+</g>
+<g id="line2d_33">
+<path d="M 417.429751 146.742562 
+L 465.056328 146.678954 
+L 512.682905 145.614929 
+L 607.93606 144.353345 
+L 703.189214 140.973548 
+" clip-path="url(#p179dacef12)" style="fill: none; stroke: #4d7f12; stroke-width: 2; stroke-linecap: square"/>
+<g clip-path="url(#p179dacef12)">
+<use xlink:href="#mf746b5aa6a" x="417.429751" y="146.742562" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mf746b5aa6a" x="465.056328" y="146.678954" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mf746b5aa6a" x="512.682905" y="145.614929" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mf746b5aa6a" x="607.93606" y="144.353345" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#mf746b5aa6a" x="703.189214" y="140.973548" style="fill: #4d7f12; stroke: #4d7f12"/>
+</g>
+</g>
+<g id="line2d_34">
+<path d="M 417.429751 156.738652 
+L 465.056328 156.954579 
+L 512.682905 156.884279 
+L 607.93606 157.930572 
+L 703.189214 150.751515 
+" clip-path="url(#p179dacef12)" style="fill: none; stroke: #0b6fa4; stroke-width: 2; stroke-linecap: square"/>
+<g clip-path="url(#p179dacef12)">
+<use xlink:href="#mcbf299de54" x="417.429751" y="156.738652" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mcbf299de54" x="465.056328" y="156.954579" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mcbf299de54" x="512.682905" y="156.884279" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mcbf299de54" x="607.93606" y="157.930572" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mcbf299de54" x="703.189214" y="150.751515" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+</g>
+</g>
+<g id="patch_6">
+<path d="M 403.141777 249.07082 
+L 403.141777 21.4475 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_7">
+<path d="M 403.141777 249.07082 
+L 717.477187 249.07082 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_34">
+<text style="font-weight: 600; font-size: 10px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="560.309482" y="15.4475" transform="rotate(-0 560.309482 15.4475)">Lead time costs little on these data</text>
+</g>
+<g id="legend_2">
+<g id="line2d_35">
+<path d="M 410.161777 197.426289 
+L 417.961777 197.426289 
+L 425.761777 197.426289 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 2; stroke-linecap: square"/>
+<g>
+<use xlink:href="#mddc104082b" x="417.961777" y="197.426289" style="fill: #9aa8ba; stroke: #9aa8ba"/>
+</g>
+</g>
+<g id="text_35">
+<text style="font-size: 7.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="432.001777" y="200.156289" transform="rotate(-0 432.001777 200.156289)">Health alarm, no failures used</text>
+</g>
+<g id="line2d_36">
+<path d="M 410.161777 210.763984 
+L 417.961777 210.763984 
+L 425.761777 210.763984 
+" style="fill: none; stroke: #e07a3a; stroke-width: 2; stroke-linecap: square"/>
+<g>
+<use xlink:href="#mf999e1df33" x="417.961777" y="210.763984" style="fill: #e07a3a; stroke: #e07a3a"/>
+</g>
+</g>
+<g id="text_36">
+<text style="font-size: 7.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="432.001777" y="213.493984" transform="rotate(-0 432.001777 213.493984)">Fixed interval</text>
+</g>
+<g id="line2d_37">
+<path d="M 410.161777 224.10168 
+L 417.961777 224.10168 
+L 425.761777 224.10168 
+" style="fill: none; stroke: #4d7f12; stroke-width: 2; stroke-linecap: square"/>
+<g>
+<use xlink:href="#mf746b5aa6a" x="417.961777" y="224.10168" style="fill: #4d7f12; stroke: #4d7f12"/>
+</g>
+</g>
+<g id="text_37">
+<text style="font-size: 7.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="432.001777" y="226.83168" transform="rotate(-0 432.001777 226.83168)">Health alarm, tuned on failures</text>
+</g>
+<g id="line2d_38">
+<path d="M 410.161777 237.439375 
+L 417.961777 237.439375 
+L 425.761777 237.439375 
+" style="fill: none; stroke: #0b6fa4; stroke-width: 2; stroke-linecap: square"/>
+<g>
+<use xlink:href="#mcbf299de54" x="417.961777" y="237.439375" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+</g>
+</g>
+<g id="text_38">
+<text style="font-size: 7.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="432.001777" y="240.169375" transform="rotate(-0 432.001777 240.169375)">Remaining-life model</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="pd2a9255f0e">
+<rect x="42.871777" y="21.4475" width="314.33541" height="227.62332"/>
+</clipPath>
+<clipPath id="p179dacef12">
+<rect x="403.141777" y="21.4475" width="314.33541" height="227.62332"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 4.</strong> Left: saving of the tuned health alarm and the remaining-life model against the fixed interval as the cost of a failure rises from 2 to 20 times a planned job (FD001). Right: cost of each policy as the lead time from alarm to maintenance rises from 0 to 30 cycles; the fixed interval is planned in advance and has no lead time.</figcaption></figure><p>Against the fixed interval, the remaining-life model's saving stayed roughly constant as the cost of a failure changed (Figure 4, left): 29% at a ratio of 2, 36% at 5 and 35% at 20. Against running to failure the saving rose from 48% to 94%, but that rise is mechanical, since the cost of running to failure grows in direct proportion to the cost of a failure. The ranking of the three planned policies did not change across the range.</p><p>Lead time cost little on these data (Figure 4, right): with 30 cycles between alarm and maintenance, about 15% of a median life, the remaining-life model cost 5.64 against 5.30 with no lead time, because its threshold was re-tuned for the longer lead and it simply acted earlier. Differences of up to about 0.3 between lead times are within run-to-run noise. This tolerance reflects the data: C-MAPSS engines give long, smooth warning before failure, and machines with short or abrupt warning would not allow it. The label-free alarm got cheaper as lead time grew, from 12.7 with no lead time to 9.2 at 30 cycles, a sign that it fires too early: delaying its maintenance only recovers life it had thrown away.</p><h3>5.5 Check on the remaining-life model</h3><p>On the official FD001 test set the model's estimates of remaining life had a root-mean-square error of 14.5 cycles (mean absolute error 10.7). A baseline that always predicts the average remaining life scored 41.9, and one that predicts remaining life from the machine's age alone scored 31.4. The model is clearly better than both and sits within the range of results reported for these data [<a href="#ref-10" class="j-cite">10</a>], but it was not tuned for this benchmark, and specialized prognostic methods may do better. The benchmark is a sanity check only: its error is dominated by early-life estimates that do not affect the maintenance decision. A better model would be expected to narrow the unused life further, but lower prediction error does not guarantee lower maintenance cost.</p></section><section class="j-sec" id="sec-6"><h2><span class="j-num">6.</span> Discussion</h2><h3>6.1 What it means for a small plant</h3><p>The results support a staged approach. A condition alarm set without failures is not a substitute for a fixed interval; on these data it cost more. A fixed interval needs failure ages too, and one set from the manufacturer's manual or from experience, which this study did not evaluate, is the realistic starting point for a plant with no history. What a plant can do from day one is collect: the condition signals the machines already produce, and a dated record of every failure, overhaul and repair, with the failure mode and the as-found condition written down. That record is what turns a health indicator from "different from new" into "close to failing".</p><aside class="j-callout"><p>Start a failure log and keep condition data now. On these data a remaining-life model paid off against a fixed interval from about five recorded failures of one kind, a tuned health alarm from 12 to 20. An alarm set without failures did no better than a fixed interval set from two or three failures.</p></aside><p>On these data the remaining-life model was the better choice from about five failures: it was cheaper than the tuned alarm on average at every count from three failures up and beat the fixed interval more often. The tuned health alarm still has a case for plants without data staff. It is simple to compute, needs no labels to build and is easy to explain, and on the one-fault-mode data its cost was not clearly different from the model's once 80 failures were available. A plant may reasonably choose it first for those reasons, accepting that it needs more failures to tune reliably and does worse when machines fail in more than one way.</p><p>The saving has to pay for the monitoring. On FD001 the remaining-life model saved 2.94 planned-job costs per 1,000 machine-cycles against the fixed interval. Read as weeks, that is about 0.15 of a planned job per machine per year: if a planned overhaul costs $10,000, about $1,500 per machine per year. Sensors, data storage and someone to keep the model running must cost less than that, per machine, before condition-based maintenance pays. Where the signals already exist in a controller or historian, that bar is easy to clear; where new sensors are needed on a few machines, it may not be.</p><h3>6.2 Limitations</h3><ul><li><strong>The data are simulated.</strong> C-MAPSS engines degrade smoothly and monotonically along one or two fault paths that the sensors capture well, with long warning before failure. That favours condition-based policies, but it also favours the fixed interval, which works best when lives cluster around a predictable wear-out age; the reliability studies cited in the introduction found most real components do not behave that way [<a href="#ref-1" class="j-cite">1</a>]. Real machines have more failure modes, sudden failures with no warning, maintenance actions that reset wear part-way, and sensors that drift or drop out. The costs here are therefore best cases for both age-based and condition-based policies against random failure behaviour, and the learning curves are likely to need more failures in practice.</li><li><strong>Complete run-to-failure histories.</strong> Each failure in the learning curve comes with full condition data from commissioning. A plant running a fixed interval records mostly suspensions, which this study did not model.</li><li><strong>Identical machines.</strong> The 100 engines are of one type. A small plant's machines often differ in make, age and duty, which reduces how much one machine's failures tell about another's.</li><li><strong>One cost model.</strong> Failures and planned jobs have fixed costs here, and the cost of monitoring and model upkeep is excluded. In a plant, the cost of a failure depends on when it happens, on what the machine was making and on spares on hand.</li><li><strong>Perfect maintenance.</strong> A planned job or a repair is assumed to return the machine to new. Partial repairs may favour condition-based policies, since they track the machine's actual state, but they also disturb the health indicator's baseline.</li><li><strong>Thresholds tuned on the training failures.</strong> Tuning on few failures overfits, which is part of what the learning curves show. A plant should re-tune as failures accumulate and keep a fixed interval as a backstop until the condition policy has proved itself on its own machines.</li></ul><h3>6.3 A practical sequence</h3><ul><li>Start a failure log now: date, machine, failure mode, parts replaced, as-found condition, hours or cycles since the last overhaul. Record overhauls before failure as well as failures.</li><li>Collect the condition signals the machines already produce, at a steady rate, with each machine's first weeks after an overhaul kept as its healthy baseline.</li><li>Set the fixed interval from the manufacturer's guidance and the failure log, using the cost of a failure against a planned job, and re-set it as the log grows.</li><li>Once about five failures of one kind are recorded, with condition data, build a remaining-life model or, where simplicity matters more, a health indicator with a tuned alarm level; run it alongside the fixed interval and judge it on maintenance cost, not on prediction error.</li><li>Where the plant's own machines will not produce enough failures, pool histories across sites or ask the equipment maker for theirs.</li></ul></section><section class="j-sec" id="sec-7"><h2><span class="j-num">7.</span> Conclusions</h2><p>This paper compared five maintenance policies on cost on NASA's C-MAPSS run-to-failure data and asked how many recorded failures condition-based maintenance needs before it beats a fixed interval.</p><ul><li>With a full failure history, a remaining-life model cost 36% less than a cost-optimized fixed interval on FD001 (95% interval 25% to 44%) and 43% less on FD003 (34% to 51%). The saving came from acting close to each machine's own end of life, not from preventing more failures.</li><li>A health alarm tuned on recorded failures also beat the fixed interval. On one fault mode it was not clearly different from the model; on two fault modes the model was clearly better.</li><li>A health alarm set without any failures cost more than a fixed interval set from the full history (clearly on FD001, marginally on FD003), because an alarm level read from healthy data fires as soon as a machine differs from new, and its cost depended heavily on how the level was calibrated. It matched only a fixed interval set from two or three failures.</li><li>With two or three recorded failures, condition policies were unreliable. The remaining-life model beat a fixed interval set from the same failures in at least 80% of runs from 5 failures; the tuned alarm only between 12 and 20.</li><li>Against the fixed interval the model's saving stayed roughly constant across failure costs, and on data with long, smooth warning periods, lead times of up to 30 cycles cost little.</li><li>For a small plant, the first step is not a model but a record: dated failures and overhauls with their modes, and the condition signals the machines already produce. Few machines of one kind, and the failures a fixed interval prevents, make pooling histories the realistic route.</li></ul><p>The data are simulated and favourable to both age-based and condition-based policies, so these numbers are best cases. The model is available for download so that a plant can rerun the comparison with its own costs and, in time, its own machines.</p><p><strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. One of the references is the author's own paper in this journal.</p><p><strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the questions and the method and checked the results.</p></section>
+    <section class="j-sec j-refs" id="references"><h2>References</h2><ol><li id="ref-1">Nowlan, F. S., &amp; Heap, H. F. (1978). <em>Reliability-centered maintenance</em> (Report No. AD-A066579). United Airlines; U.S. Department of Defense. <a href="https://apps.dtic.mil/sti/citations/ADA066579" rel="noopener" target="_blank">apps.dtic.mil/sti/citations/ADA066579</a></li><li id="ref-2">Jardine, A. K. S., Lin, D., &amp; Banjevic, D. (2006). A review on machinery diagnostics and prognostics implementing condition-based maintenance. <em>Mechanical Systems and Signal Processing, 20</em>(7), 1483–1510. <a href="https://doi.org/10.1016/j.ymssp.2005.09.012" rel="noopener" target="_blank">10.1016/j.ymssp.2005.09.012</a></li><li id="ref-3">Lei, Y., Li, N., Guo, L., Li, N., Yan, T., &amp; Lin, J. (2018). Machinery health prognostics: A systematic review from data acquisition to RUL prediction. <em>Mechanical Systems and Signal Processing, 104</em>, 799–834. <a href="https://doi.org/10.1016/j.ymssp.2017.11.016" rel="noopener" target="_blank">10.1016/j.ymssp.2017.11.016</a></li><li id="ref-4">Carvalho, T. P., Soares, F. A. A. M. N., Vita, R., Francisco, R. da P., Basto, J. P., &amp; Alcalá, S. G. S. (2019). A systematic literature review of machine learning methods applied to predictive maintenance. <em>Computers &amp; Industrial Engineering, 137</em>, 106024. <a href="https://doi.org/10.1016/j.cie.2019.106024" rel="noopener" target="_blank">10.1016/j.cie.2019.106024</a></li><li id="ref-5">Zonta, T., da Costa, C. A., da Rosa Righi, R., de Lima, M. J., da Trindade, E. S., &amp; Li, G. P. (2020). Predictive maintenance in the Industry 4.0: A systematic literature review. <em>Computers &amp; Industrial Engineering, 150</em>, 106889. <a href="https://doi.org/10.1016/j.cie.2020.106889" rel="noopener" target="_blank">10.1016/j.cie.2020.106889</a></li><li id="ref-6">International Organization for Standardization. (2018). <em>Condition monitoring and diagnostics of machines — General guidelines</em> (ISO Standard No. 17359:2018). <a href="https://www.iso.org/standard/71194.html" rel="noopener" target="_blank">www.iso.org/standard/71194.html</a></li><li id="ref-7">Lee, Q. F. (2026). The smart manufacturing AI stack for SMEs: A reference architecture and value map. <em>Chmltech Online Journal</em>, 106(41). <a href="https://www.chmltech.com/post/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map" rel="noopener" target="_blank">www.chmltech.com/post/the-smart-manufacturing-ai-stack-for-smes-a-reference-arc…</a></li><li id="ref-8">Saxena, A., Goebel, K., Simon, D., &amp; Eklund, N. (2008). Damage propagation modeling for aircraft engine run-to-failure simulation. In <em>2008 International Conference on Prognostics and Health Management</em> (pp. 1–9). IEEE. <a href="https://doi.org/10.1109/PHM.2008.4711414" rel="noopener" target="_blank">10.1109/PHM.2008.4711414</a></li><li id="ref-9">Saxena, A., &amp; Goebel, K. (2008). <em>Turbofan engine degradation simulation data set</em> [Data set]. NASA Prognostics Data Repository, NASA Ames Research Center. <a href="https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/" rel="noopener" target="_blank">www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pco…</a></li><li id="ref-10">Ramasso, E., &amp; Saxena, A. (2014). Performance benchmarking and analysis of prognostic methods for CMAPSS datasets. <em>International Journal of Prognostics and Health Management, 5</em>(2). <a href="https://doi.org/10.36001/ijphm.2014.v5i2.2236" rel="noopener" target="_blank">10.36001/ijphm.2014.v5i2.2236</a></li><li id="ref-11">Barlow, R. E., &amp; Hunter, L. C. (1960). Optimum preventive maintenance policies. <em>Operations Research, 8</em>(1), 90–100. <a href="https://doi.org/10.1287/opre.8.1.90" rel="noopener" target="_blank">10.1287/opre.8.1.90</a></li><li id="ref-12">Ledoit, O., &amp; Wolf, M. (2004). A well-conditioned estimator for large-dimensional covariance matrices. <em>Journal of Multivariate Analysis, 88</em>(2), 365–411. <a href="https://doi.org/10.1016/S0047-259X(03)00096-4" rel="noopener" target="_blank">10.1016/S0047-259X(03)00096-4</a></li><li id="ref-13">Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. <em>The Annals of Statistics, 29</em>(5), 1189–1232. <a href="https://doi.org/10.1214/aos/1013203451" rel="noopener" target="_blank">10.1214/aos/1013203451</a></li><li id="ref-14">Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., &amp; Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. <em>Journal of Machine Learning Research, 12</em>, 2825–2830. <a href="https://jmlr.org/papers/v12/pedregosa11a.html" rel="noopener" target="_blank">jmlr.org/papers/v12/pedregosa11a.html</a></li><li id="ref-15">Heimes, F. O. (2008). Recurrent neural networks for remaining useful life estimation. In <em>2008 International Conference on Prognostics and Health Management</em> (pp. 1–6). IEEE. <a href="https://doi.org/10.1109/PHM.2008.4711422" rel="noopener" target="_blank">10.1109/PHM.2008.4711422</a></li></ol></section>
+    <section class="j-cite-box"><h2>How to cite this article</h2><p>Lee, Q. F. (2026). Predictive Maintenance When Failures Are Rare: Condition Alarms, Remaining-Life Models and Fixed Intervals Compared on Cost. <em>Chmltech Online Journal</em>, <em>106</em>(42). https://www.chmltech.com/post/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost</p>
+      </section>
+  </article>
+  <aside class="aside-sticky j-aside">
+    <nav class="card j-toc" aria-label="Contents"><p class="eyebrow">Contents</p><ol><li><a href="#abstract">Abstract</a></li><li><a href="#sec-1">1. Introduction</a></li><li><a href="#sec-2">2. Data</a></li><li><a href="#sec-3">3. Maintenance Policies</a></li><li><a href="#sec-4">4. Evaluation Design</a></li><li><a href="#sec-5">5. Results</a></li><li><a href="#sec-6">6. Discussion</a></li><li><a href="#sec-7">7. Conclusions</a></li><li><a href="#references">References</a></li></ol></nav>
+    <div class="card" style="padding:22px"><p class="eyebrow">Article</p><p style="font-size:14.5px;margin:6px 0 14px">Chmltech Online Journal<br>Volume 106, Issue 42</p>
+      <button type="button" class="btn btn-ghost" data-jdl>Download PDF</button><a class="btn btn-ghost" href="#code" style="margin-top:10px;justify-content:center;text-align:center">Python code</a></div>
+    <!--ail-side--><div class="card ail-side"><p class="eyebrow">AI Leadership series</p><h3>Leading AI in a small business</h3><p>Eleven short guides for owners: strategy, budget, rules, people and results.</p><a class="btn" href="../post/ai-is-a-leadership-decision-not-an-it-project">Start with Part 1</a><a class="ail-side-link" href="../ai-leadership-scorecard">Or take the free 24-question scorecard →</a></div><!--/ail-side-->
+    <div class="card card-dark" style="padding:24px"><p class="eyebrow">Work with Chmltech</p><h3 style="font-size:20px">Discuss this research</h3><p>Talk to us about applying it in your organization.</p><a class="btn" href="../contact" style="align-self:flex-start">Contact us</a></div>
+  </aside>
+</div></section>
+<section class="section sand j-related"><div class="container">
+  <div class="section-head"><div class="stack"><p class="eyebrow">AI for smart manufacturing series</p><h2 class="h-lg">More from this series</h2></div><a class="btn btn-ghost" href="../insights#cat=chmltech-online-journal">All journal articles</a></div>
+  <div class="grid grid-3"><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="the smart manufacturing ai stack for smes: a reference architecture and value map which ai uses pay back for a small manufacturer, and what each needs first: a five-layer architecture, a 14-use-case value map and a free scoring tool. smart manufacturing artificial intelligence small and medium-sized enterprises reference architecture ai readiness use-case prioritization multi-criteria decision analysis sensitivity analysis"><div class="thumb"><img src="../assets/media/covers/thumbs/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map">The Smart Manufacturing AI Stack for SMEs: A Reference Architecture and Value Map</a></h3><p class="muted">Which AI uses pay back for a small manufacturer, and what each needs first: a five-layer architecture, a 14-use-case value map and a free scoring tool.</p><p class="meta">Vol. 106, Issue 41 · Dec 21, 2026 · 21 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="visual inspection with few defects: golden images, anomaly detection and supervised classifiers compared on cost how many good parts and how many defect pictures does automated visual inspection need before it pays? three methods compared on cost on the visa images. visual inspection anomaly detection machine vision quality control patchcore visa small and medium-sized enterprises cost of quality"><div class="thumb"><img src="../assets/media/covers/thumbs/visual-inspection-with-few-defects-golden-images-anomaly-detection-and-supervised-classifiers-compared-on-cost.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/visual-inspection-with-few-defects-golden-images-anomaly-detection-and-supervised-classifiers-compared-on-cost">Visual Inspection with Few Defects: Golden Images, Anomaly Detection and Supervised Classifiers Compared on Cost</a></h3><p class="muted">How many good parts and how many defect pictures does automated visual inspection need before it pays? Three methods compared on cost on the VisA images.</p><p class="meta">Vol. 106, Issue 43 · Dec 21, 2026 · 19 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="soft sensors when lab samples are few: how many lab results a model needs, and when to recalibrate it how many lab results a soft sensor needs to beat the last lab result, and how to keep it right as instruments drift, tested on the tennessee eastman plant. soft sensor inferential sensor partial least squares tennessee eastman process process analytics model recalibration small and medium-sized enterprises process manufacturing"><div class="thumb"><img src="../assets/media/covers/thumbs/soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it">Soft Sensors When Lab Samples Are Few: How Many Lab Results a Model Needs, and When to Recalibrate It</a></h3><p class="muted">How many lab results a soft sensor needs to beat the last lab result, and how to keep it right as instruments drift, tested on the Tennessee Eastman plant.</p><p class="meta">Vol. 106, Issue 44 · Dec 21, 2026 · 16 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="bayesian optimization or designed experiments? tuning a batch recipe with few trials and a runaway limit how many trial batches each way of tuning a recipe needs, and how many it trips, on a simulated exothermic batch reactor with a cooling limit. bayesian optimization design of experiments response surface recipe optimization batch reactor thermal runaway gaussian process small and medium-sized enterprises"><div class="thumb"><img src="../assets/media/covers/thumbs/bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit">Bayesian Optimization or Designed Experiments? Tuning a Batch Recipe with Few Trials and a Runaway Limit</a></h3><p class="muted">How many trial batches each way of tuning a recipe needs, and how many it trips, on a simulated exothermic batch reactor with a cooling limit.</p><p class="meta">Vol. 106, Issue 46 · Dec 21, 2026 · 19 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="cutting the demand charge at a small plant: load forecasts, battery peak shaving and power factor correction compared a year of 15-minute data from a small steel plant: what a battery saves on the demand charge, whether a load forecast helps, and what the power factor costs. peak shaving demand charge battery energy storage load forecasting gradient boosting power factor correction energy management small and medium-sized enterprises"><div class="thumb"><img src="../assets/media/covers/thumbs/cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared">Cutting the Demand Charge at a Small Plant: Load Forecasts, Battery Peak Shaving and Power Factor Correction Compared</a></h3><p class="muted">A year of 15-minute data from a small steel plant: what a battery saves on the demand charge, whether a load forecast helps, and what the power factor costs.</p><p class="meta">Vol. 106, Issue 47 · Dec 21, 2026 · 16 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="keeping plant ai alive: what upkeep three models need over three years, and what it costs every combination of four kinds of upkeep for three plant models, over 1,000 sets of assumptions: alarms and change control usually earn their keep. mlops model monitoring concept drift model maintenance predictive maintenance soft sensor visual inspection small and medium-sized enterprises"><div class="thumb"><img src="../assets/media/covers/thumbs/keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs">Keeping Plant AI Alive: What Upkeep Three Models Need Over Three Years, and What It Costs</a></h3><p class="muted">Every combination of four kinds of upkeep for three plant models, over 1,000 sets of assumptions: alarms and change control usually earn their keep.</p><p class="meta">Vol. 106, Issue 48 · Dec 21, 2026 · 16 min read</p></div></article></div>
+</div></section>
+<dialog class="j-dialog" id="jdl" aria-labelledby="jdl-title" data-pdf="../assets/journal/pdf/chmltech-journal-vol106-issue42.pdf" data-fname="Chmltech-Journal-Vol106-Issue42.pdf" data-title="Predictive Maintenance When Failures Are Rare: Condition Alarms, Remaining-Life Models and Fixed Intervals Compared on Cost" data-ref="Vol. 106, Issue 42">
+  <form method="dialog" class="form j-dl-form" novalidate>
+    <button type="button" class="j-dl-close" aria-label="Close">×</button>
+    <p class="eyebrow">Chmltech Online Journal · Vol. 106, Issue 42</p>
+    <h2 class="h-md" id="jdl-title">Download the PDF</h2>
+    <p class="muted j-dl-paper">Predictive Maintenance When Failures Are Rare: Condition Alarms, Remaining-Life Models and Fixed Intervals Compared on Cost</p>
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="field"><label for="jdl-name">Full name</label><input id="jdl-name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="jdl-email">Work email</label><input id="jdl-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="jdl-company">Company <span class="hint">(optional)</span></label><input id="jdl-company" name="company" autocomplete="organization"></div>
+    <label class="j-dl-consent"><input type="checkbox" name="updates" value="Yes"> Send me occasional updates on new Chmltech research and services. I can unsubscribe at any time.</label>
+    <p class="j-dl-note">We use your details to record this request and may follow up about it. See our <a href="../privacy" target="_blank" rel="noopener">privacy notice</a>.</p>
+    <button type="submit" class="btn">Download PDF</button>
+    <p class="form-status" role="status" tabindex="-1"></p>
+  </form>
+</dialog>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Predictive Maintenance When Failures Are Rare: Condition Alarms, Remaining-Life Models and Fixed Intervals Compared on Cost", "name": "Predictive Maintenance When Failures Are Rare: Condition Alarms, Remaining-Life Models and Fixed Intervals Compared on Cost", "abstract": "Small plants usually maintain machines at fixed intervals or run them to failure, and predictive maintenance needs a failure history that most of them lack. This paper compares five maintenance policies on cost rather than prediction accuracy, using NASA's simulated C-MAPSS turbofan run-to-failure data (FD001 and FD003, 100 engines each): run to failure, a fixed interval set from recorded failure ages, a health-indicator alarm set without failures, the same alarm tuned on recorded failures, and a gradient-boosted remaining-useful-life model. With a planned job costing 1, a failure 5 and a five-cycle lead time from alarm to maintenance, the remaining-life model cost 36% less than a cost-optimized fixed interval on FD001 and 43% less on FD003, by acting close to each machine's own end of life. The alarm set without failures cost more than the fixed interval (clearly on FD001, marginally on FD003), because an alarm level read from healthy data fires as soon as a machine differs from new. A learning curve over 2 to 80 recorded failures showed the remaining-life model beating a fixed interval set from the same failures in at least 80% of runs from 5 failures, and the tuned alarm only from 12 to 20. Few machines of one kind, and the failures a fixed interval prevents, mean most small plants will collect such histories slowly. The first step is a dated failure log and the condition signals the machines already produce. The data are simulated and favourable to prediction, so the savings are best cases.", "keywords": "predictive maintenance, condition-based maintenance, remaining useful life, health indicator, preventive maintenance, C-MAPSS, small and medium-sized enterprises, maintenance cost", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Person", "@id": "https://www.chmltech.com/about#quak-foo-lee", "name": "Quak Foo Lee", "url": "https://www.chmltech.com/about"}, "publisher": {"@type": "Organization", "@id": "https://www.chmltech.com/#organization", "name": "Chmltech Ltd.", "logo": {"@type": "ImageObject", "url": "https://www.chmltech.com/assets/img/chmltech-logo.png"}}, "isPartOf": {"@type": "PublicationIssue", "issueNumber": "42", "isPartOf": {"@type": "PublicationVolume", "volumeNumber": "106", "isPartOf": {"@type": "Periodical", "name": "Chmltech Online Journal"}}}, "mainEntityOfPage": "https://www.chmltech.com/post/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost", "citation": ["Nowlan, F. S., &amp; Heap, H. F. (1978). Reliability-centered maintenance (Report No. AD-A066579). United Airlines; U.S. Department of Defense.", "Jardine, A. K. S., Lin, D., &amp; Banjevic, D. (2006). A review on machinery diagnostics and prognostics implementing condition-based maintenance. Mechanical Systems and Signal Processing, 20(7), 1483–1510.", "Lei, Y., Li, N., Guo, L., Li, N., Yan, T., &amp; Lin, J. (2018). Machinery health prognostics: A systematic review from data acquisition to RUL prediction. Mechanical Systems and Signal Processing, 104, 799–834.", "Carvalho, T. P., Soares, F. A. A. M. N., Vita, R., Francisco, R. da P., Basto, J. P., &amp; Alcalá, S. G. S. (2019). A systematic literature review of machine learning methods applied to predictive maintenance. Computers &amp; Industrial Engineering, 137, 106024.", "Zonta, T., da Costa, C. A., da Rosa Righi, R., de Lima, M. J., da Trindade, E. S., &amp; Li, G. P. (2020). Predictive maintenance in the Industry 4.0: A systematic literature review. Computers &amp; Industrial Engineering, 150, 106889.", "International Organization for Standardization. (2018). Condition monitoring and diagnostics of machines — General guidelines (ISO Standard No. 17359:2018).", "Lee, Q. F. (2026). The smart manufacturing AI stack for SMEs: A reference architecture and value map. Chmltech Online Journal, 106(41).", "Saxena, A., Goebel, K., Simon, D., &amp; Eklund, N. (2008). Damage propagation modeling for aircraft engine run-to-failure simulation. In 2008 International Conference on Prognostics and Health Management (pp. 1–9). IEEE.", "Saxena, A., &amp; Goebel, K. (2008). Turbofan engine degradation simulation data set [Data set]. NASA Prognostics Data Repository, NASA Ames Research Center.", "Ramasso, E., &amp; Saxena, A. (2014). Performance benchmarking and analysis of prognostic methods for CMAPSS datasets. International Journal of Prognostics and Health Management, 5(2).", "Barlow, R. E., &amp; Hunter, L. C. (1960). Optimum preventive maintenance policies. Operations Research, 8(1), 90–100.", "Ledoit, O., &amp; Wolf, M. (2004). A well-conditioned estimator for large-dimensional covariance matrices. Journal of Multivariate Analysis, 88(2), 365–411.", "Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. The Annals of Statistics, 29(5), 1189–1232.", "Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., &amp; Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning Research, 12, 2825–2830.", "Heimes, F. O. (2008). Recurrent neural networks for remaining useful life estimation. In 2008 International Conference on Prognostics and Health Management (pp. 1–6). IEEE."], "image": "https://www.chmltech.com/assets/media/covers/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost.jpg"}</script>
+<!--exam-hub:post--><section class="section xc-sec"><div class="container stack"><p class="eyebrow">Test what you have read</p><h2 class="h-md">Free AI &amp; Agents practice exams</h2><p class="muted">Interactive exams with an explanation for every answer. No sign-up.</p><div class="xc-grid"><a class="xc" href="../exams/ai-agents/Data_Strategy_for_AI_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 4.5 3 3 0 0 0 3 3 2.5 2.5 0 0 0 3-1V5.5a2.5 2.5 0 0 0-3-1zM15 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 4.5 3 3 0 0 1-3 3 2.5 2.5 0 0 1-3-1"/></svg></span><b>Data Strategy for AI Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc" href="../exams/ai-agents/AI_Engineer_Qualification_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 11l1.6 1.6L13 9.7M8.5 16.5h7"/></svg></span><b>AI Engineer Qualification Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc" href="../exams/ai-agents/AI_API_Coding_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><b>AI API Coding Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc xc-all" href="../ai-practice-exams"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.6-.9 3 15.5-3.6.9z"/></svg></span><b>All 24 AI &amp; Agents practice exams</b><span class="xc-m">The full exam library</span><span class="xc-b">Browse all</span></a></div></div></section>
+<!--/exam-hub:post-->
+</main>
+<footer class="site-footer">
+  <div class="container top">
+    <div class="col">
+      <span class="brandline"><img src="../assets/img/chmltech-mark.png" alt="" width="44" height="44"><span>Chmltech</span></span>
+      <span>AI, Digital Transformation &amp; Operational Excellence for Canadian SMEs.</span>
+    </div>
+    <div class="col">
+      <span class="title">Explore</span>
+      <a href="../industries">Industries</a>
+      <a href="../solutions">Solutions</a>
+      <a href="../training">Training</a>
+      <a href="../courses">Free courses</a>
+      <a href="../training">Free practice exams</a>
+      <a href="../insights">Insights</a>
+      <a href="../funding">Funding finder</a>
+      <a href="../business-strategy-toolkit">SME toolkits</a>
+      <a href="../ai-tools">AI tools landscape</a>
+      <a href="../open-source-llm-leaderboard">Open-source models</a>
+      <a href="../projects">Projects</a>
+      <a href="../about">About Chmltech</a>
+    </div>
+    <div class="col">
+      <span class="title">Contact</span>
+      <span>Chmltech Ltd.</span>
+      <span>Vancouver, British Columbia, Canada</span>
+      <a href="mailto:info@chmltech.com">info@chmltech.com</a>
+      <a href="../book">Book a strategy call</a>
+    </div>
+    <div class="col">
+      <span class="title">Follow</span>
+      <!-- TODO: replace with Chmltech profile URLs -->
+      <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
+      <a href="https://twitter.com/" rel="noopener">X (Twitter)</a>
+    </div>
+  </div>
+  <div class="container bottom">
+    <span>© <span data-year>2026</span> Chmltech Ltd. All rights reserved. · <a href="../privacy">Privacy</a></span>
+    <span>Advisory Services · Business Consulting · Executive Coaching</span>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=60d2bb4b" defer></script>
+<script src="../assets/js/journal.js?v=ef88a89c" defer></script>
+<script src="../assets/js/vendor/katex/katex.min.js" defer></script>
+<script src="../assets/js/vendor/katex/auto-render.min.js" defer></script>
+<script src="../assets/js/math.js?v=32bece4b" defer></script>
+</body>
+</html>

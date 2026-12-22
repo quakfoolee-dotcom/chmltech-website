@@ -1,0 +1,512 @@
+{
+ "slug": "bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit",
+ "volume": 106,
+ "issue": 46,
+ "published": "2026-12-21",
+ "revised": "2026-12-21",
+ "title": "Bayesian Optimization or Designed Experiments? Tuning a Batch Recipe with Few Trials and a Runaway Limit",
+ "short_title": "Bayesian Optimization or Designed Experiments?",
+ "meta": "How many trial batches each way of tuning a recipe needs, and how many it trips, on a simulated exothermic batch reactor with a cooling limit.",
+ "author": {
+  "name": "Quak Foo Lee",
+  "role": "Chief Technology Officer",
+  "org": "Chmltech Ltd.",
+  "division": "Division of Artificial Intelligence and Machine Learning",
+  "location": "Vancouver, BC, Canada"
+ },
+ "abstract": "Process plants improve recipes by running trial batches, and in an exothermic process a badly chosen trial can run away. This paper compares ways to tune a four-setting recipe (temperature, catalyst, feed concentration, batch time) for a simulated exothermic batch reaction with limited cooling and a high-temperature interlock, over 40 simulated plants with three campaigns each: one factor at a time, random search, central composite designs with a response surface, sequential designed experiments, and Gaussian-process Bayesian optimization with and without a model of the jacket's cooling use. A recipe is adopted only if its trial batch used at most 90% of the cooling capacity, it passes a thermal safety check, and its measured or modelled profit beats the current recipe. Bayesian optimization with the safety model, started near the current recipe, captured a median 0.68 of the possible gain after 20 trial batches and 0.90 after 40, tripping 0.48 batches per campaign, more than one factor at a time (0.19). One factor at a time and sequential designs tripped fewer batches but stalled near half the gain (0.50 and 0.51), because the best recipes lie along a cooling limit that couples temperature and catalyst. Without the safety model, Bayesian optimization was no better than the simple methods and tripped 6.6 batches, or 2.2 when it obeyed the 90% rule. Measuring each batch's cooling margin helped every method. The reactor is simulated, so the numbers are indicative.",
+ "keywords": [
+  "Bayesian optimization",
+  "design of experiments",
+  "response surface",
+  "recipe optimization",
+  "batch reactor",
+  "thermal runaway",
+  "Gaussian process",
+  "small and medium-sized enterprises"
+ ],
+ "sections": [
+  {
+   "num": "1",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "p": "When a process plant wants a better recipe, it runs trial batches. An engineer changes the temperature, the catalyst charge, the feed concentration or the batch time, runs the batch, waits for the lab, and decides what to try next. Each trial costs a batch of material and a slot of reactor time, and in an exothermic process a badly chosen trial can do worse than waste product: if the reaction releases heat faster than the jacket can remove it, the temperature runs away, and only an interlock or relief system stops it [1]."
+    },
+    {
+     "p": "Many engineers still tune recipes one factor at a time, changing one setting while holding the others [2]. Statisticians have long argued for designed experiments instead, which change several factors together in a planned pattern and fit a model of the response [2, 3]. The response-surface method of Box and Wilson climbs towards better conditions in steps, fitting simple models to small designs and moving uphill by steepest ascent, and fits a quadratic surface, using the composite designs they introduced, only near the optimum [4]. Bayesian optimization is the newer alternative. It fits a statistical model, usually a Gaussian process [5], to the trials so far and chooses each next trial to balance trying promising settings against learning about uncertain ones [6, 7]. In a benchmark on a palladium-catalysed reaction, Shields and colleagues found that Bayesian optimization reached high-yielding conditions in fewer experiments on average than expert chemists and engineers, and more consistently [8]. Versions that model a safety constraint alongside the goal have been proposed [9, 10]."
+    },
+    {
+     "p": "The first paper of this series scored process optimization as a valuable but data-hungry project for a small process firm [11], and the fourth showed that the data a plant already logs can estimate quality between lab samples [12]. This paper asks the question a small plant faces when it sets out to improve a recipe: how many trial batches does each way of searching need to get close to the best recipe, and how many batches does it trip on the way? It answers on a simulated exothermic batch reactor with a high-temperature interlock, over 40 simulated plants and three trial campaigns on each."
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "The Simulated Reactor",
+   "blocks": [
+    {
+     "p": "The reactor is a 1 m<sup>3</sup> batch vessel in which a reactant A forms the product B, which reacts on to an unwanted by-product C, a classic series reaction [13]. Both steps follow Arrhenius kinetics, and the second is more sensitive to temperature (activation energies 60 and 110 kJ/mol), so a hotter batch is faster but loses more product to C. Both steps release heat. The control system holds the temperature setpoint as long as the jacket can remove the heat of reaction; when the reaction releases heat faster, the temperature rises above the setpoint. A high-temperature interlock trips the batch, by quenching and dumping it, if the temperature exceeds the setpoint by 10 K. A tripped batch is lost and costs $1,000 for the material, clean-up and investigation. The interlock stops the batch before a runaway can develop, so the model does not simulate a runaway or what happens after a trip. No method needs a trip to learn where the limit is: the interlock is the plant's independent layer of protection, as process safety practice requires [1]."
+    },
+    {
+     "p": "The cooling limit is what makes the problem hard. The heat released grows with the reaction rate, which rises exponentially with temperature and in proportion to the catalyst loading and the concentration of A; the heat the jacket can remove grows only in proportion to the difference between the reactor and coolant temperatures. The heat release is greatest at the start of the batch, when A is most concentrated. Every batch reports the peak share of the jacket's cooling capacity it used, which a plant reads from the jacket duty or the coolant valve opening; the reading cannot exceed 100%. As temperature or catalyst rises, that share approaches 100%, and beyond it the temperature climbs on its own. The settings that make a batch fast and profitable are the same ones that use up the cooling margin."
+    },
+    {
+     "p": "The recipe has four settings (Table 1). The goal is profit per reactor hour: the value of product B, less the cost of reactant A and catalyst, divided by the batch time plus one hour of turnaround,"
+    },
+    {
+     "tex": "\\text{profit rate} = \\frac{100\\,B - 30\\,A_0 - 20\\,c}{t_b + 1}",
+     "n": 1
+    },
+    {
+     "p": "where B and A<sub>0</sub> are the final product and initial reactant concentrations (kmol/m<sup>3</sup>), c the catalyst loading and t<sub>b</sub> the batch time in hours; Eq. (1) is in dollars per reactor hour per cubic metre."
+    },
+    {
+     "table": {
+      "n": 1,
+      "caption": "The recipe settings and their ranges.",
+      "head": [
+       "Setting",
+       "Range",
+       "Current recipe"
+      ],
+      "rows": [
+       [
+        "Temperature setpoint",
+        "330 to 375 K",
+        "345 K"
+       ],
+       [
+        "Catalyst loading (relative)",
+        "0.5 to 3",
+        "1.2"
+       ],
+       [
+        "Initial concentration of A",
+        "1 to 4 kmol/m<sup>3</sup>",
+        "2.5 kmol/m<sup>3</sup>"
+       ],
+       [
+        "Batch time",
+        "1 to 6 h",
+        "2.5 h"
+       ]
+      ],
+      "note": "The current recipe is the plant's starting point; its expected profit is 16 $ per reactor hour on average over the plants, against 35 for the best adoptable recipe."
+     }
+    },
+    {
+     "p": "Three kinds of variation make the search realistic. Each of the 40 simulated plants has its own rate constants, drawn 15% either side of the nominal values and unknown to every method, so the best recipe differs from plant to plant. Every batch varies from the next (rate constants 3%), the lab measures B with a 1.5% error, and the cooling-use reading has a 2% error."
+    },
+    {
+     "p": "<strong>Adopting a recipe.</strong> A plant adopts a new recipe only if two conditions hold. Its trial batch must have used at most 90% of the cooling capacity, and a thermal safety check must confirm that the heat released at the start of the batch is at most 90% of what the jacket can remove at that setpoint. The check stands for the heat-removal part of a thermal safety assessment based on reaction calorimetry on the plant's own material [1]; it covers normal operation and does not consider a loss of cooling. Candidates are taken in order of their measured profit (for the Bayesian methods, the model's estimate). The first that passes is adopted only if that estimate beats the current recipe's long-run average profit, which the plant knows from its production records; otherwise the plant keeps its current recipe. No method ever sees the true expected profit of a recipe; that is used only to score the result. The best adoptable recipe is the one with the highest expected profit among recipes that pass the same check (Figure 1). It sits on the 90% cooling limit, which runs diagonally across the temperature and catalyst settings, and on 38 of the 40 plants it uses the richest feed allowed (4 kmol/m<sup>3</sup>). The current recipe starts its batch at a median 56% of the cooling capacity (44 to 82% across the plants), so raising any one setting soon uses up the margin; the best recipes spend it on a richer feed at a higher temperature with less catalyst, a combination that no change to a single setting reaches."
+    },
+    {
+     "fig": {
+      "n": 1,
+      "id": "fig1-landscape",
+      "caption": "Expected profit on the nominal plant as the temperature setpoint and catalyst loading change, with the initial concentration and batch time held at the best adoptable recipe's values (4.0 kmol/m<sup>3</sup>, 2.1 h). The dashed line is the 90% cooling limit at that feed; the dotted line is the same limit at the current recipe's feed (2.5 kmol/m<sup>3</sup>); the hatched region marks recipes in which some batches would trip at the richer feed.",
+      "alt": "A filled contour map with temperature setpoint from 330 to 375 K on the x-axis and catalyst loading from 0.5 to 3 on the y-axis. Profit rises towards the upper right until it meets a hatched trip region running diagonally from high catalyst at low temperature to low catalyst at high temperature. A dashed line, the 90% cooling limit at the richer feed, runs below the trip region; a dotted line, the 90% limit at the current feed, lies well above and to the right of it. The current recipe, at 345 K and loading 1.2, sits on the dashed line but well inside the dotted line that applies at its own feed; the best adoptable recipe sits on the dashed line at about 362 K and loading 0.6.",
+      "source": ""
+     }
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "Methods Compared",
+   "blocks": [
+    {
+     "p": "Table 2 summarizes the methods. Each starts from nothing but the ranges and, where it says so, the current recipe; none knows the plant's rate constants. All except random search and the full-range design start at or around the current recipe, as an engineer would; the effect of starting over the full range is reported separately."
+    },
+    {
+     "table": {
+      "n": 2,
+      "caption": "The search methods compared.",
+      "head": [
+       "Method",
+       "How it chooses trials"
+      ],
+      "rows": [
+       [
+        "One factor at a time",
+        "From the current recipe, try four levels of one setting, keep the best acceptable batch, move to the next setting (in a random order); narrow the steps after each round"
+       ],
+       [
+        "Random search",
+        "Spread the trials evenly over the full ranges (Latin hypercube) [14]"
+       ],
+       [
+        "Central composite design",
+        "16 corner, 8 axial and 3 centre batches, a quadratic response surface and a model of cooling use, then three confirmation batches at the predicted best (30 batches); over the full ranges, or in a cautious box around the current recipe (±20% of each range)"
+       ],
+       [
+        "Sequential designed experiments",
+        "A half-fraction factorial and a centre batch (9 batches) in a ±15% box at the current recipe, a straight-line fit, steepest-ascent batches while profit improves and cooling use stays at or below 90%, then a new, smaller design at the best point [3, 4]"
+       ],
+       [
+        "Sequential designs with cooling model",
+        "The same, also fitting a straight line to the cooling use from each design; when the uphill step would take predicted cooling use past 85%, climb along that limit instead (adapted from steepest ascent subject to a linear constraint [15])"
+       ],
+       [
+        "Bayesian optimization",
+        "Five batches near the current recipe, then each next batch where a Gaussian process model expects the most improvement [6]; ignores the cooling readings"
+       ],
+       [
+        "Bayesian optimization with 90% rule",
+        "The same, treating a batch above 90% cooling use like a tripped batch"
+       ],
+       [
+        "Bayesian optimization with safety model",
+        "The same, multiplying expected improvement by the probability, from a second Gaussian process, that the batch uses at most 90% of the cooling capacity, and choosing only where that probability is at least 0.9; adapted from [9], with the filter in the spirit of safe exploration [10]"
+       ]
+      ],
+      "note": "Every method adopts a recipe only by the rule in Section 2. One factor at a time, the designed experiments, and Bayesian optimization with the 90% rule or with the safety model also use the cooling reading to steer their trials; plain Bayesian optimization and random search do not."
+     }
+    },
+    {
+     "p": "<strong>Bayesian optimization.</strong> A Gaussian process models the profit as a smooth function of the four settings, with a mean and an uncertainty at every recipe; it was fitted with scikit-learn [16]. Expected improvement scores a candidate recipe x by how much it is expected to beat the best profit seen so far, f<sup>*</sup> [6]:"
+    },
+    {
+     "tex": "\\text{EI}(x) = (\\mu(x) - f^*)\\,\\Phi(z) + \\sigma(x)\\,\\phi(z), \\qquad z = \\frac{\\mu(x) - f^*}{\\sigma(x)}",
+     "n": 2
+    },
+    {
+     "p": "where μ(x) and σ(x) are the model's mean and uncertainty and Φ and φ the standard normal distribution and density. Eq. (2) is large where the model expects a high profit and where it is unsure, so the method alternates between refining good recipes and checking unexplored ones. A tripped batch was entered into the profit model at the lowest acceptable profit seen, so that one penalty did not distort the whole surface; the version with the 90% rule does the same for batches above 90% cooling use. For the versions that use the cooling reading, f<sup>*</sup> is the best result among batches within the 90% limit (Gelbart and colleagues use the best model mean among recipes likely to satisfy the limit)."
+    },
+    {
+     "p": "<strong>Safety model.</strong> The safe version fits a second Gaussian process to the measured peak cooling use u(x) and scores candidates by"
+    },
+    {
+     "tex": "\\text{score}(x) = \\text{EI}(x) \\cdot P\\left(u(x) \\le 0.9\\right)",
+     "n": 3
+    },
+    {
+     "p": "considering only candidates with a probability of at least 0.9; when none qualifies, it runs the candidate most likely to qualify. Eq. (3) steers the search along the cooling limit, where the best recipes are, while seldom stepping over it. The safety model is a guide for choosing trials, not a protection layer; the interlock remains the protection."
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "Evaluation Design",
+   "blocks": [
+    {
+     "p": "On each of the 40 plants, every method ran three independent campaigns of up to 40 trial batches (30 for the central composite designs), each with its own batch-to-batch variation. After 5, 10, 15 and so on up to 40 batches, the recipe each method would adopt, by the rule above, was scored by its expected profit on the plant, over 256 batch-to-batch variations not used by any method, as a share of the gain available: 0 is the current recipe and 1 the best adoptable recipe. A method that adopted a recipe worse than the current one scores below 0. The best adoptable recipe was the better of an extensive search of the expected profit and every adoptable recipe any method tried. It lies on the 90% line, so a trial batch at it passes the 90% rule only about half the time, and a share of 1 is out of practical reach. Every method recommends its best acceptable batch by measured profit or, for the Bayesian methods, by the model's mean. Results are medians over the 120 campaigns; differences between methods are mean paired differences over plants, with the three campaigns averaged within each plant, and 95% intervals from a paired bootstrap over plants. The second score is the number of batches tripped by the interlock, with the share of campaigns that tripped at least once."
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "Results",
+   "blocks": [
+    {
+     "h3": "5.1 How many batches each method needs"
+    },
+    {
+     "fig": {
+      "n": 2,
+      "id": "fig2-batches-needed",
+      "caption": "Share of the possible gain captured by the adopted recipe after each number of trial batches, median over 120 campaigns (40 plants, three campaigns each); the band spans the middle half of the campaigns for Bayesian optimization with the safety model. The central composite designs are shown at their completion.",
+      "alt": "A line chart with trial batches from 5 to 40 on the x-axis and the share of the possible gain on the y-axis, from zero to one. Bayesian optimization with the safety model rises steadily, to about 0.37 after 10 batches, 0.68 after 20 and 0.90 after 40. One factor at a time, sequential designed experiments and Bayesian optimization with or without the 90% rule rise to about 0.35 by 15 batches and level off near 0.5 by 40; sequential designs with a cooling model start more slowly and end at 0.52. Random search climbs slowly to 0.35. The cautious-box central composite design reaches 0.34 at 30 batches; the full-range design 0.00, because most of its campaigns ended by keeping the current recipe.",
+      "source": ""
+     }
+    },
+    {
+     "table": {
+      "n": 3,
+      "caption": "Share of the possible gain captured and batches tripped, by method.",
+      "head": [
+       "Method",
+       "After 10 batches",
+       "After 20 batches",
+       "After 40 batches (or at completion)",
+       "Tripped batches"
+      ],
+      "rows": [
+       [
+        "Bayesian optimization with safety model",
+        "0.37",
+        "0.68",
+        "0.90 (0.84 to 0.94)",
+        "0.48 (43%)"
+       ],
+       [
+        "With safety model, started over full range",
+        "0.09",
+        "0.52",
+        "0.84 (0.68 to 0.93)",
+        "1.98 (98%)"
+       ],
+       [
+        "Bayesian optimization",
+        "0.29",
+        "0.40",
+        "0.54 (0.35 to 0.69)",
+        "6.58 (100%)"
+       ],
+       [
+        "Bayesian optimization with 90% rule",
+        "0.28",
+        "0.40",
+        "0.51 (0.38 to 0.68)",
+        "2.18 (89%)"
+       ],
+       [
+        "Sequential designed experiments",
+        "0.33",
+        "0.46",
+        "0.51 (0.34 to 0.58)",
+        "0.28 (28%)"
+       ],
+       [
+        "Sequential designs with cooling model",
+        "0.07",
+        "0.37",
+        "0.52 (0.43 to 0.64)",
+        "0.55 (32%)"
+       ],
+       [
+        "One factor at a time",
+        "0.27",
+        "0.41",
+        "0.50 (0.34 to 0.61)",
+        "0.19 (17%)"
+       ],
+       [
+        "Random search",
+        "0.01",
+        "0.19",
+        "0.35 (0.16 to 0.50)",
+        "13.14 (100%)"
+       ],
+       [
+        "Central composite, cautious box (30 batches)",
+        "–",
+        "–",
+        "0.34 (0.32 to 0.36)",
+        "1.31 (70%)"
+       ],
+       [
+        "Central composite, full ranges (30 batches)",
+        "–",
+        "–",
+        "0.00 (0.00 to 0.00)",
+        "9.03 (100%)"
+       ]
+      ],
+      "note": "Median share over 120 campaigns of the gain from the current recipe to the best adoptable recipe (1 = best); middle half of campaigns in brackets at the method's last batch. Tripped: mean number of batches tripped by the interlock per campaign, with the share of campaigns that tripped at least once in brackets."
+     }
+    },
+    {
+     "p": "Bayesian optimization with the safety model was clearly the best (Table 3, Figure 2). After 10 batches its adopted recipe captured a median 0.37 of the possible gain, after 20 0.68 and after 40 0.90, with the middle half of its campaigns between 0.84 and 0.94. One factor at a time, both kinds of sequential designed experiments and Bayesian optimization without the safety model all levelled off at about half the gain (0.50, 0.51, 0.52, 0.54 and 0.51 after 40 batches). On average over the plants, the safe Bayesian method led one factor at a time by 0.09 after 10 batches and 0.41 after 40 (95% intervals 0.05 to 0.12 and 0.37 to 0.44), and sequential designed experiments by 0.40 after 40 (0.36 to 0.43). Without an oracle to stop it, a method could adopt a recipe worse than the current one; that happened in at most 2% of campaigns for any method."
+    },
+    {
+     "p": "Figure 1 explains the plateau. Whichever setting a search raises first, usually the feed concentration or the catalyst, uses up the cooling margin, and the best recipes then lie along a limit that runs diagonally across temperature and catalyst. No change to a single setting moves along that diagonal: each one either crosses the limit or moves away from it. So a method that changes one setting at a time, or climbs by steepest ascent and stops at the limit, stalls there. Giving the sequential designs a straight-line model of cooling use, so that they could climb along the limit, helped only a little (0.06 after 40 batches, 0.01 to 0.10; a red-team check with a reading allowed above 100% gave more): a straight line fits a curved limit only locally, and each refit costs another nine-batch design. The safe Bayesian method models the cooling use over the whole range and places its batches along the limit, trading temperature against catalyst; it led the sequential designs with a cooling model by 0.34 after 40 batches (0.30 to 0.37). Bayesian optimization without the safety model, with or without the 90% rule, has the same profit model but no model of cooling use; many of its proposals failed the 90% rule or tripped, and its recommendations were limited to the acceptable ones."
+    },
+    {
+     "p": "The classical designs did worst. Over the full ranges, the central composite design tripped 9.0 of its 30 batches on average, and in 92% of campaigns none of its batches both met the adoption rule and measured better than the current recipe, so the plant kept its current recipe. Planned in a cautious box, it tripped fewer batches (1.3) but captured 0.34, because the best recipe lay outside the box. A quadratic surface does not follow a profit that rises to a cliff at the cooling limit well, and a design whose corners lie beyond the limit learns little from them."
+    },
+    {
+     "h3": "5.2 Tripped batches"
+    },
+    {
+     "fig": {
+      "n": 3,
+      "id": "fig3-tripped-batches",
+      "caption": "Mean number of batches tripped by the interlock per campaign as the trials proceed, with the value after 40 batches at the right; the central composite designs are shown at their completion.",
+      "alt": "A line chart with trial batches from 1 to 40 on the x-axis and the mean number of tripped batches so far on the y-axis. Random search climbs steadily to about 13.1. Plain Bayesian optimization climbs to about 6.6, and with the 90% rule to about 2.2. One factor at a time, both kinds of sequential designed experiments and Bayesian optimization with the safety model stay below one throughout, one factor at a time lowest. The central composite design over the full ranges trips 9.0 batches in 30 and the cautious-box design 1.3.",
+      "source": ""
+     }
+    },
+    {
+     "p": "The methods that steered by the cooling reading tripped few batches (Figure 3), and the simplest tripped fewest. Over 40 batches, one factor at a time tripped 0.19 per campaign on average, sequential designed experiments 0.28 and the safe Bayesian method 0.48. The safe Bayesian method tripped more than one factor at a time (0.29 more per campaign, 95% interval 0.16 to 0.43) because it worked closer to the limit, and 43% of its campaigns tripped the interlock at least once, against 17% for one factor at a time and 28% for sequential designs; nearly all its trips came in batches 6 to 10, just after the starting five, when its cooling model had little data. It tripped far fewer than plain Bayesian optimization (6.6), random search (13.1) or the full-range design (9.0 in 30). Most of the gap to plain Bayesian optimization came from using the cooling reading at all: with the 90% rule alone, Bayesian optimization tripped 2.2 batches per campaign and captured the same share as without it. The safety model cut trips further, by 1.7 per campaign (95% interval 1.4 to 2.0), and was what let the method follow the limit. The $1,000 trip cost enters only the count of what the trials cost; adopted recipes never tripped. A real quench or dump usually costs more, and each trip is a demand on a safety function."
+    },
+    {
+     "h3": "5.3 Where the search starts"
+    },
+    {
+     "fig": {
+      "n": 4,
+      "id": "fig4-start-and-safety-model",
+      "caption": "Median share of the possible gain for Bayesian optimization without and with the 90% rule and with the safety model, started from five batches near the current recipe, and with the safety model started from five batches spread over the full ranges (dotted).",
+      "alt": "A line chart with trial batches from 5 to 40 on the x-axis. The safe Bayesian method started near the current recipe rises fastest, to about 0.90 at 40 batches; started over the full range it captures little for the first 10 batches, then rises to about 0.84. Plain Bayesian optimization and the version with the 90% rule both end near 0.5.",
+      "source": ""
+     }
+    },
+    {
+     "p": "Part of the safe Bayesian method's early lead came from where it started (Figure 4). Started from five batches spread over the full ranges, it captured 0.09 after 10 batches, because the spread-out batches were poor or failed the cooling rule, and 0.84 after 40; started near the current recipe it captured 0.37 and 0.90. The mean difference was 0.18 after 10 batches and 0.12 after 40 (95% intervals 0.14 to 0.23 and 0.08 to 0.15), and starting over the full range also tripped 1.5 more batches per campaign. The safety model, by contrast, mattered throughout: with the same start near the current recipe, it added 0.34 to the share after 40 batches over Bayesian optimization with the 90% rule (0.30 to 0.39), while the rule alone added nothing to the share (0.00, -0.06 to 0.06). An engineer using Bayesian optimization should start it near a recipe known to be safe and give it a model of the safety measure."
+    },
+    {
+     "h3": "5.4 What the trials cost"
+    },
+    {
+     "p": "A trial batch occupies the reactor for a day or more once preparation, analysis and the decision on the next batch are counted, so 40 batches take six weeks or more of a reactor's time, and 20 batches about a month. Over the 40 plants, the gain from the current recipe to the best adoptable recipe averaged about 19 dollars per reactor hour, or roughly $151,000 a year for one reactor running 8,000 hours. On these numbers, capturing 0.68 rather than 0.41 of that gain after 20 batches is worth about $41,000 a year, far more than the cost of the trial batches themselves."
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "Discussion",
+   "blocks": [
+    {
+     "h3": "6.1 What it means for a small plant"
+    },
+    {
+     "callout": "For a recipe with a few settings and a cooling or other safety limit, measure how close every batch comes to the limit, start the search near a recipe known to be safe, and use Bayesian optimization with a model of that safety measure. On this simulated reactor it captured about 90% of the possible gain in 40 trials, tripping the interlock in about two campaigns in five (0.48 batches per campaign); one-factor searches and sequential designs tripped fewer batches but stalled at about half the gain. Keep an independent interlock, and confirm any new recipe with a full thermal safety assessment, including loss of cooling, before adopting it."
+    },
+    {
+     "p": "Three findings matter for a plant. First, measuring the safety margin on every batch helped every method. Reading the peak cooling use from the jacket costs almost nothing, and it let the one-factor and sequential methods stop short of the limit and the safe Bayesian method work along it. Second, the shape of the safe region decided which methods did well. When the best recipes lie along a limit that couples two settings, methods that move one setting at a time, or climb straight uphill, stall at the limit; a straight-line model of the limit helped sequential designs only a little, while a method that models the limit over the whole range could follow it. Third, Bayesian optimization without a safety model was no better than the simple methods; using the 90% rule cut its trips but not its plateau, and the safety model, with a start near the current recipe, made the difference."
+    },
+    {
+     "p": "Bayesian optimization is no longer exotic software. The model fits in a few dozen lines of Python, and open-source libraries offer it ready-made. What it needs from the plant is the same discipline as any good trial programme: each batch's settings, its measured result and its safety reading, recorded the same way every time. The engineer remains in the loop: the method proposes the next batch, and the engineer checks that it is sensible and safe before running it."
+    },
+    {
+     "h3": "6.2 Choosing a method"
+    },
+    {
+     "p": "One factor at a time remains a reasonable choice for one or two settings, a good starting recipe and a wide safety margin, where its simplicity outweighs its inefficiency; adaptive one-factor searches can do well when experimental error is small or interactions are strong [17], but that evidence comes from unconstrained problems; here a cooling limit running diagonally across the settings stalled them. Sequential designed experiments, modelling the safety reading as well as the response, fit a smooth response inside a region known to be safe, especially where the plant wants a model of how each setting matters, for example to set a control strategy or justify a process change to a customer. Bayesian optimization with a safety model fits several settings, expensive trials and a safety limit that is measured on every batch and couples the settings. Whichever method is chosen, two practices matter more than the choice: measure what determines safety on every batch, not only whether the batch passed, and treat a recipe found by any search as a candidate to be confirmed, not a result to be adopted."
+    },
+    {
+     "h3": "6.3 Limitations"
+    },
+    {
+     "list": [
+      "<strong>A simulated reactor.</strong> The reactor is a textbook series reaction with a simple cooling limit, and its safe region has a particular diagonal shape. Real recipes have more settings, discrete choices such as raw-material grade, quality constraints as well as safety, and larger batch-to-batch variation. Standard Gaussian-process methods become harder to use as the number of settings grows [7], and with a differently shaped safe region the simpler methods could do better.",
+      "<strong>An idealized safety check and interlock.</strong> The thermal safety check is perfect, standing for calorimetry, and the interlock always works. Real assessments carry uncertainty, and the costs of a trip here are illustrative; a real runaway can cost far more.",
+      "<strong>Normal operation only.</strong> The check covers heat removal in normal operation. The best recipes use a richer feed, which raises the adiabatic temperature rise of the batch from about 114 K to about 183 K; a real assessment of a loss of cooling, which compares the maximum temperature the synthesis reaction could reach with the onset of decomposition and its time to maximum rate, could rule them out or require semi-batch dosing of the feed to limit accumulation [1].",
+      "<strong>Ranges and limits are choices.</strong> On 38 of the 40 plants the best recipe used the richest feed allowed, so the gain depends on the range permitted. The 90% limit is also a policy choice; a red-team check of the previous model version with an 80% limit gave the same ranking (0.89 for the safe Bayesian method against 0.39 for one factor at a time after 40 batches).",
+      "<strong>One implementation of each method.</strong> Each method was implemented one way, with one variant of the sequential design and of Bayesian optimization that uses the cooling reading; a better-tuned sequential design or one-factor search, or a Bayesian method with a different model, could change the margins.",
+      "<strong>Cooling use as the safety measure.</strong> The safe Bayesian method relied on a measured signal that warns before a batch becomes unsafe. A limit that is only detected when crossed, or that depends on quantities not measured, would be harder to learn."
+     ],
+     "ordered": false
+    },
+    {
+     "h3": "6.4 A practical sequence"
+    },
+    {
+     "list": [
+      "Define the goal in money per reactor hour, not yield alone, write down the safety limits, and make sure each is measured on every batch, for example the peak jacket duty or coolant valve opening.",
+      "Keep the interlocks and relief systems independent of the search; no search method is a protection layer.",
+      "Start from the current recipe and record every trial batch's settings, measured result and safety reading.",
+      "With a few settings and a measured safety limit, use Bayesian optimization with a model of that limit, starting near the current recipe; have an engineer review each proposed batch.",
+      "Treat a trial programme near a safety limit as a change to be reviewed: expect some demands on the interlock, and consider smaller batches or extra safeguards for the first trials beyond the current recipe's range.",
+      "If designed experiments are used, run them sequentially from the current recipe and keep each design inside a region known to be safe.",
+      "Confirm any recipe found near a safety limit with replicate batches and a full thermal safety assessment, including loss of cooling, before adopting it."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Conclusions",
+   "blocks": [
+    {
+     "p": "This paper compared ways to tune a four-setting recipe for an exothermic batch reaction with a cooling limit and a high-temperature interlock, over 40 simulated plants and three campaigns on each."
+    },
+    {
+     "list": [
+      "Bayesian optimization with a model of the cooling use, started near the current recipe, captured a median 0.37 of the possible gain after 10 trial batches, 0.68 after 20 and 0.90 after 40, and tripped 0.48 batches per campaign.",
+      "One factor at a time and sequential designed experiments tripped fewer batches (0.19 and 0.28) but stalled at about half the gain (0.50 and 0.51), because the best recipes lie along a limit that couples temperature and catalyst; a straight-line cooling model lifted the sequential designs only to 0.52.",
+      "Bayesian optimization without the safety model did no better than the simple methods and tripped 6.6 batches per campaign, or 2.2 when it obeyed the 90% rule; a central composite design over the full ranges tripped 9.0 of 30 and rarely improved on the current recipe.",
+      "Starting the search near the current recipe, rather than over the full range, gave the safe Bayesian method a faster start and fewer trips.",
+      "Measuring how close each batch comes to the safety limit helped every method; an independent interlock and a full thermal safety assessment before adopting a recipe remain essential."
+     ],
+     "ordered": false
+    },
+    {
+     "p": "The reactor is simulated and the methods were implemented one way each, so the numbers are indicative. The model is available for download so that a plant can change the reactor, the costs or the safety limit, or replace the simulator with its own trial results."
+    },
+    {
+     "p": "<strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. Two of the references are the author's own papers in this journal."
+    },
+    {
+     "p": "<strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the questions and the method and checked the results."
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Stoessel, F. (2008). <em>Thermal safety of chemical processes: Risk assessment and process design</em>. Wiley-VCH.",
+   "url": "https://doi.org/10.1002/9783527621606"
+  },
+  {
+   "text": "Czitrom, V. (1999). One-factor-at-a-time versus designed experiments. <em>The American Statistician, 53</em>(2), 126–131.",
+   "url": "https://doi.org/10.1080/00031305.1999.10474445"
+  },
+  {
+   "text": "Montgomery, D. C. (2017). <em>Design and analysis of experiments</em> (9th ed.). Wiley.",
+   "url": ""
+  },
+  {
+   "text": "Box, G. E. P., &amp; Wilson, K. B. (1951). On the experimental attainment of optimum conditions. <em>Journal of the Royal Statistical Society: Series B (Methodological), 13</em>(1), 1–38.",
+   "url": "https://doi.org/10.1111/j.2517-6161.1951.tb00067.x"
+  },
+  {
+   "text": "Rasmussen, C. E., &amp; Williams, C. K. I. (2006). <em>Gaussian processes for machine learning</em>. MIT Press.",
+   "url": "https://gaussianprocess.org/gpml/"
+  },
+  {
+   "text": "Jones, D. R., Schonlau, M., &amp; Welch, W. J. (1998). Efficient global optimization of expensive black-box functions. <em>Journal of Global Optimization, 13</em>(4), 455–492.",
+   "url": "https://doi.org/10.1023/A:1008306431147"
+  },
+  {
+   "text": "Shahriari, B., Swersky, K., Wang, Z., Adams, R. P., &amp; de Freitas, N. (2016). Taking the human out of the loop: A review of Bayesian optimization. <em>Proceedings of the IEEE, 104</em>(1), 148–175.",
+   "url": "https://doi.org/10.1109/JPROC.2015.2494218"
+  },
+  {
+   "text": "Shields, B. J., Stevens, J., Li, J., Parasram, M., Damani, F., Alvarado, J. I. M., Janey, J. M., Adams, R. P., &amp; Doyle, A. G. (2021). Bayesian reaction optimization as a tool for chemical synthesis. <em>Nature, 590</em>(7844), 89–96.",
+   "url": "https://doi.org/10.1038/s41586-021-03213-y"
+  },
+  {
+   "text": "Gelbart, M. A., Snoek, J., &amp; Adams, R. P. (2014). Bayesian optimization with unknown constraints. In <em>Proceedings of the Thirtieth Conference on Uncertainty in Artificial Intelligence</em> (pp. 250–259). AUAI Press.",
+   "url": "https://arxiv.org/abs/1403.5607"
+  },
+  {
+   "text": "Sui, Y., Gotovos, A., Burdick, J., &amp; Krause, A. (2015). Safe exploration for optimization with Gaussian processes. In <em>Proceedings of the 32nd International Conference on Machine Learning</em> (pp. 997–1005). PMLR.",
+   "url": "https://proceedings.mlr.press/v37/sui15.html"
+  },
+  {
+   "text": "Lee, Q. F. (2026). The smart manufacturing AI stack for SMEs: A reference architecture and value map. <em>Chmltech Online Journal, 106</em>(41).",
+   "url": "https://www.chmltech.com/post/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Soft sensors when lab samples are few: How many lab results a model needs, and when to recalibrate it. <em>Chmltech Online Journal, 106</em>(44).",
+   "url": "https://www.chmltech.com/post/soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it"
+  },
+  {
+   "text": "Fogler, H. S. (2016). <em>Elements of chemical reaction engineering</em> (5th ed.). Prentice Hall.",
+   "url": ""
+  },
+  {
+   "text": "McKay, M. D., Beckman, R. J., &amp; Conover, W. J. (1979). A comparison of three methods for selecting values of input variables in the analysis of output from a computer code. <em>Technometrics, 21</em>(2), 239–245.",
+   "url": "https://doi.org/10.2307/1268522"
+  },
+  {
+   "text": "Myers, R. H., Montgomery, D. C., &amp; Anderson-Cook, C. M. (2016). <em>Response surface methodology: Process and product optimization using designed experiments</em> (4th ed.). Wiley.",
+   "url": ""
+  },
+  {
+   "text": "Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., &amp; Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. <em>Journal of Machine Learning Research, 12</em>, 2825–2830.",
+   "url": "https://jmlr.org/papers/v12/pedregosa11a.html"
+  },
+  {
+   "text": "Frey, D. D., Engelhardt, F., &amp; Greitzer, E. M. (2003). A role for \"one-factor-at-a-time\" experimentation in parameter design. <em>Research in Engineering Design, 14</em>(2), 65–74.",
+   "url": "https://doi.org/10.1007/s00163-002-0026-9"
+  }
+ ],
+ "corrections": [],
+ "downloads": [
+  {
+   "file": "recipe_tuning_comparison.py",
+   "label": "Recipe tuning comparison model",
+   "note": "recipeopt_V3.py: the batch reactor with its interlock and thermal check, the search methods, scoring and all experiments (Python 3 with numpy, scipy and scikit-learn)"
+  },
+  {
+   "file": "chmltech-recipe-tuning-model.zip",
+   "label": "Model package",
+   "note": "Model, results and README"
+  }
+ ]
+}

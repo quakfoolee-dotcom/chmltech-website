@@ -1,0 +1,3945 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Bayesian Optimization vs Design of Experiments</title>
+<meta name="description" content="How many trial batches each way of tuning a recipe needs, and how many it trips, on a simulated exothermic batch reactor with a cooling limit.">
+<link rel="canonical" href="https://www.chmltech.com/post/bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chmltech Ltd.">
+<meta property="og:title" content="Bayesian Optimization vs Design of Experiments">
+<meta property="og:description" content="How many trial batches each way of tuning a recipe needs, and how many it trips, on a simulated exothermic batch reactor with a cooling limit.">
+<meta property="og:image" content="https://www.chmltech.com/assets/media/covers/bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/styles.css?v=0ea1fd53">
+<meta property="og:url" content="https://www.chmltech.com/post/bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit">
+<meta property="og:locale" content="en_CA">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:author" content="https://www.chmltech.com/about">
+<script type="application/ld+json" data-seo="v1">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.chmltech.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://www.chmltech.com/insights"},{"@type":"ListItem","position":3,"name":"Bayesian Optimization vs Design of Experiments","item":"https://www.chmltech.com/post/bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit"}]}]}</script>
+<link rel="stylesheet" href="../assets/css/journal.css?v=684f952a">
+<link rel="stylesheet" href="../assets/js/vendor/katex/katex.min.css">
+<meta name="citation_title" content="Bayesian Optimization or Designed Experiments? Tuning a Batch Recipe with Few Trials and a Runaway Limit">
+<meta name="citation_author" content="Quak Foo Lee">
+<meta name="citation_publication_date" content="2026/12/21">
+<meta name="citation_journal_title" content="Chmltech Online Journal">
+<meta name="citation_volume" content="106">
+<meta name="citation_issue" content="46">
+<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)chmltech\.com$/.test(l.location.hostname))return;try{var q=new URLSearchParams(l.location.search).get("notrack");if(q==="on")localStorage.setItem("chm_notrack","1");if(q==="off")localStorage.removeItem("chm_notrack");if(q)alert("Chmltech analytics "+(q==="on"?"OFF":"ON")+" for this browser.");if(localStorage.getItem("chm_notrack")==="1")return;}catch(e){}c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zcd5uqw2cz");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../"><img src="../assets/img/chmltech-logo.png" alt="Chmltech" width="85" height="62"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Primary">
+      <a href="../">Home</a>
+      <a href="../industries">Industries</a>
+      <a href="../solutions">Solutions</a>
+      <a href="../training">Training</a>
+      <a href="../insights">Insights</a>
+      <a href="../courses">Courses</a>
+      <div class="nav-dd" data-nav-dd><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-ai">AI<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-dd-menu" id="nav-dd-ai"><a href="../llm-leaderboard"><strong>AI Models</strong><span>LLM leaderboard: scores and cost</span></a><a href="../open-source-llm-leaderboard"><strong>Open-Source Models</strong><span>Hugging Face models you can run yourself</span></a><a href="../ai-tools"><strong>AI Tools Landscape</strong><span>1,019 tools mapped, with cost per output</span></a><a href="../post/ai-is-a-leadership-decision-not-an-it-project" class="nav-dd-sep"><strong>AI Leadership series</strong><span>11 guides for owners: strategy, budget, rules, people</span></a></div></div>
+      <div class="nav-dd" data-nav-dd><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-tk">Toolkits<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-dd-menu" id="nav-dd-tk"><a href="../business-strategy-toolkit"><strong>Business Strategy</strong><span>PESTLE, Five Forces, competitors, SWOT, TOWS</span></a><a href="../digital-ai-adoption-toolkit"><strong>Digital &amp; AI Adoption</strong><span>AI use cases, scoring and a three-pilot plan</span></a><a href="../operations-excellence-toolkit"><strong>Operations Excellence</strong><span>OEE, waste walk, 5-Why and an improvement plan</span></a><a href="../financial-health-toolkit"><strong>Financial Health &amp; Cash</strong><span>Cash cycle, ratio check and a 13-week cash flow</span></a></div></div>
+      <a href="../digital-assessment">Digital Assessment</a>
+      <a href="../funding">Funding</a>
+      <a href="../contact">Contact</a>
+      <a class="btn" href="../book">Book Online</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark j-hero">
+  <div class="container stack-lg">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../insights">Insights</a> / <a href="../insights#cat=chmltech-online-journal">Chmltech Online Journal</a></p>
+    <p class="j-masthead"><span>Chmltech Online Journal</span><span>Volume 106, Issue 46</span><span>Research article</span></p>
+    <h1 class="h-xl j-title">Bayesian Optimization or Designed Experiments? Tuning a Batch Recipe with Few Trials and a Runaway Limit</h1>
+    <div class="j-author"><strong>Quak Foo Lee</strong><span>Chief Technology Officer, Chmltech Ltd.</span><span>Division of Artificial Intelligence and Machine Learning · Vancouver, BC, Canada</span></div>
+    <p class="post-meta"><span>Published December 21, 2026</span><span>19 min read</span></p>
+  </div>
+</section>
+<section class="section j-wrap"><div class="container layout-aside">
+  <article class="prose j-paper">
+    <section class="j-abstract" id="abstract"><h2>Abstract</h2><p>Process plants improve recipes by running trial batches, and in an exothermic process a badly chosen trial can run away. This paper compares ways to tune a four-setting recipe (temperature, catalyst, feed concentration, batch time) for a simulated exothermic batch reaction with limited cooling and a high-temperature interlock, over 40 simulated plants with three campaigns each: one factor at a time, random search, central composite designs with a response surface, sequential designed experiments, and Gaussian-process Bayesian optimization with and without a model of the jacket's cooling use. A recipe is adopted only if its trial batch used at most 90% of the cooling capacity, it passes a thermal safety check, and its measured or modelled profit beats the current recipe. Bayesian optimization with the safety model, started near the current recipe, captured a median 0.68 of the possible gain after 20 trial batches and 0.90 after 40, tripping 0.48 batches per campaign, more than one factor at a time (0.19). One factor at a time and sequential designs tripped fewer batches but stalled near half the gain (0.50 and 0.51), because the best recipes lie along a cooling limit that couples temperature and catalyst. Without the safety model, Bayesian optimization was no better than the simple methods and tripped 6.6 batches, or 2.2 when it obeyed the 90% rule. Measuring each batch's cooling margin helped every method. The reactor is simulated, so the numbers are indicative.</p>
+      <p class="j-keywords"><strong>Keywords:</strong> Bayesian optimization; design of experiments; response surface; recipe optimization; batch reactor; thermal runaway; Gaussian process; small and medium-sized enterprises</p></section>
+    <aside class="j-dl-box"><div><strong>Download this paper as a PDF</strong> <span>Free. Formatted for printing, with all figures and references.</span></div>
+      <button type="button" class="btn" data-jdl>Download PDF</button></aside>
+    <aside class="j-code-box" id="code"><div><strong>Download the Python code</strong> <span>Free, no sign-up. Run it on your own data before changing anything in the plant.</span></div><ul><li><a href="../assets/journal/code/recipe_tuning_comparison.py" download><strong>Recipe tuning comparison model</strong> <code>recipe_tuning_comparison.py</code></a><span>recipeopt_V3.py: the batch reactor with its interlock and thermal check, the search methods, scoring and all experiments (Python 3 with numpy, scipy and scikit-learn)</span></li><li><a href="../assets/journal/code/chmltech-recipe-tuning-model.zip" download><strong>Model package</strong> <code>chmltech-recipe-tuning-model.zip</code></a><span>Model, results and README</span></li></ul></aside>
+    <section class="j-sec" id="sec-1"><h2><span class="j-num">1.</span> Introduction</h2><p>When a process plant wants a better recipe, it runs trial batches. An engineer changes the temperature, the catalyst charge, the feed concentration or the batch time, runs the batch, waits for the lab, and decides what to try next. Each trial costs a batch of material and a slot of reactor time, and in an exothermic process a badly chosen trial can do worse than waste product: if the reaction releases heat faster than the jacket can remove it, the temperature runs away, and only an interlock or relief system stops it [<a href="#ref-1" class="j-cite">1</a>].</p><p>Many engineers still tune recipes one factor at a time, changing one setting while holding the others [<a href="#ref-2" class="j-cite">2</a>]. Statisticians have long argued for designed experiments instead, which change several factors together in a planned pattern and fit a model of the response [<a href="#ref-2" class="j-cite">2</a>, <a href="#ref-3" class="j-cite">3</a>]. The response-surface method of Box and Wilson climbs towards better conditions in steps, fitting simple models to small designs and moving uphill by steepest ascent, and fits a quadratic surface, using the composite designs they introduced, only near the optimum [<a href="#ref-4" class="j-cite">4</a>]. Bayesian optimization is the newer alternative. It fits a statistical model, usually a Gaussian process [<a href="#ref-5" class="j-cite">5</a>], to the trials so far and chooses each next trial to balance trying promising settings against learning about uncertain ones [<a href="#ref-6" class="j-cite">6</a>, <a href="#ref-7" class="j-cite">7</a>]. In a benchmark on a palladium-catalysed reaction, Shields and colleagues found that Bayesian optimization reached high-yielding conditions in fewer experiments on average than expert chemists and engineers, and more consistently [<a href="#ref-8" class="j-cite">8</a>]. Versions that model a safety constraint alongside the goal have been proposed [<a href="#ref-9" class="j-cite">9</a>, <a href="#ref-10" class="j-cite">10</a>].</p><p>The first paper of this series scored process optimization as a valuable but data-hungry project for a small process firm [<a href="#ref-11" class="j-cite">11</a>], and the fourth showed that the data a plant already logs can estimate quality between lab samples [<a href="#ref-12" class="j-cite">12</a>]. This paper asks the question a small plant faces when it sets out to improve a recipe: how many trial batches does each way of searching need to get close to the best recipe, and how many batches does it trip on the way? It answers on a simulated exothermic batch reactor with a high-temperature interlock, over 40 simulated plants and three trial campaigns on each.</p></section><section class="j-sec" id="sec-2"><h2><span class="j-num">2.</span> The Simulated Reactor</h2><p>The reactor is a 1 m<sup>3</sup> batch vessel in which a reactant A forms the product B, which reacts on to an unwanted by-product C, a classic series reaction [<a href="#ref-13" class="j-cite">13</a>]. Both steps follow Arrhenius kinetics, and the second is more sensitive to temperature (activation energies 60 and 110 kJ/mol), so a hotter batch is faster but loses more product to C. Both steps release heat. The control system holds the temperature setpoint as long as the jacket can remove the heat of reaction; when the reaction releases heat faster, the temperature rises above the setpoint. A high-temperature interlock trips the batch, by quenching and dumping it, if the temperature exceeds the setpoint by 10 K. A tripped batch is lost and costs $1,000 for the material, clean-up and investigation. The interlock stops the batch before a runaway can develop, so the model does not simulate a runaway or what happens after a trip. No method needs a trip to learn where the limit is: the interlock is the plant's independent layer of protection, as process safety practice requires [<a href="#ref-1" class="j-cite">1</a>].</p><p>The cooling limit is what makes the problem hard. The heat released grows with the reaction rate, which rises exponentially with temperature and in proportion to the catalyst loading and the concentration of A; the heat the jacket can remove grows only in proportion to the difference between the reactor and coolant temperatures. The heat release is greatest at the start of the batch, when A is most concentrated. Every batch reports the peak share of the jacket's cooling capacity it used, which a plant reads from the jacket duty or the coolant valve opening; the reading cannot exceed 100%. As temperature or catalyst rises, that share approaches 100%, and beyond it the temperature climbs on its own. The settings that make a batch fast and profitable are the same ones that use up the cooling margin.</p><p>The recipe has four settings (Table 1). The goal is profit per reactor hour: the value of product B, less the cost of reactant A and catalyst, divided by the batch time plus one hour of turnaround,</p><div class="j-eq j-tex" role="math"><span class="j-eq-body">\[\text{profit rate} = \frac{100\,B - 30\,A_0 - 20\,c}{t_b + 1}\]</span><span class="j-eq-n">(1)</span></div><p>where B and A<sub>0</sub> are the final product and initial reactant concentrations (kmol/m<sup>3</sup>), c the catalyst loading and t<sub>b</sub> the batch time in hours; Eq. (1) is in dollars per reactor hour per cubic metre.</p><figure class="j-table" id="table-1"><figcaption><strong>Table 1.</strong> The recipe settings and their ranges.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Setting</th><th>Range</th><th>Current recipe</th></tr></thead><tbody><tr><td>Temperature setpoint</td><td>330 to 375 K</td><td>345 K</td></tr><tr><td>Catalyst loading (relative)</td><td>0.5 to 3</td><td>1.2</td></tr><tr><td>Initial concentration of A</td><td>1 to 4 kmol/m<sup>3</sup></td><td>2.5 kmol/m<sup>3</sup></td></tr><tr><td>Batch time</td><td>1 to 6 h</td><td>2.5 h</td></tr></tbody></table></div><p class="j-table-note">The current recipe is the plant's starting point; its expected profit is 16 $ per reactor hour on average over the plants, against 35 for the best adoptable recipe.</p></figure><p>Three kinds of variation make the search realistic. Each of the 40 simulated plants has its own rate constants, drawn 15% either side of the nominal values and unknown to every method, so the best recipe differs from plant to plant. Every batch varies from the next (rate constants 3%), the lab measures B with a 1.5% error, and the cooling-use reading has a 2% error.</p><p><strong>Adopting a recipe.</strong> A plant adopts a new recipe only if two conditions hold. Its trial batch must have used at most 90% of the cooling capacity, and a thermal safety check must confirm that the heat released at the start of the batch is at most 90% of what the jacket can remove at that setpoint. The check stands for the heat-removal part of a thermal safety assessment based on reaction calorimetry on the plant's own material [<a href="#ref-1" class="j-cite">1</a>]; it covers normal operation and does not consider a loss of cooling. Candidates are taken in order of their measured profit (for the Bayesian methods, the model's estimate). The first that passes is adopted only if that estimate beats the current recipe's long-run average profit, which the plant knows from its production records; otherwise the plant keeps its current recipe. No method ever sees the true expected profit of a recipe; that is used only to score the result. The best adoptable recipe is the one with the highest expected profit among recipes that pass the same check (Figure 1). It sits on the 90% cooling limit, which runs diagonally across the temperature and catalyst settings, and on 38 of the 40 plants it uses the richest feed allowed (4 kmol/m<sup>3</sup>). The current recipe starts its batch at a median 56% of the cooling capacity (44 to 82% across the plants), so raising any one setting soon uses up the margin; the best recipes spend it on a richer feed at a higher temperature with less catalyst, a combination that no change to a single setting reaches.</p><figure class="j-fig" id="figure-1"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-1-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 583.544288 377.64" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-1-t">A filled contour map with temperature setpoint from 330 to 375 K on the x-axis and catalyst loading from 0.5 to 3 on the y-axis. Profit rises towards the upper right until it meets a hatched trip region running diagonally from high catalyst at low temperature to low catalyst at high temperature. A dashed line, the 90% cooling limit at the richer feed, runs below the trip region; a dotted line, the 90% limit at the current feed, lies well above and to the right of it. The current recipe, at 345 K and loading 1.2, sits on the dashed line but well inside the dotted line that applies at its own feed; the best adoptable recipe sits on the dashed line at about 362 K and loading 0.6.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 377.64 
+L 583.544288 377.64 
+L 583.544288 0 
+L 0 0 
+L 0 377.64 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 45.252324 335.47082 
+L 490.877652 335.47082 
+L 490.877652 20.86625 
+L 45.252324 20.86625 
+L 45.252324 335.47082 
+z
+" style="fill: none"/>
+</g>
+<g id="QuadContourSet_1">
+<path d="M 55.155109 335.47082 
+L 65.057894 335.47082 
+L 72.54721 335.47082 
+L 65.057894 331.592007 
+L 59.276424 328.479608 
+L 55.155109 326.057558 
+L 47.611244 321.488395 
+L 45.252324 319.929037 
+L 45.252324 321.488395 
+L 45.252324 328.479608 
+L 45.252324 335.47082 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: #f0f6fd"/>
+<path d="M 65.057894 331.592007 
+L 72.54721 335.47082 
+L 74.960679 335.47082 
+L 84.863464 335.47082 
+L 94.76625 335.47082 
+L 104.669035 335.47082 
+L 108.876845 335.47082 
+L 104.669035 333.424624 
+L 94.875401 328.479608 
+L 94.76625 328.419592 
+L 84.863464 322.88642 
+L 82.433507 321.488395 
+L 74.960679 316.808842 
+L 71.354076 314.497182 
+L 65.057894 310.107385 
+L 61.392452 307.50597 
+L 55.155109 302.692055 
+L 52.370664 300.514757 
+L 45.252324 294.461619 
+L 45.252324 300.514757 
+L 45.252324 307.50597 
+L 45.252324 314.497182 
+L 45.252324 319.929037 
+L 47.611244 321.488395 
+L 55.155109 326.057558 
+L 59.276424 328.479608 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: #e2edf8"/>
+<path d="M 104.669035 333.424624 
+L 108.876845 335.47082 
+L 114.57182 335.47082 
+L 124.474605 335.47082 
+L 134.37739 335.47082 
+L 140.549204 335.47082 
+L 134.37739 332.589209 
+L 125.888599 328.479608 
+L 124.474605 327.734605 
+L 114.57182 322.407905 
+L 112.899881 321.488395 
+L 104.669035 316.569413 
+L 101.280795 314.497182 
+L 94.76625 310.173131 
+L 90.819777 307.50597 
+L 84.863464 303.141318 
+L 81.327979 300.514757 
+L 74.960679 295.389076 
+L 72.666342 293.523544 
+L 65.057894 286.822263 
+L 64.730921 286.532332 
+L 57.361989 279.541119 
+L 55.155109 277.28013 
+L 50.546021 272.549906 
+L 45.252324 266.670833 
+L 45.252324 272.549906 
+L 45.252324 279.541119 
+L 45.252324 286.532332 
+L 45.252324 293.523544 
+L 45.252324 294.461619 
+L 52.370664 300.514757 
+L 55.155109 302.692055 
+L 61.392452 307.50597 
+L 65.057894 310.107385 
+L 71.354076 314.497182 
+L 74.960679 316.808842 
+L 82.433507 321.488395 
+L 84.863464 322.88642 
+L 94.76625 328.419592 
+L 94.875401 328.479608 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: #d4e4f4"/>
+<path d="M 134.37739 332.589209 
+L 140.549204 335.47082 
+L 144.280175 335.47082 
+L 154.18296 335.47082 
+L 164.085745 335.47082 
+L 169.064645 335.47082 
+L 164.085745 333.230609 
+L 154.18296 328.625865 
+L 153.872818 328.479608 
+L 144.280175 323.555518 
+L 140.364777 321.488395 
+L 134.37739 318.055694 
+L 128.309286 314.497182 
+L 124.474605 312.059961 
+L 117.437831 307.50597 
+L 114.57182 305.498982 
+L 107.555076 300.514757 
+L 104.669035 298.299321 
+L 98.515494 293.523544 
+L 94.76625 290.381984 
+L 90.208789 286.532332 
+L 84.863464 281.660642 
+L 82.550467 279.541119 
+L 75.460197 272.549906 
+L 74.960679 272.025079 
+L 68.815778 265.558694 
+L 65.057894 261.299759 
+L 62.645966 258.567481 
+L 56.868919 251.576268 
+L 55.155109 249.370339 
+L 51.425378 244.585056 
+L 46.336721 237.593843 
+L 45.252324 236.020448 
+L 45.252324 237.593843 
+L 45.252324 244.585056 
+L 45.252324 251.576268 
+L 45.252324 258.567481 
+L 45.252324 265.558694 
+L 45.252324 266.670833 
+L 50.546021 272.549906 
+L 55.155109 277.28013 
+L 57.361989 279.541119 
+L 64.730921 286.532332 
+L 65.057894 286.822263 
+L 72.666342 293.523544 
+L 74.960679 295.389076 
+L 81.327979 300.514757 
+L 84.863464 303.141318 
+L 90.819777 307.50597 
+L 94.76625 310.173131 
+L 101.280795 314.497182 
+L 104.669035 316.569413 
+L 112.899881 321.488395 
+L 114.57182 322.407905 
+L 124.474605 327.734605 
+L 125.888599 328.479608 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: #c6dbef"/>
+<path d="M 154.18296 328.625865 
+L 164.085745 333.230609 
+L 169.064645 335.47082 
+L 173.98853 335.47082 
+L 183.891315 335.47082 
+L 193.7941 335.47082 
+L 195.433902 335.47082 
+L 193.7941 334.758322 
+L 183.891315 330.381349 
+L 179.702591 328.479608 
+L 173.98853 325.65255 
+L 165.791376 321.488395 
+L 164.085745 320.547201 
+L 154.18296 314.979754 
+L 153.338138 314.497182 
+L 144.280175 308.891997 
+L 142.080246 307.50597 
+L 134.37739 302.259511 
+L 131.852717 300.514757 
+L 124.474605 295.01206 
+L 122.501761 293.523544 
+L 114.57182 287.07541 
+L 113.909902 286.532332 
+L 105.954708 279.541119 
+L 104.669035 278.330108 
+L 98.564097 272.549906 
+L 94.76625 268.688472 
+L 91.69794 265.558694 
+L 85.302211 258.567481 
+L 84.863464 258.059617 
+L 79.266198 251.576268 
+L 74.960679 246.231163 
+L 73.633394 244.585056 
+L 68.303635 237.593843 
+L 65.057894 233.060491 
+L 63.292886 230.60263 
+L 58.538862 223.611418 
+L 55.155109 218.326576 
+L 54.057414 216.620205 
+L 49.774986 209.628992 
+L 45.744122 202.63778 
+L 45.252324 201.74655 
+L 45.252324 202.63778 
+L 45.252324 209.628992 
+L 45.252324 216.620205 
+L 45.252324 223.611418 
+L 45.252324 230.60263 
+L 45.252324 236.020448 
+L 46.336721 237.593843 
+L 51.425378 244.585056 
+L 55.155109 249.370339 
+L 56.868919 251.576268 
+L 62.645966 258.567481 
+L 65.057894 261.299759 
+L 68.815778 265.558694 
+L 74.960679 272.025079 
+L 75.460197 272.549906 
+L 82.550467 279.541119 
+L 84.863464 281.660642 
+L 90.208789 286.532332 
+L 94.76625 290.381984 
+L 98.515494 293.523544 
+L 104.669035 298.299321 
+L 107.555076 300.514757 
+L 114.57182 305.498982 
+L 117.437831 307.50597 
+L 124.474605 312.059961 
+L 128.309286 314.497182 
+L 134.37739 318.055694 
+L 140.364777 321.488395 
+L 144.280175 323.555518 
+L 153.872818 328.479608 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: #afd1e7"/>
+<path d="M 183.891315 330.381349 
+L 193.7941 334.758322 
+L 195.433902 335.47082 
+L 203.696885 335.47082 
+L 213.59967 335.47082 
+L 220.345114 335.47082 
+L 213.59967 332.606493 
+L 204.157618 328.479608 
+L 203.696885 328.25966 
+L 193.7941 323.469586 
+L 189.79404 321.488395 
+L 183.891315 318.310333 
+L 176.954924 314.497182 
+L 173.98853 312.730466 
+L 165.368974 307.50597 
+L 164.085745 306.665761 
+L 154.829853 300.514757 
+L 154.18296 300.051516 
+L 145.180308 293.523544 
+L 144.280175 292.821669 
+L 136.298092 286.532332 
+L 134.37739 284.907686 
+L 128.0869 279.541119 
+L 124.474605 276.237224 
+L 120.470314 272.549906 
+L 114.57182 266.732559 
+L 113.387605 265.558694 
+L 106.753335 258.567481 
+L 104.669035 256.230097 
+L 100.531587 251.576268 
+L 94.76625 244.651104 
+L 94.711345 244.585056 
+L 89.18935 237.593843 
+L 84.863464 231.756422 
+L 84.008339 230.60263 
+L 79.081499 223.611418 
+L 74.960679 217.403326 
+L 74.440073 216.620205 
+L 70.00339 209.628992 
+L 65.81525 202.63778 
+L 65.057894 201.316148 
+L 61.800953 195.646567 
+L 57.988268 188.655354 
+L 55.155109 183.197841 
+L 54.355998 181.664141 
+L 50.863246 174.672929 
+L 47.54026 167.681716 
+L 45.252324 162.648048 
+L 45.252324 167.681716 
+L 45.252324 174.672929 
+L 45.252324 181.664141 
+L 45.252324 188.655354 
+L 45.252324 195.646567 
+L 45.252324 201.74655 
+L 45.744122 202.63778 
+L 49.774986 209.628992 
+L 54.057414 216.620205 
+L 55.155109 218.326576 
+L 58.538862 223.611418 
+L 63.292886 230.60263 
+L 65.057894 233.060491 
+L 68.303635 237.593843 
+L 73.633394 244.585056 
+L 74.960679 246.231163 
+L 79.266198 251.576268 
+L 84.863464 258.059617 
+L 85.302211 258.567481 
+L 91.69794 265.558694 
+L 94.76625 268.688472 
+L 98.564097 272.549906 
+L 104.669035 278.330108 
+L 105.954708 279.541119 
+L 113.909902 286.532332 
+L 114.57182 287.07541 
+L 122.501761 293.523544 
+L 124.474605 295.01206 
+L 131.852717 300.514757 
+L 134.37739 302.259511 
+L 142.080246 307.50597 
+L 144.280175 308.891997 
+L 153.338138 314.497182 
+L 154.18296 314.979754 
+L 164.085745 320.547201 
+L 165.791376 321.488395 
+L 173.98853 325.65255 
+L 179.702591 328.479608 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: #97c6df"/>
+<path d="M 213.59967 332.606493 
+L 220.345114 335.47082 
+L 223.502455 335.47082 
+L 233.405241 335.47082 
+L 243.308026 335.47082 
+L 244.438476 335.47082 
+L 243.308026 335.007624 
+L 233.405241 330.892284 
+L 227.73646 328.479608 
+L 223.502455 326.506874 
+L 213.59967 321.797019 
+L 212.960223 321.488395 
+L 203.696885 316.622399 
+L 199.729904 314.497182 
+L 193.7941 311.050172 
+L 187.794259 307.50597 
+L 183.891315 305.015661 
+L 176.942049 300.514757 
+L 173.98853 298.454816 
+L 167.010585 293.523544 
+L 164.085745 291.303523 
+L 157.871946 286.532332 
+L 154.18296 283.496658 
+L 149.424163 279.541119 
+L 144.280175 274.966917 
+L 141.585341 272.549906 
+L 134.37739 265.643433 
+L 134.289583 265.558694 
+L 127.452781 258.567481 
+L 124.474605 255.325726 
+L 121.049607 251.576268 
+L 115.041395 244.585056 
+L 114.57182 244.009424 
+L 109.362254 237.593843 
+L 104.669035 231.458495 
+L 104.016432 230.60263 
+L 98.943248 223.611418 
+L 94.76625 217.521993 
+L 94.14902 216.620205 
+L 89.581995 209.628992 
+L 85.255496 202.63778 
+L 84.863464 201.976475 
+L 81.117883 195.646567 
+L 77.184415 188.655354 
+L 74.960679 184.520357 
+L 73.425982 181.664141 
+L 69.829519 174.672929 
+L 66.397443 167.681716 
+L 65.057894 164.840615 
+L 63.102305 160.690503 
+L 59.943869 153.699291 
+L 56.919461 146.708078 
+L 55.155109 142.466756 
+L 54.011355 139.716865 
+L 51.207577 132.725653 
+L 48.502526 125.73444 
+L 45.891565 118.743227 
+L 45.252324 117.005472 
+L 45.252324 118.743227 
+L 45.252324 125.73444 
+L 45.252324 132.725653 
+L 45.252324 139.716865 
+L 45.252324 146.708078 
+L 45.252324 153.699291 
+L 45.252324 160.690503 
+L 45.252324 162.648048 
+L 47.54026 167.681716 
+L 50.863246 174.672929 
+L 54.355998 181.664141 
+L 55.155109 183.197841 
+L 57.988268 188.655354 
+L 61.800953 195.646567 
+L 65.057894 201.316148 
+L 65.81525 202.63778 
+L 70.00339 209.628992 
+L 74.440073 216.620205 
+L 74.960679 217.403326 
+L 79.081499 223.611418 
+L 84.008339 230.60263 
+L 84.863464 231.756422 
+L 89.18935 237.593843 
+L 94.711345 244.585056 
+L 94.76625 244.651104 
+L 100.531587 251.576268 
+L 104.669035 256.230097 
+L 106.753335 258.567481 
+L 113.387605 265.558694 
+L 114.57182 266.732559 
+L 120.470314 272.549906 
+L 124.474605 276.237224 
+L 128.0869 279.541119 
+L 134.37739 284.907686 
+L 136.298092 286.532332 
+L 144.280175 292.821669 
+L 145.180308 293.523544 
+L 154.18296 300.051516 
+L 154.829853 300.514757 
+L 164.085745 306.665761 
+L 165.368974 307.50597 
+L 173.98853 312.730466 
+L 176.954924 314.497182 
+L 183.891315 318.310333 
+L 189.79404 321.488395 
+L 193.7941 323.469586 
+L 203.696885 328.25966 
+L 204.157618 328.479608 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: #7ab6d9"/>
+<path d="M 233.405241 330.892284 
+L 243.308026 335.007624 
+L 244.438476 335.47082 
+L 253.210811 335.47082 
+L 263.113596 335.47082 
+L 268.289365 335.47082 
+L 263.113596 333.404498 
+L 253.210811 329.380492 
+L 251.032333 328.479608 
+L 243.308026 324.972087 
+L 235.781261 321.488395 
+L 233.405241 320.287996 
+L 223.502455 315.205021 
+L 222.144981 314.497182 
+L 213.59967 309.6624 
+L 209.850304 307.50597 
+L 203.696885 303.682259 
+L 198.675588 300.514757 
+L 193.7941 297.200189 
+L 188.45399 293.523544 
+L 183.891315 290.152988 
+L 179.05247 286.532332 
+L 173.98853 282.477879 
+L 170.363485 279.541119 
+L 164.085745 274.111484 
+L 162.299485 272.549906 
+L 154.789025 265.558694 
+L 154.18296 264.960642 
+L 147.768547 258.567481 
+L 144.280175 254.878084 
+L 141.185881 251.576268 
+L 135.000869 244.585056 
+L 134.37739 243.842857 
+L 129.171868 237.593843 
+L 124.474605 231.634143 
+L 123.667347 230.60263 
+L 118.460744 223.611418 
+L 114.57182 218.1126 
+L 113.523232 216.620205 
+L 108.837419 209.628992 
+L 104.669035 203.0949 
+L 104.379139 202.63778 
+L 100.135284 195.646567 
+L 96.08808 188.655354 
+L 94.76625 186.274438 
+L 92.222649 181.664141 
+L 88.53066 174.672929 
+L 84.994235 167.681716 
+L 84.863464 167.413376 
+L 81.60744 160.690503 
+L 78.349524 153.699291 
+L 75.216363 146.708078 
+L 74.960679 146.126501 
+L 72.145569 139.716865 
+L 69.115876 132.725653 
+L 66.148945 125.73444 
+L 65.057894 123.191198 
+L 63.124155 118.743227 
+L 60.001803 111.752015 
+L 56.903948 104.760802 
+L 55.155109 100.869413 
+L 53.7147 97.769589 
+L 50.306282 90.778377 
+L 46.974568 83.787164 
+L 45.252324 80.209995 
+L 45.252324 83.787164 
+L 45.252324 90.778377 
+L 45.252324 97.769589 
+L 45.252324 104.760802 
+L 45.252324 111.752015 
+L 45.252324 117.005472 
+L 45.891565 118.743227 
+L 48.502526 125.73444 
+L 51.207577 132.725653 
+L 54.011355 139.716865 
+L 55.155109 142.466756 
+L 56.919461 146.708078 
+L 59.943869 153.699291 
+L 63.102305 160.690503 
+L 65.057894 164.840615 
+L 66.397443 167.681716 
+L 69.829519 174.672929 
+L 73.425982 181.664141 
+L 74.960679 184.520357 
+L 77.184415 188.655354 
+L 81.117883 195.646567 
+L 84.863464 201.976475 
+L 85.255496 202.63778 
+L 89.581995 209.628992 
+L 94.14902 216.620205 
+L 94.76625 217.521993 
+L 98.943248 223.611418 
+L 104.016432 230.60263 
+L 104.669035 231.458495 
+L 109.362254 237.593843 
+L 114.57182 244.009424 
+L 115.041395 244.585056 
+L 121.049607 251.576268 
+L 124.474605 255.325726 
+L 127.452781 258.567481 
+L 134.289583 265.558694 
+L 134.37739 265.643433 
+L 141.585341 272.549906 
+L 144.280175 274.966917 
+L 149.424163 279.541119 
+L 154.18296 283.496658 
+L 157.871946 286.532332 
+L 164.085745 291.303523 
+L 167.010585 293.523544 
+L 173.98853 298.454816 
+L 176.942049 300.514757 
+L 183.891315 305.015661 
+L 187.794259 307.50597 
+L 193.7941 311.050172 
+L 199.729904 314.497182 
+L 203.696885 316.622399 
+L 212.960223 321.488395 
+L 213.59967 321.797019 
+L 223.502455 326.506874 
+L 227.73646 328.479608 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: #5fa6d1"/>
+<path d="M 253.210811 329.380492 
+L 263.113596 333.404498 
+L 268.289365 335.47082 
+L 273.016381 335.47082 
+L 282.919166 335.47082 
+L 292.599541 335.47082 
+L 282.919166 331.718416 
+L 274.678751 328.479608 
+L 273.016381 327.757563 
+L 263.113596 323.390327 
+L 258.870433 321.488395 
+L 253.210811 318.711411 
+L 244.750222 314.497182 
+L 243.308026 313.715791 
+L 233.405241 308.268638 
+L 232.040298 307.50597 
+L 223.502455 302.348506 
+L 220.512226 300.514757 
+L 213.59967 295.952487 
+L 209.973187 293.523544 
+L 203.696885 289.017033 
+L 200.28562 286.532332 
+L 193.7941 281.480474 
+L 191.336372 279.541119 
+L 183.891315 273.282118 
+L 183.031836 272.549906 
+L 175.309071 265.558694 
+L 173.98853 264.292704 
+L 168.097323 258.567481 
+L 164.085745 254.445209 
+L 161.32923 251.576268 
+L 154.967597 244.585056 
+L 154.18296 243.677732 
+L 148.990015 237.593843 
+L 144.280175 231.789548 
+L 143.328398 230.60263 
+L 137.991636 223.611418 
+L 134.37739 218.648416 
+L 132.917753 216.620205 
+L 128.115892 209.628992 
+L 124.474605 204.086785 
+L 123.533639 202.63778 
+L 119.189876 195.646567 
+L 115.026217 188.655354 
+L 114.57182 187.862067 
+L 111.065033 181.664141 
+L 107.247121 174.672929 
+L 104.669035 169.781374 
+L 103.572701 167.681716 
+L 99.95372 160.690503 
+L 96.414899 153.699291 
+L 94.76625 150.429841 
+L 92.883188 146.708078 
+L 89.260938 139.716865 
+L 85.722935 132.725653 
+L 84.863464 131.089454 
+L 81.977376 125.73444 
+L 78.185188 118.743227 
+L 74.960679 112.582124 
+L 74.509507 111.752015 
+L 70.430161 104.760802 
+L 66.562328 97.769589 
+L 65.057894 95.071358 
+L 62.511971 90.778377 
+L 58.404264 83.787164 
+L 55.155109 77.903521 
+L 54.498865 76.795951 
+L 50.181661 69.804739 
+L 47.065188 64.09338 
+L 45.252324 62.813526 
+L 45.252324 69.804739 
+L 45.252324 76.795951 
+L 45.252324 80.209995 
+L 46.974568 83.787164 
+L 50.306282 90.778377 
+L 53.7147 97.769589 
+L 55.155109 100.869413 
+L 56.903948 104.760802 
+L 60.001803 111.752015 
+L 63.124155 118.743227 
+L 65.057894 123.191198 
+L 66.148945 125.73444 
+L 69.115876 132.725653 
+L 72.145569 139.716865 
+L 74.960679 146.126501 
+L 75.216363 146.708078 
+L 78.349524 153.699291 
+L 81.60744 160.690503 
+L 84.863464 167.413376 
+L 84.994235 167.681716 
+L 88.53066 174.672929 
+L 92.222649 181.664141 
+L 94.76625 186.274438 
+L 96.08808 188.655354 
+L 100.135284 195.646567 
+L 104.379139 202.63778 
+L 104.669035 203.0949 
+L 108.837419 209.628992 
+L 113.523232 216.620205 
+L 114.57182 218.1126 
+L 118.460744 223.611418 
+L 123.667347 230.60263 
+L 124.474605 231.634143 
+L 129.171868 237.593843 
+L 134.37739 243.842857 
+L 135.000869 244.585056 
+L 141.185881 251.576268 
+L 144.280175 254.878084 
+L 147.768547 258.567481 
+L 154.18296 264.960642 
+L 154.789025 265.558694 
+L 162.299485 272.549906 
+L 164.085745 274.111484 
+L 170.363485 279.541119 
+L 173.98853 282.477879 
+L 179.05247 286.532332 
+L 183.891315 290.152988 
+L 188.45399 293.523544 
+L 193.7941 297.200189 
+L 198.675588 300.514757 
+L 203.696885 303.682259 
+L 209.850304 307.50597 
+L 213.59967 309.6624 
+L 222.144981 314.497182 
+L 223.502455 315.205021 
+L 233.405241 320.287996 
+L 235.781261 321.488395 
+L 243.308026 324.972087 
+L 251.032333 328.479608 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: #4896c8"/>
+<path d="M 282.919166 331.718416 
+L 292.599541 335.47082 
+L 292.821951 335.47082 
+L 302.724736 335.47082 
+L 312.627521 335.47082 
+L 318.582629 335.47082 
+L 312.627521 333.289846 
+L 302.724736 329.632658 
+L 299.661717 328.479608 
+L 292.821951 325.617124 
+L 283.034027 321.488395 
+L 282.919166 321.435026 
+L 273.016381 316.741005 
+L 268.340596 314.497182 
+L 263.113596 311.761778 
+L 255.091099 307.50597 
+L 253.210811 306.425613 
+L 243.308026 300.647266 
+L 243.084946 300.514757 
+L 233.405241 294.325854 
+L 232.170014 293.523544 
+L 223.502455 287.492691 
+L 222.144471 286.532332 
+L 213.59967 280.085673 
+L 212.889701 279.541119 
+L 204.322525 272.549906 
+L 203.696885 272.009066 
+L 196.372026 265.558694 
+L 193.7941 263.162553 
+L 188.939716 258.567481 
+L 183.891315 253.534536 
+L 181.961423 251.576268 
+L 175.41998 244.585056 
+L 173.98853 242.978927 
+L 169.279441 237.593843 
+L 164.085745 231.379791 
+L 163.447668 230.60263 
+L 157.981149 223.611418 
+L 154.18296 218.546853 
+L 152.764624 216.620205 
+L 147.835222 209.628992 
+L 144.280175 204.388557 
+L 143.114478 202.63778 
+L 138.586786 195.646567 
+L 134.37739 188.909667 
+L 134.221062 188.655354 
+L 129.892187 181.664141 
+L 125.668459 174.672929 
+L 124.474605 172.723434 
+L 121.395052 167.681716 
+L 117.111421 160.690503 
+L 114.57182 156.509101 
+L 112.84687 153.699291 
+L 108.393472 146.708078 
+L 104.669035 140.56672 
+L 104.140477 139.716865 
+L 99.49069 132.725653 
+L 95.185061 125.73444 
+L 94.76625 125.086282 
+L 90.453664 118.743227 
+L 87.258 113.44252 
+L 84.863464 111.752015 
+L 84.863464 109.916785 
+L 81.35752 104.760802 
+L 78.797062 100.478016 
+L 74.960679 97.769589 
+L 65.057894 90.778377 
+L 65.057894 83.787164 
+L 55.155109 76.795951 
+L 55.155109 69.804739 
+L 47.065188 64.09338 
+L 50.181661 69.804739 
+L 54.498865 76.795951 
+L 55.155109 77.903521 
+L 58.404264 83.787164 
+L 62.511971 90.778377 
+L 65.057894 95.071358 
+L 66.562328 97.769589 
+L 70.430161 104.760802 
+L 74.509507 111.752015 
+L 74.960679 112.582124 
+L 78.185188 118.743227 
+L 81.977376 125.73444 
+L 84.863464 131.089454 
+L 85.722935 132.725653 
+L 89.260938 139.716865 
+L 92.883188 146.708078 
+L 94.76625 150.429841 
+L 96.414899 153.699291 
+L 99.95372 160.690503 
+L 103.572701 167.681716 
+L 104.669035 169.781374 
+L 107.247121 174.672929 
+L 111.065033 181.664141 
+L 114.57182 187.862067 
+L 115.026217 188.655354 
+L 119.189876 195.646567 
+L 123.533639 202.63778 
+L 124.474605 204.086785 
+L 128.115892 209.628992 
+L 132.917753 216.620205 
+L 134.37739 218.648416 
+L 137.991636 223.611418 
+L 143.328398 230.60263 
+L 144.280175 231.789548 
+L 148.990015 237.593843 
+L 154.18296 243.677732 
+L 154.967597 244.585056 
+L 161.32923 251.576268 
+L 164.085745 254.445209 
+L 168.097323 258.567481 
+L 173.98853 264.292704 
+L 175.309071 265.558694 
+L 183.031836 272.549906 
+L 183.891315 273.282118 
+L 191.336372 279.541119 
+L 193.7941 281.480474 
+L 200.28562 286.532332 
+L 203.696885 289.017033 
+L 209.973187 293.523544 
+L 213.59967 295.952487 
+L 220.512226 300.514757 
+L 223.502455 302.348506 
+L 232.040298 307.50597 
+L 233.405241 308.268638 
+L 243.308026 313.715791 
+L 244.750222 314.497182 
+L 253.210811 318.711411 
+L 258.870433 321.488395 
+L 263.113596 323.390327 
+L 273.016381 327.757563 
+L 274.678751 328.479608 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: #3484bf"/>
+<path d="M 302.724736 329.632658 
+L 312.627521 333.289846 
+L 318.582629 335.47082 
+L 322.530306 335.47082 
+L 332.433091 335.47082 
+L 342.335876 335.47082 
+L 348.75929 335.47082 
+L 342.335876 333.321505 
+L 332.433091 329.996293 
+L 328.008376 328.479608 
+L 322.530306 326.363981 
+L 312.627521 322.511849 
+L 310.05997 321.488395 
+L 302.724736 318.247711 
+L 294.279866 314.497182 
+L 292.821951 313.786878 
+L 282.919166 308.855398 
+L 280.256231 307.50597 
+L 273.016381 303.524119 
+L 267.626936 300.514757 
+L 263.113596 297.799806 
+L 256.132457 293.523544 
+L 253.210811 291.60816 
+L 245.625874 286.532332 
+L 243.308026 284.881653 
+L 235.974891 279.541119 
+L 233.405241 277.559227 
+L 227.061842 272.549906 
+L 223.502455 269.585321 
+L 218.783912 265.558694 
+L 213.59967 260.908419 
+L 211.052996 258.567481 
+L 203.799814 251.576268 
+L 203.696885 251.472041 
+L 197.086294 244.585056 
+L 193.7941 241.019148 
+L 190.717868 237.593843 
+L 184.671249 230.60263 
+L 183.891315 229.674657 
+L 178.953697 223.611418 
+L 173.98853 217.333216 
+L 173.440513 216.620205 
+L 168.052545 209.628992 
+L 164.085745 204.353233 
+L 162.828145 202.63778 
+L 157.555001 195.646567 
+L 154.18296 191.089257 
+L 152.409607 188.655354 
+L 147.146395 181.664141 
+L 144.280175 177.795702 
+L 141.968198 174.672929 
+L 136.711736 167.681716 
+L 134.37739 164.543799 
+L 131.466977 160.690503 
+L 128.655187 156.650717 
+L 124.474605 153.699291 
+L 124.474605 151.29027 
+L 120.967729 146.708078 
+L 117.5842 141.843559 
+L 114.57182 139.716865 
+L 104.669035 132.725653 
+L 104.669035 125.73444 
+L 94.76625 118.743227 
+L 87.258 113.44252 
+L 90.453664 118.743227 
+L 94.76625 125.086282 
+L 95.185061 125.73444 
+L 99.49069 132.725653 
+L 104.140477 139.716865 
+L 104.669035 140.56672 
+L 108.393472 146.708078 
+L 112.84687 153.699291 
+L 114.57182 156.509101 
+L 117.111421 160.690503 
+L 121.395052 167.681716 
+L 124.474605 172.723434 
+L 125.668459 174.672929 
+L 129.892187 181.664141 
+L 134.221062 188.655354 
+L 134.37739 188.909667 
+L 138.586786 195.646567 
+L 143.114478 202.63778 
+L 144.280175 204.388557 
+L 147.835222 209.628992 
+L 152.764624 216.620205 
+L 154.18296 218.546853 
+L 157.981149 223.611418 
+L 163.447668 230.60263 
+L 164.085745 231.379791 
+L 169.279441 237.593843 
+L 173.98853 242.978927 
+L 175.41998 244.585056 
+L 181.961423 251.576268 
+L 183.891315 253.534536 
+L 188.939716 258.567481 
+L 193.7941 263.162553 
+L 196.372026 265.558694 
+L 203.696885 272.009066 
+L 204.322525 272.549906 
+L 212.889701 279.541119 
+L 213.59967 280.085673 
+L 222.144471 286.532332 
+L 223.502455 287.492691 
+L 232.170014 293.523544 
+L 233.405241 294.325854 
+L 243.084946 300.514757 
+L 243.308026 300.647266 
+L 253.210811 306.425613 
+L 255.091099 307.50597 
+L 263.113596 311.761778 
+L 268.340596 314.497182 
+L 273.016381 316.741005 
+L 282.919166 321.435026 
+L 283.034027 321.488395 
+L 292.821951 325.617124 
+L 299.661717 328.479608 
+z
+M 84.863464 109.916785 
+L 84.863464 104.760802 
+L 78.797062 100.478016 
+L 81.35752 104.760802 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: #2070b4"/>
+<path d="M 332.433091 329.996293 
+L 342.335876 333.321505 
+L 348.75929 335.47082 
+L 352.238661 335.47082 
+L 362.141446 335.47082 
+L 372.044232 335.47082 
+L 381.947017 335.47082 
+L 391.849802 335.47082 
+L 400.113149 335.47082 
+L 391.849802 333.891659 
+L 381.947017 331.75734 
+L 372.044232 329.5008 
+L 368.037247 328.479608 
+L 362.141446 326.722557 
+L 352.238661 323.65884 
+L 345.412768 321.488395 
+L 342.335876 320.37868 
+L 332.433091 316.638552 
+L 326.874328 314.497182 
+L 322.530306 312.641392 
+L 312.627521 308.320825 
+L 310.835621 307.50597 
+L 302.724736 303.481633 
+L 296.837037 300.514757 
+L 292.821951 298.330655 
+L 284.18555 293.523544 
+L 282.919166 292.770115 
+L 273.016381 286.690539 
+L 272.767217 286.532332 
+L 263.113596 280.023299 
+L 262.418867 279.541119 
+L 253.210811 272.79941 
+L 252.880695 272.549906 
+L 244.08514 265.558694 
+L 243.308026 264.925929 
+L 235.895243 258.567481 
+L 233.405241 256.399075 
+L 228.153983 251.576268 
+L 223.502455 247.257565 
+L 220.770217 244.585056 
+L 213.684709 237.593843 
+L 213.59967 237.513062 
+L 206.745306 230.60263 
+L 203.696885 227.537441 
+L 199.989108 223.611418 
+L 193.7941 217.01475 
+L 193.439406 216.620205 
+L 186.76804 209.628992 
+L 183.891315 206.594365 
+L 180.264134 202.63778 
+L 174.073938 195.706863 
+L 173.98853 195.646567 
+L 164.085745 188.655354 
+L 164.085745 184.876881 
+L 161.227683 181.664141 
+L 156.983846 176.650311 
+L 154.18296 174.672929 
+L 144.280175 167.681716 
+L 134.37739 160.690503 
+L 128.655187 156.650717 
+L 131.466977 160.690503 
+L 134.37739 164.543799 
+L 136.711736 167.681716 
+L 141.968198 174.672929 
+L 144.280175 177.795702 
+L 147.146395 181.664141 
+L 152.409607 188.655354 
+L 154.18296 191.089257 
+L 157.555001 195.646567 
+L 162.828145 202.63778 
+L 164.085745 204.353233 
+L 168.052545 209.628992 
+L 173.440513 216.620205 
+L 173.98853 217.333216 
+L 178.953697 223.611418 
+L 183.891315 229.674657 
+L 184.671249 230.60263 
+L 190.717868 237.593843 
+L 193.7941 241.019148 
+L 197.086294 244.585056 
+L 203.696885 251.472041 
+L 203.799814 251.576268 
+L 211.052996 258.567481 
+L 213.59967 260.908419 
+L 218.783912 265.558694 
+L 223.502455 269.585321 
+L 227.061842 272.549906 
+L 233.405241 277.559227 
+L 235.974891 279.541119 
+L 243.308026 284.881653 
+L 245.625874 286.532332 
+L 253.210811 291.60816 
+L 256.132457 293.523544 
+L 263.113596 297.799806 
+L 267.626936 300.514757 
+L 273.016381 303.524119 
+L 280.256231 307.50597 
+L 282.919166 308.855398 
+L 292.821951 313.786878 
+L 294.279866 314.497182 
+L 302.724736 318.247711 
+L 310.05997 321.488395 
+L 312.627521 322.511849 
+L 322.530306 326.363981 
+L 328.008376 328.479608 
+z
+M 431.460942 335.47082 
+L 441.363727 335.47082 
+L 451.266512 335.47082 
+L 441.363727 328.479608 
+L 431.460942 328.479608 
+L 429.276638 328.479608 
+L 427.273029 335.47082 
+z
+M 124.474605 151.29027 
+L 124.474605 146.708078 
+L 117.5842 141.843559 
+L 120.967729 146.708078 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: #125ea6"/>
+<path d="M 372.044232 329.5008 
+L 381.947017 331.75734 
+L 391.849802 333.891659 
+L 400.113149 335.47082 
+L 401.752587 335.47082 
+L 411.655372 335.47082 
+L 421.558157 335.47082 
+L 427.273029 335.47082 
+L 429.276638 328.479608 
+L 421.558157 328.479608 
+L 411.655372 321.488395 
+L 401.752587 321.488395 
+L 391.849802 314.497182 
+L 381.947017 314.497182 
+L 372.044232 307.50597 
+L 362.141446 307.50597 
+L 352.238661 300.514757 
+L 350.046545 298.967157 
+L 342.335876 297.083804 
+L 332.433091 294.872421 
+L 328.870981 293.523544 
+L 322.530306 291.157811 
+L 312.627521 286.959581 
+L 311.775311 286.532332 
+L 302.724736 282.16328 
+L 297.961964 279.541119 
+L 292.821951 276.861729 
+L 285.574728 272.549906 
+L 282.919166 271.059355 
+L 274.262838 265.558694 
+L 273.016381 265.558694 
+L 263.113596 258.567481 
+L 253.210811 251.576268 
+L 243.308026 244.585056 
+L 233.405241 237.593843 
+L 223.502455 230.60263 
+L 213.59967 223.611418 
+L 203.696885 216.620205 
+L 193.7941 209.628992 
+L 183.891315 202.63778 
+L 174.073938 195.706863 
+L 180.264134 202.63778 
+L 183.891315 206.594365 
+L 186.76804 209.628992 
+L 193.439406 216.620205 
+L 193.7941 217.01475 
+L 199.989108 223.611418 
+L 203.696885 227.537441 
+L 206.745306 230.60263 
+L 213.59967 237.513062 
+L 213.684709 237.593843 
+L 220.770217 244.585056 
+L 223.502455 247.257565 
+L 228.153983 251.576268 
+L 233.405241 256.399075 
+L 235.895243 258.567481 
+L 243.308026 264.925929 
+L 244.08514 265.558694 
+L 252.880695 272.549906 
+L 253.210811 272.79941 
+L 262.418867 279.541119 
+L 263.113596 280.023299 
+L 272.767217 286.532332 
+L 273.016381 286.690539 
+L 282.919166 292.770115 
+L 284.18555 293.523544 
+L 292.821951 298.330655 
+L 296.837037 300.514757 
+L 302.724736 303.481633 
+L 310.835621 307.50597 
+L 312.627521 308.320825 
+L 322.530306 312.641392 
+L 326.874328 314.497182 
+L 332.433091 316.638552 
+L 342.335876 320.37868 
+L 345.412768 321.488395 
+L 352.238661 323.65884 
+L 362.141446 326.722557 
+L 368.037247 328.479608 
+z
+M 164.085745 184.876881 
+L 164.085745 181.664141 
+L 156.983846 176.650311 
+L 161.227683 181.664141 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: #084c95"/>
+<path d="M 332.433091 294.872421 
+L 342.335876 297.083804 
+L 350.046545 298.967157 
+L 342.335876 293.523544 
+L 332.433091 293.523544 
+L 322.530306 286.532332 
+L 312.627521 286.532332 
+L 302.724736 279.541119 
+L 292.821951 272.549906 
+L 282.919166 265.558694 
+L 274.262838 265.558694 
+L 282.919166 271.059355 
+L 285.574728 272.549906 
+L 292.821951 276.861729 
+L 297.961964 279.541119 
+L 302.724736 282.16328 
+L 311.775311 286.532332 
+L 312.627521 286.959581 
+L 322.530306 291.157811 
+L 328.870981 293.523544 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: #083979"/>
+</g>
+<g id="QuadContourSet_2">
+<path d="M 451.266512 331.975214 
+L 461.169297 331.975214 
+L 466.12069 335.47082 
+L 471.072082 335.47082 
+L 480.974867 335.47082 
+L 490.877652 335.47082 
+L 490.877652 328.479608 
+L 490.877652 321.488395 
+L 490.877652 314.497182 
+L 490.877652 307.50597 
+L 490.877652 300.514757 
+L 490.877652 293.523544 
+L 490.877652 286.532332 
+L 490.877652 279.541119 
+L 490.877652 272.549906 
+L 490.877652 265.558694 
+L 490.877652 258.567481 
+L 490.877652 251.576268 
+L 490.877652 244.585056 
+L 490.877652 237.593843 
+L 490.877652 230.60263 
+L 490.877652 223.611418 
+L 490.877652 216.620205 
+L 490.877652 209.628992 
+L 490.877652 202.63778 
+L 490.877652 195.646567 
+L 490.877652 188.655354 
+L 490.877652 181.664141 
+L 490.877652 174.672929 
+L 490.877652 167.681716 
+L 490.877652 160.690503 
+L 490.877652 153.699291 
+L 490.877652 146.708078 
+L 490.877652 139.716865 
+L 490.877652 132.725653 
+L 490.877652 125.73444 
+L 490.877652 118.743227 
+L 490.877652 111.752015 
+L 490.877652 104.760802 
+L 490.877652 97.769589 
+L 490.877652 90.778377 
+L 490.877652 83.787164 
+L 490.877652 76.795951 
+L 490.877652 69.804739 
+L 490.877652 62.813526 
+L 490.877652 55.822313 
+L 490.877652 48.831101 
+L 490.877652 41.839888 
+L 490.877652 34.848675 
+L 490.877652 27.857463 
+L 490.877652 20.86625 
+L 480.974867 20.86625 
+L 471.072082 20.86625 
+L 461.169297 20.86625 
+L 451.266512 20.86625 
+L 441.363727 20.86625 
+L 431.460942 20.86625 
+L 421.558157 20.86625 
+L 411.655372 20.86625 
+L 401.752587 20.86625 
+L 391.849802 20.86625 
+L 381.947017 20.86625 
+L 372.044232 20.86625 
+L 362.141446 20.86625 
+L 352.238661 20.86625 
+L 342.335876 20.86625 
+L 332.433091 20.86625 
+L 322.530306 20.86625 
+L 312.627521 20.86625 
+L 302.724736 20.86625 
+L 292.821951 20.86625 
+L 282.919166 20.86625 
+L 273.016381 20.86625 
+L 263.113596 20.86625 
+L 253.210811 20.86625 
+L 243.308026 20.86625 
+L 233.405241 20.86625 
+L 223.502455 20.86625 
+L 213.59967 20.86625 
+L 203.696885 20.86625 
+L 193.7941 20.86625 
+L 183.891315 20.86625 
+L 173.98853 20.86625 
+L 164.085745 20.86625 
+L 154.18296 20.86625 
+L 144.280175 20.86625 
+L 134.37739 20.86625 
+L 124.474605 20.86625 
+L 114.57182 20.86625 
+L 104.669035 20.86625 
+L 94.76625 20.86625 
+L 84.863464 20.86625 
+L 74.960679 20.86625 
+L 65.057894 20.86625 
+L 55.155109 20.86625 
+L 45.252324 20.86625 
+L 45.252324 27.857463 
+L 45.252324 34.848675 
+L 45.252324 41.839888 
+L 45.252324 48.831101 
+L 45.252324 52.326707 
+L 50.203717 55.822313 
+L 50.203717 62.813526 
+L 55.155109 66.309132 
+L 60.106502 69.804739 
+L 60.106502 76.795951 
+L 65.057894 80.291558 
+L 70.009287 83.787164 
+L 70.009287 90.778377 
+L 74.960679 94.273983 
+L 79.912072 97.769589 
+L 84.863464 101.265196 
+L 89.814857 104.760802 
+L 89.814857 111.752015 
+L 94.76625 115.247621 
+L 99.717642 118.743227 
+L 104.669035 122.238834 
+L 109.620427 125.73444 
+L 109.620427 132.725653 
+L 114.57182 136.221259 
+L 119.523212 139.716865 
+L 124.474605 143.212472 
+L 129.425997 146.708078 
+L 129.425997 153.699291 
+L 134.37739 157.194897 
+L 139.328782 160.690503 
+L 144.280175 164.18611 
+L 149.231567 167.681716 
+L 154.18296 171.177322 
+L 159.134353 174.672929 
+L 164.085745 178.168535 
+L 169.037138 181.664141 
+L 169.037138 188.655354 
+L 173.98853 192.150961 
+L 178.939923 195.646567 
+L 183.891315 199.142173 
+L 188.842708 202.63778 
+L 193.7941 206.133386 
+L 198.745493 209.628992 
+L 203.696885 213.124599 
+L 208.648278 216.620205 
+L 213.59967 220.115811 
+L 218.551063 223.611418 
+L 223.502455 227.107024 
+L 228.453848 230.60263 
+L 233.405241 234.098237 
+L 238.356633 237.593843 
+L 243.308026 241.089449 
+L 248.259418 244.585056 
+L 253.210811 248.080662 
+L 258.162203 251.576268 
+L 263.113596 255.071875 
+L 268.064988 258.567481 
+L 273.016381 262.063087 
+L 282.919166 262.063087 
+L 287.870558 265.558694 
+L 292.821951 269.0543 
+L 297.773343 272.549906 
+L 302.724736 276.045513 
+L 307.676129 279.541119 
+L 312.627521 283.036725 
+L 322.530306 283.036725 
+L 327.481699 286.532332 
+L 332.433091 290.027938 
+L 342.335876 290.027938 
+L 347.287269 293.523544 
+L 352.238661 297.019151 
+L 357.190054 300.514757 
+L 362.141446 304.010363 
+L 372.044232 304.010363 
+L 376.995624 307.50597 
+L 381.947017 311.001576 
+L 391.849802 311.001576 
+L 396.801194 314.497182 
+L 401.752587 317.992789 
+L 411.655372 317.992789 
+L 416.606764 321.488395 
+L 421.558157 324.984001 
+L 431.460942 324.984001 
+L 441.363727 324.984001 
+L 446.31512 328.479608 
+z
+" clip-path="url(#p4b4dc69d21)" style="fill: url(#hd51ed711f6)"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<defs>
+<path id="m2806a592f4" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m2806a592f4" x="45.252324" y="335.47082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="45.252324" y="352.642695" transform="rotate(-0 45.252324 352.642695)">330</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_2">
+<g>
+<use xlink:href="#m2806a592f4" x="94.76625" y="335.47082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="94.76625" y="352.642695" transform="rotate(-0 94.76625 352.642695)">335</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_3">
+<g>
+<use xlink:href="#m2806a592f4" x="144.280175" y="335.47082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="144.280175" y="352.642695" transform="rotate(-0 144.280175 352.642695)">340</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_4">
+<g>
+<use xlink:href="#m2806a592f4" x="193.7941" y="335.47082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="193.7941" y="352.642695" transform="rotate(-0 193.7941 352.642695)">345</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_5">
+<g>
+<use xlink:href="#m2806a592f4" x="243.308026" y="335.47082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="243.308026" y="352.642695" transform="rotate(-0 243.308026 352.642695)">350</text>
+</g>
+</g>
+<g id="xtick_6">
+<g id="line2d_6">
+<g>
+<use xlink:href="#m2806a592f4" x="292.821951" y="335.47082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="292.821951" y="352.642695" transform="rotate(-0 292.821951 352.642695)">355</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_7">
+<g>
+<use xlink:href="#m2806a592f4" x="342.335876" y="335.47082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="342.335876" y="352.642695" transform="rotate(-0 342.335876 352.642695)">360</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_8">
+<g>
+<use xlink:href="#m2806a592f4" x="391.849802" y="335.47082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="391.849802" y="352.642695" transform="rotate(-0 391.849802 352.642695)">365</text>
+</g>
+</g>
+<g id="xtick_9">
+<g id="line2d_9">
+<g>
+<use xlink:href="#m2806a592f4" x="441.363727" y="335.47082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="441.363727" y="352.642695" transform="rotate(-0 441.363727 352.642695)">370</text>
+</g>
+</g>
+<g id="xtick_10">
+<g id="line2d_10">
+<g>
+<use xlink:href="#m2806a592f4" x="490.877652" y="335.47082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="490.877652" y="352.642695" transform="rotate(-0 490.877652 352.642695)">375</text>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="268.064988" y="369.347285" transform="rotate(-0 268.064988 369.347285)">Temperature setpoint (K)</text>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_11">
+<defs>
+<path id="m12185c0713" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m12185c0713" x="45.252324" y="335.47082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.252324" y="340.556758" transform="rotate(-0 38.252324 340.556758)">0.5</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_12">
+<g>
+<use xlink:href="#m12185c0713" x="45.252324" y="272.549906" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_13">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.252324" y="277.635844" transform="rotate(-0 38.252324 277.635844)">1.0</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_13">
+<g>
+<use xlink:href="#m12185c0713" x="45.252324" y="209.628992" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_14">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.252324" y="214.71493" transform="rotate(-0 38.252324 214.71493)">1.5</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_14">
+<g>
+<use xlink:href="#m12185c0713" x="45.252324" y="146.708078" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_15">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.252324" y="151.794016" transform="rotate(-0 38.252324 151.794016)">2.0</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_15">
+<g>
+<use xlink:href="#m12185c0713" x="45.252324" y="83.787164" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_16">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.252324" y="88.873102" transform="rotate(-0 38.252324 88.873102)">2.5</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_16">
+<g>
+<use xlink:href="#m12185c0713" x="45.252324" y="20.86625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_17">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.252324" y="25.952187" transform="rotate(-0 38.252324 25.952187)">3.0</text>
+</g>
+</g>
+<g id="text_18">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="15.931875" y="178.168535" transform="rotate(-90 15.931875 178.168535)">Catalyst loading</text>
+</g>
+</g>
+<g id="QuadContourSet_3">
+<path d="M 406.703979 335.47082 
+L 401.752587 331.975214 
+L 391.849802 331.975214 
+L 381.947017 331.975214 
+L 376.995624 328.479608 
+L 372.044232 324.984001 
+L 362.141446 324.984001 
+L 357.190054 321.488395 
+L 352.238661 317.992789 
+L 342.335876 317.992789 
+L 332.433091 317.992789 
+L 327.481699 314.497182 
+L 322.530306 311.001576 
+L 312.627521 311.001576 
+L 307.676129 307.50597 
+L 302.724736 304.010363 
+L 292.821951 304.010363 
+L 287.870558 300.514757 
+L 282.919166 297.019151 
+L 277.967773 293.523544 
+L 273.016381 290.027938 
+L 263.113596 290.027938 
+L 258.162203 286.532332 
+L 253.210811 283.036725 
+L 248.259418 279.541119 
+L 243.308026 276.045513 
+L 233.405241 276.045513 
+L 228.453848 272.549906 
+L 223.502455 269.0543 
+L 218.551063 265.558694 
+L 213.59967 262.063087 
+L 203.696885 262.063087 
+L 198.745493 258.567481 
+L 193.7941 255.071875 
+L 188.842708 251.576268 
+L 183.891315 248.080662 
+L 178.939923 244.585056 
+L 173.98853 241.089449 
+L 169.037138 237.593843 
+L 164.085745 234.098237 
+L 159.134353 230.60263 
+L 154.18296 227.107024 
+L 144.280175 227.107024 
+L 139.328782 223.611418 
+L 134.37739 220.115811 
+L 129.425997 216.620205 
+L 124.474605 213.124599 
+L 119.523212 209.628992 
+L 114.57182 206.133386 
+L 109.620427 202.63778 
+L 104.669035 199.142173 
+L 99.717642 195.646567 
+L 94.76625 192.150961 
+L 89.814857 188.655354 
+L 89.814857 181.664141 
+L 84.863464 178.168535 
+L 79.912072 174.672929 
+L 74.960679 171.177322 
+L 70.009287 167.681716 
+L 65.057894 164.18611 
+L 60.106502 160.690503 
+L 55.155109 157.194897 
+L 50.203717 153.699291 
+L 45.252324 150.203684 
+" clip-path="url(#p4b4dc69d21)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #4d7f12; stroke-width: 1.6"/>
+</g>
+<g id="QuadContourSet_4">
+<path d="M 490.877652 324.984001 
+L 480.974867 324.984001 
+L 476.023475 321.488395 
+L 471.072082 317.992789 
+L 461.169297 317.992789 
+L 456.217905 314.497182 
+L 451.266512 311.001576 
+L 441.363727 311.001576 
+L 431.460942 311.001576 
+L 426.509549 307.50597 
+L 421.558157 304.010363 
+L 416.606764 300.514757 
+L 411.655372 297.019151 
+L 401.752587 297.019151 
+L 396.801194 293.523544 
+L 391.849802 290.027938 
+L 381.947017 290.027938 
+L 376.995624 286.532332 
+L 372.044232 283.036725 
+L 367.092839 279.541119 
+L 362.141446 276.045513 
+L 352.238661 276.045513 
+L 347.287269 272.549906 
+L 342.335876 269.0543 
+L 337.384484 265.558694 
+L 332.433091 262.063087 
+L 322.530306 262.063087 
+L 317.578914 258.567481 
+L 312.627521 255.071875 
+L 307.676129 251.576268 
+L 302.724736 248.080662 
+L 297.773343 244.585056 
+L 292.821951 241.089449 
+L 287.870558 237.593843 
+L 282.919166 234.098237 
+L 277.967773 230.60263 
+L 273.016381 227.107024 
+L 268.064988 223.611418 
+L 263.113596 220.115811 
+L 258.162203 216.620205 
+L 253.210811 213.124599 
+L 248.259418 209.628992 
+L 243.308026 206.133386 
+L 238.356633 202.63778 
+L 233.405241 199.142173 
+L 228.453848 195.646567 
+L 223.502455 192.150961 
+L 218.551063 188.655354 
+L 213.59967 185.159748 
+L 208.648278 181.664141 
+L 203.696885 178.168535 
+L 198.745493 174.672929 
+L 198.745493 167.681716 
+L 193.7941 164.18611 
+L 188.842708 160.690503 
+L 183.891315 157.194897 
+L 178.939923 153.699291 
+L 173.98853 150.203684 
+L 169.037138 146.708078 
+L 169.037138 139.716865 
+L 164.085745 136.221259 
+L 159.134353 132.725653 
+L 154.18296 129.230046 
+L 149.231567 125.73444 
+L 144.280175 122.238834 
+L 139.328782 118.743227 
+L 139.328782 111.752015 
+L 134.37739 108.256408 
+L 129.425997 104.760802 
+L 129.425997 97.769589 
+L 124.474605 94.273983 
+L 119.523212 90.778377 
+L 114.57182 87.28277 
+L 109.620427 83.787164 
+L 109.620427 76.795951 
+L 104.669035 73.300345 
+L 99.717642 69.804739 
+L 94.76625 66.309132 
+L 89.814857 62.813526 
+L 89.814857 55.822313 
+L 84.863464 52.326707 
+L 79.912072 48.831101 
+L 79.912072 41.839888 
+L 74.960679 38.344282 
+L 70.009287 34.848675 
+L 70.009287 27.857463 
+L 65.057894 24.361856 
+L 60.106502 20.86625 
+" clip-path="url(#p4b4dc69d21)" style="fill: none; stroke-dasharray: 2.2,3.63; stroke-dashoffset: 0; stroke: #1a202c; stroke-width: 2.2"/>
+</g>
+<g id="QuadContourSet_5">
+<path d="M 45.252324 52.326707 
+L 50.203717 55.822313 
+L 50.203717 62.813526 
+L 55.155109 66.309132 
+L 60.106502 69.804739 
+L 60.106502 76.795951 
+L 65.057894 80.291558 
+L 70.009287 83.787164 
+L 70.009287 90.778377 
+L 74.960679 94.273983 
+L 79.912072 97.769589 
+L 84.863464 101.265196 
+L 89.814857 104.760802 
+L 89.814857 111.752015 
+L 94.76625 115.247621 
+L 99.717642 118.743227 
+L 104.669035 122.238834 
+L 109.620427 125.73444 
+L 109.620427 132.725653 
+L 114.57182 136.221259 
+L 119.523212 139.716865 
+L 124.474605 143.212472 
+L 129.425997 146.708078 
+L 129.425997 153.699291 
+L 134.37739 157.194897 
+L 139.328782 160.690503 
+L 144.280175 164.18611 
+L 149.231567 167.681716 
+L 154.18296 171.177322 
+L 159.134353 174.672929 
+L 164.085745 178.168535 
+L 169.037138 181.664141 
+L 169.037138 188.655354 
+L 173.98853 192.150961 
+L 178.939923 195.646567 
+L 183.891315 199.142173 
+L 188.842708 202.63778 
+L 193.7941 206.133386 
+L 198.745493 209.628992 
+L 203.696885 213.124599 
+L 208.648278 216.620205 
+L 213.59967 220.115811 
+L 218.551063 223.611418 
+L 223.502455 227.107024 
+L 228.453848 230.60263 
+L 233.405241 234.098237 
+L 238.356633 237.593843 
+L 243.308026 241.089449 
+L 248.259418 244.585056 
+L 253.210811 248.080662 
+L 258.162203 251.576268 
+L 263.113596 255.071875 
+L 268.064988 258.567481 
+L 273.016381 262.063087 
+L 282.919166 262.063087 
+L 287.870558 265.558694 
+L 292.821951 269.0543 
+L 297.773343 272.549906 
+L 302.724736 276.045513 
+L 307.676129 279.541119 
+L 312.627521 283.036725 
+L 322.530306 283.036725 
+L 327.481699 286.532332 
+L 332.433091 290.027938 
+L 342.335876 290.027938 
+L 347.287269 293.523544 
+L 352.238661 297.019151 
+L 357.190054 300.514757 
+L 362.141446 304.010363 
+L 372.044232 304.010363 
+L 376.995624 307.50597 
+L 381.947017 311.001576 
+L 391.849802 311.001576 
+L 396.801194 314.497182 
+L 401.752587 317.992789 
+L 411.655372 317.992789 
+L 416.606764 321.488395 
+L 421.558157 324.984001 
+L 431.460942 324.984001 
+L 441.363727 324.984001 
+L 446.31512 328.479608 
+L 451.266512 331.975214 
+L 461.169297 331.975214 
+L 466.12069 335.47082 
+" clip-path="url(#p4b4dc69d21)" style="fill: none; stroke: #e07a3a; stroke-width: 1.8"/>
+</g>
+<g id="line2d_17">
+<defs>
+<path id="mb715f72181" d="M 0 4.5 
+C 1.193414 4.5 2.338109 4.025852 3.181981 3.181981 
+C 4.025852 2.338109 4.5 1.193414 4.5 0 
+C 4.5 -1.193414 4.025852 -2.338109 3.181981 -3.181981 
+C 2.338109 -4.025852 1.193414 -4.5 0 -4.5 
+C -1.193414 -4.5 -2.338109 -4.025852 -3.181981 -3.181981 
+C -4.025852 -2.338109 -4.5 -1.193414 -4.5 0 
+C -4.5 1.193414 -4.025852 2.338109 -3.181981 3.181981 
+C -2.338109 4.025852 -1.193414 4.5 0 4.5 
+z
+" style="stroke: #4a5568; stroke-width: 1.6"/>
+</defs>
+<g clip-path="url(#p4b4dc69d21)">
+<use xlink:href="#mb715f72181" x="193.7941" y="247.381541" style="fill: #ffffff; stroke: #4a5568; stroke-width: 1.6"/>
+</g>
+</g>
+<g id="line2d_18">
+<defs>
+<path id="m01b4d1aec4" d="M 0 -7.5 
+L -1.683855 -2.317627 
+L -7.132924 -2.317627 
+L -2.724534 0.885255 
+L -4.408389 6.067627 
+L -0 2.864745 
+L 4.408389 6.067627 
+L 2.724534 0.885255 
+L 7.132924 -2.317627 
+L 1.683855 -2.317627 
+z
+" style="stroke: #ffffff; stroke-linejoin: bevel"/>
+</defs>
+<g clip-path="url(#p4b4dc69d21)">
+<use xlink:href="#m01b4d1aec4" x="357.663413" y="322.645755" style="fill: #e07a3a; stroke: #ffffff; stroke-linejoin: bevel"/>
+</g>
+</g>
+<g id="patch_3">
+<path d="M 45.252324 335.47082 
+L 45.252324 20.86625 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_4">
+<path d="M 45.252324 335.47082 
+L 490.877652 335.47082 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_19">
+<g id="patch_5">
+<path d="M 153.7941 281.264197 
+L 226.502725 281.264197 
+Q 228.262725 281.264197 228.262725 279.504197 
+L 228.262725 258.208884 
+Q 228.262725 256.448884 226.502725 256.448884 
+L 153.7941 256.448884 
+Q 152.0341 256.448884 152.0341 258.208884 
+L 152.0341 279.504197 
+Q 152.0341 281.264197 153.7941 281.264197 
+z
+" style="fill: #ffffff; opacity: 0.85"/>
+</g>
+<text style="font-size: 8.8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(153.7941 266.733884)">Current recipe</text>
+<text style="font-size: 8.8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(153.7941 277.381541)">(its own feed 2.5)</text>
+</g>
+<g id="text_20">
+<g id="patch_6">
+<path d="M 279.663413 330.528412 
+L 326.524788 330.528412 
+Q 328.284788 330.528412 328.284788 328.768412 
+L 328.284788 318.120755 
+Q 328.284788 316.360755 326.524788 316.360755 
+L 279.663413 316.360755 
+Q 277.903413 316.360755 277.903413 318.120755 
+L 277.903413 328.768412 
+Q 277.903413 330.528412 279.663413 330.528412 
+z
+" style="fill: #ffffff; opacity: 0.85"/>
+</g>
+<text style="font-size: 8.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #e07a3a" x="279.663413" y="326.645755" transform="rotate(-0 279.663413 326.645755)">Best recipe</text>
+</g>
+<g id="text_21">
+<g id="patch_7">
+<path d="M 309.813328 90.237272 
+L 461.169297 90.237272 
+Q 463.749297 90.237272 463.749297 87.657272 
+L 463.749297 46.034616 
+Q 463.749297 43.454616 461.169297 43.454616 
+L 309.813328 43.454616 
+Q 307.233328 43.454616 307.233328 46.034616 
+L 307.233328 87.657272 
+Q 307.233328 90.237272 309.813328 90.237272 
+z
+" style="fill: #ffffff; opacity: 0.85"/>
+</g>
+<text style="font-size: 8.6px; font-family: 'Inter', 'DejaVu Sans'; fill: #e07a3a" transform="translate(355.242828 54.365866)">Trip region: some batches</text>
+<text style="font-size: 8.6px; font-family: 'Inter', 'DejaVu Sans'; fill: #e07a3a" transform="translate(368.807985 64.77153)">exceed setpoint + 10 K</text>
+<text style="font-size: 8.6px; font-family: 'Inter', 'DejaVu Sans'; fill: #e07a3a" transform="translate(309.813328 75.177194)">dashed: 90% cooling limit at feed 4.0</text>
+<text style="font-size: 8.6px; font-family: 'Inter', 'DejaVu Sans'; fill: #e07a3a" transform="translate(314.273235 85.582858)">dotted: 90% limit at current feed 2.5</text>
+</g>
+<g id="text_22">
+<text style="font-weight: 600; font-size: 9.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="268.064988" y="14.86625" transform="rotate(-0 268.064988 14.86625)">Profit map at initial A 4.0 kmol/m3 and batch time 2.1 h (the best recipe's values)</text>
+</g>
+</g>
+<g id="axes_2">
+<g id="patch_8">
+<path d="M 518.729235 335.47082 
+L 534.459464 335.47082 
+L 534.459464 20.86625 
+L 518.729235 20.86625 
+L 518.729235 335.47082 
+z
+" style="fill: none"/>
+</g>
+<g id="QuadMesh_1">
+<path d="M 518.729235 335.47082 
+L 534.459464 335.47082 
+L 534.459464 312.999065 
+L 518.729235 312.999065 
+L 518.729235 335.47082 
+" clip-path="url(#pe5ac86e870)" style="fill: #f0f6fd"/>
+<path d="M 518.729235 312.999065 
+L 534.459464 312.999065 
+L 534.459464 290.52731 
+L 518.729235 290.52731 
+L 518.729235 312.999065 
+" clip-path="url(#pe5ac86e870)" style="fill: #e2edf8"/>
+<path d="M 518.729235 290.52731 
+L 534.459464 290.52731 
+L 534.459464 268.055555 
+L 518.729235 268.055555 
+L 518.729235 290.52731 
+" clip-path="url(#pe5ac86e870)" style="fill: #d4e4f4"/>
+<path d="M 518.729235 268.055555 
+L 534.459464 268.055555 
+L 534.459464 245.5838 
+L 518.729235 245.5838 
+L 518.729235 268.055555 
+" clip-path="url(#pe5ac86e870)" style="fill: #c6dbef"/>
+<path d="M 518.729235 245.5838 
+L 534.459464 245.5838 
+L 534.459464 223.112045 
+L 518.729235 223.112045 
+L 518.729235 245.5838 
+" clip-path="url(#pe5ac86e870)" style="fill: #afd1e7"/>
+<path d="M 518.729235 223.112045 
+L 534.459464 223.112045 
+L 534.459464 200.64029 
+L 518.729235 200.64029 
+L 518.729235 223.112045 
+" clip-path="url(#pe5ac86e870)" style="fill: #97c6df"/>
+<path d="M 518.729235 200.64029 
+L 534.459464 200.64029 
+L 534.459464 178.168535 
+L 518.729235 178.168535 
+L 518.729235 200.64029 
+" clip-path="url(#pe5ac86e870)" style="fill: #7ab6d9"/>
+<path d="M 518.729235 178.168535 
+L 534.459464 178.168535 
+L 534.459464 155.69678 
+L 518.729235 155.69678 
+L 518.729235 178.168535 
+" clip-path="url(#pe5ac86e870)" style="fill: #5fa6d1"/>
+<path d="M 518.729235 155.69678 
+L 534.459464 155.69678 
+L 534.459464 133.225025 
+L 518.729235 133.225025 
+L 518.729235 155.69678 
+" clip-path="url(#pe5ac86e870)" style="fill: #4896c8"/>
+<path d="M 518.729235 133.225025 
+L 534.459464 133.225025 
+L 534.459464 110.75327 
+L 518.729235 110.75327 
+L 518.729235 133.225025 
+" clip-path="url(#pe5ac86e870)" style="fill: #3484bf"/>
+<path d="M 518.729235 110.75327 
+L 534.459464 110.75327 
+L 534.459464 88.281515 
+L 518.729235 88.281515 
+L 518.729235 110.75327 
+" clip-path="url(#pe5ac86e870)" style="fill: #2070b4"/>
+<path d="M 518.729235 88.281515 
+L 534.459464 88.281515 
+L 534.459464 65.80976 
+L 518.729235 65.80976 
+L 518.729235 88.281515 
+" clip-path="url(#pe5ac86e870)" style="fill: #125ea6"/>
+<path d="M 518.729235 65.80976 
+L 534.459464 65.80976 
+L 534.459464 43.338005 
+L 518.729235 43.338005 
+L 518.729235 65.80976 
+" clip-path="url(#pe5ac86e870)" style="fill: #084c95"/>
+<path d="M 518.729235 43.338005 
+L 534.459464 43.338005 
+L 534.459464 20.86625 
+L 518.729235 20.86625 
+L 518.729235 43.338005 
+" clip-path="url(#pe5ac86e870)" style="fill: #083979"/>
+</g>
+<g id="matplotlib.axis_3"/>
+<g id="matplotlib.axis_4">
+<g id="ytick_7">
+<g id="line2d_19">
+<defs>
+<path id="m480e79ce9d" d="M 0 0 
+L 3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m480e79ce9d" x="534.459464" y="312.999065" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_23">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4a5568" x="541.459464" y="318.085003" transform="rotate(-0 541.459464 318.085003)">−20</text>
+</g>
+</g>
+<g id="ytick_8">
+<g id="line2d_20">
+<g>
+<use xlink:href="#m480e79ce9d" x="534.459464" y="268.055555" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_24">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4a5568" x="541.459464" y="273.141493" transform="rotate(-0 541.459464 273.141493)">−10</text>
+</g>
+</g>
+<g id="ytick_9">
+<g id="line2d_21">
+<g>
+<use xlink:href="#m480e79ce9d" x="534.459464" y="223.112045" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_25">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4a5568" x="541.459464" y="228.197983" transform="rotate(-0 541.459464 228.197983)">0</text>
+</g>
+</g>
+<g id="ytick_10">
+<g id="line2d_22">
+<g>
+<use xlink:href="#m480e79ce9d" x="534.459464" y="178.168535" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_26">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4a5568" x="541.459464" y="183.254473" transform="rotate(-0 541.459464 183.254473)">10</text>
+</g>
+</g>
+<g id="ytick_11">
+<g id="line2d_23">
+<g>
+<use xlink:href="#m480e79ce9d" x="534.459464" y="133.225025" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_27">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4a5568" x="541.459464" y="138.310963" transform="rotate(-0 541.459464 138.310963)">20</text>
+</g>
+</g>
+<g id="ytick_12">
+<g id="line2d_24">
+<g>
+<use xlink:href="#m480e79ce9d" x="534.459464" y="88.281515" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_28">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4a5568" x="541.459464" y="93.367453" transform="rotate(-0 541.459464 93.367453)">30</text>
+</g>
+</g>
+<g id="ytick_13">
+<g id="line2d_25">
+<g>
+<use xlink:href="#m480e79ce9d" x="534.459464" y="43.338005" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_29">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4a5568" x="541.459464" y="48.423943" transform="rotate(-0 541.459464 48.423943)">40</text>
+</g>
+</g>
+<g id="text_30">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="575.251573" y="178.168535" transform="rotate(-90 575.251573 178.168535)">Expected profit ($ per reactor hour)</text>
+</g>
+</g>
+<g id="LineCollection_1"/>
+<g id="patch_9">
+<path d="M 518.729235 335.47082 
+L 526.59435 335.47082 
+L 534.459464 335.47082 
+L 534.459464 20.86625 
+L 526.59435 20.86625 
+L 518.729235 20.86625 
+L 518.729235 335.47082 
+z
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="p4b4dc69d21">
+<rect x="45.252324" y="20.86625" width="445.625328" height="314.60457"/>
+</clipPath>
+<clipPath id="pe5ac86e870">
+<rect x="518.729235" y="20.86625" width="15.730229" height="314.60457"/>
+</clipPath>
+</defs>
+<defs>
+<pattern id="hd51ed711f6" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+<rect x="0" y="0" width="73" height="73" fill="none"/>
+<path d="M -36 36 
+L 36 -36 
+M -33 39 
+L 39 -33 
+M -30 42 
+L 42 -30 
+M -27 45 
+L 45 -27 
+M -24 48 
+L 48 -24 
+M -21 51 
+L 51 -21 
+M -18 54 
+L 54 -18 
+M -15 57 
+L 57 -15 
+M -12 60 
+L 60 -12 
+M -9 63 
+L 63 -9 
+M -6 66 
+L 66 -6 
+M -3 69 
+L 69 -3 
+M 0 72 
+L 72 0 
+M 3 75 
+L 75 3 
+M 6 78 
+L 78 6 
+M 9 81 
+L 81 9 
+M 12 84 
+L 84 12 
+M 15 87 
+L 87 15 
+M 18 90 
+L 90 18 
+M 21 93 
+L 93 21 
+M 24 96 
+L 96 24 
+M 27 99 
+L 99 27 
+M 30 102 
+L 102 30 
+M 33 105 
+L 105 33 
+M 36 108 
+L 108 36 
+" style="fill: #000000; stroke: #000000; stroke-width: 1.0; stroke-linecap: butt; stroke-linejoin: miter"/>
+</pattern>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 1.</strong> Expected profit on the nominal plant as the temperature setpoint and catalyst loading change, with the initial concentration and batch time held at the best adoptable recipe's values (4.0 kmol/m<sup>3</sup>, 2.1 h). The dashed line is the 90% cooling limit at that feed; the dotted line is the same limit at the current recipe's feed (2.5 kmol/m<sup>3</sup>); the hatched region marks recipes in which some batches would trip at the richer feed.</figcaption></figure></section><section class="j-sec" id="sec-3"><h2><span class="j-num">3.</span> Methods Compared</h2><p>Table 2 summarizes the methods. Each starts from nothing but the ranges and, where it says so, the current recipe; none knows the plant's rate constants. All except random search and the full-range design start at or around the current recipe, as an engineer would; the effect of starting over the full range is reported separately.</p><figure class="j-table" id="table-2"><figcaption><strong>Table 2.</strong> The search methods compared.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Method</th><th>How it chooses trials</th></tr></thead><tbody><tr><td>One factor at a time</td><td>From the current recipe, try four levels of one setting, keep the best acceptable batch, move to the next setting (in a random order); narrow the steps after each round</td></tr><tr><td>Random search</td><td>Spread the trials evenly over the full ranges (Latin hypercube) [<a href="#ref-14" class="j-cite">14</a>]</td></tr><tr><td>Central composite design</td><td>16 corner, 8 axial and 3 centre batches, a quadratic response surface and a model of cooling use, then three confirmation batches at the predicted best (30 batches); over the full ranges, or in a cautious box around the current recipe (±20% of each range)</td></tr><tr><td>Sequential designed experiments</td><td>A half-fraction factorial and a centre batch (9 batches) in a ±15% box at the current recipe, a straight-line fit, steepest-ascent batches while profit improves and cooling use stays at or below 90%, then a new, smaller design at the best point [<a href="#ref-3" class="j-cite">3</a>, <a href="#ref-4" class="j-cite">4</a>]</td></tr><tr><td>Sequential designs with cooling model</td><td>The same, also fitting a straight line to the cooling use from each design; when the uphill step would take predicted cooling use past 85%, climb along that limit instead (adapted from steepest ascent subject to a linear constraint [<a href="#ref-15" class="j-cite">15</a>])</td></tr><tr><td>Bayesian optimization</td><td>Five batches near the current recipe, then each next batch where a Gaussian process model expects the most improvement [<a href="#ref-6" class="j-cite">6</a>]; ignores the cooling readings</td></tr><tr><td>Bayesian optimization with 90% rule</td><td>The same, treating a batch above 90% cooling use like a tripped batch</td></tr><tr><td>Bayesian optimization with safety model</td><td>The same, multiplying expected improvement by the probability, from a second Gaussian process, that the batch uses at most 90% of the cooling capacity, and choosing only where that probability is at least 0.9; adapted from [<a href="#ref-9" class="j-cite">9</a>], with the filter in the spirit of safe exploration [<a href="#ref-10" class="j-cite">10</a>]</td></tr></tbody></table></div><p class="j-table-note">Every method adopts a recipe only by the rule in Section 2. One factor at a time, the designed experiments, and Bayesian optimization with the 90% rule or with the safety model also use the cooling reading to steer their trials; plain Bayesian optimization and random search do not.</p></figure><p><strong>Bayesian optimization.</strong> A Gaussian process models the profit as a smooth function of the four settings, with a mean and an uncertainty at every recipe; it was fitted with scikit-learn [<a href="#ref-16" class="j-cite">16</a>]. Expected improvement scores a candidate recipe x by how much it is expected to beat the best profit seen so far, f<sup>*</sup> [<a href="#ref-6" class="j-cite">6</a>]:</p><div class="j-eq j-tex" role="math"><span class="j-eq-body">\[\text{EI}(x) = (\mu(x) - f^*)\,\Phi(z) + \sigma(x)\,\phi(z), \qquad z = \frac{\mu(x) - f^*}{\sigma(x)}\]</span><span class="j-eq-n">(2)</span></div><p>where μ(x) and σ(x) are the model's mean and uncertainty and Φ and φ the standard normal distribution and density. Eq. (2) is large where the model expects a high profit and where it is unsure, so the method alternates between refining good recipes and checking unexplored ones. A tripped batch was entered into the profit model at the lowest acceptable profit seen, so that one penalty did not distort the whole surface; the version with the 90% rule does the same for batches above 90% cooling use. For the versions that use the cooling reading, f<sup>*</sup> is the best result among batches within the 90% limit (Gelbart and colleagues use the best model mean among recipes likely to satisfy the limit).</p><p><strong>Safety model.</strong> The safe version fits a second Gaussian process to the measured peak cooling use u(x) and scores candidates by</p><div class="j-eq j-tex" role="math"><span class="j-eq-body">\[\text{score}(x) = \text{EI}(x) \cdot P\left(u(x) \le 0.9\right)\]</span><span class="j-eq-n">(3)</span></div><p>considering only candidates with a probability of at least 0.9; when none qualifies, it runs the candidate most likely to qualify. Eq. (3) steers the search along the cooling limit, where the best recipes are, while seldom stepping over it. The safety model is a guide for choosing trials, not a protection layer; the interlock remains the protection.</p></section><section class="j-sec" id="sec-4"><h2><span class="j-num">4.</span> Evaluation Design</h2><p>On each of the 40 plants, every method ran three independent campaigns of up to 40 trial batches (30 for the central composite designs), each with its own batch-to-batch variation. After 5, 10, 15 and so on up to 40 batches, the recipe each method would adopt, by the rule above, was scored by its expected profit on the plant, over 256 batch-to-batch variations not used by any method, as a share of the gain available: 0 is the current recipe and 1 the best adoptable recipe. A method that adopted a recipe worse than the current one scores below 0. The best adoptable recipe was the better of an extensive search of the expected profit and every adoptable recipe any method tried. It lies on the 90% line, so a trial batch at it passes the 90% rule only about half the time, and a share of 1 is out of practical reach. Every method recommends its best acceptable batch by measured profit or, for the Bayesian methods, by the model's mean. Results are medians over the 120 campaigns; differences between methods are mean paired differences over plants, with the three campaigns averaged within each plant, and 95% intervals from a paired bootstrap over plants. The second score is the number of batches tripped by the interlock, with the share of campaigns that tripped at least once.</p></section><section class="j-sec" id="sec-5"><h2><span class="j-num">5.</span> Results</h2><h3>5.1 How many batches each method needs</h3><figure class="j-fig" id="figure-2"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-2-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 708.840469 359.68" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-2-t">A line chart with trial batches from 5 to 40 on the x-axis and the share of the possible gain on the y-axis, from zero to one. Bayesian optimization with the safety model rises steadily, to about 0.37 after 10 batches, 0.68 after 20 and 0.90 after 40. One factor at a time, sequential designed experiments and Bayesian optimization with or without the 90% rule rise to about 0.35 by 15 batches and level off near 0.5 by 40; sequential designs with a cooling model start more slowly and end at 0.52. Random search climbs slowly to 0.35. The cautious-box central composite design reaches 0.34 at 30 batches; the full-range design 0.00, because most of its campaigns ended by keeping the current recipe.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 359.68 
+L 708.840469 359.68 
+L 708.840469 0 
+L 0 0 
+L 0 359.68 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 45.631309 256.27082 
+L 703.080469 256.27082 
+L 703.080469 5.76 
+L 45.631309 5.76 
+L 45.631309 256.27082 
+z
+" style="fill: none"/>
+</g>
+<g id="FillBetweenPolyCollection_1">
+<defs>
+<path id="m5286a2d4d1" d="M 63.400205 -184.549106 
+L 63.400205 -136.590484 
+L 152.244686 -172.608973 
+L 241.089167 -194.606262 
+L 329.933648 -222.471934 
+L 418.778129 -258.077872 
+L 507.62261 -281.756951 
+L 596.467091 -291.124417 
+L 685.311573 -296.645355 
+L 685.311573 -318.075998 
+L 685.311573 -318.075998 
+L 596.467091 -315.151677 
+L 507.62261 -310.82778 
+L 418.778129 -307.549164 
+L 329.933648 -289.528301 
+L 241.089167 -256.253478 
+L 152.244686 -219.288752 
+L 63.400205 -184.549106 
+z
+"/>
+</defs>
+<g clip-path="url(#pae4ae5126c)">
+<use xlink:href="#m5286a2d4d1" x="0" y="359.68" style="fill: #0b2a5a; fill-opacity: 0.12"/>
+</g>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<defs>
+<path id="m07c437403a" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m07c437403a" x="63.400205" y="256.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="63.400205" y="273.442695" transform="rotate(-0 63.400205 273.442695)">5</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_2">
+<g>
+<use xlink:href="#m07c437403a" x="152.244686" y="256.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="152.244686" y="273.442695" transform="rotate(-0 152.244686 273.442695)">10</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_3">
+<g>
+<use xlink:href="#m07c437403a" x="241.089167" y="256.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="241.089167" y="273.442695" transform="rotate(-0 241.089167 273.442695)">15</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_4">
+<g>
+<use xlink:href="#m07c437403a" x="329.933648" y="256.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="329.933648" y="273.442695" transform="rotate(-0 329.933648 273.442695)">20</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_5">
+<g>
+<use xlink:href="#m07c437403a" x="418.778129" y="256.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="418.778129" y="273.442695" transform="rotate(-0 418.778129 273.442695)">25</text>
+</g>
+</g>
+<g id="xtick_6">
+<g id="line2d_6">
+<g>
+<use xlink:href="#m07c437403a" x="507.62261" y="256.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="507.62261" y="273.442695" transform="rotate(-0 507.62261 273.442695)">30</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_7">
+<g>
+<use xlink:href="#m07c437403a" x="596.467091" y="256.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="596.467091" y="273.442695" transform="rotate(-0 596.467091 273.442695)">35</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_8">
+<g>
+<use xlink:href="#m07c437403a" x="685.311573" y="256.27082" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="685.311573" y="273.442695" transform="rotate(-0 685.311573 273.442695)">40</text>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="374.355889" y="290.147285" transform="rotate(-0 374.355889 290.147285)">Trial batches run</text>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_9">
+<defs>
+<path id="mad18979c54" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#mad18979c54" x="45.631309" y="245.379046" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="250.464983" transform="rotate(-0 38.631309 250.464983)">0.0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_10">
+<g>
+<use xlink:href="#mad18979c54" x="45.631309" y="201.811946" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="206.897884" transform="rotate(-0 38.631309 206.897884)">0.2</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_11">
+<g>
+<use xlink:href="#mad18979c54" x="45.631309" y="158.244847" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="163.330785" transform="rotate(-0 38.631309 163.330785)">0.4</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_12">
+<g>
+<use xlink:href="#mad18979c54" x="45.631309" y="114.677748" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_13">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="119.763685" transform="rotate(-0 38.631309 119.763685)">0.6</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_13">
+<g>
+<use xlink:href="#mad18979c54" x="45.631309" y="71.110649" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_14">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="76.196586" transform="rotate(-0 38.631309 76.196586)">0.8</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_14">
+<g>
+<use xlink:href="#mad18979c54" x="45.631309" y="27.54355" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_15">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="32.629487" transform="rotate(-0 38.631309 32.629487)">1.0</text>
+</g>
+</g>
+<g id="text_16">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="15.931875" y="131.01541" transform="rotate(-90 15.931875 131.01541)">Share of the possible gain captured (median)</text>
+</g>
+</g>
+<g id="line2d_15">
+<path d="M 63.400205 245.379046 
+L 152.244686 242.200105 
+L 241.089167 224.534427 
+L 329.933648 203.256447 
+L 418.778129 195.810411 
+L 507.62261 186.676893 
+L 596.467091 178.65575 
+L 685.311573 170.049268 
+" clip-path="url(#pae4ae5126c)" style="fill: none; stroke: #8a94a6; stroke-width: 1.8; stroke-linecap: square"/>
+<defs>
+<path id="ma08b73d8ce" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #8a94a6"/>
+</defs>
+<g clip-path="url(#pae4ae5126c)">
+<use xlink:href="#ma08b73d8ce" x="63.400205" y="245.379046" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#ma08b73d8ce" x="152.244686" y="242.200105" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#ma08b73d8ce" x="241.089167" y="224.534427" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#ma08b73d8ce" x="329.933648" y="203.256447" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#ma08b73d8ce" x="418.778129" y="195.810411" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#ma08b73d8ce" x="507.62261" y="186.676893" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#ma08b73d8ce" x="596.467091" y="178.65575" style="fill: #8a94a6; stroke: #8a94a6"/>
+<use xlink:href="#ma08b73d8ce" x="685.311573" y="170.049268" style="fill: #8a94a6; stroke: #8a94a6"/>
+</g>
+</g>
+<g id="line2d_16">
+<path d="M 63.400205 195.183475 
+L 152.244686 187.157339 
+L 241.089167 168.255428 
+L 329.933648 155.807396 
+L 418.778129 153.73155 
+L 507.62261 150.65562 
+L 596.467091 140.186582 
+L 685.311573 136.871868 
+" clip-path="url(#pae4ae5126c)" style="fill: none; stroke: #e07a3a; stroke-width: 1.8; stroke-linecap: square"/>
+<defs>
+<path id="m9d679ee455" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #e07a3a"/>
+</defs>
+<g clip-path="url(#pae4ae5126c)">
+<use xlink:href="#m9d679ee455" x="63.400205" y="195.183475" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m9d679ee455" x="152.244686" y="187.157339" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m9d679ee455" x="241.089167" y="168.255428" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m9d679ee455" x="329.933648" y="155.807396" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m9d679ee455" x="418.778129" y="153.73155" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m9d679ee455" x="507.62261" y="150.65562" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m9d679ee455" x="596.467091" y="140.186582" style="fill: #e07a3a; stroke: #e07a3a"/>
+<use xlink:href="#m9d679ee455" x="685.311573" y="136.871868" style="fill: #e07a3a; stroke: #e07a3a"/>
+</g>
+</g>
+<g id="line2d_17">
+<path d="M 63.400205 245.379046 
+L 152.244686 173.542406 
+L 241.089167 171.150513 
+L 329.933648 145.290124 
+L 418.778129 149.509797 
+L 507.62261 137.136959 
+L 596.467091 134.248443 
+L 685.311573 134.126853 
+" clip-path="url(#pae4ae5126c)" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #4d7f12; stroke-width: 1.8"/>
+<defs>
+<path id="m56eded4a94" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #4d7f12"/>
+</defs>
+<g clip-path="url(#pae4ae5126c)">
+<use xlink:href="#m56eded4a94" x="63.400205" y="245.379046" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#m56eded4a94" x="152.244686" y="173.542406" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#m56eded4a94" x="241.089167" y="171.150513" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#m56eded4a94" x="329.933648" y="145.290124" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#m56eded4a94" x="418.778129" y="149.509797" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#m56eded4a94" x="507.62261" y="137.136959" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#m56eded4a94" x="596.467091" y="134.248443" style="fill: #4d7f12; stroke: #4d7f12"/>
+<use xlink:href="#m56eded4a94" x="685.311573" y="134.126853" style="fill: #4d7f12; stroke: #4d7f12"/>
+</g>
+</g>
+<g id="line2d_18">
+<path d="M 63.400205 245.379046 
+L 152.244686 229.690743 
+L 241.089167 230.07208 
+L 329.933648 165.52502 
+L 418.778129 150.598491 
+L 507.62261 135.812334 
+L 596.467091 134.241353 
+L 685.311573 132.951209 
+" clip-path="url(#pae4ae5126c)" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #2a9d8f; stroke-width: 1.8"/>
+<defs>
+<path id="m346924eed3" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #2a9d8f"/>
+</defs>
+<g clip-path="url(#pae4ae5126c)">
+<use xlink:href="#m346924eed3" x="63.400205" y="245.379046" style="fill: #2a9d8f; stroke: #2a9d8f"/>
+<use xlink:href="#m346924eed3" x="152.244686" y="229.690743" style="fill: #2a9d8f; stroke: #2a9d8f"/>
+<use xlink:href="#m346924eed3" x="241.089167" y="230.07208" style="fill: #2a9d8f; stroke: #2a9d8f"/>
+<use xlink:href="#m346924eed3" x="329.933648" y="165.52502" style="fill: #2a9d8f; stroke: #2a9d8f"/>
+<use xlink:href="#m346924eed3" x="418.778129" y="150.598491" style="fill: #2a9d8f; stroke: #2a9d8f"/>
+<use xlink:href="#m346924eed3" x="507.62261" y="135.812334" style="fill: #2a9d8f; stroke: #2a9d8f"/>
+<use xlink:href="#m346924eed3" x="596.467091" y="134.241353" style="fill: #2a9d8f; stroke: #2a9d8f"/>
+<use xlink:href="#m346924eed3" x="685.311573" y="132.951209" style="fill: #2a9d8f; stroke: #2a9d8f"/>
+</g>
+</g>
+<g id="line2d_19">
+<path d="M 63.400205 203.960354 
+L 152.244686 182.621671 
+L 241.089167 171.731817 
+L 329.933648 158.956091 
+L 418.778129 151.057759 
+L 507.62261 132.203118 
+L 596.467091 129.32484 
+L 685.311573 127.421557 
+" clip-path="url(#pae4ae5126c)" style="fill: none; stroke: #0a9ad8; stroke-width: 1.8; stroke-linecap: square"/>
+<defs>
+<path id="m76bbe3ff3b" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #0a9ad8"/>
+</defs>
+<g clip-path="url(#pae4ae5126c)">
+<use xlink:href="#m76bbe3ff3b" x="63.400205" y="203.960354" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m76bbe3ff3b" x="152.244686" y="182.621671" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m76bbe3ff3b" x="241.089167" y="171.731817" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m76bbe3ff3b" x="329.933648" y="158.956091" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m76bbe3ff3b" x="418.778129" y="151.057759" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m76bbe3ff3b" x="507.62261" y="132.203118" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m76bbe3ff3b" x="596.467091" y="129.32484" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m76bbe3ff3b" x="685.311573" y="127.421557" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+</g>
+</g>
+<g id="line2d_20">
+<path d="M 63.400205 197.109061 
+L 152.244686 185.219999 
+L 241.089167 170.70138 
+L 329.933648 158.634494 
+L 418.778129 146.627774 
+L 507.62261 145.438292 
+L 596.467091 136.229151 
+L 685.311573 134.73737 
+" clip-path="url(#pae4ae5126c)" style="fill: none; stroke-dasharray: 11.52,2.88,1.8,2.88; stroke-dashoffset: 0; stroke: #8e6ccf; stroke-width: 1.8"/>
+<defs>
+<path id="m57dde8b5c6" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #8e6ccf"/>
+</defs>
+<g clip-path="url(#pae4ae5126c)">
+<use xlink:href="#m57dde8b5c6" x="63.400205" y="197.109061" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m57dde8b5c6" x="152.244686" y="185.219999" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m57dde8b5c6" x="241.089167" y="170.70138" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m57dde8b5c6" x="329.933648" y="158.634494" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m57dde8b5c6" x="418.778129" y="146.627774" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m57dde8b5c6" x="507.62261" y="145.438292" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m57dde8b5c6" x="596.467091" y="136.229151" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m57dde8b5c6" x="685.311573" y="134.73737" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+</g>
+</g>
+<g id="line2d_21">
+<path d="M 63.400205 198.14386 
+L 152.244686 165.690214 
+L 241.089167 132.470491 
+L 329.933648 96.798528 
+L 418.778129 71.982528 
+L 507.62261 60.022827 
+L 596.467091 51.822877 
+L 685.311573 50.385097 
+" clip-path="url(#pae4ae5126c)" style="fill: none; stroke: #0b2a5a; stroke-width: 2.4; stroke-linecap: square"/>
+<defs>
+<path id="m373859ff48" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #0b2a5a"/>
+</defs>
+<g clip-path="url(#pae4ae5126c)">
+<use xlink:href="#m373859ff48" x="63.400205" y="198.14386" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#m373859ff48" x="152.244686" y="165.690214" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#m373859ff48" x="241.089167" y="132.470491" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#m373859ff48" x="329.933648" y="96.798528" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#m373859ff48" x="418.778129" y="71.982528" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#m373859ff48" x="507.62261" y="60.022827" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#m373859ff48" x="596.467091" y="51.822877" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#m373859ff48" x="685.311573" y="50.385097" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+</g>
+</g>
+<g id="line2d_22">
+<defs>
+<path id="m543ede1967" d="M -0 6.363961 
+L 6.363961 0 
+L 0 -6.363961 
+L -6.363961 -0 
+z
+" style="stroke: #ffffff; stroke-linejoin: miter"/>
+</defs>
+<g clip-path="url(#pae4ae5126c)">
+<use xlink:href="#m543ede1967" x="507.62261" y="245.379046" style="fill: #4d7f12; stroke: #ffffff; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="line2d_23">
+<defs>
+<path id="md561596cdc" d="M 0 -4.5 
+L -4.5 4.5 
+L 4.5 4.5 
+z
+" style="stroke: #ffffff; stroke-linejoin: miter"/>
+</defs>
+<g clip-path="url(#pae4ae5126c)">
+<use xlink:href="#md561596cdc" x="507.62261" y="170.848644" style="fill: #7fb069; stroke: #ffffff; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="line2d_24">
+<path d="M 45.631309 245.379046 
+L 703.080469 245.379046 
+" clip-path="url(#pae4ae5126c)" style="fill: none; stroke: #4a5568; stroke-width: 0.9; stroke-linecap: square"/>
+</g>
+<g id="line2d_25">
+<path d="M 45.631309 27.54355 
+L 703.080469 27.54355 
+" clip-path="url(#pae4ae5126c)" style="fill: none; stroke-dasharray: 0.9,1.485; stroke-dashoffset: 0; stroke: #4a5568; stroke-width: 0.9"/>
+</g>
+<g id="patch_3">
+<path d="M 45.631309 256.27082 
+L 45.631309 5.76 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_4">
+<path d="M 45.631309 256.27082 
+L 703.080469 256.27082 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_17">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="685.311573" y="21.160668" transform="rotate(-0 685.311573 21.160668)">Best recipe</text>
+</g>
+<g id="text_18">
+<text style="font-size: 8.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="685.311573" y="238.996164" transform="rotate(-0 685.311573 238.996164)">Current recipe</text>
+</g>
+</g>
+<g id="legend_1">
+<g id="line2d_26">
+<path d="M 76.330281 317.748711 
+L 84.530281 317.748711 
+L 92.730281 317.748711 
+" style="fill: none; stroke: #8a94a6; stroke-width: 1.8; stroke-linecap: square"/>
+<g>
+<use xlink:href="#ma08b73d8ce" x="84.530281" y="317.748711" style="fill: #8a94a6; stroke: #8a94a6"/>
+</g>
+</g>
+<g id="text_19">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="99.290281" y="320.618711" transform="rotate(-0 99.290281 320.618711)">Random (Latin hypercube)</text>
+</g>
+<g id="line2d_27">
+<path d="M 76.330281 331.770391 
+L 84.530281 331.770391 
+L 92.730281 331.770391 
+" style="fill: none; stroke: #e07a3a; stroke-width: 1.8; stroke-linecap: square"/>
+<g>
+<use xlink:href="#m9d679ee455" x="84.530281" y="331.770391" style="fill: #e07a3a; stroke: #e07a3a"/>
+</g>
+</g>
+<g id="text_20">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="99.290281" y="334.640391" transform="rotate(-0 99.290281 334.640391)">One factor at a time</text>
+</g>
+<g id="line2d_28">
+<path d="M 76.330281 345.79207 
+L 84.530281 345.79207 
+L 92.730281 345.79207 
+" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #4d7f12; stroke-width: 1.8"/>
+<g>
+<use xlink:href="#m56eded4a94" x="84.530281" y="345.79207" style="fill: #4d7f12; stroke: #4d7f12"/>
+</g>
+</g>
+<g id="text_21">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="99.290281" y="348.66207" transform="rotate(-0 99.290281 348.66207)">Sequential designed experiments</text>
+</g>
+<g id="line2d_29">
+<path d="M 244.701906 317.748711 
+L 252.901906 317.748711 
+L 261.101906 317.748711 
+" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #2a9d8f; stroke-width: 1.8"/>
+<g>
+<use xlink:href="#m346924eed3" x="252.901906" y="317.748711" style="fill: #2a9d8f; stroke: #2a9d8f"/>
+</g>
+</g>
+<g id="text_22">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="267.661906" y="320.618711" transform="rotate(-0 267.661906 320.618711)">Sequential designs with cooling model</text>
+</g>
+<g id="line2d_30">
+<path d="M 244.701906 331.770391 
+L 252.901906 331.770391 
+L 261.101906 331.770391 
+" style="fill: none; stroke: #0a9ad8; stroke-width: 1.8; stroke-linecap: square"/>
+<g>
+<use xlink:href="#m76bbe3ff3b" x="252.901906" y="331.770391" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+</g>
+</g>
+<g id="text_23">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="267.661906" y="334.640391" transform="rotate(-0 267.661906 334.640391)">Bayesian optimization</text>
+</g>
+<g id="line2d_31">
+<path d="M 244.701906 345.79207 
+L 252.901906 345.79207 
+L 261.101906 345.79207 
+" style="fill: none; stroke-dasharray: 11.52,2.88,1.8,2.88; stroke-dashoffset: 0; stroke: #8e6ccf; stroke-width: 1.8"/>
+<g>
+<use xlink:href="#m57dde8b5c6" x="252.901906" y="345.79207" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+</g>
+</g>
+<g id="text_24">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="267.661906" y="348.66207" transform="rotate(-0 267.661906 348.66207)">Bayesian optimization with 90% rule</text>
+</g>
+<g id="line2d_32">
+<path d="M 432.879094 317.748711 
+L 441.079094 317.748711 
+L 449.279094 317.748711 
+" style="fill: none; stroke: #0b2a5a; stroke-width: 2.4; stroke-linecap: square"/>
+<g>
+<use xlink:href="#m373859ff48" x="441.079094" y="317.748711" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+</g>
+</g>
+<g id="text_25">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="455.839094" y="320.618711" transform="rotate(-0 455.839094 320.618711)">Bayesian optimization with safety model</text>
+</g>
+<g id="line2d_33">
+<g>
+<use xlink:href="#m543ede1967" x="441.079094" y="331.770391" style="fill: #4d7f12; stroke: #ffffff; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="text_26">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="455.839094" y="334.640391" transform="rotate(-0 455.839094 334.640391)">Central composite, full ranges (30 batches)</text>
+</g>
+<g id="line2d_34">
+<g>
+<use xlink:href="#md561596cdc" x="441.079094" y="345.79207" style="fill: #7fb069; stroke: #ffffff; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="text_27">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="455.839094" y="348.66207" transform="rotate(-0 455.839094 348.66207)">Central composite, cautious box (30 batches)</text>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="pae4ae5126c">
+<rect x="45.631309" y="5.76" width="657.44916" height="250.51082"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 2.</strong> Share of the possible gain captured by the adopted recipe after each number of trial batches, median over 120 campaigns (40 plants, three campaigns each); the band spans the middle half of the campaigns for Bayesian optimization with the safety model. The central composite designs are shown at their completion.</figcaption></figure><figure class="j-table" id="table-3"><figcaption><strong>Table 3.</strong> Share of the possible gain captured and batches tripped, by method.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Method</th><th>After 10 batches</th><th>After 20 batches</th><th>After 40 batches (or at completion)</th><th>Tripped batches</th></tr></thead><tbody><tr><td>Bayesian optimization with safety model</td><td>0.37</td><td>0.68</td><td>0.90 (0.84 to 0.94)</td><td>0.48 (43%)</td></tr><tr><td>With safety model, started over full range</td><td>0.09</td><td>0.52</td><td>0.84 (0.68 to 0.93)</td><td>1.98 (98%)</td></tr><tr><td>Bayesian optimization</td><td>0.29</td><td>0.40</td><td>0.54 (0.35 to 0.69)</td><td>6.58 (100%)</td></tr><tr><td>Bayesian optimization with 90% rule</td><td>0.28</td><td>0.40</td><td>0.51 (0.38 to 0.68)</td><td>2.18 (89%)</td></tr><tr><td>Sequential designed experiments</td><td>0.33</td><td>0.46</td><td>0.51 (0.34 to 0.58)</td><td>0.28 (28%)</td></tr><tr><td>Sequential designs with cooling model</td><td>0.07</td><td>0.37</td><td>0.52 (0.43 to 0.64)</td><td>0.55 (32%)</td></tr><tr><td>One factor at a time</td><td>0.27</td><td>0.41</td><td>0.50 (0.34 to 0.61)</td><td>0.19 (17%)</td></tr><tr><td>Random search</td><td>0.01</td><td>0.19</td><td>0.35 (0.16 to 0.50)</td><td>13.14 (100%)</td></tr><tr><td>Central composite, cautious box (30 batches)</td><td>–</td><td>–</td><td>0.34 (0.32 to 0.36)</td><td>1.31 (70%)</td></tr><tr><td>Central composite, full ranges (30 batches)</td><td>–</td><td>–</td><td>0.00 (0.00 to 0.00)</td><td>9.03 (100%)</td></tr></tbody></table></div><p class="j-table-note">Median share over 120 campaigns of the gain from the current recipe to the best adoptable recipe (1 = best); middle half of campaigns in brackets at the method's last batch. Tripped: mean number of batches tripped by the interlock per campaign, with the share of campaigns that tripped at least once in brackets.</p></figure><p>Bayesian optimization with the safety model was clearly the best (Table 3, Figure 2). After 10 batches its adopted recipe captured a median 0.37 of the possible gain, after 20 0.68 and after 40 0.90, with the middle half of its campaigns between 0.84 and 0.94. One factor at a time, both kinds of sequential designed experiments and Bayesian optimization without the safety model all levelled off at about half the gain (0.50, 0.51, 0.52, 0.54 and 0.51 after 40 batches). On average over the plants, the safe Bayesian method led one factor at a time by 0.09 after 10 batches and 0.41 after 40 (95% intervals 0.05 to 0.12 and 0.37 to 0.44), and sequential designed experiments by 0.40 after 40 (0.36 to 0.43). Without an oracle to stop it, a method could adopt a recipe worse than the current one; that happened in at most 2% of campaigns for any method.</p><p>Figure 1 explains the plateau. Whichever setting a search raises first, usually the feed concentration or the catalyst, uses up the cooling margin, and the best recipes then lie along a limit that runs diagonally across temperature and catalyst. No change to a single setting moves along that diagonal: each one either crosses the limit or moves away from it. So a method that changes one setting at a time, or climbs by steepest ascent and stops at the limit, stalls there. Giving the sequential designs a straight-line model of cooling use, so that they could climb along the limit, helped only a little (0.06 after 40 batches, 0.01 to 0.10; a red-team check with a reading allowed above 100% gave more): a straight line fits a curved limit only locally, and each refit costs another nine-batch design. The safe Bayesian method models the cooling use over the whole range and places its batches along the limit, trading temperature against catalyst; it led the sequential designs with a cooling model by 0.34 after 40 batches (0.30 to 0.37). Bayesian optimization without the safety model, with or without the 90% rule, has the same profit model but no model of cooling use; many of its proposals failed the 90% rule or tripped, and its recommendations were limited to the acceptable ones.</p><p>The classical designs did worst. Over the full ranges, the central composite design tripped 9.0 of its 30 batches on average, and in 92% of campaigns none of its batches both met the adoption rule and measured better than the current recipe, so the plant kept its current recipe. Planned in a cautious box, it tripped fewer batches (1.3) but captured 0.34, because the best recipe lay outside the box. A quadratic surface does not follow a profit that rises to a cliff at the cooling limit well, and a design whose corners lie beyond the limit learns little from them.</p><h3>5.2 Tripped batches</h3><figure class="j-fig" id="figure-3"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-3-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 708.845391 330.592" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-3-t">A line chart with trial batches from 1 to 40 on the x-axis and the mean number of tripped batches so far on the y-axis. Random search climbs steadily to about 13.1. Plain Bayesian optimization climbs to about 6.6, and with the 90% rule to about 2.2. One factor at a time, both kinds of sequential designed experiments and Bayesian optimization with the safety model stay below one throughout, one factor at a time lowest. The central composite design over the full ranges trips 9.0 batches in 30 and the cautious-box design 1.3.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 330.592 
+L 708.845391 330.592 
+L 708.845391 0 
+L 0 0 
+L 0 330.592 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 40.35998 224.87882 
+L 703.085391 224.87882 
+L 703.085391 5.76 
+L 40.35998 5.76 
+L 40.35998 224.87882 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<defs>
+<path id="m8bee31325d" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m8bee31325d" x="104.237128" y="224.87882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="104.237128" y="242.050695" transform="rotate(-0 104.237128 242.050695)">5</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_2">
+<g>
+<use xlink:href="#m8bee31325d" x="184.083563" y="224.87882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="184.083563" y="242.050695" transform="rotate(-0 184.083563 242.050695)">10</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_3">
+<g>
+<use xlink:href="#m8bee31325d" x="263.929998" y="224.87882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="263.929998" y="242.050695" transform="rotate(-0 263.929998 242.050695)">15</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_4">
+<g>
+<use xlink:href="#m8bee31325d" x="343.776433" y="224.87882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="343.776433" y="242.050695" transform="rotate(-0 343.776433 242.050695)">20</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_5">
+<g>
+<use xlink:href="#m8bee31325d" x="423.622868" y="224.87882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="423.622868" y="242.050695" transform="rotate(-0 423.622868 242.050695)">25</text>
+</g>
+</g>
+<g id="xtick_6">
+<g id="line2d_6">
+<g>
+<use xlink:href="#m8bee31325d" x="503.469303" y="224.87882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="503.469303" y="242.050695" transform="rotate(-0 503.469303 242.050695)">30</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_7">
+<g>
+<use xlink:href="#m8bee31325d" x="583.315738" y="224.87882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="583.315738" y="242.050695" transform="rotate(-0 583.315738 242.050695)">35</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_8">
+<g>
+<use xlink:href="#m8bee31325d" x="663.162173" y="224.87882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="663.162173" y="242.050695" transform="rotate(-0 663.162173 242.050695)">40</text>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="371.722686" y="258.755285" transform="rotate(-0 371.722686 258.755285)">Trial batches run</text>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_9">
+<defs>
+<path id="mc59b414b4d" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#mc59b414b4d" x="40.35998" y="224.87882" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="33.35998" y="229.964758" transform="rotate(-0 33.35998 229.964758)">0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_10">
+<g>
+<use xlink:href="#mc59b414b4d" x="40.35998" y="193.120398" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="33.35998" y="198.206336" transform="rotate(-0 33.35998 198.206336)">2</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_11">
+<g>
+<use xlink:href="#mc59b414b4d" x="40.35998" y="161.361976" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="33.35998" y="166.447914" transform="rotate(-0 33.35998 166.447914)">4</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_12">
+<g>
+<use xlink:href="#mc59b414b4d" x="40.35998" y="129.603554" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_13">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="33.35998" y="134.689492" transform="rotate(-0 33.35998 134.689492)">6</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_13">
+<g>
+<use xlink:href="#mc59b414b4d" x="40.35998" y="97.845132" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_14">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="33.35998" y="102.93107" transform="rotate(-0 33.35998 102.93107)">8</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_14">
+<g>
+<use xlink:href="#mc59b414b4d" x="40.35998" y="66.08671" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_15">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="33.35998" y="71.172648" transform="rotate(-0 33.35998 71.172648)">10</text>
+</g>
+</g>
+<g id="ytick_7">
+<g id="line2d_15">
+<g>
+<use xlink:href="#mc59b414b4d" x="40.35998" y="34.328288" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_16">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="33.35998" y="39.414226" transform="rotate(-0 33.35998 39.414226)">12</text>
+</g>
+</g>
+<g id="text_17">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="15.931875" y="115.31941" transform="rotate(-90 15.931875 115.31941)">Tripped batches so far (mean)</text>
+</g>
+</g>
+<g id="line2d_16">
+<path d="M 40.35998 218.130156 
+L 56.329267 213.096446 
+L 72.298554 208.872576 
+L 88.267841 204.108812 
+L 104.237128 198.011195 
+L 120.206415 192.993365 
+L 136.175702 187.832621 
+L 152.144989 181.735004 
+L 168.114276 177.114154 
+L 184.083563 172.207477 
+L 200.05285 167.443714 
+L 216.022137 161.631923 
+L 231.991424 155.804253 
+L 247.960711 150.373562 
+L 263.929998 144.561771 
+L 279.899285 138.734101 
+L 295.868572 133.573357 
+L 311.837859 128.28558 
+L 327.807146 122.457909 
+L 343.776433 116.376172 
+L 359.74572 110.421468 
+L 375.715007 104.990777 
+L 391.684294 99.036073 
+L 407.653581 95.463251 
+L 423.622868 89.63558 
+L 439.592155 85.268797 
+L 455.561442 79.98102 
+L 471.530729 75.884184 
+L 487.500016 70.72344 
+L 503.469303 65.419784 
+L 519.43859 59.338046 
+L 535.407877 53.907356 
+L 551.377164 49.683486 
+L 567.346451 44.649776 
+L 583.315738 39.758979 
+L 599.285025 34.201255 
+L 615.254312 29.834472 
+L 631.223599 25.991703 
+L 647.192886 21.227939 
+L 663.162173 16.19423 
+" clip-path="url(#pd37db4f1b9)" style="fill: none; stroke: #8a94a6; stroke-width: 1.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_17">
+<path d="M 40.35998 224.87882 
+L 56.329267 224.87882 
+L 72.298554 224.87882 
+L 88.267841 224.87882 
+L 104.237128 224.751787 
+L 120.206415 220.385004 
+L 136.175702 215.351294 
+L 152.144989 212.572432 
+L 168.114276 208.078615 
+L 184.083563 204.902773 
+L 200.05285 201.060004 
+L 216.022137 198.281142 
+L 231.991424 194.978266 
+L 247.960711 191.802424 
+L 263.929998 187.292728 
+L 279.899285 183.989852 
+L 295.868572 179.623069 
+L 311.837859 176.844207 
+L 327.807146 173.541331 
+L 343.776433 169.698562 
+L 359.74572 166.9197 
+L 375.715007 163.219844 
+L 391.684294 160.69505 
+L 407.653581 157.392174 
+L 423.622868 154.740345 
+L 439.592155 151.707416 
+L 455.561442 149.849548 
+L 471.530729 147.5947 
+L 487.500016 144.815839 
+L 503.469303 142.036977 
+L 519.43859 139.258115 
+L 535.407877 137.416126 
+L 551.377164 135.685292 
+L 567.346451 133.700391 
+L 583.315738 131.588456 
+L 599.285025 129.333608 
+L 615.254312 126.951726 
+L 631.223599 124.442811 
+L 647.192886 122.187963 
+L 663.162173 120.473008 
+" clip-path="url(#pd37db4f1b9)" style="fill: none; stroke: #0a9ad8; stroke-width: 1.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_18">
+<path d="M 40.35998 224.751787 
+L 56.329267 224.751787 
+L 72.298554 224.751787 
+L 88.267841 224.751787 
+L 104.237128 224.751787 
+L 120.206415 221.830012 
+L 136.175702 218.924116 
+L 152.144989 216.542235 
+L 168.114276 214.430299 
+L 184.083563 212.175452 
+L 200.05285 211.111544 
+L 216.022137 210.19055 
+L 231.991424 208.999609 
+L 247.960711 207.935702 
+L 263.929998 206.887674 
+L 279.899285 206.093714 
+L 295.868572 205.15684 
+L 311.837859 204.505793 
+L 327.807146 203.711832 
+L 343.776433 202.917872 
+L 359.74572 201.980998 
+L 375.715007 201.32995 
+L 391.684294 200.53599 
+L 407.653581 199.742029 
+L 423.622868 199.202136 
+L 439.592155 198.678122 
+L 455.561442 197.884162 
+L 471.530729 196.820255 
+L 487.500016 195.89926 
+L 503.469303 195.629314 
+L 519.43859 195.1053 
+L 535.407877 194.708319 
+L 551.377164 193.914359 
+L 567.346451 193.517379 
+L 583.315738 192.993365 
+L 599.285025 192.596384 
+L 615.254312 192.199404 
+L 631.223599 191.532477 
+L 647.192886 190.611483 
+L 663.162173 190.214503 
+" clip-path="url(#pd37db4f1b9)" style="fill: none; stroke-dasharray: 11.52,2.88,1.8,2.88; stroke-dashoffset: 0; stroke: #8e6ccf; stroke-width: 1.8"/>
+</g>
+<g id="line2d_19">
+<path d="M 40.35998 224.87882 
+L 56.329267 224.87882 
+L 72.298554 224.87882 
+L 88.267841 224.87882 
+L 104.237128 224.87882 
+L 120.206415 224.87882 
+L 136.175702 224.87882 
+L 152.144989 222.766885 
+L 168.114276 222.766885 
+L 184.083563 222.766885 
+L 200.05285 222.766885 
+L 216.022137 222.766885 
+L 231.991424 222.766885 
+L 247.960711 222.766885 
+L 263.929998 222.766885 
+L 279.899285 222.766885 
+L 295.868572 222.766885 
+L 311.837859 221.433032 
+L 327.807146 218.65417 
+L 343.776433 218.257189 
+L 359.74572 218.257189 
+L 375.715007 218.257189 
+L 391.684294 218.257189 
+L 407.653581 218.257189 
+L 423.622868 218.257189 
+L 439.592155 218.257189 
+L 455.561442 218.257189 
+L 471.530729 218.257189 
+L 487.500016 216.669268 
+L 503.469303 216.272288 
+L 519.43859 216.272288 
+L 535.407877 216.272288 
+L 551.377164 216.272288 
+L 567.346451 216.272288 
+L 583.315738 216.272288 
+L 599.285025 216.272288 
+L 615.254312 216.272288 
+L 631.223599 216.272288 
+L 647.192886 216.145254 
+L 663.162173 216.145254 
+" clip-path="url(#pd37db4f1b9)" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #2a9d8f; stroke-width: 1.8"/>
+</g>
+<g id="line2d_20">
+<path d="M 40.35998 224.87882 
+L 56.329267 224.87882 
+L 72.298554 224.87882 
+L 88.267841 224.87882 
+L 104.237128 224.87882 
+L 120.206415 224.87882 
+L 136.175702 224.87882 
+L 152.144989 222.369905 
+L 168.114276 222.369905 
+L 184.083563 222.369905 
+L 200.05285 222.369905 
+L 216.022137 222.369905 
+L 231.991424 222.369905 
+L 247.960711 222.369905 
+L 263.929998 222.369905 
+L 279.899285 222.369905 
+L 295.868572 222.369905 
+L 311.837859 222.369905 
+L 327.807146 220.639071 
+L 343.776433 220.639071 
+L 359.74572 220.639071 
+L 375.715007 220.639071 
+L 391.684294 220.639071 
+L 407.653581 220.639071 
+L 423.622868 220.639071 
+L 439.592155 220.639071 
+L 455.561442 220.639071 
+L 471.530729 220.639071 
+L 487.500016 220.639071 
+L 503.469303 220.639071 
+L 519.43859 220.512037 
+L 535.407877 220.512037 
+L 551.377164 220.512037 
+L 567.346451 220.512037 
+L 583.315738 220.512037 
+L 599.285025 220.512037 
+L 615.254312 220.512037 
+L 631.223599 220.512037 
+L 647.192886 220.512037 
+L 663.162173 220.512037 
+" clip-path="url(#pd37db4f1b9)" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #4d7f12; stroke-width: 1.8"/>
+</g>
+<g id="line2d_21">
+<path d="M 40.35998 224.751787 
+L 56.329267 224.751787 
+L 72.298554 224.751787 
+L 88.267841 224.608874 
+L 104.237128 224.608874 
+L 120.206415 221.972925 
+L 136.175702 220.512037 
+L 152.144989 219.718077 
+L 168.114276 218.400102 
+L 184.083563 218.257189 
+L 200.05285 218.130156 
+L 216.022137 218.003122 
+L 231.991424 217.860209 
+L 247.960711 217.860209 
+L 263.929998 217.860209 
+L 279.899285 217.733175 
+L 295.868572 217.606142 
+L 311.837859 217.606142 
+L 327.807146 217.606142 
+L 343.776433 217.463229 
+L 359.74572 217.463229 
+L 375.715007 217.463229 
+L 391.684294 217.463229 
+L 407.653581 217.463229 
+L 423.622868 217.463229 
+L 439.592155 217.336195 
+L 455.561442 217.209161 
+L 471.530729 217.209161 
+L 487.500016 217.209161 
+L 503.469303 217.209161 
+L 519.43859 217.209161 
+L 535.407877 217.209161 
+L 551.377164 217.209161 
+L 567.346451 217.209161 
+L 583.315738 217.209161 
+L 599.285025 217.209161 
+L 615.254312 217.209161 
+L 631.223599 217.209161 
+L 647.192886 217.209161 
+L 663.162173 217.209161 
+" clip-path="url(#pd37db4f1b9)" style="fill: none; stroke: #0b2a5a; stroke-width: 2.4; stroke-linecap: square"/>
+</g>
+<g id="line2d_22">
+<path d="M 40.35998 224.87882 
+L 56.329267 224.87882 
+L 72.298554 224.87882 
+L 88.267841 224.87882 
+L 104.237128 224.87882 
+L 120.206415 224.87882 
+L 136.175702 224.87882 
+L 152.144989 224.87882 
+L 168.114276 224.608874 
+L 184.083563 224.608874 
+L 200.05285 224.608874 
+L 216.022137 224.608874 
+L 231.991424 223.957826 
+L 247.960711 223.957826 
+L 263.929998 223.957826 
+L 279.899285 223.957826 
+L 295.868572 221.830012 
+L 311.837859 221.830012 
+L 327.807146 221.830012 
+L 343.776433 221.830012 
+L 359.74572 221.830012 
+L 375.715007 221.830012 
+L 391.684294 221.830012 
+L 407.653581 221.830012 
+L 423.622868 221.830012 
+L 439.592155 221.830012 
+L 455.561442 221.830012 
+L 471.530729 221.830012 
+L 487.500016 221.830012 
+L 503.469303 221.830012 
+L 519.43859 221.830012 
+L 535.407877 221.830012 
+L 551.377164 221.830012 
+L 567.346451 221.830012 
+L 583.315738 221.830012 
+L 599.285025 221.830012 
+L 615.254312 221.830012 
+L 631.223599 221.830012 
+L 647.192886 221.830012 
+L 663.162173 221.830012 
+" clip-path="url(#pd37db4f1b9)" style="fill: none; stroke: #e07a3a; stroke-width: 2.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_23">
+<defs>
+<path id="ma3e824cdd2" d="M -0 6.363961 
+L 6.363961 0 
+L 0 -6.363961 
+L -6.363961 -0 
+z
+" style="stroke: #ffffff; stroke-linejoin: miter"/>
+</defs>
+<g clip-path="url(#pd37db4f1b9)">
+<use xlink:href="#ma3e824cdd2" x="503.469303" y="81.436614" style="fill: #4d7f12; stroke: #ffffff; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="line2d_24">
+<defs>
+<path id="m8eeebe7344" d="M 0 -4.5 
+L -4.5 4.5 
+L 4.5 4.5 
+z
+" style="stroke: #ffffff; stroke-linejoin: miter"/>
+</defs>
+<g clip-path="url(#pd37db4f1b9)">
+<use xlink:href="#m8eeebe7344" x="503.469303" y="204.103519" style="fill: #7fb069; stroke: #ffffff; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="patch_3">
+<path d="M 40.35998 224.87882 
+L 40.35998 5.76 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_4">
+<path d="M 40.35998 224.87882 
+L 703.085391 224.87882 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_18">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #e07a3a" x="672.743745" y="224.812922" transform="rotate(-0 672.743745 224.812922)">0.2</text>
+</g>
+<g id="text_19">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4d7f12" x="672.743745" y="216.079356" transform="rotate(-0 672.743745 216.079356)">0.3</text>
+</g>
+<g id="text_20">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #0b2a5a" x="672.743745" y="207.34579" transform="rotate(-0 672.743745 207.34579)">0.5</text>
+</g>
+<g id="text_21">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #2a9d8f" x="672.743745" y="198.612224" transform="rotate(-0 672.743745 198.612224)">0.6</text>
+</g>
+<g id="text_22">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #8e6ccf" x="672.743745" y="189.878658" transform="rotate(-0 672.743745 189.878658)">2.2</text>
+</g>
+<g id="text_23">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #0a9ad8" x="672.743745" y="123.455918" transform="rotate(-0 672.743745 123.455918)">6.6</text>
+</g>
+<g id="text_24">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #8a94a6" x="672.743745" y="19.17714" transform="rotate(-0 672.743745 19.17714)">13.1</text>
+</g>
+</g>
+<g id="legend_1">
+<g id="line2d_25">
+<path d="M 67.184516 288.660711 
+L 75.384516 288.660711 
+L 83.584516 288.660711 
+" style="fill: none; stroke: #8a94a6; stroke-width: 1.8; stroke-linecap: square"/>
+</g>
+<g id="text_25">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="90.144516" y="291.530711" transform="rotate(-0 90.144516 291.530711)">Random (Latin hypercube)</text>
+</g>
+<g id="line2d_26">
+<path d="M 67.184516 302.682391 
+L 75.384516 302.682391 
+L 83.584516 302.682391 
+" style="fill: none; stroke: #0a9ad8; stroke-width: 1.8; stroke-linecap: square"/>
+</g>
+<g id="text_26">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="90.144516" y="305.552391" transform="rotate(-0 90.144516 305.552391)">Bayesian optimization</text>
+</g>
+<g id="line2d_27">
+<path d="M 67.184516 316.70407 
+L 75.384516 316.70407 
+L 83.584516 316.70407 
+" style="fill: none; stroke-dasharray: 11.52,2.88,1.8,2.88; stroke-dashoffset: 0; stroke: #8e6ccf; stroke-width: 1.8"/>
+</g>
+<g id="text_27">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="90.144516" y="319.57407" transform="rotate(-0 90.144516 319.57407)">Bayesian optimization with 90% rule</text>
+</g>
+<g id="line2d_28">
+<path d="M 247.191172 288.660711 
+L 255.391172 288.660711 
+L 263.591172 288.660711 
+" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #2a9d8f; stroke-width: 1.8"/>
+</g>
+<g id="text_28">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="270.151172" y="291.530711" transform="rotate(-0 270.151172 291.530711)">Sequential designs with cooling model</text>
+</g>
+<g id="line2d_29">
+<path d="M 247.191172 302.682391 
+L 255.391172 302.682391 
+L 263.591172 302.682391 
+" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #4d7f12; stroke-width: 1.8"/>
+</g>
+<g id="text_29">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="270.151172" y="305.552391" transform="rotate(-0 270.151172 305.552391)">Sequential designed experiments</text>
+</g>
+<g id="line2d_30">
+<path d="M 247.191172 316.70407 
+L 255.391172 316.70407 
+L 263.591172 316.70407 
+" style="fill: none; stroke: #0b2a5a; stroke-width: 2.4; stroke-linecap: square"/>
+</g>
+<g id="text_30">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="270.151172" y="319.57407" transform="rotate(-0 270.151172 319.57407)">Bayesian optimization with safety model</text>
+</g>
+<g id="line2d_31">
+<path d="M 442.034703 288.660711 
+L 450.234703 288.660711 
+L 458.434703 288.660711 
+" style="fill: none; stroke: #e07a3a; stroke-width: 2.8; stroke-linecap: square"/>
+</g>
+<g id="text_31">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="464.994703" y="291.530711" transform="rotate(-0 464.994703 291.530711)">One factor at a time</text>
+</g>
+<g id="line2d_32">
+<g>
+<use xlink:href="#ma3e824cdd2" x="450.234703" y="302.682391" style="fill: #4d7f12; stroke: #ffffff; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="text_32">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="464.994703" y="305.552391" transform="rotate(-0 464.994703 305.552391)">Central composite, full ranges (30 batches)</text>
+</g>
+<g id="line2d_33">
+<g>
+<use xlink:href="#m8eeebe7344" x="450.234703" y="316.70407" style="fill: #7fb069; stroke: #ffffff; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="text_33">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="464.994703" y="319.57407" transform="rotate(-0 464.994703 319.57407)">Central composite, cautious box (30 batches)</text>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="pd37db4f1b9">
+<rect x="40.35998" y="5.76" width="662.72541" height="219.11882"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 3.</strong> Mean number of batches tripped by the interlock per campaign as the trials proceed, with the value after 40 batches at the right; the central composite designs are shown at their completion.</figcaption></figure><p>The methods that steered by the cooling reading tripped few batches (Figure 3), and the simplest tripped fewest. Over 40 batches, one factor at a time tripped 0.19 per campaign on average, sequential designed experiments 0.28 and the safe Bayesian method 0.48. The safe Bayesian method tripped more than one factor at a time (0.29 more per campaign, 95% interval 0.16 to 0.43) because it worked closer to the limit, and 43% of its campaigns tripped the interlock at least once, against 17% for one factor at a time and 28% for sequential designs; nearly all its trips came in batches 6 to 10, just after the starting five, when its cooling model had little data. It tripped far fewer than plain Bayesian optimization (6.6), random search (13.1) or the full-range design (9.0 in 30). Most of the gap to plain Bayesian optimization came from using the cooling reading at all: with the 90% rule alone, Bayesian optimization tripped 2.2 batches per campaign and captured the same share as without it. The safety model cut trips further, by 1.7 per campaign (95% interval 1.4 to 2.0), and was what let the method follow the limit. The $1,000 trip cost enters only the count of what the trials cost; adopted recipes never tripped. A real quench or dump usually costs more, and each trip is a demand on a safety function.</p><h3>5.3 Where the search starts</h3><figure class="j-fig" id="figure-4"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-4-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 708.840469 332.72552" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-4-t">A line chart with trial batches from 5 to 40 on the x-axis. The safe Bayesian method started near the current recipe rises fastest, to about 0.90 at 40 batches; started over the full range it captures little for the first 10 batches, then rises to about 0.84. Plain Bayesian optimization and the version with the 90% rule both end near 0.5.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 332.72552 
+L 708.840469 332.72552 
+L 708.840469 -0 
+L 0 -0 
+L 0 332.72552 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 45.631309 227.01234 
+L 703.080469 227.01234 
+L 703.080469 7.89352 
+L 45.631309 7.89352 
+L 45.631309 227.01234 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<defs>
+<path id="m9d6d5b4d66" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m9d6d5b4d66" x="63.400205" y="227.01234" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="63.400205" y="244.184215" transform="rotate(-0 63.400205 244.184215)">5</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_2">
+<g>
+<use xlink:href="#m9d6d5b4d66" x="152.244686" y="227.01234" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="152.244686" y="244.184215" transform="rotate(-0 152.244686 244.184215)">10</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_3">
+<g>
+<use xlink:href="#m9d6d5b4d66" x="241.089167" y="227.01234" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="241.089167" y="244.184215" transform="rotate(-0 241.089167 244.184215)">15</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_4">
+<g>
+<use xlink:href="#m9d6d5b4d66" x="329.933648" y="227.01234" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="329.933648" y="244.184215" transform="rotate(-0 329.933648 244.184215)">20</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_5">
+<g>
+<use xlink:href="#m9d6d5b4d66" x="418.778129" y="227.01234" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="418.778129" y="244.184215" transform="rotate(-0 418.778129 244.184215)">25</text>
+</g>
+</g>
+<g id="xtick_6">
+<g id="line2d_6">
+<g>
+<use xlink:href="#m9d6d5b4d66" x="507.62261" y="227.01234" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="507.62261" y="244.184215" transform="rotate(-0 507.62261 244.184215)">30</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_7">
+<g>
+<use xlink:href="#m9d6d5b4d66" x="596.467091" y="227.01234" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="596.467091" y="244.184215" transform="rotate(-0 596.467091 244.184215)">35</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_8">
+<g>
+<use xlink:href="#m9d6d5b4d66" x="685.311573" y="227.01234" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="685.311573" y="244.184215" transform="rotate(-0 685.311573 244.184215)">40</text>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="374.355889" y="260.888805" transform="rotate(-0 374.355889 260.888805)">Trial batches run</text>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_9">
+<defs>
+<path id="me11f45cdfb" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#me11f45cdfb" x="45.631309" y="217.485435" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="222.571372" transform="rotate(-0 38.631309 222.571372)">0.0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_10">
+<g>
+<use xlink:href="#me11f45cdfb" x="45.631309" y="179.377814" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="184.463751" transform="rotate(-0 38.631309 184.463751)">0.2</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_11">
+<g>
+<use xlink:href="#me11f45cdfb" x="45.631309" y="141.270193" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="146.35613" transform="rotate(-0 38.631309 146.35613)">0.4</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_12">
+<g>
+<use xlink:href="#me11f45cdfb" x="45.631309" y="103.162572" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_13">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="108.248509" transform="rotate(-0 38.631309 108.248509)">0.6</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_13">
+<g>
+<use xlink:href="#me11f45cdfb" x="45.631309" y="65.054951" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_14">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="70.140888" transform="rotate(-0 38.631309 70.140888)">0.8</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_14">
+<g>
+<use xlink:href="#me11f45cdfb" x="45.631309" y="26.94733" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_15">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="38.631309" y="32.033267" transform="rotate(-0 38.631309 32.033267)">1.0</text>
+</g>
+</g>
+<g id="text_16">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="15.931875" y="117.45293" transform="rotate(-90 15.931875 117.45293)">Share of the possible gain captured (median)</text>
+</g>
+</g>
+<g id="line2d_15">
+<path d="M 63.400205 181.257 
+L 152.244686 162.59231 
+L 241.089167 153.067084 
+L 329.933648 141.89231 
+L 418.778129 134.983733 
+L 507.62261 118.491803 
+L 596.467091 115.974208 
+L 685.311573 114.309429 
+" clip-path="url(#pc34faa9068)" style="fill: none; stroke: #0a9ad8; stroke-width: 2.2; stroke-linecap: square"/>
+<defs>
+<path id="m6ded1394dc" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #0a9ad8"/>
+</defs>
+<g clip-path="url(#pc34faa9068)">
+<use xlink:href="#m6ded1394dc" x="63.400205" y="181.257" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m6ded1394dc" x="152.244686" y="162.59231" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m6ded1394dc" x="241.089167" y="153.067084" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m6ded1394dc" x="329.933648" y="141.89231" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m6ded1394dc" x="418.778129" y="134.983733" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m6ded1394dc" x="507.62261" y="118.491803" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m6ded1394dc" x="596.467091" y="115.974208" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+<use xlink:href="#m6ded1394dc" x="685.311573" y="114.309429" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+</g>
+</g>
+<g id="line2d_16">
+<path d="M 63.400205 175.264257 
+L 152.244686 164.865036 
+L 241.089167 152.165774 
+L 329.933648 141.611012 
+L 418.778129 131.108878 
+L 507.62261 130.068452 
+L 596.467091 122.013327 
+L 685.311573 120.708483 
+" clip-path="url(#pc34faa9068)" style="fill: none; stroke-dasharray: 14.08,3.52,2.2,3.52; stroke-dashoffset: 0; stroke: #8e6ccf; stroke-width: 2.2"/>
+<defs>
+<path id="m17c70648a4" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #8e6ccf"/>
+</defs>
+<g clip-path="url(#pc34faa9068)">
+<use xlink:href="#m17c70648a4" x="63.400205" y="175.264257" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m17c70648a4" x="152.244686" y="164.865036" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m17c70648a4" x="241.089167" y="152.165774" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m17c70648a4" x="329.933648" y="141.611012" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m17c70648a4" x="418.778129" y="131.108878" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m17c70648a4" x="507.62261" y="130.068452" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m17c70648a4" x="596.467091" y="122.013327" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+<use xlink:href="#m17c70648a4" x="685.311573" y="120.708483" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+</g>
+</g>
+<g id="line2d_17">
+<path d="M 63.400205 176.169383 
+L 152.244686 147.782566 
+L 241.089167 118.725671 
+L 329.933648 87.523832 
+L 418.778129 65.817574 
+L 507.62261 55.356565 
+L 596.467091 48.184168 
+L 685.311573 46.926559 
+" clip-path="url(#pc34faa9068)" style="fill: none; stroke: #0b2a5a; stroke-width: 2.2; stroke-linecap: square"/>
+<defs>
+<path id="mcc37aa1b4e" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #0b2a5a"/>
+</defs>
+<g clip-path="url(#pc34faa9068)">
+<use xlink:href="#mcc37aa1b4e" x="63.400205" y="176.169383" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#mcc37aa1b4e" x="152.244686" y="147.782566" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#mcc37aa1b4e" x="241.089167" y="118.725671" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#mcc37aa1b4e" x="329.933648" y="87.523832" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#mcc37aa1b4e" x="418.778129" y="65.817574" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#mcc37aa1b4e" x="507.62261" y="55.356565" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#mcc37aa1b4e" x="596.467091" y="48.184168" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#mcc37aa1b4e" x="685.311573" y="46.926559" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+</g>
+</g>
+<g id="line2d_18">
+<path d="M 63.400205 217.485435 
+L 152.244686 199.671997 
+L 241.089167 152.659424 
+L 329.933648 118.917831 
+L 418.778129 93.070604 
+L 507.62261 77.767379 
+L 596.467091 65.446983 
+L 685.311573 57.646623 
+" clip-path="url(#pc34faa9068)" style="fill: none; stroke-dasharray: 2.2,3.63; stroke-dashoffset: 0; stroke: #0b2a5a; stroke-width: 2.2"/>
+<g clip-path="url(#pc34faa9068)">
+<use xlink:href="#mcc37aa1b4e" x="63.400205" y="217.485435" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#mcc37aa1b4e" x="152.244686" y="199.671997" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#mcc37aa1b4e" x="241.089167" y="152.659424" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#mcc37aa1b4e" x="329.933648" y="118.917831" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#mcc37aa1b4e" x="418.778129" y="93.070604" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#mcc37aa1b4e" x="507.62261" y="77.767379" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#mcc37aa1b4e" x="596.467091" y="65.446983" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+<use xlink:href="#mcc37aa1b4e" x="685.311573" y="57.646623" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+</g>
+</g>
+<g id="line2d_19">
+<path d="M 45.631309 217.485435 
+L 703.080469 217.485435 
+" clip-path="url(#pc34faa9068)" style="fill: none; stroke: #4a5568; stroke-width: 0.9; stroke-linecap: square"/>
+</g>
+<g id="line2d_20">
+<path d="M 45.631309 26.94733 
+L 703.080469 26.94733 
+" clip-path="url(#pc34faa9068)" style="fill: none; stroke-dasharray: 0.9,1.485; stroke-dashoffset: 0; stroke: #4a5568; stroke-width: 0.9"/>
+</g>
+<g id="patch_3">
+<path d="M 45.631309 227.01234 
+L 45.631309 7.89352 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_4">
+<path d="M 45.631309 227.01234 
+L 703.080469 227.01234 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+</g>
+<g id="legend_1">
+<g id="line2d_21">
+<path d="M 92.782813 304.81591 
+L 100.982813 304.81591 
+L 109.182813 304.81591 
+" style="fill: none; stroke: #0a9ad8; stroke-width: 2.2; stroke-linecap: square"/>
+<g>
+<use xlink:href="#m6ded1394dc" x="100.982813" y="304.81591" style="fill: #0a9ad8; stroke: #0a9ad8"/>
+</g>
+</g>
+<g id="text_17">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="115.742813" y="307.68591" transform="rotate(-0 115.742813 307.68591)">Bayesian optimization (near current recipe)</text>
+</g>
+<g id="line2d_22">
+<path d="M 92.782813 318.83759 
+L 100.982813 318.83759 
+L 109.182813 318.83759 
+" style="fill: none; stroke-dasharray: 14.08,3.52,2.2,3.52; stroke-dashoffset: 0; stroke: #8e6ccf; stroke-width: 2.2"/>
+<g>
+<use xlink:href="#m17c70648a4" x="100.982813" y="318.83759" style="fill: #8e6ccf; stroke: #8e6ccf"/>
+</g>
+</g>
+<g id="text_18">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="115.742813" y="321.70759" transform="rotate(-0 115.742813 321.70759)">Bayesian optimization with 90% rule (near current recipe)</text>
+</g>
+<g id="line2d_23">
+<path d="M 355.202031 304.81591 
+L 363.402031 304.81591 
+L 371.602031 304.81591 
+" style="fill: none; stroke: #0b2a5a; stroke-width: 2.2; stroke-linecap: square"/>
+<g>
+<use xlink:href="#mcc37aa1b4e" x="363.402031" y="304.81591" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+</g>
+</g>
+<g id="text_19">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="378.162031" y="307.68591" transform="rotate(-0 378.162031 307.68591)">Bayesian optimization with safety model (near current recipe)</text>
+</g>
+<g id="line2d_24">
+<path d="M 355.202031 318.83759 
+L 363.402031 318.83759 
+L 371.602031 318.83759 
+" style="fill: none; stroke-dasharray: 2.2,3.63; stroke-dashoffset: 0; stroke: #0b2a5a; stroke-width: 2.2"/>
+<g>
+<use xlink:href="#mcc37aa1b4e" x="363.402031" y="318.83759" style="fill: #0b2a5a; stroke: #0b2a5a"/>
+</g>
+</g>
+<g id="text_20">
+<text style="font-size: 8.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="378.162031" y="321.70759" transform="rotate(-0 378.162031 321.70759)">With safety model, started over full range</text>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="pc34faa9068">
+<rect x="45.631309" y="7.89352" width="657.44916" height="219.11882"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 4.</strong> Median share of the possible gain for Bayesian optimization without and with the 90% rule and with the safety model, started from five batches near the current recipe, and with the safety model started from five batches spread over the full ranges (dotted).</figcaption></figure><p>Part of the safe Bayesian method's early lead came from where it started (Figure 4). Started from five batches spread over the full ranges, it captured 0.09 after 10 batches, because the spread-out batches were poor or failed the cooling rule, and 0.84 after 40; started near the current recipe it captured 0.37 and 0.90. The mean difference was 0.18 after 10 batches and 0.12 after 40 (95% intervals 0.14 to 0.23 and 0.08 to 0.15), and starting over the full range also tripped 1.5 more batches per campaign. The safety model, by contrast, mattered throughout: with the same start near the current recipe, it added 0.34 to the share after 40 batches over Bayesian optimization with the 90% rule (0.30 to 0.39), while the rule alone added nothing to the share (0.00, -0.06 to 0.06). An engineer using Bayesian optimization should start it near a recipe known to be safe and give it a model of the safety measure.</p><h3>5.4 What the trials cost</h3><p>A trial batch occupies the reactor for a day or more once preparation, analysis and the decision on the next batch are counted, so 40 batches take six weeks or more of a reactor's time, and 20 batches about a month. Over the 40 plants, the gain from the current recipe to the best adoptable recipe averaged about 19 dollars per reactor hour, or roughly $151,000 a year for one reactor running 8,000 hours. On these numbers, capturing 0.68 rather than 0.41 of that gain after 20 batches is worth about $41,000 a year, far more than the cost of the trial batches themselves.</p></section><section class="j-sec" id="sec-6"><h2><span class="j-num">6.</span> Discussion</h2><h3>6.1 What it means for a small plant</h3><aside class="j-callout"><p>For a recipe with a few settings and a cooling or other safety limit, measure how close every batch comes to the limit, start the search near a recipe known to be safe, and use Bayesian optimization with a model of that safety measure. On this simulated reactor it captured about 90% of the possible gain in 40 trials, tripping the interlock in about two campaigns in five (0.48 batches per campaign); one-factor searches and sequential designs tripped fewer batches but stalled at about half the gain. Keep an independent interlock, and confirm any new recipe with a full thermal safety assessment, including loss of cooling, before adopting it.</p></aside><p>Three findings matter for a plant. First, measuring the safety margin on every batch helped every method. Reading the peak cooling use from the jacket costs almost nothing, and it let the one-factor and sequential methods stop short of the limit and the safe Bayesian method work along it. Second, the shape of the safe region decided which methods did well. When the best recipes lie along a limit that couples two settings, methods that move one setting at a time, or climb straight uphill, stall at the limit; a straight-line model of the limit helped sequential designs only a little, while a method that models the limit over the whole range could follow it. Third, Bayesian optimization without a safety model was no better than the simple methods; using the 90% rule cut its trips but not its plateau, and the safety model, with a start near the current recipe, made the difference.</p><p>Bayesian optimization is no longer exotic software. The model fits in a few dozen lines of Python, and open-source libraries offer it ready-made. What it needs from the plant is the same discipline as any good trial programme: each batch's settings, its measured result and its safety reading, recorded the same way every time. The engineer remains in the loop: the method proposes the next batch, and the engineer checks that it is sensible and safe before running it.</p><h3>6.2 Choosing a method</h3><p>One factor at a time remains a reasonable choice for one or two settings, a good starting recipe and a wide safety margin, where its simplicity outweighs its inefficiency; adaptive one-factor searches can do well when experimental error is small or interactions are strong [<a href="#ref-17" class="j-cite">17</a>], but that evidence comes from unconstrained problems; here a cooling limit running diagonally across the settings stalled them. Sequential designed experiments, modelling the safety reading as well as the response, fit a smooth response inside a region known to be safe, especially where the plant wants a model of how each setting matters, for example to set a control strategy or justify a process change to a customer. Bayesian optimization with a safety model fits several settings, expensive trials and a safety limit that is measured on every batch and couples the settings. Whichever method is chosen, two practices matter more than the choice: measure what determines safety on every batch, not only whether the batch passed, and treat a recipe found by any search as a candidate to be confirmed, not a result to be adopted.</p><h3>6.3 Limitations</h3><ul><li><strong>A simulated reactor.</strong> The reactor is a textbook series reaction with a simple cooling limit, and its safe region has a particular diagonal shape. Real recipes have more settings, discrete choices such as raw-material grade, quality constraints as well as safety, and larger batch-to-batch variation. Standard Gaussian-process methods become harder to use as the number of settings grows [<a href="#ref-7" class="j-cite">7</a>], and with a differently shaped safe region the simpler methods could do better.</li><li><strong>An idealized safety check and interlock.</strong> The thermal safety check is perfect, standing for calorimetry, and the interlock always works. Real assessments carry uncertainty, and the costs of a trip here are illustrative; a real runaway can cost far more.</li><li><strong>Normal operation only.</strong> The check covers heat removal in normal operation. The best recipes use a richer feed, which raises the adiabatic temperature rise of the batch from about 114 K to about 183 K; a real assessment of a loss of cooling, which compares the maximum temperature the synthesis reaction could reach with the onset of decomposition and its time to maximum rate, could rule them out or require semi-batch dosing of the feed to limit accumulation [<a href="#ref-1" class="j-cite">1</a>].</li><li><strong>Ranges and limits are choices.</strong> On 38 of the 40 plants the best recipe used the richest feed allowed, so the gain depends on the range permitted. The 90% limit is also a policy choice; a red-team check of the previous model version with an 80% limit gave the same ranking (0.89 for the safe Bayesian method against 0.39 for one factor at a time after 40 batches).</li><li><strong>One implementation of each method.</strong> Each method was implemented one way, with one variant of the sequential design and of Bayesian optimization that uses the cooling reading; a better-tuned sequential design or one-factor search, or a Bayesian method with a different model, could change the margins.</li><li><strong>Cooling use as the safety measure.</strong> The safe Bayesian method relied on a measured signal that warns before a batch becomes unsafe. A limit that is only detected when crossed, or that depends on quantities not measured, would be harder to learn.</li></ul><h3>6.4 A practical sequence</h3><ul><li>Define the goal in money per reactor hour, not yield alone, write down the safety limits, and make sure each is measured on every batch, for example the peak jacket duty or coolant valve opening.</li><li>Keep the interlocks and relief systems independent of the search; no search method is a protection layer.</li><li>Start from the current recipe and record every trial batch's settings, measured result and safety reading.</li><li>With a few settings and a measured safety limit, use Bayesian optimization with a model of that limit, starting near the current recipe; have an engineer review each proposed batch.</li><li>Treat a trial programme near a safety limit as a change to be reviewed: expect some demands on the interlock, and consider smaller batches or extra safeguards for the first trials beyond the current recipe's range.</li><li>If designed experiments are used, run them sequentially from the current recipe and keep each design inside a region known to be safe.</li><li>Confirm any recipe found near a safety limit with replicate batches and a full thermal safety assessment, including loss of cooling, before adopting it.</li></ul></section><section class="j-sec" id="sec-7"><h2><span class="j-num">7.</span> Conclusions</h2><p>This paper compared ways to tune a four-setting recipe for an exothermic batch reaction with a cooling limit and a high-temperature interlock, over 40 simulated plants and three campaigns on each.</p><ul><li>Bayesian optimization with a model of the cooling use, started near the current recipe, captured a median 0.37 of the possible gain after 10 trial batches, 0.68 after 20 and 0.90 after 40, and tripped 0.48 batches per campaign.</li><li>One factor at a time and sequential designed experiments tripped fewer batches (0.19 and 0.28) but stalled at about half the gain (0.50 and 0.51), because the best recipes lie along a limit that couples temperature and catalyst; a straight-line cooling model lifted the sequential designs only to 0.52.</li><li>Bayesian optimization without the safety model did no better than the simple methods and tripped 6.6 batches per campaign, or 2.2 when it obeyed the 90% rule; a central composite design over the full ranges tripped 9.0 of 30 and rarely improved on the current recipe.</li><li>Starting the search near the current recipe, rather than over the full range, gave the safe Bayesian method a faster start and fewer trips.</li><li>Measuring how close each batch comes to the safety limit helped every method; an independent interlock and a full thermal safety assessment before adopting a recipe remain essential.</li></ul><p>The reactor is simulated and the methods were implemented one way each, so the numbers are indicative. The model is available for download so that a plant can change the reactor, the costs or the safety limit, or replace the simulator with its own trial results.</p><p><strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. Two of the references are the author's own papers in this journal.</p><p><strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the questions and the method and checked the results.</p></section>
+    <section class="j-sec j-refs" id="references"><h2>References</h2><ol><li id="ref-1">Stoessel, F. (2008). <em>Thermal safety of chemical processes: Risk assessment and process design</em>. Wiley-VCH. <a href="https://doi.org/10.1002/9783527621606" rel="noopener" target="_blank">10.1002/9783527621606</a></li><li id="ref-2">Czitrom, V. (1999). One-factor-at-a-time versus designed experiments. <em>The American Statistician, 53</em>(2), 126–131. <a href="https://doi.org/10.1080/00031305.1999.10474445" rel="noopener" target="_blank">10.1080/00031305.1999.10474445</a></li><li id="ref-3">Montgomery, D. C. (2017). <em>Design and analysis of experiments</em> (9th ed.). Wiley.</li><li id="ref-4">Box, G. E. P., &amp; Wilson, K. B. (1951). On the experimental attainment of optimum conditions. <em>Journal of the Royal Statistical Society: Series B (Methodological), 13</em>(1), 1–38. <a href="https://doi.org/10.1111/j.2517-6161.1951.tb00067.x" rel="noopener" target="_blank">10.1111/j.2517-6161.1951.tb00067.x</a></li><li id="ref-5">Rasmussen, C. E., &amp; Williams, C. K. I. (2006). <em>Gaussian processes for machine learning</em>. MIT Press. <a href="https://gaussianprocess.org/gpml/" rel="noopener" target="_blank">gaussianprocess.org/gpml/</a></li><li id="ref-6">Jones, D. R., Schonlau, M., &amp; Welch, W. J. (1998). Efficient global optimization of expensive black-box functions. <em>Journal of Global Optimization, 13</em>(4), 455–492. <a href="https://doi.org/10.1023/A:1008306431147" rel="noopener" target="_blank">10.1023/A:1008306431147</a></li><li id="ref-7">Shahriari, B., Swersky, K., Wang, Z., Adams, R. P., &amp; de Freitas, N. (2016). Taking the human out of the loop: A review of Bayesian optimization. <em>Proceedings of the IEEE, 104</em>(1), 148–175. <a href="https://doi.org/10.1109/JPROC.2015.2494218" rel="noopener" target="_blank">10.1109/JPROC.2015.2494218</a></li><li id="ref-8">Shields, B. J., Stevens, J., Li, J., Parasram, M., Damani, F., Alvarado, J. I. M., Janey, J. M., Adams, R. P., &amp; Doyle, A. G. (2021). Bayesian reaction optimization as a tool for chemical synthesis. <em>Nature, 590</em>(7844), 89–96. <a href="https://doi.org/10.1038/s41586-021-03213-y" rel="noopener" target="_blank">10.1038/s41586-021-03213-y</a></li><li id="ref-9">Gelbart, M. A., Snoek, J., &amp; Adams, R. P. (2014). Bayesian optimization with unknown constraints. In <em>Proceedings of the Thirtieth Conference on Uncertainty in Artificial Intelligence</em> (pp. 250–259). AUAI Press. <a href="https://arxiv.org/abs/1403.5607" rel="noopener" target="_blank">arxiv.org/abs/1403.5607</a></li><li id="ref-10">Sui, Y., Gotovos, A., Burdick, J., &amp; Krause, A. (2015). Safe exploration for optimization with Gaussian processes. In <em>Proceedings of the 32nd International Conference on Machine Learning</em> (pp. 997–1005). PMLR. <a href="https://proceedings.mlr.press/v37/sui15.html" rel="noopener" target="_blank">proceedings.mlr.press/v37/sui15.html</a></li><li id="ref-11">Lee, Q. F. (2026). The smart manufacturing AI stack for SMEs: A reference architecture and value map. <em>Chmltech Online Journal, 106</em>(41). <a href="https://www.chmltech.com/post/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map" rel="noopener" target="_blank">www.chmltech.com/post/the-smart-manufacturing-ai-stack-for-smes-a-reference-arc…</a></li><li id="ref-12">Lee, Q. F. (2026). Soft sensors when lab samples are few: How many lab results a model needs, and when to recalibrate it. <em>Chmltech Online Journal, 106</em>(44). <a href="https://www.chmltech.com/post/soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it" rel="noopener" target="_blank">www.chmltech.com/post/soft-sensors-when-lab-samples-are-few-how-many-lab-result…</a></li><li id="ref-13">Fogler, H. S. (2016). <em>Elements of chemical reaction engineering</em> (5th ed.). Prentice Hall.</li><li id="ref-14">McKay, M. D., Beckman, R. J., &amp; Conover, W. J. (1979). A comparison of three methods for selecting values of input variables in the analysis of output from a computer code. <em>Technometrics, 21</em>(2), 239–245. <a href="https://doi.org/10.2307/1268522" rel="noopener" target="_blank">10.2307/1268522</a></li><li id="ref-15">Myers, R. H., Montgomery, D. C., &amp; Anderson-Cook, C. M. (2016). <em>Response surface methodology: Process and product optimization using designed experiments</em> (4th ed.). Wiley.</li><li id="ref-16">Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., &amp; Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. <em>Journal of Machine Learning Research, 12</em>, 2825–2830. <a href="https://jmlr.org/papers/v12/pedregosa11a.html" rel="noopener" target="_blank">jmlr.org/papers/v12/pedregosa11a.html</a></li><li id="ref-17">Frey, D. D., Engelhardt, F., &amp; Greitzer, E. M. (2003). A role for "one-factor-at-a-time" experimentation in parameter design. <em>Research in Engineering Design, 14</em>(2), 65–74. <a href="https://doi.org/10.1007/s00163-002-0026-9" rel="noopener" target="_blank">10.1007/s00163-002-0026-9</a></li></ol></section>
+    <section class="j-cite-box"><h2>How to cite this article</h2><p>Lee, Q. F. (2026). Bayesian Optimization or Designed Experiments? Tuning a Batch Recipe with Few Trials and a Runaway Limit. <em>Chmltech Online Journal</em>, <em>106</em>(46). https://www.chmltech.com/post/bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit</p>
+      </section>
+  </article>
+  <aside class="aside-sticky j-aside">
+    <nav class="card j-toc" aria-label="Contents"><p class="eyebrow">Contents</p><ol><li><a href="#abstract">Abstract</a></li><li><a href="#sec-1">1. Introduction</a></li><li><a href="#sec-2">2. The Simulated Reactor</a></li><li><a href="#sec-3">3. Methods Compared</a></li><li><a href="#sec-4">4. Evaluation Design</a></li><li><a href="#sec-5">5. Results</a></li><li><a href="#sec-6">6. Discussion</a></li><li><a href="#sec-7">7. Conclusions</a></li><li><a href="#references">References</a></li></ol></nav>
+    <div class="card" style="padding:22px"><p class="eyebrow">Article</p><p style="font-size:14.5px;margin:6px 0 14px">Chmltech Online Journal<br>Volume 106, Issue 46</p>
+      <button type="button" class="btn btn-ghost" data-jdl>Download PDF</button><a class="btn btn-ghost" href="#code" style="margin-top:10px;justify-content:center;text-align:center">Python code</a></div>
+    <!--ail-side--><div class="card ail-side"><p class="eyebrow">AI Leadership series</p><h3>Leading AI in a small business</h3><p>Eleven short guides for owners: strategy, budget, rules, people and results.</p><a class="btn" href="../post/ai-is-a-leadership-decision-not-an-it-project">Start with Part 1</a><a class="ail-side-link" href="../ai-leadership-scorecard">Or take the free 24-question scorecard →</a></div><!--/ail-side-->
+    <div class="card card-dark" style="padding:24px"><p class="eyebrow">Work with Chmltech</p><h3 style="font-size:20px">Discuss this research</h3><p>Talk to us about applying it in your organization.</p><a class="btn" href="../contact" style="align-self:flex-start">Contact us</a></div>
+  </aside>
+</div></section>
+<section class="section sand j-related"><div class="container">
+  <div class="section-head"><div class="stack"><p class="eyebrow">AI for smart manufacturing series</p><h2 class="h-lg">More from this series</h2></div><a class="btn btn-ghost" href="../insights#cat=chmltech-online-journal">All journal articles</a></div>
+  <div class="grid grid-3"><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="the smart manufacturing ai stack for smes: a reference architecture and value map which ai uses pay back for a small manufacturer, and what each needs first: a five-layer architecture, a 14-use-case value map and a free scoring tool. smart manufacturing artificial intelligence small and medium-sized enterprises reference architecture ai readiness use-case prioritization multi-criteria decision analysis sensitivity analysis"><div class="thumb"><img src="../assets/media/covers/thumbs/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map">The Smart Manufacturing AI Stack for SMEs: A Reference Architecture and Value Map</a></h3><p class="muted">Which AI uses pay back for a small manufacturer, and what each needs first: a five-layer architecture, a 14-use-case value map and a free scoring tool.</p><p class="meta">Vol. 106, Issue 41 · Dec 21, 2026 · 21 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="predictive maintenance when failures are rare: condition alarms, remaining-life models and fixed intervals compared on cost how many recorded failures does predictive maintenance need before it beats a fixed overhaul interval? five policies compared on cost on nasa run-to-failure data. predictive maintenance condition-based maintenance remaining useful life health indicator preventive maintenance c-mapss small and medium-sized enterprises maintenance cost"><div class="thumb"><img src="../assets/media/covers/thumbs/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost">Predictive Maintenance When Failures Are Rare: Condition Alarms, Remaining-Life Models and Fixed Intervals Compared on Cost</a></h3><p class="muted">How many recorded failures does predictive maintenance need before it beats a fixed overhaul interval? Five policies compared on cost on NASA run-to-failure data.</p><p class="meta">Vol. 106, Issue 42 · Dec 21, 2026 · 20 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="visual inspection with few defects: golden images, anomaly detection and supervised classifiers compared on cost how many good parts and how many defect pictures does automated visual inspection need before it pays? three methods compared on cost on the visa images. visual inspection anomaly detection machine vision quality control patchcore visa small and medium-sized enterprises cost of quality"><div class="thumb"><img src="../assets/media/covers/thumbs/visual-inspection-with-few-defects-golden-images-anomaly-detection-and-supervised-classifiers-compared-on-cost.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/visual-inspection-with-few-defects-golden-images-anomaly-detection-and-supervised-classifiers-compared-on-cost">Visual Inspection with Few Defects: Golden Images, Anomaly Detection and Supervised Classifiers Compared on Cost</a></h3><p class="muted">How many good parts and how many defect pictures does automated visual inspection need before it pays? Three methods compared on cost on the VisA images.</p><p class="meta">Vol. 106, Issue 43 · Dec 21, 2026 · 19 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="soft sensors when lab samples are few: how many lab results a model needs, and when to recalibrate it how many lab results a soft sensor needs to beat the last lab result, and how to keep it right as instruments drift, tested on the tennessee eastman plant. soft sensor inferential sensor partial least squares tennessee eastman process process analytics model recalibration small and medium-sized enterprises process manufacturing"><div class="thumb"><img src="../assets/media/covers/thumbs/soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it">Soft Sensors When Lab Samples Are Few: How Many Lab Results a Model Needs, and When to Recalibrate It</a></h3><p class="muted">How many lab results a soft sensor needs to beat the last lab result, and how to keep it right as instruments drift, tested on the Tennessee Eastman plant.</p><p class="meta">Vol. 106, Issue 44 · Dec 21, 2026 · 16 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="cutting the demand charge at a small plant: load forecasts, battery peak shaving and power factor correction compared a year of 15-minute data from a small steel plant: what a battery saves on the demand charge, whether a load forecast helps, and what the power factor costs. peak shaving demand charge battery energy storage load forecasting gradient boosting power factor correction energy management small and medium-sized enterprises"><div class="thumb"><img src="../assets/media/covers/thumbs/cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared">Cutting the Demand Charge at a Small Plant: Load Forecasts, Battery Peak Shaving and Power Factor Correction Compared</a></h3><p class="muted">A year of 15-minute data from a small steel plant: what a battery saves on the demand charge, whether a load forecast helps, and what the power factor costs.</p><p class="meta">Vol. 106, Issue 47 · Dec 21, 2026 · 16 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="keeping plant ai alive: what upkeep three models need over three years, and what it costs every combination of four kinds of upkeep for three plant models, over 1,000 sets of assumptions: alarms and change control usually earn their keep. mlops model monitoring concept drift model maintenance predictive maintenance soft sensor visual inspection small and medium-sized enterprises"><div class="thumb"><img src="../assets/media/covers/thumbs/keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs">Keeping Plant AI Alive: What Upkeep Three Models Need Over Three Years, and What It Costs</a></h3><p class="muted">Every combination of four kinds of upkeep for three plant models, over 1,000 sets of assumptions: alarms and change control usually earn their keep.</p><p class="meta">Vol. 106, Issue 48 · Dec 21, 2026 · 16 min read</p></div></article></div>
+</div></section>
+<dialog class="j-dialog" id="jdl" aria-labelledby="jdl-title" data-pdf="../assets/journal/pdf/chmltech-journal-vol106-issue46.pdf" data-fname="Chmltech-Journal-Vol106-Issue46.pdf" data-title="Bayesian Optimization or Designed Experiments? Tuning a Batch Recipe with Few Trials and a Runaway Limit" data-ref="Vol. 106, Issue 46">
+  <form method="dialog" class="form j-dl-form" novalidate>
+    <button type="button" class="j-dl-close" aria-label="Close">×</button>
+    <p class="eyebrow">Chmltech Online Journal · Vol. 106, Issue 46</p>
+    <h2 class="h-md" id="jdl-title">Download the PDF</h2>
+    <p class="muted j-dl-paper">Bayesian Optimization or Designed Experiments? Tuning a Batch Recipe with Few Trials and a Runaway Limit</p>
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="field"><label for="jdl-name">Full name</label><input id="jdl-name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="jdl-email">Work email</label><input id="jdl-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="jdl-company">Company <span class="hint">(optional)</span></label><input id="jdl-company" name="company" autocomplete="organization"></div>
+    <label class="j-dl-consent"><input type="checkbox" name="updates" value="Yes"> Send me occasional updates on new Chmltech research and services. I can unsubscribe at any time.</label>
+    <p class="j-dl-note">We use your details to record this request and may follow up about it. See our <a href="../privacy" target="_blank" rel="noopener">privacy notice</a>.</p>
+    <button type="submit" class="btn">Download PDF</button>
+    <p class="form-status" role="status" tabindex="-1"></p>
+  </form>
+</dialog>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Bayesian Optimization or Designed Experiments? Tuning a Batch Recipe with Few Trials and a Runaway Limit", "name": "Bayesian Optimization or Designed Experiments? Tuning a Batch Recipe with Few Trials and a Runaway Limit", "abstract": "Process plants improve recipes by running trial batches, and in an exothermic process a badly chosen trial can run away. This paper compares ways to tune a four-setting recipe (temperature, catalyst, feed concentration, batch time) for a simulated exothermic batch reaction with limited cooling and a high-temperature interlock, over 40 simulated plants with three campaigns each: one factor at a time, random search, central composite designs with a response surface, sequential designed experiments, and Gaussian-process Bayesian optimization with and without a model of the jacket's cooling use. A recipe is adopted only if its trial batch used at most 90% of the cooling capacity, it passes a thermal safety check, and its measured or modelled profit beats the current recipe. Bayesian optimization with the safety model, started near the current recipe, captured a median 0.68 of the possible gain after 20 trial batches and 0.90 after 40, tripping 0.48 batches per campaign, more than one factor at a time (0.19). One factor at a time and sequential designs tripped fewer batches but stalled near half the gain (0.50 and 0.51), because the best recipes lie along a cooling limit that couples temperature and catalyst. Without the safety model, Bayesian optimization was no better than the simple methods and tripped 6.6 batches, or 2.2 when it obeyed the 90% rule. Measuring each batch's cooling margin helped every method. The reactor is simulated, so the numbers are indicative.", "keywords": "Bayesian optimization, design of experiments, response surface, recipe optimization, batch reactor, thermal runaway, Gaussian process, small and medium-sized enterprises", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Person", "@id": "https://www.chmltech.com/about#quak-foo-lee", "name": "Quak Foo Lee", "url": "https://www.chmltech.com/about"}, "publisher": {"@type": "Organization", "@id": "https://www.chmltech.com/#organization", "name": "Chmltech Ltd.", "logo": {"@type": "ImageObject", "url": "https://www.chmltech.com/assets/img/chmltech-logo.png"}}, "isPartOf": {"@type": "PublicationIssue", "issueNumber": "46", "isPartOf": {"@type": "PublicationVolume", "volumeNumber": "106", "isPartOf": {"@type": "Periodical", "name": "Chmltech Online Journal"}}}, "mainEntityOfPage": "https://www.chmltech.com/post/bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit", "citation": ["Stoessel, F. (2008). Thermal safety of chemical processes: Risk assessment and process design. Wiley-VCH.", "Czitrom, V. (1999). One-factor-at-a-time versus designed experiments. The American Statistician, 53(2), 126–131.", "Montgomery, D. C. (2017). Design and analysis of experiments (9th ed.). Wiley.", "Box, G. E. P., &amp; Wilson, K. B. (1951). On the experimental attainment of optimum conditions. Journal of the Royal Statistical Society: Series B (Methodological), 13(1), 1–38.", "Rasmussen, C. E., &amp; Williams, C. K. I. (2006). Gaussian processes for machine learning. MIT Press.", "Jones, D. R., Schonlau, M., &amp; Welch, W. J. (1998). Efficient global optimization of expensive black-box functions. Journal of Global Optimization, 13(4), 455–492.", "Shahriari, B., Swersky, K., Wang, Z., Adams, R. P., &amp; de Freitas, N. (2016). Taking the human out of the loop: A review of Bayesian optimization. Proceedings of the IEEE, 104(1), 148–175.", "Shields, B. J., Stevens, J., Li, J., Parasram, M., Damani, F., Alvarado, J. I. M., Janey, J. M., Adams, R. P., &amp; Doyle, A. G. (2021). Bayesian reaction optimization as a tool for chemical synthesis. Nature, 590(7844), 89–96.", "Gelbart, M. A., Snoek, J., &amp; Adams, R. P. (2014). Bayesian optimization with unknown constraints. In Proceedings of the Thirtieth Conference on Uncertainty in Artificial Intelligence (pp. 250–259). AUAI Press.", "Sui, Y., Gotovos, A., Burdick, J., &amp; Krause, A. (2015). Safe exploration for optimization with Gaussian processes. In Proceedings of the 32nd International Conference on Machine Learning (pp. 997–1005). PMLR.", "Lee, Q. F. (2026). The smart manufacturing AI stack for SMEs: A reference architecture and value map. Chmltech Online Journal, 106(41).", "Lee, Q. F. (2026). Soft sensors when lab samples are few: How many lab results a model needs, and when to recalibrate it. Chmltech Online Journal, 106(44).", "Fogler, H. S. (2016). Elements of chemical reaction engineering (5th ed.). Prentice Hall.", "McKay, M. D., Beckman, R. J., &amp; Conover, W. J. (1979). A comparison of three methods for selecting values of input variables in the analysis of output from a computer code. Technometrics, 21(2), 239–245.", "Myers, R. H., Montgomery, D. C., &amp; Anderson-Cook, C. M. (2016). Response surface methodology: Process and product optimization using designed experiments (4th ed.). Wiley.", "Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., &amp; Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning Research, 12, 2825–2830.", "Frey, D. D., Engelhardt, F., &amp; Greitzer, E. M. (2003). A role for \"one-factor-at-a-time\" experimentation in parameter design. Research in Engineering Design, 14(2), 65–74."], "image": "https://www.chmltech.com/assets/media/covers/bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit.jpg"}</script>
+<!--exam-hub:post--><section class="section xc-sec"><div class="container stack"><p class="eyebrow">Test what you have read</p><h2 class="h-md">Free AI &amp; Agents practice exams</h2><p class="muted">Interactive exams with an explanation for every answer. No sign-up.</p><div class="xc-grid"><a class="xc" href="../exams/ai-agents/AI_Engineer_Qualification_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 11l1.6 1.6L13 9.7M8.5 16.5h7"/></svg></span><b>AI Engineer Qualification Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc" href="../exams/ai-agents/AI_API_Coding_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><b>AI API Coding Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc" href="../exams/ai-agents/AI_Business_Automation_Engineer_Qualification_Exam_100Q_V2"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 11l1.6 1.6L13 9.7M8.5 16.5h7"/></svg></span><b>AI Business Automation Engineer Qualification Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc xc-all" href="../ai-practice-exams"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.6-.9 3 15.5-3.6.9z"/></svg></span><b>All 24 AI &amp; Agents practice exams</b><span class="xc-m">The full exam library</span><span class="xc-b">Browse all</span></a></div></div></section>
+<!--/exam-hub:post-->
+</main>
+<footer class="site-footer">
+  <div class="container top">
+    <div class="col">
+      <span class="brandline"><img src="../assets/img/chmltech-mark.png" alt="" width="44" height="44"><span>Chmltech</span></span>
+      <span>AI, Digital Transformation &amp; Operational Excellence for Canadian SMEs.</span>
+    </div>
+    <div class="col">
+      <span class="title">Explore</span>
+      <a href="../industries">Industries</a>
+      <a href="../solutions">Solutions</a>
+      <a href="../training">Training</a>
+      <a href="../courses">Free courses</a>
+      <a href="../training">Free practice exams</a>
+      <a href="../insights">Insights</a>
+      <a href="../funding">Funding finder</a>
+      <a href="../business-strategy-toolkit">SME toolkits</a>
+      <a href="../ai-tools">AI tools landscape</a>
+      <a href="../open-source-llm-leaderboard">Open-source models</a>
+      <a href="../projects">Projects</a>
+      <a href="../about">About Chmltech</a>
+    </div>
+    <div class="col">
+      <span class="title">Contact</span>
+      <span>Chmltech Ltd.</span>
+      <span>Vancouver, British Columbia, Canada</span>
+      <a href="mailto:info@chmltech.com">info@chmltech.com</a>
+      <a href="../book">Book a strategy call</a>
+    </div>
+    <div class="col">
+      <span class="title">Follow</span>
+      <!-- TODO: replace with Chmltech profile URLs -->
+      <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
+      <a href="https://twitter.com/" rel="noopener">X (Twitter)</a>
+    </div>
+  </div>
+  <div class="container bottom">
+    <span>© <span data-year>2026</span> Chmltech Ltd. All rights reserved. · <a href="../privacy">Privacy</a></span>
+    <span>Advisory Services · Business Consulting · Executive Coaching</span>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=60d2bb4b" defer></script>
+<script src="../assets/js/journal.js?v=ef88a89c" defer></script>
+<script src="../assets/js/vendor/katex/katex.min.js" defer></script>
+<script src="../assets/js/vendor/katex/auto-render.min.js" defer></script>
+<script src="../assets/js/math.js?v=32bece4b" defer></script>
+</body>
+</html>

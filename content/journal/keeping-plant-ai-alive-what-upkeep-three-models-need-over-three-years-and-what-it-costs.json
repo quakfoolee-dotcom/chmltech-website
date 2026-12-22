@@ -1,0 +1,780 @@
+{
+ "slug": "keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs",
+ "volume": 106,
+ "issue": 48,
+ "published": "2026-12-21",
+ "revised": "2026-12-21",
+ "title": "Keeping Plant AI Alive: What Upkeep Three Models Need Over Three Years, and What It Costs",
+ "short_title": "Keeping Plant AI Alive",
+ "meta": "Every combination of four kinds of upkeep for three plant models, over 1,000 sets of assumptions: alarms and change control usually earn their keep.",
+ "author": {
+  "name": "Quak Foo Lee",
+  "role": "Chief Technology Officer",
+  "org": "Chmltech Ltd.",
+  "division": "Division of Artificial Intelligence and Machine Learning",
+  "location": "Vancouver, BC, Canada"
+ },
+ "abstract": "Plant AI models can quietly stop helping as data feeds break, instruments are swapped, the process changes and the person who built them leaves. This paper asks which kinds of upkeep are worth paying for in a small plant. It simulates three years of a plant running the predictive maintenance, visual inspection and soft sensor models of earlier papers in this series, under every combination of a quarterly review, home-made alarms or a bought monitoring tool, change control and a second trained person. Few of the needed numbers are published, so all 51 inputs are varied together over 1,000 runs. No single policy won. With models worth C$40,000 a year each, change control paid in 83% of runs and home-made alarms in 80%, averaged over whatever else the plant did. Adding a quarterly review paid mainly when silent faults would otherwise stay hidden for more than about four months. A tool instead of home-made alarms was a question of cost. A second person lowered the average net value but protected against the worst outcomes. Models worth C$5,000 a year were not worth repairing: the best policy was to use them until they failed. The results describe the model's assumptions, not measured plants, and a plant should first ask how it would find out that a model was wrong.",
+ "keywords": [
+  "MLOps",
+  "model monitoring",
+  "concept drift",
+  "model maintenance",
+  "predictive maintenance",
+  "soft sensor",
+  "visual inspection",
+  "small and medium-sized enterprises"
+ ],
+ "sections": [
+  {
+   "num": "1",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "p": "A model that works on the day it goes live is the start of the job, not the end. Machine learning systems carry a hidden upkeep cost in their data pipelines and their dependence on inputs that change [1], and they are hard to maintain once the person who knows them has left [2, 3]. Reviews of case studies and interviews with the engineers who run such models report the same troubles: inputs that drift away from the training data and data faults that go unnoticed [3, 4]. Many models are not watched at all: in an international survey of practitioners, about a third said that fewer than one in five of their deployed projects had their models monitored [5]."
+    },
+    {
+     "p": "In plants, the inputs are physical. Catalysts lose activity, equipment fouls and feeds vary, and a soft sensor loses accuracy with them [6, 7]; instruments are recalibrated or replaced, cameras are moved, lamps age and recipes change. Advanced process control, an older kind of plant model, shows where this can lead: without maintenance its applications gradually lose their benefit, and operators become reluctant to switch them back on when they do not know why they were turned off [8]. A plant AI model can end the same way, not with a failure anyone reports but with a model that is no longer used."
+    },
+    {
+     "p": "The earlier papers of this series built three plant models and tested each on cost or error: predictive maintenance [9], visual inspection [10] and a soft sensor [11]. Two of them showed what a change in conditions does. The inspection classifier's cost at least doubled on two of four products when the lighting changed, and the soft sensor's error more than doubled when one instrument drifted without correction. The first paper named model upkeep as the cost that does not end when the model first works [12]."
+    },
+    {
+     "p": "This paper asks how a small plant should look after such models. Should it buy a monitoring tool, build a few alarms itself, review the models now and then, train a second person, or simply repair what breaks? Few of the numbers needed to answer are published, so the paper does not claim to predict what a plant will lose. It simulates every combination of four kinds of upkeep on three models over three years, varies every assumption, and reports which conclusions hold and which depend on the plant."
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "The Plant, Its Models and Their Faults",
+   "blocks": [
+    {
+     "p": "The plant runs the three models of papers A2, A3 and A4, built by one engineer. Each is worth V a year when it works, compared with not having it. V is taken as C$40,000 for each model, an illustrative figure, and results are given for C$5,000 to C$80,000. The soft sensor is deployed as paper A4 recommends, with an automatic bias update from each lab result, so it corrects itself within days when an instrument is swapped and follows a slow drift almost without loss."
+    },
+    {
+     "p": "Five kinds of fault occur at random (Table 1). A data feed breaks when a tag is renamed, a network is changed or an update fails; half the time the output visibly stops, and half the time the model runs on stale data. An instrument or the camera is replaced or moved. An input drifts slowly, and the loss grows over 90 days. The process, product or station changes, so the model no longer fits. And the engineer leaves; a replacement needs six months to learn the models."
+    },
+    {
+     "table": {
+      "n": 1,
+      "caption": "The faults, how often they occur and how much of a model's value is left while they last.",
+      "head": [
+       "Fault",
+       "Rate",
+       "Predictive maintenance",
+       "Visual inspection",
+       "Soft sensor"
+      ],
+      "rows": [
+       [
+        "Data feed breaks, output stops",
+        "0.6",
+        "0",
+        "0",
+        "0"
+       ],
+       [
+        "Data feed breaks, model runs on stale data",
+        "0.6",
+        "−0.30",
+        "0.00",
+        "−0.30"
+       ],
+       [
+        "Instrument or camera swapped or moved",
+        "1.0",
+        "0.20",
+        "0.89*",
+        "0.19*"
+       ],
+       [
+        "Input drifts slowly (share after 90 days)",
+        "0.5",
+        "0.20",
+        "0.61*",
+        "0.99*"
+       ],
+       [
+        "Process, product or station changes",
+        "0.5",
+        "0.00",
+        "0.61*",
+        "0.00"
+       ],
+       [
+        "Engineer leaves",
+        "0.2 (plant)",
+        "Slower repairs for 180 days",
+        "Slower repairs for 180 days",
+        "Slower repairs for 180 days"
+       ]
+      ],
+      "note": "Base case. Rates per model per year, except the engineer leaving (per plant). A negative share means the plant does worse than without the model, because it acts on a wrong output. Shares marked * come from the results of papers A3 and A4; all others, and all the rates, are assumptions. Inspection: supervised classifier, mean of four products, value measured against no inspection; drift and station change both use A3's test with 20% brighter lighting, which left between 6% and 97% of the value depending on the product. Soft sensor: value taken as proportional to the reduction in error; the swap share is a worst case, the end of A4's drift on its most influential instrument, and lasts about 3 days."
+     }
+    },
+    {
+     "p": "A fault costs value until someone notices it and it is repaired. The loss from one fault is"
+    },
+    {
+     "tex": "L = V \\, (1 - f) \\, \\frac{t_{\\text{notice}} + t_{\\text{repair}}}{365}",
+     "n": 1
+    },
+    {
+     "p": "where f is the share of value left (Table 1), t<sub>notice</sub> the days until the fault is noticed and t<sub>repair</sub> the days to repair it: 3 for a feed, 7 for a swap or drift and 30 for a refit after a change. Eq. (1) shows why noticing matters more than repairing. Take a predictive maintenance model whose instrument has been swapped, leaving 20% of its value. If a range alarm catches the swap in a week, the fault costs about C$1,200. With a quarterly review, which sometimes misses it and is sometimes beaten by the consequences, it is noticed after about 48 days on average and costs about C$4,800. If only the consequences reveal it, after about 100 days, it costs about C$9,400. The repair is the same in each case."
+    },
+    {
+     "p": "<strong>When a model is dropped.</strong> Once a serious fault has been noticed, one that takes at least half the model's value, operators wait 60 days for a repair and then stop using the model. In the base case that happens only while the engineer's post is empty, when a repair takes three times as long, and in 40% of cases must wait until the replacement has learned the models. Half of the dropped models are brought back after 180 days or more, with a refit; the rest never return."
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "The Kinds of Upkeep",
+   "blocks": [
+    {
+     "p": "Every fault is noticed in the end by its consequences: a visible stop after about 14 days, a silent fault after about 100. Upkeep adds faster ways of noticing, or shortens the repair (Table 2). The review, change control and second person can each be used or not, and the alarms can be home-made, a bought tool or absent, which gives 24 combinations. The barest, repairs only, is what \"set and forget\" usually means. One more policy makes no repairs at all: the model runs until a serious fault is noticed and is then switched off for good."
+    },
+    {
+     "table": {
+      "n": 2,
+      "caption": "The kinds of upkeep.",
+      "head": [
+       "Kind",
+       "What it does",
+       "Upkeep"
+      ],
+      "rows": [
+       [
+        "Quarterly review",
+        "Each model's results are reviewed every 91 days. A review catches a silent fault 70% of the time once a tenth of the value is lost, and finds alarms that have stopped working",
+        "4 hours a quarter"
+       ],
+       [
+        "Home-made alarms",
+        "A freshness alarm notices a broken feed in a day. A range alarm notices 70% of swaps and drifts, in about 7 days for a swap and 37 for a drift. The alarms themselves stop working unnoticed about once in five years",
+        "16 hours to build, 1.5 hours a month"
+       ],
+       [
+        "Monitoring tool",
+        "The same alarms, catching 85% and never lapsing, plus a check against labels that notices 85% of process changes in about 14 days. That check cannot work for predictive maintenance, whose labels (failures) are too rare",
+        "40 hours to set up, 1.5 hours a month, C$1,200 a year"
+       ],
+       [
+        "Change control",
+        "70% of process changes are announced, so nobody has to notice them. For 40% of those, such as changes that can be trialled first, the refit is ready in advance and takes 5 days and half the hours",
+        "6 hours a year"
+       ],
+       [
+        "Second person",
+        "A runbook and a second trained person, so that repairs do not slow down when the engineer leaves",
+        "40 hours a year"
+       ]
+      ],
+      "note": "Base case; times are means, drawn at random. Hours are per model, at C$100 an hour. The kinds of check follow published practice [2, 13]; the times, catch rates, hours and prices are assumptions. A repair takes 4 hours for a feed, 12 for a swap or drift and 60 for a refit, and twice that while the engineer's post is empty."
+     }
+    },
+    {
+     "p": "The net value of a policy in a year is"
+    },
+    {
+     "tex": "\\text{net} = \\sum_{\\text{models}} V \\, s \\; - \\; c_{\\text{hour}} \\, h \\; - \\; c_{\\text{tool}}",
+     "n": 2
+    },
+    {
+     "p": "where s is the share of each model's value delivered, h the engineer's hours, repairs included, and c<sub>hour</sub> and c<sub>tool</sub> their cost and the price of the tool. In Eq. (2), upkeep is charged only while a model is in use, and the cost of building the models is left out."
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "Evaluation Design",
+   "blocks": [
+    {
+     "p": "The base case was run on 6,000 simulated plants of three years. Every policy met the same faults on the same days, and the simulation error on the differences quoted below is under C$250 a year. Faults that overlap on one model are all kept, and the worst one sets that day's loss."
+    },
+    {
+     "p": "The base case is one guess among many, so the main results come from a joint test. In each of 1,000 runs, all 51 inputs of the model were drawn at random and all 25 policies were run on 300 plants. The ranges are centred on the base case, and most run from half to twice its value; the days until a silent fault shows run from 30 to 300, and the alarm hours of the home-made alarms and of the tool have the same range. The ranges are judgements too, so a phrase such as \"in 80% of runs\" describes the model, not the odds in a real plant."
+    },
+    {
+     "p": "Testing every combination matters. An earlier draft compared six chosen policies and found a clear winner; a simpler combination it had left out turned out to beat it more often than not."
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "Results",
+   "blocks": [
+    {
+     "h3": "5.1 No single policy wins"
+    },
+    {
+     "fig": {
+      "n": 1,
+      "id": "fig1-value-over-time",
+      "caption": "Share of the three models' value delivered in each month after they went into use, for eight of the 25 policies, base case, mean over 6,000 simulated plants.",
+      "alt": "A line chart with months 1 to 36 on the x-axis and the share of value delivered on the y-axis. With no repairs the share falls to 0.4 by month 6 and near zero by month 36. Repairs only levels off near 0.56 and change control alone near 0.61. The quarterly review moves in a saw-tooth between about 0.68 and 0.77. Alarms end near 0.72, alarms with change control near 0.79, and with a review as well near 0.83. The tool with change control, review and a second person stays near 0.93.",
+      "source": ""
+     }
+    },
+    {
+     "table": {
+      "n": 3,
+      "caption": "Value kept and net value of ten of the 25 policies.",
+      "head": [
+       "Policy",
+       "Value kept, base",
+       "Value kept, range",
+       "Hours a year, base",
+       "Net value, base (C$ thousand)",
+       "Net value, range (C$ thousand)",
+       "Best"
+      ],
+      "rows": [
+       [
+        "No repairs, switch off when it fails",
+        "17%",
+        "17% (9 to 28%)",
+        "0",
+        "20.7",
+        "20 (11 to 34)",
+        "under 1%"
+       ],
+       [
+        "Repairs only",
+        "61%",
+        "60% (29 to 81%)",
+        "138",
+        "59.7",
+        "54 (13 to 85)",
+        "2%"
+       ],
+       [
+        "Review",
+        "73%",
+        "72% (49 to 85%)",
+        "193",
+        "68.4",
+        "62 (29 to 87)",
+        "2%"
+       ],
+       [
+        "Change control",
+        "66%",
+        "64% (32 to 84%)",
+        "147",
+        "64.3",
+        "58 (16 to 86)",
+        "6%"
+       ],
+       [
+        "Home-made alarms",
+        "77%",
+        "77% (57 to 89%)",
+        "207",
+        "72.1",
+        "65 (34 to 88)",
+        "4%"
+       ],
+       [
+        "Home-made alarms, change control",
+        "83%",
+        "82% (61 to 91%)",
+        "217",
+        "78.1",
+        "70 (39 to 92)",
+        "23%"
+       ],
+       [
+        "Home-made alarms, change control, review",
+        "87%",
+        "87% (67 to 93%)",
+        "266",
+        "78.0",
+        "71 (38 to 91)",
+        "21%"
+       ],
+       [
+        "Tool, change control",
+        "87%",
+        "87% (67 to 94%)",
+        "243",
+        "76.8",
+        "68 (34 to 89)",
+        "15%"
+       ],
+       [
+        "Home-made alarms, change control, second person",
+        "87%",
+        "86% (65 to 93%)",
+        "332",
+        "71.6",
+        "62 (27 to 86)",
+        "4%"
+       ],
+       [
+        "Tool, change control, review, second person",
+        "93%",
+        "93% (72 to 96%)",
+        "408",
+        "67.3",
+        "57 (18 to 81)",
+        "0%"
+       ]
+      ],
+      "note": "Three models worth C$40,000 a year each. Base: the base case. Range: median, with the 5th to 95th percentile in brackets, over 1,000 sets of assumptions. Best: share of those sets in which the policy had the highest net value of all 25."
+     }
+    },
+    {
+     "fig": {
+      "n": 2,
+      "id": "fig2-range-over-all-assumptions",
+      "caption": "Value kept and net value of ten policies over 1,000 sets of assumptions, with the base case.",
+      "alt": "Two horizontal range charts with ten policies. Left, value kept: no repairs spans about 0.09 to 0.28, repairs only 0.29 to 0.81, alarms with change control 0.61 to 0.91, and the tool with change control, review and a second person 0.72 to 0.96. Right, net value in thousand dollars a year: the medians rise from 20 for no repairs and 54 for repairs only to 70 for alarms with change control and 71 with a review as well, and fall back to 57 for the policy with everything. The ranges overlap widely.",
+      "source": ""
+     }
+    },
+    {
+     "p": "With repairs only, the models kept 61% of their value in the base case, and between 29% and 81% in the middle 90% of the joint runs (Table 3, Figure 2). Figure 1 shows how the share changes month by month. In the base case, 74% of the loss came from silent faults that nobody had noticed yet. Doing more kept more value, as it must when each step only adds a way of noticing or repairing faults. Doing everything did not pay best: the policy with the tool, change control, a review and a second person kept the most value and was worth less, after its cost, than three simpler ones."
+    },
+    {
+     "p": "Those three were nearly level: home-made alarms with change control (C$78.1k a year in the base case), the same with a quarterly review (C$78.0k), and the tool with change control (C$76.8k). None won consistently. The first was the best of all 25 policies in 23% of the joint runs, the second in 21% and the third in 15%. When one of them was not the best, it was seldom far off: the first two fell short of the best policy by about C$5k a year on average."
+    },
+    {
+     "h3": "5.2 Which kinds of upkeep earn their keep"
+    },
+    {
+     "p": "The better question is which kinds of upkeep pay, whatever else the plant does. Table 4 gives the gain from adding each one, averaged over every combination of the others."
+    },
+    {
+     "table": {
+      "n": 4,
+      "caption": "What each kind of upkeep adds to net value.",
+      "head": [
+       "Added",
+       "Base",
+       "Median (5th to 95th percentile)",
+       "Pays"
+      ],
+      "rows": [
+       [
+        "Home-made alarms, against none",
+        "10.0",
+        "7.5 (−6.8 to 30.5)",
+        "80%"
+       ],
+       [
+        "Tool, against no alarms",
+        "8.1",
+        "4.0 (−13.3 to 31.4)",
+        "63%"
+       ],
+       [
+        "Tool, against home-made alarms",
+        "−2.0",
+        "−3.2 (−17.0 to 9.5)",
+        "32%"
+       ],
+       [
+        "Change control",
+        "4.1",
+        "2.3 (−2.0 to 10.3)",
+        "83%"
+       ],
+       [
+        "Quarterly review",
+        "2.4",
+        "1.1 (−6.8 to 14.1)",
+        "57%"
+       ],
+       [
+        "Second person",
+        "−6.6",
+        "−7.5 (−22.7 to 3.9)",
+        "10%"
+       ]
+      ],
+      "note": "Gain in C$ thousand a year for three models worth C$40,000 a year each, averaged over all combinations of the other kinds. Pays: share of 1,000 sets of assumptions in which that average is above zero."
+     }
+    },
+    {
+     "list": [
+      "<strong>Change control</strong> paid in 83% of runs, and in 72% it paid whatever it was combined with. It costs a few hours a year. Its gain is modest, a median of C$2.3k, and shrinks if few changes are announced.",
+      "<strong>Home-made alarms</strong> paid in 80% of runs and gained more, a median of C$7.5k. How long silent faults would stay hidden and how often feeds break decided how much.",
+      "<strong>A quarterly review</strong> was close to an even bet, paying in 57% of runs. On its own it was worth having in 76%, but alarms do much of the same work.",
+      "<strong>The tool instead of home-made alarms</strong> paid in 32% of runs. The difference was mostly its cost (Section 5.4).",
+      "<strong>A second person</strong> paid on average in only 10% of runs (Section 5.5)."
+     ],
+     "ordered": false
+    },
+    {
+     "h3": "5.3 When a review pays"
+    },
+    {
+     "fig": {
+      "n": 3,
+      "id": "fig3-when-a-review-and-a-tool-pay",
+      "caption": "Two choices in every run of the joint test, for three models worth C$40,000 a year each. Left: the gain from adding a quarterly review to home-made alarms and change control, against the days a silent fault takes to show by itself. Right: the gain from a tool instead of home-made alarms, both with change control, against the tool's extra yearly cost in price and alarm hours.",
+      "alt": "Two scatter charts with one dot per run. Left: below about 60 days nearly all dots lie below zero; above 120 days most lie above zero, up to about 20 thousand dollars a year. Right: the dots fall from upper left to lower right; most lie above zero when the tool costs no more than home-made alarms and nearly all lie below zero when it costs over 10 thousand dollars a year more.",
+      "source": ""
+     }
+    },
+    {
+     "p": "A plant with alarms and change control has to decide whether to review its models as well. The answer turned on how long a silent fault takes to show by itself (Figure 3, left). When that was under 60 days, adding a review paid in 5% of runs; from 120 to 200 days it paid in 77%, and above 200 days in 86%. Home-made alarms that lapse more often also favour a review, because a review is how the lapse is found: if they stopped working once a year, instead of once in five, the review added C$4.8k a year (Table 5)."
+    },
+    {
+     "p": "No published figure for this delay was found, and it surely differs between models. A soft sensor is contradicted by the next lab result, while a maintenance model that has gone blind may look healthy until a machine fails. A plant can judge it by asking, for each model, how it would find out."
+    },
+    {
+     "h3": "5.4 Buy a tool or build alarms?"
+    },
+    {
+     "p": "With equal alarm hours, the tool with change control was C$1.3k a year behind home-made alarms with change control in the base case and ahead in 38% of the joint runs. The two do nearly the same job, so cost decides (Figure 3, right). If the tool were free and as quick to set up, it would lead by C$4.6k. A plant that already has a historian with alarm functions, or can spread a tool over many models, may already be there. A plant with three models and no such system can start with home-made alarms and lose little."
+    },
+    {
+     "table": {
+      "n": 5,
+      "caption": "Net value under changed assumptions.",
+      "head": [
+       "Case",
+       "Repairs only",
+       "Review only",
+       "Alarms only",
+       "AC",
+       "AC + R",
+       "Tool + change control",
+       "AC + P"
+      ],
+      "rows": [
+       [
+        "Base case",
+        "59.7",
+        "68.4",
+        "72.1",
+        "78.1",
+        "78.0",
+        "76.8",
+        "71.6"
+       ],
+       [
+        "Silent faults show in 30 days",
+        "79.4",
+        "76.9",
+        "80.8",
+        "83.5",
+        "79.8",
+        "79.0",
+        "77.5"
+       ],
+       [
+        "Silent faults show in 300 days",
+        "34.6",
+        "62.4",
+        "58.7",
+        "68.8",
+        "76.6",
+        "73.1",
+        "61.2"
+       ],
+       [
+        "Home-made alarms never lapse",
+        "59.7",
+        "68.4",
+        "74.1",
+        "80.3",
+        "78.3",
+        "76.8",
+        "73.9"
+       ],
+       [
+        "Home-made alarms lapse once a year",
+        "59.7",
+        "68.4",
+        "66.6",
+        "72.1",
+        "76.9",
+        "76.8",
+        "65.2"
+       ],
+       [
+        "Tool is free, equal set-up",
+        "59.7",
+        "68.4",
+        "72.1",
+        "78.1",
+        "78.0",
+        "82.7",
+        "71.6"
+       ],
+       [
+        "No refit can be prepared in advance",
+        "59.7",
+        "68.4",
+        "72.1",
+        "75.9",
+        "75.7",
+        "74.5",
+        "69.5"
+       ],
+       [
+        "Only a third of changes announced",
+        "59.7",
+        "68.4",
+        "72.1",
+        "74.0",
+        "75.0",
+        "73.8",
+        "67.3"
+       ],
+       [
+        "Models are never dropped",
+        "61.4",
+        "70.8",
+        "74.5",
+        "80.7",
+        "80.7",
+        "79.5",
+        "71.6"
+       ],
+       [
+        "Engineer never leaves",
+        "63.9",
+        "73.6",
+        "77.4",
+        "83.6",
+        "83.7",
+        "82.6",
+        "71.6"
+       ]
+      ],
+      "note": "C$ thousand a year, base case with one change, 6,000 plants, three models worth C$40,000 a year each. AC: home-made alarms and change control. R: quarterly review. P: second person."
+     }
+    },
+    {
+     "h3": "5.5 A second person is insurance"
+    },
+    {
+     "p": "In the base case, 28% of plants with alarms and change control dropped at least one model in three years, always while the engineer's post was empty. A runbook and a second trained person removed that risk in the model. They cost 40 hours a year per model, or 120 for the plant, and lowered the mean net value by C$6.5k a year. What they buy is protection from a bad outcome. In the worst twentieth of plants, net value fell below C$51k a year without them and C$55k with them; in the worst hundredth, below C$34k and C$45k. Whether that is worth the premium depends on how badly the plant would be hurt by losing a model."
+    },
+    {
+     "h3": "5.6 How much a model must be worth"
+    },
+    {
+     "fig": {
+      "n": 4,
+      "id": "fig4-which-policy-pays-best",
+      "caption": "Share of 1,000 sets of assumptions in which each group of policies has the highest net value, by the value of each model.",
+      "alt": "Five stacked bars for models worth 5, 10, 20, 40 and 80 thousand dollars a year. At 5 thousand, making no repairs is best in 95% of runs, and at 10 thousand in 57%. At 20 thousand no group exceeds 27%: home-made alarms with change control 27%, change control without alarms 21%, upkeep without change control 18%, no repairs 11%, repairs only 11%, tool with change control 8%. At 40 thousand, home-made alarms with change control is best in 44%, the tool with change control in 17%, a policy with a second person in 14%. At 80 thousand these three have 38%, 23% and 33%.",
+      "source": ""
+     }
+    },
+    {
+     "p": "What a model is worth decides how much upkeep it deserves (Figure 4). At C$5,000 a year each, repairs cost more than they returned: the best policy in 95% of runs was to make none and switch each model off when it failed. At C$10,000 that was still best in 57%. At C$20,000 the answer was open. At C$40,000 the best policy included change control in 84% of runs and alarms, home-made or bought, in 83%. At C$80,000 a second person began to pay for itself, and the best policy included one in 33% of runs."
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "Discussion",
+   "blocks": [
+    {
+     "h3": "6.1 What it means for a small plant"
+    },
+    {
+     "callout": "For a plant model worth about C$40,000 a year or more, add it to change control and put freshness and range alarms on its inputs; in this simulation both usually earned their keep. Add a quarterly review if a silent fault could stay hidden for more than about four months. Choose between a tool and home-made alarms on cost. For a model worth C$5,000 a year, do not pay for repairs: use it until it fails, then switch it off."
+    },
+    {
+     "p": "Three points follow. First, look for the hidden fault. A feed that stops the output gets noticed; a model that keeps running on last week's data does not. Published guidance on production models recommends checks on whether input data is arriving and within its expected range [2]. Second, change control is a habit, not software. Most plants already review changes to equipment and recipes; the step is to add one question, which models does this touch? Third, stop looking for the best policy. Several sensible ones came within a few thousand dollars of each other, and the gap between them was smaller than the gap between any of them and repairs only."
+    },
+    {
+     "h3": "6.2 Upkeep tasks by model"
+    },
+    {
+     "p": "The predictive maintenance model learns from failures, which are rare, so its performance cannot be checked often against labels; its inputs must be watched instead, and every repair logged with its cause [9]. The inspection classifier is sensitive to the station: any change to lighting, camera, lens or fixture should be followed by a check of the false-reject rate on fresh good parts, and every reject photographed [10]. The soft sensor gets a new label with every lab result, so it can correct its own bias and flag a growing error [7, 11]. The bias update hides a drifting instrument as well as correcting for it, so the correction needs a limit, and an alarm when the limit is reached should send someone to check the instrument."
+    },
+    {
+     "h3": "6.3 A starting kit"
+    },
+    {
+     "p": "These can be built in a historian's alarm system, a spreadsheet or a few lines of code:"
+    },
+    {
+     "list": [
+      "<strong>Freshness.</strong> An alarm when a model's newest input is older than it should be, and an output that is blanked or flagged until the input returns.",
+      "<strong>Range.</strong> An alarm when an input leaves the range it had in training [2], or when its average over a day moves by more than its usual spread. Statistical tests that compare recent inputs with the training data are a fuller version [13].",
+      "<strong>Change control.</strong> One line on the change form asking which models the change touches. Most models need data from after a change before they can be refitted, so plan to suspend the model, or run it beside the old method, from the day of the change until it has been refitted and checked.",
+      "<strong>Check and roll back.</strong> Test every refit on recent data before it goes live, and keep the previous version.",
+      "<strong>Test the alarms.</strong> Pull a feed on purpose now and then to see that the alarm still works. A home-made alarm that has quietly stopped is worse than none, because the plant relies on it."
+     ],
+     "ordered": false
+    },
+    {
+     "p": "Set the alarm limits with care: too many false alarms lead engineers to silence or ignore them [3]."
+    },
+    {
+     "h3": "6.4 Safety, security and governance"
+    },
+    {
+     "p": "None of these models should serve as a safeguard or stand in for an interlock, whatever its upkeep. This paper counts faults in dollars only; a wrong value can also harm quality or safety. A soft sensor used in closed-loop control needs limits on its output and a fallback, to the last good lab value or to manual, when its inputs are stale."
+    },
+    {
+     "p": "Models in a plant run on or beside operational technology, and their upkeep touches it: data feeds cross from the control network to wherever the model runs, and updates are one of the ways feeds break. The NIST guide to operational technology security recommends separating the control network from business networks, controlling remote access and testing changes before applying them [14]; a model's data path belongs under the same rules. The NIST AI Risk Management Framework asks that the risks of an AI system be mapped and managed in the context of its use, with someone accountable [15]. For a small plant that can be one page for each model: what it does, who looks after it, what data it uses, how it is checked, and what the plant does if it fails. Process models such as CRISP-ML(Q) and descriptions of machine learning operations give fuller versions [16, 17]."
+    },
+    {
+     "h3": "6.5 Limitations"
+    },
+    {
+     "list": [
+      "<strong>Assumptions, not measurements.</strong> The fault rates, delays, catch rates, hours and the rules for dropping a model are assumptions, and no published counts were found for most of them. A few can be compared with data. One departure in five years is close to the quit rate in US manufacturing, 1.6% of workers a month in 2024, or about 19% a year [18]. In tests on 32 data sets, 91% of the pairings of model and data set lost accuracy over time [19], but on historical data, not in plants. More than 90% of nuclear plant sensors stay within calibration over about 18 months [20], which suggests that the base drift rate, one in two years, may be high for a model with few inputs.",
+      "<strong>Structure built in.</strong> A check can only make a fault noticed sooner, so the order of value kept follows from the set-up. The findings are about whether that value exceeds its cost.",
+      "<strong>Policies on paper.</strong> Reviews are assumed to happen, alarms to be answered and refits to succeed, even while the engineer's post is empty.",
+      "<strong>Simple effects.</strong> All three models are worth the same and meet the same fault rates; faults on different models are independent, though one network change can break three feeds at once. The effects taken from papers A3 and A4 come from altered or simulated data. Alarm hours stand for false alarms, which real drift tests raise [13, 21].",
+      "<strong>Illustrative costs.</strong> Hours and prices are illustrative, and the cost of building the models is not counted."
+     ],
+     "ordered": false
+    },
+    {
+     "h3": "6.6 A practical sequence"
+    },
+    {
+     "list": [
+      "Write down what each model is worth a year. If it is a few thousand dollars, use it until it fails.",
+      "For each model, ask how the plant would find out if it were wrong, and how long that would take.",
+      "Add the models to change control.",
+      "Build the freshness alarm, then the range alarm, starting with the model that would stay wrong longest.",
+      "Review models quarterly where a silent fault could stay hidden for months.",
+      "Decide whether losing a model for months would hurt enough to pay for a runbook and a second trained person.",
+      "Log every fault: when it began, when it was noticed and what it cost. After a year, replace the assumptions in this paper with the plant's own numbers."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Conclusions",
+   "blocks": [
+    {
+     "p": "This paper simulated 25 ways of looking after three plant models over three years and varied all 51 of its inputs together."
+    },
+    {
+     "list": [
+      "No single policy won. For models worth C$40,000 a year each, home-made alarms with change control, the same with a quarterly review, and a monitoring tool with change control were nearly level.",
+      "Two kinds of upkeep usually paid whatever they were combined with: change control, in 83% of runs, and home-made alarms, in 80%.",
+      "A quarterly review on top of them paid mainly when silent faults would otherwise stay hidden for more than about four months. A tool instead of home-made alarms was a question of cost.",
+      "A second trained person lowered the average net value and protected against the worst outcomes: insurance, not profit.",
+      "A model worth C$5,000 a year was not worth repairing."
+     ],
+     "ordered": false
+    },
+    {
+     "p": "These results describe the model and its assumptions, not measured plants. The model is available for download so that a plant can enter its own values."
+    },
+    {
+     "p": "<strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. Four of the references are the author's own papers in this journal."
+    },
+    {
+     "p": "<strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the questions and the method and checked the results."
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Sculley, D., Holt, G., Golovin, D., Davydov, E., Phillips, T., Ebner, D., Chaudhary, V., Young, M., Crespo, J.-F., &amp; Dennison, D. (2015). Hidden technical debt in machine learning systems. In <em>Advances in Neural Information Processing Systems 28</em> (pp. 2503–2511).",
+   "url": "https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems"
+  },
+  {
+   "text": "Breck, E., Cai, S., Nielsen, E., Salib, M., &amp; Sculley, D. (2017). The ML test score: A rubric for ML production readiness and technical debt reduction. In <em>2017 IEEE International Conference on Big Data</em> (pp. 1123–1132). IEEE.",
+   "url": "https://doi.org/10.1109/BigData.2017.8258038"
+  },
+  {
+   "text": "Shankar, S., Garcia, R., Hellerstein, J. M., &amp; Parameswaran, A. G. (2024). \"We have no idea how models will behave in production until production\": How engineers operationalize machine learning. <em>Proceedings of the ACM on Human-Computer Interaction, 8</em>(CSCW1), Article 206.",
+   "url": "https://doi.org/10.1145/3653697"
+  },
+  {
+   "text": "Paleyes, A., Urma, R.-G., &amp; Lawrence, N. D. (2022). Challenges in deploying machine learning: A survey of case studies. <em>ACM Computing Surveys, 55</em>(6), Article 114.",
+   "url": "https://doi.org/10.1145/3533378"
+  },
+  {
+   "text": "Zimelewicz, E., Kalinowski, M., Mendez, D., Giray, G., Santos Alves, A. P., Lavesson, N., Azevedo, K., Villamizar, H., Escovedo, T., Lopes, H., Biffl, S., Musil, J., Felderer, M., Wagner, S., Baldassarre, T., &amp; Gorschek, T. (2024). ML-enabled systems model deployment and monitoring: Status quo and problems. In <em>Software quality as a foundation for security</em> (pp. 112–131). Springer.",
+   "url": "https://doi.org/10.1007/978-3-031-56281-5_7"
+  },
+  {
+   "text": "Kano, M., &amp; Fujiwara, K. (2013). Virtual sensing technology in process industries: Trends and challenges revealed by recent industrial applications. <em>Journal of Chemical Engineering of Japan, 46</em>(1), 1–17.",
+   "url": "https://doi.org/10.1252/jcej.12we167"
+  },
+  {
+   "text": "Kadlec, P., Grbić, R., &amp; Gabrys, B. (2011). Review of adaptation mechanisms for data-driven soft sensors. <em>Computers &amp; Chemical Engineering, 35</em>(1), 1–24.",
+   "url": "https://doi.org/10.1016/j.compchemeng.2010.07.034"
+  },
+  {
+   "text": "Moreira, I. S., Neumann, G. A., &amp; Oliveira, A. T. M. (2013). Why some APC applications lose performance over time and how you can avoid it. <em>IFAC Proceedings Volumes, 46</em>(32), 833–836.",
+   "url": "https://doi.org/10.3182/20131218-3-IN-2045.00161"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Predictive maintenance when failures are rare: Condition alarms, remaining-life models and fixed intervals compared on cost. <em>Chmltech Online Journal, 106</em>(42).",
+   "url": "https://www.chmltech.com/post/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Visual inspection with few defects: Golden images, anomaly detection and supervised classifiers compared on cost. <em>Chmltech Online Journal, 106</em>(43).",
+   "url": "https://www.chmltech.com/post/visual-inspection-with-few-defects-golden-images-anomaly-detection-and-supervised-classifiers-compared-on-cost"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Soft sensors when lab samples are few: How many lab results a model needs, and when to recalibrate it. <em>Chmltech Online Journal, 106</em>(44).",
+   "url": "https://www.chmltech.com/post/soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it"
+  },
+  {
+   "text": "Lee, Q. F. (2026). The smart manufacturing AI stack for SMEs: A reference architecture and value map. <em>Chmltech Online Journal, 106</em>(41).",
+   "url": "https://www.chmltech.com/post/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map"
+  },
+  {
+   "text": "Rabanser, S., Günnemann, S., &amp; Lipton, Z. C. (2019). Failing loudly: An empirical study of methods for detecting dataset shift. In <em>Advances in Neural Information Processing Systems 32</em>.",
+   "url": "https://proceedings.neurips.cc/paper/2019/hash/846c260d715e5b854ffad5f70a516c88-Abstract.html"
+  },
+  {
+   "text": "Stouffer, K., Pease, M., Tang, C., Zimmerman, T., Pillitteri, V., Lightman, S., Hahn, A., Saravia, S., Sherule, A., &amp; Thompson, M. (2023). <em>Guide to operational technology (OT) security</em> (NIST Special Publication 800-82r3). National Institute of Standards and Technology.",
+   "url": "https://doi.org/10.6028/NIST.SP.800-82r3"
+  },
+  {
+   "text": "National Institute of Standards and Technology. (2023). <em>Artificial intelligence risk management framework (AI RMF 1.0)</em> (NIST AI 100-1).",
+   "url": "https://doi.org/10.6028/NIST.AI.100-1"
+  },
+  {
+   "text": "Studer, S., Bui, T. B., Drescher, C., Hanuschkin, A., Winkler, L., Peters, S., &amp; Müller, K.-R. (2021). Towards CRISP-ML(Q): A machine learning process model with quality assurance methodology. <em>Machine Learning and Knowledge Extraction, 3</em>(2), 392–413.",
+   "url": "https://doi.org/10.3390/make3020020"
+  },
+  {
+   "text": "Kreuzberger, D., Kühl, N., &amp; Hirschl, S. (2023). Machine learning operations (MLOps): Overview, definition, and architecture. <em>IEEE Access, 11</em>, 31866–31879.",
+   "url": "https://doi.org/10.1109/ACCESS.2023.3262138"
+  },
+  {
+   "text": "U.S. Bureau of Labor Statistics. (2026). <em>Table 22. Annual average quits rates by industry and region, not seasonally adjusted</em>.",
+   "url": "https://www.bls.gov/news.release/jolts.t22.htm"
+  },
+  {
+   "text": "Vela, D., Sharp, A., Zhang, R., Nguyen, T., Hoang, A., &amp; Pianykh, O. S. (2022). Temporal quality degradation in AI models. <em>Scientific Reports, 12</em>, Article 11654.",
+   "url": "https://doi.org/10.1038/s41598-022-15245-z"
+  },
+  {
+   "text": "Ramuhalli, P., Muhlheim, M., Guler Yigitoglu, A., Huning, A., &amp; Saxena, A. (2022). A methodology for online sensor recalibration. In <em>Annual Conference of the Prognostics and Health Management Society 2022</em>.",
+   "url": "https://www.osti.gov/servlets/purl/1899002"
+  },
+  {
+   "text": "Lu, J., Liu, A., Dong, F., Gu, F., Gama, J., &amp; Zhang, G. (2019). Learning under concept drift: A review. <em>IEEE Transactions on Knowledge and Data Engineering, 31</em>(12), 2346–2363.",
+   "url": "https://doi.org/10.1109/TKDE.2018.2876857"
+  }
+ ],
+ "corrections": [],
+ "downloads": [
+  {
+   "file": "plant_ai_upkeep_lifecycle.py",
+   "label": "Lifecycle model",
+   "note": "lifecycle_V3.py: three plant models, five kinds of fault and 25 upkeep policies over three years, with the joint test of all assumptions (Python 3 with numpy and numba; reads the A3 and A4 result files, included in the package)"
+  },
+  {
+   "file": "chmltech-plant-ai-lifecycle-model.zip",
+   "label": "Model package",
+   "note": "Model, results, the A3 and A4 result files it reads, and README"
+  }
+ ]
+}
