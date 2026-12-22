@@ -1,5 +1,5 @@
 """Chmltech Online Journal, Vol. 106, Issue 41: The Smart Manufacturing AI Stack for SMEs: A Reference
-Architecture and Value Map (Draft V2.1, Dec 21 2026). Paper A1 of the series "AI for smart manufacturing" (Track A, plant floor;
+Architecture and Value Map (V2.2, Dec 22 2026). Paper A1 of the series "AI for smart manufacturing" (Track A, plant floor;
 Track B, planning, supply chain and product).
 
 A five-layer reference architecture, a value map of 14 use cases scored on value at stake and on five readiness criteria, three
@@ -16,6 +16,7 @@ Changelog
       claims narrowed to what the sources state; plain-language glosses.
   V2.1 (Dec 21 2026): 'later papers' corrected to 'other papers' (A6 is the published Issue 23); PDF layout fixes.
   Published Dec 21 2026 (site V5.163); issue number confirmed.
+  V2.2 (Dec 22 2026): Tables 2-5 made easier to read (criterion codes in their own column, full names in Table 3); no scores changed.
 """
 import json, os
 _H = os.path.dirname(os.path.abspath(__file__))
@@ -120,7 +121,7 @@ _DOM = {"sensor": "Machine condition", "vision": "Images", "process": "Historian
         "transactional": "ERP and MES", "engineering": "Engineering", "documents": "Documents"}
 _T1 = "\n".join(f"| {u['id']} | {u['name']} | {u['decision']} | {_DOM[u['domain']]}: {u['min_data'][0].lower() + u['min_data'][1:]} | {u['value_driver']} | {_SERIES[u['paper']]} |"
                 for u in _IN["use_cases"])
-_T1R = "\n".join(f"| {u['id']} | {' | '.join(str(u['req'][d]) for d in 'HASOK')} |" for u in _IN["use_cases"])
+_T1R = "\n".join(f"| {u['id']} | {u['name']} | {' | '.join(str(u['req'][d]) for d in 'HASOK')} |" for u in _IN["use_cases"])
 
 
 def _capcell(p, dom):
@@ -128,8 +129,8 @@ def _capcell(p, dom):
 
 
 _T3 = "\n".join(f"| {_DOM[d]} | {_capcell('F1', d)} | {_capcell('F2', d)} | {_capcell('F3', d)} |" for d in _DOM) + "\n" + \
-      "\n".join(f"| {lab} (firm-wide) | {_PI['F1']['cap'][k]} | {_PI['F2']['cap'][k]} | {_PI['F3']['cap'][k]} |"
-                for k, lab in (("S", "Process stability, S"), ("O", "Decision owner, O"), ("K", "Skills and support, K")))
+      "\n".join(f"| **{k}** {lab} (firm-wide) | {_PI['F1']['cap'][k]} | {_PI['F2']['cap'][k]} | {_PI['F3']['cap'][k]} |"
+                for k, lab in (("S", "Process stability"), ("O", "Decision owner"), ("K", "Skills and support")))
 
 
 def _top(pid, n=3):
@@ -209,18 +210,18 @@ The literature behind each use case shapes what it needs. Predictive maintenance
 
 The map scores each use case for a given firm on value at stake, V, and on readiness, R. Value is scored from 1, minor, to 5, among the firm's largest cost or revenue levers; it is a judgement of how much money the decision in Table 1 controls, made by the firm in practice and by the author for the synthetic profiles here. Readiness is not scored directly. Instead, each use case has a requirement and each firm a capability on five criteria (Table 2), all on 1 to 5 scales with written anchors. The two data criteria are judged per data domain, because a firm can have excellent order history and no machine data at all; the other three apply to the whole firm.
 
-TABLE Readiness criteria and the anchors of their 1–5 scales. || H and A are scored per data domain (Table 4); S, O and K for the whole firm. Base weights are those used in Section 5; Section 6 varies them.
-| Criterion | Base weight | 1 | 3 | 5 |
-| H Data history and labels | 0.25 | Data said to exist; not loaded anywhere | One year of records, partly labelled | Several years, consistently labelled, outcomes recorded |
-| A Data access and connectivity | 0.20 | Read only on the machine's or system's own screen | Exported by hand on request | Read automatically, on a schedule or live |
-| S Process stability and documentation | 0.15 | Work done differently by each person | Main steps written; exceptions handled ad hoc | Standard work written, followed and audited |
-| O Decision owner and action path | 0.20 | Nobody would act on the output | An owner exists; the step to act is informal | A named owner with a defined step and authority to act |
-| K Skills and support | 0.20 | No one in-house or contracted | A capable user, or a contractor on call | Analytics skills in-house or an established partner |
+TABLE Readiness criteria and the anchors of their 1–5 scales. || Later tables use the codes. H and A are scored per data domain (Table 4); S, O and K for the whole firm. Base weights are those used in Section 5; Section 6 varies them.
+| Code | Criterion | Base weight | 1 | 3 | 5 |
+| **H** | Data history and labels | 0.25 | Data said to exist; not loaded anywhere | One year of records, partly labelled | Several years, consistently labelled, outcomes recorded |
+| **A** | Data access and connectivity | 0.20 | Read only on the machine's or system's own screen | Exported by hand on request | Read automatically, on a schedule or live |
+| **S** | Process stability and documentation | 0.15 | Work done differently by each person | Main steps written; exceptions handled ad hoc | Standard work written, followed and audited |
+| **O** | Decision owner and action path | 0.20 | Nobody would act on the output | An owner exists; the step to act is informal | A named owner with a defined step and authority to act |
+| **K** | Skills and support | 0.20 | No one in-house or contracted | A capable user, or a contractor on call | Analytics skills in-house or an established partner |
 
 Table 3 gives the requirements of each use case. They express what a first, modest version of the use case needs, not a full deployment: a soft sensor needs paired laboratory history (H 4) and automated access to historian tags (A 4); an intake agent for quotes needs a written quoting procedure and access to past requests, but no historian.
 
-TABLE Requirements of each use case on the five criteria (1–5). || Scored by the author from the literature cited in Section 3 for a first, modest version of each use case.
-| No. | H | A | S | O | K |
+TABLE Requirements of each use case on the five criteria (1–5). || Scales are defined in Table 2; a higher score means the use case needs more. Scored by the author from the literature cited in Section 3 for a first, modest version of each use case.
+| No. | Use case | H: Data history | A: Data access | S: Process stability | O: Decision owner | K: Skills |
 {T1R}
 
 ### 4.2 Readiness, blocking and priority
@@ -247,7 +248,7 @@ The map was applied to three synthetic firms, each a composite of the kind of sm
 - **F2, batch chemical processor.** About 90 staff; jacketed batch reactors and a dryer; a distributed control system with five years of historian data; a laboratory information system; stable recipes; one process engineer who writes scripts. {F2V}
 - **F3, food manufacturer and distributor.** About 120 staff; two packing lines, cold storage and its own delivery fleet; four years of sales by item and customer; refrigeration controllers that log temperatures; an IT contractor who looks after systems, not analytics. {F3V}
 
-TABLE Capabilities of the three profiles. Data criteria are given as H / A per domain. || Author's judgement on the anchors of Table 2. "Engineering" includes simulation cases, test results and quote and configuration history.
+TABLE Capabilities of the three profiles. Each data domain shows two scores: data history (H) / data access (A). || Author's judgement on the anchors of Table 2. "Engineering" includes simulation cases, test results and quote and configuration history.
 | Domain or criterion | F1 Fabricator | F2 Batch chemical | F3 Food |
 {T3}
 
@@ -255,7 +256,7 @@ TABLE Capabilities of the three profiles. Data criteria are given as H / A per d
 
 Table 5 and Figure 2 give the map for each profile with the base weights, and Figure 3 shows every value and readiness score.
 
-TABLE First three use cases by priority, the start-here set, the use cases of highest value alone and the blocked use cases, by profile. || Priority P from Eq. (3) with base weights. In F3, U7 and U9 tie for first place at P = 5.00; U7 is listed first only because of its lower number.
+TABLE First three use cases by priority, the start-here set, the use cases of highest value alone and the blocked use cases, by profile. || Use-case numbers are listed in Table 1. Priority P from Eq. (3) with base weights. In F3, U7 and U9 tie for first place at P = 5.00; U7 is listed first only because of its lower number.
 | Profile | First three by priority | Start here | Highest value alone | Blocked |
 {T4}
 
