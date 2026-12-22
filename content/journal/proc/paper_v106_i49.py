@@ -1,4 +1,4 @@
-"""Vol. 106, Issue 49: The Forward Deployed Engineer. Published Dec 22 2026 as Draft V2 (reference check and red team fixes; see models/fde/REVIEW_*.md and README_paper.md).
+"""Vol. 106, Issue 49: The Forward Deployed Engineer. Published Dec 22 2026 as Draft V2; V2.1 the same day (reference check and red team fixes; see models/fde/REVIEW_*.md and README_paper.md).
 Data and script: models/fde/. Figures: ../figure-scripts/fde_figs.py. Build: python3 -I content/journal/proc/build.py paper_v106_i49"""
 SLUG = "the-forward-deployed-engineer-how-to-become-one-and-how-to-hire-one"
 PUBLISHED = "2026-12-22"
@@ -95,7 +95,7 @@ Managers, product managers, bankers, researchers, interns and other roles that a
 
 Firms often post one job in many cities, so descriptions from the same employer that shared at least 85% of their vocabulary were merged, leaving 159 distinct descriptions. The first posting's wording stands for its group, and some groups mix levels of seniority. Keyword rules then recorded which skills and conditions each description named, whether as a requirement or a preference. Skills are reported only for the 146 descriptions (54 employers) with a recognizable candidate section, cut off where pay, benefits and company text begin. That limit matters: without it, fraud warnings and company slogans raise the count for communication from 55% to about 80%. Because Palantir supplies 25 of the 159 descriptions and Databricks 14, Figure 2 also shows an average that gives each employer equal weight.
 
-A separate AI-assisted check read 30 randomly drawn descriptions in full. It found no false matches, but the rules had missed paraphrases: they found 11 of 14 mentions of communication and about 14 of 19 mentions of customer-facing experience, so those two shares are somewhat low. The rule for evaluation had missed more, and was widened before the figures below were produced. The data and code can be downloaded with this paper.
+The coding rules were validated against a full reading of 30 randomly selected descriptions, carried out with AI assistance. No false positives were found for the rules tested. Recall was lower where employers paraphrased a requirement: the rules identified 11 of 14 mentions of communication (79%) and approximately 14 of 19 mentions of customer-facing experience (74%). The shares reported for these two items should therefore be read as conservative estimates. The rule for AI evaluation, which initially identified 9 of 13 mentions, was broadened before the final analysis. The coded data and analysis script are available with this paper.
 
 ### 3.2 Skills
 
@@ -242,6 +242,8 @@ Cognite publishes a sensible pattern: learn the platform and shadow live work in
 Travel and isolation are the obvious threats to keeping an FDE. Sensible safeguards include a cap on consecutive weeks away, working in pairs, time back in the product team between deployments and a career ladder that does not lead only to sales. Movement between field and product roles is common at Palantir [@palantir], and it helps the product as much as the person.
 
 ## Canadian Rules That Shape the Hire
+
+This section is general information as of December 2026, not legal advice. Confirm the rules with the regulator or a lawyer before acting.
 
 ### 6.1 The word "engineer"
 

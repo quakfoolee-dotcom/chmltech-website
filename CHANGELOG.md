@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.166 — 2026-12-22
+- **Journal Vol. 106, Issue 49:** the paragraph on how the keyword rules were validated (Section 3.1) is rewritten with recall figures, and Section 6 opens with a legal notice. No results changed. Page and PDF rebuilt.
+
 ## V5.165 — 2026-12-22
 - **New Chmltech Online Journal paper: Vol. 106, Issue 49, "The Forward Deployed Engineer: How to Become One and How to Hire One, with Evidence from 319 Job Openings"** (`post/the-forward-deployed-engineer-how-to-become-one-and-how-to-hire-one`; Division of Artificial Intelligence and Machine Learning; category Artificial Intelligence). It analyzes 319 live openings at 56 employers read on December 22, 2026, and gives a candidate roadmap, a selection process with a scorecard, and Canadian hiring and title rules. PDF, cover and data download (`fde_postings_v106_i49.zip`) included.
   - Draft V1 had an independent reference check and red team; the published text is Draft V2 with their fixes (reports and changelog in `content/journal/fde/`). V2 has not had a second review.
