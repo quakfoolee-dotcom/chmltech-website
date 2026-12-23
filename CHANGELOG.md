@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.169 — 2026-12-23
+- **Physical AI series: evidence labels redesigned** (Parts 1–7 and 9; Part 8 has none). The coloured boxes in the text looked like buttons and broke up sentences. They are now short notes in brackets after the example, for example "(In production, source: the supplier)", with a coloured dot. A four-line key, "How to read the examples", comes before the first one in Parts 1–6 and 9, and Part 7's table, chart and rules use the same words. No evidence ratings or figures changed; Part 5 now says why the Volvo case counts as a pilot. Code: `ev()` and `key()` in `content/articles/phys/pcommon.py`, styles in `assets/css/phys.css`.
+
 ## V5.168 — 2026-12-23
 - **New nine-part Insights series: "Physical AI series"**, from theory (Parts 1–3) to use cases (Parts 4–6) and real-world applications (Parts 7–9), with interactive figures (3D models in Parts 2, 3, 5 and 6) and links to the three Physical AI journal papers (Vol. 105, Issues 1–3):
   - Part 1, "What Physical AI Is, and What It Is Not" (`post/what-physical-ai-is-and-what-it-is-not`)

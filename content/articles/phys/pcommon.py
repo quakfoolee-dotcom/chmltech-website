@@ -49,10 +49,18 @@ def journal(k, text=None):
 def cite(*keys): return "".join(f"@@C:{k}@@" for k in keys)
 
 STAGE = {"production": ("In production", "p"), "pilot": ("Pilot", "l"), "announced": ("Announced", "a"), "research": ("Research", "r")}
-WHO = {"user": "confirmed by the user", "independent": "independently reported", "vendor": "vendor-reported", "authors": "reported by its authors"}
-def ev(stage, who):
-    """Evidence badge: how far along it is, and who says so."""
-    t, c = STAGE[stage]; return f'<span class="ph-ev ph-ev-{c}">{t}<i>{WHO[who]}</i></span>'
+WHO = {"user": "the company using it", "independent": "an independent report", "vendor": "the supplier", "authors": "the study&rsquo;s authors"}
+def ev(stage, who, bare=False):
+    """Evidence note, placed after the example it describes: how far along it is, and whose information it rests on.
+    The stage is this series' own reading, so the note says "source:", not "says". bare: no brackets (tables, panels)."""
+    t, c = STAGE[stage]; a, b = ("", "") if bare else ("(", ")")
+    return f'<span class="ph-ev ph-ev-{c}"><span class="ph-nw">{a}<b>{t}</b>,</span> source: {WHO[who]}{b}</span>'
+def key():
+    """Short key to the evidence notes: once per article, before the first example."""
+    k = [("production", "routine work at a site"), ("pilot", "a trial at a real site"), ("announced", "planned, signed or just starting"), ("research", "a laboratory result or paper")]
+    return ('<div class="ph-key"><p><strong>How to read the examples.</strong> A note in brackets says how far along each one is and whose information it rests on.</p><ul>'
+            + "".join(f'<li class="ph-ev-{STAGE[s][1]}"><b>{STAGE[s][0]}</b>: {m}</li>' for s, m in k)
+            + f'</ul><p>{link(7)} explains the notes in full.</p></div>')
 
 CSS = F.CSS + '<link rel="stylesheet" href="../assets/css/phys.css">'
 NOTE = ('<p class="oee-note"><em>The example shop, its volumes and its costs are illustrative and do not describe any real company. '

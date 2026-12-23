@@ -1,5 +1,8 @@
 # Physical AI series: changelog
 
+## V3 (December 23, 2026), site V5.169
+- Evidence labels changed from coloured boxes to notes in brackets after each example, with a short key before the first one. No ratings or figures changed.
+
 ## Draft V2 (December 23, 2026), published as site V5.168
 Independent check by five agents that did not write the articles: three reference checkers, a content red team and a figure tester.
 - Part 1: obstacles in the Statistics Canada survey now described as those of firms that already have robots; two sources added; learned robots may guess unless stopping is designed in.
