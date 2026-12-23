@@ -177,7 +177,7 @@ self.onmessage = async ({ data }) => {
   }
   post('running');
   running = true;
-  let error = '', figs = [], spoiled = false, ms = 0;
+  let error = '', plotError = '', figs = [], spoiled = false, ms = 0;
   const t0 = performance.now();
   try {
     const globals = py.toPy({ __name__: '__main__' });
@@ -189,6 +189,10 @@ self.onmessage = async ({ data }) => {
       else if (!(e instanceof py.ffi.PythonError)) spoiled = true;
     }
     ms = performance.now() - t0;
+    if (data.plot && !error && !spoiled) {
+      try { await py.runPythonAsync(data.plot, { globals, filename: 'plot.py' }); }
+      catch (e) { plotError = String(e?.message ?? e); if (!(e instanceof py.ffi.PythonError)) spoiled = true; }
+    }
     if (!spoiled) {
       const call = (name) => { const f = tools.get(name); try { return f(); } finally { f.destroy(); } };
       call('flush');
@@ -200,6 +204,6 @@ self.onmessage = async ({ data }) => {
   if (!running) return; // already reported as a crash
   running = false;
   flush();
-  post('done', { error, ms, figs, spoiled, fresh });
+  post('done', { error, plotError, ms, figs, spoiled, fresh });
   runId = 0;
 };
