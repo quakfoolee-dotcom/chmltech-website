@@ -1,0 +1,3179 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>What Is a Better Demand Forecast Worth?</title>
+<meta name="description" content="Forecasts from a 13-week average to AI set a year of orders for 3,000 products. A better safety stock rule and simple smoothing saved far more than AI added.">
+<link rel="canonical" href="https://www.chmltech.com/post/what-is-a-better-forecast-worth-accuracy-safety-stock-and-inventory-cost-on-real-sales">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chmltech Ltd.">
+<meta property="og:title" content="What Is a Better Demand Forecast Worth?">
+<meta property="og:description" content="Forecasts from a 13-week average to AI set a year of orders for 3,000 products. A better safety stock rule and simple smoothing saved far more than AI added.">
+<meta property="og:image" content="https://www.chmltech.com/assets/media/covers/what-is-a-better-forecast-worth-accuracy-safety-stock-and-inventory-cost-on-real-sales.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/styles.css?v=0ea1fd53">
+<meta property="og:url" content="https://www.chmltech.com/post/what-is-a-better-forecast-worth-accuracy-safety-stock-and-inventory-cost-on-real-sales">
+<meta property="og:locale" content="en_CA">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-22">
+<meta property="article:author" content="https://www.chmltech.com/about">
+<script type="application/ld+json" data-seo="v1">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.chmltech.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://www.chmltech.com/insights"},{"@type":"ListItem","position":3,"name":"What Is a Better Demand Forecast Worth?","item":"https://www.chmltech.com/post/what-is-a-better-forecast-worth-accuracy-safety-stock-and-inventory-cost-on-real-sales"}]}]}</script>
+<link rel="stylesheet" href="../assets/css/journal.css?v=684f952a">
+<link rel="stylesheet" href="../assets/js/vendor/katex/katex.min.css">
+<meta name="citation_title" content="What Is a Better Forecast Worth? Accuracy, Safety Stock and Inventory Cost on a Year of Real Sales">
+<meta name="citation_author" content="Quak Foo Lee">
+<meta name="citation_publication_date" content="2026/12/22">
+<meta name="citation_journal_title" content="Chmltech Online Journal">
+<meta name="citation_volume" content="106">
+<meta name="citation_issue" content="51">
+<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)chmltech\.com$/.test(l.location.hostname))return;try{var q=new URLSearchParams(l.location.search).get("notrack");if(q==="on")localStorage.setItem("chm_notrack","1");if(q==="off")localStorage.removeItem("chm_notrack");if(q)alert("Chmltech analytics "+(q==="on"?"OFF":"ON")+" for this browser.");if(localStorage.getItem("chm_notrack")==="1")return;}catch(e){}c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zcd5uqw2cz");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../"><img src="../assets/img/chmltech-logo.png" alt="Chmltech" width="85" height="62"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Primary">
+      <a href="../">Home</a>
+      <a href="../industries">Industries</a>
+      <a href="../solutions">Solutions</a>
+      <a href="../training">Training</a>
+      <a href="../insights">Insights</a>
+      <a href="../courses">Courses</a>
+      <div class="nav-dd" data-nav-dd><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-ai">AI<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-dd-menu" id="nav-dd-ai"><a href="../llm-leaderboard"><strong>AI Models</strong><span>LLM leaderboard: scores and cost</span></a><a href="../open-source-llm-leaderboard"><strong>Open-Source Models</strong><span>Hugging Face models you can run yourself</span></a><a href="../ai-tools"><strong>AI Tools Landscape</strong><span>1,019 tools mapped, with cost per output</span></a><a href="../post/ai-is-a-leadership-decision-not-an-it-project" class="nav-dd-sep"><strong>AI Leadership series</strong><span>11 guides for owners: strategy, budget, rules, people</span></a></div></div>
+      <div class="nav-dd" data-nav-dd><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-tk">Toolkits<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-dd-menu" id="nav-dd-tk"><a href="../business-strategy-toolkit"><strong>Business Strategy</strong><span>PESTLE, Five Forces, competitors, SWOT, TOWS</span></a><a href="../digital-ai-adoption-toolkit"><strong>Digital &amp; AI Adoption</strong><span>AI use cases, scoring and a three-pilot plan</span></a><a href="../operations-excellence-toolkit"><strong>Operations Excellence</strong><span>OEE, waste walk, 5-Why and an improvement plan</span></a><a href="../financial-health-toolkit"><strong>Financial Health &amp; Cash</strong><span>Cash cycle, ratio check and a 13-week cash flow</span></a></div></div>
+      <a href="../digital-assessment">Digital Assessment</a>
+      <a href="../funding">Funding</a>
+      <a href="../contact">Contact</a>
+      <a class="btn" href="../book">Book Online</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark j-hero">
+  <div class="container stack-lg">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../insights">Insights</a> / <a href="../insights#cat=chmltech-online-journal">Chmltech Online Journal</a></p>
+    <p class="j-masthead"><span>Chmltech Online Journal</span><span>Volume 106, Issue 51</span><span>Research article</span></p>
+    <h1 class="h-xl j-title">What Is a Better Forecast Worth? Accuracy, Safety Stock and Inventory Cost on a Year of Real Sales</h1>
+    <div class="j-author"><strong>Quak Foo Lee</strong><span>Chief Technology Officer, Chmltech Ltd.</span><span>Division of Artificial Intelligence and Machine Learning · Vancouver, BC, Canada</span></div>
+    <p class="post-meta"><span>Published December 22, 2026</span><span>15 min read</span></p>
+  </div>
+</section>
+<section class="section j-wrap"><div class="container layout-aside">
+  <article class="prose j-paper">
+    <section class="j-abstract" id="abstract"><h2>Abstract</h2><p>A better forecast is only worth what it saves in stock and lost sales. This paper takes the forecasts of a companion paper, from a 13-week average to gradient boosting and a pretrained model, and lets each set the weekly orders of 3,000 products from three stores over a year of real sales worth $4.3 million. With a two-week lead time, two repairs without AI brought most of the gain. A safety stock based on each product's own variability, instead of a fixed number of weeks of cover, cut holding cost and lost margin by 22%; exponential smoothing instead of the 13-week average cut them by 15%; both together by 27%. Averaging smoothing with two AI methods added 3%. The spread of past sales served as well as recorded forecast errors, so a firm can start without a forecast archive. With real methods, a tenth less error was worth 4% to 6% of the cost. Charging one dollar for every order line halved the saving from the better rule, since it orders more often. With a ten-week lead time, gradient boosting beat the usual smoothing by 10%, but a slower smoothing by only 3%. A small firm should give each product its own safety stock, use a simple forecast that suits its lead time, and test an AI forecast on its own past year, in dollars, before paying for it.</p>
+      <p class="j-keywords"><strong>Keywords:</strong> inventory control; safety stock; demand forecasting; forecast accuracy; service level; lead time; gradient boosting; small and medium-sized enterprises</p></section>
+    <aside class="j-dl-box"><div><strong>Download this paper as a PDF</strong> <span>Free. Formatted for printing, with all figures and references.</span></div>
+      <button type="button" class="btn" data-jdl>Download PDF</button></aside>
+    <aside class="j-code-box" id="code"><div><strong>Download the Python code</strong> <span>Free, no sign-up. Run it on your own data before changing anything in the plant.</span></div><ul><li><a href="../assets/journal/code/forecast_to_inventory_cost.py" download><strong>Inventory model</strong> <code>forecast_to_inventory_cost.py</code></a><span>inventory_V2.py: a year of weekly orders for 3,000 products under each forecast (Python 3 with numpy and numba; needs the forecast files made by the scripts of Issue 50)</span></li><li><a href="../assets/journal/code/chmltech-forecast-inventory-model.zip" download><strong>Model package</strong> <code>chmltech-forecast-inventory-model.zip</code></a><span>Model, results and README</span></li></ul></aside>
+    <section class="j-sec" id="sec-1"><h2><span class="j-num">1.</span> Introduction</h2><p>Nobody buys a forecast for its own sake. A distributor forecasts so that it can order, and orders so that the shelf is neither empty nor overfull. A vendor's claim of "20% more accurate" says nothing about money until it has passed through an ordering rule, a lead time and a safety stock.</p><p>Research has long warned that the two steps are studied apart. Most work on forecasting stops at accuracy, and most work on stock control assumes that demand is known [<a href="#ref-1" class="j-cite">1</a>]. Studies that join them find a link that is real but loose. Inventory results do not follow directly from accuracy measures [<a href="#ref-2" class="j-cite">2</a>]. Methods based on combinations gave better inventory performance in a study of monthly industry data [<a href="#ref-3" class="j-cite">3</a>]. The link also depends on costs: accuracy matters more where holding stock costs as much as losing sales, or more. Where a lost sale costs more, as in this paper, the most accurate method may not be the cheapest, above all with short lead times [<a href="#ref-4" class="j-cite">4</a>]. A simulation on the same retail data as this paper's found that improving the inventory policy can bring larger benefits than improving the forecast [<a href="#ref-5" class="j-cite">5</a>], and another study of those data found that simple methods gave better inventory results than sophisticated ones [<a href="#ref-6" class="j-cite">6</a>]. Other work skips the middle step and tunes the forecast directly to the stock target [<a href="#ref-7" class="j-cite">7</a>], or estimates the upper tail of the forecast errors directly [<a href="#ref-8" class="j-cite">8</a>].</p><p>The first paper of this pair compared simple methods, machine learning and a pretrained model on 3,000 products from three stores [<a href="#ref-9" class="j-cite">9</a>]. Exponential smoothing [<a href="#ref-10" class="j-cite">10</a>] beat the common 13-week average by a wide margin; gradient boosting and the pretrained model, used alone, hardly beat smoothing; and an average of all three did best. This paper puts those same forecasts to work. It asks three questions a small firm would ask. What is each forecast worth in dollars a year? How much is a given gain in accuracy worth? And how does better forecasting compare with setting the safety stock differently, or with a shorter lead time?</p><p>Issue 3 of this journal showed how to set the safety stock of one product by simulation [<a href="#ref-11" class="j-cite">11</a>]. Here the question is what the forecast behind it contributes, across a whole range.</p></section><section class="j-sec" id="sec-2"><h2><span class="j-num">2.</span> The Test</h2><p>Figure 1 shows the chain that turns a forecast into dollars. Only the first two links were varied by method; everything after them was the same for all.</p><figure class="j-fig" id="figure-1"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-1-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 731.52 249.12" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-1-t">Flow of five boxes: forecast, from a 13-week average to AI; ordering rule, which adds a safety stock, three rules tested; order, which arrives after a lead time of one, two or ten weeks; shelf, which meets the real sales of 3,000 products over 52 weeks; yearly cost, stock held plus margin lost, in dollars. A dashed arrow leads from the shelf back to the forecast.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 249.12 
+L 731.52 249.12 
+L 731.52 0 
+L 0 0 
+L 0 249.12 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 19.44 142.56 
+L 121.68 142.56 
+Q 128.16 142.56 128.16 136.08 
+L 128.16 69.84 
+Q 128.16 63.36 121.68 63.36 
+L 19.44 63.36 
+Q 12.96 63.36 12.96 69.84 
+L 12.96 136.08 
+Q 12.96 142.56 19.44 142.56 
+z
+" clip-path="url(#pfceeec6ac2)" style="fill: #eaf2f9; stroke: #0b6fa4; stroke-width: 1.3; stroke-linejoin: miter"/>
+</g>
+<g id="patch_3">
+<path d="M 167.04 142.56 
+L 269.28 142.56 
+Q 275.76 142.56 275.76 136.08 
+L 275.76 69.84 
+Q 275.76 63.36 269.28 63.36 
+L 167.04 63.36 
+Q 160.56 63.36 160.56 69.84 
+L 160.56 136.08 
+Q 160.56 142.56 167.04 142.56 
+z
+" clip-path="url(#pfceeec6ac2)" style="fill: #fcefe6; stroke: #e07a3a; stroke-width: 1.3; stroke-linejoin: miter"/>
+</g>
+<g id="patch_4">
+<path d="M 314.64 142.56 
+L 416.88 142.56 
+Q 423.36 142.56 423.36 136.08 
+L 423.36 69.84 
+Q 423.36 63.36 416.88 63.36 
+L 314.64 63.36 
+Q 308.16 63.36 308.16 69.84 
+L 308.16 136.08 
+Q 308.16 142.56 314.64 142.56 
+z
+" clip-path="url(#pfceeec6ac2)" style="fill: #f3f5f9; stroke: #8a94a6; stroke-width: 1.3; stroke-linejoin: miter"/>
+</g>
+<g id="patch_5">
+<path d="M 462.24 142.56 
+L 564.48 142.56 
+Q 570.96 142.56 570.96 136.08 
+L 570.96 69.84 
+Q 570.96 63.36 564.48 63.36 
+L 462.24 63.36 
+Q 455.76 63.36 455.76 69.84 
+L 455.76 136.08 
+Q 455.76 142.56 462.24 142.56 
+z
+" clip-path="url(#pfceeec6ac2)" style="fill: #f3f5f9; stroke: #8a94a6; stroke-width: 1.3; stroke-linejoin: miter"/>
+</g>
+<g id="patch_6">
+<path d="M 609.84 142.56 
+L 712.08 142.56 
+Q 718.56 142.56 718.56 136.08 
+L 718.56 69.84 
+Q 718.56 63.36 712.08 63.36 
+L 609.84 63.36 
+Q 603.36 63.36 603.36 69.84 
+L 603.36 136.08 
+Q 603.36 142.56 609.84 142.56 
+z
+" clip-path="url(#pfceeec6ac2)" style="fill: #eef6e2; stroke: #4d7f12; stroke-width: 1.3; stroke-linejoin: miter"/>
+</g>
+<g id="patch_7">
+<path d="M 130.32 102.96 
+Q 142.56 102.96 153.011146 102.96 
+" clip-path="url(#pfceeec6ac2)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+<path d="M 148.211146 100.56 
+L 153.011146 102.96 
+L 148.211146 105.36 
+z
+" clip-path="url(#pfceeec6ac2)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+</g>
+<g id="patch_8">
+<path d="M 277.92 102.96 
+Q 290.16 102.96 300.611146 102.96 
+" clip-path="url(#pfceeec6ac2)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+<path d="M 295.811146 100.56 
+L 300.611146 102.96 
+L 295.811146 105.36 
+z
+" clip-path="url(#pfceeec6ac2)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+</g>
+<g id="patch_9">
+<path d="M 425.52 102.96 
+Q 437.76 102.96 448.211146 102.96 
+" clip-path="url(#pfceeec6ac2)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+<path d="M 443.411146 100.56 
+L 448.211146 102.96 
+L 443.411146 105.36 
+z
+" clip-path="url(#pfceeec6ac2)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+</g>
+<g id="patch_10">
+<path d="M 573.12 102.96 
+Q 585.36 102.96 595.811146 102.96 
+" clip-path="url(#pfceeec6ac2)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+<path d="M 591.011146 100.56 
+L 595.811146 102.96 
+L 591.011146 105.36 
+z
+" clip-path="url(#pfceeec6ac2)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+</g>
+<g id="patch_11">
+<path d="M 513.36 145.44 
+Q 291.96 203.004 72.074882 145.833869 
+" clip-path="url(#pfceeec6ac2)" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #8a94a6; stroke-width: 1.4; stroke-linecap: round"/>
+<path d="M 76.116509 149.364486 
+L 72.074882 145.833869 
+L 77.324351 144.718938 
+z
+" clip-path="url(#pfceeec6ac2)" style="fill: #8a94a6; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #8a94a6; stroke-width: 1.4; stroke-linecap: round"/>
+</g>
+<g id="text_1">
+<text style="font-weight: 600; font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="70.56" y="85.051875" transform="rotate(-0 70.56 85.051875)">Forecast</text>
+</g>
+<g id="text_2">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #33415c" transform="translate(44.548555 104.629556)">sales of the</text>
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #33415c" transform="translate(45.061406 119.414487)">next weeks</text>
+</g>
+<g id="text_3">
+<text style="font-weight: 600; font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="218.16" y="85.051875" transform="rotate(-0 218.16 85.051875)">Ordering rule</text>
+</g>
+<g id="text_4">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #33415c" transform="translate(203.164844 104.467017)">adds a</text>
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #33415c" transform="translate(190.759922 118.644839)">safety stock</text>
+</g>
+<g id="text_5">
+<text style="font-weight: 600; font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="365.76" y="85.051875" transform="rotate(-0 365.76 85.051875)">Order</text>
+</g>
+<g id="text_6">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #33415c" transform="translate(338.700586 104.629556)">arrives after</text>
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #33415c" transform="translate(336.779805 119.523589)">the lead time</text>
+</g>
+<g id="text_7">
+<text style="font-weight: 600; font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="513.36" y="85.051875" transform="rotate(-0 513.36 85.051875)">Shelf</text>
+</g>
+<g id="text_8">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #33415c" transform="translate(491.178242 104.47147)">meets the</text>
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #33415c" transform="translate(492.08 119.410034)">real sales</text>
+</g>
+<g id="text_9">
+<text style="font-weight: 600; font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="660.96" y="85.051875" transform="rotate(-0 660.96 85.051875)">Yearly cost</text>
+</g>
+<g id="text_10">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #33415c" transform="translate(633.324648 104.47147)">stock held +</text>
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #33415c" transform="translate(636.156836 118.558745)">margin lost</text>
+</g>
+<g id="text_11">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5b6680" x="293.76" y="199.398047" transform="rotate(-0 293.76 199.398047)">each week's sales feed the next forecast</text>
+</g>
+<g id="text_12">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #0b6fa4" transform="translate(35.746211 28.486538)">from a 13-week</text>
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #0b6fa4" transform="translate(40.896992 42.302173)">average to AI</text>
+</g>
+<g id="text_13">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #e07a3a" transform="translate(194.191055 28.328452)">three rules</text>
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #e07a3a" transform="translate(204.189805 43.27147)">tested</text>
+</g>
+<g id="text_14">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #5b6680" transform="translate(340.385352 27.305718)">one, two or</text>
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #5b6680" transform="translate(342.886523 43.27147)">ten weeks</text>
+</g>
+<g id="text_15">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #5b6680" transform="translate(477.677109 27.461577)">3,000 products,</text>
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #5b6680" transform="translate(482.106484 43.313774)">52 real weeks</text>
+</g>
+<g id="text_16">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4d7f12" x="660.96" y="35.909063" transform="rotate(-0 660.96 35.909063)">in dollars</text>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="pfceeec6ac2">
+<rect x="5.76" y="5.76" width="720" height="237.6"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 1.</strong> From forecast to cost. Each method is judged by the last box, not the first.</figcaption></figure><h3>2.1 Products, sales and orders</h3><p>The products are those of the first paper: 1,000 from each of three stores in the public M5 data [<a href="#ref-12" class="j-cite">12</a>], with their real weekly sales and prices over 52 weeks. Together they sold 1.5 million units worth $4.3 million. The three stores are treated as one firm with 3,000 products. The dollar amounts are in US dollars, the currency of the data.</p><p>At the end of every week the firm reviews each product and orders. The order arrives after a lead time of two weeks, so each order has to cover three weeks: the two weeks of waiting and the week until the next review. A sale that cannot be served from the shelf is lost. Lead times of one and ten weeks were also run, the second to stand for imported goods. Every product starts with a full shelf, and the first 12 weeks of each run are not counted.</p><h3>2.2 The ordering rule</h3><p>The order brings stock on hand and on order up to a level S:</p><div class="j-eq j-tex" role="math"><span class="j-eq-body">\[S = F_{L+1} + k \, \sigma\]</span><span class="j-eq-n">(1)</span></div><p>where F<sub>L+1</sub> is the forecast of total sales over the lead time L plus the review week, σ the typical error of past forecasts of that same total, and k a safety factor. Figure 2 follows one product. The typical error is the root mean square of the forecast's own misses for that product, using only forecasts whose outcome was known by the day of the order. Eq. (1) is the textbook rule [<a href="#ref-13" class="j-cite">13</a>]. The error must be measured over the whole order cycle: scaling up a one-week figure leaves safety stock too low, by up to 30% in one study [<a href="#ref-14" class="j-cite">14</a>].</p><figure class="j-fig" id="figure-2"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-2-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 623.220377 293.343931" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-2-t">Line chart over nine weeks. A dashed line, stock on the shelf and on order, falls each week and is brought back up to level S of 42 units. A solid line, stock on the shelf, saws up and down between about 8 and 23 units. The level S is made of a forecast of three weeks, 30 units, on top of a safety stock of 12 units. A two-week arrow marks the lead time, a one-week arrow the time to the next arrival.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 293.343931 
+L 623.220377 293.343931 
+L 623.220377 0 
+L 0 0 
+L 0 293.343931 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 42.871777 228.257702 
+L 567.391777 228.257702 
+L 567.391777 6.497702 
+L 42.871777 6.497702 
+L 42.871777 228.257702 
+z
+" style="fill: none"/>
+</g>
+<g id="line2d_1">
+<path d="M 217.711777 45.63182 
+L 217.711777 21.716526 
+" clip-path="url(#p1dae469163)" style="fill: none; stroke: #dce4ee; stroke-linecap: square"/>
+</g>
+<g id="line2d_2">
+<path d="M 334.271777 45.63182 
+L 334.271777 21.716526 
+" clip-path="url(#p1dae469163)" style="fill: none; stroke: #dce4ee; stroke-linecap: square"/>
+</g>
+<g id="line2d_3">
+<path d="M 392.551777 45.63182 
+L 392.551777 21.716526 
+" clip-path="url(#p1dae469163)" style="fill: none; stroke: #dce4ee; stroke-linecap: square"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_4">
+<defs>
+<path id="ma59e702fb8" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#ma59e702fb8" x="42.871777" y="228.257702" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="42.871777" y="245.429577" transform="rotate(-0 42.871777 245.429577)">0</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_5">
+<g>
+<use xlink:href="#ma59e702fb8" x="101.151777" y="228.257702" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="101.151777" y="245.429577" transform="rotate(-0 101.151777 245.429577)">1</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_6">
+<g>
+<use xlink:href="#ma59e702fb8" x="159.431777" y="228.257702" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="159.431777" y="245.429577" transform="rotate(-0 159.431777 245.429577)">2</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_7">
+<g>
+<use xlink:href="#ma59e702fb8" x="217.711777" y="228.257702" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="217.711777" y="245.429577" transform="rotate(-0 217.711777 245.429577)">3</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_8">
+<g>
+<use xlink:href="#ma59e702fb8" x="275.991777" y="228.257702" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="275.991777" y="245.429577" transform="rotate(-0 275.991777 245.429577)">4</text>
+</g>
+</g>
+<g id="xtick_6">
+<g id="line2d_9">
+<g>
+<use xlink:href="#ma59e702fb8" x="334.271777" y="228.257702" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="334.271777" y="245.429577" transform="rotate(-0 334.271777 245.429577)">5</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_10">
+<g>
+<use xlink:href="#ma59e702fb8" x="392.551777" y="228.257702" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="392.551777" y="245.429577" transform="rotate(-0 392.551777 245.429577)">6</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_11">
+<g>
+<use xlink:href="#ma59e702fb8" x="450.831777" y="228.257702" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="450.831777" y="245.429577" transform="rotate(-0 450.831777 245.429577)">7</text>
+</g>
+</g>
+<g id="xtick_9">
+<g id="line2d_12">
+<g>
+<use xlink:href="#ma59e702fb8" x="509.111777" y="228.257702" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="509.111777" y="245.429577" transform="rotate(-0 509.111777 245.429577)">8</text>
+</g>
+</g>
+<g id="xtick_10">
+<g id="line2d_13">
+<g>
+<use xlink:href="#ma59e702fb8" x="567.391777" y="228.257702" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="567.391777" y="245.429577" transform="rotate(-0 567.391777 245.429577)">9</text>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="305.131777" y="262.134167" transform="rotate(-0 305.131777 262.134167)">Week</text>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_14">
+<path d="M 42.871777 228.257702 
+L 567.391777 228.257702 
+" clip-path="url(#p1dae469163)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_15">
+<defs>
+<path id="m028b19352a" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m028b19352a" x="42.871777" y="228.257702" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="233.34364" transform="rotate(-0 35.871777 233.34364)">0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_16">
+<path d="M 42.871777 184.775349 
+L 567.391777 184.775349 
+" clip-path="url(#p1dae469163)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_17">
+<g>
+<use xlink:href="#m028b19352a" x="42.871777" y="184.775349" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_13">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="189.861287" transform="rotate(-0 35.871777 189.861287)">10</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_18">
+<path d="M 42.871777 141.292996 
+L 567.391777 141.292996 
+" clip-path="url(#p1dae469163)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_19">
+<g>
+<use xlink:href="#m028b19352a" x="42.871777" y="141.292996" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_14">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="146.378934" transform="rotate(-0 35.871777 146.378934)">20</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_20">
+<path d="M 42.871777 97.810643 
+L 567.391777 97.810643 
+" clip-path="url(#p1dae469163)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_21">
+<g>
+<use xlink:href="#m028b19352a" x="42.871777" y="97.810643" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_15">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="102.896581" transform="rotate(-0 35.871777 102.896581)">30</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_22">
+<path d="M 42.871777 54.32829 
+L 567.391777 54.32829 
+" clip-path="url(#p1dae469163)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_23">
+<g>
+<use xlink:href="#m028b19352a" x="42.871777" y="54.32829" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_16">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="59.414228" transform="rotate(-0 35.871777 59.414228)">40</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_24">
+<path d="M 42.871777 10.845937 
+L 567.391777 10.845937 
+" clip-path="url(#p1dae469163)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_25">
+<g>
+<use xlink:href="#m028b19352a" x="42.871777" y="10.845937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_17">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="15.931875" transform="rotate(-0 35.871777 15.931875)">50</text>
+</g>
+</g>
+<g id="text_18">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="15.931875" y="117.377702" transform="rotate(-90 15.931875 117.377702)">Units</text>
+</g>
+</g>
+<g id="patch_3">
+<path d="M 42.871777 228.257702 
+L 567.391777 228.257702 
+L 567.391777 176.078879 
+L 42.871777 176.078879 
+z
+" clip-path="url(#p1dae469163)" style="fill: #fcefe6"/>
+</g>
+<g id="line2d_26">
+<path d="M 42.871777 45.63182 
+L 42.871777 45.63182 
+L 101.151777 89.114173 
+L 101.151777 89.114173 
+L 101.151777 45.63182 
+L 159.431777 97.810643 
+L 159.431777 97.810643 
+L 159.431777 45.63182 
+L 217.711777 80.417702 
+L 217.711777 80.417702 
+L 217.711777 45.63182 
+L 275.991777 93.462408 
+L 275.991777 93.462408 
+L 275.991777 45.63182 
+L 334.271777 106.507114 
+L 334.271777 106.507114 
+L 334.271777 45.63182 
+L 392.551777 84.765937 
+L 392.551777 84.765937 
+L 392.551777 45.63182 
+L 450.831777 89.114173 
+L 450.831777 89.114173 
+L 450.831777 45.63182 
+L 509.111777 102.158879 
+L 509.111777 102.158879 
+L 509.111777 45.63182 
+L 567.391777 76.069467 
+" clip-path="url(#p1dae469163)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #8a94a6; stroke-width: 1.6"/>
+</g>
+<g id="line2d_27">
+<path d="M 42.871777 80.417702 
+L 101.151777 123.900055 
+L 101.151777 89.114173 
+L 159.431777 141.292996 
+L 159.431777 141.292996 
+L 217.711777 176.078879 
+L 217.711777 132.596526 
+L 275.991777 180.427114 
+L 275.991777 128.24829 
+L 334.271777 189.123585 
+L 334.271777 154.337702 
+L 392.551777 193.47182 
+L 392.551777 145.641232 
+L 450.831777 189.123585 
+L 450.831777 128.24829 
+L 509.111777 184.775349 
+L 509.111777 145.641232 
+L 567.391777 176.078879 
+" clip-path="url(#p1dae469163)" style="fill: none; stroke: #0b6fa4; stroke-width: 2.4; stroke-linecap: square"/>
+</g>
+<g id="line2d_28">
+<path d="M 42.871777 45.63182 
+L 567.391777 45.63182 
+" clip-path="url(#p1dae469163)" style="fill: none; stroke: #e07a3a; stroke-width: 1.6; stroke-linecap: square"/>
+</g>
+<g id="patch_4">
+<path d="M 42.871777 228.257702 
+L 42.871777 6.497702 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_5">
+<path d="M 42.871777 228.257702 
+L 567.391777 228.257702 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_19">
+<text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #e07a3a" x="574.385377" y="49.255257" transform="rotate(-0 574.385377 49.255257)">level S</text>
+</g>
+<g id="text_20">
+<text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans'; fill: #e07a3a" transform="translate(574.385377 197.072294)">safety</text>
+<text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans'; fill: #e07a3a" transform="translate(574.385377 212.793974)">stock, kσ</text>
+</g>
+<g id="text_21">
+<text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans'; fill: #0b6fa4" transform="translate(574.385377 98.87117)">forecast</text>
+<text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans'; fill: #0b6fa4" transform="translate(574.385377 114.605349)">of three</text>
+<text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans'; fill: #0b6fa4" transform="translate(574.385377 129.345779)">weeks, F</text>
+</g>
+<g id="patch_6">
+<path d="M 570.888577 172.734831 
+Q 570.888577 110.85566 570.888577 48.976489 
+" style="fill: none; stroke: #0b6fa4; stroke-width: 1.2; stroke-linecap: round"/>
+<path d="M 572.988577 168.534831 
+L 570.888577 172.734831 
+L 568.788577 168.534831 
+" style="fill: none; stroke: #0b6fa4; stroke-width: 1.2; stroke-linecap: round"/>
+<path d="M 568.788577 53.176489 
+L 570.888577 48.976489 
+L 572.988577 53.176489 
+" style="fill: none; stroke: #0b6fa4; stroke-width: 1.2; stroke-linecap: round"/>
+</g>
+<g id="patch_7">
+<path d="M 221.167885 26.064761 
+Q 275.991502 26.064761 330.815118 26.064761 
+" style="fill: none; stroke: #0b2a5a; stroke-width: 1.3; stroke-linecap: round"/>
+<path d="M 225.367885 28.164761 
+L 221.167885 26.064761 
+L 225.367885 23.964761 
+" style="fill: none; stroke: #0b2a5a; stroke-width: 1.3; stroke-linecap: round"/>
+<path d="M 326.615118 23.964761 
+L 330.815118 26.064761 
+L 326.615118 28.164761 
+" style="fill: none; stroke: #0b2a5a; stroke-width: 1.3; stroke-linecap: round"/>
+</g>
+<g id="text_22">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="275.991777" y="19.235089" transform="rotate(-0 275.991777 19.235089)">lead time, two weeks</text>
+</g>
+<g id="patch_8">
+<path d="M 337.727885 26.064761 
+Q 363.411837 26.064761 389.095789 26.064761 
+" style="fill: none; stroke: #4d7f12; stroke-width: 1.3; stroke-linecap: round"/>
+<path d="M 341.927885 28.164761 
+L 337.727885 26.064761 
+L 341.927885 23.964761 
+" style="fill: none; stroke: #4d7f12; stroke-width: 1.3; stroke-linecap: round"/>
+<path d="M 384.895789 23.964761 
+L 389.095789 26.064761 
+L 384.895789 28.164761 
+" style="fill: none; stroke: #4d7f12; stroke-width: 1.3; stroke-linecap: round"/>
+</g>
+<g id="text_23">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4d7f12" x="340.099777" y="20.007706" transform="rotate(-0 340.099777 20.007706)">and one week to the next arrival</text>
+</g>
+<g id="legend_1">
+<g id="line2d_29">
+<path d="M 184.49291 278.167427 
+L 193.99291 278.167427 
+L 203.49291 278.167427 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #8a94a6; stroke-width: 1.6"/>
+</g>
+<g id="text_24">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="211.09291" y="281.492427" transform="rotate(-0 211.09291 281.492427)">On the shelf and on order</text>
+</g>
+<g id="line2d_30">
+<path d="M 344.70002 278.167427 
+L 354.20002 278.167427 
+L 363.70002 278.167427 
+" style="fill: none; stroke: #0b6fa4; stroke-width: 2.4; stroke-linecap: square"/>
+</g>
+<g id="text_25">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="371.30002" y="281.492427" transform="rotate(-0 371.30002 281.492427)">On the shelf</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="p1dae469163">
+<rect x="42.871777" y="6.497702" width="524.52" height="221.76"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 2.</strong> The ordering rule at work on one invented product, with a two-week lead time. Each week's order fills stock on hand and on order up to S. The safety stock is what covers a week that sells more than forecast.</figcaption></figure><p>Many small firms do not use σ at all. They keep a fixed number of weeks of sales as cover:</p><div class="j-eq j-tex" role="math"><span class="j-eq-body">\[S = F_{L+1} \, (1 + c)\]</span><span class="j-eq-n">(2)</span></div><p>with c the same for every product. Eq. (2) treats a steady seller and an erratic one alike. Each of the two rules was run with the 13-week average and with smoothing.</p><p>A third rule needs no record of past forecasts. It uses Eq. (1), but σ is the standard deviation of the product's last 52 weekly sales, multiplied by the square root of L + 1.</p><h3>2.3 What it costs</h3><p>A unit is taken to cost 70% of its price. Stock costs 25% of its value a year in capital, space, insurance and loss. A lost sale costs the 30% margin; the harm of a customer who does not come back is left out, though studies of out-of-stocks suggest it is real [<a href="#ref-15" class="j-cite">15</a>]. The yearly cost is</p><div class="j-eq j-tex" role="math"><span class="j-eq-body">\[C = 0.25 \times 0.70 \, \overline{V} + 0.30 \, \textstyle\sum \text{lost sales}\]</span><span class="j-eq-n">(3)</span></div><p>where V̄ is the average stock valued at selling price. Eq. (3) leaves out the work of ordering, receiving and putting away. Section 5.3 adds it, because it turns out to matter. In the simulation, forecasts see the full sales of a week even when the simulated shelf was empty.</p><p>Each forecast was run with a wide range of safety factors, and each is reported at the factor that made Eq. (3) smallest for the year. The choice uses hindsight, but every method gets the same help, so the comparison is fair and the cost levels are slightly flattering. Section 6 tests this.</p></section><section class="j-sec" id="sec-3"><h2><span class="j-num">3.</span> What Each Forecast Is Worth</h2><figure class="j-table" id="table-1"><figcaption><strong>Table 1.</strong> Stock and yearly cost by forecast, two-week lead time.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Forecast and rule</th><th>Error</th><th>Stock at 98%</th><th>Share filled at lowest cost</th><th>Order lines, thousand</th><th>Lowest cost</th><th>Against smoothing</th></tr></thead><tbody><tr><td>13-week average, weeks of cover</td><td>35.8%</td><td>287</td><td>97.3%</td><td>102</td><td>97.0</td><td>+37.1%</td></tr><tr><td>Smoothing, weeks of cover</td><td>30.6%</td><td>222</td><td>98.2%</td><td>88</td><td>82.1</td><td>+16.0%</td></tr><tr><td>13-week average</td><td>35.8%</td><td>204</td><td>98.5%</td><td>112</td><td>75.3</td><td>+6.5%</td></tr><tr><td>Croston (SBA)</td><td>38.0%</td><td>194</td><td>98.7%</td><td>107</td><td>72.6</td><td>+2.6%</td></tr><tr><td>Exponential smoothing</td><td>30.6%</td><td>187</td><td>98.7%</td><td>101</td><td>70.7</td><td>–</td></tr><tr><td>Gradient boosting</td><td>30.5%</td><td>186</td><td>98.6%</td><td>106</td><td>70.0</td><td>−1.1%</td></tr><tr><td>Pretrained, median</td><td>30.3%</td><td>190</td><td>98.6%</td><td>101</td><td>71.6</td><td>+1.3%</td></tr><tr><td>Pretrained, mean</td><td>30.6%</td><td>185</td><td>98.7%</td><td>102</td><td>69.7</td><td>−1.5%</td></tr><tr><td>Average of all three</td><td>29.3%</td><td>180</td><td>98.7%</td><td>103</td><td>68.8</td><td>−2.8%</td></tr></tbody></table></div><p class="j-table-note">3,000 products, $ thousand. Error: over the three-week order cycle, as a share of sales. Stock at 98%: average stock, at cost, needed to fill that share of demand from the shelf. Order lines: products ordered, summed over the weeks of the year. Lowest cost: Eq. (3) at the best safety factor. All rows use Eq. (1) unless weeks of cover is named.</p></figure><figure class="j-fig" id="figure-3"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-3-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 535.136621 286.32118" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-3-t">Line chart, share of demand filled from 90% to 99% on the horizontal axis, average stock on the vertical axis. All curves rise steeply above 97%. The two dashed weeks-of-cover lines lie above the rest, at 98% about 287 thousand dollars with the 13-week average and 222 thousand with smoothing. The five error-based lines run close together, 180 to 205 thousand at 98%, with the 13-week average highest and the average of three lowest.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M -0 286.32118 
+L 535.136621 286.32118 
+L 535.136621 0 
+L -0 0 
+L -0 286.32118 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 49.496621 244.152 
+L 529.376621 244.152 
+L 529.376621 5.76 
+L 49.496621 5.76 
+L 49.496621 244.152 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<path d="M 49.496621 244.152 
+L 49.496621 5.76 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_2">
+<defs>
+<path id="m24159e63f5" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m24159e63f5" x="49.496621" y="244.152" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="49.496621" y="261.323875" transform="rotate(-0 49.496621 261.323875)">90</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_3">
+<path d="M 152.696621 244.152 
+L 152.696621 5.76 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_4">
+<g>
+<use xlink:href="#m24159e63f5" x="152.696621" y="244.152" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="152.696621" y="261.323875" transform="rotate(-0 152.696621 261.323875)">92</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_5">
+<path d="M 255.896621 244.152 
+L 255.896621 5.76 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_6">
+<g>
+<use xlink:href="#m24159e63f5" x="255.896621" y="244.152" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="255.896621" y="261.323875" transform="rotate(-0 255.896621 261.323875)">94</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_7">
+<path d="M 359.096621 244.152 
+L 359.096621 5.76 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_8">
+<g>
+<use xlink:href="#m24159e63f5" x="359.096621" y="244.152" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="359.096621" y="261.323875" transform="rotate(-0 359.096621 261.323875)">96</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_9">
+<path d="M 462.296621 244.152 
+L 462.296621 5.76 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_10">
+<g>
+<use xlink:href="#m24159e63f5" x="462.296621" y="244.152" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="462.296621" y="261.323875" transform="rotate(-0 462.296621 261.323875)">98</text>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="289.436621" y="278.028465" transform="rotate(-0 289.436621 278.028465)">Share of demand filled from the shelf, %</text>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_11">
+<path d="M 49.496621 244.152 
+L 529.376621 244.152 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_12">
+<defs>
+<path id="mbe952b8bb7" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#mbe952b8bb7" x="49.496621" y="244.152" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="42.496621" y="249.237937" transform="rotate(-0 42.496621 249.237937)">0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_13">
+<path d="M 49.496621 197.636509 
+L 529.376621 197.636509 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_14">
+<g>
+<use xlink:href="#mbe952b8bb7" x="49.496621" y="197.636509" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="42.496621" y="202.722446" transform="rotate(-0 42.496621 202.722446)">100</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_15">
+<path d="M 49.496621 151.121017 
+L 529.376621 151.121017 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_16">
+<g>
+<use xlink:href="#mbe952b8bb7" x="49.496621" y="151.121017" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="42.496621" y="156.206955" transform="rotate(-0 42.496621 156.206955)">200</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_17">
+<path d="M 49.496621 104.605526 
+L 529.376621 104.605526 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_18">
+<g>
+<use xlink:href="#mbe952b8bb7" x="49.496621" y="104.605526" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="42.496621" y="109.691463" transform="rotate(-0 42.496621 109.691463)">300</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_19">
+<path d="M 49.496621 58.090034 
+L 529.376621 58.090034 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_20">
+<g>
+<use xlink:href="#mbe952b8bb7" x="49.496621" y="58.090034" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="42.496621" y="63.175972" transform="rotate(-0 42.496621 63.175972)">400</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_21">
+<path d="M 49.496621 11.574543 
+L 529.376621 11.574543 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_22">
+<g>
+<use xlink:href="#mbe952b8bb7" x="49.496621" y="11.574543" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="42.496621" y="16.660481" transform="rotate(-0 42.496621 16.660481)">500</text>
+</g>
+</g>
+<g id="text_13">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="15.931875" y="124.956" transform="rotate(-90 15.931875 124.956)">Average stock, US$ thousand</text>
+</g>
+</g>
+<g id="line2d_23">
+<path d="M 104.602432 189.867145 
+L 191.745332 182.270798 
+L 257.710458 174.331383 
+L 308.526219 166.096988 
+L 347.761982 157.713893 
+L 378.690797 149.248009 
+L 404.098678 140.613405 
+L 424.479477 132.083914 
+L 442.050423 123.227436 
+L 457.482475 114.288934 
+L 469.29748 105.556149 
+L 479.896585 96.697755 
+L 488.911955 87.771959 
+L 496.776137 78.706319 
+L 503.032743 69.763918 
+L 508.65926 60.679698 
+L 514.054177 51.355242 
+L 518.02203 42.582448 
+L 521.966041 33.153572 
+L 525.113077 24.088757 
+L 528.045541 14.848518 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #8a94a6; stroke-width: 2.2"/>
+</g>
+<g id="line2d_24">
+<path d="M 122.490125 191.402084 
+L 237.666841 183.286301 
+L 318.467989 174.661314 
+L 375.952468 165.619461 
+L 417.671118 156.333961 
+L 447.833611 146.820234 
+L 471.167309 137.217636 
+L 488.83362 127.468522 
+L 501.857713 117.573872 
+L 511.741583 107.605034 
+L 519.476342 97.526261 
+L 525.664829 87.43346 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #0b6fa4; stroke-width: 2.2"/>
+</g>
+<g id="line2d_25">
+<path d="M 88.809356 193.626826 
+L 143.654276 190.566809 
+L 191.820262 187.461901 
+L 234.6322 184.245635 
+L 271.882333 181.006253 
+L 305.062437 177.682951 
+L 334.305341 174.313834 
+L 360.12874 170.896861 
+L 382.713144 167.45462 
+L 402.719296 163.97493 
+L 420.406042 160.444067 
+L 435.763164 156.913291 
+L 449.185746 153.320178 
+L 461.348151 149.716063 
+L 472.022186 146.110438 
+L 481.197632 142.443025 
+L 489.272979 138.801949 
+L 496.180108 135.115817 
+L 502.211925 131.431226 
+L 507.382054 127.752769 
+L 512.051519 124.031457 
+L 516.165824 120.319867 
+L 519.953165 116.601133 
+L 523.280712 112.868181 
+L 526.393688 109.129574 
+L 529.183106 105.387361 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #0b2a5a; stroke-width: 2.2; stroke-linecap: square"/>
+</g>
+<g id="line2d_26">
+<path d="M 107.18409 193.52111 
+L 159.798158 190.827783 
+L 206.700561 188.07858 
+L 248.609941 185.224405 
+L 285.618256 182.31665 
+L 318.250013 179.363448 
+L 347.11827 176.356217 
+L 372.635139 173.277057 
+L 395.062873 170.178202 
+L 415.007719 167.061217 
+L 432.333441 163.89177 
+L 447.73484 160.69151 
+L 460.90198 157.457943 
+L 472.236756 154.204005 
+L 482.049103 150.913368 
+L 490.608085 147.612617 
+L 497.985225 144.306878 
+L 504.255454 140.991529 
+L 509.561819 137.664853 
+L 514.146136 134.293444 
+L 518.287689 130.968645 
+L 521.822994 127.59415 
+L 524.953 124.22329 
+L 527.776476 120.840278 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #0b6fa4; stroke-width: 2.2; stroke-linecap: square"/>
+</g>
+<g id="line2d_27">
+<path d="M 77.02841 196.025124 
+L 130.517789 193.48014 
+L 178.826821 190.8499 
+L 222.136019 188.165465 
+L 260.639516 185.404401 
+L 295.699667 182.602524 
+L 326.897548 179.738136 
+L 354.277434 176.830026 
+L 377.934691 173.894618 
+L 398.782096 170.891024 
+L 416.966101 167.862527 
+L 432.857947 164.778394 
+L 446.954893 161.718634 
+L 459.359116 158.580057 
+L 470.125109 155.459421 
+L 479.249468 152.317436 
+L 487.358873 149.165839 
+L 494.480573 145.960282 
+L 500.873413 142.776051 
+L 506.660007 139.576239 
+L 511.724554 136.373676 
+L 516.032995 133.139671 
+L 519.959977 129.926104 
+L 523.495283 126.694653 
+L 526.577606 123.456565 
+L 529.332964 120.226012 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #4d7f12; stroke-width: 2.2; stroke-linecap: square"/>
+</g>
+<g id="line2d_28">
+<path d="M 102.473755 194.112704 
+L 153.980911 191.48095 
+L 200.195326 188.810264 
+L 241.835641 186.054652 
+L 279.03128 183.246993 
+L 312.466825 180.374322 
+L 342.227423 177.473787 
+L 368.568516 174.506519 
+L 391.759167 171.480307 
+L 412.02076 168.466148 
+L 429.997006 165.36848 
+L 445.480146 162.263429 
+L 459.045775 159.112496 
+L 470.400986 155.94939 
+L 480.68675 152.767396 
+L 489.708932 149.529718 
+L 497.545866 146.310466 
+L 504.221395 143.069824 
+L 510.116977 139.792379 
+L 515.225801 136.554082 
+L 519.639824 133.265496 
+L 523.461224 129.981548 
+L 526.901165 126.69351 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #0a9ad8; stroke-width: 2.2; stroke-linecap: square"/>
+</g>
+<g id="line2d_29">
+<path d="M 82.191727 196.618868 
+L 135.102106 194.129108 
+L 183.152292 191.570323 
+L 226.434242 188.964059 
+L 265.056945 186.283319 
+L 299.371208 183.551189 
+L 329.768706 180.752233 
+L 356.77054 177.910476 
+L 380.594685 175.02675 
+L 401.694125 172.112777 
+L 420.286836 169.182139 
+L 436.822394 166.18921 
+L 450.766075 163.157363 
+L 462.87058 160.11193 
+L 473.384539 157.045605 
+L 482.621291 153.963969 
+L 490.700043 150.869898 
+L 497.620796 147.754714 
+L 503.724137 144.643241 
+L 509.078183 141.471911 
+L 513.87026 138.329269 
+L 518.096959 135.181905 
+L 521.816183 132.03888 
+L 525.167571 128.852814 
+L 528.171559 125.683636 
+" clip-path="url(#p546c249c5b)" style="fill: none; stroke: #e07a3a; stroke-width: 2.2; stroke-linecap: square"/>
+</g>
+<g id="patch_3">
+<path d="M 49.496621 244.152 
+L 49.496621 5.76 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_4">
+<path d="M 49.496621 244.152 
+L 529.376621 244.152 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="legend_1">
+<g id="line2d_30">
+<path d="M 58.046621 20.188125 
+L 67.546621 20.188125 
+L 77.046621 20.188125 
+" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #8a94a6; stroke-width: 2.2"/>
+</g>
+<g id="text_14">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="84.646621" y="23.513125" transform="rotate(-0 84.646621 23.513125)">13-week average, weeks of cover</text>
+</g>
+<g id="line2d_31">
+<path d="M 58.046621 36.432754 
+L 67.546621 36.432754 
+L 77.046621 36.432754 
+" style="fill: none; stroke-dasharray: 8.14,3.52; stroke-dashoffset: 0; stroke: #0b6fa4; stroke-width: 2.2"/>
+</g>
+<g id="text_15">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="84.646621" y="39.757754" transform="rotate(-0 84.646621 39.757754)">Exponential smoothing, weeks of cover</text>
+</g>
+<g id="line2d_32">
+<path d="M 58.046621 52.677383 
+L 67.546621 52.677383 
+L 77.046621 52.677383 
+" style="fill: none; stroke: #0b2a5a; stroke-width: 2.2; stroke-linecap: square"/>
+</g>
+<g id="text_16">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="84.646621" y="56.002383" transform="rotate(-0 84.646621 56.002383)">13-week average, error-based safety stock</text>
+</g>
+<g id="line2d_33">
+<path d="M 58.046621 68.922012 
+L 67.546621 68.922012 
+L 77.046621 68.922012 
+" style="fill: none; stroke: #0b6fa4; stroke-width: 2.2; stroke-linecap: square"/>
+</g>
+<g id="text_17">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="84.646621" y="72.247012" transform="rotate(-0 84.646621 72.247012)">Exponential smoothing</text>
+</g>
+<g id="line2d_34">
+<path d="M 58.046621 85.166641 
+L 67.546621 85.166641 
+L 77.046621 85.166641 
+" style="fill: none; stroke: #4d7f12; stroke-width: 2.2; stroke-linecap: square"/>
+</g>
+<g id="text_18">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="84.646621" y="88.491641" transform="rotate(-0 84.646621 88.491641)">Gradient boosting</text>
+</g>
+<g id="line2d_35">
+<path d="M 58.046621 101.41127 
+L 67.546621 101.41127 
+L 77.046621 101.41127 
+" style="fill: none; stroke: #0a9ad8; stroke-width: 2.2; stroke-linecap: square"/>
+</g>
+<g id="text_19">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="84.646621" y="104.73627" transform="rotate(-0 84.646621 104.73627)">Pretrained (Chronos-2)</text>
+</g>
+<g id="line2d_36">
+<path d="M 58.046621 117.655898 
+L 67.546621 117.655898 
+L 77.046621 117.655898 
+" style="fill: none; stroke: #e07a3a; stroke-width: 2.2; stroke-linecap: square"/>
+</g>
+<g id="text_20">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="84.646621" y="120.980898" transform="rotate(-0 84.646621 120.980898)">Average of three</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="p546c249c5b">
+<rect x="49.496621" y="5.76" width="479.88" height="238.392"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 3.</strong> Average stock needed for each level of service, two-week lead time.</figcaption></figure><p>With the same ordering rule, moving from the 13-week average to exponential smoothing saved $4.6 thousand a year, or 6% (Table 1). Gradient boosting saved a further $0.8 thousand, the pretrained model $1.1 thousand and the average of three $2.0 thousand, 3% of the cost. The curves in Figure 3 lie close together.</p><p>How firm are these savings? The average of three was cheaper than smoothing in each of the three stores, in both halves of the year. The two AI methods used alone were cheaper in five of those six cases, by amounts that could be luck. With one year of data, a saving of $0.8 thousand should be read as none.</p><p>The ranking by cost roughly followed the ranking by error, with exceptions. The pretrained model's median had a slightly lower error than its mean (30.3% against 30.6%) and cost $2.0 thousand more. Croston's method had the largest error of all and cost less than the 13-week average. Accuracy is a guide to cost, not a measure of it.</p></section><section class="j-sec" id="sec-4"><h2><span class="j-num">4.</span> What Accuracy Is Worth, and Where It Stops</h2><p>A perfect forecast cannot be bought, but it can be simulated. The smoothing forecast was moved step by step towards the true sales, which gives forecasts with any error between smoothing's and none (Figure 4).</p><figure class="j-fig" id="figure-4"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-4-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 543.96623 290.231773" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-4-t">Line rising from 7 thousand dollars at zero error to 71 thousand at an error of 31%. Points for smoothing, gradient boosting, Chronos-2 and the average of three sit at its upper end between 29% and 31% error and 69 to 71 thousand dollars. The 13-week average is at 36% and 75 thousand, Croston at 40% and 75 thousand, and the two weeks-of-cover points lie well above the line, at 82 thousand with smoothing and 97 thousand with the 13-week average.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 290.231773 
+L 543.96623 290.231773 
+L 543.96623 0 
+L 0 0 
+L 0 290.231773 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 46.984824 248.062594 
+L 526.864824 248.062594 
+L 526.864824 15.214594 
+L 46.984824 15.214594 
+L 46.984824 248.062594 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<path d="M 46.984824 248.062594 
+L 46.984824 15.214594 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_2">
+<defs>
+<path id="m948003a1c5" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m948003a1c5" x="46.984824" y="248.062594" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="46.984824" y="265.234469" transform="rotate(-0 46.984824 265.234469)">0</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_3">
+<path d="M 104.113396 248.062594 
+L 104.113396 15.214594 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_4">
+<g>
+<use xlink:href="#m948003a1c5" x="104.113396" y="248.062594" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="104.113396" y="265.234469" transform="rotate(-0 104.113396 265.234469)">5</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_5">
+<path d="M 161.241967 248.062594 
+L 161.241967 15.214594 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_6">
+<g>
+<use xlink:href="#m948003a1c5" x="161.241967" y="248.062594" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="161.241967" y="265.234469" transform="rotate(-0 161.241967 265.234469)">10</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_7">
+<path d="M 218.370539 248.062594 
+L 218.370539 15.214594 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_8">
+<g>
+<use xlink:href="#m948003a1c5" x="218.370539" y="248.062594" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="218.370539" y="265.234469" transform="rotate(-0 218.370539 265.234469)">15</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_9">
+<path d="M 275.49911 248.062594 
+L 275.49911 15.214594 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_10">
+<g>
+<use xlink:href="#m948003a1c5" x="275.49911" y="248.062594" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="275.49911" y="265.234469" transform="rotate(-0 275.49911 265.234469)">20</text>
+</g>
+</g>
+<g id="xtick_6">
+<g id="line2d_11">
+<path d="M 332.627681 248.062594 
+L 332.627681 15.214594 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_12">
+<g>
+<use xlink:href="#m948003a1c5" x="332.627681" y="248.062594" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="332.627681" y="265.234469" transform="rotate(-0 332.627681 265.234469)">25</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_13">
+<path d="M 389.756253 248.062594 
+L 389.756253 15.214594 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_14">
+<g>
+<use xlink:href="#m948003a1c5" x="389.756253" y="248.062594" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="389.756253" y="265.234469" transform="rotate(-0 389.756253 265.234469)">30</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_15">
+<path d="M 446.884824 248.062594 
+L 446.884824 15.214594 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_16">
+<g>
+<use xlink:href="#m948003a1c5" x="446.884824" y="248.062594" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="446.884824" y="265.234469" transform="rotate(-0 446.884824 265.234469)">35</text>
+</g>
+</g>
+<g id="xtick_9">
+<g id="line2d_17">
+<path d="M 504.013396 248.062594 
+L 504.013396 15.214594 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_18">
+<g>
+<use xlink:href="#m948003a1c5" x="504.013396" y="248.062594" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="504.013396" y="265.234469" transform="rotate(-0 504.013396 265.234469)">40</text>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="286.924824" y="281.939059" transform="rotate(-0 286.924824 281.939059)">Forecast error over the three-week order cycle, % of sales</text>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_19">
+<path d="M 46.984824 248.062594 
+L 526.864824 248.062594 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_20">
+<defs>
+<path id="ma28760da55" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#ma28760da55" x="46.984824" y="248.062594" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="39.984824" y="253.148531" transform="rotate(-0 39.984824 253.148531)">0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_21">
+<path d="M 46.984824 214.316507 
+L 526.864824 214.316507 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_22">
+<g>
+<use xlink:href="#ma28760da55" x="46.984824" y="214.316507" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="39.984824" y="219.402444" transform="rotate(-0 39.984824 219.402444)">20</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_23">
+<path d="M 46.984824 180.57042 
+L 526.864824 180.57042 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_24">
+<g>
+<use xlink:href="#ma28760da55" x="46.984824" y="180.57042" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_13">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="39.984824" y="185.656357" transform="rotate(-0 39.984824 185.656357)">40</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_25">
+<path d="M 46.984824 146.824333 
+L 526.864824 146.824333 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_26">
+<g>
+<use xlink:href="#ma28760da55" x="46.984824" y="146.824333" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_14">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="39.984824" y="151.91027" transform="rotate(-0 39.984824 151.91027)">60</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_27">
+<path d="M 46.984824 113.078246 
+L 526.864824 113.078246 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_28">
+<g>
+<use xlink:href="#ma28760da55" x="46.984824" y="113.078246" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_15">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="39.984824" y="118.164183" transform="rotate(-0 39.984824 118.164183)">80</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_29">
+<path d="M 46.984824 79.332159 
+L 526.864824 79.332159 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_30">
+<g>
+<use xlink:href="#ma28760da55" x="46.984824" y="79.332159" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_16">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="39.984824" y="84.418096" transform="rotate(-0 39.984824 84.418096)">100</text>
+</g>
+</g>
+<g id="ytick_7">
+<g id="line2d_31">
+<path d="M 46.984824 45.586072 
+L 526.864824 45.586072 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_32">
+<g>
+<use xlink:href="#ma28760da55" x="46.984824" y="45.586072" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_17">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="39.984824" y="50.67201" transform="rotate(-0 39.984824 50.67201)">120</text>
+</g>
+</g>
+<g id="text_18">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="15.931875" y="131.638594" transform="rotate(-90 15.931875 131.638594)">Holding cost and lost margin, US$ thousand a year</text>
+</g>
+</g>
+<g id="line2d_33">
+<path d="M 397.015983 128.690529 
+L 362.012867 137.075672 
+L 327.009751 145.530679 
+L 292.006635 155.044722 
+L 257.003519 165.660488 
+L 222.000403 177.097639 
+L 186.997288 189.075074 
+L 151.994172 200.906539 
+L 116.991056 212.627153 
+L 81.98794 223.99582 
+L 46.984824 235.890383 
+" clip-path="url(#p5717dc38df)" style="fill: none; stroke: #0b6fa4; stroke-width: 2.2; stroke-linecap: square"/>
+<defs>
+<path id="mbeaa8c261f" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #0b6fa4"/>
+</defs>
+<g clip-path="url(#p5717dc38df)">
+<use xlink:href="#mbeaa8c261f" x="397.015983" y="128.690529" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mbeaa8c261f" x="362.012867" y="137.075672" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mbeaa8c261f" x="327.009751" y="145.530679" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mbeaa8c261f" x="292.006635" y="155.044722" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mbeaa8c261f" x="257.003519" y="165.660488" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mbeaa8c261f" x="222.000403" y="177.097639" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mbeaa8c261f" x="186.997288" y="189.075074" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mbeaa8c261f" x="151.994172" y="200.906539" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mbeaa8c261f" x="116.991056" y="212.627153" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mbeaa8c261f" x="81.98794" y="223.99582" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+<use xlink:href="#mbeaa8c261f" x="46.984824" y="235.890383" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+</g>
+</g>
+<g id="patch_3">
+<path d="M 46.984824 248.062594 
+L 46.984824 15.214594 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_4">
+<path d="M 46.984824 248.062594 
+L 526.864824 248.062594 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="PathCollection_1">
+<defs>
+<path id="m31e4d90fd7" d="M -0 5.09902 
+L 5.09902 0 
+L 0 -5.09902 
+L -5.09902 -0 
+z
+" style="stroke: #ffffff; stroke-width: 0.7"/>
+</defs>
+<g clip-path="url(#p5717dc38df)">
+<use xlink:href="#m31e4d90fd7" x="381.490573" y="131.996825" style="fill: #e07a3a; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="PathCollection_2">
+<defs>
+<path id="mcfb6b45eb8" d="M 0 3.605551 
+C 0.956203 3.605551 1.873372 3.225648 2.54951 2.54951 
+C 3.225648 1.873372 3.605551 0.956203 3.605551 0 
+C 3.605551 -0.956203 3.225648 -1.873372 2.54951 -2.54951 
+C 1.873372 -3.225648 0.956203 -3.605551 0 -3.605551 
+C -0.956203 -3.605551 -1.873372 -3.225648 -2.54951 -2.54951 
+C -3.225648 -1.873372 -3.605551 -0.956203 -3.605551 0 
+C -3.605551 0.956203 -3.225648 1.873372 -2.54951 2.54951 
+C -1.873372 3.225648 -0.956203 3.605551 0 3.605551 
+z
+" style="stroke: #ffffff; stroke-width: 0.7"/>
+</defs>
+<g clip-path="url(#p5717dc38df)">
+<use xlink:href="#mcfb6b45eb8" x="396.275998" y="130.537698" style="fill: #0a9ad8; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="PathCollection_3">
+<defs>
+<path id="m9f22f75d40" d="M 0 -3.605551 
+L -3.605551 3.605551 
+L 3.605551 3.605551 
+z
+" style="stroke: #ffffff; stroke-width: 0.7"/>
+</defs>
+<g clip-path="url(#p5717dc38df)">
+<use xlink:href="#m9f22f75d40" x="395.304958" y="130.020659" style="fill: #4d7f12; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="PathCollection_4">
+<defs>
+<path id="m115dc94ad0" d="M 0 3.605551 
+C 0.956203 3.605551 1.873372 3.225648 2.54951 2.54951 
+C 3.225648 1.873372 3.605551 0.956203 3.605551 0 
+C 3.605551 -0.956203 3.225648 -1.873372 2.54951 -2.54951 
+C 1.873372 -3.225648 0.956203 -3.605551 0 -3.605551 
+C -0.956203 -3.605551 -1.873372 -3.225648 -2.54951 -2.54951 
+C -3.225648 -1.873372 -3.605551 -0.956203 -3.605551 0 
+C -3.605551 0.956203 -3.225648 1.873372 -2.54951 2.54951 
+C -1.873372 3.225648 -0.956203 3.605551 0 3.605551 
+z
+" style="stroke: #ffffff; stroke-width: 0.7"/>
+</defs>
+<g clip-path="url(#p5717dc38df)">
+<use xlink:href="#m115dc94ad0" x="397.015983" y="128.690529" style="fill: #0b6fa4; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="PathCollection_5">
+<defs>
+<path id="m2dd32effa0" d="M 0 3.605551 
+C 0.956203 3.605551 1.873372 3.225648 2.54951 2.54951 
+C 3.225648 1.873372 3.605551 0.956203 3.605551 0 
+C 3.605551 -0.956203 3.225648 -1.873372 2.54951 -2.54951 
+C 1.873372 -3.225648 0.956203 -3.605551 0 -3.605551 
+C -0.956203 -3.605551 -1.873372 -3.225648 -2.54951 -2.54951 
+C -3.225648 -1.873372 -3.605551 -0.956203 -3.605551 0 
+C -3.605551 0.956203 -3.225648 1.873372 -2.54951 2.54951 
+C -1.873372 3.225648 -0.956203 3.605551 0 3.605551 
+z
+" style="stroke: #ffffff; stroke-width: 0.7"/>
+</defs>
+<g clip-path="url(#p5717dc38df)">
+<use xlink:href="#m2dd32effa0" x="455.596442" y="120.965412" style="fill: #0b2a5a; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="PathCollection_6">
+<defs>
+<path id="m8b6f5a8867" d="M 0 3.605551 
+C 0.956203 3.605551 1.873372 3.225648 2.54951 2.54951 
+C 3.225648 1.873372 3.605551 0.956203 3.605551 0 
+C 3.605551 -0.956203 3.225648 -1.873372 2.54951 -2.54951 
+C 1.873372 -3.225648 0.956203 -3.605551 0 -3.605551 
+C -0.956203 -3.605551 -1.873372 -3.225648 -2.54951 -2.54951 
+C -3.225648 -1.873372 -3.605551 -0.956203 -3.605551 0 
+C -3.605551 0.956203 -3.225648 1.873372 -2.54951 2.54951 
+C -1.873372 3.225648 -0.956203 3.605551 0 3.605551 
+z
+" style="stroke: #ffffff; stroke-width: 0.7"/>
+</defs>
+<g clip-path="url(#p5717dc38df)">
+<use xlink:href="#m8b6f5a8867" x="481.570649" y="125.630347" style="fill: #8a94a6; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="PathCollection_7">
+<defs>
+<path id="m95eb20a5bc" d="M -3.605551 3.605551 
+L 3.605551 3.605551 
+L 3.605551 -3.605551 
+L -3.605551 -3.605551 
+z
+" style="stroke: #ffffff; stroke-width: 0.7"/>
+</defs>
+<g clip-path="url(#p5717dc38df)">
+<use xlink:href="#m95eb20a5bc" x="455.596442" y="84.359781" style="fill: #8a94a6; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="PathCollection_8">
+<defs>
+<path id="m044e0389d0" d="M -3.605551 3.605551 
+L 3.605551 3.605551 
+L 3.605551 -3.605551 
+L -3.605551 -3.605551 
+z
+" style="stroke: #ffffff; stroke-width: 0.7"/>
+</defs>
+<g clip-path="url(#p5717dc38df)">
+<use xlink:href="#m044e0389d0" x="397.015983" y="109.533164" style="fill: #0b6fa4; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="legend_1">
+<g id="line2d_34">
+<path d="M 55.084824 28.883344 
+L 64.084824 28.883344 
+L 73.084824 28.883344 
+" style="fill: none; stroke: #0b6fa4; stroke-width: 2.2; stroke-linecap: square"/>
+<g>
+<use xlink:href="#mbeaa8c261f" x="64.084824" y="28.883344" style="fill: #0b6fa4; stroke: #0b6fa4"/>
+</g>
+</g>
+<g id="text_19">
+<text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="80.284824" y="32.033344" transform="rotate(-0 80.284824 32.033344)">Smoothing forecast moved step by step towards the truth</text>
+</g>
+<g id="PathCollection_9">
+<g>
+<use xlink:href="#m31e4d90fd7" x="64.084824" y="45.060492" style="fill: #e07a3a; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="text_20">
+<text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="80.284824" y="47.422992" transform="rotate(-0 80.284824 47.422992)">Average of three</text>
+</g>
+<g id="PathCollection_10">
+<g>
+<use xlink:href="#mcfb6b45eb8" x="64.084824" y="60.450141" style="fill: #0a9ad8; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="text_21">
+<text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="80.284824" y="62.812641" transform="rotate(-0 80.284824 62.812641)">Chronos-2</text>
+</g>
+<g id="PathCollection_11">
+<g>
+<use xlink:href="#m9f22f75d40" x="64.084824" y="75.839789" style="fill: #4d7f12; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="text_22">
+<text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="80.284824" y="78.202289" transform="rotate(-0 80.284824 78.202289)">Gradient boosting</text>
+</g>
+<g id="PathCollection_12">
+<g>
+<use xlink:href="#m115dc94ad0" x="64.084824" y="91.229437" style="fill: #0b6fa4; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="text_23">
+<text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="80.284824" y="93.591937" transform="rotate(-0 80.284824 93.591937)">Exponential smoothing</text>
+</g>
+<g id="PathCollection_13">
+<g>
+<use xlink:href="#m2dd32effa0" x="351.51248" y="29.670844" style="fill: #0b2a5a; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="text_24">
+<text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="367.71248" y="32.033344" transform="rotate(-0 367.71248 32.033344)">13-week average</text>
+</g>
+<g id="PathCollection_14">
+<g>
+<use xlink:href="#m8b6f5a8867" x="351.51248" y="45.060492" style="fill: #8a94a6; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="text_25">
+<text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="367.71248" y="47.422992" transform="rotate(-0 367.71248 47.422992)">Croston (SBA)</text>
+</g>
+<g id="PathCollection_15">
+<g>
+<use xlink:href="#m95eb20a5bc" x="351.51248" y="60.450141" style="fill: #8a94a6; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="text_26">
+<text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="367.71248" y="62.812641" transform="rotate(-0 367.71248 62.812641)">13-week average, weeks of cover</text>
+</g>
+<g id="PathCollection_16">
+<g>
+<use xlink:href="#m044e0389d0" x="351.51248" y="75.839789" style="fill: #0b6fa4; stroke: #ffffff; stroke-width: 0.7"/>
+</g>
+</g>
+<g id="text_27">
+<text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start" x="367.71248" y="78.202289" transform="rotate(-0 367.71248 78.202289)">Exponential smoothing, weeks of cover</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="p5717dc38df">
+<rect x="46.984824" y="15.214594" width="479.88" height="232.848"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 4.</strong> Yearly cost against forecast error, two-week lead time. The line shows a forecast that improves step by step to a perfect one; the points are the real methods; smoothing, gradient boosting and Chronos-2 nearly coincide.</figcaption></figure><p>The line is nearly straight. <strong>Cutting the error by a tenth in this way cut the cost by 7%.</strong> That is the upper end. It describes a forecast that is pulled towards the truth for every product at once. The real changes of method brought less: from the 13-week average to smoothing, 4% for each tenth of error removed, and from smoothing to the average of three, 6%. A fair rule of thumb is 4% to 6% less cost for a tenth less error, with 7% as a ceiling.</p><p>The real methods all sit at the top end. The step from the moving average to smoothing cut the error over the order cycle by 14%. The best combination cut it by a further 4%. The first paper showed that chance alone sets a floor under the error, and that the best methods are still well above it. How much of the gap can be closed, nobody knows. No method in this test came near.</p><p>The points for the 13-week average and Croston's method lie below where the line would continue. Their errors are larger, but σ in Eq. (1) knows it, and the safety stock goes where it is needed. A good ordering rule forgives a poor forecast.</p></section><section class="j-sec" id="sec-5"><h2><span class="j-num">5.</span> What Else Would Save Money</h2><h3>5.1 The rule and the forecast</h3><figure class="j-table" id="table-2"><figcaption><strong>Table 2.</strong> Yearly cost of the two rules with the two simple forecasts, two-week lead time.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Forecast</th><th>Weeks of cover, Eq. (2)</th><th>Error-based, Eq. (1)</th><th>Saved by the rule</th></tr></thead><tbody><tr><td>13-week average</td><td>97.0</td><td>75.3</td><td>21.7 (22%)</td></tr><tr><td>Exponential smoothing</td><td>82.1</td><td>70.7</td><td>11.4 (14%)</td></tr><tr><td>Saved by the forecast</td><td>14.9 (15%)</td><td>4.6 (6%)</td><td>26.3 (27%) for both</td></tr></tbody></table></div><p class="j-table-note">$ thousand, at the best safety factor or cover. Last row and column: the saving from changing only that one thing.</p></figure><figure class="j-fig" id="figure-5"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-5-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 714.134453 302.95318" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-5-t">Horizontal bars in thousand dollars a year. Changing the rule from weeks of cover to error-based safety stock saves 21.7 with the 13-week average and 11.4 with smoothing. Changing the forecast from the 13-week average to smoothing saves 14.9 under weeks of cover and 4.6 under the error-based rule. With smoothing and the error-based rule in place, gradient boosting saves 0.6, Chronos-2 1.1 and the average of three 1.9. A lead time of one week instead of two saves 15.5.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M -0 302.95318 
+L 714.134453 302.95318 
+L 714.134453 0 
+L -0 0 
+L -0 302.95318 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 217.334453 260.784 
+L 708.374453 260.784 
+L 708.374453 5.76 
+L 217.334453 5.76 
+L 217.334453 260.784 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<path d="M 217.334453 260.784 
+L 217.334453 5.76 
+" clip-path="url(#p0952a51d39)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_2">
+<defs>
+<path id="ma1f05eeedd" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#ma1f05eeedd" x="217.334453" y="260.784" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="217.334453" y="277.955875" transform="rotate(-0 217.334453 277.955875)">0</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_3">
+<path d="M 318.379351 260.784 
+L 318.379351 5.76 
+" clip-path="url(#p0952a51d39)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_4">
+<g>
+<use xlink:href="#ma1f05eeedd" x="318.379351" y="260.784" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="318.379351" y="277.955875" transform="rotate(-0 318.379351 277.955875)">5</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_5">
+<path d="M 419.424248 260.784 
+L 419.424248 5.76 
+" clip-path="url(#p0952a51d39)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_6">
+<g>
+<use xlink:href="#ma1f05eeedd" x="419.424248" y="260.784" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="419.424248" y="277.955875" transform="rotate(-0 419.424248 277.955875)">10</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_7">
+<path d="M 520.469145 260.784 
+L 520.469145 5.76 
+" clip-path="url(#p0952a51d39)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_8">
+<g>
+<use xlink:href="#ma1f05eeedd" x="520.469145" y="260.784" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="520.469145" y="277.955875" transform="rotate(-0 520.469145 277.955875)">15</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="line2d_9">
+<path d="M 621.514043 260.784 
+L 621.514043 5.76 
+" clip-path="url(#p0952a51d39)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_10">
+<g>
+<use xlink:href="#ma1f05eeedd" x="621.514043" y="260.784" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="621.514043" y="277.955875" transform="rotate(-0 621.514043 277.955875)">20</text>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="462.854453" y="294.660465" transform="rotate(-0 462.854453 294.660465)">Saving, US$ thousand a year</text>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_11">
+<defs>
+<path id="mf6c4ea7ac7" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#mf6c4ea7ac7" x="217.334453" y="239.760189" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="210.334453" y="244.846126" transform="rotate(-0 210.334453 244.846126)">Lead time cut from two weeks to one</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_12">
+<g>
+<use xlink:href="#mf6c4ea7ac7" x="217.334453" y="209.334992" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="210.334453" y="214.42093" transform="rotate(-0 210.334453 214.42093)">Smoothing to the average of three</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_13">
+<g>
+<use xlink:href="#mf6c4ea7ac7" x="217.334453" y="178.909795" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="210.334453" y="183.995733" transform="rotate(-0 210.334453 183.995733)">Smoothing to Chronos-2</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_14">
+<g>
+<use xlink:href="#mf6c4ea7ac7" x="217.334453" y="148.484598" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="210.334453" y="153.570536" transform="rotate(-0 210.334453 153.570536)">Smoothing to gradient boosting</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_15">
+<g>
+<use xlink:href="#mf6c4ea7ac7" x="217.334453" y="118.059402" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(5.76 116.793044)">Forecast: 13-week average to smoothing,</text>
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(78.769453 129.497634)">under the error-based rule</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_16">
+<g>
+<use xlink:href="#mf6c4ea7ac7" x="217.334453" y="87.634205" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(5.76 86.367847)">Forecast: 13-week average to smoothing,</text>
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(102.566719 99.072437)">under weeks of cover</text>
+</g>
+</g>
+<g id="ytick_7">
+<g id="line2d_17">
+<g>
+<use xlink:href="#mf6c4ea7ac7" x="217.334453" y="57.209008" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_13">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(29.061797 55.94265)">Rule: weeks of cover to error-based,</text>
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(134.439141 68.64724)">with smoothing</text>
+</g>
+</g>
+<g id="ytick_8">
+<g id="line2d_18">
+<g>
+<use xlink:href="#mf6c4ea7ac7" x="217.334453" y="26.783811" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_14">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(29.061797 25.517454)">Rule: weeks of cover to error-based,</text>
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5568" transform="translate(82.966172 38.222043)">with the 13-week average</text>
+</g>
+</g>
+</g>
+<g id="patch_3">
+<path d="M 217.334453 249.192 
+L 531.137387 249.192 
+L 531.137387 230.328378 
+L 217.334453 230.328378 
+z
+" clip-path="url(#p0952a51d39)" style="fill: #0b2a5a"/>
+</g>
+<g id="patch_4">
+<path d="M 217.334453 218.766803 
+L 256.934225 218.766803 
+L 256.934225 199.903181 
+L 217.334453 199.903181 
+z
+" clip-path="url(#p0952a51d39)" style="fill: #4d7f12"/>
+</g>
+<g id="patch_5">
+<path d="M 217.334453 188.341606 
+L 239.458141 188.341606 
+L 239.458141 169.477984 
+L 217.334453 169.477984 
+z
+" clip-path="url(#p0952a51d39)" style="fill: #4d7f12"/>
+</g>
+<g id="patch_6">
+<path d="M 217.334453 157.916409 
+L 233.265522 157.916409 
+L 233.265522 139.052787 
+L 217.334453 139.052787 
+z
+" clip-path="url(#p0952a51d39)" style="fill: #4d7f12"/>
+</g>
+<g id="patch_7">
+<path d="M 217.334453 127.491213 
+L 309.858803 127.491213 
+L 309.858803 108.627591 
+L 217.334453 108.627591 
+z
+" clip-path="url(#p0952a51d39)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_8">
+<path d="M 217.334453 97.066016 
+L 518.83808 97.066016 
+L 518.83808 78.202394 
+L 217.334453 78.202394 
+z
+" clip-path="url(#p0952a51d39)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_9">
+<path d="M 217.334453 66.640819 
+L 446.783747 66.640819 
+L 446.783747 47.777197 
+L 217.334453 47.777197 
+z
+" clip-path="url(#p0952a51d39)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_10">
+<path d="M 217.334453 36.215622 
+L 655.763025 36.215622 
+L 655.763025 17.352 
+L 217.334453 17.352 
+z
+" clip-path="url(#p0952a51d39)" style="fill: #e07a3a"/>
+</g>
+<g id="line2d_19">
+<path d="M 217.334453 260.784 
+L 217.334453 5.76 
+" clip-path="url(#p0952a51d39)" style="fill: none; stroke: #0b2a5a; stroke-linecap: square"/>
+</g>
+<g id="patch_11">
+<path d="M 217.334453 260.784 
+L 217.334453 5.76 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_12">
+<path d="M 217.334453 260.784 
+L 708.374453 260.784 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_15">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #0b2a5a" x="536.189631" y="243.579769" transform="rotate(-0 536.189631 243.579769)">15.5</text>
+</g>
+<g id="text_16">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #0b2a5a" x="261.98647" y="213.154572" transform="rotate(-0 261.98647 213.154572)">2.0</text>
+</g>
+<g id="text_17">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #0b2a5a" x="244.510386" y="182.729375" transform="rotate(-0 244.510386 182.729375)">1.1</text>
+</g>
+<g id="text_18">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #0b2a5a" x="238.317767" y="152.304179" transform="rotate(-0 238.317767 152.304179)">0.8</text>
+</g>
+<g id="text_19">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #0b2a5a" x="314.911047" y="121.878982" transform="rotate(-0 314.911047 121.878982)">4.6</text>
+</g>
+<g id="text_20">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #0b2a5a" x="523.890325" y="91.453785" transform="rotate(-0 523.890325 91.453785)">14.9</text>
+</g>
+<g id="text_21">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #0b2a5a" x="451.835992" y="61.028588" transform="rotate(-0 451.835992 61.028588)">11.4</text>
+</g>
+<g id="text_22">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #0b2a5a" x="660.815269" y="30.603391" transform="rotate(-0 660.815269 30.603391)">21.7</text>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="p0952a51d39">
+<rect x="217.334453" y="5.76" width="491.04" height="255.024"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 5.</strong> Yearly saving from single changes, two-week lead time, before the cost of handling orders.</figcaption></figure><p>A firm that starts from weeks of cover on a 13-week average has two repairs open to it, and neither needs AI (Table 2, Figure 5). Changing the rule saves 22%, changing the forecast 15%, and doing both 27%. The two overlap: whichever comes first takes the larger share. Once both are done, the best AI combination adds 3%.</p><p><strong>What the better rule does.</strong> Eq. (2) gives every product the same number of weeks. Figure 6 shows why that is wasteful: one of the two products needs far less, the other more. Table 3 shows that the error-based rule needed less stock in every demand class. The difference lies inside the classes. Among the smooth products, take the steadiest quarter. The cover rule held 4.3 weeks of stock for them and the error-based rule 2.0. For the most restless quarter of the same class both held about 5.4 weeks. The gain comes from knowing which steady-looking product really is steady. It is also concentrated: a twentieth of the products gave 48% of the saving.</p><figure class="j-fig" id="figure-6"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-6-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 606.631777 259.109805" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-6-t">Three charts. A steady seller sells between 15 and 26 units a week, an erratic one between 2 and 46, both 20 on average. With weeks of cover each gets a safety stock of 25 units. With its own spread the steady seller gets 7 and the erratic one 44.</title>
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 259.109805 
+L 606.631777 259.109805 
+L 606.631777 0 
+L 0 0 
+L 0 259.109805 
+z
+" style="fill: none"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 42.871777 216.940625 
+L 187.556306 216.940625 
+L 187.556306 22.900625 
+L 42.871777 22.900625 
+L 42.871777 216.940625 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="line2d_1">
+<defs>
+<path id="m7e1dc37d91" d="M 0 0 
+L 0 3.5 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m7e1dc37d91" x="51.106306" y="216.940625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_1">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="51.106306" y="234.1125" transform="rotate(-0 51.106306 234.1125)">1</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="line2d_2">
+<g>
+<use xlink:href="#m7e1dc37d91" x="90.897314" y="216.940625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_2">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="90.897314" y="234.1125" transform="rotate(-0 90.897314 234.1125)">10</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="line2d_3">
+<g>
+<use xlink:href="#m7e1dc37d91" x="135.109546" y="216.940625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_3">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="135.109546" y="234.1125" transform="rotate(-0 135.109546 234.1125)">20</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="line2d_4">
+<g>
+<use xlink:href="#m7e1dc37d91" x="179.321778" y="216.940625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_4">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="179.321778" y="234.1125" transform="rotate(-0 179.321778 234.1125)">30</text>
+</g>
+</g>
+<g id="text_5">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="115.214042" y="250.81709" transform="rotate(-0 115.214042 250.81709)">Week</text>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_5">
+<path d="M 42.871777 216.940625 
+L 187.556306 216.940625 
+" clip-path="url(#p73922f1c85)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_6">
+<defs>
+<path id="m9a66995724" d="M 0 0 
+L -3.5 0 
+" style="stroke: #4a5568; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#m9a66995724" x="42.871777" y="216.940625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_6">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="222.026563" transform="rotate(-0 35.871777 222.026563)">0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_7">
+<path d="M 42.871777 184.600625 
+L 187.556306 184.600625 
+" clip-path="url(#p73922f1c85)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_8">
+<g>
+<use xlink:href="#m9a66995724" x="42.871777" y="184.600625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_7">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="189.686562" transform="rotate(-0 35.871777 189.686562)">10</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_9">
+<path d="M 42.871777 152.260625 
+L 187.556306 152.260625 
+" clip-path="url(#p73922f1c85)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_10">
+<g>
+<use xlink:href="#m9a66995724" x="42.871777" y="152.260625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_8">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="157.346563" transform="rotate(-0 35.871777 157.346563)">20</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_11">
+<path d="M 42.871777 119.920625 
+L 187.556306 119.920625 
+" clip-path="url(#p73922f1c85)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_12">
+<g>
+<use xlink:href="#m9a66995724" x="42.871777" y="119.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_9">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="125.006562" transform="rotate(-0 35.871777 125.006562)">30</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_13">
+<path d="M 42.871777 87.580625 
+L 187.556306 87.580625 
+" clip-path="url(#p73922f1c85)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_14">
+<g>
+<use xlink:href="#m9a66995724" x="42.871777" y="87.580625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_10">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="92.666562" transform="rotate(-0 35.871777 92.666562)">40</text>
+</g>
+</g>
+<g id="ytick_6">
+<g id="line2d_15">
+<path d="M 42.871777 55.240625 
+L 187.556306 55.240625 
+" clip-path="url(#p73922f1c85)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_16">
+<g>
+<use xlink:href="#m9a66995724" x="42.871777" y="55.240625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_11">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="60.326562" transform="rotate(-0 35.871777 60.326562)">50</text>
+</g>
+</g>
+<g id="ytick_7">
+<g id="line2d_17">
+<path d="M 42.871777 22.900625 
+L 187.556306 22.900625 
+" clip-path="url(#p73922f1c85)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_18">
+<g>
+<use xlink:href="#m9a66995724" x="42.871777" y="22.900625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_12">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="35.871777" y="27.986562" transform="rotate(-0 35.871777 27.986562)">60</text>
+</g>
+</g>
+<g id="text_13">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="15.931875" y="119.920625" transform="rotate(-90 15.931875 119.920625)">Units sold</text>
+</g>
+</g>
+<g id="patch_3">
+<path d="M 49.448347 216.940625 
+L 52.764264 216.940625 
+L 52.764264 140.959194 
+L 49.448347 140.959194 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_4">
+<path d="M 53.86957 216.940625 
+L 57.185487 216.940625 
+L 57.185487 167.158812 
+L 53.86957 167.158812 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_5">
+<path d="M 58.290793 216.940625 
+L 61.606711 216.940625 
+L 61.606711 150.208948 
+L 58.290793 150.208948 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_6">
+<path d="M 62.712016 216.940625 
+L 66.027934 216.940625 
+L 66.027934 155.828203 
+L 62.712016 155.828203 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_7">
+<path d="M 67.13324 216.940625 
+L 70.449157 216.940625 
+L 70.449157 155.17204 
+L 67.13324 155.17204 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_8">
+<path d="M 71.554463 216.940625 
+L 74.87038 216.940625 
+L 74.87038 153.82089 
+L 71.554463 153.82089 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_9">
+<path d="M 75.975686 216.940625 
+L 79.291603 216.940625 
+L 79.291603 164.105549 
+L 75.975686 164.105549 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_10">
+<path d="M 80.396909 216.940625 
+L 83.712827 216.940625 
+L 83.712827 153.913997 
+L 80.396909 153.913997 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_11">
+<path d="M 84.818132 216.940625 
+L 88.13405 216.940625 
+L 88.13405 157.523571 
+L 84.818132 157.523571 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_12">
+<path d="M 89.239356 216.940625 
+L 92.555273 216.940625 
+L 92.555273 133.65159 
+L 89.239356 133.65159 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_13">
+<path d="M 93.660579 216.940625 
+L 96.976496 216.940625 
+L 96.976496 151.30509 
+L 93.660579 151.30509 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_14">
+<path d="M 98.081802 216.940625 
+L 101.397719 216.940625 
+L 101.397719 154.601954 
+L 98.081802 154.601954 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_15">
+<path d="M 102.503025 216.940625 
+L 105.818943 216.940625 
+L 105.818943 154.195311 
+L 102.503025 154.195311 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_16">
+<path d="M 106.924248 216.940625 
+L 110.240166 216.940625 
+L 110.240166 156.39976 
+L 106.924248 156.39976 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_17">
+<path d="M 111.345472 216.940625 
+L 114.661389 216.940625 
+L 114.661389 158.606177 
+L 111.345472 158.606177 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_18">
+<path d="M 115.766695 216.940625 
+L 119.082612 216.940625 
+L 119.082612 154.819517 
+L 115.766695 154.819517 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_19">
+<path d="M 120.187918 216.940625 
+L 123.503835 216.940625 
+L 123.503835 149.845035 
+L 120.187918 149.845035 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_20">
+<path d="M 124.609141 216.940625 
+L 127.925058 216.940625 
+L 127.925058 153.951737 
+L 124.609141 153.951737 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_21">
+<path d="M 129.030364 216.940625 
+L 132.346282 216.940625 
+L 132.346282 147.132994 
+L 129.030364 147.132994 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_22">
+<path d="M 133.451587 216.940625 
+L 136.767505 216.940625 
+L 136.767505 153.730861 
+L 133.451587 153.730861 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_23">
+<path d="M 137.872811 216.940625 
+L 141.188728 216.940625 
+L 141.188728 152.453754 
+L 137.872811 152.453754 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_24">
+<path d="M 142.294034 216.940625 
+L 145.609951 216.940625 
+L 145.609951 143.781156 
+L 142.294034 143.781156 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_25">
+<path d="M 146.715257 216.940625 
+L 150.031174 216.940625 
+L 150.031174 149.485035 
+L 146.715257 149.485035 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_26">
+<path d="M 151.13648 216.940625 
+L 154.452398 216.940625 
+L 154.452398 155.471732 
+L 151.13648 155.471732 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_27">
+<path d="M 155.557703 216.940625 
+L 158.873621 216.940625 
+L 158.873621 153.634174 
+L 155.557703 153.634174 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_28">
+<path d="M 159.978927 216.940625 
+L 163.294844 216.940625 
+L 163.294844 149.511142 
+L 159.978927 149.511142 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_29">
+<path d="M 164.40015 216.940625 
+L 167.716067 216.940625 
+L 167.716067 141.562411 
+L 164.40015 141.562411 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_30">
+<path d="M 168.821373 216.940625 
+L 172.13729 216.940625 
+L 172.13729 154.128811 
+L 168.821373 154.128811 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_31">
+<path d="M 173.242596 216.940625 
+L 176.558514 216.940625 
+L 176.558514 153.980265 
+L 173.242596 153.980265 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_32">
+<path d="M 177.663819 216.940625 
+L 180.979737 216.940625 
+L 180.979737 146.87904 
+L 177.663819 146.87904 
+z
+" clip-path="url(#p73922f1c85)" style="fill: #0b6fa4"/>
+</g>
+<g id="line2d_19">
+<path d="M 42.871777 152.260625 
+L 187.556306 152.260625 
+" clip-path="url(#p73922f1c85)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #0b2a5a; stroke-width: 1.2"/>
+</g>
+<g id="patch_33">
+<path d="M 42.871777 216.940625 
+L 42.871777 22.900625 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_34">
+<path d="M 42.871777 216.940625 
+L 187.556306 216.940625 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_14">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #0b2a5a" x="51.106306" y="116.686625" transform="rotate(-0 51.106306 116.686625)">same average, 20 a week</text>
+</g>
+<g id="text_15">
+<text style="font-weight: 600; font-size: 11.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="115.214042" y="16.900625" transform="rotate(-0 115.214042 16.900625)">Steady seller</text>
+</g>
+</g>
+<g id="axes_2">
+<g id="patch_35">
+<path d="M 231.443947 216.940625 
+L 376.128476 216.940625 
+L 376.128476 22.900625 
+L 231.443947 22.900625 
+L 231.443947 216.940625 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_3">
+<g id="xtick_5">
+<g id="line2d_20">
+<g>
+<use xlink:href="#m7e1dc37d91" x="239.678475" y="216.940625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_16">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="239.678475" y="234.1125" transform="rotate(-0 239.678475 234.1125)">1</text>
+</g>
+</g>
+<g id="xtick_6">
+<g id="line2d_21">
+<g>
+<use xlink:href="#m7e1dc37d91" x="279.469484" y="216.940625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_17">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="279.469484" y="234.1125" transform="rotate(-0 279.469484 234.1125)">10</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="line2d_22">
+<g>
+<use xlink:href="#m7e1dc37d91" x="323.681716" y="216.940625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_18">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="323.681716" y="234.1125" transform="rotate(-0 323.681716 234.1125)">20</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="line2d_23">
+<g>
+<use xlink:href="#m7e1dc37d91" x="367.893948" y="216.940625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_19">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="367.893948" y="234.1125" transform="rotate(-0 367.893948 234.1125)">30</text>
+</g>
+</g>
+<g id="text_20">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="303.786211" y="250.81709" transform="rotate(-0 303.786211 250.81709)">Week</text>
+</g>
+</g>
+<g id="matplotlib.axis_4">
+<g id="ytick_8">
+<g id="line2d_24">
+<path d="M 231.443947 216.940625 
+L 376.128476 216.940625 
+" clip-path="url(#pc57a70ab4e)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_25">
+<g>
+<use xlink:href="#m9a66995724" x="231.443947" y="216.940625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_21">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="224.443947" y="222.026563" transform="rotate(-0 224.443947 222.026563)">0</text>
+</g>
+</g>
+<g id="ytick_9">
+<g id="line2d_26">
+<path d="M 231.443947 184.600625 
+L 376.128476 184.600625 
+" clip-path="url(#pc57a70ab4e)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_27">
+<g>
+<use xlink:href="#m9a66995724" x="231.443947" y="184.600625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_22">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="224.443947" y="189.686562" transform="rotate(-0 224.443947 189.686562)">10</text>
+</g>
+</g>
+<g id="ytick_10">
+<g id="line2d_28">
+<path d="M 231.443947 152.260625 
+L 376.128476 152.260625 
+" clip-path="url(#pc57a70ab4e)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_29">
+<g>
+<use xlink:href="#m9a66995724" x="231.443947" y="152.260625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_23">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="224.443947" y="157.346563" transform="rotate(-0 224.443947 157.346563)">20</text>
+</g>
+</g>
+<g id="ytick_11">
+<g id="line2d_30">
+<path d="M 231.443947 119.920625 
+L 376.128476 119.920625 
+" clip-path="url(#pc57a70ab4e)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_31">
+<g>
+<use xlink:href="#m9a66995724" x="231.443947" y="119.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_24">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="224.443947" y="125.006562" transform="rotate(-0 224.443947 125.006562)">30</text>
+</g>
+</g>
+<g id="ytick_12">
+<g id="line2d_32">
+<path d="M 231.443947 87.580625 
+L 376.128476 87.580625 
+" clip-path="url(#pc57a70ab4e)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_33">
+<g>
+<use xlink:href="#m9a66995724" x="231.443947" y="87.580625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_25">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="224.443947" y="92.666562" transform="rotate(-0 224.443947 92.666562)">40</text>
+</g>
+</g>
+<g id="ytick_13">
+<g id="line2d_34">
+<path d="M 231.443947 55.240625 
+L 376.128476 55.240625 
+" clip-path="url(#pc57a70ab4e)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_35">
+<g>
+<use xlink:href="#m9a66995724" x="231.443947" y="55.240625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_26">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="224.443947" y="60.326562" transform="rotate(-0 224.443947 60.326562)">50</text>
+</g>
+</g>
+<g id="ytick_14">
+<g id="line2d_36">
+<path d="M 231.443947 22.900625 
+L 376.128476 22.900625 
+" clip-path="url(#pc57a70ab4e)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_37">
+<g>
+<use xlink:href="#m9a66995724" x="231.443947" y="22.900625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_27">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="224.443947" y="27.986562" transform="rotate(-0 224.443947 27.986562)">60</text>
+</g>
+</g>
+</g>
+<g id="patch_36">
+<path d="M 238.020516 216.940625 
+L 241.336434 216.940625 
+L 241.336434 190.531429 
+L 238.020516 190.531429 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_37">
+<path d="M 242.441739 216.940625 
+L 245.757657 216.940625 
+L 245.757657 121.988955 
+L 242.441739 121.988955 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_38">
+<path d="M 246.862963 216.940625 
+L 250.17888 216.940625 
+L 250.17888 159.897621 
+L 246.862963 159.897621 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_39">
+<path d="M 251.284186 216.940625 
+L 254.600103 216.940625 
+L 254.600103 192.209342 
+L 251.284186 192.209342 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_40">
+<path d="M 255.705409 216.940625 
+L 259.021326 216.940625 
+L 259.021326 152.185694 
+L 255.705409 152.185694 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_41">
+<path d="M 260.126632 216.940625 
+L 263.44255 216.940625 
+L 263.44255 178.68054 
+L 260.126632 178.68054 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_42">
+<path d="M 264.547855 216.940625 
+L 267.863773 216.940625 
+L 267.863773 162.467194 
+L 264.547855 162.467194 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_43">
+<path d="M 268.969079 216.940625 
+L 272.284996 216.940625 
+L 272.284996 89.278384 
+L 268.969079 89.278384 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_44">
+<path d="M 273.390302 216.940625 
+L 276.706219 216.940625 
+L 276.706219 155.7139 
+L 273.390302 155.7139 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_45">
+<path d="M 277.811525 216.940625 
+L 281.127442 216.940625 
+L 281.127442 170.933255 
+L 277.811525 170.933255 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_46">
+<path d="M 282.232748 216.940625 
+L 285.548666 216.940625 
+L 285.548666 137.836604 
+L 282.232748 137.836604 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_47">
+<path d="M 286.653971 216.940625 
+L 289.969889 216.940625 
+L 289.969889 171.253134 
+L 286.653971 171.253134 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_48">
+<path d="M 291.075195 216.940625 
+L 294.391112 216.940625 
+L 294.391112 154.221456 
+L 291.075195 154.221456 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_49">
+<path d="M 295.496418 216.940625 
+L 298.812335 216.940625 
+L 298.812335 132.428579 
+L 295.496418 132.428579 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_50">
+<path d="M 299.917641 216.940625 
+L 303.233558 216.940625 
+L 303.233558 204.369614 
+L 299.917641 204.369614 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_51">
+<path d="M 304.338864 216.940625 
+L 307.654782 216.940625 
+L 307.654782 192.308993 
+L 304.338864 192.308993 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_52">
+<path d="M 308.760087 216.940625 
+L 312.076005 216.940625 
+L 312.076005 208.980371 
+L 308.760087 208.980371 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_53">
+<path d="M 313.181311 216.940625 
+L 316.497228 216.940625 
+L 316.497228 131.410189 
+L 313.181311 131.410189 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_54">
+<path d="M 317.602534 216.940625 
+L 320.918451 216.940625 
+L 320.918451 210.109814 
+L 317.602534 210.109814 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_55">
+<path d="M 322.023757 216.940625 
+L 325.339674 216.940625 
+L 325.339674 149.914854 
+L 322.023757 149.914854 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_56">
+<path d="M 326.44498 216.940625 
+L 329.760897 216.940625 
+L 329.760897 76.100442 
+L 326.44498 76.100442 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_57">
+<path d="M 330.866203 216.940625 
+L 334.182121 216.940625 
+L 334.182121 148.726732 
+L 330.866203 148.726732 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_58">
+<path d="M 335.287426 216.940625 
+L 338.603344 216.940625 
+L 338.603344 89.253258 
+L 335.287426 89.253258 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_59">
+<path d="M 339.70865 216.940625 
+L 343.024567 216.940625 
+L 343.024567 176.435561 
+L 339.70865 176.435561 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_60">
+<path d="M 344.129873 216.940625 
+L 347.44579 216.940625 
+L 347.44579 69.282624 
+L 344.129873 69.282624 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_61">
+<path d="M 348.551096 216.940625 
+L 351.867013 216.940625 
+L 351.867013 129.077288 
+L 348.551096 129.077288 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_62">
+<path d="M 352.972319 216.940625 
+L 356.288237 216.940625 
+L 356.288237 148.965627 
+L 352.972319 148.965627 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_63">
+<path d="M 357.393542 216.940625 
+L 360.70946 216.940625 
+L 360.70946 188.454192 
+L 357.393542 188.454192 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_64">
+<path d="M 361.814766 216.940625 
+L 365.130683 216.940625 
+L 365.130683 91.709453 
+L 361.814766 91.709453 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_65">
+<path d="M 366.235989 216.940625 
+L 369.551906 216.940625 
+L 369.551906 183.093649 
+L 366.235989 183.093649 
+z
+" clip-path="url(#pc57a70ab4e)" style="fill: #e07a3a"/>
+</g>
+<g id="line2d_38">
+<path d="M 231.443947 152.260625 
+L 376.128476 152.260625 
+" clip-path="url(#pc57a70ab4e)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #0b2a5a; stroke-width: 1.2"/>
+</g>
+<g id="patch_66">
+<path d="M 231.443947 216.940625 
+L 231.443947 22.900625 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_67">
+<path d="M 231.443947 216.940625 
+L 376.128476 216.940625 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_28">
+<text style="font-weight: 600; font-size: 11.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="303.786211" y="16.900625" transform="rotate(-0 303.786211 16.900625)">Erratic seller</text>
+</g>
+</g>
+<g id="axes_3">
+<g id="patch_68">
+<path d="M 420.016116 216.940625 
+L 600.871777 216.940625 
+L 600.871777 22.900625 
+L 420.016116 22.900625 
+L 420.016116 216.940625 
+z
+" style="fill: none"/>
+</g>
+<g id="matplotlib.axis_5">
+<g id="xtick_9">
+<g id="line2d_39">
+<g>
+<use xlink:href="#m7e1dc37d91" x="463.198476" y="216.940625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_29">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="463.198476" y="234.1125" transform="rotate(-0 463.198476 234.1125)">Steady</text>
+</g>
+</g>
+<g id="xtick_10">
+<g id="line2d_40">
+<g>
+<use xlink:href="#m7e1dc37d91" x="557.689417" y="216.940625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_30">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5568" x="557.689417" y="234.1125" transform="rotate(-0 557.689417 234.1125)">Erratic</text>
+</g>
+</g>
+</g>
+<g id="matplotlib.axis_6">
+<g id="ytick_15">
+<g id="line2d_41">
+<path d="M 420.016116 216.940625 
+L 600.871777 216.940625 
+" clip-path="url(#pa758549a2a)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_42">
+<g>
+<use xlink:href="#m9a66995724" x="420.016116" y="216.940625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_31">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="413.016116" y="222.026563" transform="rotate(-0 413.016116 222.026563)">0</text>
+</g>
+</g>
+<g id="ytick_16">
+<g id="line2d_43">
+<path d="M 420.016116 184.600625 
+L 600.871777 184.600625 
+" clip-path="url(#pa758549a2a)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_44">
+<g>
+<use xlink:href="#m9a66995724" x="420.016116" y="184.600625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_32">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="413.016116" y="189.686562" transform="rotate(-0 413.016116 189.686562)">10</text>
+</g>
+</g>
+<g id="ytick_17">
+<g id="line2d_45">
+<path d="M 420.016116 152.260625 
+L 600.871777 152.260625 
+" clip-path="url(#pa758549a2a)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_46">
+<g>
+<use xlink:href="#m9a66995724" x="420.016116" y="152.260625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_33">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="413.016116" y="157.346563" transform="rotate(-0 413.016116 157.346563)">20</text>
+</g>
+</g>
+<g id="ytick_18">
+<g id="line2d_47">
+<path d="M 420.016116 119.920625 
+L 600.871777 119.920625 
+" clip-path="url(#pa758549a2a)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_48">
+<g>
+<use xlink:href="#m9a66995724" x="420.016116" y="119.920625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_34">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="413.016116" y="125.006562" transform="rotate(-0 413.016116 125.006562)">30</text>
+</g>
+</g>
+<g id="ytick_19">
+<g id="line2d_49">
+<path d="M 420.016116 87.580625 
+L 600.871777 87.580625 
+" clip-path="url(#pa758549a2a)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_50">
+<g>
+<use xlink:href="#m9a66995724" x="420.016116" y="87.580625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_35">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="413.016116" y="92.666562" transform="rotate(-0 413.016116 92.666562)">40</text>
+</g>
+</g>
+<g id="ytick_20">
+<g id="line2d_51">
+<path d="M 420.016116 55.240625 
+L 600.871777 55.240625 
+" clip-path="url(#pa758549a2a)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_52">
+<g>
+<use xlink:href="#m9a66995724" x="420.016116" y="55.240625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_36">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="413.016116" y="60.326562" transform="rotate(-0 413.016116 60.326562)">50</text>
+</g>
+</g>
+<g id="ytick_21">
+<g id="line2d_53">
+<path d="M 420.016116 22.900625 
+L 600.871777 22.900625 
+" clip-path="url(#pa758549a2a)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="line2d_54">
+<g>
+<use xlink:href="#m9a66995724" x="420.016116" y="22.900625" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="text_37">
+<text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #4a5568" x="413.016116" y="27.986562" transform="rotate(-0 413.016116 27.986562)">60</text>
+</g>
+</g>
+</g>
+<g id="patch_69">
+<path d="M 428.236828 216.940625 
+L 462.253567 216.940625 
+L 462.253567 134.599276 
+L 428.236828 134.599276 
+z
+" clip-path="url(#pa758549a2a)" style="fill: #c3cbd8"/>
+</g>
+<g id="patch_70">
+<path d="M 464.143386 216.940625 
+L 498.160124 216.940625 
+L 498.160124 193.414525 
+L 464.143386 193.414525 
+z
+" clip-path="url(#pa758549a2a)" style="fill: #0b6fa4"/>
+</g>
+<g id="patch_71">
+<path d="M 522.727769 216.940625 
+L 556.744508 216.940625 
+L 556.744508 134.599276 
+L 522.727769 134.599276 
+z
+" clip-path="url(#pa758549a2a)" style="fill: #c3cbd8"/>
+</g>
+<g id="patch_72">
+<path d="M 558.634327 216.940625 
+L 592.651065 216.940625 
+L 592.651065 75.784027 
+L 558.634327 75.784027 
+z
+" clip-path="url(#pa758549a2a)" style="fill: #e07a3a"/>
+</g>
+<g id="patch_73">
+<path d="M 420.016116 216.940625 
+L 420.016116 22.900625 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="patch_74">
+<path d="M 420.016116 216.940625 
+L 600.871777 216.940625 
+" style="fill: none; stroke: #9aa8ba; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_38">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5b6680" x="445.245197" y="125.408992" transform="rotate(-0 445.245197 125.408992)">25</text>
+</g>
+<g id="text_39">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #33415c" x="481.151755" y="184.224242" transform="rotate(-0 481.151755 184.224242)">7</text>
+</g>
+<g id="text_40">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5b6680" x="539.736138" y="125.408992" transform="rotate(-0 539.736138 125.408992)">25</text>
+</g>
+<g id="text_41">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #33415c" x="575.642696" y="66.593743" transform="rotate(-0 575.642696 66.593743)">44</text>
+</g>
+<g id="text_42">
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #33415c" transform="translate(423.512281 45.901337)">grey: weeks of cover</text>
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #33415c" transform="translate(423.512281 60.900019)">colour: from its own spread</text>
+</g>
+<g id="text_43">
+<text style="font-weight: 600; font-size: 11.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="510.443947" y="16.900625" transform="rotate(-0 510.443947 16.900625)">Safety stock, units</text>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="p73922f1c85">
+<rect x="42.871777" y="22.900625" width="144.684529" height="194.04"/>
+</clipPath>
+<clipPath id="pc57a70ab4e">
+<rect x="231.443947" y="22.900625" width="144.684529" height="194.04"/>
+</clipPath>
+<clipPath id="pa758549a2a">
+<rect x="420.016116" y="22.900625" width="180.855661" height="194.04"/>
+</clipPath>
+</defs>
+</svg>
+</div><figcaption><strong>Figure 6.</strong> Two invented products with the same average sales. The same total safety stock is shared out equally by weeks of cover, and by need when each product's own spread sets it.</figcaption></figure><figure class="j-table" id="table-3"><figcaption><strong>Table 3.</strong> Where each rule puts the stock when both fill 98% of demand.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Demand pattern</th><th>Products</th><th>Weeks of cover rule: weeks</th><th>Filled</th><th>Error-based rule: weeks</th><th>Filled</th></tr></thead><tbody><tr><td>Smooth</td><td>1,537</td><td>4.6</td><td>98.9%</td><td>2.9</td><td>98.5%</td></tr><tr><td>Erratic</td><td>142</td><td>5.1</td><td>95.2%</td><td>4.3</td><td>96.0%</td></tr><tr><td>Intermittent</td><td>1,125</td><td>5.5</td><td>95.9%</td><td>4.7</td><td>97.1%</td></tr><tr><td>Lumpy</td><td>196</td><td>5.1</td><td>93.3%</td><td>4.8</td><td>94.6%</td></tr></tbody></table></div><p class="j-table-note">13-week average, two-week lead time. Weeks: average stock in weeks of the group's sales. Filled: share of the group's demand served from the shelf.</p></figure><p><strong>Different cover for different classes does not repair it.</strong> Many firms give A, B and C products different weeks of cover. That was tested with the best cover for each class. It cost $95.6 thousand instead of $97.0; with a cover for each demand pattern, $95.1 thousand. Most of the gain needs a number for each product.</p><p><strong>The forecast archive can wait.</strong> The third rule, with the spread of past sales in place of past forecast errors, did as well or slightly better: $74.9 thousand with the 13-week average and $69.8 thousand with smoothing. What matters is that each product has its own measure of variability. The spread of last year's sales is one formula in a spreadsheet, and a firm can start with it today. The factor k is different for the two measures (2.1 against 2.6 with smoothing), so it has to be set again when changing from one to the other.</p><p>How often should σ be refreshed? Weekly was best. Once a quarter raised the cost by 4% with the 13-week average and 1% with smoothing, still far below the cover rule.</p><h3>5.2 Shorter lead times</h3><p>Cutting the lead time from two weeks to one saved $15.5 thousand a year with the same smoothing forecast. Shorter waits shrink both the stock and the error, since a shorter period is easier to forecast. If the firm owns the goods while they travel, each week also ties up $58 thousand of stock on the way, another $14 thousand a year at the same 25%.</p><h3>5.3 The cost of handling orders</h3><p>The better rules order more often. The error-based rule placed 9.5 thousand more order lines a year than weeks of cover. Each line has to be ordered, received, put away and paid. Table 4 charges for it. Every rule was also allowed to order in lots of one, two, four or eight weeks' sales, whichever was cheapest.</p><figure class="j-table" id="table-4"><figcaption><strong>Table 4.</strong> Savings when every order line costs money, two-week lead time.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Cost of a line</th><th>Rule: weeks of cover to error-based</th><th>Forecast: 13-week average to smoothing</th><th>Smoothing to the average of three</th><th>Best lots</th></tr></thead><tbody><tr><td>Nothing</td><td>21.5 (22%)</td><td>4.6 (6%)</td><td>2.0 (3%)</td><td>Any quantity</td></tr><tr><td>$0.50</td><td>14.1 (11%)</td><td>5.8 (5%)</td><td>1.8 (2%)</td><td>4 weeks</td></tr><tr><td>$1.00</td><td>11.6 (8%)</td><td>6.9 (5%)</td><td>1.5 (1%)</td><td>4 weeks</td></tr><tr><td>$2.00</td><td>9.6 (6%)</td><td>6.4 (4%)</td><td>1.2 (1%)</td><td>8 weeks</td></tr></tbody></table></div><p class="j-table-note">$ thousand a year, with percentages of the cost before the change. Lots: weeks of sales per order, best choice for smoothing with the error-based rule.</p></figure><p>At one dollar a line it no longer pays to order most products every week. Lots of four weeks' sales are cheaper, and the saving from the better rule falls to $11.6 thousand, about half. The order of the three changes stays the same. It also shows that smaller lots are no free gain: cutting them from four weeks' sales to two saved $9.2 thousand in stock and lost sales, but took 24 thousand more lines, so it pays only if a line costs less than about 38 cents.</p><h3>5.4 Long lead times</h3><p>With goods that take ten weeks to arrive, everything costs more, and the forecast earns its keep.</p><figure class="j-table" id="table-5"><figcaption><strong>Table 5.</strong> Yearly cost with a ten-week lead time.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Forecast and rule</th><th>Error</th><th>Share filled at lowest cost</th><th>Lowest cost</th><th>Against smoothing</th></tr></thead><tbody><tr><td>13-week average, weeks of cover</td><td>32.9%</td><td>93.2%</td><td>197.9</td><td>+7.0%</td></tr><tr><td>Smoothing, weeks of cover</td><td>31.9%</td><td>95.4%</td><td>199.1</td><td>+7.7%</td></tr><tr><td>13-week average</td><td>32.9%</td><td>95.4%</td><td>180.1</td><td>−2.6%</td></tr><tr><td>Croston (SBA)</td><td>33.1%</td><td>95.5%</td><td>176.6</td><td>−4.5%</td></tr><tr><td>Exponential smoothing</td><td>31.9%</td><td>95.7%</td><td>184.9</td><td>–</td></tr><tr><td>Slow smoothing (weight 0.1)</td><td>30.6%</td><td>95.3%</td><td>171.9</td><td>−7.0%</td></tr><tr><td>Gradient boosting</td><td>28.8%</td><td>96.0%</td><td>166.1</td><td>−10.2%</td></tr><tr><td>Pretrained, mean</td><td>30.0%</td><td>95.7%</td><td>176.7</td><td>−4.5%</td></tr><tr><td>Average of all three</td><td>28.5%</td><td>96.3%</td><td>170.0</td><td>−8.1%</td></tr><tr><td>Average of three, with slow smoothing</td><td>28.2%</td><td>95.9%</td><td>164.9</td><td>−10.8%</td></tr></tbody></table></div><p class="j-table-note">3,000 products, $ thousand. Error over the eleven-week order cycle.</p></figure><p>Three things change (Table 5). The better rule saves less, 9% with the 13-week average. The usual smoothing loses to the plain 13-week average: its weights were chosen to follow the next week, and a level that follows last month swings too much when it is projected over a quarter. And gradient boosting saves 10% against it.</p><p>Most of that last gain can be had for nothing. A slow smoothing, which gives only a tenth of the weight to the newest week, cost $172 thousand, close to gradient boosting. Averaging it with the two AI forecasts gave the lowest cost of all, $165 thousand. The lesson for an importer is to match the speed of the smoothing to the length of the order cycle, and only then to compare it with machine learning.</p><p>Gradient boosting's remaining lead comes mostly from knowing the season. In the first paper of this pair the model was also trained without last year's sales and without the calendar of holidays and events. Over 13 weeks its error rose from 28.6% to 29.7%, barely better than an average of quick and slow smoothing [<a href="#ref-9" class="j-cite">9</a>]. That test was scored on error, not on inventory cost.</p><p>The bill for the long wait is itself worth noting. With the usual smoothing, the same sales cost $185 thousand a year to serve with a ten-week lead time and $71 thousand with two weeks. If the firm pays for the goods when they are shipped, eight more weeks in transit add about $115 thousand. A buyer who compares a domestic supplier with one overseas should set these amounts against the lower unit price; Issue 5 of this journal works through such a comparison [<a href="#ref-16" class="j-cite">16</a>].</p></section><section class="j-sec" id="sec-6"><h2><span class="j-num">6.</span> Do the Answers Depend on the Costs?</h2><p>The costs in Eq. (3) are assumptions. Table 6 repeats the main comparison with cheaper and dearer stock and with thinner and fatter margins.</p><figure class="j-table" id="table-6"><figcaption><strong>Table 6.</strong> Savings under other costs, two-week lead time.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Holding cost a year</th><th>Margin on price</th><th>Error-based rule instead of weeks of cover</th><th>Smoothing instead of 13-week average</th><th>Average of three instead of smoothing</th></tr></thead><tbody><tr><td>25%</td><td>30%</td><td>22%</td><td>6%</td><td>3%</td></tr><tr><td>15%</td><td>30%</td><td>26%</td><td>6%</td><td>3%</td></tr><tr><td>40%</td><td>30%</td><td>18%</td><td>6%</td><td>3%</td></tr><tr><td>25%</td><td>15%</td><td>14%</td><td>5%</td><td>3%</td></tr><tr><td>25%</td><td>45%</td><td>27%</td><td>6%</td><td>3%</td></tr></tbody></table></div><p class="j-table-note">Percentages of the yearly cost before each change, made one after the other from left to right. Each cell uses the best safety factor for its own costs.</p></figure><p>The order of the three changes was the same in every row.</p><p><strong>Does the hindsight matter?</strong> Each method was given its best safety factor for the year, which no firm knows in January. The test was repeated with the factor chosen on one half of the year and the cost counted in the other. The costs moved by less than half a percent, and the savings stayed the same. The cost is flat near its lowest point: with smoothing, half a unit too low or too high raised it by 6% and 4%.</p></section><section class="j-sec" id="sec-7"><h2><span class="j-num">7.</span> Discussion</h2><h3>7.1 What it means for a small firm</h3><aside class="j-callout"><p>Give every product its own safety stock, based on how much its sales or its forecast errors vary, and replace a long moving average by smoothing. On these data the two together saved 27% of holding cost and lost margin with a two-week lead time. The best AI combination added 3%. If handling an order line costs a dollar or more, set sensible lot sizes first; the savings are then smaller.</p></aside><p><strong>How to use the rule of thumb.</strong> A vendor offers a forecast that is 20% better. First ask: better than what? If the comparison is with last month's sales or a long average, smoothing may deliver most of it for nothing. Then ask for the error over the firm's own order cycle, on the firm's own products, for last year. Suppose that after all this a real gain of 5% remains. By the figures of Section 4 it is worth 2% to 3% of the cost, or some $1.5 to $2 thousand a year for a firm like this one.</p><p><strong>A better forecast has a price ceiling.</strong> For the firm simulated here, with $4.3 million of sales, the best combination was worth about $2.0 thousand a year over smoothing with a two-week lead time. A subscription or a consultant that costs more than that would lose money. A firm ten times the size, or one with long lead times, faces a different sum.</p><p><strong>Accuracy is not the last test.</strong> The median forecast had a lower error and a higher cost, as earlier work on such data would lead one to expect [<a href="#ref-4" class="j-cite">4</a>, <a href="#ref-17" class="j-cite">17</a>]. A firm that compares methods should run them through its own ordering rule, on its own past year. The model that comes with this paper does that.</p><p><strong>The best safety factor is a business decision.</strong> The lowest cost came with about 99% of demand filled. A firm whose customers leave after one empty shelf should aim higher and accept the stock.</p><h3>7.2 Limitations</h3><ul><li><strong>Sales stand in for demand.</strong> The stores' own empty shelves are hidden in the data, so true demand is somewhat higher and more variable.</li><li><strong>One year of consumer goods.</strong> Business customers order in larger, rarer lots, which raises safety stocks and may change the size of the savings.</li><li><strong>Fixed lead times.</strong> Late deliveries were not simulated. They call for more safety stock whatever the forecast, and Issue 3 found them the largest driver in its case [<a href="#ref-11" class="j-cite">11</a>].</li><li><strong>Costs are assumed</strong> and are the same for every product. Volume discounts and shelf life are left out. A real order line costs less when it is one of many on the same delivery.</li><li><strong>No reaction by people.</strong> Buyers who override orders can add value or destroy it, and neither is simulated.</li><li><strong>Three stores and one year.</strong> The savings held in each store and half year, but another year may differ.</li></ul><h3>7.3 A practical sequence</h3><ul><li>Find out which rule sets the safety stock now. If it is a number of weeks, start there.</li><li>Estimate what an order line costs in time, from placing it to putting the goods away. Set lot sizes for the slow movers accordingly.</li><li>Compute, for each product, the spread of its last 52 weeks of sales, times the square root of the order cycle in weeks. Use it as σ in Eq. (1).</li><li>Set k for the whole range so that the share of demand filled is the one you want, by running last year's sales through the rule.</li><li>Replace the 13-week average by exponential smoothing. For items with long lead times, use a small weight.</li><li>Start saving each week's forecast. After a year, σ can come from the forecast's own errors.</li><li>Then test a better forecast on last year's data, in dollars, before paying for it.</li></ul></section><section class="j-sec" id="sec-8"><h2><span class="j-num">8.</span> Conclusions</h2><p>Real weekly sales of 3,000 products were run for a year under an ordering rule fed by each forecast of the first paper.</p><ul><li>With a two-week lead time, a safety stock based on each product's own variability, instead of a fixed number of weeks, saved 22% of holding cost and lost margin with a 13-week average and 14% with smoothing.</li><li>Exponential smoothing instead of the 13-week average saved 15% under the weeks-of-cover rule and 6% under the better rule. The best AI combination added 3%.</li><li>A tenth less forecast error was worth 4% to 6% of the cost with real methods.</li><li>Charging a dollar for every order line halved the saving from the better rule and left the order of the changes as it was.</li><li>With a ten-week lead time the better rule saved 9%. Gradient boosting beat the usual smoothing by 10% and a slow smoothing by 3%.</li></ul><p>These are results for one set of consumer products and assumed costs. The order of the steps should carry over more safely than the amounts.</p><p><strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. Three of the references are the author's own papers in this journal.</p><p><strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the question and is responsible for the content.</p></section>
+    <section class="j-sec j-refs" id="references"><h2>References</h2><ol><li id="ref-1">Goltsos, T. E., Syntetos, A. A., Glock, C. H., &amp; Ioannou, G. (2022). Inventory – forecasting: Mind the gap. <em>European Journal of Operational Research, 299</em>(2), 397–419. <a href="https://doi.org/10.1016/j.ejor.2021.07.040" rel="noopener" target="_blank">10.1016/j.ejor.2021.07.040</a></li><li id="ref-2">Syntetos, A. A., Nikolopoulos, K., &amp; Boylan, J. E. (2010). Judging the judges through accuracy-implication metrics: The case of inventory forecasting. <em>International Journal of Forecasting, 26</em>(1), 134–143. <a href="https://doi.org/10.1016/j.ijforecast.2009.05.016" rel="noopener" target="_blank">10.1016/j.ijforecast.2009.05.016</a></li><li id="ref-3">Petropoulos, F., Wang, X., &amp; Disney, S. M. (2019). The inventory performance of forecasting methods: Evidence from the M3 competition data. <em>International Journal of Forecasting, 35</em>(1), 251–265. <a href="https://doi.org/10.1016/j.ijforecast.2018.01.004" rel="noopener" target="_blank">10.1016/j.ijforecast.2018.01.004</a></li><li id="ref-4">Theodorou, E., Spiliotis, E., &amp; Assimakopoulos, V. (2025). Forecast accuracy and inventory performance: Insights on their relationship from the M5 competition data. <em>European Journal of Operational Research, 322</em>(2), 414–426. <a href="https://doi.org/10.1016/j.ejor.2024.12.033" rel="noopener" target="_blank">10.1016/j.ejor.2024.12.033</a></li><li id="ref-5">Theodorou, E., &amp; Spiliotis, E. (2023). Better forecasts or more appropriate stock control policies? <em>Foresight: The International Journal of Applied Forecasting</em>, (68), 40–44. <a href="https://ideas.repec.org/a/for/ijafaa/y2023i68p40-44.html" rel="noopener" target="_blank">ideas.repec.org/a/for/ijafaa/y2023i68p40-44.html</a></li><li id="ref-6">Spiliotis, E., Makridakis, S., Kaltsounis, A., &amp; Assimakopoulos, V. (2021). Product sales probabilistic forecasting: An empirical evaluation using the M5 competition data. <em>International Journal of Production Economics, 240</em>, 108237. <a href="https://doi.org/10.1016/j.ijpe.2021.108237" rel="noopener" target="_blank">10.1016/j.ijpe.2021.108237</a></li><li id="ref-7">Kourentzes, N., Trapero, J. R., &amp; Barrow, D. K. (2020). Optimising forecasting models for inventory planning. <em>International Journal of Production Economics, 225</em>, 107597. <a href="https://doi.org/10.1016/j.ijpe.2019.107597" rel="noopener" target="_blank">10.1016/j.ijpe.2019.107597</a></li><li id="ref-8">Trapero, J. R., Cardós, M., &amp; Kourentzes, N. (2019). Quantile forecast optimal combination to enhance safety stock estimation. <em>International Journal of Forecasting, 35</em>(1), 239–250. <a href="https://doi.org/10.1016/j.ijforecast.2018.05.009" rel="noopener" target="_blank">10.1016/j.ijforecast.2018.05.009</a></li><li id="ref-9">Lee, Q. F. (2026). Do machine learning and pretrained models beat simple forecasts? A test on 3,000 products and a year of weekly sales. <em>Chmltech Online Journal, 106</em>(50). <a href="https://www.chmltech.com/post/do-machine-learning-and-pretrained-models-beat-simple-forecasts-a-test-on-3000-products" rel="noopener" target="_blank">www.chmltech.com/post/do-machine-learning-and-pretrained-models-beat-simple-for…</a></li><li id="ref-10">Gardner, E. S., Jr. (2006). Exponential smoothing: The state of the art—Part II. <em>International Journal of Forecasting, 22</em>(4), 637–666. <a href="https://doi.org/10.1016/j.ijforecast.2006.03.005" rel="noopener" target="_blank">10.1016/j.ijforecast.2006.03.005</a></li><li id="ref-11">Lee, Q. F. (2026). Beyond the formula: Setting safety stock with Monte Carlo simulation. <em>Chmltech Online Journal, 106</em>(3). <a href="https://www.chmltech.com/post/beyond-the-formula-setting-safety-stock-with-monte-carlo-simulation" rel="noopener" target="_blank">www.chmltech.com/post/beyond-the-formula-setting-safety-stock-with-monte-carlo-…</a></li><li id="ref-12">Kaggle. (2024). <em>M5 Forecasting Accuracy dataset</em> [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.12636070" rel="noopener" target="_blank">10.5281/zenodo.12636070</a></li><li id="ref-13">Silver, E. A., Pyke, D. F., &amp; Thomas, D. J. (2017). <em>Inventory and production management in supply chains</em> (4th ed.). CRC Press. <a href="https://doi.org/10.1201/9781315374406" rel="noopener" target="_blank">10.1201/9781315374406</a></li><li id="ref-14">Prak, D., Teunter, R., &amp; Syntetos, A. (2017). On the calculation of safety stocks when demand is forecasted. <em>European Journal of Operational Research, 256</em>(2), 454–461. <a href="https://doi.org/10.1016/j.ejor.2016.06.035" rel="noopener" target="_blank">10.1016/j.ejor.2016.06.035</a></li><li id="ref-15">Corsten, D., &amp; Gruen, T. (2003). Desperately seeking shelf availability: An examination of the extent, the causes, and the efforts to address retail out-of-stocks. <em>International Journal of Retail &amp; Distribution Management, 31</em>(12), 605–617. <a href="https://doi.org/10.1108/09590550310507731" rel="noopener" target="_blank">10.1108/09590550310507731</a></li><li id="ref-16">Lee, Q. F. (2026). Beyond the unit price: Total landed cost optimization for SME sourcing. <em>Chmltech Online Journal, 106</em>(5). <a href="https://www.chmltech.com/post/beyond-the-unit-price-total-landed-cost-optimization-for-sme-sourcing" rel="noopener" target="_blank">www.chmltech.com/post/beyond-the-unit-price-total-landed-cost-optimization-for-…</a></li><li id="ref-17">Kolassa, S. (2022). Commentary on the M5 forecasting competition. <em>International Journal of Forecasting, 38</em>(4), 1562–1568. <a href="https://doi.org/10.1016/j.ijforecast.2021.08.006" rel="noopener" target="_blank">10.1016/j.ijforecast.2021.08.006</a></li></ol></section>
+    <section class="j-cite-box"><h2>How to cite this article</h2><p>Lee, Q. F. (2026). What Is a Better Forecast Worth? Accuracy, Safety Stock and Inventory Cost on a Year of Real Sales. <em>Chmltech Online Journal</em>, <em>106</em>(51). https://www.chmltech.com/post/what-is-a-better-forecast-worth-accuracy-safety-stock-and-inventory-cost-on-real-sales</p>
+      </section>
+  </article>
+  <aside class="aside-sticky j-aside">
+    <nav class="card j-toc" aria-label="Contents"><p class="eyebrow">Contents</p><ol><li><a href="#abstract">Abstract</a></li><li><a href="#sec-1">1. Introduction</a></li><li><a href="#sec-2">2. The Test</a></li><li><a href="#sec-3">3. What Each Forecast Is Worth</a></li><li><a href="#sec-4">4. What Accuracy Is Worth, and Where It Stops</a></li><li><a href="#sec-5">5. What Else Would Save Money</a></li><li><a href="#sec-6">6. Do the Answers Depend on the Costs?</a></li><li><a href="#sec-7">7. Discussion</a></li><li><a href="#sec-8">8. Conclusions</a></li><li><a href="#references">References</a></li></ol></nav>
+    <div class="card" style="padding:22px"><p class="eyebrow">Article</p><p style="font-size:14.5px;margin:6px 0 14px">Chmltech Online Journal<br>Volume 106, Issue 51</p>
+      <button type="button" class="btn btn-ghost" data-jdl>Download PDF</button><a class="btn btn-ghost" href="#code" style="margin-top:10px;justify-content:center;text-align:center">Python code</a></div>
+    <!--ail-side--><div class="card ail-side"><p class="eyebrow">AI Leadership series</p><h3>Leading AI in a small business</h3><p>Eleven short guides for owners: strategy, budget, rules, people and results.</p><a class="btn" href="../post/ai-is-a-leadership-decision-not-an-it-project">Start with Part 1</a><a class="ail-side-link" href="../ai-leadership-scorecard">Or take the free 24-question scorecard →</a></div><!--/ail-side-->
+    <div class="card card-dark" style="padding:24px"><p class="eyebrow">Work with Chmltech</p><h3 style="font-size:20px">Discuss this research</h3><p>Talk to us about applying it in your organization.</p><a class="btn" href="../contact" style="align-self:flex-start">Contact us</a></div>
+  </aside>
+</div></section>
+<section class="section sand j-related"><div class="container">
+  <div class="section-head"><div class="stack"><p class="eyebrow">AI for smart manufacturing series</p><h2 class="h-lg">More from this series</h2></div><a class="btn btn-ghost" href="../insights#cat=chmltech-online-journal">All journal articles</a></div>
+  <div class="grid grid-3"><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="the smart manufacturing ai stack for smes: a reference architecture and value map which ai uses pay back for a small manufacturer, and what each needs first: a five-layer architecture, a 14-use-case value map and a free scoring tool. smart manufacturing artificial intelligence small and medium-sized enterprises reference architecture ai readiness use-case prioritization multi-criteria decision analysis sensitivity analysis"><div class="thumb"><img src="../assets/media/covers/thumbs/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map">The Smart Manufacturing AI Stack for SMEs: A Reference Architecture and Value Map</a></h3><p class="muted">Which AI uses pay back for a small manufacturer, and what each needs first: a five-layer architecture, a 14-use-case value map and a free scoring tool.</p><p class="meta">Vol. 106, Issue 41 · Dec 21, 2026 · 21 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="predictive maintenance when failures are rare: condition alarms, remaining-life models and fixed intervals compared on cost how many recorded failures does predictive maintenance need before it beats a fixed overhaul interval? five policies compared on cost on nasa run-to-failure data. predictive maintenance condition-based maintenance remaining useful life health indicator preventive maintenance c-mapss small and medium-sized enterprises maintenance cost"><div class="thumb"><img src="../assets/media/covers/thumbs/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/predictive-maintenance-when-failures-are-rare-condition-alarms-remaining-life-models-and-fixed-intervals-compared-on-cost">Predictive Maintenance When Failures Are Rare: Condition Alarms, Remaining-Life Models and Fixed Intervals Compared on Cost</a></h3><p class="muted">How many recorded failures does predictive maintenance need before it beats a fixed overhaul interval? Five policies compared on cost on NASA run-to-failure data.</p><p class="meta">Vol. 106, Issue 42 · Dec 21, 2026 · 20 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="visual inspection with few defects: golden images, anomaly detection and supervised classifiers compared on cost how many good parts and how many defect pictures does automated visual inspection need before it pays? three methods compared on cost on the visa images. visual inspection anomaly detection machine vision quality control patchcore visa small and medium-sized enterprises cost of quality"><div class="thumb"><img src="../assets/media/covers/thumbs/visual-inspection-with-few-defects-golden-images-anomaly-detection-and-supervised-classifiers-compared-on-cost.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/visual-inspection-with-few-defects-golden-images-anomaly-detection-and-supervised-classifiers-compared-on-cost">Visual Inspection with Few Defects: Golden Images, Anomaly Detection and Supervised Classifiers Compared on Cost</a></h3><p class="muted">How many good parts and how many defect pictures does automated visual inspection need before it pays? Three methods compared on cost on the VisA images.</p><p class="meta">Vol. 106, Issue 43 · Dec 21, 2026 · 19 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="soft sensors when lab samples are few: how many lab results a model needs, and when to recalibrate it how many lab results a soft sensor needs to beat the last lab result, and how to keep it right as instruments drift, tested on the tennessee eastman plant. soft sensor inferential sensor partial least squares tennessee eastman process process analytics model recalibration small and medium-sized enterprises process manufacturing"><div class="thumb"><img src="../assets/media/covers/thumbs/soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/soft-sensors-when-lab-samples-are-few-how-many-lab-results-a-model-needs-and-when-to-recalibrate-it">Soft Sensors When Lab Samples Are Few: How Many Lab Results a Model Needs, and When to Recalibrate It</a></h3><p class="muted">How many lab results a soft sensor needs to beat the last lab result, and how to keep it right as instruments drift, tested on the Tennessee Eastman plant.</p><p class="meta">Vol. 106, Issue 44 · Dec 21, 2026 · 16 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="bayesian optimization or designed experiments? tuning a batch recipe with few trials and a runaway limit how many trial batches each way of tuning a recipe needs, and how many it trips, on a simulated exothermic batch reactor with a cooling limit. bayesian optimization design of experiments response surface recipe optimization batch reactor thermal runaway gaussian process small and medium-sized enterprises"><div class="thumb"><img src="../assets/media/covers/thumbs/bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit">Bayesian Optimization or Designed Experiments? Tuning a Batch Recipe with Few Trials and a Runaway Limit</a></h3><p class="muted">How many trial batches each way of tuning a recipe needs, and how many it trips, on a simulated exothermic batch reactor with a cooling limit.</p><p class="meta">Vol. 106, Issue 46 · Dec 21, 2026 · 19 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="cutting the demand charge at a small plant: load forecasts, battery peak shaving and power factor correction compared a year of 15-minute data from a small steel plant: what a battery saves on the demand charge, whether a load forecast helps, and what the power factor costs. peak shaving demand charge battery energy storage load forecasting gradient boosting power factor correction energy management small and medium-sized enterprises"><div class="thumb"><img src="../assets/media/covers/thumbs/cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared">Cutting the Demand Charge at a Small Plant: Load Forecasts, Battery Peak Shaving and Power Factor Correction Compared</a></h3><p class="muted">A year of 15-minute data from a small steel plant: what a battery saves on the demand charge, whether a load forecast helps, and what the power factor costs.</p><p class="meta">Vol. 106, Issue 47 · Dec 21, 2026 · 16 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="keeping plant ai alive: what upkeep three models need over three years, and what it costs every combination of four kinds of upkeep for three plant models, over 1,000 sets of assumptions: alarms and change control usually earn their keep. mlops model monitoring concept drift model maintenance predictive maintenance soft sensor visual inspection small and medium-sized enterprises"><div class="thumb"><img src="../assets/media/covers/thumbs/keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs">Keeping Plant AI Alive: What Upkeep Three Models Need Over Three Years, and What It Costs</a></h3><p class="muted">Every combination of four kinds of upkeep for three plant models, over 1,000 sets of assumptions: alarms and change control usually earn their keep.</p><p class="meta">Vol. 106, Issue 48 · Dec 21, 2026 · 16 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence inventory-management" data-search="do machine learning and pretrained models beat simple forecasts? a test on 3,000 products and a year of weekly sales gradient boosting and a pretrained model against spreadsheet methods on 3,000 products: alone they barely win, averaged with smoothing they do. demand forecasting exponential smoothing gradient boosting foundation models chronos-2 m5 forecast combination small and medium-sized enterprises"><div class="thumb"><img src="../assets/media/covers/thumbs/do-machine-learning-and-pretrained-models-beat-simple-forecasts-a-test-on-3000-products.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/do-machine-learning-and-pretrained-models-beat-simple-forecasts-a-test-on-3000-products">Do Machine Learning and Pretrained Models Beat Simple Forecasts? A Test on 3,000 Products and a Year of Weekly Sales</a></h3><p class="muted">Gradient boosting and a pretrained model against spreadsheet methods on 3,000 products: alone they barely win, averaged with smoothing they do.</p><p class="meta">Vol. 106, Issue 50 · Dec 22, 2026 · 14 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="vehicle routing for a small delivery fleet: a better solver or better stop times? a free solver beat a careful dispatcher by about 6%. learning real stop times and adding a 15% margin did more for on-time delivery. vehicle routing time windows last-mile delivery service time telematics machine learning pyvrp small and medium-sized enterprises"><div class="thumb"><img src="../assets/media/covers/thumbs/vehicle-routing-for-a-small-delivery-fleet-a-better-solver-or-better-stop-times.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/vehicle-routing-for-a-small-delivery-fleet-a-better-solver-or-better-stop-times">Vehicle Routing for a Small Delivery Fleet: A Better Solver or Better Stop Times?</a></h3><p class="muted">A free solver beat a careful dispatcher by about 6%. Learning real stop times and adding a 15% margin did more for on-time delivery.</p><p class="meta">Vol. 106, Issue 52 · Dec 22, 2026 · 14 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence operational-efficiency" data-search="how many options should a small manufacturer offer? the cost of variety and what order data can tell simulated firms with 60 variants did best with about half. a one-line cost rule or a choice model on past quotes shows which to drop. product variety product customization assortment planning complexity cost discrete choice substitution configurator small and medium-sized enterprises"><div class="thumb"><img src="../assets/media/covers/thumbs/how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell">How Many Options Should a Small Manufacturer Offer? The Cost of Variety and What Order Data Can Tell</a></h3><p class="muted">Simulated firms with 60 variants did best with about half. A one-line cost rule or a choice model on past quotes shows which to drop.</p><p class="meta">Vol. 106, Issue 53 · Dec 22, 2026 · 14 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence process-engineering" data-search="designing a lighter bracket with few simulations: what ai-assisted design adds and where it misleads ai models called 240 bracket designs safe and two passed the check. a simple thickness rule and a guided search found light designs that hold. design optimization surrogate model bayesian optimization topology optimization finite element analysis generative design lightweight design small and medium-sized enterprises"><div class="thumb"><img src="../assets/media/covers/thumbs/designing-a-lighter-bracket-with-few-simulations-what-ai-assisted-design-adds-and-where-it-misleads.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/designing-a-lighter-bracket-with-few-simulations-what-ai-assisted-design-adds-and-where-it-misleads">Designing a Lighter Bracket With Few Simulations: What AI-Assisted Design Adds and Where It Misleads</a></h3><p class="muted">AI models called 240 bracket designs safe and two passed the check. A simple thickness rule and a guided search found light designs that hold.</p><p class="meta">Vol. 106, Issue 54 · Dec 22, 2026 · 14 min read</p></div></article></div>
+</div></section>
+<dialog class="j-dialog" id="jdl" aria-labelledby="jdl-title" data-pdf="../assets/journal/pdf/chmltech-journal-vol106-issue51.pdf" data-fname="Chmltech-Journal-Vol106-Issue51.pdf" data-title="What Is a Better Forecast Worth? Accuracy, Safety Stock and Inventory Cost on a Year of Real Sales" data-ref="Vol. 106, Issue 51">
+  <form method="dialog" class="form j-dl-form" novalidate>
+    <button type="button" class="j-dl-close" aria-label="Close">×</button>
+    <p class="eyebrow">Chmltech Online Journal · Vol. 106, Issue 51</p>
+    <h2 class="h-md" id="jdl-title">Download the PDF</h2>
+    <p class="muted j-dl-paper">What Is a Better Forecast Worth? Accuracy, Safety Stock and Inventory Cost on a Year of Real Sales</p>
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="field"><label for="jdl-name">Full name</label><input id="jdl-name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="jdl-email">Work email</label><input id="jdl-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="jdl-company">Company <span class="hint">(optional)</span></label><input id="jdl-company" name="company" autocomplete="organization"></div>
+    <label class="j-dl-consent"><input type="checkbox" name="updates" value="Yes"> Send me occasional updates on new Chmltech research and services. I can unsubscribe at any time.</label>
+    <p class="j-dl-note">We use your details to record this request and may follow up about it. See our <a href="../privacy" target="_blank" rel="noopener">privacy notice</a>.</p>
+    <button type="submit" class="btn">Download PDF</button>
+    <p class="form-status" role="status" tabindex="-1"></p>
+  </form>
+</dialog>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "What Is a Better Forecast Worth? Accuracy, Safety Stock and Inventory Cost on a Year of Real Sales", "name": "What Is a Better Forecast Worth? Accuracy, Safety Stock and Inventory Cost on a Year of Real Sales", "abstract": "A better forecast is only worth what it saves in stock and lost sales. This paper takes the forecasts of a companion paper, from a 13-week average to gradient boosting and a pretrained model, and lets each set the weekly orders of 3,000 products from three stores over a year of real sales worth $4.3 million. With a two-week lead time, two repairs without AI brought most of the gain. A safety stock based on each product's own variability, instead of a fixed number of weeks of cover, cut holding cost and lost margin by 22%; exponential smoothing instead of the 13-week average cut them by 15%; both together by 27%. Averaging smoothing with two AI methods added 3%. The spread of past sales served as well as recorded forecast errors, so a firm can start without a forecast archive. With real methods, a tenth less error was worth 4% to 6% of the cost. Charging one dollar for every order line halved the saving from the better rule, since it orders more often. With a ten-week lead time, gradient boosting beat the usual smoothing by 10%, but a slower smoothing by only 3%. A small firm should give each product its own safety stock, use a simple forecast that suits its lead time, and test an AI forecast on its own past year, in dollars, before paying for it.", "keywords": "inventory control, safety stock, demand forecasting, forecast accuracy, service level, lead time, gradient boosting, small and medium-sized enterprises", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Person", "@id": "https://www.chmltech.com/about#quak-foo-lee", "name": "Quak Foo Lee", "url": "https://www.chmltech.com/about"}, "publisher": {"@type": "Organization", "@id": "https://www.chmltech.com/#organization", "name": "Chmltech Ltd.", "logo": {"@type": "ImageObject", "url": "https://www.chmltech.com/assets/img/chmltech-logo.png"}}, "isPartOf": {"@type": "PublicationIssue", "issueNumber": "51", "isPartOf": {"@type": "PublicationVolume", "volumeNumber": "106", "isPartOf": {"@type": "Periodical", "name": "Chmltech Online Journal"}}}, "mainEntityOfPage": "https://www.chmltech.com/post/what-is-a-better-forecast-worth-accuracy-safety-stock-and-inventory-cost-on-real-sales", "citation": ["Goltsos, T. E., Syntetos, A. A., Glock, C. H., &amp; Ioannou, G. (2022). Inventory – forecasting: Mind the gap. European Journal of Operational Research, 299(2), 397–419.", "Syntetos, A. A., Nikolopoulos, K., &amp; Boylan, J. E. (2010). Judging the judges through accuracy-implication metrics: The case of inventory forecasting. International Journal of Forecasting, 26(1), 134–143.", "Petropoulos, F., Wang, X., &amp; Disney, S. M. (2019). The inventory performance of forecasting methods: Evidence from the M3 competition data. International Journal of Forecasting, 35(1), 251–265.", "Theodorou, E., Spiliotis, E., &amp; Assimakopoulos, V. (2025). Forecast accuracy and inventory performance: Insights on their relationship from the M5 competition data. European Journal of Operational Research, 322(2), 414–426.", "Theodorou, E., &amp; Spiliotis, E. (2023). Better forecasts or more appropriate stock control policies? Foresight: The International Journal of Applied Forecasting, (68), 40–44.", "Spiliotis, E., Makridakis, S., Kaltsounis, A., &amp; Assimakopoulos, V. (2021). Product sales probabilistic forecasting: An empirical evaluation using the M5 competition data. International Journal of Production Economics, 240, 108237.", "Kourentzes, N., Trapero, J. R., &amp; Barrow, D. K. (2020). Optimising forecasting models for inventory planning. International Journal of Production Economics, 225, 107597.", "Trapero, J. R., Cardós, M., &amp; Kourentzes, N. (2019). Quantile forecast optimal combination to enhance safety stock estimation. International Journal of Forecasting, 35(1), 239–250.", "Lee, Q. F. (2026). Do machine learning and pretrained models beat simple forecasts? A test on 3,000 products and a year of weekly sales. Chmltech Online Journal, 106(50).", "Gardner, E. S., Jr. (2006). Exponential smoothing: The state of the art—Part II. International Journal of Forecasting, 22(4), 637–666.", "Lee, Q. F. (2026). Beyond the formula: Setting safety stock with Monte Carlo simulation. Chmltech Online Journal, 106(3).", "Kaggle. (2024). M5 Forecasting Accuracy dataset [Data set]. Zenodo.", "Silver, E. A., Pyke, D. F., &amp; Thomas, D. J. (2017). Inventory and production management in supply chains (4th ed.). CRC Press.", "Prak, D., Teunter, R., &amp; Syntetos, A. (2017). On the calculation of safety stocks when demand is forecasted. European Journal of Operational Research, 256(2), 454–461.", "Corsten, D., &amp; Gruen, T. (2003). Desperately seeking shelf availability: An examination of the extent, the causes, and the efforts to address retail out-of-stocks. International Journal of Retail &amp; Distribution Management, 31(12), 605–617.", "Lee, Q. F. (2026). Beyond the unit price: Total landed cost optimization for SME sourcing. Chmltech Online Journal, 106(5).", "Kolassa, S. (2022). Commentary on the M5 forecasting competition. International Journal of Forecasting, 38(4), 1562–1568."], "image": "https://www.chmltech.com/assets/media/covers/what-is-a-better-forecast-worth-accuracy-safety-stock-and-inventory-cost-on-real-sales.jpg"}</script>
+<!--exam-hub:post--><section class="section xc-sec"><div class="container stack"><p class="eyebrow">Test what you have read</p><h2 class="h-md">Free AI &amp; Agents practice exams</h2><p class="muted">Interactive exams with an explanation for every answer. No sign-up.</p><div class="xc-grid"><a class="xc" href="../exams/ai-agents/Harness_Engineering_Qualification_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 7l3 9M16 7l-3 9M8.2 6h7.6"/></svg></span><b>AI Harness Engineering Qualification Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc" href="../exams/ai-agents/AI_Product_Architect_100Q_RealWorld_Exam_V6"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M10 9v11"/></svg></span><b>AI Product Architect RealWorld Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc" href="../exams/ai-agents/LLM_Evaluation_and_Observability_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 7l3 9M16 7l-3 9M8.2 6h7.6"/></svg></span><b>LLM Evaluation &amp; Observability Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc xc-all" href="../ai-practice-exams"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.6-.9 3 15.5-3.6.9z"/></svg></span><b>All 24 AI &amp; Agents practice exams</b><span class="xc-m">The full exam library</span><span class="xc-b">Browse all</span></a></div></div></section>
+<!--/exam-hub:post-->
+</main>
+<footer class="site-footer">
+  <div class="container top">
+    <div class="col">
+      <span class="brandline"><img src="../assets/img/chmltech-mark.png" alt="" width="44" height="44"><span>Chmltech</span></span>
+      <span>AI, Digital Transformation &amp; Operational Excellence for Canadian SMEs.</span>
+    </div>
+    <div class="col">
+      <span class="title">Explore</span>
+      <a href="../industries">Industries</a>
+      <a href="../solutions">Solutions</a>
+      <a href="../training">Training</a>
+      <a href="../courses">Free courses</a>
+      <a href="../training">Free practice exams</a>
+      <a href="../insights">Insights</a>
+      <a href="../funding">Funding finder</a>
+      <a href="../business-strategy-toolkit">SME toolkits</a>
+      <a href="../ai-tools">AI tools landscape</a>
+      <a href="../open-source-llm-leaderboard">Open-source models</a>
+      <a href="../projects">Projects</a>
+      <a href="../about">About Chmltech</a>
+    </div>
+    <div class="col">
+      <span class="title">Contact</span>
+      <span>Chmltech Ltd.</span>
+      <span>Vancouver, British Columbia, Canada</span>
+      <a href="mailto:info@chmltech.com">info@chmltech.com</a>
+      <a href="../book">Book a strategy call</a>
+    </div>
+    <div class="col">
+      <span class="title">Follow</span>
+      <!-- TODO: replace with Chmltech profile URLs -->
+      <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
+      <a href="https://twitter.com/" rel="noopener">X (Twitter)</a>
+    </div>
+  </div>
+  <div class="container bottom">
+    <span>© <span data-year>2026</span> Chmltech Ltd. All rights reserved. · <a href="../privacy">Privacy</a></span>
+    <span>Advisory Services · Business Consulting · Executive Coaching</span>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=60d2bb4b" defer></script>
+<script src="../assets/js/journal.js?v=ef88a89c" defer></script>
+<script src="../assets/js/vendor/katex/katex.min.js" defer></script>
+<script src="../assets/js/vendor/katex/auto-render.min.js" defer></script>
+<script src="../assets/js/math.js?v=32bece4b" defer></script>
+</body>
+</html>
