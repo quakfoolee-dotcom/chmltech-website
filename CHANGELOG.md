@@ -1,5 +1,9 @@
 # Changelog
 
+## V5.171 — 2026-12-23
+- **Courses page, topic filter:** two new topics. "Leadership" holds Frontline Supervisor Essentials, Change Management Foundations, and Stakeholders, Communication and Resistance. "Project management" holds Project Management Fundamentals and Project Leadership for Operational Excellence (moved from Operations).
+- Topic label "Cyber Security" is now "Cybersecurity", so all topics use the same capitals.
+
 ## V5.170 — 2026-12-23
 - **Eight new free courses (38 in total)**, all with one structure: 16 lessons in four modules, three labs (sorting, calculator, five-decision scenario), six figures, a 20-question exam and a one-page plan in the last lesson. Sources in `content/courses/src/`:
   - Root Cause Analysis and Problem Solving; Process Safety and HAZOP Fundamentals; Project Management Fundamentals; Equipment Sizing for Process Engineers; Warehouse Operations and Layout; AI for Operations and Engineering Work; Maintenance and Reliability Basics; Frontline Supervisor Essentials.
