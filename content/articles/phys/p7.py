@@ -61,9 +61,9 @@ esc = html.escape
 
 def chart():
     src = {**P.SHARED, **SOURCES}
-    data = [dict(id=d[0], name=d[2], type=d[3], ca=d[4], badge=P.ev(d[6], d[7]), task=d[8], fig=d[9], date=d[10], nd=d[11], url=src[d[12]][1], src=src[d[12]][0], end=d[5]) for d in DEPLOY]
+    data = [dict(id=d[0], name=d[2], type=d[3], ca=d[4], badge=P.ev(d[6], d[7], bare=True), task=d[8], fig=d[9], date=d[10], nd=d[11], url=src[d[12]][1], src=src[d[12]][0], end=d[5]) for d in DEPLOY]
     rows = ""
-    for w, t in (("independent", "Independently reported"), ("user", "The user says so"), ("vendor", "The vendor says so")):
+    for w, t in (("independent", "Independent report"), ("user", "Source: the user"), ("vendor", "Source: supplier")):
         cells = ""
         for s in ("announced", "pilot", "production"):
             c = "".join(f'<button type="button" class="ph7-chip" data-id="{d[0]}" aria-pressed="{"true" if d[0] == "bmw2" else "false"}">{icon(d[3])}<span>{esc(d[1])}'
@@ -88,8 +88,8 @@ def chart():
 <figcaption>Figure 1. Twelve deployments by stage and by source. Choose one to see its record, or filter by type and by Canada. The same facts are in Table 2.</figcaption></figure>"""
 
 def table():
-    r = "".join(f'<tr><td><strong>{esc(d[2])}</strong>{P.cite(d[12])}<br>{P.ev(d[6], d[7])}{" Ended." if d[5] else ""}</td><td>{esc(d[8])}</td><td>{esc(d[9])} ({d[10]})</td><td>{esc(d[11])}</td></tr>' for d in DEPLOY)
-    return f'<div class="ph7-t"><table><thead><tr><th>Deployment and label</th><th>Task</th><th>Published figure</th><th>Not disclosed</th></tr></thead><tbody>{r}</tbody></table></div>'
+    r = "".join(f'<tr><td><strong>{esc(d[2])}</strong>{P.cite(d[12])}<br>{P.ev(d[6], d[7], bare=True)}{". Ended." if d[5] else ""}</td><td>{esc(d[8])}</td><td>{esc(d[9])} ({d[10]})</td><td>{esc(d[11])}</td></tr>' for d in DEPLOY)
+    return f'<div class="ph7-t"><table><thead><tr><th>Deployment and note</th><th>Task</th><th>Published figure</th><th>Not disclosed</th></tr></thead><tbody>{r}</tbody></table></div>'
 
 def fig2():
     X0, W = 20, 720; s = P.txt(X0, 24, "What happened in 100,000 tries", bold=True, fs=14); x = X0
@@ -111,20 +111,20 @@ def body():
 <p>Ninety thousand parts. That is the best-documented result a humanoid robot has produced in a factory, and you will probably see it on a supplier's slide. It is a real number, confirmed by the factory that used the robot. It also came from one task and one pilot that has ended, with no published count of how often a person had to help.</p>
 <p>This article reviews {N} named deployments in the same way: what the robot did, who says so and what is missing. By the end you will be able to decide how much weight a claim deserves, and whether any of these cases is close enough to your work to justify a phone call.</p>
 
-<h2>A label with two parts</h2>
-<p>Every deployment in this series carries a label that answers two separate questions: how far along is it, and who says so? The second matters as much as the first. A supplier can describe a robot as in production and be right, but the supplier also chooses which numbers you see.</p>
-{P.cap(1, "The two parts of an evidence label")}
-<table><thead><tr><th>Label</th><th>Meaning</th><th>How to treat it</th></tr></thead><tbody>
+<h2>A note with two parts</h2>
+<p>Every deployment in this series carries a note that answers two separate questions: how far along is it, and whose information is it? The second matters as much as the first. A supplier can describe a robot as in production and be right, but the supplier also chooses which numbers you see.</p>
+{P.cap(1, "The two parts of an evidence note")}
+<table><thead><tr><th>Note</th><th>Meaning</th><th>How to treat it</th></tr></thead><tbody>
 <tr><td><strong>In production</strong></td><td>Doing routine paid work at a site</td><td>Ask what share of shifts it runs</td></tr>
 <tr><td><strong>Pilot</strong></td><td>A real site, for a limited time or scope</td><td>Ask what happened when it ended</td></tr>
 <tr><td><strong>Announced</strong></td><td>Signed, planned or just starting</td><td>No evidence of performance yet</td></tr>
 <tr><td><strong>Research</strong></td><td>A laboratory result or paper</td><td>Shows what may be possible</td></tr>
-<tr><td><strong>Independently reported</strong></td><td>A third party measured it, or a journalist reported it first-hand</td><td>Strongest, and rare</td></tr>
-<tr><td><strong>Reported by its authors</strong></td><td>Researchers testing their own method</td><td>Open about method, but not a site and not a check by others</td></tr>
-<tr><td><strong>Confirmed by the user</strong></td><td>The operating company says so itself</td><td>Good, though companies prefer to publish successes</td></tr>
-<tr><td><strong>Vendor-reported</strong></td><td>The supplier says so, or a news story repeats the supplier</td><td>A lead to check</td></tr>
+<tr><td><strong>Source: an independent report</strong></td><td>A third party measured it, or a journalist reported it first-hand</td><td>Strongest, and rare</td></tr>
+<tr><td><strong>Source: the study&rsquo;s authors</strong></td><td>Researchers testing their own method</td><td>Open about method, but not a site and not a check by others</td></tr>
+<tr><td><strong>Source: the company using it</strong></td><td>The operating company says so itself</td><td>Good, though companies prefer to publish successes</td></tr>
+<tr><td><strong>Source: the supplier</strong></td><td>The supplier says so, or a news story repeats the supplier</td><td>A lead to check</td></tr>
 </tbody></table>
-<p>Three rules keep the labels honest. A signed contract is never counted as production. When the stage is unclear, the lower one is used. And the second half follows who published the evidence, so a customer quoted in a supplier&rsquo;s case study does not make it the customer&rsquo;s.</p>
+<p>The stage is our own reading of the evidence, and three rules keep it honest. A signed contract is never counted as production. When the stage is unclear, the lower one is used. The source half of the note follows who published the evidence, so a customer quoted in a supplier&rsquo;s case study does not make it the customer&rsquo;s.</p>
 
 <h2>Twelve deployments, placed by evidence</h2>
 <p>These cases were chosen because a named site and an openable source exist. They are not a random sample, and quiet failures rarely get a press release, so the true picture is likely less flattering than this one.</p>
@@ -151,7 +151,7 @@ def body():
 <p>Conagra's poster needs a closer look. The leaks it found are worth close to US$7,500 a year. A much larger figure, about US$81,000, is an estimate for equipment faults caught early.{c("p7_conagra")} The first can be checked on a meter. The second depends on what you believe would have failed. When a supplier shows you a total, ask for the two kinds of saving separately.</p>
 
 <h2>The Canadian cases</h2>
-<p>Canada has {NUM[sum(d[4] for d in DEPLOY)]} cases here and very few numbers. The president of Toyota Motor Manufacturing Canada confirmed the choice of Digit after a year of testing, and the plan was for seven robots from April 2026.{c("tmmcams")} No results from the pilot are public, and this review found no confirmation that the larger group has started. The label therefore stays at pilot.</p>
+<p>Canada has {NUM[sum(d[4] for d in DEPLOY)]} cases here and very few numbers. The president of Toyota Motor Manufacturing Canada confirmed the choice of Digit after a year of testing, and the plan was for seven robots from April 2026.{c("tmmcams")} No results from the pilot are public, and this review found no confirmation that the larger group has started. The stage therefore stays at pilot.</p>
 <p>F{amp}P is the case closest to a mid-sized manufacturer. Autonomique, which supplies the software, describes it as past the pilot stage and running on a production line. F{amp}P itself is not quoted.{c("fp")} Suncor's page says both 14 and 19 trucks are equipped at Mildred Lake, with 21 more conversions planned by year-end.{c("p7_suncor")} It credits the trucks with better productivity and gives no figure.</p>
 
 <h2>What the evidence adds up to</h2>
@@ -176,7 +176,7 @@ def body():
 
 <h2>What to do this month</h2>
 <ol>
-<li>Take one claim you have been sent and give it both parts of the label. Look for the user's own statement.</li>
+<li>Take one claim you have been sent and give it both parts of the note. Look for a statement from the company using it.</li>
 <li>Send the five questions to that supplier. File the unanswered ones as risks to test.</li>
 <li>Pick the case in Table 2 nearest to your own task and list every difference: part, volume, staff, shift pattern.</li>
 <li>Start recording your own baseline for that task: parts per hour, defects and stops, over two weeks to start; a pilot needs four ({P.link(9)}). Without it you cannot judge any robot, including yours.</li>

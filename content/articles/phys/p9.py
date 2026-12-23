@@ -159,6 +159,7 @@ def body():
 <p>Simple payback ignores tax, financing and ramp-up. It assumes your operator&rsquo;s pace; if the cell runs at 80% of that, cut the hours by 20%. And freed hours become cash only when they replace overtime, avoid a hire or make parts you can sell.</p>
 
 <h2>Leasing: read the fee against the hour</h2>
+{P.key()}
 <p>With robots as a service, you pay a fee and the supplier keeps the machine and most of the repair risk. We found few published fees. An August 2025 New York Times report gave two for stacking boxes: about US$23 an hour for a robot rented to a food plant {P.ev("production", "independent")}, and about US$4,950 a month for a leased palletizer{P.cite("p9_rent")}. Both are simpler jobs than tending mixed parts. So read the lease row as a best case: it leaves out guarding, integration and training on your parts, which a supplier may charge separately.</p>
 <p>The monthly figure converts to about CA${4950*FX:,.0f}, so we used CA${FEE:,} plus CA${OWN:,} a year of the shop&rsquo;s own costs. On two full shifts the lease leaves {money(B("lease")/12)} a month. On the castings alone it loses {money(-B("lease", JOB)/12)} a month. It needs about {round(lease_be, -2):,.0f} scheduled hours a year to break even, in the base case.</p>
 <p>The hourly figure converts to CA${fee_h:.2f}. In the base case, one scheduled hour is worth CA${per:.2f} to the shop. Billed on every scheduled hour, the fee takes all of the benefit. What a lease does buy is the right to stop.</p>
