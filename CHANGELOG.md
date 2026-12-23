@@ -1,5 +1,21 @@
 # Changelog
 
+## V5.168 — 2026-12-23
+- **New nine-part Insights series: "Physical AI series"**, from theory (Parts 1–3) to use cases (Parts 4–6) and real-world applications (Parts 7–9), with interactive figures (3D models in Parts 2, 3, 5 and 6) and links to the three Physical AI journal papers (Vol. 105, Issues 1–3):
+  - Part 1, "What Physical AI Is, and What It Is Not" (`post/what-physical-ai-is-and-what-it-is-not`)
+  - Part 2, "How a Robot Learns: Vision-Language-Action and World Models" (`post/how-robots-learn-vision-language-action-and-world-models`)
+  - Part 3, "Train in Simulation, Work in Reality: Why Robot Demos Fail on Site" (`post/train-in-simulation-work-in-reality-why-robot-demos-fail-on-site`)
+  - Part 4, "Where Physical AI Fits in a Small Factory" (`post/where-physical-ai-fits-in-a-small-factory`)
+  - Part 5, "Moving Material: Mobile Robots, Forklifts or Humanoids?" (`post/mobile-robots-forklifts-or-humanoids-moving-material`)
+  - Part 6, "Robots That Inspect: Drones, Quadrupeds and Crawlers in Process Plants" (`post/robots-that-inspect-drones-quadrupeds-and-crawlers-in-process-plants`)
+  - Part 7, "What Physical AI Deployments Have Actually Delivered" (`post/what-physical-ai-deployments-have-actually-delivered`)
+  - Part 8, "Safety, Standards and Cybersecurity Before You Buy a Robot That Learns" (`post/physical-ai-safety-standards-and-cybersecurity-before-you-buy`)
+  - Part 9, "Your First Physical AI Project: Cost, Payback and a 90-Day Pilot" (`post/your-first-physical-ai-project-cost-payback-and-a-90-day-pilot`)
+  - Draft V1 had an independent reference check, content red team and figure test; the published text is Draft V2 with their corrections (`content/articles/phys/CHANGELOG_Physical_AI_Series.md`). V2 has not had a second independent review.
+  - Rechecked on December 23, 2026: Bill C-43 still in House committee, PacifiCan's tariff program still open, the Bank of Canada rate in Part 9, and WorkSafeBC guideline G12.83 (still names the 2014 edition of CSA Z434).
+  - Source: `content/articles/phys/` (`pcommon.py` shared foundation, `pmodel.py` numbers, `p1.py` … `p9.py`, `build.py`, `check.py`); styles `assets/css/phys.css`, `phys1.css` … `phys9.css`; scripts `assets/js/phys1.js` … `phys9.js`.
+- Insights: the series joins the "AI & Digital" shelf; Parts 1, 4 and 6–9 are in "Apply AI on the plant floor" and Part 5 in "Run a leaner warehouse". Listing counts (292 articles), sitemap and llms.txt updated.
+
 ## V5.167 — 2026-12-22
 - **Five new Chmltech Online Journal papers: Vol. 106, Issues 50–54, the planning, supply chain and product track of the "AI for smart manufacturing" series** (Division of Artificial Intelligence and Machine Learning). Each has a downloadable Python model, a PDF, a cover and schematic illustrations. Draft V1 had an independent reference check and red team; the published text is Draft V3 with their corrections and 16 added schematics. The corrected versions have not had a second review.
   - **Issue 50, "Do Machine Learning and Pretrained Models Beat Simple Forecasts?"** (`post/do-machine-learning-and-pretrained-models-beat-simple-forecasts-a-test-on-3000-products`): fourteen forecasting methods on 3,000 products of the public M5 data.

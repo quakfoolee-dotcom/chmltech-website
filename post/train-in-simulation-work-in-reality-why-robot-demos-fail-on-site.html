@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Train in Simulation, Work in Reality: Why Robot Demos Fail on Site</title>
+<meta name="description" content="Why a robot that is perfect in a demo struggles on your floor, and how to write a site acceptance test with clear pass and fail numbers.">
+<link rel="canonical" href="https://www.chmltech.com/post/train-in-simulation-work-in-reality-why-robot-demos-fail-on-site">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chmltech Ltd.">
+<meta property="og:title" content="Train in Simulation, Work in Reality: Why Robot Demos Fail on Site">
+<meta property="og:description" content="Why a robot that is perfect in a demo struggles on your floor, and how to write a site acceptance test with clear pass and fail numbers.">
+<meta property="og:image" content="https://www.chmltech.com/assets/media/covers/train-in-simulation-work-in-reality-why-robot-demos-fail-on-site.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/styles.css?v=0ea1fd53">
+<meta property="og:url" content="https://www.chmltech.com/post/train-in-simulation-work-in-reality-why-robot-demos-fail-on-site">
+<meta property="og:locale" content="en_CA">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:author" content="https://www.chmltech.com/about">
+<script type="application/ld+json" data-seo="v1">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.chmltech.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://www.chmltech.com/insights"},{"@type":"ListItem","position":3,"name":"Train in Simulation, Work in Reality: Why Robot Demos Fail on Site","item":"https://www.chmltech.com/post/train-in-simulation-work-in-reality-why-robot-demos-fail-on-site"}]}]}</script>
+<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)chmltech\.com$/.test(l.location.hostname))return;try{var q=new URLSearchParams(l.location.search).get("notrack");if(q==="on")localStorage.setItem("chm_notrack","1");if(q==="off")localStorage.removeItem("chm_notrack");if(q)alert("Chmltech analytics "+(q==="on"?"OFF":"ON")+" for this browser.");if(localStorage.getItem("chm_notrack")==="1")return;}catch(e){}c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zcd5uqw2cz");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../"><img src="../assets/img/chmltech-logo.png" alt="Chmltech" width="85" height="62"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Primary">
+      <a href="../">Home</a>
+      <a href="../industries">Industries</a>
+      <a href="../solutions">Solutions</a>
+      <a href="../training">Training</a>
+      <a href="../insights">Insights</a>
+      <a href="../courses">Courses</a>
+      <div class="nav-dd" data-nav-dd><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-ai">AI<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-dd-menu" id="nav-dd-ai"><a href="../llm-leaderboard"><strong>AI Models</strong><span>LLM leaderboard: scores and cost</span></a><a href="../open-source-llm-leaderboard"><strong>Open-Source Models</strong><span>Hugging Face models you can run yourself</span></a><a href="../ai-tools"><strong>AI Tools Landscape</strong><span>1,019 tools mapped, with cost per output</span></a><a href="../post/ai-is-a-leadership-decision-not-an-it-project" class="nav-dd-sep"><strong>AI Leadership series</strong><span>11 guides for owners: strategy, budget, rules, people</span></a></div></div>
+      <div class="nav-dd" data-nav-dd><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-tk">Toolkits<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-dd-menu" id="nav-dd-tk"><a href="../business-strategy-toolkit"><strong>Business Strategy</strong><span>PESTLE, Five Forces, competitors, SWOT, TOWS</span></a><a href="../digital-ai-adoption-toolkit"><strong>Digital &amp; AI Adoption</strong><span>AI use cases, scoring and a three-pilot plan</span></a><a href="../operations-excellence-toolkit"><strong>Operations Excellence</strong><span>OEE, waste walk, 5-Why and an improvement plan</span></a><a href="../financial-health-toolkit"><strong>Financial Health &amp; Cash</strong><span>Cash cycle, ratio check and a 13-week cash flow</span></a></div></div>
+      <a href="../digital-assessment">Digital Assessment</a>
+      <a href="../funding">Funding</a>
+      <a href="../contact">Contact</a>
+      <a class="btn" href="../book">Book Online</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero dark" style="padding-bottom:72px">
+  <div class="container stack-lg">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../insights">Insights</a></p>
+    <div class="tags"><a href="../insights#cat=artificial-intelligence">Artificial Intelligence</a><a href="../insights#cat=operational-efficiency">Operational Efficiency</a></div>
+    <p class="series" style="margin:0;font-size:15px;font-weight:600;letter-spacing:.03em;color:var(--green)">Physical AI series · Part 3 of 9</p>
+    <h1 class="h-xl" style="font-size:clamp(34px,4.4vw,54px)">Train in Simulation, Work in Reality: Why Robot Demos Fail on Site</h1>
+    <p class="post-meta"><span>Quak Foo Lee</span><span>Dec 23, 2026</span><span>10 min read</span></p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px"><div class="container layout-aside">
+  <article class="prose"><details class="a-toc-m" data-toc><summary>Contents</summary><ol><li><a href="#why-robots-practise-in-simulation">Why robots practise in simulation</a></li><li><a href="#what-the-simulator-gets-wrong-in-a-fabrication-shop">What the simulator gets wrong in a fabrication shop</a></li><li><a href="#try-it-move-the-cell-from-demo-day-to-your-floor">Try it: move the cell from demo day to your floor</a></li><li><a href="#how-suppliers-narrow-the-gap">How suppliers narrow the gap</a></li><li><a href="#long-tasks-multiply-small-misses">Long tasks multiply small misses</a></li><li><a href="#why-20-clean-cycles-prove-little">Why 20 clean cycles prove little</a></li><li><a href="#a-site-acceptance-test-for-the-example-shop">A site acceptance test for the example shop</a></li><li><a href="#make-the-floor-easier">Make the floor easier</a></li><li><a href="#what-to-do-this-month">What to do this month</a></li><li><a href="#the-series">The series</a></li><li><a href="#sources">Sources</a></li></ol></details>
+
+<link rel="stylesheet" href="../assets/css/oee.css?v=e73104f8"><link rel="stylesheet" href="../assets/css/phys.css?v=6734c95f"><link rel="stylesheet" href="../assets/css/phys3.css?v=58646563">
+<p>Picture a demo. A robot arm at the supplier's showroom picks steel blanks from a tray and sets them in a fixture, 20 times, without a miss. Three months later the same arm stands in a 45-person metal shop in Vancouver. The blanks now carry a film of oil. Evening sun comes through the bay door. The tray sits a finger's width from where it sat yesterday. The arm closes on air, tries again, and waits for someone to help.</p>
+<p>The demo was honest. It answered a small question: can this robot do this task here, today? You need to know whether it can do your task, on your floor, on a bad day. This article explains why the two answers differ, then gives you a site acceptance test with pass and fail numbers that you can put in a purchase order.</p>
+
+<h2 id="why-robots-practise-in-simulation">Why robots practise in simulation</h2>
+<p>Practice on real machines is slow, breaks things and needs a person to reset the scene. In a simulator, thousands of copies of a robot can practise at once, at any hour, and a dropped part costs nothing. <a href="how-robots-learn-vision-language-action-and-world-models">Part&nbsp;2</a> explains how that practice becomes a learned policy, the trained model that decides each movement.</p>
+<p>The simulator also supplies synthetic data: computer-made pictures and sensor readings, each already labelled with the right answer.</p>
+<p>The catch is that the policy becomes expert at the simulator. Wherever the simulator is wrong, the policy has learned the wrong thing with complete confidence. The drop in performance from simulation to site is called the <strong>sim-to-real gap</strong>.</p>
+
+<h2 id="what-the-simulator-gets-wrong-in-a-fabrication-shop">What the simulator gets wrong in a fabrication shop</h2>
+<p>A fabrication shop is a hard place to simulate, because so much depends on surfaces touching and on light bouncing off metal. Table 1 lists six differences to look for.</p>
+<p class="oee-cap">Table 1. Where a simulated cell and a fabrication shop part ways</p>
+<table>
+<tr><th>What differs</th><th>In the simulator</th><th>On your floor</th><th>What you see</th></tr>
+<tr><td>Friction</td><td>One value for steel on rubber</td><td>Dry, oily, dusty and galvanized parts in one shift</td><td>Parts slip during the lift</td></tr>
+<tr><td>Contact</td><td>Clean edges, stiff bodies</td><td>Burrs, bowed blanks, two sheets stuck together</td><td>Jams, double picks, parts that will not seat</td></tr>
+<tr><td>Lighting</td><td>Steady and even</td><td>Sun through the bay door, welding flash, a dead lamp</td><td>Fine at noon, poor at 7 p.m.</td></tr>
+<tr><td>Reflective metal</td><td>Every surface is visible</td><td>Bright steel and aluminium leave holes in the 3D image</td><td>The arm reaches beside the part</td></tr>
+<tr><td>Delays</td><td>Camera, computer and arm act at once</td><td>Each adds a short lag</td><td>Overshoot, worse at speed</td></tr>
+<tr><td>Wear</td><td>The robot is always new</td><td>Worn finger pads, joint play, a bumped camera bracket</td><td>Slow decline over weeks</td></tr>
+</table>
+<p>The reflective metal problem is well documented. Researchers who picked steel parts from bins found that shine left their depth images with large gaps.<sup class="ph-cite"><a href="#src-1" aria-label="Source 1">[1]</a></sup> Glossy and dark surfaces trouble industrial depth cameras in general.<sup class="ph-cite"><a href="#src-2" aria-label="Source 2">[2]</a></sup> If your parts are bright, ask to see the camera's raw depth image of <em>your</em> part under <em>your</em> lights. It tells you more than a video.</p>
+
+<h2 id="try-it-move-the-cell-from-demo-day-to-your-floor">Try it: move the cell from demo day to your floor</h2>
+<p>In Figure 1, the robot trained on one perfect simulation looks slightly better on demo day. Change the conditions and the order reverses. With evening light, some oil and a 10 mm position error, its illustrated success rate falls from 99.5% to 43%, while the robot trained on varied simulation holds at 86%.</p>
+<figure class="ph-fig ph3" id="ph3">
+<div class="ph-box">
+<div class="ph-stagebox" id="ph3-stage"><canvas role="img" aria-label="A generic robot arm picks metal parts from a tray and places them on a second tray. Picks fail more often as the light, the oil and the part positions move away from demo conditions."></canvas>
+<p class="ph-nogl" id="ph3-nogl" hidden>This browser cannot show the 3D cell. The controls below still update the numbers.</p>
+<span class="ph3-chip" id="ph3-chip" aria-hidden="true">Picking</span><span class="ph3-warn">Illustration of the pattern, not a measurement</span></div>
+<div class="ph-panel">
+<div class="ph-row" role="group" aria-label="How the robot was trained"><span class="ph3-lab">Trained on</span>
+<button type="button" class="ph-btn" data-t="one" aria-pressed="true">One perfect simulation</button><button type="button" class="ph-btn" data-t="varied" aria-pressed="false">Varied simulation</button></div>
+<div class="ph-row" role="group" aria-label="Where the robot is working"><span class="ph3-lab">Conditions</span>
+<button type="button" class="ph-btn" data-c="demo" aria-pressed="true">Demo day</button><button type="button" class="ph-btn" data-c="night" aria-pressed="false">Your floor, evening shift</button></div>
+<div class="ph3-sls"><div class="ph3-sl"><label for="ph3-light"><span>Light</span><output id="ph3-light-o" for="ph3-light">As in the demo</output></label><input type="range" id="ph3-light" min="0" max="4" step="1" value="0"></div><div class="ph3-sl"><label for="ph3-oil"><span>Oil on parts</span><output id="ph3-oil-o" for="ph3-oil">Dry</output></label><input type="range" id="ph3-oil" min="0" max="4" step="1" value="0"></div><div class="ph3-sl"><label for="ph3-pos"><span>Part position error</span><output id="ph3-pos-o" for="ph3-pos">0 mm</output></label><input type="range" id="ph3-pos" min="0" max="4" step="1" value="0"></div></div>
+<div class="ph-cells"><div class="ph-cell key"><span class="k">Success rate per pick</span><strong id="ph3-rate">99.5%</strong></div>
+<div class="ph-cell"><span class="k">Misses in 480 picks</span><strong id="ph3-miss">2</strong></div>
+<div class="ph-cell"><span class="k">Chance of 20 clean picks</span><strong id="ph3-20">90%</strong></div></div>
+<div class="ph3-last"><span class="ph3-lab" id="ph3-lastlab">Latest picks</span><span id="ph3-dots" class="ph3-dots" aria-hidden="true"></span></div>
+<p class="ph-say" id="ph3-say" aria-live="polite"></p>
+</div></div>
+<figcaption>Figure 1. One pick cell under changing conditions. Success rate = starting rate × (1 − light loss) × (1 − oil loss) × (1 − position loss), with each loss growing in proportion to its slider. We chose the constants to show the pattern; they were not measured on any robot.</figcaption>
+<script type="application/json" id="ph3-data">{"base":{"one":0.995,"varied":0.985},"loss":{"one":{"light":0.4,"oil":0.35,"pos":0.5},"varied":{"light":0.06,"oil":0.1,"pos":0.08}},"demo":{"light":0,"oil":0,"pos":0},"night":{"light":3,"oil":2,"pos":2},"top":4}</script>
+</figure>
+<p>A perfect demo cannot tell you which kind of robot you are looking at. Even the better one still misses 14 picks in 100 here, too many to leave alone.</p>
+
+<h2 id="how-suppliers-narrow-the-gap">How suppliers narrow the gap</h2>
+<p>There are three methods, and they work best together.</p>
+<ol>
+<li><strong>Vary the simulation.</strong> Change the friction, light, colours, weights and camera position at every practice run, so that your floor looks like one more variation. The trade name is domain randomization. Too little variation misses your conditions; too much gives a robot that is cautious and mediocre everywhere.</li>
+<li><strong>Match the simulation to the robot.</strong> Measure the real arm's delays, joint play and gripper force, and put those numbers in the simulator. Engineers call it system identification.</li>
+<li><strong>Add real data from your site.</strong> Record the robot handling your parts in your building, including mistakes and recoveries, and train on that.</li>
+</ol>
+<p>The first method helps a great deal and still falls short. A 2026 study ran more than 10,000 real-world trials of policies trained in simulation. <span class="ph-ev ph-ev-r">Research<i>reported by its authors</i></span> On the task that gained most, pressing a bell, real success was 2.7% after training on a clean simulation and 49.7% after varying everything the authors tested. The other four tasks ended between 11.5% and 63.1%. Table height and camera position mattered most; lighting on its own mattered less.<sup class="ph-cite"><a href="#src-3" aria-label="Source 3">[3]</a></sup> (The badge shows how far along a claim is and who makes it; <a href="what-physical-ai-deployments-have-actually-delivered">Part&nbsp;7</a> explains the scale.)</p>
+<p>Real data closes more of the distance. In a 2019 grasping study, a robot that had never practised on real objects succeeded 70% of the time. After 5,000 real grasps the figure was 91%.<sup class="ph-cite"><a href="#src-4" aria-label="Source 4">[4]</a></sup> Both studies are laboratory work with research robots, so read them for the direction and not as a forecast for your cell. Our paper on <a href="physical-ai-foundations-architectures-and-the-sim-to-real-gap">the foundations of Physical AI and the sim-to-real gap</a> compares these methods in depth.</p>
+<p>So ask each supplier which conditions they varied, over what range, and how many hours of real data from your site are in the price.</p>
+
+<h2 id="long-tasks-multiply-small-misses">Long tasks multiply small misses</h2>
+<p>A task is a chain of steps: find the part, reach, grip, lift, turn, seat, release. If each step works 99% of the time and nothing catches a miss, a 10-step task finishes 90% of the time. A 50-step task finishes only 61% of the time. Raise each step to 99.9% and the figures become 99% and 95%.</p>
+<figure>
+<div style="overflow-x:auto"><svg role="img" aria-label="Line chart of the chance that a whole task finishes against the number of steps, up to 50. 99.9% per step gives 99% at 10 steps and 95% at 50; 99% per step gives 90% at 10 steps and 61% at 50; 95% per step gives 60% at 10 steps and 8% at 50." viewBox="0 0 760 322" style="width:100%;height:auto;display:block;min-width:560px" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" font-size="13"><line x1="74" y1="270" x2="604" y2="270" stroke="#D9D5CA"/><text x="66" y="274" text-anchor="end" font-size="12" fill="#5A6475">0%</text><line x1="74" y1="212.5" x2="604" y2="212.5" stroke="#D9D5CA"/><text x="66" y="216.5" text-anchor="end" font-size="12" fill="#5A6475">25%</text><line x1="74" y1="155.0" x2="604" y2="155.0" stroke="#D9D5CA"/><text x="66" y="159.0" text-anchor="end" font-size="12" fill="#5A6475">50%</text><line x1="74" y1="97.5" x2="604" y2="97.5" stroke="#D9D5CA"/><text x="66" y="101.5" text-anchor="end" font-size="12" fill="#5A6475">75%</text><line x1="74" y1="40" x2="604" y2="40" stroke="#D9D5CA"/><text x="66" y="44" text-anchor="end" font-size="12" fill="#5A6475">100%</text><text x="84.6" y="290" text-anchor="middle" font-size="12" fill="#5A6475">1</text><text x="180.0" y="290" text-anchor="middle" font-size="12" fill="#5A6475">10</text><text x="286.0" y="290" text-anchor="middle" font-size="12" fill="#5A6475">20</text><text x="392.0" y="290" text-anchor="middle" font-size="12" fill="#5A6475">30</text><text x="498.0" y="290" text-anchor="middle" font-size="12" fill="#5A6475">40</text><text x="604.0" y="290" text-anchor="middle" font-size="12" fill="#5A6475">50</text><text x="339" y="312" text-anchor="middle" font-size="12.5" fill="#5A6475">Steps in the task</text><text x="74" y="22" text-anchor="start" font-size="12.5" fill="#5A6475">Chance the whole task finishes without help</text><polyline points="84.6,40.2 95.2,40.5 105.8,40.7 116.4,40.9 127.0,41.1 137.6,41.4 148.2,41.6 158.8,41.8 169.4,42.1 180.0,42.3 190.6,42.5 201.2,42.7 211.8,43.0 222.4,43.2 233.0,43.4 243.6,43.7 254.2,43.9 264.8,44.1 275.4,44.3 286.0,44.6 296.6,44.8 307.2,45.0 317.8,45.2 328.4,45.5 339.0,45.7 349.6,45.9 360.2,46.1 370.8,46.4 381.4,46.6 392.0,46.8 402.6,47.0 413.2,47.2 423.8,47.5 434.4,47.7 445.0,47.9 455.6,48.1 466.2,48.4 476.8,48.6 487.4,48.8 498.0,49.0 508.6,49.2 519.2,49.5 529.8,49.7 540.4,49.9 551.0,50.1 561.6,50.3 572.2,50.6 582.8,50.8 593.4,51.0 604.0,51.2" fill="none" stroke="#4D7F12" stroke-width="2.8"/><text x="616" y="48.22270551468279" text-anchor="start" font-size="13" fill="#4D7F12" font-weight="600">99.9% per step</text><text x="616" y="65.22270551468279" text-anchor="start" font-size="12.5" fill="#4D7F12">95% at 50 steps</text><circle cx="604.0" cy="51.2" r="5" fill="#4D7F12"/><circle cx="180.0" cy="42.3" r="5" fill="#4D7F12"/><polyline points="84.6,42.3 95.2,44.6 105.8,46.8 116.4,49.1 127.0,51.3 137.6,53.5 148.2,55.6 158.8,57.8 169.4,59.9 180.0,62.0 190.6,64.1 201.2,66.1 211.8,68.2 222.4,70.2 233.0,72.2 243.6,74.2 254.2,76.1 264.8,78.1 275.4,80.0 286.0,81.9 296.6,83.8 307.2,85.6 317.8,87.5 328.4,89.3 339.0,91.1 349.6,92.9 360.2,94.7 370.8,96.4 381.4,98.2 392.0,99.9 402.6,101.6 413.2,103.3 423.8,104.9 434.4,106.6 445.0,108.2 455.6,109.8 466.2,111.4 476.8,113.0 487.4,114.6 498.0,116.1 508.6,117.7 519.2,119.2 529.8,120.7 540.4,122.2 551.0,123.7 561.6,125.1 572.2,126.6 582.8,128.0 593.4,129.4 604.0,130.8" fill="none" stroke="#0B6FA4" stroke-width="2.8" stroke-dasharray="9 5"/><text x="616" y="127.84860455836665" text-anchor="start" font-size="13" fill="#0B6FA4" font-weight="600">99% per step</text><text x="616" y="144.84860455836665" text-anchor="start" font-size="12.5" fill="#0B6FA4">61% at 50 steps</text><circle cx="604.0" cy="130.8" r="5" fill="#0B6FA4"/><circle cx="180.0" cy="62.0" r="5" fill="#0B6FA4"/><polyline points="84.6,51.5 95.2,62.4 105.8,72.8 116.4,82.7 127.0,92.0 137.6,100.9 148.2,109.4 158.8,117.4 169.4,125.0 180.0,132.3 190.6,139.2 201.2,145.7 211.8,151.9 222.4,157.8 233.0,163.4 243.6,168.8 254.2,173.8 264.8,178.6 275.4,183.2 286.0,187.5 296.6,191.7 307.2,195.6 317.8,199.3 328.4,202.8 339.0,206.2 349.6,209.4 360.2,212.4 370.8,215.3 381.4,218.0 392.0,220.6 402.6,223.1 413.2,225.4 423.8,227.7 434.4,229.8 445.0,231.8 455.6,233.7 466.2,235.5 476.8,237.2 487.4,238.9 498.0,240.4 508.6,241.9 519.2,243.3 529.8,244.7 540.4,245.9 551.0,247.1 561.6,248.3 572.2,249.4 582.8,250.4 593.4,251.4 604.0,252.3" fill="none" stroke="#B43E3E" stroke-width="2.8" stroke-dasharray="3 4"/><text x="616" y="249.302655686356" text-anchor="start" font-size="13" fill="#B43E3E" font-weight="600">95% per step</text><text x="616" y="266.302655686356" text-anchor="start" font-size="12.5" fill="#B43E3E">8% at 50 steps</text><circle cx="604.0" cy="252.3" r="5" fill="#B43E3E"/><circle cx="180.0" cy="132.3" r="5" fill="#B43E3E"/><text x="180.0" y="83.99212274797497" text-anchor="middle" font-size="12.5" fill="#0B6FA4" font-weight="600">90%</text><text x="171.0" y="148.2905039751729" text-anchor="end" font-size="12.5" fill="#B43E3E" font-weight="600">60%</text></svg></div>
+<figcaption>Figure 2. Small per-step losses compound over a long task. The curves assume that steps fail independently and that no miss is retried.</figcaption>
+</figure>
+<p>This is why a supplier can quote a very good grasp rate while your operator still walks over several times a shift. Ask for the success rate of the complete cycle, from the first reach to the part seated in the fixture. Prefer short tasks with a check between them. A sensor that confirms the part is in the gripper turns a failed cycle into a second try.</p>
+
+<h2 id="why-20-clean-cycles-prove-little">Why 20 clean cycles prove little</h2>
+<p>Suppose the robot really fails one time in ten. It would still get through 20 cycles without a miss about 12% of the time, or roughly one demo in 8. After 20 clean cycles, the true failure rate could be as high as 13.9%, at the usual 95% confidence.</p>
+<p>A shortcut called the rule of three covers longer runs. If you see no failures in <em>n</em> cycles, and <em>n</em> is more than 30, you can be 95% confident that the true failure rate is no higher than about 3 divided by <em>n</em>.<sup class="ph-cite"><a href="#src-5" aria-label="Source 5">[5]</a></sup> To support a claim of one failure in 100, you need about 300 clean cycles. For one in 1,000, you need about 3,000.</p>
+<p class="oee-cap">Table 2. What a run without a single failure supports, at 95% confidence and one cycle a minute</p>
+<table>
+<tr><th class="num">Clean cycles</th><th class="num">Failure rate could still be</th><th>In plain terms</th><th>Time to run</th></tr>
+<tr><td class="num">20</td><td class="num">13.9%</td><td>About 1 in 7</td><td>A demo</td></tr><tr><td class="num">60</td><td class="num">4.9%</td><td>About 1 in 21</td><td>One hour</td></tr><tr><td class="num">300</td><td class="num">1.0%</td><td>About 1 in 100</td><td>Most of a shift</td></tr><tr><td class="num">3,000</td><td class="num">0.1%</td><td>About 1 in 1,000</td><td>3 days on two shifts</td></tr>
+</table>
+<p>One failure does not end the test. To support the same 1% limit you need 299 cycles with no failure, 473 with one, 628 with two, or 773 with three. Choose the length before you start. If you keep extending after a failure, confidence slips from 95% to a little over 90%.</p>
+<p>The arithmetic only covers the conditions you tested. Three hundred clean cycles at noon with dry parts say nothing about oily parts at 7 p.m.</p>
+
+<h2 id="a-site-acceptance-test-for-the-example-shop">A site acceptance test for the example shop</h2>
+<p>The example shop runs two 8-hour shifts. Assume the robot loads blanks at about one cycle a minute and the owner wants no more than one failed cycle in 100. The test below takes about a week. Count a cycle as failed if the part ends up dropped, damaged or badly seated, or if a person has to step in to finish it. A missed grip that the robot retries by itself is not a failure. Planned loading between batches is not a failure either, but its minutes count in stage 6.</p>
+<p class="oee-cap">Table 3. Site acceptance test for a part-loading robot (example shop)</p>
+<table>
+<tr><th>Stage</th><th>What you run</th><th>Pass</th><th>Fail</th></tr>
+<tr><td><strong>1. Repeat the demo</strong></td><td>20 cycles on your floor, with the supplier's parts</td><td>20 clean</td><td>Any miss: the installation is not ready</td></tr>
+<tr><td><strong>2. Your worst parts</strong></td><td>60 cycles: oily, bowed, burred and bright, straight from the process</td><td>60 clean (supports a failure rate of 5% or less for this condition)</td><td>One failure: extend to 93 cycles (about 93% confidence). Two: stop and fix</td></tr>
+<tr><td><strong>3. Your worst light</strong></td><td>60 cycles at the hour you know is bad, bay door open, welder running</td><td>Same rule</td><td>Same rule</td></tr>
+<tr><td><strong>4. Your sloppiest setup</strong></td><td>60 cycles, tray placed by hand, moved between batches</td><td>Same rule</td><td>Same rule</td></tr>
+<tr><td><strong>5. Two full shifts</strong></td><td>850 cycles over one day and evening, across the shift change, run by your people</td><td>3 failed cycles or fewer (supports 1% or less)</td><td>4 or more</td></tr>
+<tr><td><strong>6. Help needed</strong></td><td>Time every intervention in stage 5</td><td>96 minutes or less in 960 (intervention share of 10%)</td><td>Above 96 minutes</td></tr>
+<tr><td><strong>7. Bad morning</strong></td><td>Power off, camera bracket nudged and reset, restart by the evening operator</td><td>Running within 30 minutes, no call to the supplier</td><td>Supplier has to step in</td></tr>
+</table>
+<p>The failure counts in stages 2 to 5 come from the statistics above. The robot has to beat the limit to pass comfortably: one that fails once in 500 cycles passes stage 5 about 91% of the time. The 10% share and the 30 minutes are our starting points; set yours to suit the job. An <strong>intervention</strong> is any time a person has to help, and the intervention share is the part of a person's time spent helping while the robot runs. <a href="your-first-physical-ai-project-cost-payback-and-a-90-day-pilot">Part&nbsp;9</a> shows how strongly that share moves the payback.</p>
+<p>Three rules keep the test fair:</p>
+<ul>
+<li><strong>Your people run it.</strong> The supplier may watch from stage 5 onward, and hands-on help counts as an intervention.</li>
+<li><strong>Nothing changes during a stage.</strong> A software update, a new lamp or a retrained model restarts that stage.</li>
+<li><strong>The test comes back.</strong> Repeat stages 2 to 4 after every model update and for each new part family.</li>
+</ul>
+<p>This is a test of whether the robot does the job. It does not show that the robot is safe. The risk assessment and the protective stops must be in place before stage 1, and they must not depend on the learned policy. <a href="physical-ai-safety-standards-and-cybersecurity-before-you-buy">Part&nbsp;8</a> covers that, and <a href="safety-reliability-and-economics-of-deploying-physical-ai">our paper on safety, reliability and economics</a> explains why no practical number of trials can prove a safety function.</p>
+
+<h2 id="make-the-floor-easier">Make the floor easier</h2>
+<p>You can close part of the gap yourself, often faster than the supplier can. Shade the bay door or put a hood and a fixed lamp over the pick point. Bolt down the camera bracket and the table, and mark both so that a shift is easy to see. Add tray stops. Wipe or drain the parts before the pick. Put finger pads on the maintenance list. Write the limits down as the robot's <strong>operating domain</strong>: the parts, places, lighting, speeds and people it is meant for.</p>
+<p>If the job only works once every part is clean, identical and precisely placed, a fixed program may do it with less trouble (<a href="where-physical-ai-fits-in-a-small-factory">Part&nbsp;4</a> helps you judge). If a supplier will not accept a test on your site with your parts, waiting is the sensible choice.</p>
+
+<h2 id="what-to-do-this-month">What to do this month</h2>
+<ol>
+<li><strong>Collect your 20 worst parts.</strong> Oily, bent, bright, mislabelled. Tag them and keep them as the test set.</li>
+<li><strong>Photograph the pick point</strong> every two hours across both shifts, from where the camera would sit.</li>
+<li><strong>Write down one number:</strong> the most failed cycles in 100 that you could live with. Divide 300 by it to get the clean cycles you need to see.</li>
+<li><strong>Edit Table 3</strong> for your task and send it with the request for quotation, before anyone books a demo.</li>
+<li><strong>Take your parts to the next demo.</strong> Ask to switch off a light and move the tray, then watch what happens.</li>
+</ol>
+<div class="oee-takeaway"><p><strong>Takeaway.</strong> A demo shows that a robot can do a task. Twenty clean cycles still allow a failure rate of about 14%. Test with your worst parts, your worst light and your own shift change, count every time someone helps, and agree on the pass and fail numbers before you pay.</p></div>
+<h2 id="the-series">The series</h2><ol class="ph-series"><li class="ph-stage">Theory</li><li><a href="what-physical-ai-is-and-what-it-is-not">Part 1: What Physical AI Is, and What It Is Not</a></li><li><a href="how-robots-learn-vision-language-action-and-world-models">Part 2: How a Robot Learns: Vision-Language-Action and World Models</a></li><li><strong>Part 3: Train in Simulation, Work in Reality: Why Robot Demos Fail on Site</strong> (this article)</li><li class="ph-stage">Use cases</li><li><a href="where-physical-ai-fits-in-a-small-factory">Part 4: Where Physical AI Fits in a Small Factory</a></li><li><a href="mobile-robots-forklifts-or-humanoids-moving-material">Part 5: Moving Material: Mobile Robots, Forklifts or Humanoids?</a></li><li><a href="robots-that-inspect-drones-quadrupeds-and-crawlers-in-process-plants">Part 6: Robots That Inspect: Drones, Quadrupeds and Crawlers in Process Plants</a></li><li class="ph-stage">Real-world applications</li><li><a href="what-physical-ai-deployments-have-actually-delivered">Part 7: What Physical AI Deployments Have Actually Delivered</a></li><li><a href="physical-ai-safety-standards-and-cybersecurity-before-you-buy">Part 8: Safety, Standards and Cybersecurity Before You Buy a Robot That Learns</a></li><li><a href="your-first-physical-ai-project-cost-payback-and-a-90-day-pilot">Part 9: Your First Physical AI Project: Cost, Payback and a 90-Day Pilot</a></li></ol>
+<h2 id="sources">Sources</h2>
+<p>Web sources checked December 2026.</p>
+<ol class="ph-src"><li id="src-1"><a href="https://www.sintef.no/en/publications/publication/0198cc51c401-972d5778-2281-47e9-ad1c-4b74689ad239/" rel="noopener" target="_blank">Dyrstad and co-authors (SINTEF): Bin Picking of Reflective Steel Parts Using a Dual-Resolution Convolutional Neural Network Trained in a Simulated Environment (IEEE ROBIO, 2018)</a></li><li id="src-2"><a href="https://arxiv.org/abs/2105.04112" rel="noopener" target="_blank">Yang et al.: ROBI, A Multi-View Dataset for Reflective Objects in Robotic Bin-Picking (IROS, 2021)</a></li><li id="src-3"><a href="https://arxiv.org/pdf/2603.22876" rel="noopener" target="_blank">Jin et al.: Grounding Sim-to-Real Generalization in Robotic Manipulation: An Empirical Study with Vision-Language-Action Models (arXiv, 2026)</a></li><li id="src-4"><a href="https://arxiv.org/abs/1812.07252v3" rel="noopener" target="_blank">James et al.: Sim-to-Real via Sim-to-Sim, data-efficient robotic grasping (CVPR 2019)</a></li><li id="src-5"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2550668" rel="noopener" target="_blank">Eypasch et al.: Probability of adverse events that have not yet occurred, a statistical reminder (BMJ, 1995)</a></li></ol>
+<p class="oee-note"><em>The example shop, its volumes and its costs are illustrative and do not describe any real company. Company names appear only to describe public deployments; none of them reviewed or sponsored this article. This is general guidance, not engineering, safety or legal advice for your site.</em></p>
+
+<script src="../assets/js/vendor/three-r128.min.js" defer></script>
+<script src="../assets/js/phys3.js?v=074a415e" defer></script>
+  <!--series-nav--><nav class="sx-nav" aria-label="Physical AI series"><div class="sx-top"><span>Physical AI series · Part 3 of 9</span><span class="sx-dots"><a class="sx-dot" href="what-physical-ai-is-and-what-it-is-not" title="Part 1: What Physical AI Is, and What It Is Not" aria-label="Part 1: What Physical AI Is, and What It Is Not"></a><a class="sx-dot" href="how-robots-learn-vision-language-action-and-world-models" title="Part 2: How a Robot Learns: Vision-Language-Action and World Models" aria-label="Part 2: How a Robot Learns: Vision-Language-Action and World Models"></a><span class="sx-dot on" aria-current="page" title="Part 3 (this article)"></span><a class="sx-dot" href="where-physical-ai-fits-in-a-small-factory" title="Part 4: Where Physical AI Fits in a Small Factory" aria-label="Part 4: Where Physical AI Fits in a Small Factory"></a><a class="sx-dot" href="mobile-robots-forklifts-or-humanoids-moving-material" title="Part 5: Moving Material: Mobile Robots, Forklifts or Humanoids?" aria-label="Part 5: Moving Material: Mobile Robots, Forklifts or Humanoids?"></a><a class="sx-dot" href="robots-that-inspect-drones-quadrupeds-and-crawlers-in-process-plants" title="Part 6: Robots That Inspect" aria-label="Part 6: Robots That Inspect"></a><a class="sx-dot" href="what-physical-ai-deployments-have-actually-delivered" title="Part 7: What Physical AI Deployments Have Actually Delivered" aria-label="Part 7: What Physical AI Deployments Have Actually Delivered"></a><a class="sx-dot" href="physical-ai-safety-standards-and-cybersecurity-before-you-buy" title="Part 8: Safety, Standards and Cybersecurity Before You Buy a Robot That Learns" aria-label="Part 8: Safety, Standards and Cybersecurity Before You Buy a Robot That Learns"></a><a class="sx-dot" href="your-first-physical-ai-project-cost-payback-and-a-90-day-pilot" title="Part 9: Your First Physical AI Project: Cost, Payback and a 90-Day Pilot" aria-label="Part 9: Your First Physical AI Project: Cost, Payback and a 90-Day Pilot"></a></span></div><div class="sx-grid"><a class="sx-card sx-prev" href="how-robots-learn-vision-language-action-and-world-models"><span class="sx-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sx-t"><small>Previous · Part 2</small><b>How a Robot Learns: Vision-Language-Action and World Models</b></span></a><a class="sx-card sx-next" href="where-physical-ai-fits-in-a-small-factory"><span class="sx-t"><small>Next · Part 4</small><b>Where Physical AI Fits in a Small Factory</b></span><span class="sx-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></nav><!--/series-nav-->
+  </article>
+  <aside class="aside-sticky">
+    <div class="card a-toc" data-toc aria-label="Contents"><p class="eyebrow">Contents</p><ol><li><a href="#why-robots-practise-in-simulation">Why robots practise in simulation</a></li><li><a href="#what-the-simulator-gets-wrong-in-a-fabrication-shop">What the simulator gets wrong in a fabrication shop</a></li><li><a href="#try-it-move-the-cell-from-demo-day-to-your-floor">Try it: move the cell from demo day to your floor</a></li><li><a href="#how-suppliers-narrow-the-gap">How suppliers narrow the gap</a></li><li><a href="#long-tasks-multiply-small-misses">Long tasks multiply small misses</a></li><li><a href="#why-20-clean-cycles-prove-little">Why 20 clean cycles prove little</a></li><li><a href="#a-site-acceptance-test-for-the-example-shop">A site acceptance test for the example shop</a></li><li><a href="#make-the-floor-easier">Make the floor easier</a></li><li><a href="#what-to-do-this-month">What to do this month</a></li><li><a href="#the-series">The series</a></li><li><a href="#sources">Sources</a></li></ol></div>
+    <!--ail-side--><div class="card ail-side"><p class="eyebrow">AI Leadership series</p><h3>Leading AI in a small business</h3><p>Eleven short guides for owners: strategy, budget, rules, people and results.</p><a class="btn" href="../post/ai-is-a-leadership-decision-not-an-it-project">Start with Part 1</a><a class="ail-side-link" href="../ai-leadership-scorecard">Or take the free 24-question scorecard →</a></div><!--/ail-side-->
+    <div class="card card-dark" style="padding:28px"><p class="eyebrow">Work with Chmltech</p><h3 style="font-size:22px">Want help applying this?</h3><p>Book a strategy call to talk through your goals and where to start.</p><a class="btn" href="../book" style="align-self:flex-start">Book a Strategy Call</a></div>
+    <div class="card" style="padding:24px"><p class="eyebrow">Tags</p><div class="tags"><span>Physical AI</span><span>robotics</span><span>simulation</span><span>sim-to-real</span><span>acceptance testing</span><span>manufacturing</span><span>SME</span></div></div>
+  </aside>
+</div></section>
+<!--exam-hub:post--><section class="section xc-sec"><div class="container stack"><p class="eyebrow">Test what you have read</p><h2 class="h-md">Free AI &amp; Agents practice exams</h2><p class="muted">Interactive exams with an explanation for every answer. No sign-up.</p><div class="xc-grid"><a class="xc" href="../exams/ai-agents/Harness_Engineering_Qualification_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 7l3 9M16 7l-3 9M8.2 6h7.6"/></svg></span><b>AI Harness Engineering Qualification Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc" href="../exams/ai-agents/AI_Engineer_Qualification_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 11l1.6 1.6L13 9.7M8.5 16.5h7"/></svg></span><b>AI Engineer Qualification Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc" href="../exams/ai-agents/AI_API_Coding_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><b>AI API Coding Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc xc-all" href="../ai-practice-exams"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.6-.9 3 15.5-3.6.9z"/></svg></span><b>All 24 AI &amp; Agents practice exams</b><span class="xc-m">The full exam library</span><span class="xc-b">Browse all</span></a></div></div></section>
+<!--/exam-hub:post-->
+<section class="section sand"><div class="container">
+  <div class="section-head"><div class="stack"><p class="eyebrow">Keep reading</p><h2 class="h-lg">Related articles</h2></div><a class="btn btn-ghost" href="../insights">All 292 articles</a></div>
+  <div class="grid grid-3"><article class="article" data-cats="artificial-intelligence operational-efficiency" data-search="how a robot learns: vision-language-action and world models how robots are taught by demonstration and trial and error, what vla and world models do, and seven questions to ask a vendor about training. physical ai vision-language-action world models robot training imitation learning manufacturing vendor questions"><div class="thumb"><img src="../assets/media/covers/thumbs/how-robots-learn-vision-language-action-and-world-models.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><p class="series" style="margin:0;font-size:13px;font-weight:600;color:var(--green-dark)">Physical AI series · Part 2 of 9</p><h3><a href="../post/how-robots-learn-vision-language-action-and-world-models">How a Robot Learns: Vision-Language-Action and World Models</a></h3><p class="muted">How robots are taught by demonstration and trial and error, what VLA and world models do, and seven questions to ask a vendor about training.</p><p class="meta">Dec 23, 2026 · 9 min read</p></div></article><article class="article" data-cats="artificial-intelligence operational-efficiency" data-search="where physical ai fits in a small factory score the tasks on your own floor for physical ai: tending, welding, bin picking, finishing, assembly and sorting, and which to leave alone. physical ai machine tending robotic welding bin picking robotic finishing small manufacturers automation"><div class="thumb"><img src="../assets/media/covers/thumbs/where-physical-ai-fits-in-a-small-factory.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><p class="series" style="margin:0;font-size:13px;font-weight:600;color:var(--green-dark)">Physical AI series · Part 4 of 9</p><h3><a href="../post/where-physical-ai-fits-in-a-small-factory">Where Physical AI Fits in a Small Factory</a></h3><p class="muted">Score the tasks on your own floor for Physical AI: tending, welding, bin picking, finishing, assembly and sorting, and which to leave alone.</p><p class="meta">Dec 23, 2026 · 11 min read</p></div></article><article class="article" data-cats="artificial-intelligence operational-efficiency" data-search="your first physical ai project: cost, payback and a 90-day pilot what a robot that learns really costs, when to buy, lease or wait, and a 90-day pilot with number gates, worked through for a 45-person shop. physical ai robotics automation cost payback robots as a service pilot project manufacturing smes"><div class="thumb"><img src="../assets/media/covers/thumbs/your-first-physical-ai-project-cost-payback-and-a-90-day-pilot.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><p class="series" style="margin:0;font-size:13px;font-weight:600;color:var(--green-dark)">Physical AI series · Part 9 of 9</p><h3><a href="../post/your-first-physical-ai-project-cost-payback-and-a-90-day-pilot">Your First Physical AI Project: Cost, Payback and a 90-Day Pilot</a></h3><p class="muted">What a robot that learns really costs, when to buy, lease or wait, and a 90-day pilot with number gates, worked through for a 45-person shop.</p><p class="meta">Dec 23, 2026 · 11 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence" data-search="physical ai: foundations, architectures and the simulation-to-reality gap foundations of physical ai: the perception-planning-control stack, reinforcement and imitation learning, vision-language-action models and the sim-to-real gap. physical ai embodied ai vision-language-action models sim-to-real transfer domain randomization imitation learning reinforcement learning world models"><div class="thumb"><img src="../assets/media/covers/thumbs/physical-ai-foundations-architectures-and-the-sim-to-real-gap.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/physical-ai-foundations-architectures-and-the-sim-to-real-gap">Physical AI: Foundations, Architectures and the Simulation-to-Reality Gap</a></h3><p class="muted">Foundations of physical AI: the perception-planning-control stack, reinforcement and imitation learning, vision-language-action models and the…</p><p class="meta">Vol. 105, Issue 1 · Nov 9, 2026 · 17 min read</p></div></article><article class="article" data-cats="chmltech-online-journal artificial-intelligence" data-search="safety, reliability and economics of deploying physical ai deploying physical ai: failure modes, functional safety standards and eu regulation, safety architecture, reliability statistics and a worked cost model. physical ai robot safety functional safety iso 10218 reliability human–robot collaboration automation economics eu machinery regulation"><div class="thumb"><img src="../assets/media/covers/thumbs/safety-reliability-and-economics-of-deploying-physical-ai.jpg" alt="" loading="lazy" decoding="async" width="600" height="338"></div><div class="body"><p class="cat-label">Artificial Intelligence</p><h3><a href="../post/safety-reliability-and-economics-of-deploying-physical-ai">Safety, Reliability and Economics of Deploying Physical AI</a></h3><p class="muted">Deploying physical AI: failure modes, functional safety standards and EU regulation, safety architecture, reliability statistics and a worked cost…</p><p class="meta">Vol. 105, Issue 3 · Nov 9, 2026 · 16 min read</p></div></article></div>
+</div></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Train in Simulation, Work in Reality: Why Robot Demos Fail on Site", "datePublished": "2026-12-23", "author": {"@type": "Person", "@id": "https://www.chmltech.com/about#quak-foo-lee", "name": "Quak Foo Lee", "url": "https://www.chmltech.com/about"}, "publisher": {"@type": "Organization", "@id": "https://www.chmltech.com/#organization", "name": "Chmltech Ltd.", "logo": {"@type": "ImageObject", "url": "https://www.chmltech.com/assets/img/chmltech-logo.png"}}, "mainEntityOfPage": "https://www.chmltech.com/post/train-in-simulation-work-in-reality-why-robot-demos-fail-on-site", "description": "Why a robot that is perfect in a demo struggles on your floor, and how to write a site acceptance test with clear pass and fail numbers.", "image": "https://www.chmltech.com/assets/media/covers/train-in-simulation-work-in-reality-why-robot-demos-fail-on-site.jpg", "dateModified": "2026-12-23"}</script>
+<section class="cta">
+  <div class="container">
+    <div class="stack">
+      <h2 class="h-lg">Ready to find your next improvement?</h2>
+      <p>Book a strategy call. We will talk through your goals, pain points and where AI, systems or process work can make the biggest difference.</p>
+    </div>
+    <div class="stack" style="align-items:flex-start">
+      <a class="btn btn-navy" href="../book">Book a Strategy Call</a>
+      <p style="font-size:15px">Or email <a href="mailto:info@chmltech.com">info@chmltech.com</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container top">
+    <div class="col">
+      <span class="brandline"><img src="../assets/img/chmltech-mark.png" alt="" width="44" height="44"><span>Chmltech</span></span>
+      <span>AI, Digital Transformation &amp; Operational Excellence for Canadian SMEs.</span>
+    </div>
+    <div class="col">
+      <span class="title">Explore</span>
+      <a href="../industries">Industries</a>
+      <a href="../solutions">Solutions</a>
+      <a href="../training">Training</a>
+      <a href="../courses">Free courses</a>
+      <a href="../training">Free practice exams</a>
+      <a href="../insights">Insights</a>
+      <a href="../funding">Funding finder</a>
+      <a href="../business-strategy-toolkit">SME toolkits</a>
+      <a href="../ai-tools">AI tools landscape</a>
+      <a href="../open-source-llm-leaderboard">Open-source models</a>
+      <a href="../projects">Projects</a>
+      <a href="../about">About Chmltech</a>
+    </div>
+    <div class="col">
+      <span class="title">Contact</span>
+      <span>Chmltech Ltd.</span>
+      <span>Vancouver, British Columbia, Canada</span>
+      <a href="mailto:info@chmltech.com">info@chmltech.com</a>
+      <a href="../book">Book a strategy call</a>
+    </div>
+    <div class="col">
+      <span class="title">Follow</span>
+      <!-- TODO: replace with Chmltech profile URLs -->
+      <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
+      <a href="https://twitter.com/" rel="noopener">X (Twitter)</a>
+    </div>
+  </div>
+  <div class="container bottom">
+    <span>© <span data-year>2026</span> Chmltech Ltd. All rights reserved. · <a href="../privacy">Privacy</a></span>
+    <span>Advisory Services · Business Consulting · Executive Coaching</span>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=60d2bb4b" defer></script>
+</body>
+</html>
