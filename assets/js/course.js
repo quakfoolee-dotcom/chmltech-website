@@ -356,6 +356,129 @@
   }
 
   var CALCS = {
+    rca_cost: {
+      inputs: [['defects', 'Times the problem happens per week', 150, 1], ['each', 'Cost each time: material, credits, freight (CA$)', 7, 0.5], ['hours', 'Hours per week spent dealing with it', 10, 1], ['rate', 'Cost of one hour of work (CA$)', 38, 1], ['share', 'Share of the problem this cause explains (%)', 75, 1, 100], ['fix', 'Share of that part the fix should remove (%)', 80, 1, 100], ['once', 'One-time cost of the investigation and fix (CA$)', 13800, 100], ['keep', 'Yearly cost to keep the fix working (CA$)', 1500, 100]],
+      calc: function (v) {
+        var weeks = 50, week = v.defects * v.each + v.hours * v.rate, year = week * weeks;
+        var gross = year * Math.min(100, v.share) / 100 * Math.min(100, v.fix) / 100, net = gross - v.keep, left = year - gross;
+        var pay = net <= 0 ? 'Not reached' : (v.once <= 0 ? 'Immediate' : fmt(v.once / (net / 12), 1) + ' months');
+        return [['Cost of the problem per week', money(week)], ['Cost per year (50 working weeks)', money(year)], ['Yearly saving from the fix', money(gross)], ['Net yearly saving, after upkeep', money(net)], ['Problem cost that remains each year', money(left)], ['Net gain in the first year', money(net - v.once)], ['Payback time', pay]];
+      }
+    },
+    lopa_simple: {
+      inputs: [['ief', 'Initiating event frequency (events per year)', 0.1, 0.01], ['ign', 'Probability of ignition (0 to 1)', 0.3, 0.05, 1], ['occ', 'Probability that a person is exposed (0 to 1)', 1, 0.05, 1], ['p1', 'Layer 1, independent alarm and operator: PFD (1 = no credit)', 0.1, 0.01, 1], ['p2', 'Layer 2, overflow line: PFD (1 = no credit)', 0.1, 0.01, 1], ['p3', 'Layer 3, new trip: PFD (1 = no credit)', 1, 0.01, 1], ['ty', 'Target: no more than one event in this many years', 100000, 1000]],
+      calc: function (v) {
+        // A probability of 0 would claim that a layer never fails, so 0 is counted as 1 (no credit), the cautious choice.
+        function sci(x) {
+          if (x >= 0.01) return String(+x.toPrecision(2));
+          var e = Math.floor(Math.log(x) / Math.LN10 + 1e-9), m = +(x / Math.pow(10, e)).toPrecision(2);
+          if (m >= 10) { m = m / 10; e += 1; }
+          return m + ' × 10⁻' + String(-e).split('').map(function (d) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(+d); }).join('');
+        }
+        function freq(x) { return sci(x) + ' per year' + (x < 1 ? ' (about once in ' + fmt(1 / x, 0) + ' years)' : ''); }
+        var zero = 0;
+        function p(x) { if (x <= 0) { zero += 1; return 1; } return x; }
+        var mod = p(v.ign) * p(v.occ), lay = p(v.p1) * p(v.p2) * p(v.p3), bad = 'Enter a value above 0';
+        var check = zero ? zero + (zero === 1 ? ' probability' : ' probabilities') + ' of 0 counted as 1 (no credit): nothing is perfect' : (v.ief > 1 ? 'More than one demand a year: low-demand SIL bands may not apply' : (v.p1 < 0.1 ? 'Alarm PFD below 0.1: more credit than LOPA normally allows' : 'All inputs used as entered'));
+        if (v.ief <= 0 || v.ty <= 0) return [['Input check', v.ief <= 0 ? 'Initiating event frequency must be above 0' : 'Target must be above 0 years'], ['Frequency with no protection layers', v.ief > 0 ? freq(v.ief * mod) : bad], ['Mitigated event frequency', v.ief > 0 ? freq(v.ief * mod * lay) : bad], ['Further risk reduction needed', 'Not calculated'], ['Result against the target', 'Not calculated: ' + bad.toLowerCase()]];
+        var f0 = v.ief * mod, f = f0 * lay, t = 1 / v.ty, r = f / t, band;
+        var up = Math.ceil(r * 10 - 1e-6) / 10; // risk reduction is rounded up, the cautious direction
+        if (r <= 1 + 1e-9) band = 'Target met on these inputs';
+        else if (r <= 10 + 1e-9) band = 'Gap remains, below the SIL 1 band';
+        else if (r <= 100 + 1e-7) band = 'Gap remains, SIL 1 band';
+        else if (r <= 1000 + 1e-6) band = 'Gap remains, SIL 2 band';
+        else if (r <= 10000 + 1e-5) band = 'Gap remains, SIL 3 band: rethink the design first';
+        else band = 'Gap above the SIL 3 band: change the design';
+        var need = r <= 1 + 1e-9;
+        return [['Input check', check], ['Frequency with no protection layers', freq(f0)], ['Mitigated event frequency', freq(f)], ['Target frequency', freq(t)], ['Further risk reduction needed', need ? 'None on these inputs' : fmt(up, up % 1 > 1e-9 ? 1 : 0) + ' times'], ['Highest PFD a new layer may have', need ? 'No new layer needed' : sci(Math.floor(1 / r * Math.pow(10, 1 - Math.floor(Math.log(1 / r) / Math.LN10 + 1e-9)) + 1e-6) / Math.pow(10, 1 - Math.floor(Math.log(1 / r) / Math.LN10 + 1e-9)))], ['Result against the target', band]];
+      }
+    },
+    evm_status: {
+      inputs: [['pv', 'Planned value, PV: work that should be done by now (CA$)', 85000, 500], ['ev', 'Earned value, EV: work really done (CA$)', 69000, 500], ['ac', 'Actual cost, AC: spent on that work (CA$)', 75000, 500], ['bac', 'Work budget for the whole project, without contingency (CA$)', 220000, 1000], ['res', 'Contingency held (CA$)', 22000, 500]],
+      calc: function (v) {
+        function m(n) { return (Math.round(n) < 0 ? '−' : '') + money(Math.abs(n)); }
+        function flag(x, lo, hi) { var r = Math.round(x * 100) / 100; return fmt(x, 2) + (r < 1 ? lo : (r > 1 ? hi : ' (on plan)')); }
+        var sv = v.ev - v.pv, cv = v.ev - v.ac, spi = v.pv > 0 ? v.ev / v.pv : null, cpi = v.ac > 0 ? v.ev / v.ac : null;
+        var ok = cpi !== null && cpi > 0 && v.bac > 0, eac = ok ? v.bac / cpi : 0, over = eac - v.bac;
+        var need = 'Needs a work budget, earned value and actual cost';
+        var left = !ok ? need : (over <= 0 ? 'None' : (v.res > 0 ? m(over) + ' (' + fmt(over / v.res * 100, 0) + '% of it)' : m(over) + ' (none held)'));
+        return [['Schedule variance (EV − PV)', m(sv)], ['Cost variance (EV − AC)', m(cv)],
+          ['Schedule index, SPI (EV ÷ PV)', spi === null ? 'Needs a planned value' : flag(spi, ' (behind plan)', ' (ahead of plan)')],
+          ['Cost index, CPI (EV ÷ AC)', cpi === null ? 'Needs an actual cost' : flag(cpi, ' (over cost)', ' (under cost)')],
+          ['Contingency the forecast would use', left],
+          ['Forecast if the overrun was one-time (AC + budget − EV)', m(v.ac + Math.max(0, v.bac - v.ev))],
+          ['Forecast total at this efficiency, EAC (budget ÷ CPI)', ok ? m(eac) : need]];
+      }
+    },
+    pump_power_npsh: {
+      inputs: [['q', 'Rated flow (m³/h)', 13.2, 0.1], ['pd', 'Required discharge pressure (kPa gauge)', 287, 1], ['z', 'Liquid surface above the pump (m)', 1, 0.1], ['fs', 'Suction friction (kPa)', 1, 0.1], ['pv', 'Vapour pressure at the warmest temperature (kPa absolute)', 5.6, 0.1], ['rho', 'Liquid density (kg/m³)', 1040, 10], ['eff', 'Pump efficiency (%)', 50, 1, 100], ['mm', 'Allowance on motor power (%)', 25, 1, 200]],
+      calc: function (v) {
+        var g = 9.81, hp = [0.5, 0.75, 1, 1.5, 2, 3, 5, 7.5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150, 200];
+        var dp = v.pd - (v.rho * g * v.z / 1000 - v.fs), needs = dp > 0, hyd = needs ? v.q / 3600 * dp : 0;
+        var head = v.rho > 0 ? fmt(dp * 1000 / (v.rho * g), 1) + ' m' : 'Enter a density';
+        var np = v.rho > 0 ? (101.3 - v.pv - v.fs) * 1000 / (v.rho * g) + v.z : 0;
+        var npt = v.rho > 0 ? fmt(np, 1) + ' m' + (np <= 0 ? ' (liquid would boil)' : '') : 'Enter a density';
+        var sh = v.eff > 0 ? hyd / (v.eff / 100) : -1, mk = sh * (1 + v.mm / 100), motor = 'Above 200 hp: ask the vendor', i;
+        if (!needs) motor = 'No pump head needed';
+        else if (v.q <= 0) motor = 'Enter a flow';
+        else if (sh < 0) motor = 'Enter an efficiency';
+        else for (i = 0; i < hp.length; i++) if (hp[i] * 0.7457 >= mk) { motor = fmt(hp[i], hp[i] === 0.75 ? 2 : (hp[i] % 1 ? 1 : 0)) + ' hp (' + fmt(hp[i] * 0.7457, 1) + ' kW)'; break; }
+        return [['Pressure the pump must add', fmt(dp, 0) + ' kPa'], ['Head', head], ['NPSH available', npt], ['Hydraulic power', fmt(hyd, 2) + ' kW'], ['Shaft power', sh < 0 ? 'Enter an efficiency' : fmt(sh, 2) + ' kW'], ['Smallest motor rating', sh < 0 ? 'Enter an efficiency' : fmt(mk, 2) + ' kW'], ['Next standard motor', motor]];
+      }
+    },
+    pick_travel_saving: {
+      inputs: [['orders', 'Orders picked per day', 160, 1], ['lines', 'Lines per order', 4, 0.1], ['now', 'Walk per order today (m)', 180, 1], ['after', 'Walk per order after the change (m)', 120, 1], ['speed', 'Walking speed with a cart (m/s)', 1, 0.1], ['other', 'Other time per order: set-up, finding, taking (s)', 175, 1], ['rate', 'Loaded labour cost (CA$ per hour)', 36, 1], ['cost', 'One-time cost of the change (CA$)', 18000, 100]],
+      calc: function (v) {
+        var ok = v.speed > 0, w1 = ok ? v.now / v.speed : 0, w2 = ok ? v.after / v.speed : 0, t1 = w1 + v.other, t2 = w2 + v.other;
+        var h1 = v.orders * t1 / 3600, h2 = v.orders * t2 / 3600, freed = (h1 - h2) * 250, save = freed * v.rate, L = v.orders * v.lines, pay;
+        if (!ok) pay = 'Enter a walking speed above 0';
+        else if (save <= 0) pay = 'No payback: no saving with these numbers';
+        else if (v.cost <= 0) pay = 'Immediately';
+        else { var mo = v.cost / save * 12; pay = mo < 24 ? fmt(mo, 1) + ' months' : (mo <= 1200 ? fmt(mo / 12, 1) + ' years' : 'More than 100 years'); }
+        return [['Walking share of picking time today', ok && t1 > 0 ? pct(w1 / t1) : 'n/a'], ['Picker-hours per day today', ok ? fmt(h1, 1) : 'n/a'], ['Picker-hours per day after the change', ok ? fmt(h2, 1) : 'n/a'], ['Lines per picker-hour, today → after', ok && h1 > 0 && h2 > 0 ? fmt(L / h1, 1) + ' → ' + fmt(L / h2, 1) : 'n/a'], ['Hours freed per year', ok ? fmt(freed, 0) : 'n/a'], ['Value of those hours per year', ok ? money(save) : 'n/a'], ['Payback', pay]];
+      }
+    },
+    ai_task_value: {
+      inputs: [['n', 'Times the task is done per month', 44, 1], ['old', 'Minutes per task, old way', 40, 1], ['draft', 'Minutes to prompt and draft with AI', 8, 1], ['review', 'Minutes to check and correct', 10, 1], ['rework', 'Drafts that need extra rework (%)', 10, 1, 100], ['rmin', 'Minutes per rework', 30, 1], ['rate', 'Loaded labour cost (CA$ per hour)', 48, 1], ['cost', 'Tool cost for this task (CA$ per month)', 60, 5]],
+      calc: function (v) {
+        var rw = Math.min(100, v.rework) / 100 * v.rmin, withAI = v.draft + v.review + rw, save = v.old - withAI;
+        var hours = save * v.n / 60, value = hours * v.rate, net = (value - v.cost) * 12;
+        var toolMin = v.n > 0 && v.rate > 0 ? v.cost / v.rate * 60 / v.n : 0, be = v.old - v.draft - rw - toolMin;
+        return [['Saving if you count drafting only', fmt(v.old - v.draft, 1) + ' min per task'], ['Total time with AI, including checking and rework', fmt(withAI, 1) + ' min per task'], ['Net time saved', fmt(save, 1) + ' min per task'], ['Net hours saved per month', fmt(hours, 1)], ['Value of that time per month', money(value)], ['Longest check that still breaks even', v.n > 0 && v.rate > 0 ? (be > 0 ? fmt(be, 1) + ' min per task' : 'None: it loses even with no check') : 'Enter tasks and labour cost'], ['Net value per year, after tool cost', money(net)]];
+      }
+    },
+    maint_value: {
+      inputs: [['hours', 'Scheduled hours per year', 4000, 10], ['fails', 'Breakdowns per year', 40, 1], ['mttr', 'Active repair time per breakdown (hours)', 2, 0.1], ['wait', 'Waiting time per breakdown (hours)', 3, 0.1], ['dcost', 'Cost of one hour of downtime (CA$)', 600, 10], ['cut', 'Expected reduction in breakdowns (%)', 30, 1, 100], ['once', 'One-time cost of the program (CA$)', 18000, 500], ['yearly', 'Yearly cost of the program (CA$)', 12000, 500]],
+      calc: function (v) {
+        var per = v.mttr + v.wait, d0 = Math.min(v.hours, v.fails * per), f1 = v.fails * (1 - v.cut / 100), d1 = Math.min(v.hours, f1 * per);
+        var up = v.hours - d0, mtbf = v.fails > 0 ? up / v.fails : 0, avail = v.hours > 0;
+        var inh = !avail ? 'n/a' : v.fails > 0 ? (mtbf + v.mttr > 0 ? pct(mtbf / (mtbf + v.mttr)) : 'n/a') : (avail ? '100.0%' : 'n/a');
+        var saved = (d0 - d1) * v.dcost, net = saved - v.yearly, pay;
+        if (net <= 0) pay = 'Not reached: no yearly benefit left to repay the cost';
+        else if (v.once <= 0) pay = 'Immediately';
+        else pay = fmt(v.once / (net / 12), 1) + ' months';
+        return [['MTBF now', !avail ? 'n/a' : v.fails > 0 ? fmt(mtbf, 0) + ' hours' : 'No breakdowns entered'], ['Inherent availability now', inh], ['Operational availability, now → after', avail ? pct(up / v.hours) + ' → ' + pct((v.hours - d1) / v.hours) : 'n/a'], ['Downtime cost now', money(d0 * v.dcost) + ' a year (' + fmt(d0, 0) + ' hours)'], ['Downtime cost avoided', money(saved) + ' a year'], ['Net yearly benefit', money(net)], ['Payback', pay]];
+      }
+    },
+    shift_staffing: {
+      inputs: [['target', 'Target output for the shift (units)', 2400, 1], ['std', 'Labour standard (units per person per hour)', 50, 0.1], ['paid', 'Paid hours per person', 8, 0.25, 24], ['lost', 'Paid time not producing (minutes per person)', 60, 1], ['perf', 'Performance allowance (%)', 90, 1, 100], ['present', 'Trained people present', 7, 1], ['wage', 'Average hourly wage (CA$)', 28, 0.25]],
+      calc: function (v) {
+        var hrs = Math.max(0, v.paid - v.lost / 60), rate = v.std * v.perf / 100, per = hrs * rate;
+        var people = Math.floor(v.present), need = per > 0 ? v.target / per : 0, out = people * per, gap = Math.max(0, v.target - out);
+        var otH = rate > 0 ? gap / rate : 0, each = people > 0 ? otH / people : 0;
+        var straight = Math.min(each, Math.max(0, 8 - v.paid)), dbl = Math.max(0, v.paid + each - Math.max(12, v.paid)), half = Math.max(0, each - straight - dbl);
+        var cost = people * v.wage * (straight + 1.5 * half + 2 * dbl), can = per > 0 && people > 0, tooLong = v.paid + each > 12;
+        return [
+          ['Productive hours per person', fmt(hrs, 2) + ' h'],
+          ['Expected output per person', fmt(per, 0) + ' units'],
+          ['People needed', per > 0 ? fmt(Math.max(0, Math.ceil(need - 1e-9)), 0) + ' (' + fmt(need, Math.abs(need - Math.ceil(need)) > 0.94 ? 2 : 1) + ' before rounding up)' : 'Enter a standard and productive time'],
+          ['Expected output, people present', fmt(out, 0) + ' units'],
+          ['Gap to target', gap > 0 ? fmt(gap, 0) + (fmt(gap, 0) === '1' ? ' unit short' : ' units short') : 'No gap'],
+          ['Extra pay to close the gap', gap > 0 ? (can ? 'CA' + money(cost) + ' in wages' : 'Cannot be calculated') : 'CA$0'],
+          ['Extra time to close the gap', gap > 0 ? (can ? fmt(otH, 1) + ' labour-hours, about ' + (each < 2 ? fmt(each * 60, 0) + ' min' : fmt(each, 1) + ' h') + ' each' + (tooLong ? '. Over a 12-hour day: move people or work instead' : '') : 'Needs people, a standard and a pace above 0') : 'None needed']
+        ];
+      }
+    },
     adoption_value: {
       inputs: [['benefit', 'Yearly benefit in the business case at full adoption (CA$)', 240000, 1000], ['years', 'Years to compare', 3, 1], ['lowlvl', 'Without a planned people side: adoption reached (%)', 60, 1, 100], ['lowramp', 'Without: months to reach that level', 9, 1], ['hilvl', 'With change management: adoption reached (%)', 90, 1, 100], ['hiramp', 'With: months to reach that level', 4, 1], ['cost', 'Cost of the change management effort, incl. internal time (CA$)', 30000, 500]],
       calc: function (v) {

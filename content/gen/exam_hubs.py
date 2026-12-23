@@ -90,6 +90,14 @@ COURSES = {
     "e385a42b-5aaf-457f-9957-e8d19fee8cc0": "operations",
     "e676eeeb-ed5f-40e1-b4c7-e287da77981b": "ai_agents",
     "feed-and-process-design": "process_chemeng",
+    "process-safety-and-hazop-fundamentals": "process_chemeng",
+    "equipment-sizing-for-process-engineers": "process_chemeng",
+    "root-cause-analysis-and-problem-solving": "quality_lean",
+    "project-management-fundamentals": "project_agile",
+    "warehouse-operations-and-layout": "operations",
+    "ai-for-operations-and-engineering-work": "ai_use_cases",
+    "maintenance-and-reliability-basics": "operations",
+    "frontline-supervisor-essentials": "operations",
     "inventory-management-for-smes": "operations",
     "iso-9001-quality-management-basics": "quality_lean",
     "lean-six-sigma-foundations": "quality_lean",
@@ -99,6 +107,12 @@ COURSES = {
     "private-and-local-ai-for-smes": "ai_agents",
     "prompting-and-ai-productivity": "ai_use_cases",
     "sales-and-operations-planning": "operations",
+}
+
+# Courses whose three practice exams are named by hand, because title words pick poorly (V5.170)
+COURSE_PINS = {
+    "frontline-supervisor-essentials": ["Leadership Scenario Exam", "Operations Efficiency Exam", "Business Process Improvement Exam"],
+    "root-cause-analysis-and-problem-solving": ["Root Cause Analysis Case Study Exam", "Lean Six Sigma Case Study Exam", "Kaizen Professional Exam"],
 }
 
 # Insights category -> exam category, in priority order (first match wins)
@@ -345,6 +359,9 @@ def link_courses(all_cats):
             continue
         s = rd(f)
         exams = pick(all_cats[cid], course_title(slug))
+        if slug in COURSE_PINS:
+            by_name = {e[0]: e for c in all_cats.values() for e in c["exams"]}
+            exams = [by_name[n_] for n_ in COURSE_PINS[slug]]
         block = mini(cid, all_cats[cid], exams, "../", "Practice exams", "Practice exams for this course",
                      "Check what you have learned with these free practice exams.")
         new = put(s, "course", block, ['<section class="section sand">', "</main>"])

@@ -66,7 +66,25 @@ def check_lengths(course, slack=12):
     assert longest <= 0.4 * len(items), f"correct option is the longest in {longest} of {len(items)} questions"
 
 
-def write(course, name, src_file, balance=False, balance_ex=False, lengths=False, shuffle_seed=None):
+def link_courses(course):
+    """In the last lesson ("where to go next"), turn the bold name of each other Chmltech course into a link (V5.170)."""
+    import html
+    import re
+    cdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    last = course["modules"][-1]["steps"][-1]
+    for f in sorted(os.listdir(cdir)):
+        if not f.endswith(".json") or f == "finder.json":
+            continue
+        d = json.load(open(os.path.join(cdir, f), encoding="utf-8"))
+        if d["id"] == course["id"]:
+            continue
+        t = re.escape(html.escape(d["title"], quote=False))
+        last["body"] = re.sub(r"<strong>(%s)(:?)</strong>" % t, r'<strong><a href="../challenge-page/%s">\1</a>\2</strong>' % d["id"], last["body"])
+
+
+def write(course, name, src_file, balance=False, balance_ex=False, lengths=False, shuffle_seed=None, links=False):
+    if links:
+        link_courses(course)
     if lengths:
         check_lengths(course)
     if balance:

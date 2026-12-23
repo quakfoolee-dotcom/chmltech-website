@@ -23,6 +23,11 @@ CDIR = os.path.join(ROOT, "content", "courses")
 SHELL = os.path.join(ROOT, "challenge-page", "llms-for-business-leaders.html")
 esc = lambda s: H.escape(s or "", quote=True)
 
+MATH = ('<!--course-math--><link rel="stylesheet" href="../assets/js/vendor/katex/katex.min.css">'
+        '<script src="../assets/js/vendor/katex/katex.min.js" defer></script>'
+        '<script src="../assets/js/vendor/katex/auto-render.min.js" defer></script>'
+        '<script src="../assets/js/math.js" defer></script><!--/course-math-->\n')
+
 FIG_KICKER = {"compare": "Before and after", "stack": "Building blocks", "flow": "Process flow",
               "bars": "Visual comparison", "cycle": "Interactive cycle", "timeline": "Roadmap"}
 
@@ -250,6 +255,10 @@ def build(name, check=False):
     s = re.sub(r'(<link rel="canonical" href="https://www\.chmltech\.com/challenge-page/)[^"]*(">)', rf'\g<1>{c["id"]}\2', s, count=1)
     s = re.sub(r'(<meta property="og:url" content="https://www\.chmltech\.com/challenge-page/)[^"]*(">)', rf'\g<1>{c["id"]}\2', s, count=1)
     s = re.sub(r'<script type="application/ld\+json" data-seo="v1">.*?</script>\n?', "", s, flags=re.S)
+    # Equations: lessons with LaTeX (\\[ ... \\] or \\( ... \\)) load KaTeX and math.js, as articles do.
+    s = re.sub(r"<!--course-math-->.*?<!--/course-math-->\n?", "", s, flags=re.S)
+    if any("\\[" in x["body"] or "\\(" in x["body"] for m in c["modules"] for x in m["steps"]):
+        s = s.replace("</body>", MATH + "</body>", 1)
     open(out, "w", encoding="utf-8").write(s)
     print(f"wrote challenge-page/{c['id']}.html")
     return True
