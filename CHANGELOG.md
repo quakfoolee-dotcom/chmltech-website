@@ -1,5 +1,14 @@
 # Changelog
 
+## V5.170 — 2026-12-23
+- **Eight new free courses (38 in total)**, all with one structure: 16 lessons in four modules, three labs (sorting, calculator, five-decision scenario), six figures, a 20-question exam and a one-page plan in the last lesson. Sources in `content/courses/src/`:
+  - Root Cause Analysis and Problem Solving; Process Safety and HAZOP Fundamentals; Project Management Fundamentals; Equipment Sizing for Process Engineers; Warehouse Operations and Layout; AI for Operations and Engineering Work; Maintenance and Reliability Basics; Frontline Supervisor Essentials.
+- **Course player:** eight new calculators in `assets/js/course.js` (`rca_cost`, `lopa_simple`, `evm_status`, `pump_power_npsh`, `pick_travel_saving`, `ai_task_value`, `maint_value`, `shift_staffing`).
+- **Course pages:** lessons with LaTeX equations load KaTeX (`content/gen/course_page.py`). The last lesson links to the next courses (`link_courses()` in `content/courses/src/_common.py`).
+- **Course finder:** new goal "Lead a team or shift" with a Team Leader path; Process Engineering, Operations Improver, Inventory and Supply, Improvement Project Leader, Quality Systems and AI Starter paths updated.
+- **Practice exams on course pages:** `COURSE_PINS` in `content/gen/exam_hubs.py` names the exams for two courses by hand.
+- **Review:** independent red team review of all eight courses (one reviewer each) and fixes applied to all 7 critical and 57 major findings and almost all minor ones. Main areas: BC lockout, work refusal and incident reporting duties; damaged racking; controlled goods; HAZOP worksheets, LOPA credits and missing hazards; reactor accumulation, pump minimum flow and relief; project reserves and lien holdback; food safety of leaking product.
+
 ## V5.169 — 2026-12-23
 - **Physical AI series: evidence labels redesigned** (Parts 1–7 and 9; Part 8 has none). The coloured boxes in the text looked like buttons and broke up sentences. They are now short notes in brackets after the example, for example "(In production, source: the supplier)", with a coloured dot. A four-line key, "How to read the examples", comes before the first one in Parts 1–6 and 9, and Part 7's table, chart and rules use the same words. No evidence ratings or figures changed; Part 5 now says why the Volvo case counts as a pilot. Code: `ev()` and `key()` in `content/articles/phys/pcommon.py`, styles in `assets/css/phys.css`.
 
