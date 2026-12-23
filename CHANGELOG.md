@@ -1,5 +1,14 @@
 # Changelog
 
+## V5.167 — 2026-12-22
+- **Five new Chmltech Online Journal papers: Vol. 106, Issues 50–54, the planning, supply chain and product track of the "AI for smart manufacturing" series** (Division of Artificial Intelligence and Machine Learning). Each has a downloadable Python model, a PDF, a cover and schematic illustrations. Draft V1 had an independent reference check and red team; the published text is Draft V3 with their corrections and 16 added schematics. The corrected versions have not had a second review.
+  - **Issue 50, "Do Machine Learning and Pretrained Models Beat Simple Forecasts?"** (`post/do-machine-learning-and-pretrained-models-beat-simple-forecasts-a-test-on-3000-products`): fourteen forecasting methods on 3,000 products of the public M5 data.
+  - **Issue 51, "What Is a Better Forecast Worth?"** (`post/what-is-a-better-forecast-worth-accuracy-safety-stock-and-inventory-cost-on-real-sales`): the same forecasts turned into orders, stock and dollars.
+  - **Issue 52, "Vehicle Routing for a Small Delivery Fleet"** (`post/vehicle-routing-for-a-small-delivery-fleet-a-better-solver-or-better-stop-times`): a free solver and better stop times on a simulated Metro Vancouver fleet.
+  - **Issue 53, "How Many Options Should a Small Manufacturer Offer?"** (`post/how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell`): the cost of variety and ten ways of choosing the range.
+  - **Issue 54, "Designing a Lighter Bracket With Few Simulations"** (`post/designing-a-lighter-bracket-with-few-simulations-what-ai-assisted-design-adds-and-where-it-misleads`): what AI-assisted design adds and where it misleads.
+- Insights finder: Issues 50, 51 and 53 join "Reduce inventory without stockouts", Issue 52 "Run a leaner warehouse", Issue 54 "Apply AI on the plant floor". Listing counts (283 articles), sitemap and llms.txt updated.
+
 ## V5.166 — 2026-12-22
 - **Journal Vol. 106, Issue 49:** the paragraph on how the keyword rules were validated (Section 3.1) is rewritten with recall figures, and Section 6 opens with a legal notice. No results changed. Page and PDF rebuilt.
 

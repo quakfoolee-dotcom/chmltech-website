@@ -54,6 +54,11 @@ TOPIC = {
     "bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit": ["artificial-intelligence", "operational-efficiency"],  # Issue 46
     "cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared": ["artificial-intelligence", "operational-efficiency"],  # Issue 47
     "keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs": ["artificial-intelligence", "operational-efficiency"],  # Issue 48
+    "do-machine-learning-and-pretrained-models-beat-simple-forecasts-a-test-on-3000-products": ["artificial-intelligence", "inventory-management"],  # Issue 50
+    "what-is-a-better-forecast-worth-accuracy-safety-stock-and-inventory-cost-on-real-sales": ["artificial-intelligence", "inventory-management"],  # Issue 51
+    "vehicle-routing-for-a-small-delivery-fleet-a-better-solver-or-better-stop-times": ["artificial-intelligence", "operational-efficiency"],  # Issue 52
+    "how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell": ["artificial-intelligence", "operational-efficiency"],  # Issue 53
+    "designing-a-lighter-bracket-with-few-simulations-what-ai-assisted-design-adds-and-where-it-misleads": ["artificial-intelligence", "process-engineering"],  # Issue 54
     "the-forward-deployed-engineer-how-to-become-one-and-how-to-hire-one": ["artificial-intelligence"],  # Issue 49
     "from-process-description-to-pfd-can-claude-turn-a-narrative-into-a-correct-flowsheet": ["artificial-intelligence", "process-engineering"],
     "recycle-purge-and-reaction-can-claude-solve-coupled-mass-balances-without-code": ["artificial-intelligence", "process-engineering"],
@@ -140,6 +145,11 @@ SERIES = {
         "bayesian-optimization-or-designed-experiments-tuning-a-batch-recipe-with-few-trials-and-a-runaway-limit",  # Issue 46, Paper A5
         "cutting-the-demand-charge-at-a-small-plant-load-forecasts-battery-peak-shaving-and-power-factor-correction-compared",  # Issue 47, Paper A7
         "keeping-plant-ai-alive-what-upkeep-three-models-need-over-three-years-and-what-it-costs",  # Issue 48, Paper A8
+        "do-machine-learning-and-pretrained-models-beat-simple-forecasts-a-test-on-3000-products",  # Issue 50, Paper B1
+        "what-is-a-better-forecast-worth-accuracy-safety-stock-and-inventory-cost-on-real-sales",  # Issue 51, Paper B2
+        "vehicle-routing-for-a-small-delivery-fleet-a-better-solver-or-better-stop-times",  # Issue 52, Paper B3
+        "how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell",  # Issue 53, Paper B6
+        "designing-a-lighter-bracket-with-few-simulations-what-ai-assisted-design-adds-and-where-it-misleads",  # Issue 54, Paper B5
     ],
 }
 
