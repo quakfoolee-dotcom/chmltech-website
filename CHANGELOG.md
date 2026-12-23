@@ -1,5 +1,22 @@
 # Changelog
 
+## V5.172 — 2026-12-23
+- **New nine-part Insights series: "AI Readiness series"**, the hands-on work of getting a small or mid-sized business ready for AI. One fictional example company (Alderlight Fixtures) runs through all nine parts, and each part has an interactive tool:
+  - Part 1, "What an AI Readiness Assessment Covers, and What You Should Have at the End" (`post/ai-readiness-preparing-your-organization-for-successful-ai-adoption`; rewrite of a June 2026 post at the same address)
+  - Part 2, "Which Type of AI Fits Your Problem?" (`post/which-type-of-ai-fits-your-problem`)
+  - Part 3, "Map Your Systems Before You Buy AI" (`post/map-your-systems-before-you-buy-ai`)
+  - Part 4, "Is Your Data Good Enough for AI?" (`post/data-strategy-for-ai-building-the-foundation-for-scalable`; rewrite of a June 2026 post at the same address)
+  - Part 5, "How to Run an AI Use-Case Workshop" (`post/how-to-run-an-ai-use-case-workshop`)
+  - Part 6, "Scoring AI Use Cases" (`post/scoring-ai-use-cases-value-feasibility-and-weights`)
+  - Part 7, "Before You Commit: A Risk Check for Your Chosen AI Use Case" (`post/ai-use-case-risk-check-before-you-commit`)
+  - Part 8, "Buy AI or Hire a Developer to Build It?" (`post/buy-ai-or-hire-a-developer-to-build-it`)
+  - Part 9, "From Chosen Use Case to Plan" (`post/ai-readiness-plan-requirements-cost-and-next-steps`)
+  - Each part carries a disclaimer and safe harbour statement, and its tool is masked from Microsoft Clarity (`data-clarity-mask`).
+  - Independent reviews of all nine parts, with fixes applied; the final wording of Parts 8 and 9 has not had a second review (`content/articles/air/CHANGELOG_AI_Readiness.md`).
+  - Source: `content/articles/air/` (`aircommon.py`, `p1.py` … `p9.py`), builder `content/articles/air_articles.py`; styles `assets/css/air.css`, `air1.css` … `air9.css`; scripts `assets/js/air.js`, `air1.js` … `air9.js`.
+- **Fix:** `content/gen/refresh_article.py` updates a rewritten post's card in place on every page. It missed links without `.html` and could lower the article count.
+- Insights: the series joins the "AI & Digital" shelf and "Adopt AI in the business". Listing counts (299 articles), search titles, sitemap and llms.txt updated.
+
 ## V5.171 — 2026-12-23
 - **Courses page, topic filter:** two new topics. "Leadership" holds Frontline Supervisor Essentials, Change Management Foundations, and Stakeholders, Communication and Resistance. "Project management" holds Project Management Fundamentals and Project Leadership for Operational Excellence (moved from Operations).
 - Topic label "Cyber Security" is now "Cybersecurity", so all topics use the same capitals.

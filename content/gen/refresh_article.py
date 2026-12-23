@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import add_article as A
 import assetver
 
-CARD_RE = r'<article class="article"(?:(?!</article>).)*?href="(?:\.\./)?post/{slug}\.html".*?</article>'
+CARD_RE = r'<article class="article"(?:(?!</article>).)*?href="(?:\.\./)?post/{slug}(?:\.html)?".*?</article>'
 
 
 def pages():
@@ -47,13 +47,8 @@ def take_card(s, slug):
 
 def rewrite(slug):
     a = A.apply_dates(json.load(open(os.path.join(A.ROOT, "content", "articles", slug + ".json"), encoding="utf-8")))
-    p = os.path.join(A.ROOT, "insights.html")
-    s = assetver.strip(open(p, encoding="utf-8").read())
-    s, cats = take_card(s, slug)                              # always re-placed: by date, not at the top (V4.76)
-    if cats: s = counts(s, cats, -1)
-    open(p, "w", encoding="utf-8").write(s)
     sys.argv = ["add_article.py", slug]
-    A.main()                                                  # writes the page and cover, adds the card in date order
+    A.main()                                                  # writes the page and cover, refreshes the card in place (V5.172: no removal, so counts stay right)
     new = A.card(a, "../"); n = 0
     for f in pages():
         if f.endswith(os.sep + "insights.html"): continue

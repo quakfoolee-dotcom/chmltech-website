@@ -4,6 +4,12 @@ Applied by seo_pass.py to the page's <title> and og:title only; the heading on t
 JSON-LD headline keep the full title. Keep each under 60 characters.
 """
 POST_TITLES = {
+    "which-type-of-ai-fits-your-problem": "Which Type of AI Fits Your Problem? Eight Types",
+    "map-your-systems-before-you-buy-ai": "Map Your Systems Before You Buy AI",
+    "how-to-run-an-ai-use-case-workshop": "How to Run an AI Use-Case Workshop",
+    "scoring-ai-use-cases-value-feasibility-and-weights": "Scoring AI Use Cases: Value, Feasibility, Weights",
+    "buy-ai-or-hire-a-developer-to-build-it": "Buy AI or Hire a Developer to Build It?",
+    "ai-readiness-plan-requirements-cost-and-next-steps": "AI Readiness Plan: Requirements, Cost and Pilot",
     "consulting-case-study-fixing-quote-to-order-at-a-branded-merchandise-distributor": "Quote-to-Order Process Map: A Distributor Case Study",
     "consulting-case-study-mapping-order-to-cash-at-a-made-to-order-apparel-maker": "Order-to-Cash Process Map: A Manufacturing Case Study",
     "innovation-in-small-businesses": "Innovation in a Small Business: Six Practices",
@@ -27,7 +33,7 @@ POST_TITLES = {
     "agentic-ai-in-manufacturing-operations-use-cases-architecture-and-safety-boundaries": "Agentic AI in Manufacturing: Uses, Architecture, Safety",
     "ai-agents-101-and-how-to-use-them-to-improve-efficiency": "AI Agents for Small Businesses: Where They Help",
     "ai-operating-systems-architecture-and-governance-for-enterprise-ai": "AI Operating Systems: Architecture and Governance",
-    "ai-readiness-preparing-your-organization-for-successful-ai-adoption": "AI Readiness: Preparing Your Organization for AI",
+    "ai-readiness-preparing-your-organization-for-successful-ai-adoption": "AI Readiness Assessment: What It Covers",
     "analyzing-tesla-s-business-model-canvas-how-the-company-drives-sustainable-innovation": "Tesla's Business Model: A 2026 Case Study",
     "atomic-habits-by-james-clear-a-deep-dive-review-and-guide-to-habit-transformation": "Atomic Habits by James Clear: Book Review",
     "boost-performance-with-effective-dashboard-strategies-for-entrepreneurs": "Business Dashboards for Small Business Owners",
@@ -38,7 +44,7 @@ POST_TITLES = {
     "copy-of-chmltech-online-journal-volume-103-issue-2": "Machine Learning and Deep Learning for Intelligent Systems",
     "customization-standardization-and-flexibility-understanding-manufacturing-principles": "MTS, ATO, MTO or ETO: Choosing a Manufacturing Strategy",
     "cybersecurity-for-small-businesses-tips-and-best-practices": "Cybersecurity for Small Businesses in Canada",
-    "data-strategy-for-ai-building-the-foundation-for-scalable": "Data Strategy for AI: Building the Foundation",
+    "data-strategy-for-ai-building-the-foundation-for-scalable": "Is Your Data Good Enough for AI? Six Tests",
     "decoding-the-mysteries-of-api-architecture-a-software-designer-s-guide": "API Architecture for Small Businesses: How to Wire Systems",
     "demystifying-mrp-a-comprehensive-guide-to-the-material-requirements-planning-process": "MRP Explained with a Worked Example",
     "designing-machine-learning-systems-from-problem-framing-to-production": "Designing ML Systems: From Problem to Production",
