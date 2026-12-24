@@ -462,3 +462,59 @@
     $("at-cost-bars").innerHTML = '<p class="at-nc">The cost comparison could not load. Reload the page to try again.</p>';
   });
 })();
+
+/* Chart tabs, links to folded content, and the section menu. Works before the data file has loaded. */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function openTab(t, focus) {
+    Array.prototype.forEach.call(t.parentNode.querySelectorAll('[role="tab"]'), function (u) {
+      var on = u === t; u.setAttribute("aria-selected", String(on)); u.tabIndex = on ? 0 : -1; $(u.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".at-tabbar"), function (bar) {
+    var tabs = Array.prototype.slice.call(bar.querySelectorAll('[role="tab"]'));
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { openTab(t); });
+      t.addEventListener("keydown", function (e) {
+        var k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (k == null) return;
+        e.preventDefault(); openTab(tabs[(k + tabs.length) % tabs.length], true);
+      });
+    });
+  });
+  // a link to something inside a closed tab or fold (#cost, #at-ch-flow, #retired) opens it first
+  function reveal(hash, instant) {
+    var t = /^#[\w-]+$/.test(hash || "") && $(hash.slice(1)); if (!t) return;
+    var tab = t.getAttribute("role") === "tabpanel" && $(t.getAttribute("aria-labelledby"));
+    if (tab) { openTab(tab); t = tab.parentNode; }
+    for (var p = t.parentNode; p && p.nodeType === 1; p = p.parentNode) if (p.tagName === "DETAILS") p.open = true;
+    var inner = t.id === "retired" && t.querySelector("details"); if (inner) inner.open = true;
+    requestAnimationFrame(function () { t.scrollIntoView(instant ? { behavior: "instant" } : undefined); });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.hasAttribute("data-ats-cat") || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || !$(a.getAttribute("href").slice(1))) return;
+    e.preventDefault(); history.pushState(null, "", a.getAttribute("href")); reveal(a.getAttribute("href"));
+  });
+  window.addEventListener("popstate", function () { reveal(location.hash, true); });
+  // the charts change the page height as they load: land on the linked section again, unless the reader has moved on
+  var moved = false;
+  ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (n) { window.addEventListener(n, function () { moved = true; }, { passive: true, once: true }); });
+  reveal(location.hash, true);
+  document.addEventListener("at:data", function () { setTimeout(function () { if (!moved) reveal(location.hash, true); }, 250); });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll(".ll-jump a")), tick = 0, cur = null;
+  function mark() {
+    tick = 0;
+    var on = null;
+    links.forEach(function (a) { var t = $(a.getAttribute("href").slice(1)); if (t && t.getBoundingClientRect().top < 220) on = a; });
+    if (on === cur) return;
+    cur = on;
+    links.forEach(function (a) { if (a === on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    if (on) { var ul = on.closest("ul"); ul.scrollLeft = on.offsetLeft - ul.offsetLeft - 24; }
+  }
+  window.addEventListener("scroll", function () { if (!tick) tick = requestAnimationFrame(mark); }, { passive: true });
+  mark();
+})();

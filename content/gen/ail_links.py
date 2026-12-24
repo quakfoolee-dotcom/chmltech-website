@@ -39,7 +39,7 @@ PAGES = {
                    "The model is one decision. Where to use it, what it may cost, which data it may see and who checks its work are the others. Eleven short guides cover them."),
     "open-source-llm-leaderboard.html": ('<section class="section dark" id="next"', "After you pick a model", "AI Leadership for SMEs",
                    "Running a model yourself still needs an owner, a budget, data rules and a review. Eleven short guides cover the decisions around the model."),
-    "ai-tools.html": ('<section class="section sand" id="faq"', "Before you buy more tools", "AI Leadership for SMEs",
+    "ai-tools.html": ('<section class="section sand ll-sec" id="faq"', "Before you buy more tools", "AI Leadership for SMEs",
                    "A long tool list is not a strategy. Eleven short guides help you pick the few uses worth paying for, set the rules and measure the result."),
     "ai-practice-exams.html": ('<section class="cta">', "For owners and managers", "AI Leadership for SMEs",
                    "The exams test the technology. This series covers leading it: strategy, budget, rules, people, skills and results, in eleven short guides."),

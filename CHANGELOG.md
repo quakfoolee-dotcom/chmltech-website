@@ -1,5 +1,14 @@
 # Changelog
 
+## V5.190 — 2026-12-24
+- **AI Tools Landscape tidied: about 40% shorter on desktop, 45% on phones.** No tools, prices or findings changed.
+  - A section menu (Costs, Compare categories, Canada check, All tools, Vendor risk, Method and FAQ) stays in view. Charts still come before the folded map.
+  - Cost charts and the monthly calculator share one card with tabs; so do the scorecard, open source versus paid, and price versus free plans.
+  - Scorecard opens on 16 of 51 categories, Canada check on 15 of 50 tools, each with a button for the rest. Retired tools, chart notes and the "how this list changed" chart fold away but stay on the page.
+  - Shorter introduction, update line and headings.
+- Phones: price chart opens on 12 categories, long category names no longer cut off, and a swipe hint on the scorecard.
+- Links to a chart, the calculator or the retired list open the right tab or fold.
+
 ## V5.189 — 2026-12-24
 - **LLM leaderboard tidied: about half the scrolling.** No scores, prices or rankings changed.
   - A section menu (Best by job, Charts, All models, What changed, Method and sources) stays in view.

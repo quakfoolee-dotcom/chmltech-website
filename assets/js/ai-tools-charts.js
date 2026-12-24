@@ -50,6 +50,10 @@
   function legend(items) {
     return '<ul class="at-legend">' + items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul>";
   }
+  // folded explanation under a chart; hint = the one line that stays visible
+  function how(text, hint) {
+    return (hint ? '<p class="ll-chartnote at-hint">' + hint + "</p>" : "") + '<details class="at-how"><summary>How to read this chart</summary><p class="ll-chartnote">' + text + "</p></details>";
+  }
   function dataTable(head, rows) {
     return '<details class="at-dtable"><summary>Show the data as a table</summary><div class="ll-tablewrap"><table class="ll-table"><thead><tr>' +
       head.map(function (h, i) { return '<th scope="col"' + (i ? ' class="num"' : "") + ">" + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
@@ -151,8 +155,8 @@
       '<button type="button" data-hl="" aria-pressed="' + !bubbleHi + '">All layers</button>' +
       D.layers.map(function (l) { return '<button type="button" data-hl="' + l.id + '" aria-pressed="' + (bubbleHi === l.id) + '">' + dot(LCOL[l.id]) + esc(l.name) + "</button>"; }).join("") + "</div>" +
       legend(lgItems) +
-      '<p class="ll-chartnote">Each dot is one category; it carries no size, and the number of tools is in the tooltip and the table. Labels show the highlighted layer and the categories farthest from the crowd.' +
-      (BR.none.length ? " Not shown (no published entry prices, mostly contact-sales or free): " + esc(BR.none.join(", ")) + "." : "") + "</p>" +
+      how('Each dot is one category; it carries no size, and the number of tools is in the tooltip and the table. Labels show the highlighted layer and the categories farthest from the crowd.' +
+      (BR.none.length ? " Not shown (no published entry prices, mostly contact-sales or free): " + esc(BR.none.join(", ")) + "." : "")) +
       dataTable(["Category", "Layer", "Tools", "With a free plan", "Typical entry price (USD/mo)", "Published prices"],
         rows.slice().sort(function (a, b) { return a.c.localeCompare(b.c); }).map(function (r) { return [r.c, layerName[r.l] || r.l, r.n, r.free + "%", usd(r.med), r.np]; }));
     card.querySelectorAll(".at-figfoot [data-hl]").forEach(function (b) {
@@ -229,9 +233,9 @@
     s += body + text(m.l + iw / 2, H - 6, small ? "Relative to the category median (log)" : "Cost per output relative to the category's median tool (log scale)", { anchor: "middle", fill: MUTED, size: small ? 10.5 : 12 });
     s += "</svg>";
     card.querySelector(".at-fig").innerHTML = s;
-    card.querySelector(".at-figfoot").innerHTML = '<p class="ll-chartnote">Categories with at least four tools priced on the same unit. ' +
+    card.querySelector(".at-figfoot").innerHTML = how('Categories with at least four tools priced on the same unit. ' +
       "Each dot is one tool's entry-plan cost per unit, divided by the category median; the cheapest and dearest tool in each row are named. Vendors define units a little differently (for example a trace versus a log record, or a small versus a flagship model), so the widest spreads partly reflect different products. " +
-      "Seat-priced software is left out of this chart (the price ladder above covers it); across all categories, seat prices run from " + sig2(Math.min.apply(null, seat)) + " to " + sig2(Math.max.apply(null, seat)) + " per user per month. Costs are rounded to two significant figures. <strong>Select a dot to open the tool.</strong></p>";
+      "Seat-priced software is left out of this chart (the Price by category tab covers it); across all categories, seat prices run from " + sig2(Math.min.apply(null, seat)) + " to " + sig2(Math.max.apply(null, seat)) + " per user per month. Costs are rounded to two significant figures.", "Select a dot to open the tool.");
     card.querySelector(".at-figfoot").insertAdjacentHTML("beforeend", dataTable(["Category", "Unit", "Tools", "Cheapest tool", "Cheapest", "Median", "Dearest", "Dearest tool"],
       rows.map(function (r) { return [r.c, r.u, r.ts.length, r.lo.n, sig2(r.mn), sig2(r.md), sig2(r.mx), r.hi.n]; })));
     bindTips(card, tips);
@@ -380,7 +384,7 @@
   /* ---------- wiring ---------- */
   var DRAW = { "at-ch-bubble": bubble, "at-ch-spread": spread, "at-ch-open": openPaid, "at-ch-flow": flow };
   window.ATCharts = { NS: NS, INK: INK, MUTED: MUTED, GRID: GRID, FONT: FONT, esc: esc, usd: usd, sig2: sig2, median: median, text: text,
-    tipOn: tipOn, tipOff: tipOff, bindTips: bindTips, legend: legend, dataTable: dataTable, pctRound: pctRound, exportPng: exportPng };
+    tipOn: tipOn, tipOff: tipOff, bindTips: bindTips, legend: legend, dataTable: dataTable, how: how, pctRound: pctRound, exportPng: exportPng };
   function init(data) {
     if (D) return; D = data;
     D.layers.forEach(function (l) { layerName[l.id] = l.name; });
