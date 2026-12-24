@@ -54,6 +54,8 @@ Reuses the operations builder (content/journal/ops/build.py: TEX equations, CODE
   i62 Fixed robot, mobile robot or leased humanoid? (published Dec 23 2026; models/robotpay/, robotpay_figs.py)
   i66 How fast can you add permanganate? CFD of hot spots in graphene oxide oxidation (published Dec 24 2026; models/gocfd/,
       gocfd_figs.py; LIVE figure gox)
+  i67 From CFD to a digital twin: can one thermocouple find the hidden hot spot? (published Dec 24 2026; models/gocfdtwin/,
+      gocfdtwin_figs.py; LIVE figure gtw)
 Models and downloadable code in content/journal/proc/models/<name>/.
 """
 import importlib.util, json, os, sys
@@ -63,7 +65,7 @@ import jmark, build
 spec = importlib.util.spec_from_file_location("opsbuild", os.path.join(HERE, "..", "ops", "build.py"))
 ops = importlib.util.module_from_spec(spec); spec.loader.exec_module(ops)
 
-PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25", "paper_v106_i26", "paper_v106_i27", "paper_v106_i28", "paper_v106_i31", "paper_v106_i34", "paper_v106_i35", "paper_v106_i37", "paper_v106_i38", "paper_v106_i39", "paper_v106_i40", "paper_v106_i41", "paper_v106_i42", "paper_v106_i43", "paper_v106_i44", "paper_v106_i46", "paper_v106_i47", "paper_v106_i48", "paper_v106_i49", "paper_v106_i50", "paper_v106_i51", "paper_v106_i52", "paper_v106_i53", "paper_v106_i54", "paper_v106_i57", "paper_v106_i58", "paper_v106_i59", "paper_v106_i60", "paper_v106_i61", "paper_v106_i62", "paper_v106_i66"]
+PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25", "paper_v106_i26", "paper_v106_i27", "paper_v106_i28", "paper_v106_i31", "paper_v106_i34", "paper_v106_i35", "paper_v106_i37", "paper_v106_i38", "paper_v106_i39", "paper_v106_i40", "paper_v106_i41", "paper_v106_i42", "paper_v106_i43", "paper_v106_i44", "paper_v106_i46", "paper_v106_i47", "paper_v106_i48", "paper_v106_i49", "paper_v106_i50", "paper_v106_i51", "paper_v106_i52", "paper_v106_i53", "paper_v106_i54", "paper_v106_i57", "paper_v106_i58", "paper_v106_i59", "paper_v106_i60", "paper_v106_i61", "paper_v106_i62", "paper_v106_i66", "paper_v106_i67"]
 DATE = "2026-11-27"
 AUTHOR = dict(build.AUTHOR, division="Division of Clean Energy Technology Innovation")
 ASSETS = os.path.join(HERE, "..", "..", "..", "assets", "journal", "code")
