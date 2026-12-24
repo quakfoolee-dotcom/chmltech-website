@@ -23,6 +23,7 @@
   var CHECKS = ["d", "a", "t", "c"];
   var LABEL = { d: "Developer", a: "Access", t: "Model type", c: "Capability" };
   var view = "table", sortKey = "score", sortDir = -1, openId = null;
+  var SHORT = 15, showAll = false, allBtn = $("ll-showall");  // the table opens on the first 15 rows
 
   MODELS.forEach(function (m) {
     m._text = [m.name, m.dev, m.tier, m.access, m.license, (m.caps || []).join(" ")].join(" ").toLowerCase();
@@ -124,13 +125,13 @@
     var c = "";
     if (isFront) c += '<span class="ll-chip ll-chip-front" title="No cheaper model in this list scores higher on this benchmark">Price frontier</span>';
     if (m.access === "Open weights") c += '<span class="ll-chip ll-chip-open">Open weights</span>';
-    if (m.tier) c += '<span class="ll-chip">' + esc(m.tier) + "</span>";
+    if (m.tier) c += '<span class="ll-chip ll-chip-tier">' + esc(m.tier) + "</span>";
     if (m.status === "Limited access") c += '<span class="ll-chip ll-chip-old" title="Not open to everyone yet">Limited access</span>';
     if (m.superseded) c += '<span class="ll-chip ll-chip-old" title="Superseded by ' + esc(m.superseded) + '; still offered">Superseded</span>';
     return c ? '<span class="ll-chips">' + c + "</span>" : "";
   }
   function detail(m) {
-    var specs = [["Developer", m.dev], ["Access", m.access + (m.license ? " (" + m.license + ")" : "")], ["Parameters", m.params], ["Released", month(m.released)],
+    var specs = [["Developer", m.dev], ["Model type", m.tier], ["Access", m.access + (m.license ? " (" + m.license + ")" : "")], ["Parameters", m.params], ["Released", month(m.released)],
       ["Status", m.status], ["Context window", m.ctx ? m.ctx.toLocaleString("en-CA") + " tokens" : null], ["Maximum output", m.maxout ? m.maxout.toLocaleString("en-CA") + " tokens" : null],
       ["Accepts", (m.inp || []).join(", ")], ["Reasoning mode", m.reasoning], ["Knowledge cut-off", m.cutoff],
       ["List price", m.pin != null ? price(m.pin) + " input / " + price(m.pout) + " output per 1M tokens" + (m.pprov ? " (" + m.pprov + ")" : "") : null],
@@ -187,16 +188,20 @@
     ranked.forEach(function (m, i) { rank[m.id] = (i && fmtScore(score(ranked[i - 1], s.b), bench) === fmtScore(score(m, s.b), bench)) ? rank[ranked[i - 1].id] : i + 1; });
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     var h = "";
+    if (untested.checked) rows = rows.filter(function (m) { return score(m, s.b) != null; });
+    var total = rows.length, fold = total > SHORT + 3;  // no button for just a few extra rows
+    if (fold && !showAll) rows = rows.slice(0, SHORT);
+    allBtn.hidden = !fold;
+    allBtn.textContent = showAll ? "Show the first " + SHORT + " only" : "Show all " + total + " models";
     rows.forEach(function (m) {
       var v = score(m, s.b), r = m.s && m.s[s.b];
-      if (v == null && untested.checked) return;
       var w = v == null ? 0 : hi === lo ? 100 : Math.round(12 + 88 * (bench.hb === false ? (hi - v) : (v - lo)) / (hi - lo));
       var isFront = frontIds[m.id];
       h += '<tr class="ll-row' + (isFront ? " is-front" : "") + '" data-id="' + esc(m.id) + '">' +
         '<td class="ll-rank">' + (rank[m.id] || "–") + "</td>" +
-        '<td><button type="button" class="ll-name" aria-expanded="' + (openId === m.id) + '">' + esc(m.name) + '</button><span class="ll-dev">' + esc(m.dev) + "</span>" + chips(m, isFront) + "</td>" +
+        '<td><button type="button" class="ll-name" aria-expanded="' + (openId === m.id) + '">' + esc(m.name) + '</button><span class="ll-meta"><span class="ll-dev">' + esc(m.dev) + "</span>" + chips(m, isFront) + "</span></td>" +
         '<td class="num">' + (v == null ? '<span class="ll-none">Not tested</span>' : '<span class="ll-score">' + fmtScore(v, bench) + "</span>" + (r.set ? '<span class="ll-sub">' + esc(r.set) + "</span>" : "") + (r.flag ? '<span class="ll-sub ll-warn">Pre-launch result</span>' : "") + '<span class="ll-bar"><i style="width:' + w + '%"></i></span>') + "</td>" +
-        '<td class="num">' + (m.blend != null ? money(m.blend) + '<span class="ll-sub">' + price(m.pin) + " in / " + price(m.pout) + " out</span>" : '<span class="ll-none">–</span>') + "</td>" +
+        '<td class="num">' + (m.blend != null ? money(m.blend) + '<span class="ll-sub ll-io">' + price(m.pin) + " in / " + price(m.pout) + " out</span>" : '<span class="ll-none">–</span>') + "</td>" +
         '<td class="num ll-hide-m">' + ctx(m.ctx) + "</td>" +
         '<td class="num ll-hide-m">' + month(m.released) + "</td></tr>";
       if (openId === m.id) h += '<tr class="ll-detail"><td colspan="6">' + detail(m) + "</td></tr>";
@@ -348,7 +353,9 @@
     if (badge) { badge.hidden = !n; badge.textContent = n; }
     Array.prototype.forEach.call(root.querySelectorAll("[data-clear]"), function (b) { if (b.closest(".gr-statusbar")) b.hidden = !n; });
   }
+  var touched = false;  // set once the visitor uses the explorer
   function writeHash(s) {
+    if (location.hash && location.hash.indexOf("=") < 0 && !touched) return;  // keep a plain section link (#method) as it is
     var p = [];
     if (s.b !== D.default_benchmark) p.push("b=" + encodeURIComponent(s.b));
     if (view !== "table") p.push("v=" + view);
@@ -382,7 +389,8 @@
     taskOpt.disabled = !bench.cost;
     if (!bench.cost && s.x === "task") { axisSel.value = "blend"; s.x = "blend"; }
     var list = MODELS.filter(function (m) { return pass(m, s); });
-    benchBox.innerHTML = "<strong>" + esc(bench.name) + "</strong><span>" + esc(bench.what) + (bench.caveat ? " " + esc(bench.caveat) : "") + '</span><span>Source: <a href="' + esc(bench.url) + '" target="_blank" rel="noopener">' + esc(bench.src) + "</a>" + (bench.updated ? " · " + esc(bench.updated) : "") + (bench.hb === false ? " · lower is better" : "") + "</span>";
+    var nd = benchBox.querySelector("details"), noteOpen = nd && nd.open;
+    benchBox.innerHTML = "<strong>" + esc(bench.name) + "</strong><span>" + esc(bench.what) + '</span><span>Source: <a href="' + esc(bench.url) + '" target="_blank" rel="noopener">' + esc(bench.src) + "</a>" + (bench.updated ? " · " + esc(bench.updated) : "") + (bench.hb === false ? " · lower is better" : "") + "</span>" + (bench.caveat ? "<details" + (noteOpen ? " open" : "") + "><summary>Read before comparing scores</summary><p>" + esc(bench.caveat) + "</p></details>" : "");
     var fid = renderChart(list, s);
     var ranked = renderTable(list, s, fid);
     var shown = untested.checked ? ranked : list.length;
@@ -398,12 +406,14 @@
 
   /* ---------- events ---------- */
   root.classList.add("gr-js");
+  var shared = /=/.test(location.hash);  // a shared explorer link opens at the explorer
   readHash();
   form.addEventListener("change", update);
   form.addEventListener("submit", function (e) { e.preventDefault(); });
   [benchSel, axisSel, untested].forEach(function (el) { el.addEventListener("change", function () { if (el === benchSel) { sortKey = "score"; sortDir = -1; } update(); }); });
   var qt; q.addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(update, 120); });
   Array.prototype.forEach.call(tabs, function (t) { t.addEventListener("click", function () { view = t.getAttribute("data-view"); update(); }); });
+  ["click", "input", "change"].forEach(function (n) { root.addEventListener(n, function () { touched = true; }, true); });
   root.addEventListener("click", function (e) {
     var el = e.target.closest ? e.target : e.target.parentNode;
     var clear = el.closest("[data-clear]");
@@ -420,6 +430,11 @@
       else root.querySelector('input[name="' + r + '"][value=""]').checked = true;
       update(); return;
     }
+    if (el.closest("#ll-showall")) {
+      showAll = !showAll; update();
+      if (!showAll) $("ll-panel-table").scrollIntoView();
+      return;
+    }
     var th = el.closest(".ll-th");
     if (th) {
       var k = th.getAttribute("data-sort");
@@ -427,7 +442,7 @@
       update(); return;
     }
     var op = el.closest("[data-open]");
-    if (op) { openId = op.getAttribute("data-open"); view = "table"; untested.checked = false; update(); var rw = tbody.querySelector('[data-id="' + openId + '"]'); if (rw) rw.scrollIntoView({ block: "center" }); return; }
+    if (op) { openId = op.getAttribute("data-open"); view = "table"; showAll = true; untested.checked = false; update(); var rw = tbody.querySelector('[data-id="' + openId + '"]'); if (rw) rw.scrollIntoView({ block: "center" }); return; }
     if (el.closest("a")) return;
     var row = el.closest(".ll-row");
     if (row) { var id = row.getAttribute("data-id"); openId = openId === id ? null : id; update(); var nb = tbody.querySelector('[data-id="' + id + '"] .ll-name'); if (nb && el.closest(".ll-name")) nb.focus(); return; }
@@ -436,8 +451,25 @@
   });
   // "See the full ranking" links in the agent-type cards
   Array.prototype.forEach.call(document.querySelectorAll("[data-bench]"), function (b) {
-    b.addEventListener("click", function () { benchSel.value = b.getAttribute("data-bench"); view = "table"; sortKey = "score"; sortDir = -1; update(); $("explorer").scrollIntoView(); });
+    b.addEventListener("click", function () { touched = true; benchSel.value = b.getAttribute("data-bench"); view = "table"; sortKey = "score"; sortDir = -1; update(); $("explorer").scrollIntoView(); });
   });
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (view === "chart") update(); }, 150); });
   update();
+  if (shared) window.addEventListener("load", function () { requestAnimationFrame(function () { $("explorer").scrollIntoView({ behavior: "instant" }); }); });  // after the charts above are drawn
+
+  /* ---------- section menu: mark the section in view ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".ll-jump a")), jt, cur = null;
+  function mark() {
+    jt = 0;
+    var on = null;
+    links.forEach(function (a) { var t = $(a.getAttribute("href").slice(1)); if (t && t.getBoundingClientRect().top < 220) on = a; });
+    var last = links.length && $(links[links.length - 1].getAttribute("href").slice(1));
+    if (last && last.getBoundingClientRect().bottom < 220) on = null;
+    if (on === cur) return;
+    cur = on;
+    links.forEach(function (a) { if (a === on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    if (on) { var ul = on.closest("ul"); ul.scrollLeft = on.offsetLeft - ul.offsetLeft - 24; }
+  }
+  window.addEventListener("scroll", function () { if (!jt) jt = requestAnimationFrame(mark); }, { passive: true });
+  mark();
 })();
