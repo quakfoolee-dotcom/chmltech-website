@@ -1,5 +1,17 @@
 # Changelog
 
+## V5.174 — 2026-12-23
+- **Four new free courses (42 in total)** for the topics that had the fewest courses. Sources in `content/courses/src/` (`<name>.py` and `<name>_deep.py`):
+  - Pricing and Profit Margins for SMEs; Business Strategy and Annual Planning for SMEs (Business & strategy).
+  - From Owner-Operator to Leader (Leadership).
+  - Managing Capital and Equipment Projects (Project management).
+- **Deeper course format.** Same 16 lessons, three labs and six figures as the V5.170 courses, plus: "Go deeper" sections in 10 or 11 lessons, 28 to 30 practice problems with worked answers, a capstone case with model answers, and an Excel workbook (`assets/downloads/Chmltech_*_Workbook.xlsx`).
+- **Course player** (`assets/js/course.js`): `case` lab type; exam question bank (`exam_draw`: 20 of 40 questions, five from each module, unseen questions first on a retake); four new calculators.
+- **Course pages** (`content/gen/course_page.py`): `deeper`, `practice`, `workbook`, `time_text`, `exam_draw` and `cert_title` fields. The certificate for From Owner-Operator to Leader reads "Owner-Operator to Leader", because the certificate number is made from the title's initials.
+- **Fix, all course pages:** the search description no longer stops in the middle of a word.
+- **Course finder:** the Owner Essentials path now has the pricing, strategy and leadership courses (Digital Automation for SMEs left this path), and the Improvement Project Leader path has the capital projects course.
+- **Review:** each course had two independent red team checks, with fixes applied. The last round of fixes was tested but not reviewed again. Workbooks were tested in LibreOffice, not in Microsoft Excel.
+
 ## V5.173 — 2026-12-23
 - **Three new Chmltech Online Journal papers: Vol. 106, Issues 57–59, three gas-flow CFD studies checked against theory or published measurements** (Process Engineering; Division of Clean Energy Technology Innovation). Each has a live looping figure with "Compare all", a downloadable model package and a PDF.
   - **Issue 57, "Packed Bed Pressure Drop and Inlet Maldistribution"** (`post/packed-bed-pressure-drop-and-inlet-maldistribution-when-the-inlet-jet-matters`): when the inlet jet matters, from 28 OpenFOAM cases and a one-line rule for a central nozzle.

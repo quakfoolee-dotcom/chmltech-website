@@ -107,10 +107,18 @@ COURSES = {
     "private-and-local-ai-for-smes": "ai_agents",
     "prompting-and-ai-productivity": "ai_use_cases",
     "sales-and-operations-planning": "operations",
+    "pricing-and-profit-margins": "business_finance",
+    "business-strategy-and-annual-planning": "business_finance",
+    "from-owner-operator-to-leader": "business_finance",
+    "managing-capital-and-equipment-projects": "project_agile",
 }
 
 # Courses whose three practice exams are named by hand, because title words pick poorly (V5.170)
 COURSE_PINS = {
+    "pricing-and-profit-margins": ["Managerial Economics Exam", "Microeconomics Exam", "Business Strategy Exam"],
+    "business-strategy-and-annual-planning": ["Business Strategy Exam", "Business Strategy Concept Exam", "Corporate Finance Exam"],
+    "from-owner-operator-to-leader": ["Leadership Scenario Exam", "Business Process Improvement Exam", "100 Days Efficient Operations Question Path"],
+    "managing-capital-and-equipment-projects": ["PMP Exam Simulator 2026", "Corporate Finance Exam", "Leadership Scenario Exam"],
     "frontline-supervisor-essentials": ["Leadership Scenario Exam", "Operations Efficiency Exam", "Business Process Improvement Exam"],
     "root-cause-analysis-and-problem-solving": ["Root Cause Analysis Case Study Exam", "Lean Six Sigma Case Study Exam", "Kaizen Professional Exam"],
 }

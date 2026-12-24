@@ -18,6 +18,14 @@ import os
 import re
 import sys
 
+def cut_desc(t, n=160):
+    """Search description: the full sentences that fit in n characters, else whole words (V5.174)."""
+    if len(t) <= n:
+        return t
+    m = re.match(r"(.{60,%d}[.!?])\s" % (n - 1), t, re.S)
+    return m.group(1) if m else t[:n - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 CDIR = os.path.join(ROOT, "content", "courses")
 SHELL = os.path.join(ROOT, "challenge-page", "llms-for-business-leaders.html")
@@ -61,11 +69,43 @@ def figure(f, i):
             f'<div class="fig-host"></div><ul class="fig-static">{fig_static(f)}</ul></figure>')
 
 
+def plain_words(h):
+    return len(re.sub(r"<[^>]+>", " ", h).split())
+
+
+def wb_link(wb, text):
+    return f'<a href="../{wb["href"]}" download>{text}</a>' if wb else text
+
+
+def deeper_html(s, wb=None):
+    """Optional second layer of a lesson: a "Go deeper" section and practice problems with worked answers."""
+    o, d, pr = "", s.get("deeper"), s.get("practice")
+    if d:
+        t = max(3, round(plain_words(d["html"]) / 180))
+        o += (f'<details class="deeper"><summary><span class="deeper-tag">Go deeper · about {t} min</span><strong>{esc(d["title"])}</strong></summary>'
+              f'<div class="prose">{d["html"]}</div></details>\n  ')
+    if pr:
+        items = "".join(f'<li><p>{esc(q)}</p><details><summary>Show the worked answer</summary><div class="prose">{a}</div></details></li>' for q, a in pr)
+        o += (f'<div class="lesson-box box-practice"><h3>Practice problems <span class="deeper-tag">about {4 * len(pr)} min</span></h3>'
+              f'<p class="muted">Solve each one on paper or in {wb_link(wb, "the workbook")} before you open the answer.</p><ol>{items}</ol></div>\n  ')
+    return o
+
+
+def case_html(L, wb=None):
+    g = L["config"]
+    tasks = "".join(f'<li><p><strong>{esc(q)}</strong></p><details data-case-answer><summary>Show the model answer</summary><div class="prose">{a}</div></details></li>' for q, a in g["tasks"])
+    chk = "".join(f'<li><label><input type="checkbox"> <span>{esc(x)}</span></label></li>' for x in g["check"])
+    return (f'<div class="prose case-story">{g["story"]}</div><div class="lesson-box box-practice" data-case="{L["id"]}"><h3>Your six tasks</h3><p class="muted">Work on paper or in {wb_link(wb, "the Excel workbook")}. Write your answer first, then open ours.</p><ol>{tasks}</ol></div>'
+            f'<div class="lesson-box box-takeaways case-check"><h3>Check your own work</h3><ul>{chk}</ul></div>')
+
+
 def render_main(c, others, hero_svg):
     steps = [(mi, m, s) for mi, m in enumerate(c["modules"]) for s in m["steps"]]
     N, labs, figs = len(steps), c["labs"], c.get("figures", [])
     mins = sum(s["minutes"] for _, _, s in steps)
     hours = max(4, round(mins / 60))  # lessons + labs + exam; the live pages all show ~4 h
+    time_txt = c.get("time_text") or f"~{hours} h"
+    draw = c.get("exam_draw") or len(c["exam"])
     lab_after = {}
     for L in labs:
         lab_after.setdefault(L["after_step"], []).append(L)
@@ -87,7 +127,7 @@ def render_main(c, others, hero_svg):
     <p class="eyebrow">Free course · Self-paced</p>
     <h1 class="h-xl">{esc(c["title"])}</h1>
     <p class="lead">{esc(c["tagline"])}</p>
-    <div class="stat-row"><div><strong>{N}</strong><span>lessons</span></div><div><strong>{len(labs)}</strong><span>interactive labs</span></div><div><strong>{len(c["exam"])}</strong><span>exam questions</span></div><div><strong>~{hours} h</strong><span>self-paced</span></div></div>
+    <div class="stat-row"><div><strong>{N}</strong><span>lessons</span></div><div><strong>{len(labs)}</strong><span>interactive labs</span></div><div><strong>{draw}</strong><span>exam questions</span></div><div><strong>{time_txt}</strong><span>self-paced</span></div></div>
 <div class="stack" style="gap:8px"><div class="progress" aria-hidden="true"><span data-progress-bar></span></div><p class="progress-text" data-progress-text>0 of {N} lessons complete</p></div>
 <div class="btn-row"><a class="btn" href="#step-1" data-continue>Start the course</a><a class="btn btn-ghost-dark" href="#overview">Course overview</a></div>
   </div><div class="hero-art">{hero_svg}</div></div>
@@ -103,13 +143,21 @@ def render_main(c, others, hero_svg):
             nav.append(f'<a href="#step-{n}" data-goto="step-{n}">{n}. {esc(s["title"])}</a>')
             for L in lab_after.get(n, []):
                 nav.append(f'<a href="#lab-{L["id"]}" data-goto="lab-{L["id"]}" class="ol-lab">{esc(L["title"])}<span class="ol-tag">Lab</span></a>')
-    nav.append(f'<div class="ol-mod">Finish</div><a href="#exam" data-goto="exam" class="ol-exam">Final exam<span class="ol-tag">{len(c["exam"])} Q</span></a><a href="#certificate" data-goto="certificate">Certificate of completion</a>')
+    nav.append(f'<div class="ol-mod">Finish</div><a href="#exam" data-goto="exam" class="ol-exam">Final exam<span class="ol-tag">{draw} Q</span></a><a href="#certificate" data-goto="certificate">Certificate of completion</a>')
     o.append(f'''<section class="section" style="padding-top:56px"><div class="container course-layout" data-course>
   <aside class="course-outline" aria-label="Course outline"><details open><summary>Course outline</summary><nav>{"".join(nav)}</nav>
   <p style="padding:14px 12px 0;font-size:12.5px;color:var(--muted)">Progress is saved in this browser. <button type="button" data-reset style="background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit">Reset progress</button></p></details></aside>
   <div class="course-view">
 ''')
     # overview
+    bank_txt = f', drawn at random from a bank of {len(c["exam"])},' if draw < len(c["exam"]) else ""
+    wb = c.get("workbook")
+    n_pr = sum(len(s.get("practice") or []) for _, _, s in steps)
+    extra_li = ""
+    if n_pr:
+        extra_li += f"    <li>Short of time? Read the lessons only. Want more? Open the Go deeper sections and solve the {n_pr} practice problems, all with worked answers.</li>\n"
+    if wb:
+        extra_li += f'    <li>Download the free Excel workbook and fill it in with your own numbers: <a href="../{wb["href"]}" download>{esc(wb["label"])}</a>.</li>\n'
     li = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
     mods = "".join(f'<li><strong>Module {i + 1}: {esc(m["title"])}</strong> ({len(m["steps"])} lessons). {esc(m["summary"])}</li>' for i, m in enumerate(c["modules"]))
     labli = "".join(f'<li><strong>{esc(L["title"])}</strong>: {esc(L["intro"])}</li>' for L in labs)
@@ -126,7 +174,7 @@ def render_main(c, others, hero_svg):
     <h3>How it works</h3>
     <ul><li>Work through {N} short lessons at your own pace. Each has key takeaways, an exercise for your own workplace and a quick knowledge check.</li>
     <li>Try the {num_word(len(labs))} interactive labs as you reach them in the course.</li>
-    <li>Pass the {len(c["exam"])}-question final exam (70% or higher, unlimited retakes) to unlock your Chmltech certificate of completion.</li>
+{extra_li}    <li>Pass the {draw}-question final exam (70% or higher, unlimited retakes) to unlock your Chmltech certificate of completion.</li>
     <li>Free, with no sign-up. Your progress is saved in this browser.</li></ul>
   </div>
   <div class="btn-row" style="margin-top:28px"><a class="btn" href="#step-1" data-continue>Start the course</a><a class="btn btn-ghost" href="#exam">Go to the final exam</a></div>
@@ -153,7 +201,7 @@ def render_main(c, others, hero_svg):
   <div class="view-head"><p class="view-meta">Module {mi + 1} · Lesson {n} of {N} · {s["minutes"]} min</p><h2 id="h-{v}">{esc(s["title"])}</h2></div>
   <div class="prose">{s["body"]}</div>
   {figs_html}
-  <div class="lesson-box box-takeaways"><h3>Key takeaways</h3><ul class="list-check">{li(s["takeaways"])}</ul></div>
+  {deeper_html(s, wb)}<div class="lesson-box box-takeaways"><h3>Key takeaways</h3><ul class="list-check">{li(s["takeaways"])}</ul></div>
   <div class="lesson-box box-apply"><h3>Apply it at work</h3><p>{esc(s["apply"])}</p></div>
   <div class="kcheck" data-answer="{ch["a"]}" data-why="{esc(ch["why"])}"><fieldset><legend>Check your understanding: {esc(ch["q"])}</legend>{opts}</fieldset>
     <div class="btn-row" style="margin-top:14px"><button type="button" class="btn btn-ghost">Check answer</button></div><p class="kcheck-feedback" aria-live="polite"></p></div>
@@ -167,15 +215,16 @@ def render_main(c, others, hero_svg):
             nxt = seq[k + 1]
             wide = " lab-wide" if L["type"] in ("classify", "matrix") else ""
             ntxt = "Continue to the final exam →" if nxt == "exam" else (f"Continue to lesson {n + 1} →" if nxt.startswith("step-") else "Continue to the next lab →")
+            host = case_html(L, wb) if L["type"] == "case" else f'<div class="lab-shell{wide}" data-lab-host><noscript><p>This interactive lab needs JavaScript enabled.</p></noscript></div>'
             o.append(f'''<section data-view="{v}" aria-labelledby="h-{v}">
   <div class="view-head"><p class="view-meta">Interactive lab · after lesson {n}</p><h2 id="h-{v}">{esc(L["title"])}</h2><p class="muted" style="font-size:17px;max-width:760px">{esc(L["intro"])}</p></div>
-  <div class="lab-shell{wide}" data-lab-host><noscript><p>This interactive lab needs JavaScript enabled.</p></noscript></div>
+  {host}
   <nav class="lesson-nav" aria-label="Lab navigation"><a class="btn btn-ghost" href="#step-{n}">← Back to lesson {n}</a><a class="btn" href="#{nxt}">{ntxt}</a></nav>
 </section>
 ''')
     o.append(f'''<section data-view="exam" aria-labelledby="h-exam">
   <div class="view-head"><p class="view-meta">Final exam</p><h2 id="h-exam">Final exam: {esc(c["title"])}</h2>
-  <p class="muted" style="font-size:17px;max-width:760px">{len(c["exam"])} questions covering the whole course. Score 70% or higher to pass and unlock your certificate of completion. You can retake it as often as you like, and wrong answers come with explanations.</p></div>
+  <p class="muted" style="font-size:17px;max-width:760px">{draw} questions{bank_txt} covering the whole course. Score 70% or higher to pass and unlock your certificate of completion. You can retake it as often as you like, and wrong answers come with explanations.</p></div>
   <div data-exam-host><noscript><p>The exam needs JavaScript enabled.</p></noscript></div>
 </section>
 <section data-view="certificate" aria-labelledby="h-cert">
@@ -187,7 +236,7 @@ def render_main(c, others, hero_svg):
     <p>This certifies that</p>
     <p class="cert-name" data-cert-out-name>Your name</p>
     <p>has successfully completed the Chmltech course</p>
-    <p class="cert-course">{esc(c["title"])}</p>
+    <p class="cert-course">{esc(c.get("cert_title") or c["title"])}</p>
     <p class="muted" style="font-size:14px">{N} lessons · {len(labs)} interactive labs · final exam passed</p>
     <div class="cert-foot"><span class="cert-col"><strong data-cert-date></strong>Date completed<br>&nbsp;</span><span class="cert-col cert-sign"><img class="cert-sig-img" src="../assets/img/signature-quak-foo-lee.svg" alt="Signature of Quak Foo Lee" width="240" height="66"><strong>Quak Foo Lee</strong>CEO and President<br>Chmltech Ltd.</span><span class="cert-col"><strong data-cert-id>CHM-0000</strong>Certificate no.<br>Verify: chmltech.com/verify-certificate</span></div>
   </div>
@@ -199,7 +248,10 @@ def render_main(c, others, hero_svg):
   <div class="index">{"".join(f'<a href="../challenge-page/{q[0]}.html">{esc(q[1])}<span aria-hidden="true">→</span></a>' for q in others)}</div>
 </div></section>
 ''')
-    data = {"id": c["id"], "total_steps": N, "labs": labs, "exam": c["exam"], "figures": figs}
+    labs_js = [{k: x for k, x in L.items() if k != "config"} if L["type"] == "case" else L for L in labs]
+    data = {"id": c["id"], "total_steps": N, "labs": labs_js, "exam": c["exam"], "figures": figs}
+    if c.get("exam_draw"):
+        data["exam_draw"] = c["exam_draw"]
     o.append('<script type="application/json" id="course-data">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>\n\n")
     return "".join(o)
 
@@ -247,7 +299,7 @@ def build(name, check=False):
         print(f"{name}: {len(d)} diff lines"); print("\n".join(x[:300] for x in d[:40]))
         return False
     s = src[:src.index('<main id="main">')] + main + src[src.index("</main>"):]
-    desc = esc(c["summary"][:155])
+    desc = esc(cut_desc(c["summary"]))
     s = re.sub(r"<title>.*?</title>", f"<title>{esc(c['title'])}</title>", s, count=1)
     s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', s, count=1)
     s = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(c["title"])}">', s, count=1)
@@ -257,7 +309,7 @@ def build(name, check=False):
     s = re.sub(r'<script type="application/ld\+json" data-seo="v1">.*?</script>\n?', "", s, flags=re.S)
     # Equations: lessons with LaTeX (\\[ ... \\] or \\( ... \\)) load KaTeX and math.js, as articles do.
     s = re.sub(r"<!--course-math-->.*?<!--/course-math-->\n?", "", s, flags=re.S)
-    if any("\\[" in x["body"] or "\\(" in x["body"] for m in c["modules"] for x in m["steps"]):
+    if any("\\[" in t or "\\(" in t for m in c["modules"] for x in m["steps"] for t in (x["body"], (x.get("deeper") or {}).get("html", ""))):
         s = s.replace("</body>", MATH + "</body>", 1)
     open(out, "w", encoding="utf-8").write(s)
     print(f"wrote challenge-page/{c['id']}.html")

@@ -125,6 +125,10 @@
   function initLab(id, view) {
     if (labsInit[id]) return; labsInit[id] = true;
     var L = labConf(id), host = view.querySelector('[data-lab-host]');
+    if (L && L.type === 'case') {   // static case study: done once a model answer has been opened
+      Array.prototype.forEach.call(view.querySelectorAll('[data-case-answer]'), function (d) { d.addEventListener('toggle', function () { if (d.open) markLab(id); }); });
+      return;
+    }
     if (!L || !host) return;
     ({ assessment: labAssessment, matrix: labMatrix, classify: labClassify, calc: labCalc, scenario: labScenario })[L.type](L, host);
   }
@@ -356,6 +360,86 @@
   }
 
   var CALCS = {
+    price_volume: {
+      inputs: [['p0', 'Current average price per unit (CA$)', 400, 1], ['p1', 'New average price per unit (CA$)', 420, 1], ['c0', 'Variable cost per unit now (CA$)', 240, 1], ['c1', 'Variable cost per unit after the change (CA$)', 240, 1], ['q0', 'Units sold per year now', 3000, 10], ['q1', 'Units you expect to sell after the change', 2850, 10]],
+      calc: function (v) {
+        function m(n, d) { var r = Math.abs(n), s = d ? 'CA$' + fmt(r, 2) : 'CA$' + fmt(Math.round(r), 0); return (n < 0 && (d ? r >= 0.005 : r >= 0.5) ? '−' : '') + s; }
+        function sp(x) { var r = Math.round(x * 1000) / 10; return (r > 0 ? '+' : (r < 0 ? '−' : '')) + fmt(Math.abs(r), 1) + '%'; }
+        function unit(p, c) { return m(p - c, 1) + (p > 0 ? ' (' + (p < c ? '−' : '') + fmt(Math.abs((p - c) / p) * 100, 1) + '% of price)' : ' (enter a price)'); }
+        var u0 = v.p0 - v.c0, u1 = v.p1 - v.c1, t0 = u0 * v.q0, t1 = u1 * v.q1, d = t1 - t0, be;
+        if (v.q0 <= 0) be = 'Enter the units sold now';
+        else if (u0 <= 0) be = 'Not useful: today\'s price does not cover the variable cost';
+        else if (u1 <= 0) be = 'None: the new price does not cover the variable cost';
+        else { var q = t0 / u1; be = fmt(Math.ceil(q - 1e-6), 0) + (Math.ceil(q - 1e-6) === 1 ? ' unit (' : ' units (') + sp(q / v.q0 - 1) + ' from now)'; }
+        return [['Price change', v.p0 > 0 ? sp(v.p1 / v.p0 - 1) : 'Enter a current price'],
+          ['Contribution per unit now', unit(v.p0, v.c0)],
+          ['Contribution per unit after', unit(v.p1, v.c1)],
+          ['Break-even volume (same total contribution as now)', be],
+          ['Total contribution now', m(t0)],
+          ['Total contribution at your expected volume', m(t1)],
+          ['Change in yearly profit, if fixed costs do not change', (Math.round(d) > 0 ? '+' : '') + m(d)]];
+      }
+    },
+    strategy_options: {
+      inputs: [['ia', 'Option A: investment (CA$)', 400000, 5000], ['ca', 'Option A: extra cash per year if it works (CA$)', 160000, 5000], ['pa', 'Option A: chance of success (%)', 85, 1, 100],
+        ['ib', 'Option B: investment (CA$)', 660000, 5000], ['cb', 'Option B: extra cash per year if it works (CA$)', 275000, 5000], ['pb', 'Option B: chance of success (%)', 60, 1, 100],
+        ['n', 'Years you count on (both options)', 5, 1, 30], ['r', 'Required yearly return, the discount rate (%)', 12, 0.5, 100]],
+      calc: function (v) {
+        function m(x) { x = Math.round(x); return (x < 0 ? '−' : '') + money(Math.abs(x)); }
+        var r = v.r / 100, F = r > 0 ? (1 - Math.pow(1 + r, -v.n)) / r : v.n;
+        function one(I, C, p) { var pv = C * F; return { pay: C > 0 ? fmt(I / C, 1) : 'never', npv: pv - I, w: p / 100 * pv - I, be: pv > 0 ? (I / pv > 1 ? 'over 100%' : fmt(I / pv * 100, 0) + '%') : 'none' }; }
+        var a = one(v.ia, v.ca, Math.min(100, v.pa)), b = one(v.ib, v.cb, Math.min(100, v.pb)), d = Math.round(a.w - b.w), best;
+        if (Math.round(a.w) <= 0 && Math.round(b.w) <= 0) best = 'Neither: no weighted NPV is above zero';
+        else best = d === 0 ? 'Equal on these numbers' : (d > 0 ? 'Option A' : 'Option B') + ', by ' + money(Math.abs(d));
+        return [['Payback in years, if the plan works', 'A: ' + a.pay + ' · B: ' + b.pay], ['Option A: NPV if the plan works', m(a.npv)], ['Option B: NPV if the plan works', m(b.npv)],
+          ['Option A: chance-weighted NPV', m(a.w)], ['Option B: chance-weighted NPV', m(b.w)],
+          ['Lowest chance that breaks even', 'A: ' + a.be + ' · B: ' + b.be], ['Ahead on chance-weighted NPV', best]];
+      }
+    },
+    owner_time_value: {
+      inputs: [['h', 'Hours you hand over per week', 20, 1, 100], ['val', 'Value of your best use of one hour (CA$)', 180, 5], ['u', 'Share of the freed time you use well (%)', 60, 5, 100], ['w', 'Working weeks per year', 48, 1, 52], ['cost', 'Added loaded cost of the manager or helper per year (CA$)', 92000, 1000], ['once', 'One-time costs: recruiting, training (CA$)', 10000, 500], ['ramp', 'Ramp-up: months until the handover works fully', 4, 1, 36]],
+      calc: function (v) {
+        function m(n) { var r = Math.round(n); return (r < 0 ? '−' : '') + money(Math.abs(r)); }
+        var full = v.h * v.val * v.w, V = full * v.u / 100, r = v.ramp;
+        // value rises evenly from zero over the ramp-up, cost runs from month 1
+        var y1 = r <= 12 ? V / 12 * (12 - r / 2) : V * 6 / r;
+        var net = V - v.cost, need = v.cost + v.once, pay = null;
+        if (need <= 0) pay = 0;
+        else if (V > 0) {
+          if (r > 0) { var a = V / (24 * r), b = v.cost / 12, t = (b + Math.sqrt(b * b + 4 * a * v.once)) / (2 * a); if (t <= r) pay = t; }
+          if (pay === null && net > 0) pay = (v.once + V * r / 24) / (net / 12);
+        }
+        var be = full > 0 ? v.cost / full * 100 : null;
+        return [['Hours used well per week', fmt(v.h * v.u / 100, 1)],
+          ['Value of those hours in a full year', m(V)],
+          ['Net value in the first 12 months, after ramp-up and one-time costs', m(y1 - need)],
+          ['Net value in a full year, once it works', m(net)],
+          ['Break-even: share of freed time you must use well', be === null ? 'Needs hours, value and weeks' : (be > 100 ? 'More than 100%: hours and value do not cover the cost' : fmt(be, 0) + '%')],
+          ['Has paid for itself after', pay === null ? 'Not at these numbers' : (pay === 0 ? 'No cost to recover' : (pay > 120 ? 'More than 10 years' : 'about ' + fmt(pay, 0) + (Math.round(pay) === 1 ? ' month' : ' months')))]];
+      }
+    },
+    bid_compare: {
+      inputs: [['pa', 'Bid A: comparable price (CA$)', 700000, 1000], ['ea', 'Bid A: energy and supplies per year (CA$)', 30000, 500], ['ma', 'Bid A: maintenance and parts per year (CA$)', 42000, 500], ['pb', 'Bid B: comparable price (CA$)', 800000, 1000], ['eb', 'Bid B: energy and supplies per year (CA$)', 19000, 500], ['mb', 'Bid B: maintenance and parts per year (CA$)', 30000, 500], ['n', 'Years you will keep it', 10, 1, 40], ['r', 'Discount rate (% per year)', 8, 0.5, 30]],
+      calc: function (v) {
+        function m(n) { return (Math.round(n) < 0 ? '−' : '') + money(Math.abs(n)); }
+        var r = v.r / 100, f = r > 0 ? (1 - Math.pow(1 + r, -v.n)) / r : v.n;
+        var ya = v.ea + v.ma, yb = v.eb + v.mb, la = v.pa + ya * f, lb = v.pb + yb * f;
+        var name = v.pb >= v.pa ? 'B' : 'A', extra = Math.abs(v.pb - v.pa), save = name === 'B' ? ya - yb : yb - ya, d = lb - la;
+        function late(y) { return fmt(y, 1) + ' years' + (y > v.n ? ' (longer than you will keep it)' : ''); }
+        var simple, disc;
+        if (extra === 0) { simple = disc = 'No extra price to pay back'; }
+        else if (save <= 0) { simple = disc = 'Never: the dearer bid saves nothing per year'; }
+        else {
+          simple = late(extra / save);
+          disc = r === 0 ? simple : (extra * r / save >= 1 ? 'Never at this discount rate' : late(-Math.log(1 - extra * r / save) / Math.log(1 + r)));
+        }
+        return [['Extra price to buy', extra === 0 ? 'None: same price' : 'Bid ' + name + ' costs ' + m(extra) + ' more'],
+          ['Yearly saving with the dearer bid', extra === 0 ? 'Compare the totals below' : m(save)],
+          ['Simple payback of the extra price', simple], ['Payback with discounting', disc],
+          ['Bid A: life-cycle cost, present value', m(la)], ['Bid B: life-cycle cost, present value', m(lb)],
+          ['Lower life-cycle cost', Math.abs(d) < 0.5 ? 'Equal' : (d < 0 ? 'Bid B' : 'Bid A') + ' by ' + m(Math.abs(d))]];
+      }
+    },
     rca_cost: {
       inputs: [['defects', 'Times the problem happens per week', 150, 1], ['each', 'Cost each time: material, credits, freight (CA$)', 7, 0.5], ['hours', 'Hours per week spent dealing with it', 10, 1], ['rate', 'Cost of one hour of work (CA$)', 38, 1], ['share', 'Share of the problem this cause explains (%)', 75, 1, 100], ['fix', 'Share of that part the fix should remove (%)', 80, 1, 100], ['once', 'One-time cost of the investigation and fix (CA$)', 13800, 100], ['keep', 'Yearly cost to keep the fix working (CA$)', 1500, 100]],
       calc: function (v) {
@@ -680,9 +764,22 @@
   }
   // One question at a time (V4.88). Next is enabled once an answer is picked; Back lets learners change answers.
   // Right/wrong and explanations are shown only after Submit, as a full review. An unfinished attempt is saved.
+  // Question bank: with DATA.exam_draw, each attempt draws the same number of questions from every module (field m),
+  // taking questions that were not in the learner's earlier attempts first.
+  function pickExam() {
+    var all = shuffle(DATA.exam.map(function (_, i) { return i; })), draw = DATA.exam_draw;
+    if (!draw || draw >= all.length) return all;
+    var seen = state.exam.seen || [], groups = {}, keys, out = [], g = 0;
+    all.sort(function (a, b) { return seen.lastIndexOf(a) - seen.lastIndexOf(b); });
+    all.forEach(function (i) { var k = DATA.exam[i].m || 1; (groups[k] = groups[k] || []).push(i); });
+    keys = Object.keys(groups);
+    while (out.length < draw) { var q = groups[keys[g % keys.length]]; if (q.length) out.push(q.shift()); g++; }
+    state.exam.seen = seen.concat(out).slice(-DATA.exam.length);
+    return shuffle(out);
+  }
   function buildExam(host, fresh) {
-    var N = DATA.exam.length, run = !fresh && state.exam.run;
-    if (!run || !run.order || run.order.length !== N) run = { order: shuffle(DATA.exam.map(function (_, i) { return i; })), ans: {}, pos: 0 };
+    var N = DATA.exam_draw ? Math.min(DATA.exam_draw, DATA.exam.length) : DATA.exam.length, run = !fresh && state.exam.run;
+    if (!run || !run.order || run.order.length !== N) run = { order: pickExam(), ans: {}, pos: 0 };
     state.exam.run = run; save();
     host.innerHTML = '<div class="exam-runner"><div class="exam-top"><span class="exam-count" aria-live="polite"></span><span class="exam-answered"></span></div>' +
       '<div class="exam-bar" aria-hidden="true"><span></span></div><div class="exam-card"></div>' +
