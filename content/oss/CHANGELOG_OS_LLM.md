@@ -1,5 +1,8 @@
 # Open-Source LLM Leaderboard — page changelog
 
+## Site V5.187 — 2026-12-24
+- Explorer controls rebuilt as one panel (.os-panel in os-llm.css); mobile rows labelled with data-l.
+
 ## Site V5.186 — 2026-12-24
 - Second pass over older boards and third red team: section 10 of refresh_2026_12_24.py; findings in redteam3_*.json.
 

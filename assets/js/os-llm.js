@@ -74,7 +74,7 @@ function tabs(){
   $('f-dev').innerHTML='<option value="">All developers</option>'+devs.map(d=>'<option'+(d===cur?' selected':'')+'>'+esc(d)+'</option>').join('');
 }
 function bdesc(){const b=B[st.bench];if(!b){$('bdesc').textContent=D.no_bench[st.tab]||'';$('th-score').textContent='Score';return}
-  $('bdesc').innerHTML='<strong>'+esc(b.n)+'</strong> · '+esc(b.me)+' '+(b.hb?'Higher is better.':'Lower is better.')+(b.cv?' <em>'+esc(b.cv)+'</em>':'')+' Maintained by '+esc(b.mt)+' · <a href="'+esc(b.url)+'" rel="noopener">source</a> · '+esc(b.asof);
+  $('bdesc').innerHTML='<p>'+esc(b.me)+' <strong>'+(b.hb?'Higher is better.':'Lower is better.')+'</strong>'+(b.cv?' '+esc(b.cv):'')+'</p><p class="os-bsrc">Maintained by '+esc(b.mt)+' · '+esc(b.asof)+' · <a href="'+esc(b.url)+'" rel="noopener">Source</a></p>';
   $('th-score').textContent=b.hb?'Score':'Score (lower is better)';}
 function filtered(tab,skipOnly){tab=tab||st.tab;
   const q=$('q').value.trim().toLowerCase(),lic=$('f-lic').value,sz=$('f-size').value,dv=$('f-dev').value,rg=$('f-rg').value,
@@ -113,10 +113,10 @@ function table(){
   document.querySelectorAll('#tasks [data-tab]').forEach(x=>{const n=filtered(x.dataset.tab,true).length,sp=x.querySelector('span');if(sp)sp.textContent=n;x.title=n+' models match the filters';});
   const show=rows.slice(0,st.limit);
   $('tb').innerHTML=show.length?show.map((m,i)=>{const op=st.open===m.id;
-    return '<tr class="os-row" tabindex="0" data-id="'+esc(m.id)+'" aria-expanded="'+op+'"><td>'+(i+1)+'</td><td><strong>'+esc(m.n)+'</strong>'+(m.nw?'<span class="os-tag new">new</span>':'')+(m.lg?'<span class="os-tag old">older</span>':'')+(m.g?'<span class="os-tag">gated</span>':'')+'<span class="os-sub">'+esc(m.d)+(m.rel?' · '+esc(m.rel.slice(0,7)):'')+'</span></td>'+
-    '<td class="num">'+fmt(val(m,b),b)+'</td><td class="num">'+fp(m)+(m.a?'<span class="os-sub">'+(+m.a)+'B active</span>':'')+'</td>'+
-    '<td>'+licChip(m)+'<span class="os-sub">'+esc(m.ln)+'</span></td><td class="num">'+fgb(mem(m,q))+'</td><td class="num">'+fdl(m.dl)+'</td>'+
-    '<td class="os-run-cell">'+(m.ol?(m.olc?'<span class="os-dash">Ollama cloud only</span>':'<span class="os-yes">Ollama</span>'):'<span class="os-dash">No Ollama</span>')+(m.pin!=null?'<span>'+price(m)+'</span>':'')+'</td></tr>'+
+    return '<tr class="os-row" tabindex="0" data-id="'+esc(m.id)+'" aria-expanded="'+op+'"><td class="os-rank">'+(i+1)+'</td><td><strong>'+esc(m.n)+'</strong><span class="os-sub os-meta"><span>'+esc(m.d)+(m.rel?' · '+esc(m.rel.slice(0,7)):'')+'</span>'+(m.nw?'<span class="os-tag new">new</span>':'')+(m.lg?'<span class="os-tag old">older</span>':'')+(m.g?'<span class="os-tag">gated</span>':'')+'</span></td>'+
+    '<td class="num" data-l="Score">'+fmt(val(m,b),b)+'</td><td class="num" data-l="Parameters">'+fp(m)+(m.a?'<span class="os-sub">'+(+m.a)+'B active</span>':'')+'</td>'+
+    '<td data-l="Licence">'+licChip(m)+'<span class="os-sub">'+esc(m.ln)+'</span></td><td class="num" data-l="Memory, '+q+'-bit">'+fgb(mem(m,q))+'</td><td class="num" data-l="Downloads">'+fdl(m.dl)+'</td>'+
+    '<td class="os-run-cell" data-l="Run it">'+(m.ol?(m.olc?'<span class="os-dash">Ollama cloud only</span>':'<span class="os-yes">Ollama</span>'):'<span class="os-dash">No Ollama</span>')+(m.pin!=null?'<span>'+price(m)+'</span>':'')+'</td></tr>'+
     (op?'<tr class="os-det"><td colspan="8">'+detail(m)+'</td></tr>':'')}).join(''):(hid>0?'<tr><td colspan="8">None of the '+hid+' matching '+(hid===1?'model has':'models have')+' a result on '+esc(B[st.bench].n)+'. Choose another benchmark in "Rank by", or select "Show them too" above.</td></tr>':'<tr><td colspan="8">No models match these filters. Try clearing a filter.</td></tr>');
   $('more').hidden=rows.length<=st.limit;$('more').textContent='Show '+Math.min(50,rows.length-st.limit)+' more of '+(rows.length-st.limit);
   document.querySelectorAll('.ll-th').forEach(x=>x.setAttribute('aria-sort',x.dataset.sort===st.sort?'descending':'none'));$('sortm').value=st.sort;
