@@ -95,13 +95,11 @@ def vals():
     s = html.unescape(read("vals", "v.html"))
     un = lambda x: ({k: un(v) for k, v in x[1].items()} if isinstance(x[1], dict) else [un(y) for y in x[1]] if x[0] == 1 else x[1]) if isinstance(x, list) and len(x) == 2 and x[0] in (0, 1) else x
     v = un(after(s, '"benchmarkView":')); meta = v["metadata"]
-    # The page no longer prints the effort level with each score; the level recorded in an earlier refresh is kept for the same Vals id.
-    known = {r["model_as_listed"]: r["setting"] for r in json.load(open(os.path.join(RAW, "index.scores.json"), encoding="utf-8")) if r["benchmark"].startswith("Vals Index")}
-    known.update({"google/gemini-4-neon": known.get("Gemini 4 Neon") or known.get("google/gemini-4-neon"), "thinkingmachines/inkling-2-mini": known.get("Inkling 2 Mini") or known.get("thinkingmachines/inkling-2-mini")})
+    # The page does not print the effort level beside each score, so none is recorded.
     out = []
     for i, (n, r) in enumerate(sorted(v["tasks"]["overall"].items(), key=lambda t: -t[1]["accuracy"])):
         out.append(row(f"Vals Index v{meta['version']}", n, r["accuracy"], "%", "https://www.vals.ai/benchmarks/vals_index", score_ci=f"stderr {r['stderr']}", rank=i + 1,
-                       cost_per_task_usd=r.get("cost_per_test") or None, setting=known.get(n), result_date=meta["updated"], notes="Model listed by Vals id. cost = Vals cost_per_test."))
+                       cost_per_task_usd=r.get("cost_per_test") or None, setting=None, result_date=meta["updated"], notes="Model listed by Vals id. cost = Vals cost_per_test."))
     return out
 
 

@@ -67,7 +67,7 @@ CATALOG = [
     dict(id="amazon-ergo-1-0", name="Amazon Ergo 1.0", dev="Amazon", tier=F, aliases=["Amazon Ergo 1.0", "Amazon Ergo-1.0", "Amazon Ergo", "ergo-1.0", "Ergo 1.0", "Ergo", "amazon.ergo-1.0", "Amazon: Ergo 1.0", "amazon-ergo"], vendor=["Amazon Ergo-1.0", "Amazon Ergo 1.0", "amazon.ergo-1.0", "Amazon Ergo", "Ergo"]),
     dict(id="nova-2-lite", name="Amazon Nova 2 Lite", dev="Amazon", tier=S, aliases=["Amazon Nova 2 Lite", "Nova 2 Lite", "nova-2-lite"], vendor=["Nova 2 Lite", "Amazon Nova 2 Lite"]),
     # DeepSeek
-    dict(id="deepseek-v4-pro", name="DeepSeek V4 Pro", dev="DeepSeek", tier=F, aliases=["DeepSeek V4 Pro", "DeepSeek-V4-Pro", "deepseek-v4-pro"], vendor=["DeepSeek-V4-Pro-0813", "deepseek-v4-pro (DeepSeek-V4-Pro-0813)"], snapshots=["0813", "20260813"]),
+    dict(id="deepseek-v4-pro", name="DeepSeek V4 Pro", dev="DeepSeek", tier=F, aliases=["DeepSeek V4 Pro", "DeepSeek-V4-Pro", "deepseek-v4-pro"], vendor=["DeepSeek-V4-Pro-0813", "deepseek-v4-pro (DeepSeek-V4-Pro-0813)"], snapshots=["0813", "20260813"], dated_only=True),
     dict(id="deepseek-v4-1-flash", name="DeepSeek V4.1 Flash", dev="DeepSeek", tier=M, aliases=["DeepSeek V4.1 Flash", "DS-V4.1-Flash", "DeepSeek-V4.1-Flash", "deepseek-flash"], vendor=["DeepSeek-V4.1-Flash-1214"], snapshots=["1214", "20261214"], dated_only=True),
     # Alibaba
     dict(id="qwen4-max", name="Qwen4-Max", dev="Alibaba (Qwen)", tier=F, aliases=["Qwen4-Max", "Qwen4 Max", "Qwen 4 Max", "qwen4-max", "Qwen: Qwen4 Max"], vendor=["Qwen4-Max", "qwen4-max", "Qwen: Qwen4 Max"]),
