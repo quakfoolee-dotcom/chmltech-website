@@ -19,7 +19,7 @@ import re
 import sys
 
 def cut_desc(t, n=160):
-    """Search description: the full sentences that fit in n characters, else whole words (V5.173)."""
+    """Search description: the full sentences that fit in n characters, else whole words (V5.174)."""
     if len(t) <= n:
         return t
     m = re.match(r"(.{60,%d}[.!?])\s" % (n - 1), t, re.S)
