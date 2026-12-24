@@ -9,6 +9,8 @@ TABS = [
   ("ocr",    "Document OCR",       "Turn scanned pages, forms and PDFs into text and tables"),
   ("asr",    "Speech to text",     "Transcribe audio and meetings"),
   ("tts",    "Text to speech",     "Generate natural voices, some with voice cloning"),
+  ("translate","Translation",      "Models built only for translating between languages"),
+  ("svg",    "Image to SVG",       "Redraw a logo, icon or picture as editable vector code"),
 ]
 BENCH_TAB = {
   "aa_index":"chat","aa_index_502":"chat","aa_gpqa":"chat","aa_hle":"chat","arena_text":"chat","eci":"chat","lb_overall":"chat","lb_reasoning":"chat",
@@ -22,6 +24,10 @@ BENCH_TAB = {
   "oasr_en_wer":"asr","oasr_en_rtfx":"asr","oasr_multi_er":"asr","oasr_longform_wer":"asr",
   "tts_arena_v2_elo":"tts","aa_speech_arena_elo":"tts","otts_en_wer":"tts","otts_en_utmos":"tts","otts_en_clone_sim":"tts",
 }
+# Types with no neutral benchmark: listed by downloads, with the reason shown in the explorer
+NO_BENCH = {
+ "translate": "No independent board gives these models one overall score: the main yearly test, WMT, ranks systems separately for each language pair. Models are listed by downloads. Test a short list on your own documents and languages.",
+ "svg": "No independent board ranks these models yet. The scores in circulation come from the developers' own tests, so they are not used here. Models are listed by downloads."}
 DEFAULT_BENCH = {"chat":"aa_index","code":"arena_webdev","embed":"mteb_multi_v2","rerank":"vidore_v3_1_rerank",
   "vision":"aa_mmmu_pro","ocr":"omnidocbench","asr":"oasr_en_wer","tts":"aa_speech_arena_elo"}
 # Use-case cards: title, description, tab, bench, extra filter

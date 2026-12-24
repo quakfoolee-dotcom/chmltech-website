@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "content", "gen"))
 sys.path.insert(0, os.path.join(ROOT, "content", "oss"))
 import assetver
 import nav_ai_dropdown
-from config import TABS, BENCH_TAB, DEFAULT_BENCH, CARDS, HW, DEFAULT_HW, EUROPE, PANEL_BENCH, PANEL_FIRST
+from config import TABS, BENCH_TAB, DEFAULT_BENCH, CARDS, HW, DEFAULT_HW, EUROPE, PANEL_BENCH, PANEL_FIRST, NO_BENCH
 
 SITE = "https://www.chmltech.com"
 FNAME = "open-source-llm-leaderboard.html"
@@ -52,6 +52,8 @@ def tabs_of(m):
     if ty == "document-ocr": out.append("ocr")
     if ty == "asr": out.append("asr")
     if ty == "tts": out.append("tts")
+    if ty == "translation": out.append("translate")
+    if ty == "svg": out.append("svg")
     return out
 
 
@@ -85,12 +87,14 @@ def dataset():
                  ol=m.get("ollama") or (coc if isinstance(coc, str) else ""), olc=bool(coc) and (coc is True or not m.get("ollama")), q4=r1(m.get("gguf_q4_gb"), 1),
                  pin=m.get("hosted_price_in"), pout=m.get("hosted_price_out"), pv=m.get("hosted_provider") or "",
                  lg=bool(m.get("legacy")), rs=m.get("reasoning") or "", ty=m.get("type") or "", s=sc)
-        if m.get("added") and m["added"] == src["as_of"]: o["nw"] = 1
+        if m.get("added") and m["added"] == src["as_of"] and (m.get("type") not in ("translation", "svg") or (m.get("released") or "") >= "2026-11"):  # older models of the two new types are not "new"
+            o["nw"] = 1
+        if m.get("added") and m.get("notes"): o["nt"] = m["notes"]  # hand-written notes only; older notes are internal research notes
         for k, kk in (("embed_dims", "dims"), ("max_tokens", "mx"), ("languages", "lang"), ("realtime", "rt"), ("voice_cloning", "vc"), ("video", "vid")):
             if m.get(k) not in (None, "", []): o[kk] = m[k]
         M.append(o)
     return dict(asof=src.get("as_of", "2026-11-28"), B=B, M=M, tabs=[list(t) for t in TABS], def_bench=DEFAULT_BENCH,
-                cards=[list(c) for c in CARDS], hw=[list(h) for h in HW], def_hw=DEFAULT_HW, panel_bench=PANEL_BENCH, panel_first=PANEL_FIRST)
+                cards=[list(c) for c in CARDS], hw=[list(h) for h in HW], def_hw=DEFAULT_HW, panel_bench=PANEL_BENCH, panel_first=PANEL_FIRST, no_bench=NO_BENCH)
 
 
 def shell():
@@ -126,13 +130,13 @@ def build():
     date_h = f"{calendar.month_name[int(mo)]} {int(dd)}, {y}"
     new = [m for m in M if m.get("nw")]
     lab, seen, items = {t[0]: t[1] for t in TABS}, set(), []
-    for t in ("chat", "code", "vision", "ocr", "embed", "rerank", "asr", "tts"):
+    for t in ("chat", "code", "vision", "ocr", "embed", "rerank", "asr", "tts", "translate", "svg"):
         L = sorted((m for m in new if m["id"] not in seen and t in m["t"]), key=lambda m: -m["lk"])
         seen |= {m["id"] for m in L}
         if L: items.append(f"<li><strong>{esc(lab[t])}:</strong> " + ", ".join(f'<a href="https://huggingface.co/{esc(m["r"])}" rel="noopener">{esc(m["n"])}</a>' for m in L) + "</li>")
     assert len(seen) == len(new)
     body = open(os.path.join(ROOT, "content", "oss", "body.html"), encoding="utf-8").read()
-    for k, v in dict(N_MODELS=n, N_DEV=n_dev, N_BENCH=n_b, N_SCORES=n_sc, N_OK=n_ok, DATE=date_h, N_NEW=len(new), NEW_LIST="".join(items)).items():
+    for k, v in dict(N_MODELS=n, N_DEV=n_dev, N_BENCH=n_b, N_SCORES=n_sc, N_OK=n_ok, DATE=date_h, N_NEW=len(new), N_TR=sum("translate" in m["t"] for m in M), N_SVG=sum("svg" in m["t"] for m in M), NEW_LIST="".join(items)).items():
         body = body.replace("{{" + k + "}}", str(v))
     assert "{{" not in body, "unfilled placeholder in body.html"
     data = json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -141,7 +145,7 @@ def build():
           "description": "Open-weight AI models on Hugging Face with licences, memory needs and independent benchmark results, each with its source.",
           "dateModified": D["asof"], "creator": {"@type": "Organization", "name": "Chmltech Ltd."}, "url": URL}
     body += f'\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
-    desc = (f"Compare {n} open-weight AI models from Hugging Face: chat, coding, embeddings, vision, OCR and speech. "
+    desc = (f"Compare {n} open-weight AI models from Hugging Face: chat, coding, embeddings, vision, OCR, speech and translation. "
             "Independent benchmark scores, GPU memory needed, licences and Ollama availability.")
     head, foot = shell()
     head = meta(head, "Open-Source LLM Leaderboard: Hugging Face Models You Can Run", desc)

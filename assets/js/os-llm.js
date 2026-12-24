@@ -31,14 +31,14 @@ const licChip=m=>'<span class="os-lic '+m.lc+'">'+esc(LIC[m.lc]||m.lc)+'</span>'
 function run(){
   const H=HW(),q=QZ();try{localStorage.setItem('os_hw',hwSel.value);localStorage.setItem('os_qz',String(q));}catch(e){}
   const fit=M.filter(m=>{const g=mem(m,q);return g!=null&&g<=H});
-  $('runsum').innerHTML=fit.length+' of '+M.length+' <span>models fit at '+q+'-bit, across all eight types</span>';
+  $('runsum').innerHTML=fit.length+' of '+M.length+' <span>models fit at '+q+'-bit, across all '+D.tabs.length+' types</span>';
   const fits=m=>{const g=mem(m,q);return g!=null&&g<=H};
   $('runbest').innerHTML=D.tabs.map(t=>{
     const pri=[D.panel_first[t[0]]||D.def_bench[t[0]]].concat(D.panel_bench[t[0]]||[],Object.keys(B).filter(k=>B[k].tab===t[0]).sort((a,b)=>ranked(t[0],b).length-ranked(t[0],a).length));
     let r=null,b=null;for(const k of pri){const c=ranked(t[0],k,fits);if(c.length){r=c[0];b=k;break}}
-    let un=false;if(!r){const c=inTab(t[0]).filter(fits).sort((x,y)=>(x.lg-y.lg)||(y.dl-x.dl));if(c.length){r=c[0];un=true}}
+    let un=false;if(!r){const c=inTab(t[0]).filter(fits).sort((x,y)=>(x.lg-y.lg)||(D.no_bench[t[0]]?y.lk-x.lk:y.dl-x.dl));if(c.length){r=c[0];un=true}}
     const nf=inTab(t[0]).filter(fits).length;
-    const how=r?(un?'No benchmark result yet; most downloaded that fits':'Best on '+B[b].n):'';
+    const how=r?(un?(D.no_bench[t[0]]?'No independent ranking; most liked on Hugging Face that fits':'No benchmark result yet; most downloaded that fits'):'Best on '+B[b].n):'';
     return '<li><button type="button" class="os-bestbtn" data-go="'+t[0]+'|'+(b||'')+'" '+(r?'':'disabled ')+'aria-label="'+esc(t[1]+': '+(r?r.n+'. '+how:'none fits')+'. Show in the explorer')+'"><span class="k">'+esc(t[1])+'<small class="os-nf">'+nf+' fit</small></span>'+
       (r?'<span class="nm" title="'+esc(r.n)+'"><span class="nm1">'+esc(r.n)+'</span><small class="os-on">'+esc(how)+'</small></span><span class="gb">'+fgb(mem(r,q))+'</span>':'<span class="nm none">None that fits</span><span></span>')+'</button></li>'}).join('');
   cards();
@@ -68,16 +68,17 @@ function tabs(){
   const bs=Object.keys(B).filter(k=>B[k].tab===st.tab);
   const cnt=k=>inTab(st.tab).filter(m=>val(m,k)!=null).length;
   bs.sort((a,b)=>(b===D.def_bench[st.tab])-(a===D.def_bench[st.tab])||cnt(b)-cnt(a));
-  $('bench').innerHTML=bs.map(k=>'<option value="'+k+'"'+(k===st.bench?' selected':'')+'>'+esc(B[k].n)+' ('+cnt(k)+')</option>').join('');
+  $('bench').disabled=!bs.length;
+  $('bench').innerHTML=!bs.length?'<option value="">No independent benchmark yet</option>':bs.map(k=>'<option value="'+k+'"'+(k===st.bench?' selected':'')+'>'+esc(B[k].n)+' ('+cnt(k)+')</option>').join('');
   const cur=$('f-dev').value;const devs=[...new Set(inTab(st.tab).map(m=>m.d).concat(cur?[cur]:[]))].sort((a,b)=>a.localeCompare(b));
   $('f-dev').innerHTML='<option value="">All developers</option>'+devs.map(d=>'<option'+(d===cur?' selected':'')+'>'+esc(d)+'</option>').join('');
 }
-function bdesc(){const b=B[st.bench];if(!b){$('bdesc').textContent='';return}
+function bdesc(){const b=B[st.bench];if(!b){$('bdesc').textContent=D.no_bench[st.tab]||'';$('th-score').textContent='Score';return}
   $('bdesc').innerHTML='<strong>'+esc(b.n)+'</strong> · '+esc(b.me)+' '+(b.hb?'Higher is better.':'Lower is better.')+(b.cv?' <em>'+esc(b.cv)+'</em>':'')+' Maintained by '+esc(b.mt)+' · <a href="'+esc(b.url)+'" rel="noopener">source</a> · '+esc(b.asof);
   $('th-score').textContent=b.hb?'Score':'Score (lower is better)';}
 function filtered(tab,skipOnly){tab=tab||st.tab;
   const q=$('q').value.trim().toLowerCase(),lic=$('f-lic').value,sz=$('f-size').value,dv=$('f-dev').value,rg=$('f-rg').value,
-    fit=$('f-fit').checked,ol=$('f-ol').checked,lg=$('f-leg').checked,nw=$('f-new').checked,only=$('f-sc').checked&&!skipOnly&&!nw,H=HW(),b=st.bench;
+    fit=$('f-fit').checked,ol=$('f-ol').checked,lg=$('f-leg').checked,nw=$('f-new').checked,only=$('f-sc').checked&&!skipOnly&&!nw&&!D.no_bench[tab],H=HW(),b=st.bench;
   let lo=0,hi=1e9;if(sz){const p=sz.split('-');lo=+p[0];hi=p[1]?+p[1]:1e9}
   return inTab(tab).filter(m=>(!q||(m.n+' '+m.d+' '+m.ln+' '+m.r).toLowerCase().includes(q))&&
     (!lic||(lic==='okc'?m.lc!=='no':m.lc===lic))&&(!sz||(m.p!=null&&m.p>=lo&&m.p<hi))&&(!dv||m.d===dv)&&(!rg||m.rg===rg)&&
@@ -98,6 +99,7 @@ function detail(m){
   if(m.rs&&m.rs!=='n/a')facts.push(['Reasoning mode',{yes:'Yes',no:'No',hybrid:'Switchable'}[m.rs]||m.rs]);
   const scs=m.s.slice().sort((a,b)=>(B[a[0]].tab===st.tab?0:1)-(B[b[0]].tab===st.tab?0:1));
   return '<div class="os-det"><div class="os-det-grid">'+facts.map(f=>'<div><span>'+esc(f[0])+'</span>'+esc(f[1])+'</div>').join('')+'</div>'+
+    (m.nt?'<h4>Good to know</h4><p style="font-size:14px;margin:0">'+esc(m.nt)+'</p>':'')+
     '<h4>Licence: '+esc(m.ln)+'</h4><p style="font-size:14px;margin:0">'+licChip(m)+' '+esc(m.lnote)+(m.lurl?' <a href="'+esc(m.lurl)+'" rel="noopener">Read the licence</a>':'')+'</p>'+
     '<h4>Benchmark results</h4>'+(scs.length?'<ul>'+scs.map(s=>'<li><strong>'+esc(B[s[0]].n)+'</strong>: '+fmt(+s[1],s[0])+(B[s[0]].hb?'':' (lower is better)')+' · '+esc(s[3])+(s[4]?' · '+esc(s[4]):'')+' · <a href="'+esc(s[2]||B[s[0]].url)+'" rel="noopener">source</a></li>').join('')+'</ul>':'<p style="font-size:14px">No maintainer-published result yet.</p>')+
     '<div class="os-links"><a href="https://huggingface.co/'+esc(m.r)+'" rel="noopener">Hugging Face page</a>'+(m.ol&&!m.olc?'<a href="https://ollama.com/library/'+esc(m.ol.split(':')[0])+'" rel="noopener">Ollama library</a>':'')+'</div></div>';
@@ -106,7 +108,7 @@ function table(){
   const rows=sorted(filtered()),b=st.bench,q=QZ();
   $('th-mem').textContent='Memory, '+q+'\u2011bit';
   const base=filtered(st.tab,true),all=base.length,hid=all-rows.length;
-  for(const o of $('bench').options){const k=o.value;o.textContent=B[k].n+' ('+base.filter(m=>val(m,k)!=null).length+' with a result)';}
+  if(B[b])for(const o of $('bench').options){const k=o.value;o.textContent=B[k].n+' ('+base.filter(m=>val(m,k)!=null).length+' with a result)';}
   $('count').innerHTML=esc(rows.length+(rows.length===1?' model':' models')+' · '+TL[st.tab])+(hid>0?'<span class="os-hid"> · '+hid+(hid===1?' more matches':' more match')+' but '+(hid===1?'has':'have')+' no '+esc(B[st.bench].n)+' result. <button type="button" class="gr-link" id="showall">Show them too</button></span>':'');
   document.querySelectorAll('#tasks [data-tab]').forEach(x=>{const n=filtered(x.dataset.tab,true).length,sp=x.querySelector('span');if(sp)sp.textContent=n;x.title=n+' models match the filters';});
   const show=rows.slice(0,st.limit);
@@ -119,7 +121,7 @@ function table(){
   $('more').hidden=rows.length<=st.limit;$('more').textContent='Show '+Math.min(50,rows.length-st.limit)+' more of '+(rows.length-st.limit);
   document.querySelectorAll('.ll-th').forEach(x=>x.setAttribute('aria-sort',x.dataset.sort===st.sort?'descending':'none'));$('sortm').value=st.sort;
 }
-function setTab(t,b){st.tab=t;st.bench=b||D.def_bench[t];st.open=null;st.limit=50;st.sort='score';st.dir=0;tabs();bdesc();table();drawChart();}
+function setTab(t,b){st.tab=t;st.bench=b||D.def_bench[t]||'';st.open=null;st.limit=50;st.sort=st.bench?'score':'dl';st.dir=0;tabs();bdesc();table();drawChart();}
 $('tasks').addEventListener('click',e=>{const x=e.target.closest('[data-tab]');if(x)setTab(x.dataset.tab)});
 $('bench').addEventListener('change',()=>{st.bench=$('bench').value;st.sort='score';st.dir=0;bdesc();table();drawChart()});
 ['q','f-lic','f-size','f-dev','f-rg','f-new','f-fit','f-ol','f-leg','f-sc'].forEach(id=>$(id).addEventListener('input',()=>{st.limit=50;table();if(st.ch!=='lic')drawChart()}));
@@ -144,7 +146,8 @@ function drawChart(){
   $('ch-desc').textContent=ch==='mem'?'Each point is a model, placed by its score and the memory it needs at the chosen precision. The line joins the models that no smaller model beats. The shaded band is your selected hardware.':'Each point is a model, placed by its score and its Hugging Face downloads in the last 30 days. Popular is not always best: look for high-scoring models few people have found yet.';
   $('ch-note').textContent=TL[st.tab]+' · ranked by '+(bb?bb.n:'')+' · follows the type, benchmark and filters chosen in the explorer above.';
   $('legend').innerHTML='<li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#5E9E1F"/></svg>Free for commercial use</li><li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#E0A229"/></svg>With conditions</li><li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#C2453B"/></svg>Non-commercial</li>'+(ch==='mem'?'<li><svg width="22" height="12" aria-hidden="true"><path d="M1 10H11V3H21" fill="none" stroke="#0B2A5A" stroke-width="2"/></svg>Best for its size</li>':'');
-  const W=sv.clientWidth,Ht=sv.clientHeight;if(!W||!bb)return;
+  const W=sv.clientWidth,Ht=sv.clientHeight;if(!W)return;
+  if(!bb){$('ch-note').textContent=TL[st.tab]+' · no independent benchmark to plot. Choose another model type in the explorer above.';$('legend').innerHTML='';sv.innerHTML='<text x="'+W/2+'" y="'+Ht/2+'" text-anchor="middle" font-size="15" fill="#5A6475">No scores to plot for this type.</text>';return}
   const pts=filtered().map(m=>({m,x:ch==='mem'?mem(m):m.dl,y:val(m,b)})).filter(p=>p.x!=null&&p.x>0&&p.y!=null);
   if(!pts.length){sv.innerHTML='<text x="'+W/2+'" y="'+Ht/2+'" text-anchor="middle" font-size="15" fill="#5A6475">No models with a result match these filters.</text>';return}
   const sm=W<560,pl=sm?44:62,pr=sm?14:24,pt=20,pb=sm?40:52;
