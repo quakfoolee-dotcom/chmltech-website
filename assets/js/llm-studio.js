@@ -315,12 +315,12 @@
     cPick.set(curveDefaults());
     return { redraw: drawCurves };
   }
-  var mainCurves = CurveView("ls-c-", { defaults: ["gemini-4-hydrogen", "claude-sonnet-5-5", "gpt-6-1-terra"] });
-  if ($("ls-h-chart")) CurveView("ls-h-", { defaults: ["gpt-6-2-astra", "gpt-6-2-sol", "claude-fable-5-2", "gemini-4-neon", "gemini-4-carbon"], log: true });
+  var mainCurves = CurveView("ls-c-", { defaults: ["gemini-helium", "claude-sonnet-5-6", "gpt-6-1-terra"] });
+  if ($("ls-h-chart")) CurveView("ls-h-", { defaults: ["gpt-6-3-astra", "gpt-6-2-sol", "claude-opus-5-6", "gemini-4-neon", "gemini-helium"], log: true });
 
   // ---------- 2. Compare models ----------
   var kPick = new Picker({
-    defaults: function () { return ["gemini-4-hydrogen", "claude-sonnet-5-5", "gpt-6-1-terra"]; },
+    defaults: function () { return ["gemini-helium", "claude-sonnet-5-6", "gpt-6-1-terra"]; },
     box: $("ls-k-pick"),
     available: function () { return MODELS.filter(function (m) { return Object.keys(m.s || {}).length; })
       .sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (m) { return m.id; }); },
@@ -522,6 +522,6 @@
   }
 
   // ---------- start ----------
-  kPick.set(["gemini-4-hydrogen", "claude-sonnet-5-5", "gpt-6-1-terra"]);
+  kPick.set(["gemini-helium", "claude-sonnet-5-6", "gpt-6-1-terra"]);
   drawRanks();
 })();

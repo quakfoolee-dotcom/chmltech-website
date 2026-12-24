@@ -5,6 +5,7 @@ case, dots, dashes and a trailing reasoning-effort / date label), and the vendor
 (content/llm/raw/vendor.models.json, first match wins per field, so list the primary source first).
 
 snapshots (optional): the only snapshot dates accepted for this entry (rows dated otherwise are rejected).
+dated_only (optional): rows that do not name an accepted snapshot are rejected too (they are for an earlier build).
 show_snapshot (optional): show the snapshot date in the setting label.
 
 Tier = the model's place in its developer's current line-up:
@@ -17,6 +18,8 @@ F, M, S = "Frontier", "Mid-size", "Small and fast"
 
 CATALOG = [
     # OpenAI
+    dict(id="gpt-6-3-astra", name="GPT-6.3 Astra", dev="OpenAI", tier=F, aliases=["GPT-6.3 Astra", "gpt-6.3-astra", "OpenAI: GPT-6.3 Astra"], vendor=["GPT-6.3 Astra"]),
+    dict(id="gpt-ada", name="GPT-Ada", dev="OpenAI", tier=F, aliases=["GPT-Ada", "gpt-ada"], vendor=["GPT-Ada"]),
     dict(id="gpt-6-2-astra", name="GPT-6.2 Astra", dev="OpenAI", tier=F, aliases=["GPT-6.2 Astra", "gpt-6.2-astra", "OpenAI: GPT-6.2 Astra"], vendor=["GPT-6.2 Astra", "gpt-6.2-astra"]),
     dict(id="gpt-6-2-sol", name="GPT-6.2 Sol", dev="OpenAI", tier=F, aliases=["GPT-6.2 Sol", "gpt-6.2-sol", "OpenAI: GPT-6.2 Sol"], vendor=["GPT-6.2 Sol", "gpt-6.2-sol"]),
     dict(id="gpt-6-astra", name="GPT-6 Astra", dev="OpenAI", tier=F, aliases=["GPT-6 Astra", "gpt-6-astra"], vendor=["GPT-6 Astra"]),
@@ -28,13 +31,15 @@ CATALOG = [
     # Anthropic
     dict(id="claude-fable-5-2", name="Claude Fable 5.2", dev="Anthropic", tier=F, aliases=["Claude Fable 5.2", "Fable 5.2", "claude-fable-5-2", "claude-fable-5.2"], vendor=["Claude Fable 5.2"]),
     dict(id="claude-mythos-5-2", name="Claude Mythos 5.2", dev="Anthropic", tier=F, aliases=["Claude Mythos 5.2", "Mythos 5.2", "claude-mythos-5-2"], vendor=["Claude Mythos 5.2"]),
+    dict(id="claude-opus-5-6", name="Claude Opus 5.6", dev="Anthropic", tier=F, aliases=["Claude Opus 5.6", "Opus 5.6", "claude-opus-5-6", "claude-opus-5.6"], vendor=["Claude Opus 5.6"]),
+    dict(id="claude-sonnet-5-6", name="Claude Sonnet 5.6", dev="Anthropic", tier=M, aliases=["Claude Sonnet 5.6", "Sonnet 5.6", "claude-sonnet-5-6", "claude-sonnet-5.6"], vendor=["Claude Sonnet 5.6"]),
     dict(id="claude-opus-5-5", name="Claude Opus 5.5", dev="Anthropic", tier=F, aliases=["Claude Opus 5.5", "Opus 5.5", "claude-opus-5-5", "claude-opus-5.5"], vendor=["Claude Opus 5.5"]),
     dict(id="claude-sonnet-5-5", name="Claude Sonnet 5.5", dev="Anthropic", tier=M, aliases=["Claude Sonnet 5.5", "Sonnet 5.5", "claude-sonnet-5-5", "claude-sonnet-5.5"], vendor=["Claude Sonnet 5.5"]),
     dict(id="claude-haiku-5-5", name="Claude Haiku 5.5", dev="Anthropic", tier=S, aliases=["Claude Haiku 5.5", "Haiku 5.5", "claude-haiku-5-5", "claude-haiku-5.5"], vendor=["Claude Haiku 5.5"]),
     # Google
     dict(id="gemini-4-carbon", name="Gemini 4 Carbon", dev="Google", tier=F, aliases=["Gemini 4 Carbon", "gemini-4-carbon"], vendor=["Gemini 4 Carbon"]),
     dict(id="gemini-4-neon", name="Gemini 4 Neon", dev="Google", tier=F, aliases=["Gemini 4 Neon", "gemini-4-neon", "Google: Gemini 4 Neon"], vendor=["Gemini 4 Neon", "gemini-4-neon"]),
-    dict(id="gemini-4-argon", name="Gemini 4 Argon", dev="Google", tier=F, aliases=["Gemini 4 Argon", "gemini-4-argon"], vendor=["Gemini 4 Argon"]),
+    dict(id="gemini-helium", name="Gemini Helium", dev="Google", tier=M, aliases=["Gemini Helium", "Gemini 4 Helium", "gemini-helium", "Google: Gemini Helium"], vendor=["Gemini Helium"]),
     dict(id="gemini-4-hydrogen", name="Gemini 4 Hydrogen", dev="Google", tier=M, aliases=["Gemini 4 Hydrogen", "gemini-4-hydrogen"], vendor=["Gemini 4 Hydrogen"]),
     dict(id="gemini-3-8-flash", name="Gemini 3.8 Flash", dev="Google", tier=M, aliases=["Gemini 3.8 Flash", "gemini-3.8-flash"], vendor=["Gemini 3.8 Flash"]),
     dict(id="gemini-3-5-flash-lite", name="Gemini 3.5 Flash-Lite", dev="Google", tier=S, aliases=["Gemini 3.5 Flash-Lite", "gemini-3.5-flash-lite"], vendor=["Gemini 3.5 Flash-Lite"]),
@@ -45,11 +50,15 @@ CATALOG = [
     # Meta
     dict(id="muse-wonder", name="Muse Wonder", dev="Meta", tier=F, aliases=["Muse Wonder", "Muse Wonder 1.0", "muse-wonder"], vendor=["Muse Wonder"]),
     dict(id="muse-spark-1-3", name="Muse Spark 1.3", dev="Meta", tier=M, aliases=["Muse Spark 1.3", "muse-spark-1.3"], vendor=["Muse Spark 1.3"]),
-    dict(id="muse-ember", name="Muse Ember", dev="Meta", tier=S, aliases=["Muse Ember", "muse-ember"], vendor=["Muse Ember"]),
+    dict(id="muse-ember-1-1", name="Muse Ember 1.1", dev="Meta", tier=S, aliases=["Muse Ember 1.1", "muse-ember-1.1", "muse-ember-1-1"], vendor=["Muse Ember 1.1"]),
+    dict(id="muse-ember", name="Muse Ember", dev="Meta", tier=S, aliases=["Muse Ember 1.0", "Muse Ember", "muse-ember"], vendor=["Muse Ember"]),
     dict(id="muse-spark-open", name="Muse Spark Open", dev="Meta", tier=M, aliases=["Muse Spark Open", "Muse-Spark-Open-816B-A42B", "Meta: Muse Spark Open"], vendor=["Muse Spark Open", "Meta: Muse Spark Open"]),
+    dict(id="muse-glimmer-1-5", name="Muse Glimmer 1.5", dev="Meta", tier=S, aliases=["Muse Glimmer 1.5", "Muse-Glimmer-1.5-30B", "Muse Glimmer 1.5 30B", "Meta: Muse Glimmer 1.5"], vendor=["Muse-Glimmer-1.5-30B", "Meta: Muse Glimmer 1.5"]),
     dict(id="muse-glimmer-30b", name="Muse Glimmer 30B", dev="Meta", tier=S, aliases=["Muse Glimmer", "Muse Glimmer 30B", "Muse-Glimmer-30B", "Meta: Muse Glimmer 30B"], vendor=["Muse Glimmer-30B", "Meta: Muse Glimmer 30B"]),
     # Mistral
     dict(id="mistral-large-4", name="Mistral Large 4", dev="Mistral AI", tier=F, aliases=["Mistral Large 4", "mistral-large-4", "Mistral-Large-4-1T-A52B"], vendor=["Mistral Large 4"]),
+    dict(id="mistral-5-flash", name="Mistral 5 Flash", dev="Mistral AI", tier=M, aliases=["Mistral 5 Flash", "Mistral 5 Flash Preview", "mistral-5-0-flash", "mistral-5-flash"], vendor=["Mistral 5 Flash"]),
+    dict(id="mistral-5-nano", name="Mistral 5 Nano", dev="Mistral AI", tier=S, aliases=["Mistral 5 Nano", "Mistral 5 Nano Preview", "mistral-5-0-nano", "mistral-5-nano"], vendor=["Mistral 5 Nano"]),
     dict(id="mistral-small-4", name="Mistral Small 4", dev="Mistral AI", tier=S, aliases=["Mistral Small 4", "mistral-small-4", "Mistral-Small-4-119B-2603", "mistral-small-2603"], vendor=["Mistral Small 4"]),
     # Cohere
     dict(id="command-a-plus", name="Command A+", dev="Cohere", tier=F, aliases=["Command A+", "command-a-plus", "command-a-plus-05-2026"], vendor=["command-a-plus-05-2026", "CohereLabs/command-a-plus-05-2026-bf16", "Command A+"]),
@@ -59,7 +68,7 @@ CATALOG = [
     dict(id="nova-2-lite", name="Amazon Nova 2 Lite", dev="Amazon", tier=S, aliases=["Amazon Nova 2 Lite", "Nova 2 Lite", "nova-2-lite"], vendor=["Nova 2 Lite", "Amazon Nova 2 Lite"]),
     # DeepSeek
     dict(id="deepseek-v4-pro", name="DeepSeek V4 Pro", dev="DeepSeek", tier=F, aliases=["DeepSeek V4 Pro", "DeepSeek-V4-Pro", "deepseek-v4-pro"], vendor=["DeepSeek-V4-Pro-0813", "deepseek-v4-pro (DeepSeek-V4-Pro-0813)"], snapshots=["0813", "20260813"]),
-    dict(id="deepseek-v4-1-flash", name="DeepSeek V4.1 Flash", dev="DeepSeek", tier=M, aliases=["DeepSeek V4.1 Flash", "DS-V4.1-Flash", "DeepSeek-V4.1-Flash", "deepseek-flash"], vendor=["DeepSeek-V4.1-Flash-1017", "deepseek-flash (DeepSeek-V4.1-Flash-1017)"], snapshots=["1017", "20261017"]),
+    dict(id="deepseek-v4-1-flash", name="DeepSeek V4.1 Flash", dev="DeepSeek", tier=M, aliases=["DeepSeek V4.1 Flash", "DS-V4.1-Flash", "DeepSeek-V4.1-Flash", "deepseek-flash"], vendor=["DeepSeek-V4.1-Flash-1214"], snapshots=["1214", "20261214"], dated_only=True),
     # Alibaba
     dict(id="qwen4-max", name="Qwen4-Max", dev="Alibaba (Qwen)", tier=F, aliases=["Qwen4-Max", "Qwen4 Max", "Qwen 4 Max", "qwen4-max", "Qwen: Qwen4 Max"], vendor=["Qwen4-Max", "qwen4-max", "Qwen: Qwen4 Max"]),
     dict(id="qwen3-8-max", name="Qwen3.8-Max", dev="Alibaba (Qwen)", tier=F, aliases=["Qwen3.8-Max", "Qwen3.8 Max", "qwen3.8-max"], vendor=["Qwen3.8-Max"], show_snapshot=True),
@@ -67,6 +76,7 @@ CATALOG = [
     dict(id="qwen3-8-27b", name="Qwen3.8 27B", dev="Alibaba (Qwen)", tier=S, aliases=["Qwen3.8 27B", "Qwen3.8-27B", "qwen3.8-27b"], vendor=["Qwen3.8-27B", "qwen3.8-27b"]),
     dict(id="qwen4-35b-a3b", name="Qwen4-35B-A3B", dev="Alibaba (Qwen)", tier=S, aliases=["Qwen4-35B-A3B", "Qwen4 35B A3B", "qwen4-35b-a3b", "Qwen: Qwen4 35B A3B"], vendor=["Qwen4-35B-A3B", "qwen4-35b-a3b"]),
     # Moonshot
+    dict(id="kimi-k3-2-flash", name="Kimi K3.2 Flash", dev="Moonshot AI", tier=M, aliases=["Kimi K3.2 Flash", "Kimi-K3.2-Flash", "kimi-k3.2-flash"], vendor=["Kimi K3.2 Flash"]),
     dict(id="kimi-k3-1-pro", name="Kimi K3.1 Pro", dev="Moonshot AI", tier=F, aliases=["Kimi K3.1 Pro", "Kimi-K3.1-Pro", "kimi-k3.1-pro"], vendor=["Kimi-K3.1-Pro", "kimi-k3.1-pro"]),
     # Z.ai
     dict(id="glm-5-3", name="GLM-5.3", dev="Z.ai", tier=F, aliases=["GLM-5.3", "GLM 5.3", "glm-5.3"], vendor=["GLM-5.3"]),
@@ -91,5 +101,7 @@ CATALOG = [
     dict(id="inkling-2-small", name="Inkling 2 Small", dev="Thinking Machines Lab", tier=S, aliases=["Inkling 2 Small", "Thinking Machines: Inkling 2 Small"], vendor=["Inkling 2 Small", "Thinking Machines: Inkling 2 Small"]),
     dict(id="inkling-2-mini", name="Inkling 2 Mini", dev="Thinking Machines Lab", tier=S, aliases=["Inkling 2 Mini", "Thinking Machines: Inkling 2 Mini", "inkling-2-mini"], vendor=["Inkling 2 Mini", "Thinking Machines: Inkling 2 Mini"]),
     dict(id="beam-1-0", name="Beam 1.0", dev="Reflection AI", tier=F, aliases=["Beam 1.0", "Beam", "Beam-1.0-501B-A23B", "Reflection: Beam 1.0 501B A23B"], vendor=["Beam-1.0-501B-A23B", "Reflection: Beam 1.0 501B A23B"]),
+    dict(id="subq-savant-1-5", name="SubQ Savant 1.5", dev="Subquadratic", tier=F, aliases=["SubQ Savant 1.5", "subq-savant-1.5"], vendor=["SubQ Savant 1.5"]),
+    dict(id="ling-3-2-flash", name="Ling 3.2 Flash", dev="inclusionAI (Ant Group)", tier=M, aliases=["Ling 3.2 Flash", "Ling-3.2-flash", "inclusionAI: Ling 3.2 Flash"], vendor=["Ling-3.2-flash", "inclusionAI: Ling 3.2 Flash"]),
     dict(id="ling-3-1-flash", name="Ling 3.1 Flash", dev="inclusionAI (Ant Group)", tier=M, aliases=["Ling 3.1 Flash", "Ling-3.1-flash", "inclusionAI: Ling 3.1 Flash"], vendor=["Ling-3.1-flash-1019", "Ling-3.1-flash"], snapshots=["1019"], show_snapshot=True),
 ]

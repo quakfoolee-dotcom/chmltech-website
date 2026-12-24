@@ -137,7 +137,11 @@ def update_banner(D, M):
     asof = datetime.date.fromisoformat(D["as_of"]).strftime("%B %-d")
     n_now = sum(len(m.get("s", {})) for m in M)
     added = c["added"]
-    if added:
+    if len(added) > 5:  # keep the strip to one or two lines: name the four with the highest AA Index
+        top = {m["name"]: -(m["s"].get("aa_index") or {"v": 0})["v"] for m in M if m["name"] in added}
+        lead = sorted(added, key=lambda nm: top.get(nm, 0))[:4]
+        what = f"{', '.join(lead)} and {len(added) - 4} more models added"
+    elif added:
         what = (" and ".join(added) if len(added) <= 2 else ", ".join(added[:-1]) + " and " + added[-1]) + " added"
     else:
         what = "all sources re-checked"
@@ -161,7 +165,8 @@ def news(D, M):
         for bid, lab in (("aa_index", "AA Index"), ("vals", "Vals"), ("arena_webdev", "Arena WebDev"), ("tbench", "Terminal-Bench")):
             r = m["s"].get(bid)
             if r: bits.append(f"{lab} {r['v']:.1f}" + ("%" if bid in ("vals", "tbench") else ""))
-        price = f"${m['pin']:.2f} / ${m['pout']:.2f} per 1M tokens" if m.get("pin") is not None else "no list price yet"
+        usd = lambda x: f"${x:.2f}" if abs(x * 100 - round(x * 100)) < 1e-9 else f"${x:.3f}"
+        price = f"{usd(m['pin'])} / {usd(m['pout'])} per 1M tokens" if m.get("pin") is not None else "no list price yet"
         return f"<li><span class=\"ll-moved\">{esc(nm)}</span> ({esc(m['dev'])}, {esc(m['tier'].lower())}): {esc(price)}" + (f"; {esc(', '.join(bits))}" if bits else "") + "</li>"
     added = "".join(line(nm) for nm in c["added"]) or "<li>No new models in this update.</li>"
     rem = [r if isinstance(r, dict) else dict(name=r, why="") for r in c.get("removed", [])]
@@ -170,11 +175,12 @@ def news(D, M):
     def lt(l):
         if l.get("note"):
             u = "percentage points" if l.get("unit") == "%" else "points"
+            gap = f"${l['gap']:,.0f}" if l.get("unit") == "USD" else f"{l['gap']:.1f} {u}"
             if l.get("before") == l["now"]:
-                return (f'<li>{esc(l["group"])}: <span class="ll-moved">{esc(l["now"])}</span> still leads after the board was re-scored, {l["gap"]:.1f} {u} ahead of {esc(l["second"])}{" (a narrow lead)" if l.get("close") else ""}. '
+                return (f'<li>{esc(l["group"])}: <span class="ll-moved">{esc(l["now"])}</span> still leads after the board was re-scored, {gap} ahead of {esc(l["second"])}{" (a narrow lead)" if l.get("close") else ""}. '
                         f'Scores are not comparable with the {prev} snapshot.</li>')
-            return (f'<li>{esc(l["group"])}: <span class="ll-moved">{esc(l["now"])}</span> leads the revised board, {l["gap"]:.1f} {u} ahead of {esc(l["second"])}'
-                    + (f' (was {esc(l["before"])} before the revision)' if l.get("before") else '') + f'. Scores are not comparable with the {prev} snapshot.</li>')
+            return (f'<li>{esc(l["group"])}: <span class="ll-moved">{esc(l["now"])}</span> leads the {"revised" if l.get("before") else "new"} board, {gap} ahead of {esc(l["second"])}'
+                    + (f' (was {esc(l["before"])} before the revision)' if l.get("before") else '') + (', with overlapping uncertainty ranges' if l.get("close") else '') + f'. Scores are not comparable with the {prev} snapshot.</li>')
         return (f'<li>{esc(l["group"])}: <span class="ll-moved">{esc(l["now"])}</span> (was {esc(l["before"])})'
                 + (f', a narrow lead over {esc(l["second"])}' if l.get("close") and l.get("second") else '') + '</li>')
     if moved:
