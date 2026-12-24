@@ -1,5 +1,9 @@
 # Changelog
 
+## V5.192 — 2026-12-24
+- **AI Tools Landscape: Smithery marked as acquired.** Arcade.dev announced the purchase on August 5, 2026; Smithery's proxy, API, accounts and hosted connections shut down on October 31, and its free public directory stays online. Vendor, description, pricing (now Free) and status updated from both companies' pages. Vendor changes in MCP & Tool Integration go from 4 to 5 of 19 tools.
+- The "added later" note names a category only when every tool in it was added later, not when one tool is re-checked.
+
 ## V5.191 — 2026-12-24
 - **AI Tools Landscape: brand logos.** 674 of 1,019 tools now show their own icon on the map, in the tool details and in search results; the rest keep their initials. Every icon was fetched from the tool's own website and is shown only to identify the product.
 - **Logo workflow fixed** (`.github/workflows/ai-logos.yml`): the rebuild step now uses the Python that has Pillow. The fetch script trims empty borders and skips icons that are white, under 24 px, or belong to a documentation host.

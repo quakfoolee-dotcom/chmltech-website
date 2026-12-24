@@ -195,8 +195,9 @@ def build():
     cap_flow = (f"{F['kept']} of the previous {F['prev_total']} tools were unchanged, {F['updated']} needed updates and {F['prev_removed']} were removed "
                 f"({F['prev_removed_ev']} retired products, {F['prev_removed'] - F['prev_removed_ev']} duplicates or list clean-ups); {F['new']} new tools make up {pct(F['new'], F['total'])}% of this list.")
     n_ev = sum(1 for r in R if r.get("ev"))
-    late = [t for t in T if t.get("ck")]
-    late_cats = sorted({t["c"] for t in late})
+    # categories added after the main pass (every tool in them carries a later month); a single re-checked tool is not a new category
+    late_cats = sorted(c["c"] for c in C if all(t.get("ck") for t in by_cat[c["c"]]))
+    late = [t for t in T if t["c"] in late_cats]
     late_note = (f" The {', '.join(late_cats)} category ({len(late)} tools) was added and checked in {late[0]['ck']}." if late else "")
     n_clean = len(R) - n_ev
 
