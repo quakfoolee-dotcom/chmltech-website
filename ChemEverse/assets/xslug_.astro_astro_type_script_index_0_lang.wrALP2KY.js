@@ -1,1 +1,0 @@
-import{d as t}from"./progress.Cw5G8gPn.js";const o=new Set(t());document.querySelectorAll("li[data-slug]").forEach(e=>{o.has(e.dataset.slug)&&(e.classList.add("done"),e.querySelector("small").textContent="Done")});

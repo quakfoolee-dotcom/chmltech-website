@@ -1,1 +1,0 @@
-const r="chemeverse:done:v1";let o=[];function n(){try{const e=JSON.parse(localStorage.getItem(r)||"[]");return Array.isArray(e)?e:[]}catch{return o}}function c(e){o=e;try{localStorage.setItem(r,JSON.stringify(e))}catch{}}const a=()=>n(),i=e=>n().includes(e);function d(e,s){const t=new Set(n());s?t.add(e):t.delete(e),c([...t])}export{a as d,i,d as s};
