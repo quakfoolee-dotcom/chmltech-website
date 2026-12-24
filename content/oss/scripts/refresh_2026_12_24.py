@@ -11,7 +11,10 @@ d = load(f'{R}/models_final.json')
 assert d['as_of'] == '2026-11-28', 'run merge_all.py and apply_redteam.py first'
 NEW, ST, PR = load(f'{D}/new_models.json'), load(f'{D}/hf_stats.json'), load(f'{D}/prices.json')
 B = collections.defaultdict(dict)
-for o in load(f'{D}/boards.json'): B[o['bench']].setdefault(o['name'], o)
+for o in load(f'{D}/boards.json'):
+    o['name'] = re.sub(r'(PARETO)?[\u00b9\u00b2\u00b3\u2070-\u2079]*$', '', o['name'])  # badge and footnote text
+    c = B[o['bench']].get(o['name'])
+    if c is None or (o.get('votes') or 0) > (c.get('votes') or 0): B[o['bench']][o['name']] = o  # duplicate rows: keep the one with most votes
 by = {m['hf_repo']: m for m in d['models']}
 bench = {b['id']: b for b in d['benchmarks']}
 log = []
@@ -50,7 +53,8 @@ log.append(dict(action='moved 44 Artificial Analysis Index v5.0.2 values to aa_i
 KEEP = {'aa_index', 'aa_index_502', 'lb_overall', 'lb_reasoning', 'lb_data', 'lb_research', 'lb_long', 'lb_coding'}  # LiveBench release unchanged
 FULL = {'oasr_multi_er', 'otts_en_wer', 'otts_en_utmos', 'otts_en_clone_sim'}  # re-scored by the maintainer: drop values not on the new board
 ALIAS = {('aa_mmmu_pro', 'moonshotai/Kimi-K3.1-Pro'): 'Kimi K3.1 Pro (Max)', ('aa_tb41', 'moonshotai/Kimi-K3.1-Pro'): 'Kimi K3.1 Pro (Max)',
-         ('arena_webdev', 'tencent/Hy4'): 'Hy4'}
+         ('arena_webdev', 'tencent/Hy4'): 'Hy4',
+         ('arena_webdev', 'deepseek-ai/DeepSeek-V4-Flash'): 'DeepSeek-V4-Flash Preview (High)', ('tbench', 'thinkingmachines/Inkling-2-Small'): 'Inkling Small 2'}
 def find(m, s):
     E = B[s['bench']]; a = ALIAS.get((s['bench'], m['hf_repo']))
     if a: return a
@@ -68,7 +72,7 @@ for m in d['models']:
         n = find(m, s)
         if n is None:
             if b in FULL: log.append(dict(repo=m['hf_repo'], bench=b, action='removed (not on the re-scored board)', was=s['value'])); continue
-            if b.startswith('arena_'): s['note'] = ((s.get('note') or '') + f' No longer on the board on {DAY}; last listed value shown.').strip()
+            if b.startswith(('arena_', 'oasr_')): s['note'] = ((s.get('note') or '') + f' No longer on the board on {DAY}; last listed value shown.').strip()
             keep.append(s); continue
         o = B[b][n]
         if abs(o['value'] - s['value']) > 1e-9: log.append(dict(repo=m['hf_repo'], bench=b, action='updated', was=s['value'], now=o['value']))
@@ -110,7 +114,7 @@ for r, v in AA_NOW.items():
 # Vals Index v2.2 -> v2.3 (board updated 2026-12-22): replace every value; models no longer on the board lose theirs
 VALS = {'deepseek-ai/DeepSeek-V4.1-Flash-1214': 61.46, 'moonshotai/Kimi-K3.1-Pro': 61.15, 'mistralai/NemoChonk-Flash-422B-A24B-Preview': 60.25,
  'deepseek-ai/DeepSeek-V4.1-Flash-1017': 59.70, 'mistralai/NemoChonk-Nano-95B-A7B-Preview': 58.87, 'meta-models/Muse-Glimmer-1.5-30B': 56.78, 'Amazon-FMR/Ergo': 56.59,
- 'zai-org/GLM-5.4': 56.09, 'mistralai/Mistral-Large-4-1T-A52B': 54.58, 'thinkingmachines/Inkling-2-Small': 54.39, 'MiniMaxAI/MiniMax-M3.1-Flash': 51.88,
+ 'zai-org/GLM-5.4': 56.09, 'mistralai/Mistral-Large-4-1T-A52B': 54.58, 'stepfun-ai/Step-5-Preview': 53.28, 'reflection/Beam-1.0-501B-A23B': 41.65, 'thinkingmachines/Inkling-2-Small': 54.39, 'MiniMaxAI/MiniMax-M3.1-Flash': 51.88,
  'moonshotai/Kimi-K3': 51.15, 'zai-org/GLM-5.3-Flash': 49.57, 'meta-models/Muse-Spark-Open-816B-A42B': 45.58, 'thinkingmachines/Inkling-2-Mini': 44.10,
  'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16': 29.68, 'thinkingmachines/Inkling': 28.31, 'thinkingmachines/Inkling-Small': 26.62}
 for m in d['models']:
@@ -151,6 +155,58 @@ for b in bench.values():
     b['name'] = b['name'].replace('Leaderboard v1.17.0', 'Leaderboard v1.21.0').replace('Leaderboard v1.8.1', 'Leaderboard v1.11.1').replace('Average ER (8 languages)', 'Average ER (15 languages)')
 bench['oasr_multi_er']['caveat'] = 'Expanded from 8 to 15 languages in December 2026. The average covers only the languages a model supports, so compare models with the same coverage.'
 bench['otts_en_wer']['caveat'] = 'Re-scored in December 2026 with a harder sentence set and a new normaliser, so values are not comparable with earlier snapshots.'
+# ---- 7. red-team corrections of 2026-12-24 (two independent agents; findings in redteam_facts.json and redteam_scores.json) ----
+MISSED = [('deepseek-ai/DeepSeek-V4-Flash-0731', 'arena_webdev', 1582.0, 'DeepSeek-V4-Flash (High)'), ('reflection/Beam-1.0-501B-A23B', 'tbench', 6.36, 'Beam 1.0'),
+ ('reflection/Beam-1.0-501B-A23B', 'aa_tb41', 3.03, 'Beam 1.0'), ('nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16', 'tbench', 0.3, 'Nemotron 3.5 Super VL'),
+ ('nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16', 'aa_tb41', 0, 'Nemotron 3.5 Super VL'),
+ ('nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16', 'arena_webdev', 1407.1, 'NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)'),
+ ('nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16', 'lb_coding', 54.1, 'nemotron-super-vl-3.5'), ('Qwen/Qwen3.8-2.4T-A95B', 'lb_coding', 60.9, 'qwen3.8-max'),
+ ('mistralai/Mistral-Large-4-1T-A52B', 'lb_coding', 79.4, 'mistral-large-4-0'), ('meta-models/Muse-Glimmer-30B', 'arena_webdev', 1351.9, 'Muse Glimmer'),
+ ('deepseek-ai/DeepSeek-V3.2', 'arena_webdev', 1325.9, 'DeepSeek-V3.2'), ('mistralai/Mistral-Small-3.2-24B-Instruct-2506', 'arena_vision', 1140.2, 'Mistral Small 3.2 (2506)'),
+ ('mistralai/Mistral-Small-3.2-24B-Instruct-2506', 'arena_vision_ocr', 1141.1, 'Mistral Small 3.2 (2506)'), ('Qwen/Qwen2.5-Coder-32B-Instruct', 'eci', 118.88, 'Qwen2.5-Coder-32B'),
+ ('Qwen/Qwen2.5-Coder-14B-Instruct', 'eci', 113.62, 'Qwen2.5-Coder-14B'), ('Qwen/Qwen2.5-Coder-7B-Instruct', 'eci', 107.28, 'Qwen2.5-Coder (7B)'), ('Qwen/Qwen2.5-7B-Instruct', 'eci', 116.37, 'Qwen2.5-7B')]
+for r, b, v, n in MISSED:
+    m = by[r]; m['scores'] = [s for s in m['scores'] if s['bench'] != b]
+    m['scores'].append(rec(b, B[b][n]) if n in B[b] and abs(B[b][n]['value'] - v) < 1e-6 else dict(bench=b, value=v, board_entry=n, source_url=url(b), as_of='2026-12-23' if b.startswith('arena') else DAY))
+    log.append(dict(repo=r, bench=b, action='red team: result added', now=v, board_entry=n))
+HE = {'reasoning': 'hybrid'}
+MUSE = 'Apache 2.0, with a Meta usage policy published alongside it that rules out uses such as military work, weapons and running critical infrastructure or heavy machinery. Read it before commercial use.'
+FIX = {
+ 'neuphonic/neutts-mini-1': dict(license_note='Free commercial use only while annual revenue is under US$1M; at or above that a paid licence is needed. Research and non-commercial use is free. The files are gated.'),
+ 'meta-models/Muse-Glimmer-1.5-30B': dict(license_note=MUSE, ollama='muse-glimmer-1.5:30b-q4_K'), 'meta-models/Muse-Glimmer-30B': dict(license_note=MUSE),
+ 'mistralai/NemoChonk-Flash-422B-A24B-Preview': dict(ollama='mistral-5-flash:422b-a24b-q4_K_M', gguf_q4_gb=232.3, gguf_q4_source='ollama mistral-5-flash:422b-a24b-q4_K_M'),
+ 'RecursiveSI/flint-v1.1': dict(ollama='flint-1.1:40b-a2b-q4_K_M'), 'google/medgemma-2-26B-A4B-it': dict(ollama='medgemma2:26b-q4_K_M'), 'google/medgemma-2-E4B-it': dict(ollama='medgemma2:e4b-q4_K_M'),
+ 'nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16': dict(HE, ollama='nemotron-3.5-bolt:e2b-q4_K_M', gguf_q4_gb=4.1, gguf_q4_source='ollama nemotron-3.5-bolt:e2b-q4_K_M', released='2026-12-04', released_source='Model card release date', notes='Small model for voice and device assistants, post-trained by NVIDIA from Gemma 4 E2B.'),
+ 'tencent/Hy4.1-flash': dict(HE, gguf_q4_gb=168.4, gguf_q4_source='AngelSlim/Hy4.1-flash-GGUF (Q4_K_M, linked from the card)'), 'nvidia/Nemotron-Labs-Cascade-3-30B-A3B': HE,
+ 'nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16': HE, 'Zyphra/ZAYA1.5-8B-Diffusion': HE, 'XingChen-AGI/Xing4.1-Preview': HE,
+ 'Maincode/Matilda-Quokka-1-40B': dict(HE, gguf_q4_gb=24.6, gguf_q4_source='Maincode/Matilda-Quokka-1-40B-GGUF (Q4_K_M)', notes='Assembled from layers of Qwen3.8 27B and Qwen3.6 27B, then trained further. 39.1B language model plus a 0.46B image tower.'),
+ 'SperoAI/odesa-1-pro': dict(arch='moe', params_active_b=3.8, languages=36, country='United States', notes='A system of several models. The 26.6B counted here is only its main English model, so real memory use is higher than shown.'),
+ 'llamaindex/OCRia-nano': dict(released='2026-12-07', released_source='Version 1.5.0 release commit'),
+ 'Aleph-Alpha/Bienenelfe-Mini': dict(released='2026-12-12', released_source='Model card release date', notes='German and English. For research only: the card says it is not intended for production or any other deployment.',
+     license_note='Permissive licence, but the model card says it is not intended for production use or any other deployment.'),
+ 'Aleph-Alpha/Bienenelfe-1.1': dict(released='2026-11-23', released_source='Model card release date'), 'PaddlePaddle/PaddleOCR-VL-1.8': dict(released='2026-12-03', released_source='Model card news'),
+ 'mistralai/Mistral-Multimodal-Embed-1B': dict(released='2026-11-27', released_source='First commit on Hugging Face'), 'ibm-granite/granite-docling-v2-2b': dict(released='2026-11-30', released_source='First commit on Hugging Face'),
+ 'allenai/Molmo3-4B': dict(released='2026-12-03', released_source='First commit on Hugging Face'), 'ai-sage/GigaChat4-37B-A4B': dict(released='2026-11-26', released_source='First commit on Hugging Face'),
+ 'Zyphra/ZONOS3-Small': dict(released='2026-12-22', released_source='First commit on Hugging Face', voice_cloning='yes', realtime='yes', modalities_in=['text', 'audio']),
+ 'naklecha/caramel-2': dict(developer='Cloudy', license_note='Permissive; commercial use allowed. Keep the NOTICE file and credit Cloudy when you redistribute or deploy it commercially.',
+     notes='English, two voices. Made for Macs with Apple Silicon and not tested elsewhere by its maker, who warns that phone numbers and codes can be misread.'),
+ 'perplexity-ai/hydra-1-flash': dict(context_tokens=1048576, params_active_b=18), 'dots-studio/dots.scribe': dict(languages=2, params_active_b=3)}
+for r, f in FIX.items():
+    m = by[r]
+    for k, v in f.items():
+        if m.get(k) != v: log.append(dict(repo=r, field=k, action='red team: corrected', was=m.get(k), now=v)); m[k] = v
+    if 'released_source' in f: m['released_quality'] = 'pub'
+for s in by['SperoAI/odesa-1-pro']['scores']: s['note'] = ((s.get('note') or '') + ' The board flags this entry as an ensemble.').strip()
+for m in d['models']:
+    if m['hf_repo'] in NEW or m['hf_repo'] in {x[0] for x in MISSED}:
+        for s in m['scores']:
+            if s['bench'].startswith('lb_') and (m['hf_repo'] in NEW or s['bench'] == 'lb_coding'): s['as_of'] = '2026-12-22'
+for b in bench.values():
+    if b['id'].startswith('lb_'): b['as_of'] = 'question release 2026-11-06; results table updated 2026-12-22'
+bench['oasr_multi_er']['measures'] = 'Average error rate over up to 15 languages, taken over the languages each model supports. The details of each model show how many it covers.'
+bench['arena_document'].pop('notes', None)
+bench['otts_en_wer']['measures'] = "Intelligibility: word error rate when a speech recogniser transcribes the model's English speech, averaged over the Seed-TTS, CV3-Eval, MiniMax, ZTTS2 and Gradium hard-sentence test sets."
+bench['otts_en_wer']['caveat'] = 'In December 2026 a set of hard sentences was added and the text normaliser changed, so values are not comparable with earlier snapshots.'
 d['as_of'] = DAY
 json.dump(d, open(f'{R}/models_final.json', 'w', encoding='utf-8'), indent=1)
 json.dump(log, open(f'{D}/changes.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)

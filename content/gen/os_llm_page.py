@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "content", "gen"))
 sys.path.insert(0, os.path.join(ROOT, "content", "oss"))
 import assetver
 import nav_ai_dropdown
-from config import TABS, BENCH_TAB, DEFAULT_BENCH, CARDS, HW, DEFAULT_HW, EUROPE, PANEL_BENCH
+from config import TABS, BENCH_TAB, DEFAULT_BENCH, CARDS, HW, DEFAULT_HW, EUROPE, PANEL_BENCH, PANEL_FIRST
 
 SITE = "https://www.chmltech.com"
 FNAME = "open-source-llm-leaderboard.html"
@@ -90,7 +90,7 @@ def dataset():
             if m.get(k) not in (None, "", []): o[kk] = m[k]
         M.append(o)
     return dict(asof=src.get("as_of", "2026-11-28"), B=B, M=M, tabs=[list(t) for t in TABS], def_bench=DEFAULT_BENCH,
-                cards=[list(c) for c in CARDS], hw=[list(h) for h in HW], def_hw=DEFAULT_HW, panel_bench=PANEL_BENCH)
+                cards=[list(c) for c in CARDS], hw=[list(h) for h in HW], def_hw=DEFAULT_HW, panel_bench=PANEL_BENCH, panel_first=PANEL_FIRST)
 
 
 def shell():
