@@ -158,7 +158,8 @@
       var XL = { cost: "Cost per task (US$)", time: "Time per task (minutes)", tok: "Output tokens per task" }[xm];
       $(P + "title").textContent = b.name + " versus " + XL.replace(/ \(.*\)/, "").toLowerCase();
       if (!series.length) { box.innerHTML = '<p class="ls-empty">Add a model with results at more than one setting on this benchmark.</p>'; $(P + "table").innerHTML = ""; return; }
-      var W = 860, H = 470, ml = 58, mr = 24, mb = 52, lrows = 1, lw0 = ml;
+      var cw = box.clientWidth, small = cw > 0 && cw < 620;  // phones: draw at the screen's own width, so text stays readable
+      var W = small ? Math.max(280, cw) : 860, H = small ? 400 : 470, ml = small ? 44 : 58, mr = small ? 12 : 24, mb = 52, lrows = 1, lw0 = ml;
       series.forEach(function (s) { var iw = 40 + s.m.name.length * 7.4; if (lw0 > ml && lw0 + iw > W - mr) { lrows++; lw0 = ml; } lw0 += iw; });
       var mt = 44 + (lrows - 1) * 20; H += (lrows - 1) * 20;
       var xs = [], ys = [];
@@ -174,7 +175,7 @@
       var tf = xm === "cost" ? tickMoney : xm === "tok" ? tickK : function (v) { return num(v, v < 10 ? 1 : 0); };
       var g = "";
       linTicks(y0, y1, 5).forEach(function (v) { g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="' + GRID + '"/><text x="' + (ml - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" fill="' + MUTED + '">' + fmt(v, b).replace(/\.0(%?)$/, "$1") + "</text>"; });
-      (log ? logTicks(x0, x1) : linTicks(x0, x1, 6)).forEach(function (v) { if (X(v) - ml < 18 && v !== x0) return; g += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + mt + '" y2="' + (H - mb) + '" stroke="' + GRID + '"/><text x="' + X(v) + '" y="' + (H - mb + 18) + '" text-anchor="middle" fill="' + MUTED + '">' + tf(v) + "</text>"; });
+      (log ? logTicks(x0, x1) : linTicks(x0, x1, small ? 4 : 6)).forEach(function (v) { if (X(v) - ml < 18 && v !== x0) return; g += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + mt + '" y2="' + (H - mb) + '" stroke="' + GRID + '"/><text x="' + X(v) + '" y="' + (H - mb + 18) + '" text-anchor="middle" fill="' + MUTED + '">' + tf(v) + "</text>"; });
       g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + (H - mb) + '" y2="' + (H - mb) + '" stroke="' + AXIS + '"/>';
       g += '<text x="' + ((ml + W - mr) / 2) + '" y="' + (H - 10) + '" text-anchor="middle" fill="' + INK + '">' + esc(XL) + (log ? " · log scale" : "") + "</text>";
       g += '<text transform="translate(16 ' + ((mt + H - mb) / 2) + ') rotate(-90)" text-anchor="middle" fill="' + INK + '">' + esc(b.short || b.name) + "</text>";
@@ -314,8 +315,12 @@
     cPick.set(curveDefaults());
     return { redraw: drawCurves };
   }
-  var mainCurves = CurveView("ls-c-", { defaults: START.studio });
-  if ($("ls-h-chart")) CurveView("ls-h-", { defaults: START.headline, log: true });
+  var mainCurves = CurveView("ls-c-", { defaults: START.headline, log: true });
+  var cwas = $("ls-c-chart").clientWidth, crt;
+  window.addEventListener("resize", function () {
+    clearTimeout(crt);
+    crt = setTimeout(function () { var w = $("ls-c-chart").clientWidth; if (w && w !== cwas) { cwas = w; mainCurves.redraw(); } }, 150);
+  });
 
   // ---------- 2. Compare models ----------
   var kPick = new Picker({
@@ -449,12 +454,25 @@
   ["b", "n", "a"].forEach(function (k) { $("ls-r-" + k).addEventListener("change", function () { rState[k] = this.value; drawRanks(); }); });
 
   // ---------- tabs ----------
-  var tabs = root.querySelectorAll(".ls-tab");
-  Array.prototype.forEach.call(tabs, function (t) {
-    t.addEventListener("click", function () {
-      Array.prototype.forEach.call(tabs, function (u) { var on = u === t; u.setAttribute("aria-selected", on); $(u.getAttribute("aria-controls")).hidden = !on; });
+  var tabs = Array.prototype.slice.call(root.querySelectorAll(".ls-tab"));
+  function openTab(t, focus) {
+    tabs.forEach(function (u) { var on = u === t; u.setAttribute("aria-selected", on); u.tabIndex = on ? 0 : -1; $(u.getAttribute("aria-controls")).hidden = !on; });
+    if (focus) t.focus();
+    if (t === tabs[0]) mainCurves.redraw();
+  }
+  tabs.forEach(function (t, i) {
+    t.tabIndex = i ? -1 : 0;
+    t.addEventListener("click", function () { openTab(t); });
+    t.addEventListener("keydown", function (e) {
+      var k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (k == null) return;
+      e.preventDefault(); openTab(tabs[(k + tabs.length) % tabs.length], true);
     });
   });
+  function fromHash() {  // older links to #tokens open that tab
+    if (location.hash === "#tokens") { openTab($("ls-t-tok")); requestAnimationFrame(function () { $("effort").scrollIntoView({ behavior: "instant" }); }); }
+  }
+  window.addEventListener("hashchange", fromHash); fromHash();
 
   // ---------- PNG download for every chart on the page ----------
   function savePNG(svg, name, title, caption) {

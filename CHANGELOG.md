@@ -1,5 +1,14 @@
 # Changelog
 
+## V5.189 — 2026-12-24
+- **LLM leaderboard tidied: about half the scrolling.** No scores, prices or rankings changed.
+  - A section menu (Best by job, Charts, All models, What changed, Method and sources) stays in view.
+  - One chart section with four tabs (effort curves, compare models, ranking bars, token use) replaces three sections; the effort chart was shown twice. It still opens on the newest models. Links to #studio and #tokens still work.
+  - The model table opens on the first 15 rows, with a button for the rest. Rows are shorter, and model type is now in the details.
+  - Benchmark caveats, the 19-benchmark reference table and release notes fold away but stay on the page. Shorter introduction, agent-card footers and spacing.
+- Phones: effort chart drawn at screen width, agent cards show the top three, simpler model rows, benchmark reference stacked, and costs in the details no longer split across two lines.
+- Shared explorer links open at the explorer. Chart tabs work with the arrow keys.
+
 ## V5.188 — 2026-12-24
 - **Open-Source LLM Leaderboard: whole-page tidy.** About 45% shorter on desktop and over 60% shorter on phones; no data removed.
   - Links that stay at the top jump to each section and mark the one in view.

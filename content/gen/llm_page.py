@@ -107,10 +107,10 @@ def type_card(g, D):
     if len(rk) > 1 and rk[1] == 1: close = "First place is tied."
     close = f'<p class="ll-type-close">{close}</p>' if close else ""
     return (f'<article class="ll-type"><h3>{esc(g["name"])}</h3><p class="ll-type-desc">{esc(g["desc"])}</p>'
-            f'<ol aria-label="Top five on {esc(b["name"])}">{top}</ol>{close}'
-            f'<p class="ll-type-src">Ranked by {esc(b["name"])} ({esc(b["src"])}; {esc(b.get("updated") or "")}). {len(rows)} of the listed models have a result.'
-            f'{" Also see: " + esc(also) + "." if also else ""}</p>'
-            f'<button type="button" class="gr-link" data-bench="{esc(b["id"])}">See the full ranking</button></article>')
+            f'<ol aria-label="Top models on {esc(b["name"])}">{top}</ol>{close}'
+            f'<div class="ll-type-foot"><p class="ll-type-src">Ranked by <strong>{esc(b["name"])}</strong>, {len(rows)} models tested.'
+            f'{" Also see " + esc(also) + "." if also else ""}</p>'
+            f'<button type="button" class="gr-link" data-bench="{esc(b["id"])}" aria-label="See all {len(rows)} models ranked for {esc(g["name"])}">See all {len(rows)}</button></div></article>')
 
 
 def tok_figure(M):
@@ -166,6 +166,11 @@ def update_banner(D, M):
 </div></div>''')
 
 
+def more_box(label, inner, cls=""):
+    """Folded block: the text stays on the page (and searchable) without making it longer to scroll."""
+    return f'<details class="ll-more{" " + cls if cls else ""}"><summary>{esc(label)}</summary><div class="ll-more-in">{inner}</div></details>'
+
+
 def news(D, M):
     """Full "What changed" section, placed near the end of the page (V5.46)."""
     c = D.get("changes")
@@ -180,9 +185,11 @@ def news(D, M):
         usd = lambda x: f"${x:.2f}" if abs(x * 100 - round(x * 100)) < 1e-9 else f"${x:.3f}"
         price = f"{usd(m['pin'])} / {usd(m['pout'])} per 1M tokens" if m.get("pin") is not None else "no list price yet"
         return f"<li><span class=\"ll-moved\">{esc(nm)}</span> ({esc(m['dev'])}, {esc(m['tier'].lower())}): {esc(price)}" + (f"; {esc(', '.join(bits))}" if bits else "") + "</li>"
-    added = "".join(line(nm) for nm in c["added"]) or "<li>No new models in this update.</li>"
+    items = [line(nm) for nm in c["added"]] or ["<li>No new models in this update.</li>"]
     rem = [r if isinstance(r, dict) else dict(name=r, why="") for r in c.get("removed", [])]
-    added += "".join(f'<li><span class="ll-moved">{esc(r["name"])}</span> removed' + (f': {esc(r["why"])}.' if r["why"] else '.') + '</li>' for r in rem)
+    items += [f'<li><span class="ll-moved">{esc(r["name"])}</span> removed' + (f': {esc(r["why"])}.' if r["why"] else '.') + '</li>' for r in rem]
+    keep = len(items) if len(items) <= 7 else 5  # a long list folds after five
+    added = f'<ul>{"".join(items[:keep])}</ul>' + (more_box(f"Show {len(items) - keep} more model changes", f'<ul>{"".join(items[keep:])}</ul>') if items[keep:] else "")
     moved = [l for l in c["leaders"] if l.get("note") or l["before"] != l["now"]]
     def lt(l):
         if l.get("note"):
@@ -196,21 +203,20 @@ def news(D, M):
         return (f'<li>{esc(l["group"])}: <span class="ll-moved">{esc(l["now"])}</span> (was {esc(l["before"])})'
                 + (f', a narrow lead over {esc(l["second"])}' if l.get("close") and l.get("second") else '') + '</li>')
     if moved:
-        lead = f'<h4 class="ll-news-sub">{"New leaders on the agent cards" if any(l["before"] != l["now"] for l in moved) else "Agent cards"}</h4><ul>{"".join(lt(l) for l in moved)}</ul>' + ('<p class="ll-news-note">Narrow leads are often within the board\'s margin of error: treat the top models on those cards as close to level.</p>' if any(l.get("close") for l in moved) else '')
+        lead = f'<h3>{"New leaders on the agent cards" if any(l["before"] != l["now"] for l in moved) else "Agent cards"}</h3><ul>{"".join(lt(l) for l in moved)}</ul>' + ('<p class="ll-news-note">Narrow leads are often within the board\'s margin of error: treat the top models on those cards as close to level.</p>' if any(l.get("close") for l in moved) else '')
     else:
-        lead = '<p class="ll-news-note">The leader of every agent card is unchanged.</p>'
+        lead = '<h3>Agent cards</h3><p class="ll-news-note">The leader of every agent card is unchanged.</p>'
     bn = D.get("board_news", [])
-    first = "".join(f"<li>{esc(x)}</li>" for x in bn[:3])
-    rest = bn[3:]
-    more = (f'<details class="ll-news-more"><summary>Show all {len(bn)} updates</summary><ul>' + "".join(f"<li>{esc(x)}</li>" for x in rest) + "</ul></details>") if rest else ""
+    notes = more_box(f"Release and benchmark notes ({len(bn)})", "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in bn) + "</ul>", "ll-more-card") if bn else ""
     n_now = sum(len(m.get("s", {})) for m in M)
-    return f'''<section class="section sand" id="whatsnew" style="scroll-margin-top:84px"><div class="container">
+    return f'''<section class="section sand ll-sec" id="whatsnew"><div class="container">
   <div class="section-head"><div class="stack"><p class="eyebrow">What changed</p><h2 class="h-md">Since the {prev} snapshot</h2></div>
   <p>{esc(D.get("collected") or "")} {n_now} benchmark results now, up from {c["results_before"]}.</p></div>
   <div class="ll-news ll-news2">
-    <article class="card"><h3>Models</h3><ul>{added}</ul>{lead}</article>
-    <article class="card"><h3>Benchmark updates</h3><ul>{first}</ul>{more}</article>
+    <article class="card"><h3>Models added and removed</h3>{added}</article>
+    <article class="card">{lead}</article>
   </div>
+  {notes}
 </div></section>'''
 
 
@@ -248,45 +254,84 @@ def build():
     steps = D["method_steps"]
     stepcards = "".join(f'<article class="card ll-step"><h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for t, d in steps)
 
-    body = f'''<section class="page-hero dark course-hero gr-hero ll-hero"><div class="container"><div class="stack-lg">
+    body = f'''<section class="page-hero dark course-hero gr-hero ll-hero ll-hero-2"><div class="container"><div class="stack-lg">
   <p class="crumbs"><a href="index.html">Home</a> / LLM leaderboard</p>
-  <p class="eyebrow">LLM leaderboard</p>
   <h1 class="h-xl" style="font-size:clamp(34px,4.4vw,56px)">Which AI model fits the job, and what does it cost?</h1>
-  <p class="lead">A searchable database of current large language models from {n_dev} developers. Compare them on independent benchmarks, find the strongest model for each kind of AI agent, and see which models give the most capability for the money. Every score and price links to the page it came from.</p>
+  <p class="lead">Compare {n} current models from {n_dev} developers on independent benchmarks and price, and find the strongest one for each kind of AI agent. Every score and price links to its source.</p>
   <div class="stat-row"><div><strong>{n}</strong><span>models</span></div><div><strong>{len(B)}</strong><span>benchmarks</span></div><div><strong>{n_open}</strong><span>open-weight models</span></div><div><strong class="ll-stat-sm">{asof}</strong><span>data as of</span></div></div>
-  <div class="btn-row"><a class="btn" href="#explorer">Search the models</a><a class="btn btn-ghost-dark" href="#agents">Best by agent type</a><a class="btn btn-ghost-dark" href="open-source-llm-leaderboard">Open-source models</a><a class="btn btn-ghost-dark" href="ai-tools">AI tools landscape</a></div>
+  <div class="btn-row"><a class="btn" href="#explorer">Search the models</a><a class="btn btn-ghost-dark" href="#agents">Best by agent type</a></div>
+  <p class="ll-related">Related: <a href="open-source-llm-leaderboard">Open-source LLM leaderboard</a> <span aria-hidden="true">·</span> <a href="ai-tools">AI tools landscape</a></p>
 </div></div></section>
 
 {update_banner(D, M)}
 
-<section class="section" id="agents" style="scroll-margin-top:84px"><div class="container">
+<nav class="ll-jump" aria-label="On this page"><div class="container"><ul>
+  <li><a href="#agents">Best by job</a></li><li><a href="#effort">Charts</a></li><li><a href="#explorer">All models</a></li><li><a href="#whatsnew">What changed</a></li><li><a href="#method">Method and sources</a></li>
+</ul></div></nav>
+
+<section class="section ll-sec" id="agents"><div class="container">
   <div class="section-head"><div class="stack"><p class="eyebrow">Best by agent type</p><h2 class="h-lg">The strongest models for each kind of agent.</h2></div>
-  <p>Each card ranks models on the independent benchmark closest to that job. A high score is a starting point for your own trial, not a guarantee on your tasks.</p></div>
+  <p>Each card ranks models on the independent benchmark closest to that job. A high score is a starting point for your own trial, not a guarantee on your tasks. Sources and dates are in each full ranking.</p></div>
   <div class="ll-types">{types}</div>
 </div></section>
 
-<section class="section" id="effort" style="scroll-margin-top:84px"><div class="container">
-  <div class="section-head"><div class="stack"><p class="eyebrow">Score versus cost</p><h2 class="h-lg">What each extra level of reasoning effort buys.</h2></div>
-  <p>Most current models let you choose how hard they think, from Low to Max. Each line follows one model through every setting Artificial Analysis has tested, so you can see where extra effort stops paying for itself. Add or remove models to compare your shortlist.</p></div>
-  <div class="ll-chartcard ls-panel ls-headline">
-    <div class="ls-controls">
-      <label class="gr-sort"><span>Against</span><select id="ls-h-x"><option value="cost">Cost per task</option><option value="tok">Output tokens per task</option><option value="time">Time per task</option></select></label>
-      <label class="gr-toggle"><input type="checkbox" id="ls-h-log" checked> Log scale</label>
-      <button type="button" class="btn btn-ghost ls-png" data-png="ls-h-chart">Download PNG</button>
+<section class="section ll-sec" id="effort"><span id="studio" class="ll-anchor"></span><div class="container">
+  <div class="section-head"><div class="stack"><p class="eyebrow">Charts</p><h2 class="h-lg">Compare score, cost and effort.</h2></div>
+  <p>The charts open on the newest models. Add or remove models to compare your own shortlist, then download any chart as a PNG.</p></div>
+  <div class="ls-root" id="ls-root">
+    <div class="ll-tabs ls-tabs" role="tablist" aria-label="Chart type">
+      <button type="button" class="ll-tab ls-tab" role="tab" id="ls-t-curve" aria-selected="true" aria-controls="ls-p-curve">Effort curves</button>
+      <button type="button" class="ll-tab ls-tab" role="tab" id="ls-t-comp" aria-selected="false" aria-controls="ls-p-comp">Compare models</button>
+      <button type="button" class="ll-tab ls-tab" role="tab" id="ls-t-rank" aria-selected="false" aria-controls="ls-p-rank">Ranking bars</button>
+      <button type="button" class="ll-tab ls-tab" role="tab" id="ls-t-tok" aria-selected="false" aria-controls="tokens">Token use</button>
     </div>
-    <div class="ls-pick" id="ls-h-pick"></div>
-    <h3 class="ls-title" id="ls-h-title">Effort curves</h3>
-    <p class="ls-cap" id="ls-h-cap"></p>
-    <div class="ls-chart" id="ls-h-chart"></div>
-    <p class="ll-chartnote" id="ls-h-note"></p>
-    <div id="ls-h-table"></div>
-    <p class="ll-chartnote"><a href="#studio">Open the chart studio</a> for ARC-AGI-2, Terminal-Bench and the coding-agent index, side-by-side comparisons and ranking bars.</p>
+    <div class="ll-chartcard ls-panel" id="ls-p-curve" role="tabpanel" aria-labelledby="ls-t-curve">
+      <p class="ls-intro">Most models let you choose how hard they think, from Low to Max. Each line follows one model through its published settings, so you can see where extra effort stops paying for itself.</p>
+      <div class="ls-controls">
+        <label class="gr-sort"><span>Benchmark</span><select id="ls-c-b"><option value="aa_index">Artificial Analysis Intelligence Index</option><option value="arc2">ARC-AGI-2</option><option value="aa_coding">Artificial Analysis Coding Agent Index</option><option value="tbench">Terminal-Bench 4.1</option></select></label>
+        <label class="gr-sort"><span>Against</span><select id="ls-c-x"><option value="cost">Cost per task</option><option value="time">Time per task</option><option value="tok">Output tokens per task</option></select></label>
+        <label class="gr-toggle"><input type="checkbox" id="ls-c-log" checked> Log scale</label>
+        <button type="button" class="btn btn-ghost ls-png" data-png="ls-c-chart">Download PNG</button>
+      </div>
+      <div class="ls-pick" id="ls-c-pick"></div>
+      <h3 class="ls-title" id="ls-c-title">Effort curves</h3>
+      <p class="ls-cap" id="ls-c-cap"></p>
+      <div class="ls-chart" id="ls-c-chart"></div>
+      <p class="ll-chartnote" id="ls-c-note"></p>
+      <div id="ls-c-table"></div>
+    </div>
+    <div class="ll-chartcard ls-panel" id="ls-p-comp" role="tabpanel" aria-labelledby="ls-t-comp" hidden>
+      <p class="ls-intro">Up to six models side by side on every benchmark that at least two of them share.</p>
+      <div class="ls-controls"><div class="ls-pick" id="ls-k-pick"></div><button type="button" class="btn btn-ghost ls-png" data-png="ls-k-chart">Download PNG</button></div>
+      <div class="ls-chart" id="ls-k-chart"></div>
+      <p class="ll-chartnote" id="ls-k-note"></p>
+    </div>
+    <div class="ll-chartcard ls-panel" id="ls-p-rank" role="tabpanel" aria-labelledby="ls-t-rank" hidden>
+      <p class="ls-intro">Any ranking as a bar chart, with the margin of error where the board publishes one.</p>
+      <div class="ls-controls">
+        <label class="gr-sort"><span>Benchmark</span><select id="ls-r-b">{bench_opts}</select></label>
+        <label class="gr-sort"><span>Show</span><select id="ls-r-n"><option value="10">Top 10</option><option value="15" selected>Top 15</option><option value="25">Top 25</option><option value="all">All</option></select></label>
+        <label class="gr-sort"><span>Access</span><select id="ls-r-a"><option value="">All models</option><option value="Proprietary API">Proprietary API</option><option value="Open weights">Open weights</option></select></label>
+        <button type="button" class="btn btn-ghost ls-png" data-png="ls-r-chart">Download PNG</button>
+      </div>
+      <h3 class="ls-title" id="ls-r-title">Ranking</h3>
+      <p class="ls-cap" id="ls-r-cap"></p>
+      <div class="ls-chart" id="ls-r-chart"></div>
+      <p class="ll-chartnote" id="ls-r-note"></p>
+    </div>
+    <div class="ll-chartcard ls-panel" id="tokens" role="tabpanel" aria-labelledby="ls-t-tok" hidden>
+      <div class="ls-tokhead"><p class="ls-intro">Output tokens drive the bill as much as the price per token: a model that thinks at length can cost more per task than one with a higher list price. Average output tokens per Artificial Analysis Intelligence Index task, at the setting ranked above, with the Index score beside each bar.</p>
+      <button type="button" class="btn btn-ghost ls-png" data-png="ll-tokfig" data-title="Output tokens per Artificial Analysis Index task">Download PNG</button></div>
+      <div class="ll-tokfig" id="ll-tokfig">{tok_figure(M)}</div>
+      <p class="ll-chartnote">Source: Artificial Analysis model pages, retrieved {asof}. Reasoning tokens are the model's hidden thinking; answer tokens are the visible reply. Both are billed as output. Each model's details link to its page.</p>
+    </div>
+    <noscript><p>Turn on JavaScript to build charts.</p></noscript>
   </div>
 </div></section>
 
-<section class="section sand gr-section" id="explorer" style="scroll-margin-top:84px" aria-labelledby="ll-h"><div class="container">
+<section class="section sand gr-section ll-sec" id="explorer" aria-labelledby="ll-h"><div class="container">
   <div class="section-head"><div class="stack"><p class="eyebrow">Model explorer</p><h2 class="h-lg" id="ll-h">Search, filter and rank {n} models.</h2></div>
-  <p>Pick a benchmark to rank by. Switch to the chart to see the Pareto frontier: the models that no cheaper model beats.</p></div>
+  <p>Pick a benchmark to rank by, and select a model for its details and sources. Switch to Score vs cost to see which models no cheaper model beats.</p></div>
   <div class="gr-finder ll-root" id="ll-root">
     <div class="gr-mobilebar"><button type="button" class="btn btn-ghost gr-filter-btn" aria-expanded="false" aria-controls="gr-filters">Filters<span class="gr-badge" data-active-n hidden></span></button></div>
     <aside class="gr-filters" id="gr-filters" aria-label="Filters">
@@ -317,7 +362,8 @@ def build():
         <th scope="col" class="num ll-hide-m"><button type="button" class="ll-th" data-sort="ctx">Context</button></th>
         <th scope="col" class="num ll-hide-m"><button type="button" class="ll-th" data-sort="released">Released</button></th>
       </tr></thead><tbody id="ll-tbody"><tr><td colspan="6">Turn on JavaScript to search and rank the models.</td></tr></tbody></table></div>
-      <p class="ll-chartnote">Price is the blended list price per million tokens, weighted 3 input to 1 output. It comes from the developer's own price list; for open-weight models, and where no developer price list could be read, it is the price a named host lists on OpenRouter (shown as a secondary source in the details). Select a row for specifications and every benchmark result with its source.</p></div>
+      <button type="button" class="btn btn-ghost ll-showall" id="ll-showall" hidden></button>
+      <p class="ll-chartnote">Price is the blended list price per million tokens, weighted 3 input to 1 output. It comes from the developer's own price list; for open-weight models, and where no developer price list could be read, it is the price a named host lists on OpenRouter (shown as a secondary source in the details).</p></div>
       <div id="ll-panel-chart" hidden><div class="ll-chartcard">
         <div class="ll-charthead"><h3 id="ll-chart-title">Score versus cost</h3>
           <label class="gr-sort"><span>Cost measure</span><select id="ll-axis"><option value="blend">Blended price per 1M tokens</option><option value="in">Input price per 1M tokens</option><option value="out">Output price per 1M tokens</option><option value="task">Cost per task (where published)</option></select></label></div>
@@ -329,65 +375,13 @@ def build():
   </div>
 </div></section>
 
-<section class="section" id="studio" style="scroll-margin-top:84px"><div class="container">
-  <div class="section-head"><div class="stack"><p class="eyebrow">Chart studio</p><h2 class="h-lg">Build your own comparison charts.</h2></div>
-  <p>See what extra reasoning effort buys, put up to six models side by side, or chart any ranking. Every chart reads the same sourced data as the explorer and downloads as a PNG for slides and reports.</p></div>
-  <div class="ls-root" id="ls-root">
-    <div class="ll-tabs ls-tabs" role="tablist" aria-label="Chart type">
-      <button type="button" class="ll-tab ls-tab" role="tab" aria-selected="true" aria-controls="ls-p-curve">Effort curves</button>
-      <button type="button" class="ll-tab ls-tab" role="tab" aria-selected="false" aria-controls="ls-p-comp">Compare models</button>
-      <button type="button" class="ll-tab ls-tab" role="tab" aria-selected="false" aria-controls="ls-p-rank">Ranking bars</button>
-    </div>
-    <div class="ll-chartcard ls-panel" id="ls-p-curve" role="tabpanel">
-      <div class="ls-controls">
-        <label class="gr-sort"><span>Benchmark</span><select id="ls-c-b"><option value="aa_index">Artificial Analysis Intelligence Index</option><option value="arc2">ARC-AGI-2</option><option value="aa_coding">Artificial Analysis Coding Agent Index</option><option value="tbench">Terminal-Bench 4.1</option></select></label>
-        <label class="gr-sort"><span>Against</span><select id="ls-c-x"><option value="cost">Cost per task</option><option value="time">Time per task</option><option value="tok">Output tokens per task</option></select></label>
-        <label class="gr-toggle"><input type="checkbox" id="ls-c-log"> Log scale</label>
-        <button type="button" class="btn btn-ghost ls-png" data-png="ls-c-chart">Download PNG</button>
-      </div>
-      <div class="ls-pick" id="ls-c-pick"></div>
-      <h3 class="ls-title" id="ls-c-title">Effort curves</h3>
-      <p class="ls-cap" id="ls-c-cap"></p>
-      <div class="ls-chart" id="ls-c-chart"></div>
-      <p class="ll-chartnote" id="ls-c-note"></p>
-      <div id="ls-c-table"></div>
-    </div>
-    <div class="ll-chartcard ls-panel" id="ls-p-comp" role="tabpanel" hidden>
-      <div class="ls-controls"><div class="ls-pick" id="ls-k-pick"></div><button type="button" class="btn btn-ghost ls-png" data-png="ls-k-chart">Download PNG</button></div>
-      <div class="ls-chart" id="ls-k-chart"></div>
-      <p class="ll-chartnote" id="ls-k-note"></p>
-    </div>
-    <div class="ll-chartcard ls-panel" id="ls-p-rank" role="tabpanel" hidden>
-      <div class="ls-controls">
-        <label class="gr-sort"><span>Benchmark</span><select id="ls-r-b">{bench_opts}</select></label>
-        <label class="gr-sort"><span>Show</span><select id="ls-r-n"><option value="10">Top 10</option><option value="15" selected>Top 15</option><option value="25">Top 25</option><option value="all">All</option></select></label>
-        <label class="gr-sort"><span>Access</span><select id="ls-r-a"><option value="">All models</option><option value="Proprietary API">Proprietary API</option><option value="Open weights">Open weights</option></select></label>
-        <button type="button" class="btn btn-ghost ls-png" data-png="ls-r-chart">Download PNG</button>
-      </div>
-      <h3 class="ls-title" id="ls-r-title">Ranking</h3>
-      <p class="ls-cap" id="ls-r-cap"></p>
-      <div class="ls-chart" id="ls-r-chart"></div>
-      <p class="ll-chartnote" id="ls-r-note"></p>
-    </div>
-    <noscript><p>Turn on JavaScript to build charts.</p></noscript>
-  </div>
-</div></section>
-
-<section class="section" id="tokens" style="scroll-margin-top:84px"><div class="container">
-  <div class="section-head"><div class="stack"><p class="eyebrow">Token use</p><h2 class="h-lg">How much each model writes to finish a task.</h2></div>
-  <p>Output tokens drive the bill as much as the price per token. A model that thinks at length can cost more per task than a model with a higher list price. Figures are Artificial Analysis's weighted average output tokens per Intelligence Index task, at the setting ranked above, with the Index score beside each bar.</p></div>
-  <div class="ls-pngrow"><button type="button" class="btn btn-ghost ls-png" data-png="ll-tokfig" data-title="Output tokens per Artificial Analysis Index task">Download PNG</button></div>
-  <div class="ll-tokfig" id="ll-tokfig">{tok_figure(M)}</div>
-  <p class="ll-chartnote">Source: Artificial Analysis model pages, retrieved {asof}. Reasoning tokens are the model's hidden thinking; answer tokens are the visible reply. Both are billed as output. Each model's details in the explorer link to its page.</p>
-</div></section>
-
 {news(D, M)}
 
-<section class="section" id="method" style="scroll-margin-top:84px"><div class="container">
+<section class="section ll-sec" id="method"><div class="container">
   <div class="section-head"><div class="stack"><p class="eyebrow">Methodology</p><h2 class="h-lg">How this database is built and checked.</h2></div>
   <p>Data as of {asof}. {n_scores} benchmark results and {sum(1 for m in M if m.get("pin") is not None)} list prices, each linked to the page it came from.</p></div>
   <div class="ll-steps">{stepcards}</div>
-  <div class="ll-gloss"><h3>The benchmarks</h3><div class="ll-tablewrap"><table class="ll-table"><thead><tr><th>Benchmark</th><th>What it measures</th><th>Source</th></tr></thead><tbody>{gloss}</tbody></table></div></div>
+  {more_box(f"The {len(B)} benchmarks: what each one measures, and its source", '<div class="ll-gloss"><table class="ll-table"><thead><tr><th scope="col">Benchmark</th><th scope="col">What it measures</th><th scope="col">Source</th></tr></thead><tbody>' + gloss + '</tbody></table></div>', "ll-more-card")}
   <div class="card gr-disclaimer" role="note" aria-label="Disclaimer" style="margin-top:28px">
     <h3>Read the numbers with care</h3>
     <p>{esc(D["disclaimer"])}</p>
@@ -395,7 +389,7 @@ def build():
   </div>
 </div></section>
 
-<section class="section dark" id="next" style="scroll-margin-top:84px"><div class="container feature-split gr-cta">
+<section class="section dark" id="next"><div class="container feature-split gr-cta">
   <div class="stack-lg"><p class="eyebrow">Work with us</p><h2 class="h-lg">Choose models on your own work, not on leaderboards alone.</h2>
   <p class="lead">Benchmarks narrow the field. The decision comes from testing two or three candidates on your own documents, processes and data, with cost, privacy and reliability in the scorecard. Chmltech helps Canadian businesses run that evaluation and build the agents that follow.</p>
   <div class="btn-row"><a class="btn" href="book.html">Book a Strategy Call</a><a class="btn btn-ghost-dark" href="ai-operating-system.html">AI Operating System</a></div></div>
