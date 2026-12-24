@@ -60,6 +60,9 @@ TOPIC = {
     "how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell": ["artificial-intelligence", "operational-efficiency"],  # Issue 53
     "designing-a-lighter-bracket-with-few-simulations-what-ai-assisted-design-adds-and-where-it-misleads": ["artificial-intelligence", "process-engineering"],  # Issue 54
     "the-forward-deployed-engineer-how-to-become-one-and-how-to-hire-one": ["artificial-intelligence"],  # Issue 49
+    "who-checked-the-numbers-grading-the-published-evidence-on-41-physical-ai-deployments": ["artificial-intelligence", "operational-efficiency"],  # Issue 60
+    "trained-in-simulation-tested-elsewhere-how-a-picking-robot-loses-its-skill-and-what-wins-it-back": ["artificial-intelligence", "operational-efficiency"],  # Issue 61
+    "fixed-robot-mobile-robot-or-leased-humanoid-payback-for-one-tote-moving-job-under-uncertainty": ["artificial-intelligence", "operational-efficiency"],  # Issue 62
     "from-process-description-to-pfd-can-claude-turn-a-narrative-into-a-correct-flowsheet": ["artificial-intelligence", "process-engineering"],
     "recycle-purge-and-reaction-can-claude-solve-coupled-mass-balances-without-code": ["artificial-intelligence", "process-engineering"],
     "energy-balances-and-property-data-does-claude-know-its-steam-tables": ["artificial-intelligence", "process-engineering"],
@@ -139,6 +142,14 @@ SERIES = {
         "from-process-description-to-pfd-can-claude-turn-a-narrative-into-a-correct-flowsheet",  # Issue 38
         "recycle-purge-and-reaction-can-claude-solve-coupled-mass-balances-without-code",  # Issue 39
         "energy-balances-and-property-data-does-claude-know-its-steam-tables",  # Issue 40
+    ],
+    "Physical AI papers": [
+        "physical-ai-foundations-architectures-and-the-sim-to-real-gap",
+        "physical-ai-in-process-plants-and-factories-inspection-manipulation-and-control",
+        "safety-reliability-and-economics-of-deploying-physical-ai",
+        "who-checked-the-numbers-grading-the-published-evidence-on-41-physical-ai-deployments",
+        "trained-in-simulation-tested-elsewhere-how-a-picking-robot-loses-its-skill-and-what-wins-it-back",
+        "fixed-robot-mobile-robot-or-leased-humanoid-payback-for-one-tote-moving-job-under-uncertainty",
     ],
     "AI for smart manufacturing series": [
         "the-smart-manufacturing-ai-stack-for-smes-a-reference-architecture-and-value-map",  # Issue 41, Paper A1
