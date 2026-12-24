@@ -6,7 +6,7 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LIC={ok:'Free for commercial use',cond:'Commercial, with conditions',no:'Non-commercial only'};
 const SMALLTY=new Set(['embedding','multimodal-embedding','reranker','asr','tts']);
-const st={tab:'chat',bench:D.def_bench.chat,sort:'score',dir:0,open:null,limit:50,ch:'mem'};
+const st={tab:'chat',bench:D.def_bench.chat,sort:'score',dir:0,open:null,limit:20,ch:'mem'};
 const hwSel=$('hw'),qzSel=$('qz');
 // hardware options
 {let g='',h='';D.hw.forEach((x,i)=>{if(x[0]!==g){if(g)h+='</optgroup>';g=x[0];h+='<optgroup label="'+esc(g)+'">'}h+='<option value="'+i+'">'+esc(x[1])+'</option>'});hwSel.innerHTML=h+'</optgroup>';hwSel.value=String(D.def_hw);}
@@ -31,35 +31,36 @@ const licChip=m=>'<span class="os-lic '+m.lc+'">'+esc(LIC[m.lc]||m.lc)+'</span>'
 function run(){
   const H=HW(),q=QZ();try{localStorage.setItem('os_hw',hwSel.value);localStorage.setItem('os_qz',String(q));}catch(e){}
   const fit=M.filter(m=>{const g=mem(m,q);return g!=null&&g<=H});
-  $('runsum').innerHTML=fit.length+' of '+M.length+' <span>models fit at '+q+'-bit, across all '+D.tabs.length+' types</span>';
+  $('runsum').innerHTML=fit.length+' of '+M.length+' <span>models fit at '+q+'-bit</span>';
   const fits=m=>{const g=mem(m,q);return g!=null&&g<=H};
   $('runbest').innerHTML=D.tabs.map(t=>{
     const pri=[D.panel_first[t[0]]||D.def_bench[t[0]]].concat(D.panel_bench[t[0]]||[],Object.keys(B).filter(k=>B[k].tab===t[0]).sort((a,b)=>ranked(t[0],b).length-ranked(t[0],a).length));
     let r=null,b=null;for(const k of pri){const c=ranked(t[0],k,fits);if(c.length){r=c[0];b=k;break}}
     let un=false;if(!r){const c=inTab(t[0]).filter(fits).sort((x,y)=>(x.lg-y.lg)||(D.no_bench[t[0]]?y.lk-x.lk:y.dl-x.dl));if(c.length){r=c[0];un=true}}
     const nf=inTab(t[0]).filter(fits).length;
-    const how=r?(un?(D.no_bench[t[0]]?'No independent ranking; most liked on Hugging Face that fits':'No benchmark result yet; most downloaded that fits'):'Best on '+B[b].n):'';
+    const how=r?(un?(D.no_bench[t[0]]?'Most liked, no ranking yet':'Most downloaded, no score yet'):'Best on '+B[b].n):'';
     return '<li><button type="button" class="os-bestbtn" data-go="'+t[0]+'|'+(b||'')+'" '+(r?'':'disabled ')+'aria-label="'+esc(t[1]+': '+(r?r.n+'. '+how:'none fits')+'. Show in the explorer')+'"><span class="k">'+esc(t[1])+'<small class="os-nf">'+nf+' fit</small></span>'+
-      (r?'<span class="nm" title="'+esc(r.n)+'"><span class="nm1">'+esc(r.n)+'</span><small class="os-on">'+esc(how)+'</small></span><span class="gb">'+fgb(mem(r,q))+'</span>':'<span class="nm none">None that fits</span><span></span>')+'</button></li>'}).join('');
+      (r?'<span class="nm" title="'+esc(r.n+'. '+how)+'"><span class="nm1">'+esc(r.n)+'</span>'+(un?'<small class="os-on">'+esc(how)+'</small>':'')+'</span><span class="gb">'+fgb(mem(r,q))+'</span>':'<span class="nm none">None that fits</span><span></span>')+'</button></li>'}).join('');
   cards();
   table();drawChart();
 }
 function clearOthers(){$('q').value='';['f-lic','f-size','f-dev','f-rg'].forEach(i=>$(i).value='');['f-new','f-ol','f-leg'].forEach(i=>$(i).checked=false);}
 $('runbest').addEventListener('click',e=>{const x=e.target.closest('[data-go]');if(!x||x.disabled)return;const p=x.dataset.go.split('|');clearOthers();$('f-fit').checked=true;$('f-sc').checked=!!p[1];setTab(p[0],p[1]||undefined);$('explorer').scrollIntoView({behavior:'smooth'})});
-$('runall').addEventListener('click',()=>{clearOthers();$('f-fit').checked=true;$('f-sc').checked=false;st.limit=50;tabs();table();drawChart();$('explorer').scrollIntoView({behavior:'smooth'})});
+$('runall').addEventListener('click',()=>{clearOthers();$('f-fit').checked=true;$('f-sc').checked=false;st.limit=20;tabs();table();drawChart();$('explorer').scrollIntoView({behavior:'smooth'})});
 hwSel.addEventListener('change',run);qzSel.addEventListener('change',run);
 
 /* ---------- Cards ---------- */
 function cards(){
   $('cards').innerHTML=D.cards.map(c=>{const [title,desc,t,b,ex]=c;if(!B[b])return '';
-    const f=ex==='small'?(m=>m.p!=null&&m.p<=10):null;const r=ranked(t,b,f),top=r.slice(0,5);
+    const f=ex==='small'?(m=>m.p!=null&&m.p<=10):null;const r=ranked(t,b,f),top=r.slice(0,3);
     const q=QZ(),p24=r.find(m=>{const g=mem(m,q);return g!=null&&g<=24}),pok=r.find(m=>m.lc==='ok');
-    return '<article class="ll-type"><h3>'+esc(title)+'</h3><p class="ll-type-desc">'+esc(desc)+'</p><ol aria-label="Top five on '+esc(B[b].n)+'">'+
-      top.map((m,i)=>'<li><b>'+(i+1)+'</b><span>'+esc(m.n)+'</span><em>'+fmt(val(m,b),b)+'</em></li>').join('')+'</ol>'+
-      '<p class="os-pick">On one 24 GB GPU at '+q+'-bit: <strong>'+esc(p24?p24.n:'none of the ranked models fits')+'</strong>'+(p24?' ('+fmt(val(p24,b),b)+')':'')+'</p>'+
-      '<p class="os-pick">Free for commercial use: <strong>'+esc(pok?pok.n:'none of the ranked models')+'</strong>'+(pok?' ('+fmt(val(pok,b),b)+')':'')+'</p>'+
-      '<p class="ll-type-src">Ranked by '+esc(B[b].n)+' ('+esc(B[b].mt)+'). '+r.length+' models have a result.'+(B[b].cv?' '+esc(B[b].cv):'')+'</p>'+
-      '<button type="button" class="gr-link" data-go="'+t+'|'+b+'">See the full ranking</button></article>'}).join('');
+    const go=(m,h)=>'<button type="button" class="os-mlink" data-go="'+t+'|'+b+'|'+esc(m.id)+'">'+h+'</button>';
+    const pick=(l,m,none)=>'<div><dt>'+l+'</dt><dd>'+(m?go(m,esc(m.n))+' <em>'+fmt(val(m,b),b)+'</em>':none)+'</dd></div>';
+    return '<article class="ll-type"><h3>'+esc(title)+'</h3><p class="ll-type-desc">'+esc(desc)+'</p><ol aria-label="Top three on '+esc(B[b].n)+'">'+
+      top.map((m,i)=>'<li><b>'+(i+1)+'</b><span>'+go(m,esc(m.n))+'</span><em>'+fmt(val(m,b),b)+'</em></li>').join('')+'</ol>'+
+      '<dl class="os-picks">'+pick('Fits a 24 GB GPU at '+q+'-bit',p24,'None of the ranked models')+pick('Free for commercial use',pok,'None of the ranked models')+'</dl>'+
+      '<p class="ll-type-src">'+esc(B[b].n)+(B[b].cv?'. '+esc(B[b].cv):'')+'</p>'+
+      '<button type="button" class="gr-link" data-go="'+t+'|'+b+'">'+(ex?'See the full ranking':'See all '+r.length+' ranked models')+'</button></article>'}).join('');
 }
 
 /* ---------- Explorer ---------- */
@@ -89,7 +90,7 @@ function sorted(rows){const b=st.bench,hb=B[b]?B[b].hb:true,k=st.sort,d=st.dir;
   const asc=k==='n'||(k==='mem')||(k==='score'&&!hb);const dir=d||(asc?1:-1);
   return rows.slice().sort((x,y)=>{const a=key(x),c=key(y);if(a==null&&c==null)return 0;if(a==null)return 1;if(c==null)return -1;return (a<c?-1:a>c?1:0)*dir||(y.dl-x.dl);});}
 function detail(m){
-  const facts=[['Developer',m.d+(m.c?' · '+m.c:'')],['Released',m.rel?(m.rq==='repo'?m.rel.slice(0,7)+' (Hugging Face repository date; the public launch may be a few weeks later)':m.rel):'—'],['Parameters',fp(m)+(m.a?' total, '+(+m.a)+'B active':'')],['Context',fctx(m.ctx)+(m.ctx?' tokens':'')],
+  const facts=[['Developer',m.d+(m.c?' · '+m.c:'')],['Released',m.rel?(m.rq==='repo'?m.rel.slice(0,7)+' (repository date)':m.rel):'—'],['Parameters',fp(m)+(m.a?' total, '+(+m.a)+'B active':'')],['Context',fctx(m.ctx)+(m.ctx?' tokens':'')],
     ['Memory at 4 / 8 / 16-bit',[4,8,16].map(q=>fgb(mem(m,q))).join(' / ')],['4-bit file',m.q4!=null?m.q4+' GB':'—'],
     ['Ollama',m.ol?(m.olc?m.ol+' (cloud only)':m.ol):'Not in the Ollama library'],['Hosted price (per 1M tokens)',m.pin!=null?price(m)+(m.pv?' · '+m.pv:''):'Not listed on OpenRouter'],
     ['Hugging Face likes',(m.lk||0).toLocaleString('en-CA')],['Access',m.g?'Gated: accept terms on Hugging Face':'Open download']];
@@ -111,6 +112,8 @@ function table(){
   if(B[b])for(const o of $('bench').options){const k=o.value;o.textContent=B[k].n+' ('+base.filter(m=>val(m,k)!=null).length+' with a result)';}
   $('count').innerHTML=esc(rows.length+(rows.length===1?' model':' models')+' · '+TL[st.tab])+(hid>0?'<span class="os-hid"> · '+hid+(hid===1?' more matches':' more match')+' but '+(hid===1?'has':'have')+' no '+esc(B[st.bench].n)+' result. <button type="button" class="gr-link" id="showall">Show them too</button></span>':'');
   document.querySelectorAll('#tasks [data-tab]').forEach(x=>{const n=filtered(x.dataset.tab,true).length,sp=x.querySelector('span');if(sp)sp.textContent=n;x.title=n+' models match the filters';});
+  {const n=['f-lic','f-size','f-dev','f-rg'].filter(i=>$(i).value).length+['f-new','f-fit','f-ol','f-leg'].filter(i=>$(i).checked).length;$('ftoggle').textContent=n?'Filters ('+n+' on)':'Filters';}
+  if(st.limit===20&&innerWidth<700)st.limit=10;
   const show=rows.slice(0,st.limit);
   $('tb').innerHTML=show.length?show.map((m,i)=>{const op=st.open===m.id;
     return '<tr class="os-row" tabindex="0" data-id="'+esc(m.id)+'" aria-expanded="'+op+'"><td class="os-rank">'+(i+1)+'</td><td><strong>'+esc(m.n)+'</strong><span class="os-sub os-meta"><span>'+esc(m.d)+(m.rel?' · '+esc(m.rel.slice(0,7)):'')+'</span>'+(m.nw?'<span class="os-tag new">new</span>':'')+(m.lg?'<span class="os-tag old">older</span>':'')+(m.g?'<span class="os-tag">gated</span>':'')+'</span></td>'+
@@ -121,19 +124,21 @@ function table(){
   $('more').hidden=rows.length<=st.limit;$('more').textContent='Show '+Math.min(50,rows.length-st.limit)+' more of '+(rows.length-st.limit);
   document.querySelectorAll('.ll-th').forEach(x=>x.setAttribute('aria-sort',x.dataset.sort===st.sort?'descending':'none'));$('sortm').value=st.sort;
 }
-function setTab(t,b){st.tab=t;st.bench=b||D.def_bench[t]||'';st.open=null;st.limit=50;st.sort=st.bench?'score':'dl';st.dir=0;tabs();bdesc();table();drawChart();}
+function setTab(t,b){st.tab=t;st.bench=b||D.def_bench[t]||'';st.open=null;st.limit=20;st.sort=st.bench?'score':'dl';st.dir=0;tabs();bdesc();table();drawChart();}
 $('tasks').addEventListener('click',e=>{const x=e.target.closest('[data-tab]');if(x)setTab(x.dataset.tab)});
 $('bench').addEventListener('change',()=>{st.bench=$('bench').value;st.sort='score';st.dir=0;bdesc();table();drawChart()});
-['q','f-lic','f-size','f-dev','f-rg','f-new','f-fit','f-ol','f-leg','f-sc'].forEach(id=>$(id).addEventListener('input',()=>{st.limit=50;table();if(st.ch!=='lic')drawChart()}));
+['q','f-lic','f-size','f-dev','f-rg','f-new','f-fit','f-ol','f-leg','f-sc'].forEach(id=>$(id).addEventListener('input',()=>{st.limit=20;table();if(st.ch!=='lic')drawChart()}));
 $('f-clear').addEventListener('click',()=>{['q'].forEach(i=>$(i).value='');['f-lic','f-size','f-dev','f-rg'].forEach(i=>$(i).value='');['f-new','f-fit','f-ol','f-leg'].forEach(i=>$(i).checked=false);$('f-sc').checked=true;table();drawChart()});
 $('more').addEventListener('click',()=>{st.limit+=50;table()});
-$('count').addEventListener('click',e=>{if(e.target.id==='showall'){$('f-sc').checked=false;st.limit=50;table();drawChart();}});
+$('count').addEventListener('click',e=>{if(e.target.id==='showall'){$('f-sc').checked=false;st.limit=20;table();drawChart();}});
 $('sortm').addEventListener('change',()=>{st.sort=$('sortm').value;st.dir=0;table()});
 document.querySelector('.os-table thead').addEventListener('click',e=>{const x=e.target.closest('[data-sort]');if(!x)return;if(st.sort===x.dataset.sort)st.dir=st.dir?-st.dir:1;else{st.sort=x.dataset.sort;st.dir=0}table()});
 const tog=tr=>{st.open=st.open===tr.dataset.id?null:tr.dataset.id;table()};
 $('tb').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr.os-row');if(tr)tog(tr)});
 $('tb').addEventListener('keydown',e=>{const tr=e.target.closest('tr.os-row');if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(tr)}});
-$('cards').addEventListener('click',e=>{const x=e.target.closest('[data-go]');if(!x)return;const p=x.dataset.go.split('|');setTab(p[0],p[1]);$('explorer').scrollIntoView({behavior:'smooth'})});
+$('cards').addEventListener('click',e=>{const x=e.target.closest('[data-go]');if(!x)return;const p=x.dataset.go.split('|');clearOthers();$('f-fit').checked=false;$('f-sc').checked=true;setTab(p[0],p[1]);if(p[2]){const i=sorted(filtered()).findIndex(m=>m.id===p[2]);st.limit=Math.max(20,i+1);st.open=p[2];table();const tr=document.querySelector('#tb tr[aria-expanded=true]');if(tr){tr.scrollIntoView({behavior:'smooth',block:'center'});tr.focus({preventScroll:true});return}}$('explorer').scrollIntoView({behavior:'smooth'})});
+$('morecards').addEventListener('click',()=>{const o=$('cards').classList.toggle('all');$('morecards').setAttribute('aria-expanded',o);$('morecards').textContent=o?'Show fewer jobs':'Show all '+D.cards.length+' jobs';if(!o)$('usecases').scrollIntoView()});$('morecards').textContent='Show all '+D.cards.length+' jobs';
+$('ftoggle').addEventListener('click',()=>{const o=$('fbox').classList.toggle('open');$('ftoggle').setAttribute('aria-expanded',o)});
 
 /* ---------- Charts ---------- */
 const sv=$('sv');
@@ -142,7 +147,7 @@ function drawChart(){
   const ch=st.ch,b=st.bench,bb=B[b];
   $('fig').hidden=ch==='lic';$('licbars').hidden=ch!=='lic';
   if(ch==='lic'){licBars();return}
-  $('ch-title').textContent=ch==='mem'?'What each step up in memory buys.':'What people download versus what scores best.';
+  $('ch-title').textContent=ch==='mem'?'What more memory buys.':'Most popular versus best.';
   $('ch-desc').textContent=ch==='mem'?'Each point is a model, placed by its score and the memory it needs at the chosen precision. The line joins the models that no smaller model beats. The shaded band is your selected hardware.':'Each point is a model, placed by its score and its Hugging Face downloads in the last 30 days. Popular is not always best: look for high-scoring models few people have found yet.';
   $('ch-note').textContent=TL[st.tab]+' · ranked by '+(bb?bb.n:'')+' · follows the type, benchmark and filters chosen in the explorer above.';
   $('legend').innerHTML='<li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#5E9E1F"/></svg>Free for commercial use</li><li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#E0A229"/></svg>With conditions</li><li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#C2453B"/></svg>Non-commercial</li>'+(ch==='mem'?'<li><svg width="22" height="12" aria-hidden="true"><path d="M1 10H11V3H21" fill="none" stroke="#0B2A5A" stroke-width="2"/></svg>Best for its size</li>':'');
@@ -156,7 +161,7 @@ function drawChart(){
   const X=v=>pl+(Math.log10(v)-Math.log10(x0))/(Math.log10(x1)-Math.log10(x0))*(W-pl-pr);
   const Y=v=>bb.hb?pt+(y1-v)/(y1-y0)*(Ht-pt-pb):pt+(v-y0)/(y1-y0)*(Ht-pt-pb);
   let s='';
-  if(ch==='mem'){const H=HW(),hx=Math.min(Math.max(X(H),pl),W-pr);if(H>x0)s+='<rect x="'+pl+'" y="'+pt+'" width="'+(hx-pl)+'" height="'+(Ht-pt-pb)+'" fill="#8DC63F" opacity=".13"/><text x="'+(hx-6)+'" y="'+(pt+14)+'" text-anchor="end" font-size="12" fill="#4D7F12">fits '+H+' GB</text>';}
+  if(ch==='mem'){const H=HW(),hx=Math.min(Math.max(X(H),pl),W-pr);if(H>x0)s+='<rect x="'+pl+'" y="'+pt+'" width="'+(hx-pl)+'" height="'+(Ht-pt-pb)+'" fill="#8DC63F" opacity=".13"/><text x="'+(hx-pl<80?hx+6:hx-6)+'" y="'+(pt+14)+'" text-anchor="'+(hx-pl<80?'start':'end')+'" font-size="12" fill="#4D7F12">fits '+H+' GB</text>';}
   const yt=[];const step=niceStep((y1-y0)/5);for(let v=Math.ceil(y0/step)*step;v<=y1;v+=step)yt.push(+v.toFixed(6));
   yt.forEach(v=>{s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E4E1D8"/><text x="'+(pl-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="#5A6475">'+fmt(v,b)+'</text>'});
   for(let e=Math.ceil(Math.log10(x0));e<=Math.floor(Math.log10(x1));e++){const v=Math.pow(10,e);const lab=ch==='mem'?(v<1?v+' GB':v.toLocaleString('en-CA')+' GB'):fdl(v);s+='<line x1="'+X(v)+'" x2="'+X(v)+'" y1="'+pt+'" y2="'+(Ht-pb)+'" stroke="#EEEBE4"/><text x="'+X(v)+'" y="'+(Ht-pb+18)+'" text-anchor="middle" font-size="12" fill="#5A6475">'+lab+'</text>'}
@@ -173,7 +178,7 @@ function drawChart(){
 }
 function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
 function licBars(){
-  $('ch-title').textContent='Who lets you use their models commercially.';
+  $('ch-title').textContent='Who allows commercial use.';
   $('ch-desc').textContent='The 20 developers with the most models in the database, across every model type, split by licence. "With conditions" covers user or revenue caps, use policies, attribution rules and regional limits.';
   $('ch-note').textContent='All model types. Bars show model counts.';
   $('legend').innerHTML='<li><svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" fill="#5E9E1F"/></svg>Free for commercial use</li><li><svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" fill="#E0A229"/></svg>With conditions</li><li><svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" fill="#C2453B"/></svg>Non-commercial</li>';
@@ -184,8 +189,13 @@ function licBars(){
 const ro=new ResizeObserver(()=>{if(st.ch!=='lic')drawChart()});ro.observe(sv);
 
 /* ---------- Benchmark table ---------- */
-$('btable').innerHTML=D.tabs.flatMap(t=>Object.keys(B).filter(k=>B[k].tab===t[0]).map(k=>{const b=B[k],n=M.filter(m=>val(m,k)!=null).length;
-  return '<tr><td>'+esc(b.n)+'</td><td>'+esc(t[1])+'</td><td>'+esc(b.me)+(b.hb?'':' Lower is better.')+(b.cv?' <em>'+esc(b.cv)+'</em>':'')+'</td><td class="num">'+n+'</td><td><a href="'+esc(b.url)+'" rel="noopener">'+esc(b.mt)+'</a><span class="os-sub">'+esc(b.asof)+'</span></td></tr>'})).join('');
+$('btable').innerHTML=D.tabs.map(t=>{const ks=Object.keys(B).filter(k=>B[k].tab===t[0]);if(!ks.length)return '';
+  return '<tr class="os-grp"><th scope="colgroup" colspan="4">'+esc(t[1])+'</th></tr>'+ks.map(k=>{const b=B[k],n=M.filter(m=>val(m,k)!=null).length;
+  return '<tr><td data-l="">'+esc(b.n)+'</td><td>'+esc(b.me)+(b.hb?'':' Lower is better.')+(b.cv?' <em>'+esc(b.cv)+'</em>':'')+'</td><td class="num">'+n+'</td><td><a href="'+esc(b.url)+'" rel="noopener">'+esc(b.mt)+'</a><span class="os-sub">'+esc(b.asof)+'</span></td></tr>'}).join('')}).join('');
+/* ---------- Jump links: mark the section in view ---------- */
+{const L=[...document.querySelectorAll('.os-jump a')],T=L.map(a=>$(a.hash.slice(1)));let tick=0;
+const mark=()=>{tick=0;let c=-1;T.forEach((s,i)=>{if(s.getBoundingClientRect().top<200)c=i});L.forEach((a,i)=>{if(i===c){if(!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');const w=a.parentNode;w.scrollLeft=a.offsetLeft-w.offsetLeft-24}}else a.removeAttribute('aria-current')})};
+addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(mark)},{passive:true});mark();}
 
 
 /* ---------- Phone layout: label each cell with its column heading ---------- */

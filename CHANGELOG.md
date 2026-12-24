@@ -1,5 +1,14 @@
 # Changelog
 
+## V5.188 — 2026-12-24
+- **Open-Source LLM Leaderboard: whole-page tidy.** About 45% shorter on desktop and over 60% shorter on phones; no data removed.
+  - Links that stay at the top jump to each section and mark the one in view.
+  - Top of page: shorter text, three stats, two buttons. "Can I run it?" shows one compact row per model type, with the memory estimate folded away.
+  - Use-case cards: top three (was five), contents aligned across cards, and each model name opens its details in the explorer.
+  - Explorer: 20 models at first (10 on phones); on phones, filters fold behind one button and model facts sit in two columns.
+  - Method, benchmark changes and the 52-benchmark table fold open; the table is grouped by model type.
+- The "Small models" card link no longer states a count that did not match the list it opened.
+
 ## V5.187 — 2026-12-24
 - **Open-Source LLM Leaderboard: explorer controls tidied.** Model types sit in an even grid of ten; search, ranking and filters are in one panel with aligned columns and labels above each field; checkboxes and "Clear filters" share one row.
 - Benchmark description shortened to what it measures plus one source line. "New", "older" and "gated" tags moved next to the developer. Table headers stay on one line.
