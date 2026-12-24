@@ -1,0 +1,677 @@
+{
+ "slug": "hydrogen-leak-in-a-ventilated-enclosure-why-release-height-matters",
+ "volume": 106,
+ "issue": 58,
+ "published": "2026-12-23",
+ "revised": "2026-12-23",
+ "title": "Hydrogen Leak in a Ventilated Enclosure: Why Release Height Matters",
+ "short_title": "Hydrogen Leak in a Vented Enclosure",
+ "meta": "CFD and the two-vent ventilation formula against measured helium releases: for the same leak and vents, a higher leak gives a much richer layer.",
+ "author": {
+  "name": "Quak Foo Lee",
+  "role": "Chief Technology Officer",
+  "org": "Chmltech Ltd.",
+  "division": "Division of Clean Energy Technology Innovation",
+  "location": "Vancouver, BC, Canada"
+ },
+ "abstract": "Small hydrogen systems often sit in enclosures purged by two passive vents, one low and one high. Can a leak build up to 4% by volume, the lower flammable limit? This paper compares a published ventilation formula and computational fluid dynamics (CFD) with measured helium releases in a 2 m³ enclosure. The formula assumes the leak is at the floor. Applied that way it gave 5.6% for a release of 210 NL/min at every height, while the measurements rose from 7.2% with the leak at 0.27 m to 19.5% at 1.38 m and about 56% just under the ceiling. Measuring the plume from the leak brought the formula within −24% to +39% of 39 measured peaks, for leaks up to 1.68 m. The CFD, run in OpenFOAM, was within −18% to +36% of seven peaks and far too low for the release near the ceiling. The corrected formula was about as accurate and takes a minute. For hydrogen, the leak that brings the upper layer to 4% is about 6 times smaller at 1.38 m than at the floor. Every credible leak needs its own check, with its own rate and height, and neither method should be used to clear a leak near the ceiling.",
+ "keywords": [
+  "hydrogen safety",
+  "natural ventilation",
+  "lower flammable limit",
+  "leak dispersion",
+  "helium",
+  "enclosure",
+  "vent sizing",
+  "computational fluid dynamics"
+ ],
+ "sections": [
+  {
+   "num": "1",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "p": "Hydrogen equipment is often housed. A purifier, a compressor, a fuel cell or a set of storage vessels sits in a cabinet or a container, and small leaks at fittings and seals are a normal part of the hazard review. Hydrogen is flammable in air from about 4% to 75% by volume [1]. Many enclosures rely on passive ventilation: an opening near the floor, an opening near the roof, and the buoyancy of the gas itself to drive the flow."
+    },
+    {
+     "p": "Whether two openings are enough is a calculation, and there are two common ways to do it. The first is a ventilation formula from the theory of natural ventilation [2] [3], which fits on half a page. The second is computational fluid dynamics (CFD). Safety is where people most want to trust CFD, because the picture it gives is so complete. It is also where a wrong answer costs the most."
+    },
+    {
+     "p": "This paper puts both to the test on published measurements and asks three questions. How well does each predict the highest concentration? How much does the position of the leak matter, next to its rate and the size of the vents? And what can a process engineer at a small company safely do with the answer? The approach follows the earlier papers in this series, which check a method against a known result before using it [4] [5]."
+    },
+    {
+     "p": "This paper is not a safety assessment of any installation. The applicable code, which in Canada includes the Canadian Hydrogen Installation Code [6], and a competent hazard review come first."
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "The Hand Method",
+   "blocks": [
+    {
+     "h3": "2.1 The two-vent formula"
+    },
+    {
+     "p": "A steady leak of light gas rises as a plume and draws in air as it goes. When it reaches the roof it spreads into a layer. The layer is lighter than the air outside, so it flows out of the top vent and draws fresh air in at the bottom. In the steady state the enclosure has two layers: clean air below, and an even mixture above, with an interface at height h (Figure 1, panel a)."
+    },
+    {
+     "p": "For a leak of volume flow \\(Q_0\\), the volume fraction X of gas in the upper layer follows from how much air the plume has drawn in by the time it reaches the interface:"
+    },
+    {
+     "tex": "X = \\frac{1}{C}\\left(\\frac{Q_0^2}{g'_0}\\right)^{1/3} \\zeta^{-5/3}, \\qquad C = \\frac{6\\alpha}{5}\\left(\\frac{9\\alpha}{10}\\right)^{1/3}\\pi^{2/3}",
+     "n": 1
+    },
+    {
+     "p": "Here ζ is the height the plume rises before it reaches the interface, \\(g'_0\\) is the gravity reduced by the density difference between gas and air, and α is the entrainment constant of plume theory [7]. The interface settles where the flow the plume delivers equals the flow the vents can pass:"
+    },
+    {
+     "tex": "\\frac{S^{*2}}{H-h} = C^3\\,\\zeta^5, \\qquad S^* = \\frac{\\sqrt{C_d}\\,S_t S_b}{\\sqrt{\\tfrac{1}{2}\\left(S_t^2+S_b^2\\right)}}",
+     "n": 2
+    },
+    {
+     "p": "with H the enclosure height, \\(S_t\\) and \\(S_b\\) the top and bottom vent areas, and \\(C_d\\) the coefficient as the experimenters define it. It enters under a square root, so their value of 0.5 corresponds to 0.71 in the usual definition of a discharge coefficient, where flow is proportional to the coefficient itself. Do not put a handbook value of 0.6 into Eq. (2) without squaring it. The leak rate does not appear in Eq. (2). A larger leak makes the layer richer, by Eq. (1), but does not make it deeper."
+    },
+    {
+     "h3": "2.2 The assumption about height"
+    },
+    {
+     "p": "In its standard form the formula puts the leak at the floor, so that \\(\\zeta = h\\). Real leaks are where the fittings are. If the leak is at height \\(h_s\\), the plume rises only from there to the interface, and Eq. (3) is the natural correction:"
+    },
+    {
+     "tex": "\\zeta = h - h_s",
+     "n": 3
+    },
+    {
+     "p": "This is a small change to the algebra and a large change to the answer, because the concentration depends on ζ to the power −5/3 and the interface moves up by less than the leak does. The authors of the experiments used here noted that the standard form is not conservative for a raised leak, and fitted a more detailed model [8] based on the work of Woods and co-workers [9]. Equation (3) is not a new idea; it is a simpler form of the same correction. It has no fitted constant, and it is tested below exactly as written."
+    },
+    {
+     "p": "It also has a weakness. For a high leak the calculated interface lies above the lower edge of the top vent, which the theory does not allow for: at 1.38 m it is at 2.08 m, and the vent starts at 1.91 m. The interface height is then not a real one, and the agreement shown below is empirical. It holds for this enclosure and may not carry over to another."
+    },
+    {
+     "p": "The constants are those the experimenters used: α = 0.1 and \\(C_d\\) = 0.5 for both vents. With them, the standard form gives 5.6% at 210 NL/min, the same as the value plotted in their paper, which confirms that the formula is coded here as they applied it."
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "The Measurements",
+   "blocks": [
+    {
+     "p": "Houssin-Agbomson and co-workers released helium, a safe stand-in for hydrogen, into an enclosure 0.96 m square and 2.10 m high [8]. Two vents 900 mm wide sat on the same wall, one at the floor and one at the ceiling. The bottom vent was 190 mm high; the top vent was 190 mm or 45 mm. The gas came upward from a 27.2 mm tube on the centre line, with its outlet between 0.27 and 1.97 m above the floor, at 1 to 210 NL/min. Twenty-one sensors on poles recorded the concentration after it had settled, with a stated accuracy of about 0.1% helium."
+    },
+    {
+     "p": "The paper gives its results as charts, not tables. The values used here were read from those charts, with a reading error of about 0.1% helium for the lowest release height and about 0.5% for the others at high leak rates. Releases below 5 NL/min were left out because the reading error is too large a part of them. Each value is the mean of the two sensor poles. The highest concentration on the poles, away from the plume, is called the peak below."
+    },
+    {
+     "fig": {
+      "n": 1,
+      "id": "fig1-height",
+      "caption": "(a) The test enclosure, with the two layers assumed by the hand method. (b) Peak helium concentration for one leak rate, 210 NL/min, released at different heights: measured, by the standard formula, by the formula measured from the leak, and by CFD.",
+      "alt": "Panel (a): a tall box with a low and a high opening on its right side, a plume rising from a short tube and a shaded layer above a dashed interface. Panel (b): measured points rise steeply with leak height; a flat grey line for the standard formula stays far below them; a blue curve for the corrected formula follows them; open circles for CFD follow them except at the highest leak.",
+      "source": ""
+     }
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "The CFD Model",
+   "blocks": [
+    {
+     "p": "The flow was solved in three dimensions with the rhoReactingBuoyantFoam solver of OpenFOAM v1912 [10], as a mixture of light gas and air with reactions switched off. The k–ε turbulence model with a buoyancy term was the base choice. Half the enclosure was modelled, with a symmetry plane through the leak, together with a block of outside air in front of the vents so that the flow through them was not forced. The leak was a square opening of the same area as the tube."
+    },
+    {
+     "p": "The base mesh has 36,273 cells: 8 mm by 12 mm at the leak, growing to about 45 mm near the walls, and 30 to 45 mm in height. The steady state was reached by local time stepping, in which each cell advances at its own rate. The peak at the sensors settles slowly, because the upper layer fills long after the plume has formed, so it was recorded every 500 iterations and each run was continued to iteration 5,500. Results are averages of the solutions from iteration 4,500 onward. Over that window the peak still varied by up to 4% of its value for base-model runs of 35 NL/min or more, up to 7% for the runs with another mesh or k–ε setting, and about 20% without a turbulence model. At 10 NL/min it varied by up to 6% and was still rising slowly, so those values are likely to be a little low. A run took about 16 minutes on one processor core."
+    },
+    {
+     "p": "As a second check, the gas leaving through the vents was compared with the gas released. The plume wanders, so single solutions gave ratios from 0.67 to 1.17; averaged over the window they were within 9% of 1 for leaks of 35 NL/min or more and within 14% at 10 NL/min."
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "Results Against the Measurements",
+   "blocks": [
+    {
+     "h3": "5.1 Release height"
+    },
+    {
+     "p": "Figure 1 (panel b) shows the main result. The leak rate, the vents and the gas are the same for every point; only the height of the leak changes. The measured peak rises from 7.2% at 0.27 m to 19.5% at 1.38 m and about 56% at 1.97 m, close to the ceiling. The standard formula gives 5.6% for all of them."
+    },
+    {
+     "p": "At 1.38 m the standard formula is more than a factor of three below the measurement, which is the unsafe direction. Measured from the leak, by Eq. (3), the same formula gives 18.5%, an error of −5%."
+    },
+    {
+     "p": "The leak rate matters as well, and over a wider range: at 0.27 m the measured peak rises from 0.6% at 5 NL/min to 7.2% at 210 NL/min. A large low leak can be worse than a small high one. Height is the part that the standard formula leaves out."
+    },
+    {
+     "p": "Table 1 gives the cases that were also solved by CFD, and Figure 3 shows the measured cases from 5 NL/min upward. For the 39 peaks with the leak at 1.68 m or lower, the corrected formula was within −24% to +39%. At 1.88 m, just below the edge of the top vent, it fails: it gives 100% against a measured 47%. The standard formula was up to 82% low over the same cases, and 53% to 82% low for leaks above 1 m."
+    },
+    {
+     "table": {
+      "n": 1,
+      "caption": "Peak helium concentration, vol%: measured, by the formula and by CFD (base model). Differences from the measurement in brackets.",
+      "head": [
+       "Leak height (m)",
+       "Top vent (mm)",
+       "Leak (NL/min)",
+       "Measured",
+       "Formula, leak at floor",
+       "Formula, from the leak",
+       "CFD"
+      ],
+      "rows": [
+       [
+        "0.27",
+        "190",
+        "35",
+        "2.2",
+        "1.7",
+        "1.9 (−13%)",
+        "2.8 (+28%)"
+       ],
+       [
+        "0.27",
+        "190",
+        "70",
+        "3.4",
+        "2.7",
+        "3.0 (−12%)",
+        "4.6 (+36%)"
+       ],
+       [
+        "0.27",
+        "190",
+        "210",
+        "7.2",
+        "5.6",
+        "6.2 (−14%)",
+        "8.1 (+12%)"
+       ],
+       [
+        "1.07",
+        "190",
+        "210",
+        "13.2",
+        "5.6",
+        "11.2 (−15%)",
+        "13.3 (0%)"
+       ],
+       [
+        "1.38",
+        "190",
+        "70",
+        "10.9",
+        "2.7",
+        "8.9 (−18%)",
+        "10.3 (−5%)"
+       ],
+       [
+        "1.38",
+        "190",
+        "210",
+        "19.5",
+        "5.6",
+        "18.5 (−5%)",
+        "17.2 (−12%)"
+       ],
+       [
+        "1.97",
+        "190",
+        "210",
+        "56.2",
+        "5.6",
+        "does not apply",
+        "37.0 (−34%)"
+       ],
+       [
+        "1.58",
+        "45",
+        "210",
+        "30.3",
+        "10.0",
+        "33.6 (+11%)",
+        "24.8 (−18%)"
+       ]
+      ]
+     }
+    },
+    {
+     "h3": "5.2 How the CFD did"
+    },
+    {
+     "p": "With the leak at 1.58 m or lower, the CFD peaks were within −18% to +36% of the measurements. It found the two-layer structure without being told to, and it placed the interface at 1.38 m for the 210 NL/min release at 0.27 m, where the measured concentration climbs between about 1.3 and 1.6 m (Figure 2). The corrected formula puts it at 1.62 m."
+    },
+    {
+     "p": "The errors have a pattern. For the low release the CFD is too high, by +12% at 210 NL/min and +36% at 70 NL/min: the solved plume draws in too little air. For the release at 1.38 m it is too low, by −12% at 210 NL/min. The sign is not a rule to rely on: at 10 NL/min and 1.38 m the hydrogen peak solved was 3.4%, above the 2.4% measured with helium."
+    },
+    {
+     "fig": {
+      "n": 2,
+      "id": "fig3-profiles",
+      "caption": "Helium concentration against height for a release at 0.27 m, solved and measured: (a) 210 NL/min; (b) 70 NL/min. Solved lines are the average of the two sensor-pole positions.",
+      "alt": "Two charts of concentration against height. In both, the solved lines are near zero in the lower part, jump at an interface between 1.2 and 1.4 metres and are nearly constant above it. The dashed line without a turbulence model instead climbs gradually to the roof. Measured squares show the same shape with the jump slightly higher.",
+      "source": ""
+     }
+    },
+    {
+     "p": "For the release 130 mm below the ceiling the CFD failed. The sensors read about 56%, and the solved peak at the sensor positions was 37%. In the experiment the rich gas was confined to a film a few centimetres thick under the ceiling: 50 mm lower, the sensors read about 5%. The mesh is 30 to 45 mm tall there, so it cannot hold such a film and mixes it away. The solved field did reach 40% closer to the plume, so the hazard was visible, but the number was wrong by a wide margin. The corrected formula fails too, by going to 100%: once the plume has almost no height left, Eq. (1) no longer applies."
+    },
+    {
+     "fig": {
+      "n": 3,
+      "id": "fig4-parity",
+      "caption": "Calculated against measured peak helium concentration for the measured releases of 5 NL/min or more. The band is ±25%. The corrected formula is not shown for the releases at 1.88 and 1.97 m, where it does not apply.",
+      "alt": "A chart with equal axes. Grey triangles for the standard formula lie far below the diagonal at high concentrations; blue triangles for the corrected formula lie inside or near the band; orange circles for CFD lie inside or near the band, except one far below it.",
+      "source": ""
+     }
+    },
+    {
+     "h3": "5.3 How much the CFD depends on its settings"
+    },
+    {
+     "p": "Table 2 changes one setting at a time. Changing the mesh, or dropping the buoyancy term from the turbulence model, moved the peak by −7% to +8%. That spread is smaller than the largest errors against the measurements, which reach +36%. A study of mesh and settings would have given false comfort here."
+    },
+    {
+     "p": "Leaving out the turbulence model altogether was a different matter. The peak rose to 14.0%, 2.0 times the measurement. A plume on a mesh this coarse needs a model for the mixing it cannot resolve; without one it reaches the roof far too rich. The picture still looked convincing."
+    },
+    {
+     "p": "Other groups report mixed results too. In a benchmark of three codes on a one-vent enclosure, agreement was generally good except in the lower part of the enclosure for the smallest vent [11]. In a smaller cabinet, a commercial code gave concentrations below the measurements [12]."
+    },
+    {
+     "table": {
+      "n": 2,
+      "caption": "CFD settings changed one at a time: peak helium concentration, vol%.",
+      "head": [
+       "Setting",
+       "Leak height (m)",
+       "Leak (NL/min)",
+       "Cells",
+       "CFD peak",
+       "Change from base",
+       "Measured"
+      ],
+      "rows": [
+       [
+        "Base",
+        "0.27",
+        "210",
+        "36,273",
+        "8.1",
+        "–",
+        "7.2"
+       ],
+       [
+        "Coarser mesh",
+        "0.27",
+        "210",
+        "13,442",
+        "7.5",
+        "−7%",
+        "7.2"
+       ],
+       [
+        "Finer mesh",
+        "0.27",
+        "210",
+        "102,746",
+        "8.7",
+        "+8%",
+        "7.2"
+       ],
+       [
+        "k–ε without the buoyancy term",
+        "0.27",
+        "210",
+        "36,273",
+        "7.7",
+        "−4%",
+        "7.2"
+       ],
+       [
+        "No turbulence model",
+        "0.27",
+        "210",
+        "36,273",
+        "14.0",
+        "+74%",
+        "7.2"
+       ],
+       [
+        "Base",
+        "0.27",
+        "70",
+        "36,273",
+        "4.6",
+        "–",
+        "3.4"
+       ],
+       [
+        "Finer mesh",
+        "0.27",
+        "70",
+        "102,746",
+        "4.7",
+        "+2%",
+        "3.4"
+       ],
+       [
+        "No turbulence model",
+        "0.27",
+        "70",
+        "36,273",
+        "10.6",
+        "+132%",
+        "3.4"
+       ],
+       [
+        "Base",
+        "1.38",
+        "210",
+        "36,906",
+        "17.2",
+        "–",
+        "19.5"
+       ],
+       [
+        "Coarser mesh",
+        "1.38",
+        "210",
+        "13,408",
+        "16.4",
+        "−5%",
+        "19.5"
+       ],
+       [
+        "Finer mesh",
+        "1.38",
+        "210",
+        "102,466",
+        "16.9",
+        "−2%",
+        "19.5"
+       ],
+       [
+        "k–ε without the buoyancy term",
+        "1.38",
+        "210",
+        "36,906",
+        "16.9",
+        "−2%",
+        "19.5"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Mesh refinement deserves a warning of its own. In earlier papers a finer mesh moved the answer steadily toward a limit [13]. A plume that starts from a small hole and mixes at every scale behaves less tidily, and a mesh study does not remove the error that comes from the turbulence model."
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "What It Means for Hydrogen",
+   "blocks": [
+    {
+     "h3": "6.1 Helium and hydrogen"
+    },
+    {
+     "p": "By Eq. (1), hydrogen gives a concentration 2.5% lower than helium at the same volume flow, because it is slightly more buoyant. The CFD agrees: in the four pairs solved, the hydrogen peak was between 5% below and 1% above the helium peak. Helium results can be read as hydrogen results for this purpose. They say nothing about ignition or flame."
+    },
+    {
+     "h3": "6.2 The same leak at three heights"
+    },
+    {
+     "p": "Figure 4 shows a hydrogen leak of 70 NL/min, about 6 g/min, in the test enclosure, solved at three heights. Both vents are open, and air moves through the enclosure at 31 litres per second with the low leak."
+    },
+    {
+     "fig": {
+      "n": 4,
+      "id": "fig2-fields",
+      "caption": "Hydrogen concentration on the plane through the leak, for 70 NL/min released at three heights (CFD, base model). The dashed line is 1% and the solid line 4%.",
+      "alt": "Three sections through the enclosure on a logarithmic colour scale. With the low leak a deep orange layer fills about the upper 40 per cent. With the leak at mid-height a thinner, darker layer lies under the roof and leaves through the top vent. With the leak near the ceiling a dark thin film spreads under the roof.",
+      "source": "",
+      "live": "hle58"
+     }
+    },
+    {
+     "p": "The low plume does not rise straight. Air entering through the bottom vent pushes it toward the back wall, which the formula ignores."
+    },
+    {
+     "p": "At the sensor positions the layer peaks at 4.4% with the leak at 0.27 m, and at 1.38 m at 10.3%. Near the ceiling the solved field away from the plume reaches 25%, and Section 5.2 shows that this is likely to be too low. The average over the whole enclosure moves the other way: 2.1% for the low leak and 0.9% for the high one. A high leak makes a small, rich layer, and a low leak a large, weaker one. Weaker does not mean safe. At this leak rate the solved layer from the low leak is itself above 4%, and the volume above 4%, plume included, was 685 litres against 143 litres for the high one. Lowering a leak helps only if the layer then falls below the limit."
+    },
+    {
+     "p": "An enclosure average therefore hides the hazard. The same holds for a rule based on air flow. The US hydrogen code NFPA 2, as quoted by a safety consultancy, calls for a ventilation rate of at least 0.0051 m³/s per square metre of floor [14], or 4.7 litres per second here. The natural flow with the low leak in Figure 4 is about seven times that, and the layer still passes 4%."
+    },
+    {
+     "h3": "6.3 The leak that fills the layer to a given level"
+    },
+    {
+     "p": "Many codes and standards ask that ventilation dilute a leak to 25% of the lower flammable limit, which is 1% hydrogen [14]. Table 3 turns Eqs. (1) to (3) into leak rates for the test enclosure. The calculated concentration was first multiplied by a design factor of 1.50. The largest underprediction seen was a factor of 1.32, and the reading error of the charts could raise that to about 1.4. Figure 5 shows the same rates against leak height."
+    },
+    {
+     "p": "These are hazard thresholds, not allowances. The gas leaves the fitting as pure hydrogen, so there is always a flammable zone around the leak and in the plume, however lean the layer is. Ignition sources and the classification of the area have to be dealt with separately."
+    },
+    {
+     "table": {
+      "n": 3,
+      "caption": "Hydrogen leak, NL/min, that brings the upper layer to 1% and 4% in the 2 m³ enclosure, by the corrected formula with a factor of 1.50 on concentration. Bottom vent 190 × 900 mm. An asterisk marks a combination of height and vent with no measurements over a range of leak rates. Values below 5 NL/min lie outside the range of the comparison in Section 5.",
+      "head": [
+       "Leak height",
+       "Top vent 190 mm: 1%",
+       "Top vent 190 mm: 4%",
+       "Top vent 45 mm: 1%",
+       "Top vent 45 mm: 4%"
+      ],
+      "rows": [
+       [
+        "At the floor",
+        "9.0*",
+        "72*",
+        "3.8*",
+        "30*"
+       ],
+       [
+        "0.27 m",
+        "7.7",
+        "61",
+        "3.4*",
+        "27*"
+       ],
+       [
+        "0.70 m",
+        "5.3*",
+        "43*",
+        "2.6*",
+        "21*"
+       ],
+       [
+        "1.07 m",
+        "3.2",
+        "25",
+        "1.9*",
+        "15*"
+       ],
+       [
+        "1.38 m",
+        "1.5",
+        "12",
+        "1.1*",
+        "8.9*"
+       ],
+       [
+        "1.58 m",
+        "0.7*",
+        "5.5*",
+        "0.6",
+        "4.9"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "With the leak at the floor, the layer reaches 4% at about 72 NL/min. With the leak at 1.38 m it takes about 12, some 6 times less. For the 1% level the figures are 9 and 1.5 NL/min. Between the floor and 1.38 m, leak height changes the answer more than cutting the top vent to a quarter of its size does. The CFD, taken at face value, reaches 4% at about 59 NL/min with the leak at 0.27 m, close to the 61 of Table 3, while the formula without the design factor gives 113. That is one more reason to keep the factor."
+    },
+    {
+     "fig": {
+      "n": 5,
+      "id": "fig5-design",
+      "caption": "Hydrogen leak that brings the upper layer to 1% and to 4% against the height of the leak, by the corrected formula with a factor of 1.50 on concentration, for leaks up to 1.68 m: (a) top vent 190 mm high, with CFD results, without the factor, interpolated between the solved leak rates; (b) top vent 45 mm high. Dotted lines are the same formula with the leak at the floor.",
+      "alt": "Two charts on a logarithmic scale. The leak that reaches each level falls steadily as the leak moves up, by a factor of about 22 with the larger vent and 10 with the smaller one between the floor and 1.68 metres. Dotted horizontal lines for the standard formula stay at the floor value.",
+      "source": ""
+     }
+    },
+    {
+     "h3": "6.4 A worked example"
+    },
+    {
+     "p": "Take a hydrogen leak of 20 NL/min, about 1.8 g/min, at a fitting 1.2 m above the floor of the same enclosure, with both vents 190 mm high."
+    },
+    {
+     "list": [
+      "Equation (2), with Eq. (3), gives 2.05 m, so the plume rises 0.85 m from the leak. This is above the edge of the vent, so read it as a step in the calculation and not as a real interface.",
+      "Equation (1) gives 2.7% hydrogen in the layer, and the vents pass 13 litres of mixture per second.",
+      "With the factor of 1.50, the value to compare with the limit is 4.1%.",
+      "The standard formula, with the leak at the floor, gives 1.1%."
+     ],
+     "ordered": false
+    },
+    {
+     "p": "The two versions lead to different decisions. By the standard formula the enclosure is close to the 1% target. By the corrected one, with its margin, it is at the lower flammable limit itself."
+    },
+    {
+     "p": "Larger vents are a weak remedy for a high leak. By the formula, which has not been tested for vents this large, openings 600 mm high, top and bottom, would still leave the margined value at 3.8%, because the plume from 1.2 m has little height in which to mix however large the openings are. Moving the fitting down to 0.3 m brings it to 1.9% with the vents unchanged, which is better but still almost twice the 1% target. Reducing the credible leak to 2.4 NL/min, with a better joint or a flow restrictor, meets the 1% target where it is. The order of effort follows from the numbers: first remove the leak, limit it, lower it, and only then enlarge the vents."
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Practical Guidance",
+   "blocks": [
+    {
+     "list": [
+      "<strong>Check every credible leak, with its own rate and height.</strong> List the fittings, seals and valves that could leak. Relief and vent discharges should be piped outside, not into the enclosure. The design case is the one with the highest calculated concentration, which may be a small high leak or a large low one.",
+      "<strong>Use the corrected formula first, as a screen.</strong> It needs a spreadsheet, not a cluster. Multiply the concentration by at least 1.50. A leak that fails needs action. A leak that passes is not cleared by this formula alone: the factor comes from one empty 2 m³ enclosure with slow, upward leaks. For another size or vent layout, equipment inside, or a high-pressure leak, get test data or a competent review.",
+      "<strong>Do not clear a leak near the ceiling by calculation.</strong> Here that means any leak above 1.68 m, whichever top vent is fitted. Such leaks gave the highest concentrations measured, and neither method handled them. A vent at the ceiling is not enough: the test enclosure had one, and a leak at 1.97 m still gave about 56%. Move the fitting out of the roof space, or provide mechanical extraction designed and proven for that leak.",
+      "<strong>Put the top vent at the very top.</strong> The layer forms above the interface, and any roof space above the vent holds gas.",
+      "<strong>Do not judge by the average.</strong> Place detectors where the layer is, under the roof and away from the inlet. Detection should shut off the hydrogen supply, not only sound an alarm.",
+      "<strong>Use CFD where the formula does not apply.</strong> That means crowded enclosures, vents on different faces, wind, several leaks, or a sideways jet. Validate the set-up on a case with measurements first, and report it with an error band of at least ±40%."
+     ],
+     "ordered": false
+    },
+    {
+     "callout": "A leak between 1.07 and 1.68 m above the floor gave two to six times the concentration of the standard floor-level formula, and one just under the ceiling ten times. Measure the plume from the leak."
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "Limits",
+   "blocks": [
+    {
+     "list": [
+      "<strong>One enclosure.</strong> The measurements are from a single empty box with both vents on one wall. Equation (3) has been tested only there. Equipment inside an enclosure breaks up the plume and can trap gas.",
+      "<strong>Leaks up to 1.68 m.</strong> The formula was tested up to that height, 230 mm below the 190 mm top vent, and fails above it. With the smaller top vent, peak concentrations were available only at 1.58 and 1.68 m.",
+      "<strong>Vertical, low-speed leaks.</strong> The gas left a 27.2 mm tube at 6.5 m/s or less. A leak from a high-pressure system is a jet, often sideways, and mixes differently.",
+      "<strong>No wind and no heat.</strong> Wind on the vents can help or reverse the flow. Warm equipment adds its own buoyancy.",
+      "<strong>Digitized data.</strong> The measured values were read from charts, and the reading error adds to the measurement error, most of all for the smallest concentrations.",
+      "<strong>Steady state only.</strong> The time to build up, and what happens after the leak stops, were not studied. A detector that must trip before the layer forms needs that time as well.",
+      "<strong>Simple turbulence modelling.</strong> At the smallest leaks the plume starts out laminar, and the k–ε model does not describe that. The mixing of gas and air uses one turbulent mixing ratio for all species and the same molecular diffusion as momentum, which understates the diffusion of hydrogen in still layers."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "9",
+   "title": "Conclusions",
+   "blocks": [
+    {
+     "list": [
+      "Release height matters at least as much as the size of the top vent. By the formula, moving the leak from the floor to 1.38 m cuts the leak that reaches 4% about 6 times; cutting the top vent from 190 to 45 mm cuts it about 2.4 times for a leak at the floor. For the same leak and vents, the measured peak rose from 7.2% to 19.5% as the leak moved from 0.27 to 1.38 m.",
+      "The standard two-vent formula, which places the leak at the floor, was 53% to 82% low for leaks above 1 m. Measuring the plume from the leak brought it within −24% to +39% for leaks up to 1.68 m, with no fitted constant.",
+      "CFD on a small computer was within −18% to +36% for leaks up to 1.58 m. It was no more accurate than the corrected formula, and it failed for a leak just under the ceiling.",
+      "The practical order is: screen every credible leak with the corrected formula and a margin, move or extract any leak near the top vent, and use validated CFD only for what the formula cannot describe.",
+      "A low layer concentration does not make a leak safe. There is always a flammable zone at the leak itself."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "10",
+   "title": "Data and Code",
+   "blocks": [
+    {
+     "p": "The digitized measurements, the hand formula as a short Python script, all case files, the run and post-processing scripts and the results behind every figure and table are in the model package."
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Amino, H., Porcheron, L., Daubech, J., Ricrot, E., Brisse, A., Leprette, E., &amp; Hurisse, O. (2026). CFD modeling of hydrogen release and dispersion in a congested container. <em>arXiv:2601.04970</em> (preprint).",
+   "url": "https://arxiv.org/abs/2601.04970"
+  },
+  {
+   "text": "Linden, P. F., Lane-Serff, G. F., &amp; Smeed, D. A. (1990). Emptying filling boxes: The fluid mechanics of natural ventilation. <em>Journal of Fluid Mechanics, 212</em>, 309–335.",
+   "url": "https://doi.org/10.1017/S0022112090001987"
+  },
+  {
+   "text": "Linden, P. F. (1999). The fluid mechanics of natural ventilation. <em>Annual Review of Fluid Mechanics, 31</em>, 201–238.",
+   "url": "https://doi.org/10.1146/annurev.fluid.31.1.201"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Can you trust it? Checking CFD against hand calculations. <em>Chmltech Insights</em> (CFD series, Part 5).",
+   "url": "https://www.chmltech.com/post/can-you-trust-cfd-checking-it-against-hand-calculations"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Cavitation in a globe valve: CFD against the recovery-factor method. <em>Chmltech Online Journal, 106</em>(34).",
+   "url": "https://www.chmltech.com/post/cavitation-in-a-globe-valve-cfd-against-the-recovery-factor-method"
+  },
+  {
+   "text": "Bureau de normalisation du Québec. (2022). <em>CAN/BNQ 1784-000/2022 Canadian Hydrogen Installation Code</em>.",
+   "url": "https://www.csagroup.org/store/product/CAN-BNQ%201784-000-2022"
+  },
+  {
+   "text": "Morton, B. R., Taylor, G., &amp; Turner, J. S. (1956). Turbulent gravitational convection from maintained and instantaneous sources. <em>Proceedings of the Royal Society A, 234</em>(1196), 1–23.",
+   "url": "https://doi.org/10.1098/rspa.1956.0011"
+  },
+  {
+   "text": "Houssin-Agbomson, D., Bernard-Michel, G., Cariteau, B., &amp; Jallais, S. (2013). Influence of the location of a buoyant gas release in several configurations varying the height of the release and the geometry of the enclosure. In <em>Proceedings of the 5th International Conference on Hydrogen Safety (ICHS 2013)</em>, Brussels.",
+   "url": "https://h2tools.org/sites/default/files/2019-08/paper_167.pdf"
+  },
+  {
+   "text": "Woods, A. W., Caulfield, C. P., &amp; Phillips, J. C. (2003). Blocked natural ventilation: The effect of a source mass flux. <em>Journal of Fluid Mechanics, 495</em>, 119–133.",
+   "url": "https://doi.org/10.1017/S0022112003005627"
+  },
+  {
+   "text": "OpenCFD Ltd. (2019). <em>OpenFOAM v1912 release notes</em>. OpenCFD.",
+   "url": "https://www.openfoam.com/news/main-news/openfoam-v1912"
+  },
+  {
+   "text": "Giannissi, S. G., Shentsov, V., Melideo, D., Cariteau, B., Baraldi, D., Venetsanos, A. G., &amp; Molkov, V. (2015). CFD benchmark on hydrogen release and dispersion in confined, naturally ventilated space with one vent. <em>International Journal of Hydrogen Energy, 40</em>(5), 2415–2429.",
+   "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC90767"
+  },
+  {
+   "text": "Ghatauray, T. S., Ingram, J. M., &amp; Holborn, P. G. (2016). An experimental and CFD study into the dispersion of buoyant gas using passive venting in a small fuel cell enclosure. In <em>Hazards 26</em>, IChemE Symposium Series No. 161.",
+   "url": "https://www.icheme.org/media/11765/hazards-26-paper-28-an-experimental-and-cfd-study-into-the-dispersion-of-buoyant-gas-using-passive-venting-in-a-small-fuel-cell-enclosure.pdf"
+  },
+  {
+   "text": "Lee, Q. F. (2026). How fine does the mesh need to be? Accuracy against computing time in three process CFD cases. <em>Chmltech Online Journal, 106</em>(31).",
+   "url": "https://www.chmltech.com/post/how-fine-does-the-mesh-need-to-be-accuracy-against-computing-time-in-three-process-cfd-cases"
+  },
+  {
+   "text": "WHA International. (2025). <em>Navigating the complexities of hydrogen ventilation standards</em>.",
+   "url": "https://wha-international.com/hydrogen-ventilation-standards/"
+  }
+ ],
+ "corrections": [],
+ "downloads": [
+  {
+   "file": "chmltech-hydrogen-leak-cfd-model.zip",
+   "label": "Model package",
+   "note": "Hand formula and digitized measurements (Python 3), case set-up for OpenFOAM v1912, run and post-processing scripts, each case's results and trimmed logs, with README"
+  }
+ ]
+}

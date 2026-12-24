@@ -124,6 +124,9 @@ TOPIC = {
     "can-ai-be-as-creative-as-humans-a-review-and-critique-of-relative-and-statistical-creativity": ["artificial-intelligence"],  # Issue 30
     "how-fine-does-the-mesh-need-to-be-accuracy-against-computing-time-in-three-process-cfd-cases": ["process-engineering"],  # Issue 31
     "cavitation-in-a-globe-valve-cfd-against-the-recovery-factor-method": ["process-engineering"],  # Issue 34
+    "packed-bed-pressure-drop-and-inlet-maldistribution-when-the-inlet-jet-matters": ["process-engineering"],  # Issue 57
+    "hydrogen-leak-in-a-ventilated-enclosure-why-release-height-matters": ["process-engineering"],  # Issue 58
+    "gas-holdup-in-a-bubble-column-how-far-to-trust-two-phase-cfd": ["process-engineering"],  # Issue 59
     "mighty-models-terrible-teammates-a-review-and-critique-of-under-informing-in-multi-agent-ai": ["artificial-intelligence"],  # Issue 32
 }
 
