@@ -6,7 +6,8 @@
   - Licence notes: NeuTTS Mini 1 (US$1M revenue limit), Muse Glimmer (Meta usage policy), Caramel-2 and Bienenelfe Mini.
   - Scores: DeepSeek V4 Flash WebDev was from a newer checkpoint, Qwen3.8 27B Arena Text used a duplicate row, Step 5 Preview's Vals score restored, 17 missing results added, notes on results no longer on the Open ASR board.
   - Facts: six Ollama tags, release dates, reasoning modes and 4-bit file sizes; benchmark descriptions and dates.
-- **Five more models:** OCRia-1, SenseNova Loop 9B, Raon-1 mini, LingSante 3.1 Flash and EmbeddingGemma Biomed. 53 new since November, 426 in total, 1,156 results.
+- **Five more models:** OCRia-1, SenseNova Loop 9B, Raon-1 mini, LingSante 3.1 Flash and EmbeddingGemma Biomed. 53 new since November, 426 in total, 1,160 results.
+- **LiveBench release of December 16** now used. Coding and overall scores replaced in full (task set changed); added after the red-team check and verified by script.
 - Findings: `content/oss/refresh_2026-12-24/redteam_facts.json` and `redteam_scores.json`.
 
 ## V5.178 — 2026-12-24

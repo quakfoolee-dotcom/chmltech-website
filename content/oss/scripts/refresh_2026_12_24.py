@@ -207,6 +207,33 @@ bench['oasr_multi_er']['measures'] = 'Average error rate over up to 15 languages
 bench['arena_document'].pop('notes', None)
 bench['otts_en_wer']['measures'] = "Intelligibility: word error rate when a speech recogniser transcribes the model's English speech, averaged over the Seed-TTS, CV3-Eval, MiniMax, ZTTS2 and Gradium hard-sentence test sets."
 bench['otts_en_wer']['caveat'] = 'In December 2026 a set of hard sentences was added and the text normaliser changed, so values are not comparable with earlier snapshots.'
+# ---- 8. LiveBench release 2026-12-16: new coding and design tasks, so coding and overall are replaced in full; the other four suites are unchanged ----
+import csv
+LBU = 'https://livebench.ai/data/20261216/table.csv'; WT = {'long_agentic': 2, 'coding': 1.5, 'design': 1.5}
+T = {r.pop('model'): {k: float(v) for k, v in r.items()} for r in csv.DictReader(open(f'{D}/livebench_20261216.csv'))}
+LBM = {'deepseek-ai/DeepSeek-V4.1-Flash-1017': 'deepseek-v4.1-flash-1017', 'deepseek-ai/DeepSeek-V4.1-Flash-1214': 'deepseek-v4.1-flash-1214', 'Amazon-FMR/Ergo': 'ergo-1.0',
+ 'zai-org/GLM-5.3-Flash': 'glm-5.3-flash', 'zai-org/GLM-5.4': 'glm-5.4', 'thinkingmachines/Inkling-2-Mini': 'inkling-2-mini', 'thinkingmachines/Inkling-2-Small': 'inkling-2-small',
+ 'moonshotai/Kimi-K3.1-Pro': 'kimi-k3.1-pro', 'XiaomiMiMo/MiMo-V2.6-Pro-RL': 'mimo-v2.6-pro', 'MiniMaxAI/MiniMax-M3.1-Flash': 'minimax-m3.1-flash',
+ 'mistralai/NemoChonk-Flash-422B-A24B-Preview': 'mistral-5-flash', 'mistralai/NemoChonk-Nano-95B-A7B-Preview': 'mistral-5-nano', 'mistralai/Mistral-Large-4-1T-A52B': 'mistral-large-4-0',
+ 'meta-models/Muse-Glimmer-1.5-30B': 'muse-glimmer-1.5', 'nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16': 'nemotron-super-vl-3.5', 'Qwen/Qwen4-35B-A3B': 'qwen4-35b-a3b'}
+COL = {'lb_reasoning': 'reasoning', 'lb_data': 'data_analysis', 'lb_research': 'research', 'lb_long': 'long_agentic', 'lb_coding': 'coding'}
+for r, m in by.items():
+    old = {s['bench']: s for s in m['scores'] if s['bench'].startswith('lb_')}; row = T.get(LBM.get(r))
+    m['scores'] = [s for s in m['scores'] if not s['bench'].startswith('lb_')]
+    if row:
+        vals = {b: row[c] for b, c in COL.items()}; vals['lb_overall'] = round(sum(v * WT.get(k, 1) for k, v in row.items()) / sum(WT.get(k, 1) for k in row), 1)
+        for b, v in vals.items():
+            if b in old and abs(old[b]['value'] - v) > .05 or b not in old: log.append(dict(repo=r, bench=b, action='LiveBench 2026-12-16', was=old.get(b, {}).get('value'), now=v))
+            m['scores'].append(dict(bench=b, value=v, board_entry=LBM[r], source_url=LBU, as_of='2026-12-22', **({'note': "Weighted with LiveBench's published _overall_weights, as on livebench.ai"} if b == 'lb_overall' else {})))
+    else:
+        for b, s in old.items():
+            if b in ('lb_overall', 'lb_coding'): log.append(dict(repo=r, bench=b, action='removed (not re-run in LiveBench 2026-12-16)', was=s['value']))
+            else: s['note'] = ((s.get('note') or '') + ' From the 2026-11-06 release; this suite did not change.').strip(); m['scores'].append(s)
+for b in bench.values():
+    if b['id'].startswith('lb_'):
+        b['as_of'] = 'release 2026-12-16; results table updated 2026-12-22'; b['name'] = b['name'].replace(' (release 2026-11-06)', ' (release 2026-12-16)')
+        if 'table.csv' in b['url']: b['url'] = LBU
+        if b['id'] in ('lb_overall', 'lb_coding'): b['caveat'] = 'The December 16, 2026 release changed the coding and design tasks, so values are not comparable with earlier snapshots.'
 d['as_of'] = DAY
 json.dump(d, open(f'{R}/models_final.json', 'w', encoding='utf-8'), indent=1)
 json.dump(log, open(f'{D}/changes.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
