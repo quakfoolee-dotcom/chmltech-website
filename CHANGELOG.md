@@ -1,5 +1,13 @@
 # Changelog
 
+## V5.182 — 2026-12-24
+- **New Chmltech Online Journal paper: Vol. 106, Issue 66, "How Fast Can You Add Permanganate? CFD of Hot Spots in Graphene Oxide Oxidation, from Glassware to Pilot Reactor"** (`post/how-fast-can-you-add-permanganate-cfd-of-hot-spots-in-graphene-oxide-oxidation-from-glassware-to-pilot-reactor`; Process Engineering; Division of Clean Energy Technology Innovation).
+  - OpenFOAM v1912 flow and a frozen-flow temperature solver for the permanganate feed and the water quench, from a 255 mL reactor to 1,000 L, calibrated against the one published temperature trace (Le et al. 2023) with a pass band set beforehand. Two of three calibration steps failed, so every scale-up number is a what-if on the published heats, not an operating limit; the paper carries a "not a safety basis" box.
+  - Live looping figure (vessel views, the pour, "Compare all"), a downloadable model package with a clean-unzip number check, a what-if feed-time estimator script and a PDF.
+  - One independent review and a confirmation pass; findings fixed. Live figure: the chart legend now sits top right on a white panel and a second limit label goes under its line, so neither covers the curves.
+  - Issues 63–65 are held for papers still in draft.
+- Sources: `content/journal/proc/paper_v106_i66.py`, model in `content/journal/proc/models/gocfd/` (the OpenFOAM cases ship set-up only in the zip), figures from `content/journal/figure-scripts/gocfd_figs.py`, live figure `content/journal/live/gox.html` with `assets/js/gox.js` and `assets/css/gox.css`. Red-team report: `content/cfd/redteam/journal_gocfd.md`.
+- Insights finder: the paper joins "Check a design with CFD simulation". Listing counts (306 articles), search titles, sitemap and llms.txt updated.
 ## V5.181 — 2026-12-24
 - **AI Models (LLM leaderboard): fixes from an independent red-team review** (two reviewers; all 689 published results re-read from their sources with no wrong scores). 694 results now.
   - **Wording:** "first" claims now say among the models listed here, with the runner-up, and narrow margins are stated the same way for every developer. Combined or routed systems (Copilot Fusion, Perplexity CLI) are explained as not ranked. The page now says what was read again and what was carried over.
