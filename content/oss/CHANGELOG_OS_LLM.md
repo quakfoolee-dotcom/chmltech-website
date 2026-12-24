@@ -1,5 +1,8 @@
 # Open-Source LLM Leaderboard — page changelog
 
+## Site V5.188 — 2026-12-24
+- Page layout pass: .os-jump, subgrid cards, .os-acc fold-outs, #fbox filter fold on phones, grouped benchmark table.
+
 ## Site V5.187 — 2026-12-24
 - Explorer controls rebuilt as one panel (.os-panel in os-llm.css); mobile rows labelled with data-l.
 

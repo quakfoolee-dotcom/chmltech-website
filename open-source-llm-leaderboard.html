@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="assets/css/funding-match.css?v=fe3737aa">
 <link rel="stylesheet" href="assets/css/grants.css?v=7ca80681">
 <link rel="stylesheet" href="assets/css/llm.css?v=f4dba778">
-<link rel="stylesheet" href="assets/css/os-llm.css?v=0afc052e">
+<link rel="stylesheet" href="assets/css/os-llm.css?v=c28c93a7">
 <meta property="og:url" content="https://www.chmltech.com/open-source-llm-leaderboard">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
@@ -63,13 +63,14 @@
     <p class="eyebrow">Open-source models</p>
     <h1 class="h-xl" style="font-size:clamp(32px,4vw,52px)" data-kw="1">Open-source LLM leaderboard: Hugging Face models you can run yourself</h1>
     <p class="hero-slogan">Which open model fits your job, your hardware and your licence?</p>
-    <p class="lead">A searchable database of 470 open-weight models on Hugging Face from 115 developers: chat and reasoning, coding, embeddings and rerankers for document search, vision and document OCR, speech to text, text to speech, translation and image to SVG. Compare them on independent benchmarks, see how much memory each needs, and check whether its licence allows commercial use. Every score links to the board it came from.</p>
-    <div class="stat-row"><div><strong>470</strong><span>models</span></div><div><strong>52</strong><span>benchmarks</span></div><div><strong>331</strong><span>free for commercial use</span></div><div><strong class="ll-stat-sm">December 24, 2026</strong><span>data as of</span></div></div>
-    <div class="btn-row"><a class="btn" href="#explorer">Search the models</a><a class="btn btn-ghost-dark" href="#usecases">Best by use case</a><a class="btn btn-ghost-dark" href="llm-leaderboard">Hosted AI models</a></div>
+    <p class="lead">Compare 470 open-weight models from 115 developers on independent benchmarks. See how much memory each one needs and whether its licence allows commercial use.</p>
+    <div class="stat-row os-stats"><div><strong>470</strong><span>models</span></div><div><strong>52</strong><span>benchmarks</span></div><div><strong>331</strong><span>free for commercial use</span></div></div>
+    <div class="btn-row"><a class="btn" href="#explorer">Search the models</a><a class="btn btn-ghost-dark" href="#usecases">Best by use case</a></div>
+    <p class="os-herofoot">Data as of December 24, 2026. Looking for ChatGPT, Claude or Gemini? <a href="llm-leaderboard">See hosted AI models</a></p>
   </div>
   <aside class="os-run" id="run" aria-labelledby="run-h">
     <h2 id="run-h">Can I run it?</h2>
-    <p class="sub">Pick your machine. See the strongest model of each type that fits in its memory.</p>
+    <p class="sub">Pick your machine to see the strongest model of each type that fits.</p>
     <div class="os-ctl">
       <label>Your hardware<select id="hw"></select></label>
       <label>Precision<select id="qz">
@@ -81,25 +82,28 @@
     <p class="os-runsum" id="runsum"></p>
     <ul class="os-best" id="runbest" aria-live="polite"></ul>
     <button type="button" class="btn os-runbtn" id="runall">Show every model that fits</button>
-    <p class="os-note os-note-dark">Estimate: at 4-bit, the published file size where there is one, otherwise parameters × 0.6 GB per billion; at 8-bit × 1.07; at 16-bit × 2 (where only a 4-bit file size is known, that size × 1.75 at 8-bit and × 3.3 at 16-bit). Then about 1.5 GB is added for an 8,000-token conversation (0.6 GB for models under 2B, 0.4 GB for embedding, reranker and speech models). Mixture-of-experts models must load all their weights, even though only some work on each word. Longer documents need more memory. Some models count under more than one type, such as chat and vision, so the type counts add up to more than the total. Select a type to see its models in the explorer.</p>
+    <details class="os-est"><summary>How memory is estimated</summary><p>At 4-bit we use the published file size, or 0.6 GB per billion parameters where there is none. At 8-bit it is 1.07 GB per billion, and at 16-bit 2 GB. Where only a 4-bit file size is known, we multiply it by 1.75 or 3.3.</p><p>We then add about 1.5 GB for an 8,000-token conversation (0.6 GB for models under 2B, 0.4 GB for embedding, reranker and speech models). Longer documents need more. Mixture-of-experts models must load all their weights, even though only some work on each word.</p><p>Some models count under more than one type, so the type counts add up to more than the total.</p></details>
   </aside>
 </div></section>
 
 <div class="ll-update" role="note"><div class="container ll-update-row">
   <span class="ll-update-tag">Updated December 24</span>
-  <span class="ll-update-text"><strong>61 new models, including Qwen4 35B-A3B, GLM-5.4, DeepSeek V4.1 Flash (1214), Mistral 5 Nano and Flash, Amazon Ergo and Muse Glimmer 1.5</strong> · 1231 benchmark results</span>
+  <span class="ll-update-text"><strong>61 new models</strong>, including Qwen4 35B-A3B, GLM-5.4, DeepSeek V4.1 Flash and Mistral 5</span>
   <a class="ll-update-link" href="#whatsnew">What changed <span aria-hidden="true">&darr;</span></a>
 </div></div>
 
+<nav class="os-jump" aria-label="On this page"><div class="container"><a href="#run">Can I run it?</a><a href="#usecases">Best by use case</a><a href="#explorer">Search all models</a><a href="#charts">Charts</a><a href="#whatsnew">What changed</a><a href="#method">Method and benchmarks</a></div></nav>
+
 <section class="section" id="usecases" style="scroll-margin-top:84px"><div class="container">
-  <div class="section-head"><div class="stack"><p class="eyebrow">Best by use case</p><h2 class="h-lg">The strongest open models for each job.</h2></div>
-  <p>Each card ranks models on the independent benchmark closest to that job. Below the top five: the best one that fits a single 24 GB graphics card at 4-bit, and the best one free for commercial use without conditions.</p></div>
+  <div class="section-head"><div class="stack"><p class="eyebrow">Best by use case</p><h2 class="h-lg">The best model for each job.</h2></div>
+  <p>Top three on the independent benchmark closest to each job, then the best that fits one 24 GB graphics card and the best that is free for commercial use. Select a model for its details.</p></div>
   <div class="ll-types os-cards" id="cards"></div>
+  <button type="button" class="btn btn-ghost os-more os-morecards" id="morecards" aria-expanded="false" aria-controls="cards">Show all jobs</button>
 </div></section>
 
 <section class="section sand" id="explorer" style="scroll-margin-top:84px"><div class="container">
   <div class="section-head"><div class="stack"><p class="eyebrow">Model explorer</p><h2 class="h-lg">Search and rank 470 models.</h2></div>
-  <p>Pick a model type, then the benchmark to rank by. Each type has its own benchmarks, because a chat score says nothing about a speech model. Select a row for details and every score with its source.</p></div>
+  <p>Pick a model type, then a benchmark to rank by. Select any row for its details and every score with its source.</p></div>
   <div class="os-tasks" id="tasks" role="tablist" aria-label="Model type"></div>
   <div class="os-panel">
     <div class="os-row1">
@@ -108,6 +112,8 @@
       <label class="os-fld"><span>Sort by</span><select id="sortm"><option value="score">Score</option><option value="n">Model name</option><option value="p">Parameters</option><option value="mem">Memory needed</option><option value="dl">Downloads</option><option value="rel">Newest first</option></select></label>
     </div>
     <div class="os-bdesc" id="bdesc" aria-live="polite"></div>
+    <button type="button" class="os-ftoggle" id="ftoggle" aria-expanded="false" aria-controls="fbox">Filters</button>
+    <div id="fbox" class="os-fbox">
     <div class="os-row2">
       <label class="os-fld"><span>Licence</span><select id="f-lic"><option value="">Any licence</option><option value="ok">Free for commercial use</option><option value="okc">Commercial use, with or without conditions</option><option value="no">Non-commercial only</option></select></label>
       <label class="os-fld"><span>Size</span><select id="f-size"><option value="">Any size</option><option value="0-4">Under 4B parameters</option><option value="4-16">4B to 16B</option><option value="16-40">16B to 40B</option><option value="40-150">40B to 150B</option><option value="150-">Over 150B</option></select></label>
@@ -121,6 +127,7 @@
       <label class="os-chk"><input type="checkbox" id="f-ol"> In Ollama</label>
       <label class="os-chk"><input type="checkbox" id="f-leg"> Hide older models</label>
       <button type="button" class="gr-link" id="f-clear">Clear filters</button>
+    </div>
     </div>
   </div>
   <p class="gr-count" id="count" role="status" aria-live="polite"></p>
@@ -139,7 +146,7 @@
 </div></section>
 
 <section class="section" id="charts" style="scroll-margin-top:84px"><div class="container">
-  <div class="section-head"><div class="stack"><p class="eyebrow">Charts</p><h2 class="h-lg" id="ch-title">What each step up in memory buys.</h2></div>
+  <div class="section-head"><div class="stack"><p class="eyebrow">Charts</p><h2 class="h-lg" id="ch-title">What more memory buys.</h2></div>
   <p id="ch-desc"></p></div>
   <div class="ll-tabs os-chtabs" role="tablist" aria-label="Chart"><button type="button" class="ll-tab" role="tab" data-ch="mem" aria-selected="true">Score vs memory</button><button type="button" class="ll-tab" role="tab" data-ch="dl" aria-selected="false">Score vs downloads</button><button type="button" class="ll-tab" role="tab" data-ch="lic" aria-selected="false">Licences by developer</button></div>
   <p class="os-chnote" id="ch-note"></p>
@@ -150,39 +157,35 @@
 
 <section class="section" id="whatsnew" style="scroll-margin-top:84px"><div class="container">
   <div class="section-head"><div class="stack"><p class="eyebrow">What changed</p><h2 class="h-md">Latest update: December 24, 2026</h2></div>
-  <p>97 models added since the November edition: 61 recent releases, listed here, plus older translation and image-to-SVG models. Every benchmark board was checked again on December 24, 2026. To list only the recent releases, tick "New in this update" in the explorer.</p></div>
+  <p>97 models added since November: the 61 recent releases listed here, plus older translation and image-to-SVG models. Every benchmark board was checked again.</p></div>
   <div class="ll-news ll-news2">
     <article class="card"><h3>New models</h3><ul><li><strong>Chat and reasoning:</strong> <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen4 35B-A3B</a>, <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" rel="noopener">DeepSeek V4.1 Flash (1214)</a>, <a href="https://huggingface.co/Amazon-FMR/Ergo" rel="noopener">Amazon Ergo</a>, <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" rel="noopener">Mistral 5 Nano (preview)</a>, <a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B" rel="noopener">Nanbeige4.3 3B</a>, <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" rel="noopener">Muse Glimmer 1.5 30B</a>, <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B" rel="noopener">MiniCPM5 15B-A2.5B</a>, <a href="https://huggingface.co/XingChen-AGI/Xing4.1-Preview" rel="noopener">Xing4.1 Preview</a>, <a href="https://huggingface.co/google/medgemma-2-E4B-it" rel="noopener">MedGemma 2 E4B</a>, <a href="https://huggingface.co/google/medgemma-2-26B-A4B-it" rel="noopener">MedGemma 2 26B-A4B</a>, <a href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B" rel="noopener">Nemotron Cascade 3 30B-A3B</a>, <a href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview" rel="noopener">Mistral 5 Flash (preview)</a>, <a href="https://huggingface.co/sensenova/SenseNova-Loop-9B" rel="noopener">SenseNova Loop 9B</a>, <a href="https://huggingface.co/zai-org/GLM-5.4" rel="noopener">GLM-5.4</a>, <a href="https://huggingface.co/black-forest-labs/flung-8b" rel="noopener">FLUNG 8B</a>, <a href="https://huggingface.co/Maincode/Matilda-Quokka-1-40B" rel="noopener">Matilda Quokka 1 40B</a>, <a href="https://huggingface.co/perplexity-ai/hydra-1-flash" rel="noopener">Hydra 1 Flash</a>, <a href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion" rel="noopener">ZAYA1.5 8B Diffusion</a>, <a href="https://huggingface.co/inclusionAI/Ling-3.2-flash" rel="noopener">Ling 3.2 Flash</a>, <a href="https://huggingface.co/PrimeIntellect/INTELLECT-4" rel="noopener">INTELLECT-4</a>, <a href="https://huggingface.co/inclusionAI/LingSante-3.1-flash" rel="noopener">LingSante 3.1 Flash</a>, <a href="https://huggingface.co/KRAFTON/Raon-1-mini" rel="noopener">Raon-1 mini</a>, <a href="https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1" rel="noopener">Bienenelfe 1.1</a>, <a href="https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini" rel="noopener">Bienenelfe Mini</a>, <a href="https://huggingface.co/ai-sage/GigaChat4-37B-A4B" rel="noopener">GigaChat 4 37B-A4B</a>, <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16" rel="noopener">Nemotron Dory 2.0 4B</a>, <a href="https://huggingface.co/tencent/Hy4.1-flash" rel="noopener">Tencent Hy4.1-flash</a>, <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16" rel="noopener">Nemotron 3.5 Bolt E2B</a></li><li><strong>Coding:</strong> <a href="https://huggingface.co/RecursiveSI/flint-v1.1" rel="noopener">Flint 1.1</a></li><li><strong>Vision:</strong> <a href="https://huggingface.co/allenai/Molmo3-8B" rel="noopener">Molmo 3 8B</a>, <a href="https://huggingface.co/allenai/Molmo3-4B" rel="noopener">Molmo 3 4B</a></li><li><strong>Document OCR:</strong> <a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b" rel="noopener">Granite Docling V2 2B</a>, <a href="https://huggingface.co/llamaindex/OCRia-nano" rel="noopener">OCRia-nano 1.5</a>, <a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8" rel="noopener">PaddleOCR-VL 1.8</a>, <a href="https://huggingface.co/llamaindex/OCRia-1" rel="noopener">OCRia-1</a>, <a href="https://huggingface.co/PleIAs/Pleias-OCR" rel="noopener">Pleias-OCR</a></li><li><strong>Embeddings:</strong> <a href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B" rel="noopener">Mistral Multimodal Embed 1B</a>, <a href="https://huggingface.co/google/embeddinggemma-biomed" rel="noopener">EmbeddingGemma Biomed</a>, <a href="https://huggingface.co/tencent/OmniEVIE-4B" rel="noopener">OmniEVIE 4B</a>, <a href="https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B" rel="noopener">WeMM-Embedding-Omni 0.9B</a>, <a href="https://huggingface.co/tencent/WeMM-Embedding-Omni-9B" rel="noopener">WeMM-Embedding-Omni 9B</a></li><li><strong>Rerankers:</strong> <a href="https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B" rel="noopener">Yuanbao Reranker v1.5 2B</a></li><li><strong>Speech to text:</strong> <a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" rel="noopener">Cohere Transcribe 2</a>, <a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano" rel="noopener">Cohere Transcribe 2 Nano</a>, <a href="https://huggingface.co/ai-sage/GigaAM-v4" rel="noopener">GigaAM v4</a>, <a href="https://huggingface.co/ai-sage/GigaAM-Multilingual-v2" rel="noopener">GigaAM Multilingual v2</a>, <a href="https://huggingface.co/SperoAI/odesa-1-pro" rel="noopener">Odesa-1 Pro</a>, <a href="https://huggingface.co/dots-studio/dots.scribe" rel="noopener">dots.scribe</a></li><li><strong>Text to speech:</strong> <a href="https://huggingface.co/naklecha/caramel-2" rel="noopener">Caramel-2</a>, <a href="https://huggingface.co/Zyphra/ZONOS3-Small" rel="noopener">ZONOS3 Small</a>, <a href="https://huggingface.co/neuphonic/neutts-mini-1" rel="noopener">NeuTTS Mini 1</a>, <a href="https://huggingface.co/KittenML/kitten-tts-2-mini" rel="noopener">Kitten TTS 2 Mini</a>, <a href="https://huggingface.co/KittenML/kitten-tts-2-nano" rel="noopener">Kitten TTS 2 Nano</a></li><li><strong>Translation:</strong> <a href="https://huggingface.co/tencent/Hy-MT3-30B-A3B" rel="noopener">Hy-MT3 30B-A3B</a>, <a href="https://huggingface.co/tencent/Hy-MT3-1.8B" rel="noopener">Hy-MT3 1.8B</a>, <a href="https://huggingface.co/pfnet/plamo-3-translate-0.8b" rel="noopener">PLaMo 3 Translate 0.8B</a>, <a href="https://huggingface.co/tencent/Hy-MT3-7B" rel="noopener">Hy-MT3 7B</a>, <a href="https://huggingface.co/pfnet/plamo-3-translate-31b" rel="noopener">PLaMo 3 Translate 31B</a>, <a href="https://huggingface.co/pfnet/plamo-3-translate-8b" rel="noopener">PLaMo 3 Translate 8B</a>, <a href="https://huggingface.co/pfnet/plamo-3-translate-2b" rel="noopener">PLaMo 3 Translate 2B</a></li><li><strong>Image to SVG:</strong> <a href="https://huggingface.co/baidu/Unlimited-SVG" rel="noopener">Unlimited-SVG</a></li></ul></article>
-    <article class="card"><h3>Two new model types</h3><ul>
-      <li><strong>Translation</strong> (46 models), ranked by Translate Bench, a one-person benchmark that publishes all its results. General models it tested, such as Gemma 4, are included.</li>
-      <li><strong>Image to SVG</strong> (7 models). We found no independent leaderboard that ranks them, so they are listed by downloads, without scores.</li></ul>
-      <h3 style="margin-top:18px">Benchmark updates</h3><ul>
-      <li>OCRBench v2.2 replaced v2 with a harder, re-checked test set and scores eight of the open models listed here. The old results are kept separately.</li>
-      <li>On Artificial Analysis's coding agent index, DeepSeek V4.1 Flash (1214) now has the highest score among the open models, just ahead of Kimi K3.1 Pro.</li>
-      <li>The MTEB and ViDoRe embedding and reranking scores were worked out again from the maintainers' latest results, which gave more models a score.</li>
+    <article class="card"><h3>What else changed</h3><ul>
+      <li><strong>Two new model types.</strong> Translation (46 models) is ranked by Translate Bench, a one-person benchmark that publishes all its results. Image to SVG (7 models) has no independent leaderboard, so models are listed by downloads.</li>
+      <li><strong>Coding agents.</strong> DeepSeek V4.1 Flash (1214) now leads the open models on Artificial Analysis's coding agent index, just ahead of Kimi K3.1 Pro.</li>
+      <li><strong>Reading text in images.</strong> OCRBench v2.2 replaced v2 with a harder test set. The old results are kept separately.</li>
+      <li><strong>Licences.</strong> Fifteen models moved from free to "with conditions", because a use policy applies or the model they were built on has stricter terms. They include Inkling, Muse Glimmer, Apertus and VibeVoice.</li>
+      <li><strong>Not listed yet.</strong> MiniMax M4, Kimi K3.2 Flash and Step 5 appear on benchmark boards, but their weights were not on Hugging Face as of December 24, 2026.</li></ul>
+      <details class="os-acc os-acc-in"><summary>More benchmark changes</summary><ul>
       <li>Artificial Analysis replaced version 5.0.2 of its Intelligence Index with 5.1.1, which scores most models about two points lower. The old results are kept as a separate benchmark, and the two should not be compared.</li>
       <li>LiveBench's December 16 release changed its coding and design tasks, and the Vals Index moved to version 2.3. Models they did not run again have lost those scores.</li>
       <li>The Open ASR multilingual average now covers 15 languages instead of 8, and the Open TTS error rates were re-scored with a set of hard sentences. Both columns were replaced in full.</li>
-      <li>Checked, with nothing new to add: SWE-bench Verified, Aider, OpenCompass, olmOCR-Bench and the Agentset reranker board.</li></ul>
-      <h3 style="margin-top:18px">Licence changes</h3><ul>
-      <li>Fifteen models moved from free to "with conditions" because a use policy applies or the model they were built on has stricter terms. They include Inkling, Muse Glimmer, Apertus and VibeVoice.</li></ul>
-      <h3 style="margin-top:18px">Not listed yet</h3><ul>
-      <li>MiniMax M4, Kimi K3.2 Flash and Step 5 appear on benchmark boards, but their developers had not published the weights on Hugging Face as of December 24, 2026.</li></ul></article>
+      <li>The MTEB and ViDoRe scores were worked out again from the maintainers' latest results, which gave more models a score.</li>
+      <li>Checked, with nothing new to add: SWE-bench Verified, Aider, OpenCompass, olmOCR-Bench and the Agentset reranker board.</li></ul></details></article>
   </div>
 </div></section>
 
 <section class="section sand" id="method" style="scroll-margin-top:84px"><div class="container">
-  <div class="section-head"><div class="stack"><p class="eyebrow">Methodology</p><h2 class="h-lg">How this database is built and checked.</h2></div>
-  <p>Data as of December 24, 2026. 1231 benchmark results across 52 benchmarks, each linked to the board it came from.</p></div>
-  <div class="os-cols">
-    <article class="card"><h3>Find the models</h3><p>Five research agents, one per model type, pulled Hugging Face's own lists of the most downloaded and trending models, checked every major developer's releases, and cross-checked the benchmark boards for open models we had missed. Only the developer's official repository is listed; fine-tunes, merges and re-uploads are not.</p></article>
-    <article class="card"><h3>Facts from the source</h3><p>Parameters, context length, licence, gated access and 30-day downloads come from Hugging Face's public data for each repository. Ollama tags and file sizes come from the Ollama library; hosted prices from OpenRouter. Release dates come from the developer, Epoch AI or Artificial Analysis where they give one; otherwise from the Hugging Face repository, as the day of its first upload or the month it was created. That can come a few weeks before the public launch.</p></article>
-    <article class="card"><h3>Scores from benchmark maintainers</h3><p>Rankings use results each benchmark publishes on its own board or data file. Scores developers report about their own models are not used. Where a board is run by a model's own developer, the details say so.</p></article>
-    <article class="card"><h3>Checked by a red team</h3><p>For the first edition in November 2026, three separate agents re-checked the data against the original sources: every score (958 results on 48 boards), every conditional or non-commercial licence plus the most downloaded ones, a random sample of model facts, and models that were missing. Their 105 findings were fixed before publishing, and 49 models were added. For the December 24 update, separate agents checked the work in three rounds: the new models' facts and licences and 665 scores; then the translation and image-to-SVG models and their scores; then the licences of all 470 models, by script and by reading the ones it flagged. Gated files could not be opened. Their corrections were applied, and an independent translation benchmark they found was added. The last scores added, from boards read again at the end of the update, were checked by script against each board but not by those agents.</p></article>
-    <article class="card"><h3>Memory is an estimate</h3><p>Memory needed is the published 4-bit file size where one exists, otherwise parameters × 0.6 GB per billion at 4-bit, × 1.07 at 8-bit and × 2 at 16-bit, plus room for the conversation. Real use depends on context length and software.</p></article>
-    <article class="card"><h3>Open weights is not open source</h3><p>Most models here publish their weights but not their training data, and many licences carry conditions such as user or revenue caps, use policies or regional limits. Each licence is summarised in plain words with a link to the full text. This is not legal advice; read the licence before building on a model.</p></article>
+  <div class="section-head"><div class="stack"><p class="eyebrow">Methodology</p><h2 class="h-lg">How it is built and checked.</h2></div>
+  <p>Data as of December 24, 2026. 1,231 benchmark results across 52 benchmarks, each linked to the board it came from.</p></div>
+  <div class="os-accs">
+    <details class="os-acc"><summary>How models are chosen</summary><p>Five research agents, one per model type, pulled Hugging Face's own lists of the most downloaded and trending models, checked every major developer's releases, and cross-checked the benchmark boards for open models we had missed. Only the developer's official repository is listed; fine-tunes, merges and re-uploads are not.</p></details>
+    <details class="os-acc"><summary>Where the facts come from</summary><p>Parameters, context length, licence, gated access and 30-day downloads come from Hugging Face's public data for each repository. Ollama tags and file sizes come from the Ollama library; hosted prices from OpenRouter. Release dates come from the developer, Epoch AI or Artificial Analysis where they give one; otherwise from the Hugging Face repository, as the day of its first upload or the month it was created. That can come a few weeks before the public launch.</p></details>
+    <details class="os-acc"><summary>Whose scores count</summary><p>Rankings use results each benchmark publishes on its own board or data file. Scores developers report about their own models are not used. Where a board is run by a model's own developer, the details say so.</p></details>
+    <details class="os-acc"><summary>How it was checked</summary><p>For the December 24 update, separate agents checked the work in three rounds: the new models' facts and licences and 665 scores; then the translation and image-to-SVG models and their scores; then the licences of all 470 models, by script and by reading the ones it flagged. Gated files could not be opened. Their corrections were applied, and an independent translation benchmark they found was added. The last scores added, from boards read again at the end of the update, were checked by script against each board but not by those agents.</p><p>For the first edition in November 2026, three separate agents re-checked the data against the original sources: every score (958 results on 48 boards), every conditional or non-commercial licence plus the most downloaded ones, a random sample of model facts, and models that were missing. Their 105 findings were fixed before publishing, and 49 models were added.</p></details>
+    <details class="os-acc"><summary>Open weights is not open source</summary><p>Most models here publish their weights but not their training data, and many licences carry conditions such as user or revenue caps, use policies or regional limits. Each licence is summarised in plain words with a link to the full text. This is not legal advice; read the licence before building on a model.</p></details>
+    <details class="os-acc" id="benchmarks"><summary>All 52 benchmarks and their sources</summary><div class="ll-gloss"><div class="ll-tablewrap"><table class="ll-table os-stack os-btable"><thead><tr><th scope="col">Benchmark</th><th scope="col">What it measures</th><th scope="col" class="num">Models</th><th scope="col">Source</th></tr></thead><tbody id="btable"></tbody></table></div></div></details>
   </div>
-  <div class="ll-gloss"><h3>The benchmarks</h3><div class="ll-tablewrap"><table class="ll-table os-stack"><thead><tr><th scope="col">Benchmark</th><th scope="col">Model type</th><th scope="col">What it measures</th><th scope="col" class="num">Models</th><th scope="col">Source</th></tr></thead><tbody id="btable"></tbody></table></div></div>
   <div class="card gr-disclaimer" role="note" aria-label="Disclaimer" style="margin-top:28px">
     <h3>Read the numbers with care</h3>
     <p>Benchmarks measure narrow tasks under one set of conditions, and gaps of a few points are often within the margin of error. Many open models are tested on only some boards, so a missing score means "not tested", not "weak". Hugging Face's own Open LLM Leaderboard has not been updated since March 2025 and is not used. SWE-bench Verified has added no new results since February 2026, so it cannot rank this year's models. A model that ranks first here may not be the best on your own documents and data. This page is general information, not purchasing or legal advice. Chmltech has no commercial relationship with any listed developer or benchmark.</p>
@@ -249,7 +252,7 @@
   </div>
 </footer>
 <script src="assets/js/main.js?v=60d2bb4b" defer></script>
-<script src="assets/js/os-llm.js?v=9f19fd56" defer></script>
+<script src="assets/js/os-llm.js?v=26c42560" defer></script>
 <script src="assets/js/funding-match.js?v=738e48dc" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
