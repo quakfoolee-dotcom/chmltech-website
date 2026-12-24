@@ -100,7 +100,7 @@ for r, n in NEW.items():
     m['params_total_b'] = n.get('params_total_b') or (round(st['p'] / 1e9, 2) if st.get('p') else None)
     for k, v in dict(params_active_b=None, context_tokens=None, modalities_out=['text'], reasoning='n/a', ollama=None, ollama_cloud_only=None, gguf_q4_gb=None, gguf_q4_source=None).items(): m.setdefault(k, v)
     if m.get('type') is None: m['type'] = 'general-vlm' if 'vision' in m['tasks'] else None
-    m.update(license_url=f'https://huggingface.co/{r}', legacy=False, added=DAY, found_by=['refresh-2026-12-24'], sources=[f'https://huggingface.co/{r}'],
+    m.update(license_url=f'https://huggingface.co/{r}', legacy=n.get('legacy', False), added=DAY, found_by=['refresh-2026-12-24'], sources=[f'https://huggingface.co/{r}'],
              released_quality='repo' if re.search('HF repo creation|weights were published', n['released_source']) else 'pub')
     m['scores'] = [rec(b, B[b][x]) for b, x in bd.items() if x in B.get(b, {}) and b != 'aa_index']
     d['models'].append(m); by[r] = m

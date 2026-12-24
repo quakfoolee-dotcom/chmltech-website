@@ -1,5 +1,14 @@
 # Changelog
 
+## V5.180 — 2026-12-24
+- **Open-Source LLM Leaderboard: two new model types, Translation (28 models) and Image to SVG (6 models).** 460 models in total.
+  - Translation: Hy-MT3 and Hy-MT2, TranslateGemma, North Small Translate, Index-Translate, MiLMMT-46, PLaMo 3 Translate, Seed-X, Tower+, Sarvam-Translate, NLLB-200, MADLAD-400 and OPUS-MT English/French.
+  - Image to SVG: Unlimited-SVG, StarVector, OmniSVG 1.1 and InternSVG.
+  - No independent board gives either type one overall ranking, so they are listed by downloads without scores, and the page says why. Developers' own results are not used.
+- The explorer, charts and "Can I run it?" panel handle types without a benchmark.
+- Details of the models added in this snapshot show a "Good to know" note (limits, base model, intended use).
+- Checked by script against model cards and in a browser; not reviewed by a red team.
+
 ## V5.179 — 2026-12-24
 - **Open-Source LLM Leaderboard: Chat tab now opens on the Artificial Analysis Intelligence Index** instead of Arena Text, so new models such as DeepSeek V4.1 Flash (1214), GLM-5.4 and Amazon Ergo show first. The "Can I run it?" panel still ranks chat on Arena Text, because few small models have an Index result.
 - **Red-team check of the December 24 update** by two independent agents (facts and licences of all 48 new models; 665 scores). Corrections applied:

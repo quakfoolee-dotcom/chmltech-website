@@ -1,5 +1,8 @@
 # Open-Source LLM Leaderboard — page changelog
 
+## Site V5.180 — 2026-12-24
+- Two types without a benchmark added: translation and image to SVG (460 models). Settings: `NO_BENCH` in config.py. "Good to know" notes shown.
+
 ## Site V5.179 — 2026-12-24
 - Chat tab opens on the AA Intelligence Index; red-team corrections applied; five more models (426). Details in the site CHANGELOG.
 
