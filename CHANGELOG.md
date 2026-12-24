@@ -1,5 +1,17 @@
 # Changelog
 
+## V5.173 — 2026-12-23
+- **Four new free courses (42 in total)** for the topics that had the fewest courses. Sources in `content/courses/src/` (`<name>.py` and `<name>_deep.py`):
+  - Pricing and Profit Margins for SMEs; Business Strategy and Annual Planning for SMEs (Business & strategy).
+  - From Owner-Operator to Leader (Leadership).
+  - Managing Capital and Equipment Projects (Project management).
+- **Deeper course format.** Same 16 lessons, three labs and six figures as the V5.170 courses, plus: "Go deeper" sections in 10 or 11 lessons, 28 to 30 practice problems with worked answers, a capstone case with model answers, and an Excel workbook (`assets/downloads/Chmltech_*_Workbook.xlsx`).
+- **Course player** (`assets/js/course.js`): `case` lab type; exam question bank (`exam_draw`: 20 of 40 questions, five from each module, unseen questions first on a retake); four new calculators.
+- **Course pages** (`content/gen/course_page.py`): `deeper`, `practice`, `workbook`, `time_text`, `exam_draw` and `cert_title` fields. The certificate for From Owner-Operator to Leader reads "Owner-Operator to Leader", because the certificate number is made from the title's initials.
+- **Fix, all course pages:** the search description no longer stops in the middle of a word.
+- **Course finder:** the Owner Essentials path now has the pricing, strategy and leadership courses (Digital Automation for SMEs left this path), and the Improvement Project Leader path has the capital projects course.
+- **Review:** each course had two independent red team checks, with fixes applied. The last round of fixes was tested but not reviewed again. Workbooks were tested in LibreOffice, not in Microsoft Excel.
+
 ## V5.172 — 2026-12-23
 - **New nine-part Insights series: "AI Readiness series"**, the hands-on work of getting a small or mid-sized business ready for AI. One fictional example company (Alderlight Fixtures) runs through all nine parts, and each part has an interactive tool:
   - Part 1, "What an AI Readiness Assessment Covers, and What You Should Have at the End" (`post/ai-readiness-preparing-your-organization-for-successful-ai-adoption`; rewrite of a June 2026 post at the same address)
