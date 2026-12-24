@@ -261,6 +261,21 @@ def near(a, b):
     return abs(a["v"] - b["v"]) <= 0.03 * abs(a["v"])
 
 
+def chart_defaults(models):
+    """Models each chart opens with. Worked out from the data on every build, so the newest releases show without editing the page.
+    studio (effort curves and Compare tab): the newest Frontier model of each lab in LABS, then their most recent other releases, five in all.
+    headline: the newest Frontier model of each lab, plus the open-weight model with the highest AA Index.
+    Only current models (not superseded, not limited access) with an effort curve on the AA Index qualify."""
+    LABS, B = ("OpenAI", "Anthropic", "Google"), "aa_index"
+    ok = [m for m in models if not m.get("superseded") and m.get("status") != "Limited access" and len(m["s"].get(B, {}).get("alt") or []) >= 2]
+    ok.sort(key=lambda m: (m["released"] or "", m["s"][B]["v"]), reverse=True)  # newest first; same day: higher Index first
+    flag = [next((m["id"] for m in ok if m["dev"] == d and m["tier"] == "Frontier"), None) for d in LABS]
+    flag = [i for i in flag if i]
+    rest = [m["id"] for m in ok if m["dev"] in LABS and m["id"] not in flag]
+    opens = sorted((m for m in ok if m["access"] == "Open weights"), key=lambda m: -m["s"][B]["v"])
+    return dict(studio=flag + rest[:5 - len(flag)], headline=flag + [m["id"] for m in opens[:1]])
+
+
 def compact(D):
     """Small dated copy of a snapshot for trend charts (V5.47): per model the price and each board's ranked value, setting and cost."""
     keep = ("id", "name", "dev", "tier", "access", "released", "pin", "pout")
@@ -502,7 +517,7 @@ def build():
         hb = next(b["hb"] for b in benches if b["id"] == g["bench"])
         t = sorted([m["s"][g["bench"]] for m in models if g["bench"] in m["s"]], key=lambda r: -r["v"] if hb else r["v"])[:2]
         g["close"] = ("range" if t[0].get("ci95") and t[1].get("ci95") else "pct") if near(*t) else None
-    out = dict(collected=COLLECTED, as_of=AS_OF, default_benchmark="aa_index", models=models, benchmarks=benches, groups=GROUPS, method_steps=STEPS, disclaimer=DISCLAIMER, changes=changes, board_news=BOARD_NEWS)
+    out = dict(collected=COLLECTED, as_of=AS_OF, default_benchmark="aa_index", chart_defaults=chart_defaults(models), models=models, benchmarks=benches, groups=GROUPS, method_steps=STEPS, disclaimer=DISCLAIMER, changes=changes, board_news=BOARD_NEWS)
     json.dump(out, open(os.path.join(HERE, "llm.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     archive(out)
     print(f"llm.json: {len(models)} models, {len(benches)} benchmarks, {sum(len(m['s']) for m in models)} results")
