@@ -4,13 +4,14 @@ For every website domain in assets/data/ai-tools.json it tries, on that domain o
   1. the largest <link rel="apple-touch-icon" | "icon"> declared on the homepage (same site or its own CDN subdomain),
   2. /apple-touch-icon.png,
   3. /favicon.ico.
-The image is resized to 64x64 (transparent padding, aspect kept) and saved as
+The image is trimmed of empty borders, squared and resized to at most 64x64 (aspect kept) and saved as
 assets/img/ai-tools/logos/<domain>.webp. assets/img/ai-tools/logos/manifest.json lists the domains that have a logo;
 the page generator (content/gen/ai_tools_page.py) uses it, and tools without a logo keep their monogram tile.
 
 Logos are shown as supplied (never recoloured or redrawn), only to identify the product; the page carries a trademark note.
 Never fetches from third-party icon services; refuses redirects to other hosts, non-https URLs, private or local IP
-addresses, non-image responses and files over 2 MB. Hosts shared by many products (github.com, huggingface.co ...) are skipped. Existing files are kept unless --refresh is given.
+addresses, non-image responses and files over 2 MB. Hosts shared by many products (github.com, huggingface.co ...) are skipped, and so are
+icons that are white, or under 24px, and would not be legible on the tile. Existing files are kept unless --refresh is given.
 
 Run (needs Pillow; done by .github/workflows/ai-logos.yml):
   python3 scripts/fetch_ai_logos.py [--refresh] [--limit N]
@@ -18,6 +19,7 @@ then: python3 content/gen/ai_tools_page.py && python3 content/gen/seo_pass.py .
 """
 import io, json, os, re, sys, socket, ipaddress, urllib.request, urllib.parse, concurrent.futures as cf
 from html.parser import HTMLParser
+from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(ROOT, "assets", "data", "ai-tools.json")
@@ -25,6 +27,9 @@ OUT = os.path.join(ROOT, "assets", "img", "ai-tools", "logos")
 UA = "Mozilla/5.0 (compatible; ChmltechLogoBot/1.0; +https://www.chmltech.com/ai-tools)"
 SIZE = 64
 MAX_BYTES = 2_000_000
+MIN_SIDE = 24  # smaller icons blur in the 28px tile; the monogram reads better
+# hosts whose icon belongs to the documentation host, not to the tool
+SKIP_HOSTS = (".readthedocs.io",)
 
 
 def public_host(host):
@@ -87,21 +92,33 @@ def same_site(url, dom):
     return h == dom or h.endswith("." + dom) or h == "www." + dom
 
 
+def tidy(im):
+    """Cut empty borders and square the icon, so every logo fills its tile. Raises ValueError for icons that would not be legible."""
+    im = im.convert("RGBA")
+    box = im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()
+    if not box:
+        raise ValueError("empty")
+    im = im.crop(box)
+    if max(im.size) < MIN_SIDE:
+        raise ValueError("too small")
+    grey = Image.alpha_composite(Image.new("RGBA", im.size, (255, 255, 255, 255)), im).convert("L")
+    if sum(grey.histogram()[:225]) < 0.01 * im.size[0] * im.size[1]:
+        raise ValueError("white icon: invisible on the white tile")
+    im.thumbnail((SIZE, SIZE), Image.LANCZOS)
+    side = max(im.size)
+    canvas = Image.new("RGBA", (side, side), (255, 255, 255, 0))
+    canvas.paste(im, ((side - im.size[0]) // 2, (side - im.size[1]) // 2))  # no mask: a mask would apply the transparency twice
+    return canvas
+
+
 def to_webp(raw, path):
-    from PIL import Image
     Image.MAX_IMAGE_PIXELS = 4096 * 4096
     im = Image.open(io.BytesIO(raw))
     if getattr(im, "n_frames", 1) > 1:
         im.seek(0)
     if im.format == "ICO":
         im = max((Image.open(io.BytesIO(raw)).ico.getimage(s) for s in im.ico.sizes()), key=lambda i: i.size[0])
-    im = im.convert("RGBA")
-    if im.size[0] < 16:
-        raise ValueError("too small")
-    im.thumbnail((SIZE, SIZE), Image.LANCZOS)
-    canvas = Image.new("RGBA", (SIZE, SIZE), (255, 255, 255, 0))
-    canvas.paste(im, ((SIZE - im.size[0]) // 2, (SIZE - im.size[1]) // 2), im)
-    canvas.save(path, "WEBP", quality=88, method=6)
+    tidy(im).save(path, "WEBP", quality=90, method=6)
 
 
 def fetch(dom, refresh):
@@ -134,7 +151,7 @@ def main():
     limit = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
     os.makedirs(OUT, exist_ok=True)
     # only domains that belong to one product's vendor (the data marks shared hosts such as github.com with logo=false)
-    doms = sorted({t["dom"] for t in json.load(open(DATA, encoding="utf-8"))["tools"] if t.get("dom") and t.get("logo")})[:limit]
+    doms = sorted({t["dom"] for t in json.load(open(DATA, encoding="utf-8"))["tools"] if t.get("dom") and t.get("logo") and not t["dom"].endswith(SKIP_HOSTS)})[:limit]
     res = {}
     with cf.ThreadPoolExecutor(12) as ex:
         for dom, st in ex.map(lambda d: fetch(d, refresh), doms):
