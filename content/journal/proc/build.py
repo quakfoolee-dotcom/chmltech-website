@@ -49,6 +49,9 @@ Reuses the operations builder (content/journal/ops/build.py: TEX equations, CODE
   i57 Packed bed pressure drop and inlet maldistribution (published Dec 23 2026; models/packedbed/, packedbed_figs.py)
   i58 Hydrogen leak in a vented enclosure (published Dec 23 2026; models/h2vent/, h2vent_figs.py)
   i59 Bubble column gas holdup (published Dec 23 2026; models/bubblecol/, bubblecol_figs.py)
+  i60 Who checked the numbers? Evidence on 41 physical AI deployments (published Dec 23 2026; models/evidence/, evidence_figs.py)
+  i61 Trained in simulation, tested elsewhere: a picking robot (published Dec 23 2026; models/simreal/, simreal_figs.py)
+  i62 Fixed robot, mobile robot or leased humanoid? (published Dec 23 2026; models/robotpay/, robotpay_figs.py)
 Models and downloadable code in content/journal/proc/models/<name>/.
 """
 import importlib.util, json, os, sys
@@ -58,7 +61,7 @@ import jmark, build
 spec = importlib.util.spec_from_file_location("opsbuild", os.path.join(HERE, "..", "ops", "build.py"))
 ops = importlib.util.module_from_spec(spec); spec.loader.exec_module(ops)
 
-PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25", "paper_v106_i26", "paper_v106_i27", "paper_v106_i28", "paper_v106_i31", "paper_v106_i34", "paper_v106_i35", "paper_v106_i37", "paper_v106_i38", "paper_v106_i39", "paper_v106_i40", "paper_v106_i41", "paper_v106_i42", "paper_v106_i43", "paper_v106_i44", "paper_v106_i46", "paper_v106_i47", "paper_v106_i48", "paper_v106_i49", "paper_v106_i50", "paper_v106_i51", "paper_v106_i52", "paper_v106_i53", "paper_v106_i54", "paper_v106_i57", "paper_v106_i58", "paper_v106_i59"]
+PAPERS = ["paper_v106_i19", "paper_v106_i20", "paper_v106_i21", "paper_v106_i22", "paper_v106_i23", "paper_v106_i24", "paper_v106_i25", "paper_v106_i26", "paper_v106_i27", "paper_v106_i28", "paper_v106_i31", "paper_v106_i34", "paper_v106_i35", "paper_v106_i37", "paper_v106_i38", "paper_v106_i39", "paper_v106_i40", "paper_v106_i41", "paper_v106_i42", "paper_v106_i43", "paper_v106_i44", "paper_v106_i46", "paper_v106_i47", "paper_v106_i48", "paper_v106_i49", "paper_v106_i50", "paper_v106_i51", "paper_v106_i52", "paper_v106_i53", "paper_v106_i54", "paper_v106_i57", "paper_v106_i58", "paper_v106_i59", "paper_v106_i60", "paper_v106_i61", "paper_v106_i62"]
 DATE = "2026-11-27"
 AUTHOR = dict(build.AUTHOR, division="Division of Clean Energy Technology Innovation")
 ASSETS = os.path.join(HERE, "..", "..", "..", "assets", "journal", "code")

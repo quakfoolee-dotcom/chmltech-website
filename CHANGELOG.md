@@ -1,5 +1,16 @@
 # Changelog
 
+## V5.175 — 2026-12-23
+- **Three new Chmltech Online Journal papers: Vol. 106, Issues 60–62, companions to the Physical AI series.** Each has a PDF and downloadable data or code.
+  - **Issue 60, "Who Checked the Numbers?"** (`post/who-checked-the-numbers-grading-the-published-evidence-on-41-physical-ai-deployments`): 41 published deployments graded on what they report; 16 gave no figure at all.
+  - **Issue 61, "Trained in Simulation, Tested Elsewhere"** (`post/trained-in-simulation-tested-elsewhere-how-a-picking-robot-loses-its-skill-and-what-wins-it-back`): a picking experiment run in simulation, with a second, altered simulation standing in for the site. No physical robot was used, and the paper says so.
+  - **Issue 62, "Fixed Robot, Mobile Robot or Leased Humanoid?"** (`post/fixed-robot-mobile-robot-or-leased-humanoid-payback-for-one-tote-moving-job-under-uncertainty`): payback for one tote-moving job; 18 of the 24 inputs are the author's judgment and are marked.
+  - Reference check and red team on the first drafts. The published text carries the fixes, which have not had a second independent review.
+  - Drafts carried the provisional numbers 56 to 58; renumbered because Issues 57 to 59 were published first. Issues 55 and 56 stay held.
+- New "Physical AI papers" series on the related cards: the three Vol. 105 papers and these three. The Vol. 105 papers' text is unchanged.
+- Sources: `content/journal/proc/paper_v106_i60.py` to `i62.py`, models in `content/journal/proc/models/{evidence,simreal,robotpay}/`, figures in `content/journal/figure-scripts/{evidence,simreal,robotpay}_figs.py` and `schem.py`.
+- Insights finder: the three papers join the reading list that holds the Physical AI series. Listing counts (305 articles), search titles, sitemap and llms.txt updated.
+
 ## V5.174 — 2026-12-23
 - **Four new free courses (42 in total)** for the topics that had the fewest courses. Sources in `content/courses/src/` (`<name>.py` and `<name>_deep.py`):
   - Pricing and Profit Margins for SMEs; Business Strategy and Annual Planning for SMEs (Business & strategy).

@@ -1,0 +1,606 @@
+{
+ "slug": "trained-in-simulation-tested-elsewhere-how-a-picking-robot-loses-its-skill-and-what-wins-it-back",
+ "volume": 106,
+ "issue": 61,
+ "published": "2026-12-23",
+ "revised": "2026-12-23",
+ "title": "Trained in Simulation, Tested Elsewhere: How a Picking Robot Loses Its Skill and What Wins It Back",
+ "short_title": "Sim-to-Real: How a Picking Robot Loses Its Skill",
+ "meta": "Four robots held every part in a tidy scene and 64% to 89% on an unfamiliar site. Where they gripped the part explained most of the gap.",
+ "author": {
+  "name": "Quak Foo Lee",
+  "role": "Chief Technology Officer",
+  "org": "Chmltech Ltd.",
+  "division": "Division of Artificial Intelligence and Machine Learning",
+  "location": "Vancouver, BC, Canada"
+ },
+ "abstract": "A robot that learns in simulation is usually shown working in tidy surroundings. This paper asks what is left elsewhere. Four versions of a robot that picks a steel bracket from a tray were trained in simulation, each on 24,000 practice picks with one more kind of variation than the last, and compared with a rule written by hand. No real robot was used: the unfamiliar site is a second, harder simulation kept out of training. All robots held every one of 600 parts in tidy scenes. At the site they held 64%, 68%, 84% and 89%. Varied light and gray tones, the usual first step, added 4 points; varied friction, size and camera position added 16. When every robot was made to grip near the balance point of the part, that advantage vanished and all held about 91%: where to hold is what the better robots had learned. Moving the grip of the hand-written rule by 12 mm took it from 78% to 91%. The first robot was close to 100% sure of its picks while it dropped more than a third. Up to 800 practice picks at the site helped the weakest robot by 12 points and the better one little. One part in one simulated cell is a narrow basis. It suggests visiting first, fixing the cell, and changing conditions on purpose and counting before any more training.",
+ "keywords": [
+  "simulation to reality",
+  "domain randomization",
+  "robotic grasping",
+  "physical AI",
+  "bin picking",
+  "robot testing",
+  "model confidence"
+ ],
+ "sections": [
+  {
+   "num": "1",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "p": "A robot that learned to pick parts in simulation works well in the simulation. The demonstration that follows is usually filmed there, or in a laboratory made to resemble it. What a plant wants to know is what happens on its own bench, with its own lamps, oil and clutter."
+    },
+    {
+     "p": "The drop between the two has a name, the simulation-to-reality gap, and an earlier issue of this journal set out its causes [1]. The common remedy is to vary the simulation during training, so that the real world looks like one more variation. Tobin and colleagues did this for pictures and located objects on a real table without any real training images [2]. Peng and colleagues did it for mass, friction and delay [3]. A survey lists many descendants [4]. The remedy works often enough to have become routine. How much of it a given job needs, and which part, is less often measured."
+    },
+    {
+     "p": "This paper measures it for one small job. Four versions of the same picking robot are trained in simulation, each with one more kind of variation than the last. They are compared with a rule written by hand, first in a tidy scene and then under conditions that differ from it. Four questions follow from what a buyer has to decide:"
+    },
+    {
+     "list": [
+      "Which changes on site hurt, and which do not?",
+      "Does a perfect score in a tidy scene say anything about the site?",
+      "Does the robot know when it is out of its depth?",
+      "What do some practice picks at the site add?"
+     ],
+     "ordered": false
+    },
+    {
+     "p": "<strong>No real robot was used.</strong> The \"site\" is a second simulation, harder than the training scenes and kept out of all training. That makes every condition controllable and every pick repeatable. It also means that the numbers describe a gap between two simulations. A real site holds effects that neither simulation has, so the size of the gap there may be quite different. Section 5 returns to this."
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "The Job and the Robots",
+   "blocks": [
+    {
+     "h3": "2.1 One pick"
+    },
+    {
+     "p": "The part is an L-shaped steel bracket 70 mm long and about 186 g in weight, lying on a tray. A camera above takes one gray picture of 80 by 80 pixels, 2 mm to the pixel. The robot chooses a place and an angle, closes a two-finger gripper with 6 N on each finger, lifts the part 100 mm, moves it 100 mm sideways and back in about half a second, and has succeeded if exactly one bracket has come up and is still held and level. Where several brackets lie on the tray, any one of them will do. The physics and the pictures both come from the MuJoCo simulator [5]. Figure 1 shows one pick."
+    },
+    {
+     "fig": {
+      "n": 1,
+      "id": "s1-one-pick",
+      "caption": "One pick, from picture to outcome.",
+      "alt": "Diagram in four steps. A gray camera picture of an L-shaped bracket; a map of the tray in blue where darker places are more likely to hold, with a cross at the chosen place; a gripper that closes, lifts and moves sideways; and two outcomes, held or dropped. A bar below says that outcomes of 24,000 practice picks are used in training and nothing is fed back in testing.",
+      "source": ""
+     }
+    },
+    {
+     "h3": "2.2 Four learned robots"
+    },
+    {
+     "p": "Each learned robot is a small neural network that looks at a window of the picture and estimates the chance that a grasp there will hold. At work it scores 7,938 places and angles and takes the best. This is the plan of Dex-Net and similar systems [6], scaled down to train on an ordinary processor."
+    },
+    {
+     "p": "The four differ only in the scenes they practiced in. Each saw 6,000 pictures and made four practice picks on each, 24,000 in all, at places set by a script that knew where the part lay: half spread at random around it, half close to grips that make sense on one leg or the other. Between 23% and 32% of them held. Every version was trained three times from different starting values, because one training run can be lucky. The three share the same practice picks."
+    },
+    {
+     "list": [
+      "<strong>Tidy scene only.</strong> The bracket anywhere on a clean dark tray under a steady lamp.",
+      "<strong>Plus varied looks.</strong> The brightness and place of the lamp, shadows, shine, camera noise, and the gray of tray and part change from picture to picture.",
+      "<strong>Plus varied mechanics.</strong> Also friction from 0.15 to 0.70, part size within 10%, grip force from 5 to 7 N, a camera up to 6 mm out of place and 12 mm too high or low, and a hand turned by up to 4 degrees.",
+      "<strong>Plus marks and neighbors.</strong> Also scratches and stains on the tray, slight blur, and up to two other brackets close by. This is what a visit to the site would have shown."
+     ],
+     "ordered": false
+    },
+    {
+     "p": "Figure 2 gives examples."
+    },
+    {
+     "fig": {
+      "n": 2,
+      "id": "s2-what-each-robot-saw",
+      "caption": "What the robots saw in training, and the site they were tested on. The set with varied looks is drawn like the second row.",
+      "alt": "Grid of small gray pictures in four rows. Tidy scene: a light bracket on a uniform dark tray. Varied looks and mechanics: brightness and shadows differ from picture to picture. With marks and neighbors: stains, scratches and other brackets appear. The site: dim, stained trays with shadows and other brackets close by.",
+      "source": ""
+     }
+    },
+    {
+     "h3": "2.3 A rule written by hand"
+    },
+    {
+     "p": "The comparison is what a careful engineer could write in a day or two. It splits the picture into light and dark at a level set from the picture itself [7], slides the known outline of the bracket over it to find the best match, and grips the bracket at a place taught once: on the long leg, a little outside its middle. It has no training and one taught point."
+    },
+    {
+     "p": "A second benchmark is given the exact position of the part. It shows what is left when seeing is perfect, so that all remaining losses are losses of grip."
+    },
+    {
+     "h3": "2.4 Tests"
+    },
+    {
+     "p": "Every robot meets the same scenes and the same pictures. The tests are 600 picks in tidy scenes, 200 picks for each of 23 single changes, and 600 picks at the site. For the learned robots each figure is the mean of the three networks. Intervals are 95%: Wilson's for a single robot [8], and for the learned ones intervals found by redrawing networks and scenes at random. With three networks these are rough, and they leave out what a different set of practice picks would have changed."
+    },
+    {
+     "p": "At the site everything is a little off at once. Friction is between 0.19 and 0.40, grip force between 5 and 6.5 N, and part size within 4%. The tray has stains of the same kind as the fourth robot saw, though none of the same ones. The lamp stands to one side with shadows on. The camera has moved 3 mm sideways and up to 8 mm in height, its picture is slightly blurred, and the hand is turned by a degree or two. There are none, one or two neighbors."
+    },
+    {
+     "p": "A fourth test gives each learned robot 200 fresh scenes of the kind it was trained on."
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "Results",
+   "blocks": [
+    {
+     "h3": "3.1 The tidy score says nothing"
+    },
+    {
+     "p": "In tidy scenes every robot held every part: 600 out of 600 for all twelve networks, and for the rule. Anyone shown only this test would call them equal."
+    },
+    {
+     "p": "At the site they held 64%, 68%, 84% and 89% (Table 1). The robot trained in the tidy scene dropped more than a third of its parts. Figure 3 shows the fall."
+    },
+    {
+     "table": {
+      "n": 1,
+      "caption": "Parts held in the tidy scene, in each robot's own kind of training scene, and at the site.",
+      "head": [
+       "Robot",
+       "Tidy scene",
+       "Own training scenes",
+       "Site",
+       "95% interval, site",
+       "How sure, site"
+      ],
+      "rows": [
+       [
+        "Tidy scene only",
+        "100%",
+        "100%",
+        "64%",
+        "60 to 68%",
+        "100%"
+       ],
+       [
+        "+ varied looks",
+        "100%",
+        "100%",
+        "68%",
+        "64 to 72%",
+        "100%"
+       ],
+       [
+        "+ varied mechanics",
+        "100%",
+        "88%",
+        "84%",
+        "81 to 87%",
+        "93%"
+       ],
+       [
+        "+ marks and neighbors",
+        "100%",
+        "85%",
+        "89%",
+        "87 to 92%",
+        "95%"
+       ],
+       [
+        "Written rule",
+        "100%",
+        "n/a",
+        "78%",
+        "74 to 81%",
+        "n/a"
+       ],
+       [
+        "Written rule, grip moved",
+        "100%",
+        "n/a",
+        "91%",
+        "89 to 93%",
+        "n/a"
+       ],
+       [
+        "Grip moved, pose known exactly",
+        "100%",
+        "n/a",
+        "92%",
+        "90 to 94%",
+        "n/a"
+       ]
+      ],
+      "note": "600 picks each for the tidy scene and the site, 200 for each network in its own training scenes. \"How sure\" is the network's own average estimate, at the site, that the grasp it chose would hold."
+     }
+    },
+    {
+     "fig": {
+      "n": 3,
+      "id": "fig1-the-gap",
+      "caption": "Parts held in the tidy test scene and at the site.",
+      "alt": "Chart with six columns. All six robots reach 100 percent in the tidy scene. At the site the tidy-trained robot falls to 64 percent, the one with varied looks to 68, with varied mechanics to 84, with marks and neighbors to 89, the written rule to 78, and the rule with its grip moved to 91. A dashed line at 92 percent marks the moved grip with the pose known exactly.",
+      "source": ""
+     }
+    },
+    {
+     "p": "All of them met the same scenes, so the steps between them can be compared on the same picks. Varied looks added 4 points (95% interval 1 to 8). Varied mechanics added 16 (13 to 19). Marks and neighbors added 5 more (3 to 7)."
+    },
+    {
+     "p": "The two better robots had harder lessons. In scenes of their own training kind they held 88% and 85%, partly because some parts there are too slippery for any grip. For the fourth robot the site was no harder than school."
+    },
+    {
+     "h3": "3.2 Light did not matter; grip and camera did"
+    },
+    {
+     "p": "Single changes show why. Figure 4 lists them. For light, lamp position, tray gray and tray marks it gives only the hardest level tried, because the easier ones were no different."
+    },
+    {
+     "fig": {
+      "n": 4,
+      "id": "fig2-success-by-condition",
+      "caption": "Parts held, in percent, after one change at a time. The last row changes everything at once.",
+      "alt": "Table drawn as a heat map with a row for each condition and a column for each robot. The rows for light, lamp, pale tray, marked tray and neighboring parts are at 98 to 100 percent for all robots. A camera knocked 9 mm lowers all that rely on the picture to between 47 and 69. Friction of 0.22 and parts 20 percent larger bring the two robots without varied mechanics down to between 14 and 24 percent and leave most of the others above 95. At friction 0.19 every robot scores zero.",
+      "source": ""
+     }
+    },
+    {
+     "p": "An eighth of the light, a lamp half a meter to one side, a pale tray, a stained tray and other brackets close by cost next to nothing, even to the robot that had seen only the tidy scene. The bracket stays the brightest thing in the picture, and each picture is brought to the same average and contrast before the network sees it. A shiny part on a shiny tray would be a different story. For this job, the variation most often recommended was the one least needed. It still gave 4 points at the site. The place of grip does not explain them, and this study cannot say what does."
+    },
+    {
+     "p": "What did hurt was physical."
+    },
+    {
+     "list": [
+      "<strong>Oily parts.</strong> At a friction of 0.25 the two robots without varied mechanics fell to 58% and 76%. The other two and the rule held everything. At 0.22 the rule began to slip as well, at 69%.",
+      "<strong>Larger parts.</strong> A bracket 20% larger is 73% heavier. The same two robots held 14% and 21%, the others 96% or more. No supplier's tolerance is that wide. The test stands for a wrong or heavier part in the tray.",
+      "<strong>A knocked camera.</strong> At 9 mm every robot that relies on the picture lost roughly a third to a half of its picks. Training with a camera up to 6 mm out of place did not help. If anything it hurt: the robots that had it held 52% and 47%, the one with varied looks alone 64%. Recalibration is the cure."
+     ],
+     "ordered": false
+    },
+    {
+     "p": "At a friction of 0.19 every robot scored zero, including the one that knew the exact position. Two fingers at 6 N can then carry about 2.3 N. The bracket weighs 1.8 N, and lifting it at the speed used here adds about 0.5 N, which is already too much. No choice of grip helps. A gentler movement does: at half the speed the moved grip held 100 parts out of 100. (At a quarter of the speed the part crept out of the fingers again, which may be a quirk of the simulated contact.)"
+    },
+    {
+     "h3": "3.3 What the better robots had learned"
+    },
+    {
+     "p": "The robot with varied mechanics took hold somewhere else."
+    },
+    {
+     "p": "In the tidy scene almost any grasp squarely on the bracket holds, so nothing in training favors one over another. The tidy robot gripped the short leg in 63% of its site picks. With friction and weight varied, poor grasps begin to slip in practice, and the network moved to the long leg in 69% of them, close to the point where the bracket balances. A part gripped there does not try to turn in the fingers."
+    },
+    {
+     "p": "That is only a pattern, so it was put to a test. Each network was run through the 600 site scenes again and allowed to choose only among grasps within 7 mm and 17 degrees of the balance grip on any bracket in view. (The simulation supplied the brackets' positions for this test only.) All four then held 91%. The 16 points that varied mechanics had added shrank to 0 (−1 to 1). The place of grip is what it had taught."
+    },
+    {
+     "p": "It also suggested a check on the rule. Its one taught point was put by eye, 6 mm outside the middle of the long leg, which happens to be away from the balance point. Figure 5 shows what other points would have given at the site, measured on 300 separate scenes with the position known."
+    },
+    {
+     "fig": {
+      "n": 5,
+      "id": "fig3-where-to-hold",
+      "caption": "Parts held at the site by place of grip on the long leg, with the position of the part known exactly.",
+      "alt": "Line chart. The horizontal axis is the place of grip in millimeters from the balance point; the vertical axis is parts held. The line rises to about 92 percent close to the balance point and falls to 80 percent at the taught place 15 millimeters away and below 30 percent at 27 millimeters.",
+      "source": ""
+     }
+    },
+    {
+     "p": "Moving the taught point by 12 mm, to the place on the leg nearest the balance point, took the rule from 78% to 91% on the test scenes, about two points ahead of the best learned robot (95% interval 0.5 to 3.9)."
+    },
+    {
+     "p": "This should not be read as a defeat for learning. The new point came from 2,400 simulated picks at the site, made after the first results were in, and the rule is also told the outline of the part. The simulation is what showed where the point should be. But the lesson, once found, could be carried by either robot. The moved grip has a price too: with the camera knocked 9 mm it held 48% where the old one held 69%."
+    },
+    {
+     "h3": "3.4 Sure and wrong"
+    },
+    {
+     "p": "A robot that knows its limits could stop and call for help. Figure 6 compares how sure the networks were with how often they were right."
+    },
+    {
+     "fig": {
+      "n": 6,
+      "id": "fig4-sure-and-wrong",
+      "caption": "How sure each network was that its grasp would hold, and how often it held.",
+      "alt": "Bar chart with four groups. In the tidy scene success is 100 percent and confidence between 95 and 100 percent. At the site the first two networks are still about 100 percent sure while holding 64 and 68 percent. The last two are 93 and 95 percent sure while holding 84 and 89 percent.",
+      "source": ""
+     }
+    },
+    {
+     "p": "At the site the tidy robot was on average 100% sure of its grasp and held 64%. Its confidence did not move when its performance fell by a third. A rule that stops the line when the network is unsure would almost never have stopped it."
+    },
+    {
+     "p": "The robots with varied mechanics were less extreme, at 93% and 95% sure, and still above what they achieved. That was not the site's doing: in their own training scenes they were as sure and did no better. Their estimates carry a weak signal. Given one pick that held and one that dropped, the network had rated the good one higher in 65% of the pairs, where guessing gives 50%. Picks they were at least 90% sure of held 86% and 90% of the time. The network's own estimate is no substitute for counting."
+    },
+    {
+     "h3": "3.5 Where the site's losses come from"
+    },
+    {
+     "p": "Table 2 splits the 600 site picks by what lay on the tray."
+    },
+    {
+     "table": {
+      "n": 2,
+      "caption": "Parts held at the site, in percent, by scene.",
+      "head": [
+       "Scenes",
+       "Picks",
+       "Tidy only",
+       "+ mechanics",
+       "+ marks, neighbors",
+       "Rule",
+       "Rule, grip moved"
+      ],
+      "rows": [
+       [
+        "Part lies alone",
+        "173",
+        "63",
+        "87",
+        "90",
+        "80",
+        "93"
+       ],
+       [
+        "One neighbor",
+        "209",
+        "64",
+        "82",
+        "88",
+        "75",
+        "89"
+       ],
+       [
+        "Two neighbors",
+        "218",
+        "64",
+        "83",
+        "90",
+        "79",
+        "92"
+       ],
+       [
+        "Friction under 0.26",
+        "191",
+        "27",
+        "56",
+        "69",
+        "40",
+        "75"
+       ],
+       [
+        "Friction 0.26 to 0.33",
+        "186",
+        "71",
+        "95",
+        "98",
+        "91",
+        "99"
+       ],
+       [
+        "Friction above 0.33",
+        "223",
+        "90",
+        "99",
+        "99",
+        "99",
+        "99"
+       ]
+      ],
+      "note": "Each group mixes all other site conditions. The first three rows and the last three rows each add up to 600 picks."
+     }
+    },
+    {
+     "p": "Friction does most of the damage. On the slipperiest third of the parts the tidy robot held 27% and the best learned robot 69%. On the least slippery third nearly every robot held 90% or more. Neighbors make little difference. With the grip moved and the position known exactly, 92% held. So about 3 points of the best robot's shortfall is in what it sees and where it chooses to grip, and 8 points in what this grip can hold at this force and speed."
+    },
+    {
+     "h3": "3.6 Practice at the site"
+    },
+    {
+     "p": "The usual next step is to let the robot practice where it will work. Each robot made up to 800 trial picks at the site, was trained further on the outcomes, and was then tested on 400 new site scenes. A third version skipped simulation and learned from site picks alone. Its picks were placed by the script of Section 2.2, which knows where the part lies, a help that no real site would give. Table 3 and Figure 7 give the results."
+    },
+    {
+     "table": {
+      "n": 3,
+      "caption": "Parts held at the site after practice there, in percent.",
+      "head": [
+       "Started from",
+       "No practice",
+       "50 picks",
+       "200 picks",
+       "800 picks"
+      ],
+      "rows": [
+       [
+        "Varied looks and mechanics",
+        "84 (79 to 88)",
+        "88 (84 to 91)",
+        "83 (81 to 86)",
+        "86 (84 to 88)"
+       ],
+       [
+        "Tidy scene only",
+        "63 (62 to 66)",
+        "68 (63 to 74)",
+        "70 (65 to 74)",
+        "75 (73 to 78)"
+       ],
+       [
+        "Nothing: site picks alone",
+        "n/a",
+        "66 (61 to 74)",
+        "62 (52 to 70)",
+        "65 (61 to 71)"
+       ]
+      ],
+      "note": "Mean of three networks, with the lowest and highest in parentheses. Each of the three has its own 400 test scenes, the same for every cell of the table. They are not the scenes of Table 1, so the first column differs a little from it."
+     }
+    },
+    {
+     "fig": {
+      "n": 7,
+      "id": "fig5-practice-at-the-site",
+      "caption": "Parts held at the site by number of practice picks made there. Small dots are single networks.",
+      "alt": "Line chart with none, 50, 200 and 800 practice picks on the horizontal axis and parts held at the site on the vertical axis. The robot started from varied mechanics goes from 84 percent to 88, 83 and 86. The one started from the tidy scene goes from 63 to 68, 70 and 75. Without simulation the result stays between 60 and 70.",
+      "source": ""
+     }
+    },
+    {
+     "p": "Practice helped the weak robot most. The tidy robot gained 12 points from 800 picks (95% interval 7 to 17), and at 75% was still behind where the robot with varied mechanics had started. That better robot gained 5 points after 50 picks (2 to 7) and showed no clear gain after 200 or 800. At one pick a minute, 800 picks take more than 13 hours of robot time, with a person to fetch the dropped parts."
+    },
+    {
+     "p": "Learning from the site alone reached 66% with 50 picks and did not improve with 800. Bousmalis and colleagues found that simulation, combined with a method that makes its pictures look real, could cut the real picks needed for a given performance by up to 50 times [9]. That was not measured here, but within the 800 picks and the simple recipe tried, a well-chosen simulation was worth more than practice on site."
+    },
+    {
+     "p": "Why more practice did not help more is not settled. One possible reason is that the camera cannot see oil: the same good grasp holds a dry part and drops an oily one, and the two pictures look alike. Others are that the practice picks crowd around what the robot already prefers, and that the way of retraining was poor. In the runs above half of every training batch came from the site. A gentler mix, one in eight, gave the better robot 3 points from 800 picks (1 to 5): more dependable, and small."
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "Discussion",
+   "blocks": [
+    {
+     "h3": "4.1 What this says about a demonstration"
+    },
+    {
+     "p": "Here a perfect score in the tidy scene carried no information. Twelve networks had it, and at the site the best of them was 28 points better than the worst. Published deployments seldom help: in a companion review of 41 of them, eight gave a success rate and three said how many attempts it rests on [10]. The useful question to a supplier is not how often the robot succeeds. It is which conditions were changed on purpose, by how much, and what the score was then. The research community has begun to ask its own authors for the same [11]."
+    },
+    {
+     "p": "None of these robots is ready to work alone, either. At 60 picks an hour, 89% held means six or seven parts an hour dropped or missed, and a person who has to stay close. Going from 89% to 99% is a matter of about ten times fewer failures. Better sight would not get there. Even with the position known exactly, this grip at this speed stops at 92%."
+    },
+    {
+     "h3": "4.2 What to vary"
+    },
+    {
+     "p": "The result does not say that looks never matter. In Tobin's work the real scenes held other objects and partly hidden ones, and the pose of the simulated camera was varied as well [2]. There, variation in looks was what made the transfer work. It says that the variation has to match what will differ on site, and that guessing can go wrong. Here two cheap tests, a drop of oil and a heavier part, would have pointed to friction and weight as the things to vary."
+    },
+    {
+     "p": "A visit to the site before training is cheap too. The fourth robot differs from the third only by things a visitor with a phone camera would have noticed, and gained 5 points. Fifty practice picks at the site gave the third robot about as much."
+    },
+    {
+     "h3": "4.3 Fix the cell first"
+    },
+    {
+     "p": "The largest losses found here have cures that involve no learning. A stiff camera mount and a weekly check should prevent the knocked camera. More grip force, a rubber pad or a slower lift should remove most of the slipping; of these only the slower lift was tried here. An article in our Insights series lists related measures, such as bolting down the camera and adding tray stops [12]. Learning earns its place on what remains."
+    },
+    {
+     "callout": "Before accepting a robot trained in simulation, change five things on purpose: oil on the part, a heavier part, a second part close by, the lamp, and the camera by a few millimeters. Count 50 picks for each. The change that hurts is the one to fix or to train for."
+    },
+    {
+     "h3": "4.4 How many picks a test needs"
+    },
+    {
+     "p": "With 50 picks and 40 held, the 95% interval runs from about 67% to 89%. Fifty picks each will usually tell a 64% robot from an 89% one, in nearly nine tries out of ten. That is enough to find a change that ruins performance, which is the purpose of the five tests above. To tell 80% from 90% takes about 200 picks for each robot, and 80% from 85% about 900. Methods that pair a few real trials with many simulated ones can save part of the testing; one recent study reported about 20% to 25% [13]."
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "Limits",
+   "blocks": [
+    {
+     "p": "<strong>The site is simulated.</strong> Nothing here was run on a robot. Both sides of the comparison share the same contact model, the same rigid fingers and the same idea of what a camera is. Real fingers bend and wear, oil is uneven, and light reflects in ways this renderer does not draw. The ranking of the robots may survive on hardware; the percentages should not be expected to."
+    },
+    {
+     "p": "<strong>The site was designed by the author.</strong> Its friction range was set after pilot runs, so that the test was neither trivial nor hopeless, and before any of the reported networks were trained. The third and fourth robots practiced on ranges of friction, size, force and camera position that include the site's. That is what a well-informed builder would do, and it favors them."
+    },
+    {
+     "p": "<strong>One part, one small network.</strong> A bracket with an awkward balance point rewards a well-chosen grip. A cube would not. A larger network trained on many objects may carry over better, and large real data sets exist: 50,000 tries in one early study [14] and more than 800,000 in another [15]. The rule needs an outline of the part, so it would have to be taught again for each new one. The learned robots would need new training as well."
+    },
+    {
+     "p": "<strong>One movement.</strong> Lift and swing always followed the same path at the same speed. At another speed the friction at which parts begin to slip would be different."
+    },
+    {
+     "p": "<strong>Some steps came after the first results.</strong> The moved grip, the test with the place of grip fixed, the gentler retraining and the slow lift were all added later, to explain what had been found. A first version of the study also counted a clean pick of a neighboring bracket as a failure. A review caught it, and everything the error touched was run again."
+    },
+    {
+     "p": "<strong>Three networks per version is few.</strong> The spread between them was small in the first tests and much larger after practice at the site. No correction was made for the number of comparisons. The step of 16 points would survive one; the two steps of 4 and 5 are less certain."
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "Conclusion",
+   "blocks": [
+    {
+     "p": "Four robots trained in simulation were equal at 100% in a tidy scene and held 64% to 89% of the parts at an unfamiliar, simulated site. Varied light and gray tones, the first thing usually tried, added little. Varied friction, size and camera position added 16 points, and a test with the place of grip fixed showed why: they had taught the robot to hold the part near its balance point. A hand-written rule that was given the same point did as well."
+    },
+    {
+     "p": "The robots gave almost no useful warning of their own failure. Practice on site helped less than varying the right things beforehand. For one part in one simulated cell that is a small basis for advice. The author's own order for a plant would be to visit, fix what can be fixed, change conditions on purpose and count, and only then to train for what is left."
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Lee, Q. F. (2026). Physical AI: Foundations, architectures and the simulation-to-reality gap. <em>Chmltech Online Journal, 105</em>(1).",
+   "url": "https://www.chmltech.com/post/physical-ai-foundations-architectures-and-the-sim-to-real-gap"
+  },
+  {
+   "text": "Tobin, J., Fong, R., Ray, A., Schneider, J., Zaremba, W., &amp; Abbeel, P. (2017). Domain randomization for transferring deep neural networks from simulation to the real world. <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>, 23–30.",
+   "url": "https://doi.org/10.1109/IROS.2017.8202133"
+  },
+  {
+   "text": "Peng, X. B., Andrychowicz, M., Zaremba, W., &amp; Abbeel, P. (2018). Sim-to-real transfer of robotic control with dynamics randomization. <em>IEEE International Conference on Robotics and Automation</em>, 3803–3810.",
+   "url": "https://doi.org/10.1109/ICRA.2018.8460528"
+  },
+  {
+   "text": "Zhao, W., Queralta, J. P., &amp; Westerlund, T. (2020). Sim-to-real transfer in deep reinforcement learning for robotics: A survey. <em>IEEE Symposium Series on Computational Intelligence</em>, 737–744.",
+   "url": "https://doi.org/10.1109/SSCI47803.2020.9308468"
+  },
+  {
+   "text": "Todorov, E., Erez, T., &amp; Tassa, Y. (2012). MuJoCo: A physics engine for model-based control. <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>, 5026–5033.",
+   "url": "https://doi.org/10.1109/IROS.2012.6386109"
+  },
+  {
+   "text": "Mahler, J., Liang, J., Niyaz, S., Laskey, M., Doan, R., Liu, X., Aparicio Ojea, J., &amp; Goldberg, K. (2017). Dex-Net 2.0: Deep learning to plan robust grasps with synthetic point clouds and analytic grasp metrics. <em>Robotics: Science and Systems XIII</em>.",
+   "url": "https://doi.org/10.15607/RSS.2017.XIII.058"
+  },
+  {
+   "text": "Otsu, N. (1979). A threshold selection method from gray-level histograms. <em>IEEE Transactions on Systems, Man, and Cybernetics, 9</em>(1), 62–66.",
+   "url": "https://doi.org/10.1109/TSMC.1979.4310076"
+  },
+  {
+   "text": "Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. <em>Journal of the American Statistical Association, 22</em>(158), 209–212.",
+   "url": "https://doi.org/10.1080/01621459.1927.10502953"
+  },
+  {
+   "text": "Bousmalis, K., Irpan, A., Wohlhart, P., Bai, Y., Kelcey, M., Kalakrishnan, M., et al. (2018). Using simulation and domain adaptation to improve efficiency of deep robotic grasping. <em>IEEE International Conference on Robotics and Automation</em>, 4243–4250.",
+   "url": "https://doi.org/10.1109/ICRA.2018.8460875"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Who checked the numbers? Grading the published evidence on 41 physical AI deployments. <em>Chmltech Online Journal, 106</em>(60).",
+   "url": "https://www.chmltech.com/post/who-checked-the-numbers-grading-the-published-evidence-on-41-physical-ai-deployments"
+  },
+  {
+   "text": "Kress-Gazit, H., Hashimoto, K., Kuppuswamy, N., Shah, P., Horgan, P., Richardson, G., Feng, S., &amp; Burchfiel, B. (2024). <em>Robot learning as an empirical science: Best practices for policy evaluation</em>. arXiv:2409.09491.",
+   "url": "https://arxiv.org/abs/2409.09491"
+  },
+  {
+   "text": "Lee, Q. F. (2026). <em>Train in simulation, work in reality: Why robot demos fail on site</em>. Chmltech Insights.",
+   "url": "https://www.chmltech.com/post/train-in-simulation-work-in-reality-why-robot-demos-fail-on-site"
+  },
+  {
+   "text": "Badithela, A., Snyder, D., Zha, L., Mikhail, J., O’Kelly, M., Dixit, A., &amp; Majumdar, A. (2025). <em>Reliable and scalable robot policy evaluation with imperfect simulators</em>. arXiv:2510.04354.",
+   "url": "https://arxiv.org/abs/2510.04354"
+  },
+  {
+   "text": "Pinto, L., &amp; Gupta, A. (2016). Supersizing self-supervision: Learning to grasp from 50K tries and 700 robot hours. <em>IEEE International Conference on Robotics and Automation</em>, 3406–3413.",
+   "url": "https://doi.org/10.1109/ICRA.2016.7487517"
+  },
+  {
+   "text": "Levine, S., Pastor, P., Krizhevsky, A., Ibarz, J., &amp; Quillen, D. (2018). Learning hand-eye coordination for robotic grasping with deep learning and large-scale data collection. <em>The International Journal of Robotics Research, 37</em>(4–5), 421–436.",
+   "url": "https://doi.org/10.1177/0278364917710318"
+  }
+ ],
+ "corrections": [],
+ "downloads": [
+  {
+   "file": "chmltech-sim-to-real-picking.zip",
+   "label": "The experiment",
+   "note": "Pick cell, robots, tests and results.json with every number in the paper (Python 3 with numpy, scipy, jax and mujoco)"
+  },
+  {
+   "file": "pick_cell_v106_i61.py",
+   "label": "The pick cell alone",
+   "note": "pickcell.py: scenes, pictures and grasps in MuJoCo"
+  }
+ ]
+}
