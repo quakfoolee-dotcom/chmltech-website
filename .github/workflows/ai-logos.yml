@@ -29,8 +29,8 @@ jobs:
         run: .venv/bin/python scripts/fetch_ai_logos.py ${{ inputs.refresh && '--refresh' || '' }}
       - name: Rebuild page
         run: |
-          python3 content/gen/ai_tools_page.py
-          python3 content/gen/seo_pass.py .
+          .venv/bin/python content/gen/ai_tools_page.py
+          .venv/bin/python content/gen/seo_pass.py .
       - name: Site checks
         run: node --test scripts/site-seo.test.mjs
       - name: Open pull request
@@ -41,7 +41,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           BR="ai-logos-$(date +%Y%m%d-%H%M)"
           git checkout -b "$BR"
-          git add assets/img/ai-tools/logos ai-tools.html sitemap.xml llms.txt
+          git add assets/img/ai-tools/logos ai-tools.html sitemap.xml llms.txt content/gen/lastmod.json
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git commit -m "AI tools landscape: fetch tool logos"
           git push origin "$BR"
