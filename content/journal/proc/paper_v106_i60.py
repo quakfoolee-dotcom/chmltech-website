@@ -11,8 +11,8 @@ _H = os.path.dirname(os.path.abspath(__file__)); _R = json.load(open(os.path.joi
 SLUG = 'who-checked-the-numbers-grading-the-published-evidence-on-41-physical-ai-deployments'
 PUBLISHED = "2026-12-23"
 META = dict(volume=106, issue=60,
-    title='Who Checked the Numbers? Grading the Published Evidence on 41 Physical AI Deployments',
-    short_title='Grading the Evidence on Physical AI Deployments',
+    title='How Strong Is the Evidence for Physical AI? A Review of 41 Published Deployments',
+    short_title='The Evidence for Physical AI: 41 Deployments Reviewed',
     meta='Of 41 named robot deployments, 16 published no operating figure and two gave the output, hours and human help that a payback sum starts from.',
     keywords=['physical AI', 'humanoid robots', 'evidence review', 'robot reliability', 'technology adoption', 'success rate', 'small and medium-sized enterprises'])
 DIVISION = "Division of Artificial Intelligence and Machine Learning"

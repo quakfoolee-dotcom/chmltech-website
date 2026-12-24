@@ -49,7 +49,7 @@ Reuses the operations builder (content/journal/ops/build.py: TEX equations, CODE
   i57 Packed bed pressure drop and inlet maldistribution (published Dec 23 2026; models/packedbed/, packedbed_figs.py)
   i58 Hydrogen leak in a vented enclosure (published Dec 23 2026; models/h2vent/, h2vent_figs.py)
   i59 Bubble column gas holdup (published Dec 23 2026; models/bubblecol/, bubblecol_figs.py)
-  i60 Who checked the numbers? Evidence on 41 physical AI deployments (published Dec 23 2026; models/evidence/, evidence_figs.py)
+  i60 How strong is the evidence for physical AI? 41 published deployments (published Dec 23 2026; models/evidence/, evidence_figs.py)
   i61 Trained in simulation, tested elsewhere: a picking robot (published Dec 23 2026; models/simreal/, simreal_figs.py)
   i62 Fixed robot, mobile robot or leased humanoid? (published Dec 23 2026; models/robotpay/, robotpay_figs.py)
 Models and downloadable code in content/journal/proc/models/<name>/.

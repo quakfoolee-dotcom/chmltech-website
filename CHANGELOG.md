@@ -1,5 +1,9 @@
 # Changelog
 
+## V5.176 — 2026-12-23
+- **Vol. 106, Issue 60 has a new, clearer title:** "How Strong Is the Evidence for Physical AI? A Review of 41 Published Deployments" (was "Who Checked the Numbers? Grading the Published Evidence on 41 Physical AI Deployments"). The web address, findings and text are unchanged.
+- Updated to match: cover, PDF, Insights card, search title, llms.txt, related cards, and the references in Issues 61 and 62 with their PDFs.
+
 ## V5.175 — 2026-12-23
 - **Three new Chmltech Online Journal papers: Vol. 106, Issues 60–62, companions to the Physical AI series.** Each has a PDF and downloadable data or code.
   - **Issue 60, "Who Checked the Numbers?"** (`post/who-checked-the-numbers-grading-the-published-evidence-on-41-physical-ai-deployments`): 41 published deployments graded on what they report; 16 gave no figure at all.

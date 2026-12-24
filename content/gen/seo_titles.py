@@ -155,7 +155,7 @@ POST_TITLES = {
     "what-is-a-better-forecast-worth-accuracy-safety-stock-and-inventory-cost-on-real-sales": "What Is a Better Demand Forecast Worth?",
     "vehicle-routing-for-a-small-delivery-fleet-a-better-solver-or-better-stop-times": "Vehicle Routing for a Small Delivery Fleet",
     "how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell": "How Many Product Options Should You Offer?",
-    "who-checked-the-numbers-grading-the-published-evidence-on-41-physical-ai-deployments": "Physical AI Deployments: Grading the Evidence",
+    "who-checked-the-numbers-grading-the-published-evidence-on-41-physical-ai-deployments": "How Strong Is the Evidence for Physical AI?",
     "trained-in-simulation-tested-elsewhere-how-a-picking-robot-loses-its-skill-and-what-wins-it-back": "Sim-to-Real: How a Picking Robot Loses Its Skill",
     "fixed-robot-mobile-robot-or-leased-humanoid-payback-for-one-tote-moving-job-under-uncertainty": "Fixed Robot, Mobile Robot or Leased Humanoid?",
     "designing-a-lighter-bracket-with-few-simulations-what-ai-assisted-design-adds-and-where-it-misleads": "AI-Assisted Design With Few Simulations",
