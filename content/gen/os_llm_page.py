@@ -52,7 +52,7 @@ def tabs_of(m):
     if ty == "document-ocr": out.append("ocr")
     if ty == "asr": out.append("asr")
     if ty == "tts": out.append("tts")
-    if ty == "translation": out.append("translate")
+    if ty == "translation" or "translate" in t: out.append("translate")
     if ty == "svg": out.append("svg")
     return out
 
@@ -136,7 +136,7 @@ def build():
         if L: items.append(f"<li><strong>{esc(lab[t])}:</strong> " + ", ".join(f'<a href="https://huggingface.co/{esc(m["r"])}" rel="noopener">{esc(m["n"])}</a>' for m in L) + "</li>")
     assert len(seen) == len(new)
     body = open(os.path.join(ROOT, "content", "oss", "body.html"), encoding="utf-8").read()
-    for k, v in dict(N_MODELS=n, N_DEV=n_dev, N_BENCH=n_b, N_SCORES=n_sc, N_OK=n_ok, DATE=date_h, N_NEW=len(new), N_TR=sum("translate" in m["t"] for m in M), N_SVG=sum("svg" in m["t"] for m in M), NEW_LIST="".join(items)).items():
+    for k, v in dict(N_MODELS=n, N_DEV=n_dev, N_BENCH=n_b, N_SCORES=n_sc, N_OK=n_ok, DATE=date_h, N_NEW=len(new), N_ADD=sum(m.get("added") == D["asof"] for m in json.load(open(os.path.join(ROOT, "content", "oss", "models_final.json"), encoding="utf-8"))["models"]), N_TR=sum("translate" in m["t"] for m in M), N_SVG=sum("svg" in m["t"] for m in M), NEW_LIST="".join(items)).items():
         body = body.replace("{{" + k + "}}", str(v))
     assert "{{" not in body, "unfilled placeholder in body.html"
     data = json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")

@@ -1,5 +1,8 @@
 # Open-Source LLM Leaderboard — page changelog
 
+## Site V5.186 — 2026-12-24
+- Second pass over older boards and third red team: section 10 of refresh_2026_12_24.py; findings in redteam3_*.json.
+
 ## Site V5.184 — 2026-12-24
 - Second red team (translation, image to SVG): corrections in section 9 of refresh_2026_12_24.py, findings in redteam_types_*.json. Translate Bench added (translate_bench.json). 470 models.
 

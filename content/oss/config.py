@@ -9,7 +9,7 @@ TABS = [
   ("ocr",    "Document OCR",       "Turn scanned pages, forms and PDFs into text and tables"),
   ("asr",    "Speech to text",     "Transcribe audio and meetings"),
   ("tts",    "Text to speech",     "Generate natural voices, some with voice cloning"),
-  ("translate","Translation",      "Models built only for translating between languages"),
+  ("translate","Translation",      "Models built for translating, plus general models tested on the translation benchmark"),
   ("svg",    "Image to SVG",       "Redraw a logo, icon or picture as editable vector code"),
 ]
 BENCH_TAB = {
@@ -20,7 +20,7 @@ BENCH_TAB = {
   "mteb_multi_v2":"embed","mteb_multi_v2_retrieval":"embed","mteb_eng_v2":"embed","mteb_eng_v2_retrieval":"embed","vidore_v3_1":"embed",
   "vidore_v3_1_rerank":"rerank","agentset_rerank_elo":"rerank",
   "arena_vision":"vision","aa_mmmu_pro":"vision","oc_vlm_official":"vision","oc_vlm_academic":"vision",
-  "arena_vision_ocr":"ocr","arena_document":"ocr","ocrbench_v2_en":"ocr","ocrbench_v2_cn":"ocr","olmocr_bench":"ocr","omnidocbench":"ocr",
+  "arena_vision_ocr":"vision","arena_document":"vision","ocrbench_v22_en":"vision","ocrbench_v22_cn":"vision","ocrbench_v2_en":"vision","ocrbench_v2_cn":"vision","olmocr_bench":"ocr","omnidocbench":"ocr",
   "oasr_en_wer":"asr","oasr_en_rtfx":"asr","oasr_multi_er":"asr","oasr_longform_wer":"asr",
   "tts_arena_v2_elo":"tts","aa_speech_arena_elo":"tts","otts_en_wer":"tts","otts_en_utmos":"tts","otts_en_clone_sim":"tts",
   "translate_bench":"translate",
@@ -83,4 +83,4 @@ EUROPE = {"France","Germany","Switzerland","Portugal","Netherlands","United King
 # "Can I run it?" ranks chat on Arena Text: few small models have an AA Index result, so the default there could pick a weak one
 PANEL_FIRST = {"chat":"arena_text"}
 PANEL_BENCH = {"chat":["aa_index","aa_gpqa","arena_text"],"code":["tbench","lb_coding","arena_webdev","aa_tb41"],
-  "vision":["aa_mmmu_pro","arena_vision"],"ocr":["omnidocbench","arena_vision_ocr","ocrbench_v2_en"]}
+  "vision":["aa_mmmu_pro","arena_vision"],"ocr":["omnidocbench"]}
