@@ -1,0 +1,781 @@
+{
+ "slug": "how-fast-can-you-add-permanganate-cfd-of-hot-spots-in-graphene-oxide-oxidation-from-glassware-to-pilot-reactor",
+ "volume": 106,
+ "issue": 66,
+ "published": "2026-12-24",
+ "revised": "2026-12-24",
+ "title": "How Fast Can You Add Permanganate? CFD of Hot Spots in Graphene Oxide Oxidation, from Glassware to Pilot Reactor",
+ "short_title": "Permanganate Feed and Hot Spots in Graphene Oxide Oxidation",
+ "meta": "CFD of permanganate feeding and the water quench in graphene oxide synthesis, from a 255 mL reactor to 1,000 L, checked against the one published temperature trace.",
+ "author": {
+  "name": "Quak Foo Lee",
+  "role": "Chief Technology Officer",
+  "org": "Chmltech Ltd.",
+  "division": "Division of Clean Energy Technology Innovation",
+  "location": "Vancouver, BC, Canada"
+ },
+ "abstract": "Graphene oxide is made by adding potassium permanganate to graphite in concentrated sulfuric acid and later pouring the mixture into water; both steps release heat, and 55 °C is the conventional limit for the Mn(VII) species formed. We found no published CFD of this step. The flow in an anchor-stirred reactor is solved with OpenFOAM and the temperature on the frozen flow, from a 255 mL lab reactor to 1,000 L. Checked against the one published temperature trace of a full recipe, the calorimetric heats matched the dissolution step only with an assumed water bath, missed the Mn(VII)–graphite step badly (2.5 K against 15.3 K, implying 3.8 to 11.1 times the published oxidation heat) and overstated the water quench by 28%. All scale-up results are therefore what-ifs on the published heats. In the lab reactor the hottest cell after a 1 g addition was at most 0.65 K above the mean. At scale, warm liquid from a surface feed lingered near the surface, and this hot spot, not the jacket, set the fastest feed: for three times the usual permanganate from 30 °C, about 19 min at 1,000 L against 4.8 min from a batch balance alone. The hot spot did not converge with the mesh and is probably understated. A cooling failure during the hold would take the batch well past 55 °C on the heats the trace implies. The paper is not a safety basis: reaction calorimetry and a hazard review come first.",
+ "keywords": [
+  "graphene oxide",
+  "Hummers method",
+  "potassium permanganate",
+  "computational fluid dynamics",
+  "anchor impeller",
+  "scale-up",
+  "thermal runaway hazard"
+ ],
+ "sections": [
+  {
+   "num": "1",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "p": "<strong>This paper is not a safety basis.</strong> Its scale-up numbers are what-ifs on published heats that failed part of a calibration. Before any scale-up, measure the heats of the actual recipe by reaction calorimetry (RC1, ARC or ARSST tests), assess the accumulation of unreacted oxidant and the maximum temperature of the synthesis reaction [1], and hold a formal hazard review."
+    },
+    {
+     "p": "Most graphene oxide is made by a variant of the Hummers method: graphite is stirred in concentrated sulfuric acid, potassium permanganate is added, and the oxidized mixture is later poured into water [2, 3]. Permanganate in concentrated acid forms Mn(VII) species, among them Mn₂O₇, which is known to detonate when heated above about 55 °C or brought into contact with organic compounds [3]. Lakhe et al. found no violent decomposition up to 95 °C in adiabatic tests at 75 and 150 mg/mL, the dilution of a normal recipe; solid or concentrated Mn₂O₇ and organics remain hazards [4]. This paper uses 55 °C as the conventional design limit, not a measured threshold. Recipes say to add the permanganate slowly and keep the mixture cold, but not how slowly, or what changes when the batch is a thousand times larger."
+    },
+    {
+     "p": "The evidence on this step comes from calorimetry, not flow modelling. Lakhe et al. measured the heats in a 1.2 L reaction calorimeter with an anchor impeller and warned that slow stirring may allow hot spots [4]. Le et al. published the one temperature–time trace of a full recipe we could find, in small glassware [5]. A literature check found calorimetry, safety tests and new reactor types, but <strong>we found no published CFD of this step</strong>, of the feed or of the water quench."
+    },
+    {
+     "p": "This paper asks three questions. Can the published heats reproduce Le's trace? In a Lakhe-like 1.2 L reactor, how much hotter than the mean is the hottest spot after an addition? And at 10, 100 and 1,000 L, how fast can the permanganate be fed and the mixture poured into water before some cell passes the limit, a question a batch balance cannot answer [6]? The flow is solved with OpenFOAM v1912 [7], as in this journal's papers on a stirred reactor [8], jackets [9] and meshes [10]; the temperature on the frozen flow with a solver written for this paper. No plant or batch-log data were used."
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "The Step and What Is Known",
+   "blocks": [
+    {
+     "p": "Table 1 lists the inputs. Permanganate releases 116 kJ/mol as it dissolves with graphite present (79 kJ/mol in acid alone; an older value is 49 kJ/mol) [4]. The oxidation itself releases 129 kJ/mol at 33 °C (Lakhe's Table 5; about 133 kJ/mol averaged over their runs), over hours during the hold; the calibration and the hold bracket use 129. During the feed the model releases the heat of solution plus the small reaction heat measured at 10 °C, 125 kJ/mol in all. The slurry viscosity rises from about 50 cP to 85–200 cP after an hour and about 10,000 cP after a day [11], at an unstated shear rate, so the slurry is a Newtonian liquid of 50 or 200 cP, with 10,000 cP as a late-stage test. Density and heat capacity are those of 96% acid, 1,835 kg/m³ and 1.46 kJ/kg·K [12]."
+    },
+    {
+     "p": "The heat of dilution comes from Craig and Vinal's relative apparent molal heat contents (Φh − Φh°) [12]. Mixing 96% acid with water near 30 °C can reach 167 °C with no heat lost, at an acid mass fraction of 0.67 (Figure 8a); at the final proportion of Le's recipe (fraction 0.433), mixing at 25 °C ends at 114 °C. The quench mixture is too dilute for Mn₂O₇, so the 55 °C limit does not apply there, but local boiling and spattering do."
+    },
+    {
+     "table": {
+      "n": 1,
+      "caption": "Inputs of the model, their sources and how they were varied.",
+      "head": [
+       "Input",
+       "Value used",
+       "Source",
+       "Varied"
+      ],
+      "rows": [
+       [
+        "Heat of solution of KMnO₄ during the feed",
+        "125 kJ/mol (solution with graphite plus the reaction heat at 10 °C)",
+        "Lakhe et al. [4]",
+        "79 kJ/mol (acid only)"
+       ],
+       [
+        "Heat of oxidation (hold)",
+        "129 kJ/mol (Table 5, 33 °C; 133 kJ/mol average)",
+        "Lakhe et al. [4]",
+        "1 to 11.1 times, from the calibration"
+       ],
+       [
+        "Dissolution",
+        "first order, time constant τ",
+        "assumed (not reported)",
+        "τ = 10, 60 and 300 s"
+       ],
+       [
+        "Recipe",
+        "35.3 g KMnO₄ per litre of slurry (9 g in 255 mL)",
+        "Lakhe et al. [4]",
+        "3 times (near the original Hummers ratio [2])"
+       ],
+       [
+        "Viscosity",
+        "50 and 200 cP, Newtonian",
+        "Park et al. [11]",
+        "10,000 cP; after the quench a single assumed 2.5 cP (dilute acid is about 2.4 cP at 25 °C, more when cold, less when hot [13])"
+       ],
+       [
+        "Density, heat capacity",
+        "1,835 kg/m³, 1.46 kJ/kg·K (96% H₂SO₄)",
+        "Craig and Vinal [12]",
+        "—"
+       ],
+       [
+        "Thermal conductivity",
+        "0.35 W/m·K",
+        "assumed",
+        "±30%"
+       ],
+       [
+        "Heat of dilution, heat capacity of mixtures",
+        "relative apparent molal heat contents, 0–100% acid",
+        "Craig and Vinal [12]; density of dilute acid from Ocaña et al. [14]",
+        "acid strength 93–96%"
+       ],
+       [
+        "Temperature limit, feed",
+        "55 °C in every cell: a conventional design limit",
+        "Dreyer et al. [3]; Lakhe et al. found no violent decomposition of dilute Mn₂O₇ up to 95 °C [4]",
+        "—"
+       ],
+       [
+        "Limits, quench",
+        "mean ≤ 90 °C; hottest cell below 100 °C",
+        "this paper (Le's operating peak; 100 °C as a marker, see Section 4.6)",
+        "—"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "Method",
+   "blocks": [
+    {
+     "h3": "3.1 Reactors"
+    },
+    {
+     "p": "All vessels are unbaffled, flat-bottomed cylinders with a two-arm anchor of diameter 0.9T, arms 0.08T wide from 0.37T to 0.45T, joined by a bottom bar 0.05T above the floor (Figure 1). The lab reactor follows Lakhe's 1.2 L calorimeter: T = 100 mm, filled with 255 mL, run at 100, 150 and 200 rpm. A 0.5 L vessel at H/T = 1 stands in for Le's glassware in the quench. The scale-up vessels have working volumes of 10, 100 and 1,000 L at H/T = 1 (the shaft takes about 1%) and keep the anchor tip speed of the lab reactor at 200 rpm, 0.94 m/s, which gives 86, 40 and 18 rpm (Table 2). The anchor is the usual choice for viscous slurries and close-clearance heat transfer [15]. The jacket covers the side wall and the bottom. Its inside coefficient comes from the anchor correlation of Uhl and Voznick as given in Perry's handbook [16], in series with an assumed wall and jacket-side resistance: 4.5 mm of borosilicate glass and an oil jacket in the lab, and 1.5 mm of glass lining, 10 mm of steel and a water jacket at scale [17]."
+    },
+    {
+     "table": {
+      "n": 2,
+      "caption": "The reactors. Re = ρND²/μ; U is the overall coefficient used for the jacket.",
+      "head": [
+       "Reactor",
+       "T",
+       "Speed (rpm)",
+       "Re at 50 / 200 cP",
+       "U at 50 / 200 cP (W/m²·K)",
+       "KMnO₄ charge"
+      ],
+      "rows": [
+       [
+        "Lab, 255 mL",
+        "100 mm",
+        "100 / 150 / 200",
+        "495–991 / 124–248",
+        "138–155 / 128–142",
+        "9 g"
+       ],
+       [
+        "10 L",
+        "0.23 m",
+        "86",
+        "2,314 / 578",
+        "266 / 208",
+        "0.35 kg"
+       ],
+       [
+        "100 L",
+        "0.50 m",
+        "40",
+        "4,985 / 1,246",
+        "234 / 177",
+        "3.49 kg"
+       ],
+       [
+        "1,000 L",
+        "1.08 m",
+        "18",
+        "10,740 / 2,685",
+        "202 / 149",
+        "34.94 kg"
+       ]
+      ]
+     }
+    },
+    {
+     "fig": {
+      "n": 1,
+      "id": "fig1-vessels",
+      "caption": "The reactors modelled. (a) Section through the anchor vessel with the jacket, the free surface and the feed zone near the surface at r = 0.30T. (b) Top view: the flow is solved in the frame turning with the anchor, in which the feed point turns the other way. (c) The lab reactor and the 10, 100 and 1,000 L vessels to scale, with the anchor speed that keeps the tip speed at 0.94 m/s.",
+      "alt": "A section of a flat-bottomed vessel with a two-arm anchor and a shaft, a jacket on the wall and bottom, a dashed free surface and an orange feed zone just under the surface between the shaft and the arms. A circular top view with the anchor bar, an orange feed zone and an arrow for the rotation. Four rectangles drawn to scale, from a small flat lab vessel to a 1,000 L vessel more than a metre across, with their speeds of 200, 86, 40 and 18 rpm.",
+      "source": ""
+     }
+    },
+    {
+     "h3": "3.2 Flow"
+    },
+    {
+     "p": "The anchor turns in an unbaffled round vessel, so in the frame turning with it the geometry does not move and the flow can be solved without a sliding mesh. OpenFOAM's single-rotating-frame solvers were used: SRFSimpleFoam for a steady solution and, where that did not settle, SRFPimpleFoam run in time and averaged over several revolutions. The vessel wall and bottom move backwards in this frame; the anchor and shaft are still; the free surface is a flat, frictionless lid. The mesh is a structured polar mesh with the anchor faces cut out as walls: 16,128 cells in the lab reactor and 53,760 in each scale-up vessel, with a coarse and a fine level for the mesh study. Flows below a Reynolds number of about 1,000 were solved as laminar, including the 10 L vessel at 200 cP (Re 578); the other scale-up flows (Re 1,246 to 10,740) with the k–ω SST model [18, 19], and the 10 L vessel at 50 cP both ways. In 14 of the 22 flows the steady solver did not converge, and the flow was run in time and averaged: over 8 revolutions after 8 in the lab vessels and the 10 L vessel at 200 cP, and over 4 after 4 in the other scale-up vessels. In most of these the velocity fluctuated by up to 9% of the tip speed (in one lab case the transient run settled to a steady flow)."
+    },
+    {
+     "h3": "3.3 Temperature on the frozen flow"
+    },
+    {
+     "p": "The temperature was solved on the frozen, time-averaged flow. That leaves out the mixing done by the fluctuations, which at 6–9% of the tip speed are comparable with the secondary loop that carries warm liquid down; in the laminar cases no eddy diffusivity stands in for them, so the hot spot there is probably overstated, by an unknown amount. It was solved with a finite-volume solver written for this paper, on the same cells, with the face fluxes taken from OpenFOAM. During the feed, permanganate enters a small zone near the surface at a steady molar rate F and dissolves at a rate s/τ, where s is the undissolved amount; dissolving releases ΔH per mole. Temperature is carried by the flow, spread by molecular and turbulent conduction, and lost to the jacket, Eq. (1):"
+    },
+    {
+     "tex": "\\begin{aligned} \\frac{\\partial s}{\\partial t} + \\nabla\\cdot(\\mathbf{u}s) &= \\dot{s}_{\\mathrm{feed}} - \\frac{s}{\\tau} \\\\ \\rho c_p\\Big(\\frac{\\partial T}{\\partial t} + \\nabla\\cdot(\\mathbf{u}T)\\Big) &= \\nabla\\cdot\\big[(k + \\rho c_p\\,\\nu_t/\\mathrm{Pr}_t)\\nabla T\\big] + \\frac{s}{\\tau}\\,\\Delta H \\end{aligned}",
+     "n": 1
+    },
+    {
+     "p": "with a loss U(T − T_j) on the wall and bottom cells. Convection uses the van Leer limiter [20], so no new maxima are invented by the scheme. In the quench, the acid mixture poured in carries its own enthalpy, and the temperature of each cell follows from its local acid fraction and enthalpy through the Craig and Vinal tables, so that the heat of dilution is released where the acid meets the water. The checks of the solver are in Section 3.6."
+    },
+    {
+     "h3": "3.4 The hot spot as a correction to a batch balance"
+    },
+    {
+     "p": "A full feed lasts too long for the explicit solver at scale, so the hottest cell was split, Eq. (2), into the mean temperature from a well-mixed batch balance, which is cheap and exact for the mean, and a hot-spot excess c·F that the CFD supplies:"
+    },
+    {
+     "tex": "T_{\\max}(t) \\approx \\bar{T}(t) + c\\,F, \\qquad m c_p \\frac{d\\bar{T}}{dt} = \\frac{s}{\\tau}\\Delta H - UA(\\bar{T} - T_j), \\qquad \\frac{ds}{dt} = F - \\frac{s}{\\tau}",
+     "n": 2
+    },
+    {
+     "p": "The excess grows in proportion to F because Eq. (1) is linear in the source; c was found from a CFD run at a reference rate until the excess settled. The split was tested by running whole feeds in CFD (Section 4.5). The what-if feed rate is the largest F for which T_max stays below 55 °C in the model."
+    },
+    {
+     "h3": "3.5 Calibration against Le et al."
+    },
+    {
+     "p": "Le's Figure 3A was digitized: 17 points, read to about ±1 °C and ±1 min (the figure is not reproduced here). Their recipe has three steps: 10 g of KMnO₄ dissolved in 100 mL of 96% acid over 30 min, a graphite slurry poured in and stirred for four hours, and the mixture poured into 360 mL of water [5]. A lumped model of the three steps was run with the inputs of Table 1 and estimated heat losses: for a stirred flask in a water bath at 29 °C during both of the first two steps (Le et al. mention \"ambient water at room temperature ~29 °C\" only for the second), and for a beaker in still air during the quench. The pass band was written down with the model's central inputs (Table 1, a 30 min feed, UA 1.0 W/K in steps A and B and 0.5 W/K in the quench) before the comparisons were run; the working files record this, but their timestamps cannot prove the order, so it is reported as a rule set beforehand, not as an audited pre-registration. The band: each predicted temperature rise must fall within 25% of the measured rise (or 2 K, whichever is larger), with central inputs and no fitting. If a step failed, the scale-up results would be reported only as what-ifs, with the heats bracketed."
+    },
+    {
+     "h3": "3.6 Checks of the temperature solver"
+    },
+    {
+     "p": "The mapped face fluxes summed to zero in every cell to a relative 1 × 10⁻8. Heat fed into a closed, insulated vessel raised the mean as expected to within 0.0028%; wall cooling matched the exact decay to within 0.9 mK; a blob carried once round by rigid rotation kept 99.8% of its peak; and acid poured into water ended at 114.58 °C against 114.58 °C from the tables (the hottest cell reached 128 °C on the way). These checks say the solver does what Eq. (1) says [21], not that Eq. (1) has the right heats."
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "Results",
+   "blocks": [
+    {
+     "h3": "4.1 Calibration in glassware: one step passes, two fail"
+    },
+    {
+     "p": "Figure 2 and Table 3 compare the lumped model with Le's trace. Dissolving the permanganate passed only with the assumed bath: 5.6 K predicted against 4.9 K measured, of which about half is the flask warming from its measured 26.1 °C to the assumed 29 °C (the heat of solution alone gives 2.8 K). With no bath the model gives 8.7 K and fails, and Le et al. describe the dissolution as giving no significant heat; step A shows only that the dissolution heat is not inconsistent with the trace. The Mn(VII)–graphite step failed: 2.5 K against 15.3 K, and no inputs within their ranges reached the measured rise (envelope 0.4 to 6.7 K). Matching it needs 3.8 to 11.1 times Lakhe's 129 kJ/mol, for UA of 0.5 to 2 W/K; the measured cooling after the peak (41.1 to 32.0 °C in 15 min) implies about 0.95 W/K, so a factor of about 6.2. Perhaps adding graphite to a preformed Mn(VII) solution releases more heat than the reverse. The quench failed the other way: 79.2 K against 61.7 K (28% high); 77% of the tabulated dilution heat would match, and 93% acid at 25 °C would give 66.8 K. The beaker also cooled faster than modelled (49.2 against 61.7 °C at 360 min), perhaps by evaporation."
+    },
+    {
+     "table": {
+      "n": 3,
+      "caption": "Calibration against Le et al. (2023): temperature rise of each step, measured (read from their Figure 3A) and predicted with central inputs. The band was set before the comparison.",
+      "head": [
+       "Step",
+       "Measured rise (K)",
+       "Predicted (K)",
+       "Pass band (K)",
+       "Range over all inputs (K)",
+       "Result"
+      ],
+      "rows": [
+       [
+        "Dissolving 10 g KMnO₄ in acid",
+        "4.9",
+        "5.6",
+        "±2.0",
+        "3.7–13.6",
+        "within the band"
+       ],
+       [
+        "Mn(VII) solution with graphite",
+        "15.3",
+        "2.5",
+        "±3.8",
+        "0.4–6.7",
+        "outside the band"
+       ],
+       [
+        "Pouring into 360 mL of water",
+        "61.7",
+        "79.2",
+        "±15.4",
+        "73.2–80.0",
+        "outside the band"
+       ]
+      ]
+     }
+    },
+    {
+     "fig": {
+      "n": 2,
+      "id": "fig2-calibration",
+      "caption": "The lumped model against the temperature trace of Le et al. (2023), digitized from their Figure 3A. (a) Dissolution and the Mn(VII)–graphite step: the model with central inputs, and with the reaction heat raised to what the measured rise implies. (b) The quench at 300 min, with the CFD stand-in of the pour where it was run.",
+      "alt": "Two charts of temperature against time. In (a) the measured points rise about 5 degrees during dissolution, which the model follows, then rise to about 45 degrees after the graphite is added; the central model barely moves there and only the curve with six times the reaction heat reaches the points. In (b) the measured points jump from about 31 to 93 degrees and decay to 38 degrees over two hours; the model jumps to about 108 degrees and decays more slowly.",
+      "source": ""
+     }
+    },
+    {
+     "p": "The quench was also solved in CFD in a 0.5 L anchor vessel standing in for Le's beaker, with the same heats: the mean peaked at 118.5 °C and the hottest cell at 157.6 °C, against 118.5 °C from the lumped model without the beaker's heat capacity and 92.8 °C measured. The CFD does not fix the calibration, and was not expected to: the mismatch lies in the heats and heat losses that both models share, not in the flow. By the rule set beforehand, the scale-up results below are therefore what-ifs. The dissolution heat, which sets the hot spot during the feed, is only weakly supported (it passes with an assumed bath); the heat of the hold step is uncertain by a factor of about four to eleven; and the quench heat is overstated by about a quarter, which makes the quench results conservative."
+    },
+    {
+     "h3": "4.2 The lab reactor"
+    },
+    {
+     "p": "Figure 3 shows the solved flow. The anchor drives the liquid round at up to about 70% of the tip speed, with a weak secondary loop at a few per cent to a fifth of it: down the wall, in along the bottom and up between shaft and arms. A surface feed is swept round quickly but mixed into the depth slowly. At 50 cP the steady solver did not converge at 100 and 200 rpm (Re 495 and 991); run in time, the flow at 200 rpm stayed unsteady and was averaged, while at 100 rpm it settled to a steady state."
+    },
+    {
+     "fig": {
+      "n": 3,
+      "id": "fig3-flow",
+      "caption": "Solved flow, averaged round the vessel: mean speed as a fraction of the tip speed, with arrows for the flow in the r–z plane. (a, b) The lab reactor at 200 rpm with a 50 cP and a 200 cP slurry; (c, d) the 100 L vessel at 50 cP and the 1,000 L vessel at 200 cP. Dashed: the anchor.",
+      "alt": "Four half-sections of the vessel with the axis on the left. The speed is highest in a band at the anchor arms near the wall and low near the shaft. Arrows show a weak loop, down along the wall, inward along the bottom and up between the shaft and the arms.",
+      "source": ""
+     }
+    },
+    {
+     "p": "Figure 4 shows the hot spot after one 1 g addition over 5 s, which raises the mean by 1.17 K. The hottest cell was never more than 0.65 K above the mean (56% of the step). The excess was largest with fast dissolution (τ = 10 s), the thicker slurry and slow stirring: 0.65 K at 100 rpm and 200 cP against 0.18 K at 200 rpm, 3.6 times larger; with τ = 60 s, 0.13 and 0.03 K. A 10,000 cP paste at 200 rpm gave 0.93 K. At this scale the batch behaves as well mixed, and slow stirring matters more through the jacket coefficient (128 against 142 W/m²·K at 200 cP) than through the hot spot."
+    },
+    {
+     "fig": {
+      "n": 4,
+      "id": "fig4-lab",
+      "caption": "The lab reactor after one 1 g addition of KMnO₄ over 5 s. (a) Peak excess of the hottest cell over the mean, against anchor speed, for three dissolution time constants and two viscosities (medium mesh). (b) Mean and hottest-cell temperature at 200 cP and τ = 10 s.",
+      "alt": "Two charts. In (a) all excesses are below a kelvin; they fall with speed and with slower dissolution, and are highest for 200 cP and τ 10 s. In (b) the hottest cell rises ahead of the mean, peaks about a degree above the start while the addition dissolves, and then rejoins the mean, which climbs to about 11 degrees and then falls slowly.",
+      "source": ""
+     }
+    },
+    {
+     "p": "Lakhe et al. give adiabatic rises for their 9 g charge in Table 5: 7 K for the heat released at 10 °C during the feed (125 kJ/mol) and 16 K for the full heat at 33 °C (117 + 129 = 246 kJ/mol) [4]. For the same heats the model's batch rises 10.5 and 20.7 K, about 30–50% more. The masses agree (460 g of acid in Lakhe's charge, 463 g in the model); the heat capacity does not. Lakhe's rises imply 876 to 1,017 J/K, about 1.75 to 2.03 J/g·K, against 676 J/K from Craig and Vinal's 1.46 J/g·K for 96% acid [12], perhaps because their figure includes the calorimeter insert. We kept the tabulated property; if Lakhe's is right, the model's mean rises and the hold bracket are high by about 25–35%, which errs towards caution."
+    },
+    {
+     "h3": "4.3 How far the mesh and the model can be trusted"
+    },
+    {
+     "p": "The hottest cell is a local maximum near a small source, the hardest quantity for a mesh to converge. On the lab reactor at 200 rpm and 200 cP, the peak excess with τ = 10 s was 0.107, 0.180 and 0.386 K on the coarse (5,120 cells), medium and fine (51,408 cells) meshes: each refinement raised it, by 67% and then 115%, so no observed order or grid convergence index could be defined [10, 22, 23]. With τ = 60 s the values were 0.019, 0.033 and 0.076 K. The hottest temperatures themselves agree to hundredths of a kelvin (11.06 and 11.06 °C), because the excess is small beside the mean, but the excess on the medium mesh, which is used throughout, is low by an unknown factor: since each refinement changed it more than the last, a factor of two is a lower bound, not an estimate. Section 4.7 applies factors of two and four as sensitivities.  The choice of flow model matters at least as much as the mesh at scale. In the 10 L vessel at 50 cP (Re 2,314), with the same τ = 10 s, the excess at the end of the 40 s window was 0.61 K laminar and 0.38 K with SST; the fitted coefficients, extrapolated 4.2 and 1.6 times beyond the window, are 0.24 and 0.056 K per g/min. Which model is nearer the truth in this transitional range is not known. At 100 L and 50 cP (τ = 10 s), the coarse mesh gave 0.0093 against 0.012 K per g/min on the medium mesh, the same direction as in the lab. A late-stage paste of 10,000 cP in the 1,000 L vessel (laminar, Re 53.7) left an excess 3.3 times that at 200 cP at the end of the 65 s window; its fitted coefficient is a 12-fold extrapolation and is not used. A feed late in a long hold would need to be slower, by how much is not known."
+    },
+    {
+     "h3": "4.4 Scale-up: how fast can the permanganate go in?"
+    },
+    {
+     "p": "Fed near the surface, the warm liquid does not mix straight into the bulk. In 14 of 15 scale-up runs the excess of the hottest cell over the mean was still growing when the window ended; fitted time constants ran from 13 to 688 s, the time the anchor's weak vertical loop takes to carry the warm surface layer down. The coefficient c was taken from an exponential fitted to that growth: 1.0 to 1.8 times the window-end value for the τ = 60 s runs of Table 4, and up to 5.4 times for the shorter τ = 10 s runs (both values are in results.json). Per g/min, c falls from 0.15 K at 10 L and 200 cP to 0.0024 K at 1,000 L (Figure 6), as the same feed is spread through more liquid. Figure 5 shows the warm layer live."
+    },
+    {
+     "p": "Table 4 turns c into what-if feed times. Lakhe's recipe from 10 °C cannot pass 55 °C even with no cooling (adiabatic rise about 10 K), so only the hot spot sets a limit, at feeds of a minute or two; those lie outside the range where Eq. (2) was checked (Section 4.5) and are bracketed in Table 4. For that recipe the concern is the unreacted oxidant after the feed (Table 5), not the feed hot spot. With three times the permanganate from 30 °C (adiabatic rise 31 K), the batch balance alone would allow the whole charge at once at 10 and 100 L and over 4.8 min at 1,000 L (50 cP); the hot spot stretches the feed to 7.6 min at 100 L and 19 min at 1,000 L. In every case the hot spot set the limit: the batch balance alone would have fed 3.9 times too fast at 1,000 L. All of this rests on heats that failed part of the calibration and on an excess that is low by an unknown factor of at least two (Section 4.3)."
+    },
+    {
+     "fig": {
+      "n": 5,
+      "id": "fig5-explorer",
+      "caption": "The feed and the quench live. Pick a vessel: the anchor turns, tracers move with the solved flow at the feed depth, and the colour shows how much warmer than the mean the liquid is, from the solved temperature field; the slider sets how long the whole charge takes to feed, and the chart beside it gives the mean and hottest-cell temperatures against the 55 °C limit. All values are what-ifs on the published heats, which failed part of the calibration. The quench view pours the acid mixture into chilled water; compare all sets the four vessels side by side. The figure cycles through the views and keeps animating when one is picked; the printed figure shows the 100 L vessel, with the excess in a vertical section.",
+      "alt": "A live figure. In print: a half-section of the 100 L vessel coloured by the excess over the mean, dark in a layer near the surface and pale below; beside it a chart of peak temperature against feed time in which the hottest-cell curve falls steeply as the feed is slowed and meets the 55 °C line at several minutes, while the mean stays below it.",
+      "source": "",
+      "live": "gox"
+     }
+    },
+    {
+     "table": {
+      "n": 4,
+      "caption": "Scale-up, what-if on the published heats, not an operating limit (calorimetry and a hazard review come first): hot-spot coefficient c (Eq. 2) from the CFD, how far it is extrapolated beyond the solved window, and the shortest whole-charge feed time for which the model keeps every cell below 55 °C, by the batch balance alone and with the hot spot. Lakhe's recipe from 10 °C (in brackets: these fast feeds are outside the range where Eq. (2) was checked; see Section 4.5) and three times the permanganate from 30 °C. Jacket 5 °C; τ = 60 s; heat 125 kJ/mol; \"at once\" means no feed rate reaches 55 °C in the batch balance.",
+      "head": [
+       "Vessel",
+       "Viscosity, model",
+       "c (K per g/min)",
+       "Fitted c / window-end value",
+       "Lakhe recipe from 10 °C: balance / with hot spot (outside the checked range)",
+       "3× from 30 °C: balance / with hot spot"
+      ],
+      "rows": [
+       [
+        "10 L",
+        "50 cP, k–ω SST",
+        "0.028",
+        "1.0",
+        "(at once / 15 s)",
+        "at once / 2.5 min"
+       ],
+       [
+        "10 L",
+        "200 cP, laminar",
+        "0.15",
+        "1.1",
+        "(at once / 1.4 min)",
+        "at once / 8.1 min"
+       ],
+       [
+        "100 L",
+        "50 cP, k–ω SST",
+        "0.0070",
+        "1.1",
+        "(at once / 40 s)",
+        "at once / 7.6 min"
+       ],
+       [
+        "100 L",
+        "200 cP, k–ω SST",
+        "0.016",
+        "1.2",
+        "(at once / 1.5 min)",
+        "at once / 13 min"
+       ],
+       [
+        "1,000 L",
+        "50 cP, k–ω SST",
+        "0.0015",
+        "1.3",
+        "(at once / 1.4 min)",
+        "4.8 min / 19 min"
+       ],
+       [
+        "1,000 L",
+        "200 cP, k–ω SST",
+        "0.0024",
+        "1.8",
+        "(at once / 2.4 min)",
+        "7.9 min / 28 min"
+       ]
+      ]
+     }
+    },
+    {
+     "fig": {
+      "n": 6,
+      "id": "fig6-scale",
+      "caption": "Scale-up of the feed. (a) Hot-spot coefficient c, the excess of the hottest cell over the mean per g/min of KMnO₄ fed, against working volume, for two viscosities and dissolution time constants. (b) What-if shortest feed time of the whole charge, from the batch balance alone and with the hot spot, at three times Lakhe's charge starting at 30 °C; at 10 and 100 L the batch balance alone sets no limit. The 10 L, 50 cP points at τ = 10 s are laminar; the others are k–ω SST.",
+      "alt": "Two charts on logarithmic axes. In (a) the coefficient falls by about a factor of ten for each tenfold increase in volume, and is higher for fast dissolution and the thicker slurry. In (b) the feed times with the hot spot lie well above those from the balance alone, which sets no limit at all below 1,000 L.",
+      "source": ""
+     }
+    },
+    {
+     "p": "The feed is not the whole hazard. In this model, as in Lakhe's runs at 10 °C, nearly all the oxidation heat comes after the feed, so nearly all the permanganate is still unreacted when the feed ends. If the cooling then failed, Lakhe's recipe would rise 11 K from a 35 °C hold on 129 kJ/mol, to 46 °C (Table 5), the maximum temperature of the synthesis reaction [1]; on the 3.8 to 11.1 times larger heat that Le's trace implies, to 76 to 156 °C; and with three times the permanganate, 68 °C even on Lakhe's heat. In this model these depend on how much permanganate went in, not how fast; with a warmer or slower feed more reacts during the feed, less accumulates, and the feed rate matters again. They support the small batches that Le et al. chose without a heat balance [5]; the model's heat capacity (Section 4.2) may make them high by about a quarter."
+    },
+    {
+     "table": {
+      "n": 5,
+      "caption": "Hold step, what-if: the temperature reached if the oxidation heat of the whole charge were released with no cooling from a 35 °C hold, on Lakhe's heat (129 kJ/mol, 33 °C) and on the multiples that the Le trace implies for UA of 0.5, 1 and 2 W/K. In this model nearly all of this heat comes after the feed.",
+      "head": [
+       "Charge",
+       "Reaction heat",
+       "Rise (K)",
+       "Temperature from 35 °C"
+      ],
+      "rows": [
+       [
+        "Lakhe recipe, 9 g in 255 mL",
+        "× 1",
+        "11",
+        "46 °C"
+       ],
+       [
+        "Lakhe recipe, 9 g in 255 mL",
+        "× 3.8",
+        "41",
+        "76 °C"
+       ],
+       [
+        "Lakhe recipe, 9 g in 255 mL",
+        "× 6.2",
+        "67",
+        "102 °C"
+       ],
+       [
+        "Lakhe recipe, 9 g in 255 mL",
+        "× 11.1",
+        "121",
+        "156 °C"
+       ],
+       [
+        "Three times the permanganate",
+        "× 1",
+        "33",
+        "68 °C"
+       ]
+      ]
+     }
+    },
+    {
+     "h3": "4.5 Does the split hold?"
+    },
+    {
+     "p": "To test Eq. (2), whole feeds at the rates of Table 4, with the coefficients the paper publishes, were solved in CFD (Figure 7): at 10 L with three times the permanganate from 30 °C, fed in 8.1 min, the hottest cell peaked at 53.7 °C in CFD against 55.0 °C from Eq. (2) (−1.3 K); at 100 L with Lakhe’s recipe from 10 °C, fed in 40 s, the hottest cell peaked at 24.5 °C in CFD against 55.0 °C from Eq. (2) (−30.5 K); at 1,000 L with three times the permanganate from 30 °C, fed in 19 min, the hottest cell peaked at 55.0 °C in CFD against 55.0 °C from Eq. (2) (+0.0 K). For the slow feeds with three times the permanganate, the split held to within 1.3 K. For the feed of a minute or less the excess never settled and the split overstated the peak by tens of kelvin: Eq. (2) is not valid for feeds shorter than the time the excess takes to settle, which is why the 10 °C column of Table 4 is set apart."
+    },
+    {
+     "fig": {
+      "n": 7,
+      "id": "fig7-check",
+      "caption": "Whole feeds solved in CFD at the what-if rates of Table 4, against the split of Eq. (2): mean and hottest-cell temperature, the batch balance and the predicted peak.",
+      "alt": "Charts of temperature against time. For the slow feeds the CFD hottest cell climbs through the feed and peaks close to the dashed predicted line; for the fast feed at 100 L it stays far below the line, because the excess never has time to settle.",
+      "source": ""
+     }
+    },
+    {
+     "h3": "4.6 The quench"
+    },
+    {
+     "p": "The quench follows Le's: the oxidized mixture, here at 10 °C, poured steadily into 2.4 volumes of water chilled to 5 °C in the jacketed vessel; mixed with no heat loss it would end at 94 °C. In the 10 L vessel a 2-minute pour, solved whole, kept the mean at 82.5 °C (batch balance 80.8 °C), but the hottest cell reached 134.5 °C, and at the worst moment 24% of the liquid was above 100 °C, where acid met cold water in the worst proportion. The model has no boiling, and these hottest cells are acid-rich (fraction above 0.6) and boil well above 100 °C, so 100 °C is a marker, not boiling. The batch-balance peak plus this pour's own late excess gives 109.1 °C, below the 134.5 °C solved: the split understates a fast pour. The pour-time estimates therefore use the largest excess per unit pour rate found in any run of that vessel. With it, the shortest pour that keeps the mean at or below 90 °C and the hottest cell below 100 °C was 7.7 min at 10 L, 17 min at 100 L, 36 min at 1,000 L (Table 6, Figure 8): what-ifs, not operating limits. The overstated quench heat makes them conservative, but the frozen flow ignores the density difference that sends acid to the bottom, so the local values are indicative only."
+    },
+    {
+     "table": {
+      "n": 6,
+      "caption": "Quench, what-if on the published heats: 96% acid mixture (10 °C) poured at a steady rate into chilled water (5 °C) in the jacketed vessel (jacket 5 °C), final acid-mixture fraction 0.433. 100 °C marks local temperatures, not boiling (Section 4.6).",
+      "head": [
+       "Vessel",
+       "Pour",
+       "Solved",
+       "Batch-balance peak (°C)",
+       "CFD mean peak (°C)",
+       "CFD hottest cell (°C)",
+       "Liquid above 100 °C, peak"
+      ],
+      "rows": [
+       [
+        "10 L",
+        "2.0 min",
+        "whole pour",
+        "80.8",
+        "82.5",
+        "134.5",
+        "23.89%"
+       ],
+       [
+        "10 L",
+        "10 min",
+        "first 60 s",
+        "48.1",
+        "16.5",
+        "52.3",
+        "0.00%"
+       ],
+       [
+        "100 L",
+        "5.0 min",
+        "first 60 s",
+        "79.5",
+        "29.0",
+        "121.1",
+        "0.16%"
+       ],
+       [
+        "100 L",
+        "15 min",
+        "first 60 s",
+        "58.7",
+        "13.1",
+        "61.3",
+        "0.00%"
+       ],
+       [
+        "100 L",
+        "30 min",
+        "first 60 s",
+        "40.7",
+        "9.1",
+        "36.1",
+        "0.00%"
+       ],
+       [
+        "1,000 L",
+        "10 min",
+        "first 65 s",
+        "81.1",
+        "18.9",
+        "120.4",
+        "0.15%"
+       ],
+       [
+        "1,000 L",
+        "30 min",
+        "first 65 s",
+        "62.0",
+        "9.6",
+        "60.6",
+        "0.00%"
+       ],
+       [
+        "1,000 L",
+        "60 min",
+        "first 65 s",
+        "44.2",
+        "7.3",
+        "35.6",
+        "0.00%"
+       ]
+      ]
+     }
+    },
+    {
+     "fig": {
+      "n": 8,
+      "id": "fig8-quench",
+      "caption": "The quench. (a) Adiabatic temperature after mixing 96% acid with water, against the acid fraction, from Craig and Vinal; the dot marks the final mixture. (b) Mean and hottest cell in the 10 L vessel during a two-minute pour, from CFD and from the batch balance. (c) What-if shortest pour for which the model keeps the mean at or below 90 °C and the hottest cell below 100 °C; not an operating limit.",
+      "alt": "Three charts. (a) A smooth curve rising from about 25 degrees with pure water to a peak near 160 degrees at about two-thirds acid and falling back to about 30 degrees at pure acid. (b) The hottest cell runs some 50 degrees ahead of the mean during the pour, above 100 degrees, while the mean stays near the batch balance. (c) The shortest pour grows with vessel volume, from about 8 minutes at 10 L to about 36 at 1,000 L.",
+      "source": ""
+     }
+    },
+    {
+     "h3": "4.7 What moves the answer most"
+    },
+    {
+     "p": "Figure 9 changes one input at a time for three times the permanganate in the 100 L vessel at 50 cP, started at 30 °C, where the what-if feed time is 7.6 min. The heat released during the feed moves the answer most: doubling it cuts the feed rate to 34% of the base, and the acid-only heat raises it to 230%. Doubling the hot-spot coefficient, the least the mesh study suggests, gives 70%, and quadrupling it 48%; halving the jacket coefficient gives 64%. The thermal conductivity, through the jacket correlation, moves it by less than 10%. The heats are the weakest link, as the calibration already said."
+    },
+    {
+     "fig": {
+      "n": 9,
+      "id": "fig9-sensitivity",
+      "caption": "Change in the what-if feed rate for three times Lakhe's charge in the 100 L vessel at 50 cP, starting at 30 °C, when one input is changed at a time.",
+      "alt": "A horizontal bar chart. Doubling the feed heat cuts the rate the most and the acid-only heat raises it the most; quadrupling the hot-spot coefficient, halving the jacket coefficient and doubling the hot-spot coefficient follow; the thermal conductivity moves it least.",
+      "source": ""
+     }
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "What It Means for the Plant",
+   "blocks": [
+    {
+     "p": "Three practical points follow, all conditional on the published heats and none a substitute for calorimetry. First, in this model the hot spot, not the jacket balance, sets the feed limit at scale, because the warm liquid from a surface feed lingers near the surface; a feed point lower in the liquid or nearer the anchor arms, which were not tested, may do better. Second, slower stirring in the lab reactor made the hot spot after a 1 g addition 3.6 times larger, but it stayed below a kelvin; at bench scale the case for fast stirring is the jacket coefficient, not mixing. Third, in this model the larger hazard is the unreacted permanganate after the feed: a cooling failure in the hold releases the oxidation heat of the whole charge, and Le's trace suggests that this heat may be several times Lakhe's figure. Reaction calorimetry of the actual recipe, with the heat split between feed and hold and the accumulation measured, and a formal hazard review come before any of these numbers is used."
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "Limits of the Study",
+   "blocks": [
+    {
+     "list": [
+      "<strong>Calibration and safety basis.</strong> The heats reproduced one of three steps of the one published trace, and that one only with an assumed bath. The scale-up numbers are what-ifs, not validated predictions or operating limits; reaction calorimetry of the actual recipe, an accumulation and MTSR assessment and a formal hazard review come first. No plant data were used.",
+      "<strong>Chemistry.</strong> Dissolution is first order with an assumed time constant; the oxidation during the feed is only its small heat at 10 °C; Mn₂O₇ kinetics, gas release and solids are not modelled, and the 55 °C limit applies to temperature, not Mn₂O₇ concentration.",
+      "<strong>Slurry.</strong> One Newtonian liquid of fixed viscosity; the real slurry is shear-thinning.",
+      "<strong>Frozen flow.</strong> The flow is time-averaged and fixed: temperature does not change viscosity or density, and the mixing by fluctuations (6–9% of the tip speed; averaged over only four revolutions in the SST scale-up runs) is left out, with no eddy diffusivity in the laminar cases. The quench ignores the acid–water density difference (1,835 against 1,000 kg/m³) and the growing volume.",
+      "<strong>Mesh.</strong> The excess did not converge: each refinement raised it more than the last, so the medium-mesh values are low by an unknown factor of at least two, and since the hot spot set every scale-up feed time, those times are mesh-dependent.",
+      "<strong>Extrapolated coefficients.</strong> Most excesses were still growing at the end of their window; c is 1.0 to 1.8 times the window-end value for the Table 4 runs and up to about 12 times for others (Section 4.4).",
+      "<strong>Turbulence and geometry.</strong> Transitional flows (Re about 500 to 10,000) were solved laminar or with k–ω SST, neither designed for that range. One anchor, one surface feed point, no baffles, constant tip speed.",
+      "<strong>Jacket.</strong> U comes from a correlation with assumed wall resistances; halving it cuts the what-if feed rate by about a third, less than doubling the heat (Section 4.7)."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Conclusions",
+   "blocks": [
+    {
+     "list": [
+      "<strong>This paper is not a safety basis.</strong> Against the one published trace, the heats passed the dissolution step only with an assumed bath (5.6 against 4.9 K; 8.7 K without it), failed badly for the Mn(VII)–graphite step (2.5 against 15.3 K; 3.8 to 11.1 times Lakhe's heat implied) and narrowly for the quench (28% high). Every scale-up number is a what-if.",
+      "In the 255 mL lab reactor the hottest cell after a 1 g addition was at most 0.65 K above the mean; slower stirring made it 3.6 times larger but mattered more through the jacket.",
+      "At 10 to 1,000 L the warm liquid from a surface feed lingers near the surface, and in this model it, not the jacket, set the fastest feed: for three times Lakhe's permanganate from 30 °C, 7.6 min at 100 L and 19 min at 1,000 L, against at once and 4.8 min from the batch balance. Solved whole in CFD at those rates, the split held to within 1.3 K. The hot spot did not converge with the mesh (0.107, 0.180, 0.386 K), so these times are optimistic by an unknown factor of at least two.",
+      "In this model, where the oxidation heat comes after the feed, a cooling failure in the hold would take Lakhe's recipe from 35 °C to 46 °C on Lakhe's heat and 76–156 °C on the heats Le's trace implies, whatever the feed rate: here the amount per batch matters more than the feed rate.",
+      "The quench gives the highest local temperatures: in the 10 L run, cells passed 100 °C while the mean stayed below 90 °C.",
+      "Before any scale-up: calorimetry of the actual recipe, an accumulation and MTSR assessment, and a formal hazard review. The model and estimator are for comparing options before that work, not instead of it."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "Appendix: A What-If Feed-Time Estimator",
+   "blocks": [
+    {
+     "code": "\"\"\"What-if feed-time estimator for permanganate in a jacketed, anchor-stirred graphene oxide oxidation reactor.\nChmltech Online Journal, Vol. 106, Issue 66: \"How fast can you add permanganate?\" (appendix).\n\nWhat it does: the batch heat balance of Eq. (2) of the paper (oxidant fed at a steady rate, dissolving first-order with\ntime constant tau, releasing dH per mole, jacket cooling U A (T - Tj)) plus the hot-spot excess of Eq. (2), which grows in\nproportion to the feed rate: T_max = T_mean + c * F. The coefficient c (K per g/min of KMnO4) comes from the CFD runs in\nthe paper, interpolated in vessel volume and viscosity. The script finds the largest feed rate for which the model keeps\nT_max below the limit (55 C by default) and the feed time that gives. It is NOT A SAFETY BASIS: reaction calorimetry of\nthe actual recipe (RC1, ARC or ARSST), an accumulation and MTSR assessment and a formal hazard review come first.\n\nRead the limits before you use a number from it:\n * c was computed for an unbaffled vessel with a two-arm anchor at the tip speed of a 0.09 m anchor at 200 rpm\n   (0.94 m/s), a single feed point near the surface, and a single-phase slurry of constant viscosity. Other impellers,\n   feed points or speeds give other values.\n * The heat inputs are the paper's: they matched the measured dissolution rise in Le et al. (2023) but NOT the\n   Mn(VII)-graphite step or the water quench. The estimator is a what-if tool for comparing options, not an\n   operating limit. Calorimetry on your own recipe comes first.\n * Checked against whole feeds solved in CFD at the published coefficients: v10 3x from 30 C, 8.1 min feed: CFD 53.7 C vs Eq. (2) 55.0 C; v100 1x from 10 C, 0.7 min feed: CFD 24.5 C vs Eq. (2) 55.0 C; v1000 3x from 30 C, 18.7 min feed: CFD 55.0 C vs Eq. (2) 55.0 C. Keep a margin of a few kelvin; Eq. (2) is far too cautious for feeds of a minute or so.\n * c is a fitted, extrapolated value (1.0-1.8 times the solved window-end excess for these runs) and did not converge\n   with the mesh: it is low by an unknown factor of at least two.\n * Tested range: 10 to 1,000 L working volume, 50 to 200 cP, tau 10 to 60 s. Outside it the script warns.\n * The undissolved and unreacted oxidant that builds up is not limited here; a cooling failure in the hold can take the\n   batch past 55 C whatever the feed rate (paper, Table 5).\nStandard library only. Usage: python3 gocfd_appendix.py --volume 100 --loading 35.3 --mu 50 --tau 60\n\"\"\"\nimport argparse, math\n\nM_KMNO4 = 158.034           # g/mol\nRHO, CP = 1835.0, 1458.7    # kg/m3, J/kg K (96 % H2SO4; Craig and Vinal 1940)\nK_ACID = 0.35              # W/m K (assumed, +/- 30 %)\nTIP = 0.9425               # m/s, anchor tip speed held on scale-up\nR_WALL = 1.972e-03          # m2K/W: glass lining + steel + jacket-side film (scale-up vessels)\n\n# Hot-spot coefficient c in K per (g/min), from the CFD runs (tau = 60 s; vessel volume in L, viscosity in cP)\nEXCESS_TABLE = {(10, 50): 0.02791, (10, 200): 0.14917, (100, 50): 0.00705, (100, 200): 0.01581, (1000, 50): 0.00146, (1000, 200): 0.00243}\nTAU_FACTOR = {10.0: 1.735, 60.0: 1.0}       # c(tau) / c(60 s), from the runs at tau = 10 and 60 s (and 300 s in the lab vessel)\n\n\ndef interp(x, xs, ys):\n    if x <= xs[0]: return ys[0]\n    if x >= xs[-1]: return ys[-1]\n    for i in range(len(xs) - 1):\n        if xs[i] <= x <= xs[i + 1]:\n            t = (x - xs[i]) / (xs[i + 1] - xs[i]); return ys[i] + t * (ys[i + 1] - ys[i])\n\n\ndef excess_coefficient(volume_L, mu_cP, tau):\n    \"\"\"Log-log interpolation in volume, log interpolation in viscosity and tau; clamped at the table edges.\"\"\"\n    mus = sorted({m for (_, m) in EXCESS_TABLE})\n    vols = sorted({v for (v, _) in EXCESS_TABLE})\n    def at_mu(m):\n        xs = [math.log(v) for v in vols]; ys = [math.log(EXCESS_TABLE[(v, m)]) for v in vols]\n        return interp(math.log(volume_L), xs, ys)\n    lm = [math.log(m) for m in mus]; c60 = math.exp(interp(math.log(mu_cP), lm, [at_mu(m) for m in mus]))\n    ts = sorted(TAU_FACTOR); return c60 * interp(math.log(tau), [math.log(t) for t in ts], [TAU_FACTOR[t] for t in ts])\n\n\ndef jacket_U(T, mu):\n    \"\"\"Anchor inside coefficient (Uhl and Voznick 1960, as given in Perry's) in series with R_WALL.\"\"\"\n    D = 0.9 * T; N = TIP / (math.pi * D); Re = RHO * N * D ** 2 / mu; Pr = CP * mu / K_ACID\n    Nu = (1.0 * Re ** 0.5 if Re < 300 else 0.36 * Re ** (2 / 3)) * Pr ** (1 / 3)\n    return 1 / (1 / (Nu * K_ACID / T) + R_WALL)\n\n\ndef peak_mean(m_cp, UA, n_total, F, dH, tau, T0, Tj, npts=600):\n    \"\"\"Peak of the batch mean temperature: Eq. (2) of the paper solved exactly in each phase (feeding, then after the feed).\"\"\"\n    th = m_cp / UA; tf = n_total / F\n    if abs(th - tau) < 1e-6 * tau: tau *= 1 + 1e-5\n    a = F * dH / m_cp; B = -a * th * tau / (tau - th); C = T0 - Tj - a * th - B\n    pts = lambda t_end: [t_end * (1e-4) ** (1 - i / (npts - 1)) for i in range(npts)] + [t_end]\n    T1 = [Tj + a * th + B * math.exp(-t / tau) + C * math.exp(-t / th) for t in pts(tf)]\n    s_f = F * tau * (1 - math.exp(-tf / tau)); Tf = T1[-1]\n    b = s_f * dH / (tau * m_cp); B2 = b * th * tau / (tau - th); C2 = Tf - Tj - B2\n    T2 = [Tj + B2 * math.exp(-t / tau) + C2 * math.exp(-t / th) for t in pts(6 * tau + 5 * th)]\n    return max(max(T1), max(T2), T0)\n\n\ndef main():\n    a = argparse.ArgumentParser(description=__doc__.split(\"\\n\")[0])\n    a.add_argument(\"--volume\", type=float, default=100.0, help=\"working volume, L (H/T = 1)\")\n    a.add_argument(\"--loading\", type=float, default=35.3, help=\"KMnO4 charge, g per L of slurry (Lakhe 2020 recipe: 35.3)\")\n    a.add_argument(\"--mu\", type=float, default=50.0, help=\"slurry viscosity, cP\")\n    a.add_argument(\"--tau\", type=float, default=60.0, help=\"dissolution time constant, s\")\n    a.add_argument(\"--dH\", type=float, default=125.3, help=\"heat released per mol KMnO4 during the feed, kJ/mol\")\n    a.add_argument(\"--T0\", type=float, default=10.0, help=\"start temperature, C\")\n    a.add_argument(\"--Tj\", type=float, default=5.0, help=\"jacket coolant temperature, C\")\n    a.add_argument(\"--limit\", type=float, default=55.0, help=\"temperature that no cell may exceed, C\")\n    a.add_argument(\"--U\", type=float, default=None, help=\"overall U, W/m2K (default: correlation)\")\n    o = a.parse_args()\n    warn = []\n    if not 10 <= o.volume <= 1000: warn.append(f\"volume {o.volume:g} L is outside the tested 10-1,000 L: c is taken from the nearest edge\")\n    if not 50 <= o.mu <= 200: warn.append(f\"viscosity {o.mu:g} cP is outside the tested 50-200 cP\")\n    if not 10 <= o.tau <= 60: warn.append(f\"tau {o.tau:g} s is outside the tested 10-60 s\")\n    for w in warn: print(\"WARNING:\", w)\n    print(\"What-if estimate on published heats; NOT a safety basis (calorimetry and a hazard review come first).\")\n    V = o.volume / 1000; T = (4 * V / math.pi) ** (1 / 3); A = math.pi * T * T + math.pi * T * T / 4\n    U = o.U or jacket_U(T, o.mu / 1000); m_cp = RHO * CP * V; n = o.loading * o.volume / M_KMNO4; dH = o.dH * 1e3\n    c = excess_coefficient(o.volume, o.mu, o.tau) * M_KMNO4 * 60     # K per (mol/s)\n    def tmax(F): return peak_mean(m_cp, U * A, n, F, dH, o.tau, o.T0, o.Tj) + c * F\n    print(f\"Vessel {o.volume:g} L: T = H = {T:.3f} m, jacket area {A:.3f} m2, U {U:.0f} W/m2K, charge {n * M_KMNO4 / 1000:.3f} kg KMnO4\")\n    print(f\"Adiabatic rise of the whole charge: {n * dH / m_cp:.1f} K;  hot-spot coefficient {c / (M_KMNO4 * 60):.4f} K per g/min\")\n    lo, hi = 1e-7, 1e3\n    if tmax(lo) > o.limit: print(\"Even the slowest feed exceeds the limit: the jacket cannot hold this batch.\"); return\n    for _ in range(60):\n        mid = math.sqrt(lo * hi)\n        if tmax(mid) > o.limit: hi = mid\n        else: lo = mid\n    if lo > 999: print(\"No feed rate reaches the limit within the model: the batch balance cannot get there; the limit is set elsewhere.\"); return\n    print(f\"What-if largest feed rate: {lo * M_KMNO4 * 60:.1f} g/min KMnO4  ->  feed time {n / lo / 60:.1f} min\")\n    if n / lo / 60 < 3: print(\"WARNING: feeds shorter than a few minutes are outside the range where Eq. (2) held in the CFD checks.\")\n    print(f\"  at that rate: peak mean {peak_mean(m_cp, U * A, n, lo, dH, o.tau, o.T0, o.Tj):.1f} C, hot-spot excess {c * lo:.1f} K\")\n    lo2, hi2 = 1e-7, 1e3\n    for _ in range(60):\n        mid = math.sqrt(lo2 * hi2)\n        if peak_mean(m_cp, U * A, n, mid, dH, o.tau, o.T0, o.Tj) > o.limit: hi2 = mid\n        else: lo2 = mid\n    if lo2 >= 999: print(\"Batch balance alone: no feed rate reaches the limit.\")\n    if lo2 < 999: print(f\"Batch balance alone would allow {lo2 * M_KMNO4 * 60:.1f} g/min ({n / lo2 / 60:.1f} min): {lo2 / lo:.2f} times faster.\")\n    print(\"What-if only: see the limits in the header and in the paper.\")\n\n\nif __name__ == \"__main__\":\n    main()",
+     "caption": "What-if feed-time estimator for a jacketed anchor reactor: the batch balance of Eq. (2) with the hot-spot coefficients of Table 4; not an operating limit (Python 3, standard library only)."
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Stoessel, F. (2008). <em>Thermal safety of chemical processes: Risk assessment and process design</em>. Wiley-VCH.",
+   "url": "https://doi.org/10.1002/9783527621606"
+  },
+  {
+   "text": "Hummers, W. S., &amp; Offeman, R. E. (1958). Preparation of graphitic oxide. <em>Journal of the American Chemical Society, 80</em>(6), 1339.",
+   "url": "https://doi.org/10.1021/ja01539a017"
+  },
+  {
+   "text": "Dreyer, D. R., Park, S., Bielawski, C. W., &amp; Ruoff, R. S. (2010). The chemistry of graphene oxide. <em>Chemical Society Reviews, 39</em>(1), 228–240.",
+   "url": "https://doi.org/10.1039/B917103G"
+  },
+  {
+   "text": "Lakhe, P., Kulhanek, D. L., Zhao, X., Papadaki, M. I., Majumder, M., &amp; Green, M. J. (2020). Graphene oxide synthesis: Reaction calorimetry and safety. <em>Industrial &amp; Engineering Chemistry Research, 59</em>(19), 9004–9014.",
+   "url": "https://doi.org/10.1021/acs.iecr.0c00644"
+  },
+  {
+   "text": "Le, H. N., Thai, D., Nguyen, T. T., Dao, T. B. T., Nguyen, T. D., Tieu, D. T., &amp; Ha Thuc, C. N. (2023). Improving safety and efficiency in graphene oxide production technology. <em>Journal of Materials Research and Technology, 24</em>, 4440–4453.",
+   "url": "https://doi.org/10.1016/j.jmrt.2023.04.050"
+  },
+  {
+   "text": "Lee, Q. F. (2026). What CFD is, and when it is worth paying for. <em>Chmltech Insights</em> (CFD series, Part 1).",
+   "url": "https://www.chmltech.com/post/what-cfd-is-and-when-it-is-worth-paying-for"
+  },
+  {
+   "text": "OpenCFD Ltd. (2019). <em>OpenFOAM v1912 release notes</em>. OpenCFD.",
+   "url": "https://www.openfoam.com/news/main-news/openfoam-v1912"
+  },
+  {
+   "text": "Lee, Q. F. (2026). CFD of a stirred reactor: Three impellers against textbook power and pumping numbers. <em>Chmltech Online Journal, 106</em>(24).",
+   "url": "https://www.chmltech.com/post/cfd-of-a-stirred-reactor-three-impellers-against-textbook-power-and-pumping-numbers"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Heat transfer in plain, dimple and half-pipe jackets: CFD against the correlations. <em>Chmltech Online Journal, 106</em>(26).",
+   "url": "https://www.chmltech.com/post/heat-transfer-in-plain-dimple-and-half-pipe-jackets-cfd-against-the-correlations"
+  },
+  {
+   "text": "Lee, Q. F. (2026). How fine does the mesh need to be? Accuracy against computing time in three process CFD cases. <em>Chmltech Online Journal, 106</em>(31).",
+   "url": "https://www.chmltech.com/post/how-fine-does-the-mesh-need-to-be-accuracy-against-computing-time-in-three-process-cfd-cases"
+  },
+  {
+   "text": "Park, W. K., Yoon, Y., Kim, S., Choi, S. Y., Yoo, S., Do, Y., Jung, S., Yoon, D. H., Park, H., &amp; Yang, W. S. (2017). Toward green synthesis of graphene oxide using recycled sulfuric acid via Couette–Taylor flow. <em>ACS Omega, 2</em>(1), 186–192.",
+   "url": "https://doi.org/10.1021/acsomega.6b00352"
+  },
+  {
+   "text": "Craig, D. N., &amp; Vinal, G. W. (1940). Thermodynamic properties of sulfuric acid solutions and their relation to the electromotive force and heat of reaction of the lead storage battery. <em>Journal of Research of the National Bureau of Standards, 24</em>, 475–490.",
+   "url": "https://nvlpubs.nist.gov/nistpubs/jres/24/jresv24n4p475_A1b.pdf"
+  },
+  {
+   "text": "Vinal, G. W., &amp; Craig, D. N. (1933). The viscosity of sulphuric acid solutions used for battery electrolytes. <em>Bureau of Standards Journal of Research, 10</em>, 781–793.",
+   "url": "https://nvlpubs.nist.gov/nistpubs/jres/10/jresv10n6p781_A2b.pdf"
+  },
+  {
+   "text": "Ocaña, L., Campillo-Robles, J. M., &amp; Bou-Ali, M. M. (2018). Review and analysis of thermophysical properties of a sulfuric acid–water electrolyte. <em>Journal of Chemical &amp; Engineering Data, 63</em>, 3572–3583.",
+   "url": "https://doi.org/10.1021/acs.jced.8b00466"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Sizing an agitator: Impeller types, flow patterns and power. <em>Chmltech Insights</em> (Equipment sizing series).",
+   "url": "https://www.chmltech.com/post/sizing-an-agitator-impeller-types-flow-patterns-and-power"
+  },
+  {
+   "text": "Green, D. W., &amp; Southard, M. Z. (Eds.). (2019). <em>Perry's chemical engineers' handbook</em> (9th ed.). McGraw-Hill.",
+   "url": ""
+  },
+  {
+   "text": "Lee, Q. F. (2026). Sizing a reactor jacket: Jacket types, heat transfer area and cooling capacity. <em>Chmltech Insights</em> (Equipment sizing series, Part 6).",
+   "url": "https://www.chmltech.com/post/sizing-a-reactor-jacket-jacket-types-area-and-cooling-capacity"
+  },
+  {
+   "text": "Menter, F. R. (1994). Two-equation eddy-viscosity turbulence models for engineering applications. <em>AIAA Journal, 32</em>(8), 1598–1605.",
+   "url": "https://doi.org/10.2514/3.12149"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Turbulence models in plain language. <em>Chmltech Insights</em> (CFD series, Part 4).",
+   "url": "https://www.chmltech.com/post/turbulence-models-in-plain-language"
+  },
+  {
+   "text": "van Leer, B. (1974). Towards the ultimate conservative difference scheme. II. Monotonicity and conservation combined in a second-order scheme. <em>Journal of Computational Physics, 14</em>(4), 361–370.",
+   "url": "https://doi.org/10.1016/0021-9991(74)90019-9"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Can you trust it? Checking CFD against hand calculations. <em>Chmltech Insights</em> (CFD series, Part 5).",
+   "url": "https://www.chmltech.com/post/can-you-trust-cfd-checking-it-against-hand-calculations"
+  },
+  {
+   "text": "Celik, I. B., Ghia, U., Roache, P. J., Freitas, C. J., Coleman, H., &amp; Raad, P. E. (2008). Procedure for estimation and reporting of uncertainty due to discretization in CFD applications. <em>Journal of Fluids Engineering, 130</em>(7), 078001.",
+   "url": "https://doi.org/10.1115/1.2960953"
+  },
+  {
+   "text": "Lee, Q. F. (2026). The CFD mesh: Why the same problem gives different answers. <em>Chmltech Insights</em> (CFD series, Part 3).",
+   "url": "https://www.chmltech.com/post/the-cfd-mesh-why-the-same-problem-gives-different-answers"
+  }
+ ],
+ "corrections": [],
+ "downloads": [
+  {
+   "file": "gocfd_appendix.py",
+   "label": "Appendix script",
+   "note": "What-if feed-time estimator: batch balance plus the CFD hot-spot coefficients (Python 3, standard library); not an operating limit"
+  },
+  {
+   "file": "chmltech-graphene-oxide-oxidation-cfd-model.zip",
+   "label": "Model package",
+   "note": "Case writers, mesher, flow queue, the temperature solver (C), the study and summary scripts, every case's set-up and averaged flow status, the study results, results.json, RESULTS.md, verify_numbers.py and README"
+  }
+ ]
+}
