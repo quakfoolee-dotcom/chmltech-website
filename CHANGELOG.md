@@ -1,5 +1,13 @@
 # Changelog
 
+## V5.184 — 2026-12-24
+- **Open-Source LLM Leaderboard: red-team check of the translation and image-to-SVG models.** Two independent agents checked all 34; their findings were confirmed at the source for the main items and applied.
+  - Licences: OmniSVG 1.1 4B is now non-commercial (its Qwen2.5-VL 3B base allows research only); StarVector 8B and 1B now carry conditions (OpenRAIL-M base models). StarCoder2 15B and Supertonic 3 moved to "with conditions" to match other OpenRAIL models.
+  - Context: Hy-MT3 8K (was 256K), PLaMo 3 Translate 32K, Sarvam-Translate 8K, NLLB-200 512, TranslateGemma 2K; missing values filled in for others.
+  - Release dates for Hy-MT3, Hy-MT2 and TranslateGemma; image input for Index-Translate 9B; notes and licence notes.
+- **Translation now has scores:** Translate Bench v0.1 (one independent developer, all data public) covers 17 of the listed models. The statement that no independent board exists was wrong and has been removed.
+- 10 missing models added: PLaMo 3 Translate 31B, 8B and 2B, Index-Translate 35B-A3B preview, Riva Translate 4B v2, CAT-Translate 7B, LMT-60 8B, Command A Translate, Tower+ 2B and dots.mocr-svg. 470 models in total. These ten were read against their cards and licences, not checked by the red team.
+
 ## V5.183 — 2026-12-24
 - **New Chmltech Online Journal paper: Vol. 106, Issue 67, "From CFD to a Digital Twin: Can One Thermocouple Find the Hidden Hot Spot in a Graphene Oxide Reactor?"** (`post/from-cfd-to-a-digital-twin-can-one-thermocouple-find-the-hidden-hot-spot-in-a-graphene-oxide-reactor`; Process Engineering; Division of Clean Energy Technology Innovation). The companion of Issue 66.
   - A virtual 100 L plant (the frozen CFD flows of Issue 66 plus a C temperature solver) against a 280-ring twin with an extended Kalman filter that sees one thermocouple and the jacket temperatures, over ten scored batches with heat, feed, coolant and mixing faults, scored at cells the filter never sees against a pass rule set beforehand (not an audited pre-registration).

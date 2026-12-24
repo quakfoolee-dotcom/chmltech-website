@@ -1,5 +1,8 @@
 # Open-Source LLM Leaderboard — page changelog
 
+## Site V5.184 — 2026-12-24
+- Second red team (translation, image to SVG): corrections in section 9 of refresh_2026_12_24.py, findings in redteam_types_*.json. Translate Bench added (translate_bench.json). 470 models.
+
 ## Site V5.180 — 2026-12-24
 - Two types without a benchmark added: translation and image to SVG (460 models). Settings: `NO_BENCH` in config.py. "Good to know" notes shown.
 
