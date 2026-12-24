@@ -11,7 +11,7 @@ TABS = [
   ("tts",    "Text to speech",     "Generate natural voices, some with voice cloning"),
 ]
 BENCH_TAB = {
-  "aa_index":"chat","aa_gpqa":"chat","aa_hle":"chat","arena_text":"chat","eci":"chat","lb_overall":"chat","lb_reasoning":"chat",
+  "aa_index":"chat","aa_index_502":"chat","aa_gpqa":"chat","aa_hle":"chat","arena_text":"chat","eci":"chat","lb_overall":"chat","lb_reasoning":"chat",
   "lb_data":"chat","lb_research":"chat","lb_long":"chat","vals_index":"chat","vectara_halluc":"chat",
   "aa_coding":"code","tbench":"code","aa_tb41":"code","aa_tb21":"code","aa_tbhard":"code","aa_lcb":"code","lb_coding":"code",
   "arena_webdev":"code","swebench_verified":"code","aider_polyglot":"code",

@@ -1,5 +1,8 @@
 # Open-Source LLM Leaderboard — page changelog
 
+## Site V5.177 — 2026-12-24
+- 48 models added (421), boards, downloads and prices refreshed. Details in the site CHANGELOG; every change in `refresh_2026-12-24/changes.json`.
+
 ## Site V5.87 — 2026-11-29
 - Table header row aligned with its columns (class clash with the site's `.stack` layout class); card layout with labels and a "Sort by" select at 1000px and below.
 - Counts made consistent: panel total says "across all eight types", per-type fit counts, panel picks ranked on the explorer's benchmark and clickable, filter-aware tab badges and "Rank by" counts, a "Show them too" link for models without a result, memory rounded the same for display and fit, cards follow the chosen precision.

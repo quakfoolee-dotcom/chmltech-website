@@ -44,7 +44,7 @@ function run(){
   cards();
   table();drawChart();
 }
-function clearOthers(){$('q').value='';['f-lic','f-size','f-dev','f-rg'].forEach(i=>$(i).value='');['f-ol','f-leg'].forEach(i=>$(i).checked=false);}
+function clearOthers(){$('q').value='';['f-lic','f-size','f-dev','f-rg'].forEach(i=>$(i).value='');['f-new','f-ol','f-leg'].forEach(i=>$(i).checked=false);}
 $('runbest').addEventListener('click',e=>{const x=e.target.closest('[data-go]');if(!x||x.disabled)return;const p=x.dataset.go.split('|');clearOthers();$('f-fit').checked=true;$('f-sc').checked=!!p[1];setTab(p[0],p[1]||undefined);$('explorer').scrollIntoView({behavior:'smooth'})});
 $('runall').addEventListener('click',()=>{clearOthers();$('f-fit').checked=true;$('f-sc').checked=false;st.limit=50;tabs();table();drawChart();$('explorer').scrollIntoView({behavior:'smooth'})});
 hwSel.addEventListener('change',run);qzSel.addEventListener('change',run);
@@ -77,14 +77,14 @@ function bdesc(){const b=B[st.bench];if(!b){$('bdesc').textContent='';return}
   $('th-score').textContent=b.hb?'Score':'Score (lower is better)';}
 function filtered(tab,skipOnly){tab=tab||st.tab;
   const q=$('q').value.trim().toLowerCase(),lic=$('f-lic').value,sz=$('f-size').value,dv=$('f-dev').value,rg=$('f-rg').value,
-    fit=$('f-fit').checked,ol=$('f-ol').checked,lg=$('f-leg').checked,only=$('f-sc').checked&&!skipOnly,H=HW(),b=st.bench;
+    fit=$('f-fit').checked,ol=$('f-ol').checked,lg=$('f-leg').checked,nw=$('f-new').checked,only=$('f-sc').checked&&!skipOnly&&!nw,H=HW(),b=st.bench;
   let lo=0,hi=1e9;if(sz){const p=sz.split('-');lo=+p[0];hi=p[1]?+p[1]:1e9}
   return inTab(tab).filter(m=>(!q||(m.n+' '+m.d+' '+m.ln+' '+m.r).toLowerCase().includes(q))&&
     (!lic||(lic==='okc'?m.lc!=='no':m.lc===lic))&&(!sz||(m.p!=null&&m.p>=lo&&m.p<hi))&&(!dv||m.d===dv)&&(!rg||m.rg===rg)&&
-    (!fit||(mem(m)!=null&&mem(m)<=H))&&(!ol||(m.ol&&!m.olc))&&(!lg||!m.lg)&&(!only||val(m,b)!=null));
+    (!fit||(mem(m)!=null&&mem(m)<=H))&&(!ol||(m.ol&&!m.olc))&&(!lg||!m.lg)&&(!nw||m.nw)&&(!only||val(m,b)!=null));
 }
 function sorted(rows){const b=st.bench,hb=B[b]?B[b].hb:true,k=st.sort,d=st.dir;
-  const key={n:m=>m.n.toLowerCase(),p:m=>m.p,mem:m=>mem(m),dl:m=>m.dl,score:m=>val(m,b)}[k];
+  const key={n:m=>m.n.toLowerCase(),p:m=>m.p,mem:m=>mem(m),dl:m=>m.dl,rel:m=>m.rel||null,score:m=>val(m,b)}[k];
   const asc=k==='n'||(k==='mem')||(k==='score'&&!hb);const dir=d||(asc?1:-1);
   return rows.slice().sort((x,y)=>{const a=key(x),c=key(y);if(a==null&&c==null)return 0;if(a==null)return 1;if(c==null)return -1;return (a<c?-1:a>c?1:0)*dir||(y.dl-x.dl);});}
 function detail(m){
@@ -111,7 +111,7 @@ function table(){
   document.querySelectorAll('#tasks [data-tab]').forEach(x=>{const n=filtered(x.dataset.tab,true).length,sp=x.querySelector('span');if(sp)sp.textContent=n;x.title=n+' models match the filters';});
   const show=rows.slice(0,st.limit);
   $('tb').innerHTML=show.length?show.map((m,i)=>{const op=st.open===m.id;
-    return '<tr class="os-row" tabindex="0" data-id="'+esc(m.id)+'" aria-expanded="'+op+'"><td>'+(i+1)+'</td><td><strong>'+esc(m.n)+'</strong>'+(m.lg?'<span class="os-tag old">older</span>':'')+(m.g?'<span class="os-tag">gated</span>':'')+'<span class="os-sub">'+esc(m.d)+(m.rel?' · '+esc(m.rel.slice(0,7)):'')+'</span></td>'+
+    return '<tr class="os-row" tabindex="0" data-id="'+esc(m.id)+'" aria-expanded="'+op+'"><td>'+(i+1)+'</td><td><strong>'+esc(m.n)+'</strong>'+(m.nw?'<span class="os-tag new">new</span>':'')+(m.lg?'<span class="os-tag old">older</span>':'')+(m.g?'<span class="os-tag">gated</span>':'')+'<span class="os-sub">'+esc(m.d)+(m.rel?' · '+esc(m.rel.slice(0,7)):'')+'</span></td>'+
     '<td class="num">'+fmt(val(m,b),b)+'</td><td class="num">'+fp(m)+(m.a?'<span class="os-sub">'+(+m.a)+'B active</span>':'')+'</td>'+
     '<td>'+licChip(m)+'<span class="os-sub">'+esc(m.ln)+'</span></td><td class="num">'+fgb(mem(m,q))+'</td><td class="num">'+fdl(m.dl)+'</td>'+
     '<td class="os-run-cell">'+(m.ol?(m.olc?'<span class="os-dash">Ollama cloud only</span>':'<span class="os-yes">Ollama</span>'):'<span class="os-dash">No Ollama</span>')+(m.pin!=null?'<span>'+price(m)+'</span>':'')+'</td></tr>'+
@@ -122,8 +122,8 @@ function table(){
 function setTab(t,b){st.tab=t;st.bench=b||D.def_bench[t];st.open=null;st.limit=50;st.sort='score';st.dir=0;tabs();bdesc();table();drawChart();}
 $('tasks').addEventListener('click',e=>{const x=e.target.closest('[data-tab]');if(x)setTab(x.dataset.tab)});
 $('bench').addEventListener('change',()=>{st.bench=$('bench').value;st.sort='score';st.dir=0;bdesc();table();drawChart()});
-['q','f-lic','f-size','f-dev','f-rg','f-fit','f-ol','f-leg','f-sc'].forEach(id=>$(id).addEventListener('input',()=>{st.limit=50;table();if(st.ch!=='lic')drawChart()}));
-$('f-clear').addEventListener('click',()=>{['q'].forEach(i=>$(i).value='');['f-lic','f-size','f-dev','f-rg'].forEach(i=>$(i).value='');['f-fit','f-ol','f-leg'].forEach(i=>$(i).checked=false);$('f-sc').checked=true;table();drawChart()});
+['q','f-lic','f-size','f-dev','f-rg','f-new','f-fit','f-ol','f-leg','f-sc'].forEach(id=>$(id).addEventListener('input',()=>{st.limit=50;table();if(st.ch!=='lic')drawChart()}));
+$('f-clear').addEventListener('click',()=>{['q'].forEach(i=>$(i).value='');['f-lic','f-size','f-dev','f-rg'].forEach(i=>$(i).value='');['f-new','f-fit','f-ol','f-leg'].forEach(i=>$(i).checked=false);$('f-sc').checked=true;table();drawChart()});
 $('more').addEventListener('click',()=>{st.limit+=50;table()});
 $('count').addEventListener('click',e=>{if(e.target.id==='showall'){$('f-sc').checked=false;st.limit=50;table();drawChart();}});
 $('sortm').addEventListener('change',()=>{st.sort=$('sortm').value;st.dir=0;table()});

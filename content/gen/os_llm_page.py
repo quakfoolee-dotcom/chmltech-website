@@ -1,7 +1,7 @@
 """Build open-source-llm-leaderboard.html, the open-source LLM leaderboard (menu: AI > Open-Source Models), V5.86.
 
-Data: content/oss/models_final.json (373 open-weight Hugging Face models, research + red team, snapshot 2026-11-28).
-Rebuild the data:  python3 -I content/oss/scripts/merge_all.py && python3 -I content/oss/scripts/apply_redteam.py
+Data: content/oss/models_final.json (open-weight Hugging Face models: research + red team of 2026-11-28, refreshed 2026-12-24).
+Rebuild the data:  python3 -I content/oss/scripts/merge_all.py && python3 -I content/oss/scripts/apply_redteam.py && python3 -I content/oss/scripts/refresh_2026_12_24.py
 Page settings (tabs, benchmark per tab, use-case cards, hardware presets): content/oss/config.py
 Page body: content/oss/body.html. Script: assets/js/os-llm.js. Styles: assets/css/os-llm.css (on top of llm.css).
 Header, footer and head come from llm-leaderboard.html so they stay identical to the rest of the site.
@@ -9,7 +9,7 @@ The dataset is embedded as <script type="application/json" id="os-data">.
 
 Run from the site root:  python3 content/gen/os_llm_page.py .   then  python3 content/gen/seo_pass.py .
 """
-import html, json, os, re, sys
+import calendar, html, json, os, re, sys
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
 sys.path.insert(0, os.path.join(ROOT, "content", "gen"))
@@ -76,14 +76,16 @@ def dataset():
             if s["bench"] not in B or s.get("value") is None: continue
             det = "; ".join(str(s[k]) for k in ("variant", "setting", "scaffold", "board_entry", "note") if s.get(k))
             sc.append([s["bench"], s["value"], s.get("source_url") or "", str(s.get("as_of") or ""), det[:220]])
+        coc = m.get("ollama_cloud_only")
         o = dict(id=m["id"], n=m["name"], r=m["hf_repo"], d=DFIX.get(m["developer"], m["developer"]), c=c, rg=region(c), t=tb,
                  rel=(m.get("released") or "")[:10], rq=m.get("released_quality", "repo"),
                  p=r1(m.get("params_total_b"), 2), a=r1(m.get("params_active_b"), 2), ctx=m.get("context_tokens"),
                  lc=m["license_class"], ln=m.get("license_name") or m.get("license_id") or "", lnote=m.get("license_note") or "",
                  lurl=m.get("license_url") or "", g=bool(m.get("gated")), dl=m.get("hf_downloads_30d") or 0, lk=m.get("hf_likes") or 0,
-                 ol=m.get("ollama") or "", olc=bool(m.get("ollama_cloud_only")), q4=r1(m.get("gguf_q4_gb"), 1),
+                 ol=m.get("ollama") or (coc if isinstance(coc, str) else ""), olc=bool(coc) and (coc is True or not m.get("ollama")), q4=r1(m.get("gguf_q4_gb"), 1),
                  pin=m.get("hosted_price_in"), pout=m.get("hosted_price_out"), pv=m.get("hosted_provider") or "",
                  lg=bool(m.get("legacy")), rs=m.get("reasoning") or "", ty=m.get("type") or "", s=sc)
+        if m.get("added") and m["added"] == src["as_of"]: o["nw"] = 1
         for k, kk in (("embed_dims", "dims"), ("max_tokens", "mx"), ("languages", "lang"), ("realtime", "rt"), ("voice_cloning", "vc"), ("video", "vid")):
             if m.get(k) not in (None, "", []): o[kk] = m[k]
         M.append(o)
@@ -120,9 +122,17 @@ def build():
     n, n_dev, n_b = len(M), len({m["d"] for m in M}), len(B)
     n_sc = sum(len(m["s"]) for m in M)
     n_ok = sum(1 for m in M if m["lc"] == "ok")
-    date_h = "November 28, 2026"
+    y, mo, dd = D["asof"].split("-")
+    date_h = f"{calendar.month_name[int(mo)]} {int(dd)}, {y}"
+    new = [m for m in M if m.get("nw")]
+    lab, seen, items = {t[0]: t[1] for t in TABS}, set(), []
+    for t in ("chat", "code", "vision", "ocr", "embed", "rerank", "asr", "tts"):
+        L = sorted((m for m in new if m["id"] not in seen and t in m["t"]), key=lambda m: -m["lk"])
+        seen |= {m["id"] for m in L}
+        if L: items.append(f"<li><strong>{esc(lab[t])}:</strong> " + ", ".join(f'<a href="https://huggingface.co/{esc(m["r"])}" rel="noopener">{esc(m["n"])}</a>' for m in L) + "</li>")
+    assert len(seen) == len(new)
     body = open(os.path.join(ROOT, "content", "oss", "body.html"), encoding="utf-8").read()
-    for k, v in dict(N_MODELS=n, N_DEV=n_dev, N_BENCH=n_b, N_SCORES=n_sc, N_OK=n_ok, DATE=date_h).items():
+    for k, v in dict(N_MODELS=n, N_DEV=n_dev, N_BENCH=n_b, N_SCORES=n_sc, N_OK=n_ok, DATE=date_h, N_NEW=len(new), NEW_LIST="".join(items)).items():
         body = body.replace("{{" + k + "}}", str(v))
     assert "{{" not in body, "unfilled placeholder in body.html"
     data = json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
