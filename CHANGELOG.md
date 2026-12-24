@@ -1,5 +1,10 @@
 # Changelog
 
+## V5.187 — 2026-12-24
+- **Open-Source LLM Leaderboard: explorer controls tidied.** Model types sit in an even grid of ten; search, ranking and filters are in one panel with aligned columns and labels above each field; checkboxes and "Clear filters" share one row.
+- Benchmark description shortened to what it measures plus one source line. "New", "older" and "gated" tags moved next to the developer. Table headers stay on one line.
+- Phones and tablets: every value in the model list now has its label (score, parameters, memory and so on).
+
 ## V5.186 — 2026-12-24
 - **Open-Source LLM Leaderboard: "What changed" now reads as the December 24, 2026 update**, not "Since the November 28 snapshot". All boards checked again.
   - OCRBench v2.2 (2026.12) added for 8 models, with v2 kept as the previous version. MTEB and ViDoRe recomputed from the maintainers' results. New results on Artificial Analysis's coding agent index, GPQA, Terminal-Bench 2.1 and Hard, and LiveCodeBench. TTS Arena ratings updated.
