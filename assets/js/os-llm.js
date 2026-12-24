@@ -34,7 +34,7 @@ function run(){
   $('runsum').innerHTML=fit.length+' of '+M.length+' <span>models fit at '+q+'-bit, across all eight types</span>';
   const fits=m=>{const g=mem(m,q);return g!=null&&g<=H};
   $('runbest').innerHTML=D.tabs.map(t=>{
-    const pri=[D.def_bench[t[0]]].concat(D.panel_bench[t[0]]||[],Object.keys(B).filter(k=>B[k].tab===t[0]).sort((a,b)=>ranked(t[0],b).length-ranked(t[0],a).length));
+    const pri=[D.panel_first[t[0]]||D.def_bench[t[0]]].concat(D.panel_bench[t[0]]||[],Object.keys(B).filter(k=>B[k].tab===t[0]).sort((a,b)=>ranked(t[0],b).length-ranked(t[0],a).length));
     let r=null,b=null;for(const k of pri){const c=ranked(t[0],k,fits);if(c.length){r=c[0];b=k;break}}
     let un=false;if(!r){const c=inTab(t[0]).filter(fits).sort((x,y)=>(x.lg-y.lg)||(y.dl-x.dl));if(c.length){r=c[0];un=true}}
     const nf=inTab(t[0]).filter(fits).length;

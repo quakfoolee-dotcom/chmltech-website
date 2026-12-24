@@ -1,0 +1,553 @@
+{
+ "checked": [
+  "Qwen/Qwen4-35B-A3B",
+  "zai-org/GLM-5.4",
+  "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "meta-models/Muse-Glimmer-1.5-30B",
+  "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+  "Amazon-FMR/Ergo",
+  "tencent/Hy4.1-flash",
+  "inclusionAI/Ling-3.2-flash",
+  "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+  "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+  "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+  "PrimeIntellect/INTELLECT-4",
+  "perplexity-ai/hydra-1-flash",
+  "openbmb/MiniCPM5-15B-A2.5B",
+  "Nanbeige/Nanbeige4.3-3B",
+  "Zyphra/ZAYA1.5-8B-Diffusion",
+  "XingChen-AGI/Xing4.1-Preview",
+  "Aleph-Alpha/Bienenelfe-1.1",
+  "Aleph-Alpha/Bienenelfe-Mini",
+  "ai-sage/GigaChat4-37B-A4B",
+  "Maincode/Matilda-Quokka-1-40B",
+  "RecursiveSI/flint-v1.1",
+  "black-forest-labs/flung-8b",
+  "google/medgemma-2-26B-A4B-it",
+  "google/medgemma-2-E4B-it",
+  "allenai/Molmo3-8B",
+  "allenai/Molmo3-4B",
+  "mistralai/Mistral-Multimodal-Embed-1B",
+  "tencent/WeMM-Embedding-Omni-9B",
+  "tencent/WeMM-Embedding-Omni-0.9B",
+  "tencent/OmniEVIE-4B",
+  "tencent/Tencent-Yuanbao-Reranker-v1.5-2B",
+  "ibm-granite/granite-docling-v2-2b",
+  "PaddlePaddle/PaddleOCR-VL-1.8",
+  "PleIAs/Pleias-OCR",
+  "llamaindex/OCRia-nano",
+  "CohereLabs/cohere-transcribe-2.0",
+  "CohereLabs/cohere-transcribe-2.0-nano",
+  "ai-sage/GigaAM-v4",
+  "ai-sage/GigaAM-Multilingual-v2",
+  "dots-studio/dots.scribe",
+  "SperoAI/odesa-1-pro",
+  "Zyphra/ZONOS3-Small",
+  "naklecha/caramel-2",
+  "neuphonic/neutts-mini-1",
+  "KittenML/kitten-tts-2-mini",
+  "KittenML/kitten-tts-2-nano"
+ ],
+ "findings": [
+  {
+   "repo": "neuphonic/neutts-mini-1",
+   "field": "license_note",
+   "current": "v1.0 limited free commercial use to under US$5M; read v1.1",
+   "correct": "NeuTTS Open License 1.1: free commercial use only below US$1 million annual revenue (You or your legal entity); at or above that a paid licence is needed. Research and non-commercial use is free. Gated files.",
+   "evidence_url": "https://raw.githubusercontent.com/neuphonic/neutts/main/LICENSE",
+   "severity": "high",
+   "note": "v1.1 (last updated 22 Dec 2026) is public in the developer's GitHub repo: Threshold = annual revenue of $1,000,000 or more. The page points readers to a limit five times too high. The gated Hugging Face copy was not opened."
+  },
+  {
+   "repo": "meta-models/Muse-Glimmer-1.5-30B",
+   "field": "license_note",
+   "current": "Permissive; commercial use allowed. Keep the licence and notices.",
+   "correct": "Apache 2.0, but Meta publishes a usage policy with it: no military, weapons, critical-infrastructure or heavy-machinery operation, unlicensed professional practice, etc. Not for under-18s.",
+   "evidence_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/USAGE_POLICY.md",
+   "severity": "high",
+   "note": "Card also says uses barred by the Usage Policy are out of scope. The older Muse Glimmer 30B repo also has a USAGE_POLICY.md and its existing entry has the same omission."
+  },
+  {
+   "repo": "meta-models/Muse-Glimmer-1.5-30B",
+   "field": "ollama",
+   "current": null,
+   "correct": "muse-glimmer-1.5:30b-q4_K",
+   "evidence_url": "https://ollama.com/library/muse-glimmer-1.5/tags",
+   "severity": "high",
+   "note": "Tag is literally 30b-q4_K; 19.23 GB = model 15.69 + projector 1.66 + draft 1.88. ggml-org Q4_K_M 19.3 GB is right and can stay."
+  },
+  {
+   "repo": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "field": "ollama / gguf_q4_gb",
+   "current": null,
+   "correct": "mistral-5-flash:422b-a24b-q4_K_M, 232.3 GB",
+   "evidence_url": "https://ollama.com/library/mistral-5-flash/tags",
+   "severity": "high",
+   "note": "Local weights, not cloud-only."
+  },
+  {
+   "repo": "RecursiveSI/flint-v1.1",
+   "field": "ollama",
+   "current": null,
+   "correct": "flint-1.1:40b-a2b-q4_K_M (24.2 GB)",
+   "evidence_url": "https://ollama.com/library/flint-1.1/tags",
+   "severity": "high",
+   "note": "Existing ggml-org 23.4 GB is correct for that file."
+  },
+  {
+   "repo": "google/medgemma-2-26B-A4B-it",
+   "field": "ollama",
+   "current": null,
+   "correct": "medgemma2:26b-q4_K_M (18.7 GB incl. 1.2 GB projector)",
+   "evidence_url": "https://ollama.com/library/medgemma2/tags",
+   "severity": "high",
+   "note": ""
+  },
+  {
+   "repo": "google/medgemma-2-E4B-it",
+   "field": "ollama",
+   "current": null,
+   "correct": "medgemma2:e4b-q4_K_M (6.6 GB incl. 1.0 GB projector)",
+   "evidence_url": "https://ollama.com/library/medgemma2/tags",
+   "severity": "high",
+   "note": ""
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+   "field": "ollama / gguf_q4_gb",
+   "current": null,
+   "correct": "nemotron-3.5-bolt:e2b-q4_K_M, 4.1 GB",
+   "evidence_url": "https://ollama.com/library/nemotron-3.5-bolt/tags",
+   "severity": "high",
+   "note": ""
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+   "field": "notes",
+   "current": "A ready 2 GB (Q4_K_M) build is published as ...-2GB",
+   "correct": "The Q4_K_M file in that repo is 4.09 GB. Drop the \"2 GB\" claim.",
+   "evidence_url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB?blobs=true",
+   "severity": "high",
+   "note": "\"2GB\" is only in the repo name."
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+   "field": "reasoning",
+   "current": null,
+   "correct": "hybrid",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+   "severity": "medium",
+   "note": "Card: enable_thinking=True/False. The E4B entry is already hybrid."
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+   "field": "released",
+   "current": "2026-11-18 (HF repo creation date)",
+   "correct": "2026-12-04 (model card release date)",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+   "severity": "medium",
+   "note": "Card gives Hugging Face 12/4/2026; first commit is also Dec 4. 16 days out."
+  },
+  {
+   "repo": "tencent/Hy4.1-flash",
+   "field": "reasoning",
+   "current": "yes",
+   "correct": "hybrid",
+   "evidence_url": "https://huggingface.co/tencent/Hy4.1-flash",
+   "severity": "medium",
+   "note": "reasoning_effort high or no_think; OpenRouter: reasoning not mandatory"
+  },
+  {
+   "repo": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+   "field": "reasoning",
+   "current": "yes",
+   "correct": "hybrid",
+   "evidence_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+   "severity": "medium",
+   "note": "card documents an instruct mode with enable_thinking=False"
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+   "field": "reasoning",
+   "current": "yes",
+   "correct": "hybrid",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+   "severity": "medium",
+   "note": "card: enable_thinking False turns reasoning off"
+  },
+  {
+   "repo": "Zyphra/ZAYA1.5-8B-Diffusion",
+   "field": "reasoning",
+   "current": "yes",
+   "correct": "hybrid",
+   "evidence_url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+   "severity": "medium",
+   "note": "card: \"hybrid by default\", can be forced on or off"
+  },
+  {
+   "repo": "XingChen-AGI/Xing4.1-Preview",
+   "field": "reasoning",
+   "current": "yes",
+   "correct": "hybrid",
+   "evidence_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview",
+   "severity": "medium",
+   "note": "card: thinking mode supports on/off"
+  },
+  {
+   "repo": "Maincode/Matilda-Quokka-1-40B",
+   "field": "reasoning",
+   "current": "yes",
+   "correct": "hybrid",
+   "evidence_url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+   "severity": "medium",
+   "note": "card: thinking on by default, can be turned off per request"
+  },
+  {
+   "repo": "SperoAI/odesa-1-pro",
+   "field": "arch",
+   "current": "dense",
+   "correct": "moe",
+   "evidence_url": "https://huggingface.co/SperoAI/odesa-1-pro",
+   "severity": "medium",
+   "note": "Card: 26.6B-A3.8B MoE."
+  },
+  {
+   "repo": "SperoAI/odesa-1-pro",
+   "field": "params_active_b",
+   "current": null,
+   "correct": 3.8,
+   "evidence_url": "https://huggingface.co/SperoAI/odesa-1-pro",
+   "severity": "medium",
+   "note": ""
+  },
+  {
+   "repo": "SperoAI/odesa-1-pro",
+   "field": "notes",
+   "current": "",
+   "correct": "26.6B is only the primary English arbiter. The full system also needs three more arbiters in the repo (2B, 33.7B, E4B) plus other developers' speech models.",
+   "evidence_url": "https://huggingface.co/SperoAI/odesa-1-pro",
+   "severity": "medium",
+   "note": "Without this, memory need looks far too low."
+  },
+  {
+   "repo": "SperoAI/odesa-1-pro",
+   "field": "country",
+   "current": null,
+   "correct": "United States",
+   "evidence_url": "https://huggingface.co/SperoAI/odesa-1-pro/raw/main/LICENSE",
+   "severity": "low",
+   "note": "LICENSE copyright: Spero AI / PatientDesk AI; Y Combinator lists Patientdesk.ai in San Francisco (https://www.ycombinator.com/companies/patientdeskai). Link is by name, so inferred."
+  },
+  {
+   "repo": "SperoAI/odesa-1-pro",
+   "field": "languages",
+   "current": null,
+   "correct": 36,
+   "evidence_url": "https://huggingface.co/SperoAI/odesa-1-pro",
+   "severity": "low",
+   "note": "Through the multilingual arbiter (card: 36 languages)."
+  },
+  {
+   "repo": "llamaindex/OCRia-nano",
+   "field": "released",
+   "current": "2026-11-03 (HF repo creation date)",
+   "correct": "2026-12-07 (v1.5.0 release commit)",
+   "evidence_url": "https://huggingface.co/llamaindex/OCRia-nano/commits/main",
+   "severity": "high",
+   "note": "Entry is named OCRia-nano 1.5 with 32M parameters; Nov 3 was a v0.1.0 upload. Version 1.0 was the 8.1M model. 34 days out."
+  },
+  {
+   "repo": "Aleph-Alpha/Bienenelfe-Mini",
+   "field": "released",
+   "current": "2026-11-24 (HF repo creation date)",
+   "correct": "2026-12-12 (model card release date)",
+   "evidence_url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini",
+   "severity": "medium",
+   "note": "18 days out; first commit is also Dec 12."
+  },
+  {
+   "repo": "Aleph-Alpha/Bienenelfe-Mini",
+   "field": "notes / license_note",
+   "current": "Intended for research on small MoE models",
+   "correct": "Add: the card says it is not intended for production use, integration into AI systems or any other deployment.",
+   "evidence_url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini",
+   "severity": "medium",
+   "note": "Licence itself is plain Apache 2.0."
+  },
+  {
+   "repo": "Aleph-Alpha/Bienenelfe-1.1",
+   "field": "released",
+   "current": "2026-11-20",
+   "correct": "2026-11-23 (model card release date)",
+   "evidence_url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1",
+   "severity": "low",
+   "note": ""
+  },
+  {
+   "repo": "PaddlePaddle/PaddleOCR-VL-1.8",
+   "field": "released",
+   "current": "2026-12-07 (OmniDocBench board date)",
+   "correct": "2026-12-03 (model card news)",
+   "evidence_url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+   "severity": "low",
+   "note": "The maker states a release date; use it instead of a board date."
+  },
+  {
+   "repo": "mistralai/Mistral-Multimodal-Embed-1B",
+   "field": "released",
+   "current": "2026-11-18",
+   "correct": "2026-11-27 (first commit)",
+   "evidence_url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B/commits/main",
+   "severity": "low",
+   "note": ""
+  },
+  {
+   "repo": "ibm-granite/granite-docling-v2-2b",
+   "field": "released",
+   "current": "2026-11-23",
+   "correct": "2026-11-30 (first commit)",
+   "evidence_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b/commits/main",
+   "severity": "low",
+   "note": ""
+  },
+  {
+   "repo": "allenai/Molmo3-4B",
+   "field": "released",
+   "current": "2026-11-24",
+   "correct": "2026-12-03 (first commit; card says December 2026)",
+   "evidence_url": "https://huggingface.co/allenai/Molmo3-4B",
+   "severity": "low",
+   "note": ""
+  },
+  {
+   "repo": "ai-sage/GigaChat4-37B-A4B",
+   "field": "released",
+   "current": "2026-11-20",
+   "correct": "2026-11-26 (first commit)",
+   "evidence_url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B/commits/main",
+   "severity": "low",
+   "note": ""
+  },
+  {
+   "repo": "Zyphra/ZONOS3-Small",
+   "field": "released",
+   "current": "2026-12-17",
+   "correct": "2026-12-22 (first commit)",
+   "evidence_url": "https://huggingface.co/Zyphra/ZONOS3-Small/commits/main",
+   "severity": "low",
+   "note": ""
+  },
+  {
+   "repo": "Zyphra/ZONOS3-Small",
+   "field": "voice_cloning",
+   "current": null,
+   "correct": "yes",
+   "evidence_url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+   "severity": "medium",
+   "note": "Zero-shot cloning from up to 240 s of reference audio is a headline feature."
+  },
+  {
+   "repo": "Zyphra/ZONOS3-Small",
+   "field": "modalities_in",
+   "current": [
+    "text"
+   ],
+   "correct": [
+    "text",
+    "audio"
+   ],
+   "evidence_url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+   "severity": "medium",
+   "note": "The entry's own note says it does transcription and audio understanding."
+  },
+  {
+   "repo": "Zyphra/ZONOS3-Small",
+   "field": "realtime",
+   "current": null,
+   "correct": "yes",
+   "evidence_url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+   "severity": "low",
+   "note": "Card: incremental WebSocket streaming."
+  },
+  {
+   "repo": "naklecha/caramel-2",
+   "field": "developer",
+   "current": "naklecha",
+   "correct": "Cloudy (Cloudy Softwares Inc., Nishant Aklecha)",
+   "evidence_url": "https://huggingface.co/naklecha/caramel-2/raw/main/NOTICE",
+   "severity": "medium",
+   "note": "NOTICE names the company as copyright holder."
+  },
+  {
+   "repo": "naklecha/caramel-2",
+   "field": "license_note",
+   "current": "Permissive; commercial use allowed. Keep the licence and notices.",
+   "correct": "Add: redistribution, fine-tunes and commercial deployment must keep the NOTICE file and credit Cloudy (https://cloudy.so).",
+   "evidence_url": "https://huggingface.co/naklecha/caramel-2/raw/main/NOTICE",
+   "severity": "medium",
+   "note": ""
+  },
+  {
+   "repo": "naklecha/caramel-2",
+   "field": "notes",
+   "current": "English, two voices...",
+   "correct": "Add: made for Macs with Apple Silicon (MLX); the maker has not tested it elsewhere.",
+   "evidence_url": "https://huggingface.co/naklecha/caramel-2",
+   "severity": "medium",
+   "note": "Matters on a page about running models yourself."
+  },
+  {
+   "repo": "Maincode/Matilda-Quokka-1-40B",
+   "field": "gguf_q4_gb",
+   "current": null,
+   "correct": 24.6,
+   "evidence_url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B-GGUF",
+   "severity": "medium",
+   "note": "Official GGUF, Q4_K_M."
+  },
+  {
+   "repo": "Maincode/Matilda-Quokka-1-40B",
+   "field": "notes",
+   "current": "39.1B language model plus a 0.46B image tower.",
+   "correct": "Add: assembled from layers of Qwen3.8-27B and Qwen3.6-27B, then trained further.",
+   "evidence_url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B/raw/main/NOTICE",
+   "severity": "medium",
+   "note": ""
+  },
+  {
+   "repo": "perplexity-ai/hydra-1-flash",
+   "field": "context_tokens",
+   "current": null,
+   "correct": 1048576,
+   "evidence_url": "https://huggingface.co/perplexity-ai/hydra-1-flash/raw/main/config.json",
+   "severity": "medium",
+   "note": "max_position_embeddings; the card itself is silent."
+  },
+  {
+   "repo": "perplexity-ai/hydra-1-flash",
+   "field": "params_active_b",
+   "current": null,
+   "correct": 18,
+   "evidence_url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+   "severity": "low",
+   "note": "From the base model card (320B total, 18B active); same architecture."
+  },
+  {
+   "repo": "dots-studio/dots.scribe",
+   "field": "languages",
+   "current": null,
+   "correct": 2,
+   "evidence_url": "https://huggingface.co/dots-studio/dots.scribe",
+   "severity": "low",
+   "note": "Tagged zh and en; card also mentions Cantonese."
+  },
+  {
+   "repo": "dots-studio/dots.scribe",
+   "field": "params_active_b",
+   "current": null,
+   "correct": 3,
+   "evidence_url": "https://huggingface.co/dots-studio/dots.scribe",
+   "severity": "low",
+   "note": "Built on Qwen3-Omni-30B-A3B."
+  },
+  {
+   "repo": "tencent/Hy4.1-flash",
+   "field": "gguf_q4_gb",
+   "current": null,
+   "correct": 168.4,
+   "evidence_url": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF",
+   "severity": "low",
+   "note": "GGUF repo linked from Tencent's own card, Q4_K_M."
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+   "field": "gguf_q4_gb",
+   "current": null,
+   "correct": 2.8,
+   "evidence_url": "https://huggingface.co/maternion/Nemotron-Labs-Dory2.0-4B-GGUF",
+   "severity": "low",
+   "note": "Community file; NVIDIA's own GGUF is BF16 only (8.24 GB) and needs its llama.cpp-dory build."
+  }
+ ],
+ "missing_models": [
+  {
+   "repo": "llamaindex/OCRia-1",
+   "why": "4B document-parsing model by the maker of OCRia-nano; by far the most downloaded missing official release. Licence is conditional: under US$2M revenue and US$2M funding, no competing service. First release commit 2026-11-23. Also in Ollama per its card.",
+   "likes": 150,
+   "downloads": 267234,
+   "license": "OCRia-1 License (cond)",
+   "params_b": 5.17
+  },
+  {
+   "repo": "baidu/Unlimited-SVG",
+   "why": "Official Baidu model, highest-liked missing one. Turns images into editable SVG. No matching type on the page, so an owner choice. Released 2026-12-01.",
+   "likes": 3642,
+   "downloads": 63879,
+   "license": "mit",
+   "params_b": 3.34
+  },
+  {
+   "repo": "sensenova/SenseNova-Loop-9B",
+   "why": "SenseTime's own looped multimodal reasoning model; released 2026-11-17.",
+   "likes": 661,
+   "downloads": 9383,
+   "license": "apache-2.0",
+   "params_b": 9.66
+  },
+  {
+   "repo": "google/embeddinggemma-biomed",
+   "why": "Google biomedical embedding model, also in Ollama; gated, HAI-DEF terms. Repo created 2026-11-20.",
+   "likes": 373,
+   "downloads": 2017,
+   "license": "health-ai-developer-foundations (cond)",
+   "params_b": 0.74
+  },
+  {
+   "repo": "KRAFTON/Raon-1-mini",
+   "why": "30B-A4B MoE trained from scratch, strong in Korean; repo created 2026-11-24.",
+   "likes": 217,
+   "downloads": 7068,
+   "license": "apache-2.0",
+   "params_b": 28.78
+  },
+  {
+   "repo": "inclusionAI/LingSante-3.1-flash",
+   "why": "Ant Group medical model, 560B/25B active, developer's own; repo created 2026-11-19.",
+   "likes": 235,
+   "downloads": 5894,
+   "license": "mit",
+   "params_b": 572.12
+  },
+  {
+   "repo": "tencent/Hy-MT3-30B-A3B",
+   "why": "Translation family (30B-A3B, 7B, 1.8B), 102 languages. The page has no translation type and no earlier Hy-MT, so an owner choice. Repo created 2026-11-17.",
+   "likes": 630,
+   "downloads": 10153,
+   "license": "apache-2.0",
+   "params_b": 30.06
+  },
+  {
+   "repo": "fishaudio/realtime1-mini-thinker",
+   "why": "Speech-in, text-out voice-agent model; no matching type on the page. Licence is a Fish Audio community licence, terms not read. Repo created 2026-12-11.",
+   "likes": 584,
+   "downloads": 2692,
+   "license": "fish-audio-community-license-1.1",
+   "params_b": 36.17
+  }
+ ],
+ "unverified": [
+  "google/medgemma-2-*: cards are gated. Google's public pages confirm the Dec 3 release, Gemma 4 base, 26B with 4B active, image+text input, native audio on E4B and HAI-DEF terms, but not context length, switchable reasoning or 3.8B/4.5B active.",
+  "neuphonic/neutts-mini-1: parameter count and card text are gated. Licence terms were read from the v1.1 file in the developer's public GitHub, not from the gated repo.",
+  "naklecha/caramel-2: country of Cloudy Softwares Inc. not found; keep null.",
+  "dots-studio/dots.scribe: no page read says outright that Dots Studio is rednote hi lab. The org also hosts dots.llm1 and dots.ocr, and rednote-hilab/dots.llm1 links to rednote, so it is likely.",
+  "zai-org/GLM-5.4: active parameters not found. Launch Nov 23 (VKTR) and weights Dec 23 (first commit) agree with the entry.",
+  "Repo creation dates: Hugging Face does not show when a repo became public, so first commits are the best evidence.",
+  "\"First open-weight Qwen4 model\" is not stated on the Qwen card; not disproved."
+ ],
+ "weights_check": {
+  "MiniMax M4": "No repo in MiniMaxAI; API 401 for MiniMaxAI/MiniMax-M4 (missing or private).",
+  "Kimi K3.2 Flash": "No repo in moonshotai; API 401. silkcompute/Kimi-K3.2-Flash-Uncensored holds only a README, no weights.",
+  "Step 5": "Only Step-5-Preview (already listed) is public; stepfun-ai/Step-5 returns 401 although OpenRouter names it as the Hugging Face id, so watch it."
+ }
+}

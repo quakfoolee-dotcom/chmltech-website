@@ -1,5 +1,14 @@
 # Changelog
 
+## V5.178 — 2026-12-24
+- **Open-Source LLM Leaderboard: Chat tab now opens on the Artificial Analysis Intelligence Index** instead of Arena Text, so new models such as DeepSeek V4.1 Flash (1214), GLM-5.4 and Amazon Ergo show first. The "Can I run it?" panel still ranks chat on Arena Text, because few small models have an Index result.
+- **Red-team check of the December 24 update** by two independent agents (facts and licences of all 48 new models; 665 scores). Corrections applied:
+  - Licence notes: NeuTTS Mini 1 (US$1M revenue limit), Muse Glimmer (Meta usage policy), Caramel-2 and Bienenelfe Mini.
+  - Scores: DeepSeek V4 Flash WebDev was from a newer checkpoint, Qwen3.8 27B Arena Text used a duplicate row, Step 5 Preview's Vals score restored, 17 missing results added, notes on results no longer on the Open ASR board.
+  - Facts: six Ollama tags, release dates, reasoning modes and 4-bit file sizes; benchmark descriptions and dates.
+- **Five more models:** OCRia-1, SenseNova Loop 9B, Raon-1 mini, LingSante 3.1 Flash and EmbeddingGemma Biomed. 53 new since November, 426 in total, 1,156 results.
+- Findings: `content/oss/refresh_2026-12-24/redteam_facts.json` and `redteam_scores.json`.
+
 ## V5.177 — 2026-12-24
 - **Open-Source LLM Leaderboard refreshed** (`open-source-llm-leaderboard`, snapshot of December 24, 2026): 48 models added, 421 in total, 1,137 results on 49 boards.
   - New models include Qwen4 35B-A3B, GLM-5.4, DeepSeek V4.1 Flash (1214), Mistral 5 Nano and Flash, Amazon Ergo, Muse Glimmer 1.5, Tencent Hy4.1-flash, Cohere Transcribe 2 and PaddleOCR-VL 1.8.

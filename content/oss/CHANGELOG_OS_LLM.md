@@ -1,5 +1,8 @@
 # Open-Source LLM Leaderboard — page changelog
 
+## Site V5.178 — 2026-12-24
+- Chat tab opens on the AA Intelligence Index; red-team corrections applied; five more models (426). Details in the site CHANGELOG.
+
 ## Site V5.177 — 2026-12-24
 - 48 models added (421), boards, downloads and prices refreshed. Details in the site CHANGELOG; every change in `refresh_2026-12-24/changes.json`.
 
