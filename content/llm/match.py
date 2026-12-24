@@ -18,7 +18,7 @@ SETTING = {"thinking", "think", "reasoning", "non", "nonreasoning", "high", "xhi
 HOSTS = {"together": "Together", "baseten": "Baseten", "fireworks": "Fireworks", "deepinfra": "DeepInfra", "groq": "Groq"}
 PREFIX = {"openai", "anthropic", "google", "xai", "x-ai", "grok", "meta", "meta-models", "mistralai", "mistral", "deepseek", "deepseek-ai", "qwen", "alibaba",
           "moonshotai", "kimi", "zai", "zai-org", "z-ai", "minimax", "minimaxai", "nvidia", "microsoft", "ibm", "ibm-granite", "cohere", "coherelabs",
-          "amazon", "xiaomi", "stepfun", "stepfun-ai", "tencent", "thinkingmachines", "thinking machines", "reflection", "inclusionai", "liquidai"} | set(HOSTS)
+          "amazon", "xiaomi", "stepfun", "stepfun-ai", "tencent", "thinkingmachines", "thinking machines", "reflection", "subquadratic", "inclusionai", "liquidai"} | set(HOSTS)
 QUANT = re.compile(r"\b(nv)?fp ?[48]\b|\bnvfp4\b|\bint[48]\b|\bawq\b|\bgguf\b", re.I)
 
 EXCLUDE = {
@@ -79,6 +79,8 @@ def match(name, board=""):
             continue
         allowed = m.get("snapshots")
         if allowed is not None and any(s not in allowed for s in snaps):
+            return None, None
+        if m.get("dated_only") and not snaps:
             return None, None
         label = " ".join(rest).capitalize().replace("Xhigh", "X-high").replace("Non reasoning", "Non-reasoning") if rest else ""
         if snaps and m.get("show_snapshot"):

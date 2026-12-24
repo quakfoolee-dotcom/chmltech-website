@@ -1,6 +1,13 @@
 # Changelog
 
 ## V5.177 — 2026-12-24
+- **AI Models (LLM leaderboard): data as of Dec 24, 2026** (previous snapshot Dec 7). 72 models (was 61), 19 benchmarks, 689 results (was 653).
+  - **Added:** GPT-6.3 Astra, GPT-Ada (limited access), Claude Opus 5.6, Claude Sonnet 5.6, Gemini Helium, Muse Ember 1.1, Muse Glimmer 1.5, Mistral 5 Flash and Nano (previews), Kimi K3.2 Flash (API not open yet, so no price), SubQ Savant 1.5, Ling 3.2 Flash. DeepSeek V4.1 Flash now shows the 1214 update only. **Removed:** Gemini 4 Argon (shut down Dec 15). Replaced models are marked superseded.
+  - **Benchmarks:** Vending-Bench 3 replaces the retired Vending-Bench 2 (new id `vending3`). Artificial Analysis Index v5.1.1, Vals Index v2.3 and LiveBench's Dec 16 release are marked not comparable with earlier snapshots. Models not re-run on Index v5.1.1 have no Index score.
+  - **Prices:** Nemotron 3 Ultra, Nemotron 3.5 Lightning, Beam 1.0, Inkling and Gemma 4 26B A4B follow OpenRouter's current listing. GLM-5.4 is now open weights.
+  - **Method/build:** new `content/llm/collect.py` parses all downloaded boards. A lead counts as narrow when the two models' 95% ranges overlap (within 3% where a board gives no ranges). Method wording on the page no longer mentions research agents: this refresh was collected and checked by script, with no separate red-team review.
+  - **Display:** short update strip when many models are added; $0.105-type prices keep three decimals; two-digit ranks no longer split over two lines on phones. Default effort-curve models updated.
+
 - **Open-Source LLM Leaderboard refreshed** (`open-source-llm-leaderboard`, snapshot of December 24, 2026): 48 models added, 421 in total, 1,137 results on 49 boards.
   - New models include Qwen4 35B-A3B, GLM-5.4, DeepSeek V4.1 Flash (1214), Mistral 5 Nano and Flash, Amazon Ergo, Muse Glimmer 1.5, Tencent Hy4.1-flash, Cohere Transcribe 2 and PaddleOCR-VL 1.8.
   - Arena, Artificial Analysis, Terminal-Bench, Epoch, Vals, OmniDocBench, Open ASR and Open TTS boards read again; downloads, likes and OpenRouter prices refreshed for every model. MTEB and ViDoRe were not read again.

@@ -47,6 +47,9 @@
     if (v >= 0.1) return "$" + v.toFixed(2);
     return "$" + v.toFixed(3);
   }
+  function price(v) {  // list prices keep a third decimal when they have one ($0.105)
+    return v != null && v >= 0.1 && v < 1 && Math.abs(v * 100 - Math.round(v * 100)) > 1e-6 ? "$" + v.toFixed(3) : money(v);
+  }
   function ctx(n) {
     if (!n) return "–";
     if (n >= 1e6) return (Math.round(n / 1e5) / 10) + "M";
@@ -129,7 +132,7 @@
     var specs = [["Developer", m.dev], ["Access", m.access + (m.license ? " (" + m.license + ")" : "")], ["Parameters", m.params], ["Released", month(m.released)],
       ["Status", m.status], ["Context window", m.ctx ? m.ctx.toLocaleString("en-CA") + " tokens" : null], ["Maximum output", m.maxout ? m.maxout.toLocaleString("en-CA") + " tokens" : null],
       ["Accepts", (m.inp || []).join(", ")], ["Reasoning mode", m.reasoning], ["Knowledge cut-off", m.cutoff],
-      ["List price", m.pin != null ? money(m.pin) + " input / " + money(m.pout) + " output per 1M tokens" + (m.pprov ? " (" + m.pprov + ")" : "") : null],
+      ["List price", m.pin != null ? price(m.pin) + " input / " + price(m.pout) + " output per 1M tokens" + (m.pprov ? " (" + m.pprov + ")" : "") : null],
       ["Output tokens per task", m.tok ? m.tok.total.toLocaleString("en-CA") + (m.tok.reasoning != null ? " (" + m.tok.reasoning.toLocaleString("en-CA") + " reasoning, " + m.tok.answer.toLocaleString("en-CA") + " answer)" : "") + " on the Artificial Analysis Index" + (m.tok.set ? ", " + m.tok.set : "") : null]];
     var dl = specs.filter(function (r) { return r[1]; }).map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
     var src = [];
@@ -192,7 +195,7 @@
         '<td class="ll-rank">' + (rank[m.id] || "–") + "</td>" +
         '<td><button type="button" class="ll-name" aria-expanded="' + (openId === m.id) + '">' + esc(m.name) + '</button><span class="ll-dev">' + esc(m.dev) + "</span>" + chips(m, isFront) + "</td>" +
         '<td class="num">' + (v == null ? '<span class="ll-none">Not tested</span>' : '<span class="ll-score">' + fmtScore(v, bench) + "</span>" + (r.set ? '<span class="ll-sub">' + esc(r.set) + "</span>" : "") + (r.flag ? '<span class="ll-sub ll-warn">Pre-launch result</span>' : "") + '<span class="ll-bar"><i style="width:' + w + '%"></i></span>') + "</td>" +
-        '<td class="num">' + (m.blend != null ? money(m.blend) + '<span class="ll-sub">' + money(m.pin) + " in / " + money(m.pout) + " out</span>" : '<span class="ll-none">–</span>') + "</td>" +
+        '<td class="num">' + (m.blend != null ? money(m.blend) + '<span class="ll-sub">' + price(m.pin) + " in / " + price(m.pout) + " out</span>" : '<span class="ll-none">–</span>') + "</td>" +
         '<td class="num ll-hide-m">' + ctx(m.ctx) + "</td>" +
         '<td class="num ll-hide-m">' + month(m.released) + "</td></tr>";
       if (openId === m.id) h += '<tr class="ll-detail"><td colspan="6">' + detail(m) + "</td></tr>";

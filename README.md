@@ -149,9 +149,9 @@ Search the code for `TODO`:
 
 ## Updating the LLM leaderboard
 
-1. Refresh the research files in `content/llm/raw/` (one set per source; schema in `content/llm/SPEC.md`). For the Arena Text, Vision and WebDev boards, run `python3 content/llm/arena_full.py <folder with Arena *.latest.parquet files>`.
+1. Copy `llm.json` to `llm.prev.json`, then refresh the research files in `content/llm/raw/` (one set per source; schema in `content/llm/SPEC.md`). `python3 content/llm/collect.py <download folder> <date>` parses the downloaded boards; its header lists the files it needs. For the Arena Text, Vision and WebDev boards, run `python3 content/llm/arena_full.py <folder with Arena *.latest.parquet files>`.
 2. Add or change models and name aliases in `content/llm/catalog.py`. Matching rules are in `content/llm/match.py`.
-3. `python3 content/llm/build_dataset.py`, then `python3 content/gen/llm_page.py`.
+3. `python3 content/llm/build_dataset.py`, then `python3 content/gen/llm_page.py` and `python3 content/gen/seo_pass.py .`.
 4. Have the result checked against the sources (red team) before publishing, and update the "data as of" date (`AS_OF` in `build_dataset.py`).
 
 ## WMS browser demo
