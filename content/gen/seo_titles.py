@@ -125,6 +125,7 @@ POST_TITLES = {
     "can-an-ai-agent-set-up-and-run-a-cfd-case-fifteen-attempts-at-five-problems-in-openfoam": "Can an AI Agent Run a CFD Case? 15 Attempts Tested",
     "can-a-physics-informed-neural-network-replace-a-cfd-solver-three-tests-against-a-conventional-solver": "Can a PINN Replace a CFD Solver? Three Tests",
     "how-fast-can-you-add-permanganate-cfd-of-hot-spots-in-graphene-oxide-oxidation-from-glassware-to-pilot-reactor": "How Fast Can You Add Permanganate? GO Oxidation CFD",
+    "from-cfd-to-a-digital-twin-can-one-thermocouple-find-the-hidden-hot-spot-in-a-graphene-oxide-reactor": "A CFD Digital Twin of a Graphene Oxide Reactor",
     "do-ai-systems-speak-their-own-language-separating-evidence-from-hype-2016-2026": "Do AI Systems Speak Their Own Language?",
     "frontier-ai-model-families-in-2026-a-literature-review-of-eight-labs-release-lineages-modalities-and-market-positioning": "Frontier AI Model Families in 2026: 15 Labs Compared",
     "from-sop-to-working-agent-building-a-quote-request-agent-for-a-small-fabrication-shop": "Build a Quote-Request AI Agent for a Small Shop",

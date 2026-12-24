@@ -1,5 +1,14 @@
 # Changelog
 
+## V5.183 — 2026-12-24
+- **New Chmltech Online Journal paper: Vol. 106, Issue 67, "From CFD to a Digital Twin: Can One Thermocouple Find the Hidden Hot Spot in a Graphene Oxide Reactor?"** (`post/from-cfd-to-a-digital-twin-can-one-thermocouple-find-the-hidden-hot-spot-in-a-graphene-oxide-reactor`; Process Engineering; Division of Clean Energy Technology Innovation). The companion of Issue 66.
+  - A virtual 100 L plant (the frozen CFD flows of Issue 66 plus a C temperature solver) against a 280-ring twin with an extended Kalman filter that sees one thermocouple and the jacket temperatures, over ten scored batches with heat, feed, coolant and mixing faults, scored at cells the filter never sees against a pass rule set beforehand (not an audited pre-registration).
+  - Result: P1 accuracy passed (9 of 10 batches); P2 band coverage, P3 location, P4 alarms and P5 robustness failed, so the headline claim does not hold. The twin did well where its flow, heats and fault structure match the plant (thin slurry, heat and coolant faults) and failed when the slurry thickened or the stirrer slowed. All deviations from the plan are disclosed.
+  - Live looping figure (truth against twin, "Compare all"), a downloadable model package with the compact truth, the twin's models, a separately written filter that reproduces the study, a clean-unzip number check, and a PDF.
+  - One independent review and a confirmation pass; findings fixed. The companion-paper citation now points to Issue 66.
+- Sources: `content/journal/proc/paper_v106_i67.py`, model in `content/journal/proc/models/gocfdtwin/` (full CFD truth, flows and cases are not committed), figures from `content/journal/figure-scripts/gocfdtwin_figs.py`, live figure `content/journal/live/gtw.html` with `assets/js/gtw.js` and `assets/css/gtw.css`. Red-team report: `content/cfd/redteam/journal_gocfdtwin.md`.
+- Insights finder: the paper joins "Check a design with CFD simulation". Listing counts (307 articles), search titles, sitemap and llms.txt updated.
+
 ## V5.182 — 2026-12-24
 - **New Chmltech Online Journal paper: Vol. 106, Issue 66, "How Fast Can You Add Permanganate? CFD of Hot Spots in Graphene Oxide Oxidation, from Glassware to Pilot Reactor"** (`post/how-fast-can-you-add-permanganate-cfd-of-hot-spots-in-graphene-oxide-oxidation-from-glassware-to-pilot-reactor`; Process Engineering; Division of Clean Energy Technology Innovation).
   - OpenFOAM v1912 flow and a frozen-flow temperature solver for the permanganate feed and the water quench, from a 255 mL reactor to 1,000 L, calibrated against the one published temperature trace (Le et al. 2023) with a pass band set beforehand. Two of three calibration steps failed, so every scale-up number is a what-if on the published heats, not an operating limit; the paper carries a "not a safety basis" box.
