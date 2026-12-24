@@ -36,7 +36,7 @@
     var u = b.unit || "";
     if (u === "%") return (Math.round(v * 10) / 10).toFixed(1) + "%";
     if (u === "USD") return money(v);
-    var s = Math.abs(v) >= 100 ? String(Math.round(v)) : String(Math.round(v * 10) / 10);
+    var s = Math.abs(v) >= 100 ? String(Math.round(v)) : (Math.round(v * 10) / 10).toFixed(1);
     return s + (u && u !== "Elo" && u !== "points" ? " " + u : "");
   }
   function money(v) {
@@ -45,7 +45,7 @@
     if (v >= 100) return "$" + Math.round(v).toLocaleString("en-CA");
     if (v >= 1) return "$" + v.toFixed(2);
     if (v >= 0.1) return "$" + v.toFixed(2);
-    return "$" + v.toFixed(3);
+    return "$" + v.toFixed(3).replace(/(\.\d\d)0$/, "$1");
   }
   function price(v) {  // list prices keep a third decimal when they have one ($0.105)
     return v != null && v >= 0.1 && v < 1 && Math.abs(v * 100 - Math.round(v * 100)) > 1e-6 ? "$" + v.toFixed(3) : money(v);
@@ -122,9 +122,10 @@
   /* ---------- leaderboard ---------- */
   function chips(m, isFront) {
     var c = "";
-    if (isFront) c += '<span class="ll-chip ll-chip-front" title="No cheaper model in this list scores higher on this benchmark">Best value</span>';
+    if (isFront) c += '<span class="ll-chip ll-chip-front" title="No cheaper model in this list scores higher on this benchmark">Price frontier</span>';
     if (m.access === "Open weights") c += '<span class="ll-chip ll-chip-open">Open weights</span>';
     if (m.tier) c += '<span class="ll-chip">' + esc(m.tier) + "</span>";
+    if (m.status === "Limited access") c += '<span class="ll-chip ll-chip-old" title="Not open to everyone yet">Limited access</span>';
     if (m.superseded) c += '<span class="ll-chip ll-chip-old" title="Superseded by ' + esc(m.superseded) + '; still offered">Superseded</span>';
     return c ? '<span class="ll-chips">' + c + "</span>" : "";
   }
@@ -183,7 +184,7 @@
     // rank by score within the filtered list, whatever the sort order
     var ranked = list.filter(function (m) { return score(m, s.b) != null; }).sort(function (a, b) { return better(score(a, s.b), score(b, s.b), bench) ? -1 : 1; });
     var rank = {}, vals = ranked.map(function (m) { return score(m, s.b); });
-    ranked.forEach(function (m, i) { rank[m.id] = (i && score(ranked[i - 1], s.b) === score(m, s.b)) ? rank[ranked[i - 1].id] : i + 1; });
+    ranked.forEach(function (m, i) { rank[m.id] = (i && fmtScore(score(ranked[i - 1], s.b), bench) === fmtScore(score(m, s.b), bench)) ? rank[ranked[i - 1].id] : i + 1; });
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     var h = "";
     rows.forEach(function (m) {
@@ -315,7 +316,7 @@
       if (prev) { var dy = Math.abs(p.y - prev.y), ratio = p.x / prev.x; step = (ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)) + "× the cost for " + (bench.hb === false ? "−" : "+") + fmtScore(dy, bench); }
       t += '<tr><td><button type="button" class="ll-name" data-open="' + esc(p.m.id) + '">' + esc(p.m.name) + '</button><span class="ll-dev">' + esc(p.m.dev) + " · " + esc(p.m.access) + '</span></td><td class="num"><span class="ll-score">' + fmtScore(p.y, bench) + '</span>' + (p.set ? '<span class="ll-sub">' + esc(p.set) + '</span>' : '') + '</td><td class="num">' + money(p.x) + (s.x !== "task" && p.m.pnote ? '<span class="ll-sub ll-warn">Introductory or conditional price; see details</span>' : '') + '</td><td class="num ll-hide-m">' + step + "</td></tr>";
     });
-    t += "</tbody></table></div>" + '<p class="ll-chartnote">A model is on the frontier when no cheaper model in the current selection scores higher. ' + pts.length + " models are plotted" + (missing > 0 ? "; " + missing + " with a result but no " + (s.x === "task" ? "published cost per task" : "list price") + " are left out" : "") + ". " + (s.x === "task" ? "Each published setting of a model is plotted as its own point. " : "Per-token price ignores how many tokens each setting uses; switch the cost measure to cost per task where a benchmark publishes it. ") + "Changing a filter redraws the frontier.</p>";
+    t += "</tbody></table></div>" + '<p class="ll-chartnote">A model is on the frontier when no cheaper model in the current selection scores higher. ' + (s.x === "task" ? pts.length + " results from " + new Set(pts.map(function (p) { return p.m.id; })).size + " models" : pts.length + " models") + " are plotted" + (missing > 0 ? "; " + missing + " with a result but no " + (s.x === "task" ? "published cost per task" : "list price") + " are left out" : "") + ". " + (s.x === "task" ? "Each published setting of a model is plotted as its own point. " : "Per-token price ignores how many tokens each setting uses; switch the cost measure to cost per task where a benchmark publishes it. ") + "Changing a filter redraws the frontier.</p>";
     frontEl.innerHTML = t;
     return mid;
   }

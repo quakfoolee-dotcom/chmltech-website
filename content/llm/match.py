@@ -14,7 +14,7 @@ from catalog import CATALOG
 
 SETTING = {"thinking", "think", "reasoning", "non", "nonreasoning", "high", "xhigh", "max", "low", "medium", "minimal", "default", "fallback",
            "effort", "extended", "adaptive", "it", "instruct", "bf", "16", "chat", "latest", "beta", "a", "b", "with", "tools", "no",
-           "budget", "k", "tokens", "standard", "reasoner", "mode", "on", "off", "auto", "api", "none", "oss", "v", "1", "0"}
+           "budget", "k", "tokens", "standard", "reasoner", "self", "hosted", "mode", "on", "off", "auto", "api", "none", "oss", "v", "1", "0"}
 HOSTS = {"together": "Together", "baseten": "Baseten", "fireworks": "Fireworks", "deepinfra": "DeepInfra", "groq": "Groq"}
 PREFIX = {"openai", "anthropic", "google", "xai", "x-ai", "grok", "meta", "meta-models", "mistralai", "mistral", "deepseek", "deepseek-ai", "qwen", "alibaba",
           "moonshotai", "kimi", "zai", "zai-org", "z-ai", "minimax", "minimaxai", "nvidia", "microsoft", "ibm", "ibm-granite", "cohere", "coherelabs",
@@ -25,11 +25,10 @@ EXCLUDE = {
     "Muse Wonder Full", "Muse Wonder Full (Max)", "meta/muse-wonder-full",          # Muse Code only, not on the API
     "Mistral Large 4 Preview", "Mistral Large 4 Preview (high)", "mistral-large-4-0_high",  # preview build (Epoch id)
 }
-EXCLUDE_BOARD = {("LiveBench", "Mistral Large 4"), ("LiveBench", "Mistral Large 4 1029"),
-                 ("Terminal-Bench 4.1", "Mistral Large 4"),
-                 ("LiveBench 2.0 - browser", "Ergo 1.0")}  # text-only model: 0 tasks run, $0 cost (Dec 7 refresh)  # dated 2026-10-06 = the Preview build (red team V5.39)
+EXCLUDE_BOARD = {("Terminal-Bench 4.1", "Mistral Large 4"),  # dated 2026-10-06 = the Preview build (red team V5.39)
+                 ("LiveBench 2.0 - browser", "Ergo 1.0")}  # text-only model: 0 tasks run, $0 cost
 # Board-scoped aliases: names one board writes differently (red team V5.39). Applied before any other rule.
-BOARD_ALIAS = {("Terminal-Bench 4.1", "Inkling Small 2"): "Inkling 2 Small"}
+BOARD_ALIAS = {("LiveBench 2.0", "Mistral Large 4 1029"): "Mistral Large 4", ("Terminal-Bench 4.1", "Inkling Small 2"): "Inkling 2 Small"}
 
 
 def norm(s):
@@ -53,10 +52,9 @@ IDX.sort(key=lambda t: -len(t[0]))  # longest alias first
 
 
 def match(name, board=""):
-    # LiveBench lists two different "Mistral Large 4" entries and which is the released model is unconfirmed, so neither is used.
     if name in EXCLUDE or name.startswith("Copilot Fusion") or any(board.startswith(b) and name == n for b, n in EXCLUDE_BOARD):
         return None, None
-    name = BOARD_ALIAS.get((board, name), name)
+    name = BOARD_ALIAS.get((board.split(" - ")[0], name), name)
     # Epoch's "with fallback" runs are a separate configuration (red team V5.39); kept apart until defined.
     if QUANT.search(name) or "-fallback_" in name:
         return None, None

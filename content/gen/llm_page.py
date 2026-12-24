@@ -91,11 +91,23 @@ def type_card(g, D):
     rk = []  # equal values share a rank (red team V5.39)
     for i, (m, r) in enumerate(rows[:5]):
         rk.append(rk[-1] if i and fmt(r["v"], b.get("unit")) == fmt(rows[i - 1][1]["v"], b.get("unit")) else i + 1)  # equal as shown = same rank
-    top = "".join(f'<li><b>{rk[i]}</b><span>{esc(m["name"])}{"<small class=ll-pre title=\"" + esc(r["flag"]) + "\"> pre-launch</small>" if r.get("flag") else ""}</span>'
-                  f'<em>{fmt(r["v"], b.get("unit"))}</em></li>' for i, (m, r) in enumerate(rows[:5]))
+    def tags(m, r):
+        t = ""
+        if m.get("status") == "Limited access": t += '<small class="ll-pre" title="Not open to everyone yet">limited access</small>'
+        if r.get("flag"): t += f'<small class="ll-pre" title="{esc(r["flag"])}">pre-launch</small>'
+        if m.get("superseded"): t += f'<small class="ll-pre ll-pre-old" title="Superseded by {esc(m["superseded"])}">superseded</small>'
+        return " " + t if t else ""
+    def rng(r):  # results that swing widely between runs show their standard error on the card
+        x = re.match(r"\+/- ([\d.]+) \(SEM\)", r.get("ci") or "")
+        return f'<small class="ll-sem">± {fmt(float(x.group(1)), b.get("unit"))}</small>' if x else ""
+    top = "".join(f'<li><b>{rk[i]}</b><span>{esc(m["name"])}{tags(m, r)}</span>'
+                  f'<em>{fmt(r["v"], b.get("unit"))}{rng(r)}</em></li>' for i, (m, r) in enumerate(rows[:5]))
     also = ", ".join(by[x]["short"] for x in g.get("also", []) if x in by)
+    close = {"range": "First and second place are close: their 95% ranges overlap.", "pct": "First and second place are close: within 3%."}.get(g.get("close"))
+    if len(rk) > 1 and rk[1] == 1: close = "First place is tied."
+    close = f'<p class="ll-type-close">{close}</p>' if close else ""
     return (f'<article class="ll-type"><h3>{esc(g["name"])}</h3><p class="ll-type-desc">{esc(g["desc"])}</p>'
-            f'<ol aria-label="Top five on {esc(b["name"])}">{top}</ol>'
+            f'<ol aria-label="Top five on {esc(b["name"])}">{top}</ol>{close}'
             f'<p class="ll-type-src">Ranked by {esc(b["name"])} ({esc(b["src"])}; {esc(b.get("updated") or "")}). {len(rows)} of the listed models have a result.'
             f'{" Also see: " + esc(also) + "." if also else ""}</p>'
             f'<button type="button" class="gr-link" data-bench="{esc(b["id"])}">See the full ranking</button></article>')
@@ -194,7 +206,7 @@ def news(D, M):
     n_now = sum(len(m.get("s", {})) for m in M)
     return f'''<section class="section sand" id="whatsnew" style="scroll-margin-top:84px"><div class="container">
   <div class="section-head"><div class="stack"><p class="eyebrow">What changed</p><h2 class="h-md">Since the {prev} snapshot</h2></div>
-  <p>Every source was collected again and re-checked. {n_now} benchmark results now, up from {c["results_before"]}.</p></div>
+  <p>{esc(D.get("collected") or "")} {n_now} benchmark results now, up from {c["results_before"]}.</p></div>
   <div class="ll-news ll-news2">
     <article class="card"><h3>Models</h3><ul>{added}</ul>{lead}</article>
     <article class="card"><h3>Benchmark updates</h3><ul>{first}</ul>{more}</article>

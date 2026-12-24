@@ -1,5 +1,11 @@
 # Changelog
 
+## V5.181 — 2026-12-24
+- **AI Models (LLM leaderboard): fixes from an independent red-team review** (two reviewers; all 689 published results re-read from their sources with no wrong scores). 694 results now.
+  - **Wording:** "first" claims now say among the models listed here, with the runner-up, and narrow margins are stated the same way for every developer. Combined or routed systems (Copilot Fusion, Perplexity CLI) are explained as not ranked. The page now says what was read again and what was carried over.
+  - **Data:** Mistral Large 4 added to the five LiveBench suites; Gemma 4 31B uses Epoch's own hosted run; DeepSeek V4 Pro's Vectara result removed (undated build); Beam 1.0 and Qwen3.8 27B context windows corrected; Vals effort labels removed because the board no longer states them.
+  - **Display:** agent cards mark close first places, limited-access and superseded models, and show ± for Vending-Bench 3; "Best value" is now "Price frontier"; cost chart counts results and models separately; model details no longer clipped on phones (caused by V5.178).
+
 ## V5.180 — 2026-12-24
 - **Open-Source LLM Leaderboard: two new model types, Translation (28 models) and Image to SVG (6 models).** 460 models in total.
   - Translation: Hy-MT3 and Hy-MT2, TranslateGemma, North Small Translate, Index-Translate, MiLMMT-46, PLaMo 3 Translate, Seed-X, Tower+, Sarvam-Translate, NLLB-200, MADLAD-400 and OPUS-MT English/French.
