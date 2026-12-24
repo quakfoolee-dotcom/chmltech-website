@@ -1,5 +1,9 @@
 # Changelog
 
+## V5.191 — 2026-12-24
+- **AI Tools Landscape: brand logos.** 674 of 1,019 tools now show their own icon on the map, in the tool details and in search results; the rest keep their initials. Every icon was fetched from the tool's own website and is shown only to identify the product.
+- **Logo workflow fixed** (`.github/workflows/ai-logos.yml`): the rebuild step now uses the Python that has Pillow. The fetch script trims empty borders and skips icons that are white, under 24 px, or belong to a documentation host.
+
 ## V5.190 — 2026-12-24
 - **AI Tools Landscape tidied: about 40% shorter on desktop, 45% on phones.** No tools, prices or findings changed.
   - A section menu (Costs, Compare categories, Canada check, All tools, Vendor risk, Method and FAQ) stays in view. Charts still come before the folded map.
