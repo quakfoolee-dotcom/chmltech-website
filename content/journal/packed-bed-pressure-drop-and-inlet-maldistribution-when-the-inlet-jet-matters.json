@@ -1,0 +1,561 @@
+{
+ "slug": "packed-bed-pressure-drop-and-inlet-maldistribution-when-the-inlet-jet-matters",
+ "volume": 106,
+ "issue": 57,
+ "published": "2026-12-23",
+ "revised": "2026-12-23",
+ "title": "Packed Bed Pressure Drop and Inlet Maldistribution: When the Inlet Jet Matters",
+ "short_title": "Packed Beds: When the Inlet Jet Matters",
+ "meta": "CFD of a packed bed against the Ergun equation, and a rule for when an inlet jet makes the flow uneven: compare its velocity head with the bed's top layer.",
+ "author": {
+  "name": "Quak Foo Lee",
+  "role": "Chief Technology Officer",
+  "org": "Chmltech Ltd.",
+  "division": "Division of Clean Energy Technology Innovation",
+  "location": "Vancouver, BC, Canada"
+ },
+ "abstract": "Packed beds are sized with the Ergun equation, which assumes the flow enters evenly. A narrow inlet nozzle breaks that assumption; a rule of thumb accepts it if the bed's pressure drop is about ten times the inlet velocity head. A 1.0 m vessel, with 2.0 m of 3 mm spheres as the base case, was solved in OpenFOAM as a porous zone under a turbulent inlet jet in 28 cases. The unevenness at the bed surface depended on the jet's velocity head divided by the bed resistance over one decay length, about a tenth of the vessel diameter, and not on the depth of the bed: beds 0.5, 1 and 2 m deep gave the same 57%. One power law fitted 17 cases within 17%. The unevenness died out as a one-line theory predicts, below 1% within 0.3 m in every case. For the base vessel a nozzle of about 205 mm gives 10% unevenness. The rule is for a central inlet. Other published correlations put the bed resistance 9% to 15% below Ergun here, and more for coarse particles, so the rule needs a margin of about 50%.",
+ "keywords": [
+  "packed bed",
+  "Ergun equation",
+  "flow maldistribution",
+  "inlet distributor",
+  "fixed-bed reactor",
+  "adsorber",
+  "porous media",
+  "computational fluid dynamics"
+ ],
+ "sections": [
+  {
+   "num": "1",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "p": "A packed bed is one of the few pieces of process equipment that a one-line equation describes well. The Ergun equation [1] gives the pressure drop of a dryer, an adsorber, a guard bed or a catalyst bed from the particle size, the voidage and the superficial velocity. It has one quiet assumption: the velocity is the same everywhere across the bed."
+    },
+    {
+     "p": "Real beds are fed through a nozzle that is much narrower than the vessel. The gas arrives as a jet, and where the jet strikes the bed more gas enters. The part of the bed under the jet then sees a higher velocity, wears faster and breaks through first. Engineers handle this with a distributor, an impingement baffle, a layer of inert balls, or a rule of thumb. One form of the rule says that the bed spreads the flow by itself when its pressure drop is about ten times the inlet velocity head. We have met it often in practice but found no primary source for it."
+    },
+    {
+     "p": "Computational fluid dynamics (CFD) is an obvious way to look at this, because a bed can be modelled as a porous zone without drawing a single particle. That convenience hides a trap. The porous zone needs a resistance, and the resistance usually comes from the Ergun equation. Agreement between such a model and Ergun then proves only that the numbers were typed in correctly."
+    },
+    {
+     "p": "The subject is not new. Szekely and Poveromo compared measured flow maldistribution in packed beds with predictions from a vector form of the Ergun equation half a century ago [2]. This paper looks for a quick way to tell whether a given nozzle matters."
+    },
+    {
+     "p": "This paper asks three questions. What does porous-zone CFD of a packed bed check, and what does it not check? When does an inlet jet matter? And how far into the bed does the unevenness reach? It follows the approach of the earlier papers in this series, which first test CFD against a known answer and then use it [3] [4]."
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "The Hand Method",
+   "blocks": [
+    {
+     "h3": "2.1 Pressure drop"
+    },
+    {
+     "p": "The Ergun equation gives the pressure gradient G of a bed of spheres of diameter d and voidage ε at superficial velocity U:"
+    },
+    {
+     "tex": "G = a\\,U + b\\,U^2, \\quad a = \\frac{150\\,\\mu\\,(1-\\varepsilon)^2}{\\varepsilon^3 d^2}, \\quad b = \\frac{1.75\\,\\rho\\,(1-\\varepsilon)}{\\varepsilon^3 d}",
+     "n": 1
+    },
+    {
+     "p": "where ρ and μ are the density and viscosity of the fluid. The first term is viscous and dominates at low particle Reynolds number, Re = ρUd/μ; the second is inertial and dominates at high Re."
+    },
+    {
+     "h3": "2.2 How fast unevenness dies out"
+    },
+    {
+     "p": "This is a standard linearization, set out here because the result is used later. Suppose the velocity in the bed is almost uniform, with small differences \\(u'\\) along the bed and \\(v'\\) across it. Putting these into Eq. (1) and keeping only first-order terms gives Eq. (2): the resistance to a change in axial velocity is \\(a+2bU\\), while the resistance to sideways flow is \\(a+bU\\). With continuity, the pressure disturbance \\(p'\\) obeys"
+    },
+    {
+     "tex": "\\frac{1}{a+2bU}\\,\\frac{\\partial^2 p'}{\\partial z^2} + \\frac{1}{a+bU}\\,\\frac{1}{r}\\frac{\\partial}{\\partial r}\\!\\left(r\\,\\frac{\\partial p'}{\\partial r}\\right) = 0",
+     "n": 2
+    },
+    {
+     "p": "In a round vessel of radius R with a closed wall, the slowest-fading pattern is a Bessel function of the radius, and every disturbance fades with depth z as"
+    },
+    {
+     "tex": "u' \\propto e^{-\\lambda z}, \\qquad \\lambda = \\frac{3.832}{R}\\,\\sqrt{\\frac{a+2bU}{a+bU}}",
+     "n": 3
+    },
+    {
+     "p": "The number 3.832 is the first zero of the Bessel function J₁. The square root lies between 1, for viscous flow, and √2, for inertial flow. One decay length, \\(1/\\lambda\\), is therefore between 0.09 and 0.13 vessel diameters. It does not depend on the depth of the bed, and it hardly depends on the particles."
+    },
+    {
+     "p": "This has a direct consequence. The bed can only push back against an uneven inlet through the layer where the flow is still uneven, and that layer is about one decay length deep. The resistance that counts is \\(G/\\lambda\\), not the pressure drop of the whole bed. That suggests a single number, Eq. (4), for the strength of an inlet jet of velocity \\(U_n\\):"
+    },
+    {
+     "tex": "M = \\frac{\\tfrac{1}{2}\\,\\rho\\,U_n^2}{G/\\lambda}",
+     "n": 4
+    },
+    {
+     "p": "The rule of thumb uses GL, with L the bed depth, in place of \\(G/\\lambda\\). The two disagree whenever the bed is much deeper than one decay length, which is almost always."
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "The Vessel and the Model",
+   "blocks": [
+    {
+     "p": "The worked example is a vessel in Vancouver, BC, 1.0 m in diameter with a bed 2.0 m deep of 3 mm spheres at a voidage of 0.38 (Figure 1, panel a). It treats 848 actual m³/h of nitrogen at 20 °C and 10 bar(a), with ρ = 11.5 kg/m³ and μ = 1.82 × 10⁻⁵ Pa·s. The superficial velocity is 0.30 m/s and Re is 569. Ergun gives 7.46 kPa/m, or 14.9 kPa for the bed. The gas enters downward through a 100 mm nozzle at 30 m/s, 300 mm above the bed, and its velocity head is 5.17 kPa. The bed pressure drop is only 2.9 times that, so the rule of thumb already warns against this nozzle."
+    },
+    {
+     "fig": {
+      "n": 1,
+      "id": "fig1-vessel",
+      "caption": "(a) The vessel as modelled: a flat-headed vessel with a central inlet nozzle and no distributor. (b) Unevenness of the downward velocity against depth for two nozzle sizes, solved by CFD, with the slope given by Eq. (3).",
+      "alt": "Panel (a): a vertical vessel section with a narrow nozzle at the top centre, a head space, a deep bed of spheres and an outlet nozzle. Panel (b): two curves falling in straight lines on a logarithmic scale, with dashed theory lines of the same slope beside them.",
+      "source": ""
+     }
+    },
+    {
+     "p": "The flow was solved as axisymmetric with the steady porousSimpleFoam solver of OpenFOAM v1912 [5] and the k–ω SST turbulence model [6], which is active in the bed as well as in the open spaces. Gas enters with a flat velocity profile and 5% turbulence, four nozzle diameters upstream of the vessel. The bed is a porous zone with the viscous and inertial coefficients of Eq. (1), acting equally in all directions. The base mesh has 8,765 cells and takes about two minutes on one processor core; runs went to at least 2,000 iterations. The pressure residual ended below 4 × 10⁻⁴ in every case but one: with the 600 mm head space it stalled at 5 × 10⁻³, although the unevenness no longer changed. Velocities in the bed were taken from the solved face fluxes, not from cell-centre values: at the bed surface the resistance jumps from zero to its full value, and the mean cell-centre velocity there was wrong by about 12%."
+    },
+    {
+     "p": "Unevenness is reported as the coefficient of variation (CoV) of the downward velocity over the vessel cross-section: its area-weighted standard deviation divided by its mean. The parameters varied were the nozzle (100 to 300 mm), the spheres (1 to 12 mm), the bed depth (0.5 to 2 m), the head space (150 to 600 mm) and the velocity (0.1 to 0.6 m/s), plus a solid round baffle under the nozzle in three cases. One more case, with 0.3 mm spheres at 0.05 m/s, tests the viscous limit."
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "What the Porous Model Can and Cannot Check",
+   "blocks": [
+    {
+     "h3": "4.1 Two checks that pass"
+    },
+    {
+     "p": "Deep in the 2 m beds the solved pressure gradient equals Ergun's within 0.001%, and in the short beds, where the fit reaches close to the outlet, within 0.3%. This is worth confirming, because a mistyped coefficient would show here. It says nothing about whether Ergun is right."
+    },
+    {
+     "p": "The decay rate is a better check, because Eq. (3) was never given to the solver. In the cases that started with less than 20% unevenness, the solved decay rate was within 3% of Eq. (3). In a viscous case, at Re = 9, theory gives 8.22 per metre and the solver gave 8.49. Where the jet was strong the solved decay was up to 21% faster than Eq. (3), as expected, since the theory assumes small differences and keeps only the slowest pattern."
+    },
+    {
+     "p": "Refining the mesh changed the unevenness at the bed top from 58.6% to 57.0% to 56.1% with 4,290, 8,765 and 17,280 cells. The remaining mesh error is two to three percentage points, on the high side, small against the effects described below [7]."
+    },
+    {
+     "h3": "4.2 How good is the Ergun equation itself?"
+    },
+    {
+     "p": "The answer has to come from outside the porous model. Figure 2 (panel a) compares Ergun with four other published correlations at the same voidage, calculated with an open-source library [8]; the oldest is Carman's [9]. At the base case they fall 9% to 15% below Ergun. The correlation of Erdim and co-workers, who tested 38 correlations against their own measurements [10], gives −15% at the base case, −4% at Re = 190 and −26% at Re = 2,275. The same authors advise against the Ergun equation above a modified Reynolds number, Re/(1 − ε), of about 500; the base case is at about 917 and the 12 mm spheres at about 3,669. Ergun is therefore on the safe side for blower sizing here. It is not on the safe side for the inlet, because a bed with less resistance spreads the jet less. Nor is the direction general. Below a Reynolds number of about 100 the same correlations lie above Ergun, by up to about 12% for three of them and more for Carman's, so in slow or fine-particle beds Ergun is the lower estimate."
+    },
+    {
+     "fig": {
+      "n": 2,
+      "id": "fig4-ergun",
+      "caption": "How far the Ergun equation can be trusted: (a) other published correlations relative to Ergun for a bed at voidage 0.38; (b) resolved flow through three ordered arrays of touching spheres, relative to Ergun at the same voidage.",
+      "alt": "Panel (a): four curves start about 10 per cent or more above Ergun at low Reynolds number, cross it between 100 and 250, and fall to 25 to 30 per cent below it at high Reynolds number. Panel (b): the simple cubic curve starts near Ergun and falls far below it as the Reynolds number rises; the face-centred curve starts about 28 per cent above and moves towards Ergun; the body-centred curve starts about 5 per cent below Ergun and falls to about 34 per cent below.",
+      "source": ""
+     }
+    },
+    {
+     "p": "A second check drops the correlations and resolves the flow between the particles. The lattice Boltzmann method of an earlier paper [11], written here in C and in three dimensions, was applied to touching spheres stacked in simple cubic, body-centred cubic and face-centred cubic order. In creeping flow its drag was +1.4%, +3.1% and +1.8% from the values of Zick and Homsy [12] on the finest grid, so the method can be trusted at that level. Against those same reference values, Ergun's viscous term is −4%, +6% and −19% at the same voidages."
+    },
+    {
+     "p": "At higher Reynolds number each array behaves differently (Figure 2, panel b). Relative to Ergun, the pressure drop is −45% for the simple cubic array at Re = 71, −34% for the body-centred array at Re = 65 and +13% for the face-centred array at Re = 56. These runs used 80 cells per unit cube, not the finest grid, and the face-centred value is good only to about 5 to 8 percentage points. A simple cubic stack leaves straight channels along the flow, and a real bed does not. The lesson is that voidage alone does not fix the pressure drop; the arrangement matters too. Ergun's constants are averages over random beds."
+    },
+    {
+     "p": "Voidage is the other large unknown. Changing it from 0.38 to 0.37 changes the Ergun gradient by +10%, and to 0.36 by +22%. Few plants know the voidage of a loaded bed to two decimal places."
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "When the Inlet Jet Matters",
+   "blocks": [
+    {
+     "h3": "5.1 The base case"
+    },
+    {
+     "p": "With the 100 mm nozzle the unevenness at the bed surface is 57%. On the axis the gas enters at 6.0 times the average velocity, and near the edge of the jet's influence at 0.51 times (Figure 3, panel a). The velocity head of the jet arrives at the bed almost undiminished, because the bed is only three nozzle diameters away."
+    },
+    {
+     "fig": {
+      "n": 3,
+      "id": "fig2-fields",
+      "caption": "The solved flow above and in the top of the bed: (a) the base case; (b) a 300 mm nozzle; (c) the 100 mm nozzle with a 200 mm solid baffle beneath it. Streamlines show the direction of flow. In the bed, colour is the downward velocity divided by its average; above the bed, darker blue is faster gas. The colour scale in the bed stops at 2, although the peak in (a) is 6.0, and the blue scale is set separately for each panel.",
+      "alt": "Three vessel sections. With the narrow nozzle a jet strikes the centre of the bed and a red high-velocity core reaches about 0.06 metres into it. With the wide nozzle the bed is almost uniform in colour. With the baffle the jet turns outward, runs to the wall and enters the bed at its edge.",
+      "source": "",
+      "live": "pkb57"
+     }
+    },
+    {
+     "p": "The unevenness is short-lived. It falls below 1% at a depth of 201 mm. A front moving down the bed, such as the edge of the saturated zone in an adsorber, runs ahead in the fast core. Its speed is proportional to the local velocity u, so its lead over the average front is the depth integral of 1 − U/u, which is 71 mm on the axis. That is the depth of bed lost at the centre: about 4% of a 2 m bed, but 14% of a bed 0.5 m deep."
+    },
+    {
+     "h3": "5.2 Bed depth does not help"
+    },
+    {
+     "p": "Table 1 lists the main cases. The three bed depths stand out. The bed 0.5 m deep has a pressure drop less than the inlet velocity head, and the 2 m bed has 2.9 times the velocity head, yet the unevenness at the surface is the same 57%. A deeper bed raises the total pressure drop, and so appears to satisfy the rule of thumb better, without changing the flow at the top at all."
+    },
+    {
+     "p": "Plotted against the whole-bed ratio, the shallower beds fall away from the rest (Figure 4, panel a). Plotted against M the cases fall near one line (Figure 4, panel b). A power law fits the 17 cases with a 300 mm head space and a 2 m bed:"
+    },
+    {
+     "tex": "\\mathrm{CoV} = 0.172\\, M^{0.62}",
+     "n": 5
+    },
+    {
+     "p": "The largest error of the fit is 17%, over M from 0.09 to 32. The exponent is a fit to these runs, not a derived result. Two groups sit outside it. The viscous case, at M = 0.006, was left out; it gave 0.3% where Eq. (5) would give 0.7%, so the fit should not be used below its range. The 600 mm head space with the narrow nozzle is over-predicted by 24%."
+    },
+    {
+     "p": "A wide nozzle and a small M usually come together, so the fit could hide an effect of nozzle size. Three cases separate the two. At M close to 2, nozzles of 100, 136 and 200 mm gave 27%, 29% and 31%. M therefore does most of the work, and nozzle size at a fixed M changes the answer by a few points. The fit tends to be low, by 9% to 16%, where coarse spheres meet a wide nozzle, which is where a designer is likely to use it."
+    },
+    {
+     "fig": {
+      "n": 4,
+      "id": "fig3-collapse",
+      "caption": "Unevenness at the bed top for the cases without a baffle, except the viscous case: (a) against the inlet velocity head divided by the whole-bed pressure drop, with the rule of thumb marked; (b) against M, the velocity head divided by the bed resistance over one decay length, with the fit of Eq. (5).",
+      "alt": "Panel (a): most points rise together, but three points joined by a line show the same unevenness for beds of three depths. Panel (b): the same points lie close to one straight dashed line on logarithmic axes.",
+      "source": ""
+     }
+    },
+    {
+     "table": {
+      "n": 1,
+      "caption": "The inlet jet and the bed: main cases. M is Eq. (4). Depth to 1% is where the unevenness falls below 1%; lead is the bed depth lost at the fastest point, which is the axis except with the baffle, where it is the wall. ΔP ÷ head is the bed pressure drop over the inlet velocity head. The base case has a 100 mm nozzle, 3 mm spheres, a 2 m bed, a 300 mm head space and U = 0.3 m/s; each other case changes only the item named. All 28 cases are in the model package.",
+      "head": [
+       "Case",
+       "Nozzle (m/s)",
+       "ΔP ÷ head",
+       "M",
+       "CoV at top",
+       "Peak ÷ mean",
+       "To 1% (mm)",
+       "Lead (mm)"
+      ],
+      "rows": [
+       [
+        "Base case",
+        "30.0",
+        "2.9",
+        "7.36",
+        "57.0%",
+        "6.0",
+        "201",
+        "71"
+       ],
+       [
+        "200 mm nozzle",
+        "7.5",
+        "46.1",
+        "0.46",
+        "10.5%",
+        "1.4",
+        "121",
+        "19"
+       ],
+       [
+        "300 mm nozzle",
+        "3.3",
+        "233.5",
+        "0.09",
+        "3.3%",
+        "1.1",
+        "43",
+        "5"
+       ],
+       [
+        "6 mm spheres",
+        "30.0",
+        "1.4",
+        "15.53",
+        "86.0%",
+        "8.4",
+        "241",
+        "91"
+       ],
+       [
+        "12 mm spheres",
+        "30.0",
+        "0.7",
+        "31.95",
+        "128.0%",
+        "11.7",
+        "282",
+        "113"
+       ],
+       [
+        "1 m bed",
+        "30.0",
+        "1.4",
+        "7.36",
+        "57.0%",
+        "6.0",
+        "201",
+        "71"
+       ],
+       [
+        "0.5 m bed",
+        "30.0",
+        "0.7",
+        "7.36",
+        "57.1%",
+        "6.0",
+        "200",
+        "71"
+       ],
+       [
+        "150 mm head",
+        "30.0",
+        "2.9",
+        "7.36",
+        "60.6%",
+        "5.8",
+        "183",
+        "71"
+       ],
+       [
+        "600 mm head",
+        "30.0",
+        "2.9",
+        "7.36",
+        "48.0%",
+        "7.0",
+        "210",
+        "68"
+       ],
+       [
+        "U = 0.6 m/s",
+        "60.0",
+        "2.8",
+        "7.77",
+        "57.4%",
+        "6.0",
+        "199",
+        "71"
+       ],
+       [
+        "200 mm baffle",
+        "30.0",
+        "2.9",
+        "7.36",
+        "25.9%",
+        "1.6",
+        "143",
+        "16"
+       ]
+      ]
+     }
+    },
+    {
+     "h3": "5.3 What does help"
+    },
+    {
+     "p": "A wider nozzle works best, because the velocity head falls with the fourth power of its diameter. Going from 100 to 200 mm cuts the unevenness from 57% to 10%, and 300 mm cuts it to 3%."
+    },
+    {
+     "p": "Head space does little. Moving the nozzle from 150 to 600 mm above the bed changes the unevenness from 61% to 48% with the 100 mm nozzle, and from 11.5% to 10.1% with the 200 mm nozzle. A turbulent jet needs many diameters to slow down, and vessels are not built that tall."
+    },
+    {
+     "p": "A solid baffle under the nozzle removes the central peak but not all of the unevenness. With baffles of 150 to 300 mm the CoV was 24% to 26%, because the deflected gas runs out to the vessel wall, turns down and enters the bed there. The peak fell to 1.6 times the average and the lead to 16 mm. The baffles cut the harm more than the CoV suggests."
+    },
+    {
+     "p": "Smaller particles in the top layer help and larger ones hurt. A layer of large inert balls, often added to hold the bed down, has little resistance, so it cannot spread the jet by itself. Its value is mechanical."
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "A Practical Rule",
+   "blocks": [
+    {
+     "p": "For a central inlet the results reduce to a short check that needs no CFD."
+    },
+    {
+     "list": [
+      "Calculate the Ergun gradient G at the design velocity.",
+      "Take one decay length as a tenth of the vessel diameter. The resistance that counts is G × \\(0.1D\\).",
+      "Divide the inlet velocity head by it. The result is M, about 6% below the full Eq. (4) for most gas beds.",
+      "If M is below about 0.42, the unevenness at the bed top is about 10% or less. Below 0.14 it is about 5% or less. Above 1.3 it exceeds 20%, and a wider nozzle, a baffle or a distributor is worth its cost.",
+      "The effect is confined to about the top 0.3 vessel diameters. If that depth is a small part of the bed, the loss may be acceptable."
+     ],
+     "ordered": false
+    },
+    {
+     "p": "For the base vessel this gives M = 6.9, and Eq. (4) gives 7.4. A 10% unevenness needs a nozzle of about 205 mm, with an inlet velocity of 7 m/s, and 5% needs 270 mm. The rule of ten velocity heads would accept a nozzle of about 136 mm. Solved directly, that nozzle gives an unevenness of 29% and a peak of 2.8 times the average."
+    },
+    {
+     "p": "The rule needs a margin. Eq. (5) was up to 16% below the solved value, and the bed resistance is itself uncertain. With the lower resistance of Erdim and co-workers, M for the base case rises from 7.4 to 8.4 and the unevenness from Eq. (5) to 65%. Because the unevenness varies as M to the power 0.62, a shortfall of 16% in Eq. (5) needs about 30% on M, and the lower bed resistance adds about 14% for 3 mm spheres and 32% for 12 mm spheres. Together they call for a margin of about 50% on M for the base bed and about 75% for the coarsest one, which means a nozzle about 11% or 15% wider. For 10% unevenness in the base vessel that is about 227 mm, not 205 mm."
+    },
+    {
+     "callout": "With a central inlet, the bed resists uneven flow only through its top tenth of a diameter. Compare the inlet velocity head with the pressure drop of that layer, not of the whole bed."
+    },
+    {
+     "h3": "6.1 A version with no fluid properties"
+    },
+    {
+     "p": "When the inertial term dominates, which holds for most gas beds at industrial velocities, the density and the velocity cancel out of Eq. (4). Putting the inertial limits of Eqs. (1) and (3) into it gives Eq. (6), with D the vessel diameter and \\(D_n\\) the nozzle diameter:"
+    },
+    {
+     "tex": "M \\approx 3.10\\,\\frac{\\varepsilon^3}{1-\\varepsilon}\\,\\frac{d}{D}\\left(\\frac{D}{D_n}\\right)^4",
+     "n": 6
+    },
+    {
+     "p": "For the base vessel Eq. (6) gives 8.2 against 7.4 from the full calculation. It is slightly higher because it leaves out the viscous resistance. That small difference does not cover the error in Ergun or in Eq. (5), so the same margin applies. The nozzle needed for a given unevenness then depends only on the size of the particles relative to the vessel (Table 2). Changing the flow or the pressure does not change it: a higher flow raises the velocity head and the bed resistance together."
+    },
+    {
+     "table": {
+      "n": 2,
+      "caption": "Smallest nozzle-to-vessel diameter ratio for a target unevenness at the bed top, from Eqs. (5) and (6) at a voidage of 0.38. No distributor, central inlet, no margin included. Ratios above 0.30 are beyond the widest nozzle solved.",
+      "head": [
+       "Vessel diameter ÷ particle diameter",
+       "5% unevenness",
+       "10% unevenness",
+       "20% unevenness"
+      ],
+      "rows": [
+       [
+        "100",
+        "0.38",
+        "0.28",
+        "0.22"
+       ],
+       [
+        "200",
+        "0.32",
+        "0.24",
+        "0.18"
+       ],
+       [
+        "333",
+        "0.28",
+        "0.21",
+        "0.16"
+       ],
+       [
+        "500",
+        "0.25",
+        "0.19",
+        "0.14"
+       ],
+       [
+        "1000",
+        "0.21",
+        "0.16",
+        "0.12"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The fourth root in Eq. (6) makes the answer forgiving. Particles sixteen times larger need a nozzle only twice as wide. A nozzle of a fifth of the vessel diameter keeps the unevenness near 10% for a vessel about 400 particles across, and a quarter does so for one about 170 across. Multiply the ratios of Table 2 by about 1.1, or 1.15 for coarse particles, to include the margin."
+    },
+    {
+     "h3": "6.2 What the rule does not cover"
+    },
+    {
+     "p": "Two kinds of maldistribution need a different treatment. The first is uneven packing. A region at a voidage of 0.40 in a bed at 0.38 carries 10% more flow for the full depth of the bed, because both regions share the same pressure drop, and nothing makes that difference fade. Careful loading matters more than the nozzle in a deep bed. The second is flow along the wall, where the voidage is higher; it changes the pressure drop of beds only a few particles across [13], and here the vessel is over 300 across."
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Limits",
+   "blocks": [
+    {
+     "list": [
+      "<strong>The bed resistance is an input.</strong> The porous model spreads the flow according to Ergun. If the true gradient is 15% lower, M is about 18% higher and the unevenness about 11% higher.",
+      "<strong>The coefficients are measured for uniform flow.</strong> Using them where the velocity changes over a few particle diameters is an extrapolation. The jet core in the base case is about 30 particles across; with 12 mm spheres it is about eight, and that case should be read as a trend only.",
+      "<strong>The bed is rigid.</strong> A strong jet can move particles and dig a crater. The model cannot show this, and a peak of six times the average velocity is a warning in itself. A bed fed from below would need a separate check that the local velocity stays under the fluidization velocity, which the peak could exceed long before the average does.",
+      "<strong>The geometry is simple.</strong> The vessel has flat heads and a central nozzle. A dished head or an internal pipe will change the constant in Eq. (5). A side inlet needs a different rule. It excites a pattern that is not symmetric and fades about half as fast (1.841 in place of 3.832), so the decay length is about 0.2 vessel diameters, the affected depth roughly doubles and Eq. (5) does not apply.",
+      "<strong>The inlet profile matters to the peak.</strong> With the rounded profile of a developed pipe flow in place of the flat one, the peak rose from 6.0 to 7.3 times the average and the unevenness from 57% to 59%.",
+      "<strong>No measured velocity profile was used.</strong> The decay rate was checked against theory, and Ergun against other correlations and resolved flow. The CoV values themselves are predictions."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "Conclusions",
+   "blocks": [
+    {
+     "list": [
+      "Porous-zone CFD returned the Ergun gradient, as it must. That checks the set-up, not the bed: other correlations differ from Ergun by 9% to 15% at the base case.",
+      "Unevenness from a central inlet jet fades exponentially, with a decay length of about a tenth of the vessel diameter. The solved decay agreed with a one-line theory within 3% for mild inlet jets.",
+      "The strength of the inlet effect is set by M, the velocity head divided by the bed resistance over one decay length. Bed depth had no effect on the unevenness at the bed top.",
+      "The rule of ten velocity heads can mislead for deep beds. For the 2 m bed studied here it would accept an unevenness of 29%.",
+      "For inertial beds the nozzle ratio needed depends only on the ratio of particle to vessel diameter, not on the gas, the flow or the pressure.",
+      "Widening the nozzle was the most effective remedy, a baffle removed most of the central peak, and extra head space did little."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "9",
+   "title": "Data and Code",
+   "blocks": [
+    {
+     "p": "All case files, the run and post-processing scripts, the lattice Boltzmann program and the results behind every figure and table are in the model package for this paper. Everything runs on free software."
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Ergun, S. (1952). Fluid flow through packed columns. <em>Chemical Engineering Progress, 48</em>(2), 89–94.",
+   "url": ""
+  },
+  {
+   "text": "Szekely, J., &amp; Poveromo, J. J. (1975). Flow maldistribution in packed beds: A comparison of measurements with predictions. <em>AIChE Journal, 21</em>(4), 769–775.",
+   "url": "https://doi.org/10.1002/aic.690210419"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Can you trust it? Checking CFD against hand calculations. <em>Chmltech Insights</em> (CFD series, Part 5).",
+   "url": "https://www.chmltech.com/post/can-you-trust-cfd-checking-it-against-hand-calculations"
+  },
+  {
+   "text": "Lee, Q. F. (2026). CFD of a stirred reactor: Three impellers against textbook power and pumping numbers. <em>Chmltech Online Journal, 106</em>(24).",
+   "url": "https://www.chmltech.com/post/cfd-of-a-stirred-reactor-three-impellers-against-textbook-power-and-pumping-numbers"
+  },
+  {
+   "text": "OpenCFD Ltd. (2019). <em>OpenFOAM v1912 release notes</em>. OpenCFD.",
+   "url": "https://www.openfoam.com/news/main-news/openfoam-v1912"
+  },
+  {
+   "text": "Menter, F. R. (1994). Two-equation eddy-viscosity turbulence models for engineering applications. <em>AIAA Journal, 32</em>(8), 1598–1605.",
+   "url": "https://doi.org/10.2514/3.12149"
+  },
+  {
+   "text": "Lee, Q. F. (2026). How fine does the mesh need to be? Accuracy against computing time in three process CFD cases. <em>Chmltech Online Journal, 106</em>(31).",
+   "url": "https://www.chmltech.com/post/how-fine-does-the-mesh-need-to-be-accuracy-against-computing-time-in-three-process-cfd-cases"
+  },
+  {
+   "text": "Bell, C., &amp; contributors. (2016–2026). <em>fluids: Fluid dynamics component of Chemical Engineering Design Library</em> [Python package].",
+   "url": "https://github.com/CalebBell/fluids"
+  },
+  {
+   "text": "Carman, P. C. (1937). Fluid flow through granular beds. <em>Transactions of the Institution of Chemical Engineers, 15</em>, 150–166.",
+   "url": ""
+  },
+  {
+   "text": "Erdim, E., Akgiray, Ö., &amp; Demir, İ. (2015). A revisit of pressure drop-flow rate correlations for packed beds of spheres. <em>Powder Technology, 283</em>, 488–504.",
+   "url": "https://doi.org/10.1016/j.powtec.2015.06.017"
+  },
+  {
+   "text": "Lee, Q. F. (2026). A flow solver in the browser: The lattice Boltzmann method behind the live CFD figures. <em>Chmltech Online Journal, 106</em>(27).",
+   "url": "https://www.chmltech.com/post/a-flow-solver-in-the-browser-the-lattice-boltzmann-method-behind-the-live-cfd-figures"
+  },
+  {
+   "text": "Zick, A. A., &amp; Homsy, G. M. (1982). Stokes flow through periodic arrays of spheres. <em>Journal of Fluid Mechanics, 115</em>, 13–26.",
+   "url": "https://doi.org/10.1017/S0022112082000627"
+  },
+  {
+   "text": "Eisfeld, B., &amp; Schnitzlein, K. (2001). The influence of confining walls on the pressure drop in packed beds. <em>Chemical Engineering Science, 56</em>(14), 4321–4329.",
+   "url": "https://doi.org/10.1016/S0009-2509(00)00533-9"
+  }
+ ],
+ "corrections": [],
+ "downloads": [
+  {
+   "file": "chmltech-packed-bed-cfd-model.zip",
+   "label": "Model package",
+   "note": "Case set-up for OpenFOAM v1912, run and post-processing scripts, the lattice Boltzmann program, each case's results and trimmed logs, with README"
+  }
+ ]
+}

@@ -1,5 +1,15 @@
 # Changelog
 
+## V5.173 — 2026-12-23
+- **Three new Chmltech Online Journal papers: Vol. 106, Issues 57–59, three gas-flow CFD studies checked against theory or published measurements** (Process Engineering; Division of Clean Energy Technology Innovation). Each has a live looping figure with "Compare all", a downloadable model package and a PDF.
+  - **Issue 57, "Packed Bed Pressure Drop and Inlet Maldistribution"** (`post/packed-bed-pressure-drop-and-inlet-maldistribution-when-the-inlet-jet-matters`): when the inlet jet matters, from 28 OpenFOAM cases and a one-line rule for a central nozzle.
+  - **Issue 58, "Hydrogen Leak in a Ventilated Enclosure: Why Release Height Matters"** (`post/hydrogen-leak-in-a-ventilated-enclosure-why-release-height-matters`): a two-vent formula and CFD against published helium measurements.
+  - **Issue 59, "Gas Holdup in a Bubble Column: How Far to Trust Two-Phase CFD"** (`post/gas-holdup-in-a-bubble-column-how-far-to-trust-two-phase-cfd`): four correlations, a force balance and two-phase CFD against published measurements.
+  - Two independent reviews of each paper. The published text carries the fixes from the second review; those last edits have not had a third review.
+  - Issues 55 and 56 are held for papers still in draft.
+- Sources: `content/journal/proc/paper_v106_i57.py` to `i59.py`, models in `content/journal/proc/models/{packedbed,h2vent,bubblecol}/`, figures in `content/journal/figure-scripts/`. The live figures share `assets/js/gaslive.js` and `assets/css/gaslive.css`; their data and markup come from `figure-scripts/gas_live.py`.
+- Insights finder: the three papers join "Check a design with CFD simulation". Listing counts (302 articles), search titles, sitemap and llms.txt updated.
+
 ## V5.172 — 2026-12-23
 - **New nine-part Insights series: "AI Readiness series"**, the hands-on work of getting a small or mid-sized business ready for AI. One fictional example company (Alderlight Fixtures) runs through all nine parts, and each part has an interactive tool:
   - Part 1, "What an AI Readiness Assessment Covers, and What You Should Have at the End" (`post/ai-readiness-preparing-your-organization-for-successful-ai-adoption`; rewrite of a June 2026 post at the same address)

@@ -1,0 +1,555 @@
+{
+ "slug": "gas-holdup-in-a-bubble-column-how-far-to-trust-two-phase-cfd",
+ "volume": 106,
+ "issue": 59,
+ "published": "2026-12-23",
+ "revised": "2026-12-23",
+ "title": "Gas Holdup in a Bubble Column: How Far to Trust Two-Phase CFD",
+ "short_title": "Bubble Columns: How Far to Trust Two-Phase CFD",
+ "meta": "Two-phase CFD of a 0.4 m bubble column against measured gas holdup and four correlations: one drag setting moves the answer more than everything else.",
+ "author": {
+  "name": "Quak Foo Lee",
+  "role": "Chief Technology Officer",
+  "org": "Chmltech Ltd.",
+  "division": "Division of Clean Energy Technology Innovation",
+  "location": "Vancouver, BC, Canada"
+ },
+ "abstract": "Gas holdup, the share of a bubble column filled with gas, sets the liquid level and much of the mass transfer. How far can simple two-phase computational fluid dynamics (CFD) be trusted to predict it? A column 0.4 m in diameter holding 1.6 m of water was solved in OpenFOAM at gas velocities from 0.03 to 0.35 m/s and compared with published measurements. Four correlations were all too low, by 3% to 43%. The CFD answer depended mainly on the drag on crowded bubbles. With the drag of a single bubble the holdup was close at 0.03 m/s, at least twice the measured value at 0.09 m/s, and the column overflowed from 0.16 m/s, as others have found. A one-line force balance explains why: this drag allows no steady holdup above about 0.09 m/s. With a simple correction the mean error was 13%, against 8% for the best correlation and 8% for a published CFD study with a better correction and a finer mesh. The mesh was coarse; refining it lowered the answer by up to 10%. CFD holdup is only as good as a drag setting that must be calibrated.",
+ "keywords": [
+  "bubble column",
+  "gas holdup",
+  "sparged reactor",
+  "Euler-Euler model",
+  "drag law",
+  "swarm correction",
+  "scale-up",
+  "computational fluid dynamics"
+ ],
+ "sections": [
+  {
+   "num": "1",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "p": "Many reactors mix gas into liquid without an impeller. Hydrogenations, oxidations, fermentations and gas scrubbing all use columns in which gas enters through a sparger at the bottom and rises as bubbles. The design starts with one number, the gas holdup: the fraction of the bubbling mixture that is gas. It fixes how far the level rises when the gas is turned on, how much liquid the vessel really holds, and how much surface is available for mass transfer."
+    },
+    {
+     "p": "Holdup normally comes from a correlation. There are dozens, fitted to different columns, liquids and spargers [1]. Computational fluid dynamics (CFD) promises something better: a calculation from physics, for the actual vessel. An earlier paper in this journal found CFD useful for a stirred reactor with liquid only [2]. Two phases are harder. The bubbles are far too many to draw, so the model treats gas and liquid as two fluids that share the same space, and everything that happens between a bubble and the liquid around it has to be supplied as a closure, a formula for a force."
+    },
+    {
+     "p": "The importance of the drag closure is known; the studies cited below have shown it. The aim here is practical: to measure, with free software and one deliberately simple closure, how much of the answer comes from the flow equations and how much from the closure. It compares the CFD with a published set of measurements, with four hand correlations, and with a one-line force balance that turns out to explain most of what the CFD does. Only a sparged column without an impeller is covered."
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "The Column and the Measurements",
+   "blocks": [
+    {
+     "p": "The column is 0.4 m in diameter and holds 1.6 m of water at rest, with air blown through a perforated plate (Figure 1). Gemello and co-workers tabulated its measured holdup at six superficial gas velocities [3]: from 12.8% at 0.03 m/s to 37.3% at 0.35 m/s. The plate has 92 holes of 2 mm. The measured mean bubble size was 5 to 8 mm, and those authors used 6.5 mm in their own simulations. The same value is used here. The data come from the earlier experimental programme of Raimundo, which they credit, and they put the experimental error at about 10%."
+    },
+    {
+     "p": "The superficial velocity U is the volume flow of gas divided by the cross-section of the empty column. The source does not state the pressure at which that volume is taken. Here it is the pressure at mid-height of the resting water, about 8% above atmospheric; taking it at the top or at the plate would move the holdup by about 4% of its value. The worked setting is a pilot column of this size in Vancouver, BC, open to the atmosphere at 20 °C."
+    },
+    {
+     "fig": {
+      "n": 1,
+      "id": "fig1-correlations",
+      "caption": "(a) The column, with the level measured at 0.16 m/s. (b) Gas holdup against superficial gas velocity by four correlations, with the measured values of Gemello et al. (2018).",
+      "alt": "Panel (a): a tall cylinder with arrows of air entering through its base, bubbles through the liquid, the resting level at 1.6 metres and a higher level with gas flowing. Panel (b): four rising curves that flatten with gas velocity, with measured squares on or above the highest of them.",
+      "source": ""
+     }
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "The Hand Methods",
+   "blocks": [
+    {
+     "h3": "3.1 Correlations"
+    },
+    {
+     "p": "Four well-known correlations were evaluated for air and water: Hughmark [4], Akita and Yoshida [5], Hikita and co-workers [6], and Reilly and co-workers [7]. The equations were taken from a recent review [1]. Only the second includes the column diameter. Table 1 compares them with the measurements."
+    },
+    {
+     "table": {
+      "n": 1,
+      "caption": "Gas holdup of the 0.4 m column: measured and by correlation.",
+      "head": [
+       "Gas velocity (m/s)",
+       "Measured",
+       "Hughmark",
+       "Akita and Yoshida",
+       "Hikita et al.",
+       "Reilly et al."
+      ],
+      "rows": [
+       [
+        "0.03",
+        "12.8%",
+        "7.3%",
+        "7.4%",
+        "7.8%",
+        "12.4%"
+       ],
+       [
+        "0.06",
+        "20.0%",
+        "12.7%",
+        "12.1%",
+        "11.6%",
+        "16.4%"
+       ],
+       [
+        "0.09",
+        "20.8%",
+        "16.9%",
+        "15.5%",
+        "14.7%",
+        "19.5%"
+       ],
+       [
+        "0.16",
+        "26.3%",
+        "23.8%",
+        "21.0%",
+        "20.5%",
+        "24.8%"
+       ],
+       [
+        "0.25",
+        "32.2%",
+        "29.4%",
+        "25.7%",
+        "26.5%",
+        "30.0%"
+       ],
+       [
+        "0.35",
+        "37.3%",
+        "33.3%",
+        "29.4%",
+        "32.2%",
+        "34.7%"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Every correlation is low at every point, by 3% to 43%. At 0.03 m/s the spread is widest, −43% to −3%. There the bubbles rise separately, and holdup depends on the sparger and on surface-active traces in the water, which these correlations do not contain. Reilly's is the closest, at −18% to −3%, with a mean error of 8%, inside the experimental error at five of the six points. The means of the other three are 21% to 28%. A designer who does not have the measurements has no way of knowing that in advance."
+    },
+    {
+     "h3": "3.2 A one-line force balance"
+    },
+    {
+     "p": "A bubble in a crowd rises at the speed where buoyancy and drag balance. For the bubble sizes here the drag coefficient of a single bubble does not depend on its velocity [8], and the rise velocity hardly changes with its size. A 6.5 mm bubble alone rises at \\(v_t\\) = 0.233 m/s. In a crowd two things change. The mixture is lighter, so the buoyancy falls by a factor \\((1-\\varepsilon)\\), where ε is the holdup. Bubbles also shelter each other, so the drag falls, here by a factor \\((1-\\varepsilon)^n\\). If the liquid does not move on average, the bubbles pass through it at \\(U/\\varepsilon\\), and Eq. (1) gives the holdup:"
+    },
+    {
+     "tex": "\\frac{U}{\\varepsilon} = v_t\\,(1-\\varepsilon)^{(1-n)/2}",
+     "n": 1
+    },
+    {
+     "p": "With n = 0, the drag of a single bubble, the right-hand side falls as the holdup rises: the more gas there is, the slower it moves. The largest gas velocity for which Eq. (1) has a solution is then"
+    },
+    {
+     "tex": "U_{\\max} = \\frac{2}{3\\sqrt{3}}\\,v_t \\approx 0.385\\,v_t",
+     "n": 2
+    },
+    {
+     "p": "or about 0.09 m/s, from Eq. (2). Above it there is no steady holdup at all; gas arrives faster than it can leave and the column fills with foam. Real columns do not do this, so crowded bubbles behave as if they feel much less drag than single ones. Measurements and models of that effect exist [9], and Gemello's group found it essential [3]. They also note that its physical meaning is not well understood; it may stand in for other forces."
+    },
+    {
+     "h3": "3.3 What a holdup error does to the level"
+    },
+    {
+     "p": "The simplest use of holdup is the liquid level. If no liquid leaves, a column with a resting level \\(H_0\\) rises to the level given by Eq. (3):"
+    },
+    {
+     "tex": "H = \\frac{H_0}{1-\\varepsilon}",
+     "n": 3
+    },
+    {
+     "p": "At 0.16 m/s the measured holdup of 26.3% puts the level of this column at 2.17 m, a rise of 0.57 m. The four correlations put it between 2.01 and 2.13 m. That is an error of 159 mm at most, which a modest freeboard covers."
+    },
+    {
+     "p": "Equation (3) also shows why the error grows with the gas rate. At 0.35 m/s the measured level is 2.55 m and the lowest correlation gives 2.27 m, a difference of 286 mm. An error in holdup is multiplied as the holdup rises, because the level depends on the liquid fraction that is left. In a 6 m tall production vessel filled to 4 m, the same two holdups give levels of 6.4 and 5.7 m. The first is over the top."
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "The CFD Model",
+   "blocks": [
+    {
+     "h3": "4.1 Two fluids in one space"
+    },
+    {
+     "p": "A column of this size holds hundreds of thousands of bubbles at a time. Following each one is out of reach of a small computer, so the two-fluid model averages over them. In every cell it stores a gas fraction, a gas velocity and a liquid velocity, and it solves a balance of mass and momentum for each phase. The averaging removes the bubbles themselves. What they do to the liquid has to be put back as forces, and each force is a formula with its own constants."
+    },
+    {
+     "p": "Drag is the largest of these forces by far, because it is what holds a rising bubble back. The formula used here was measured on single bubbles in still liquid [8]. Inside a dense swarm the flow around each bubble is different: it rises partly in the wake of the one ahead, and it meets less resistance. A correction for this has to come from experiments on swarms."
+    },
+    {
+     "h3": "4.2 Set-up"
+    },
+    {
+     "p": "The two-fluid equations were solved in three dimensions and in time with the twoPhaseEulerFoam solver of OpenFOAM v1912 [10]. The gas is a single population of 6.5 mm bubbles. Drag follows the Tomiyama law [8], multiplied by \\((1-\\varepsilon)^n\\) with the local holdup, for n = 0, 2 and 4. Exponents of 2 and 4 are common in the literature [11]. All three were tried, n = 4 came closest, and it was then run at every gas velocity. It was not refined further, but choosing it is a form of calibration. A constant exponent is cruder than the published correction, which leaves the drag nearly unchanged at low holdup and cuts it steeply above about 15% [9]. With n = 4 the drag has already fallen by a third at 10% holdup, which helps to explain low results at small gas velocities. Virtual mass was included, turbulence was modelled with a mixture k–ε model, and lift, wall and turbulent dispersion forces were left out. Gas entered evenly over the whole base."
+    },
+    {
+     "p": "The column was meshed as a stepped cylinder on a square grid with the correct cross-section, in cells of 33 mm, 9,520 cells in all, up to a height of 3.58 m. The stepped wall was a compromise: in our trials the solver diverged on smooth round meshes and ran without trouble once every cell was square to its neighbours. The energy equations were frozen because solving them made the start-up diverge; the column is isothermal, so little is lost."
+    },
+    {
+     "p": "Gemello and co-workers found that their results changed below about 40,000 cells, and this base mesh is coarser than that. The runs with n = 4 were therefore repeated with 23,296 cells of 25 mm at the four lowest gas velocities. At 0.25 m/s the finer run failed after 14 s, also when restarted with a shorter time step, and 0.35 m/s was not attempted. That mesh is still coarser than 40,000 cells."
+    },
+    {
+     "p": "Each run covered 40 s of real time, and the results are averages over the last 20 s, read every 0.5 s. The time step was at most 0.01 s, or 0.003 s at 0.35 m/s, where the longer step crashed. Completed runs took from 10 minutes to about an hour on one processor core. In the runs that did not overflow the amount of liquid was within 0.2% of its starting value on average and within 0.4% at the end. With n = 4 the holdup in four successive 5 s blocks differed by at most 1.0 percentage points. The run with n = 0 at 0.09 m/s was still rising, by 6 points over the averaging time, so its value is a lower limit. Holdup was found as in an experiment, from the gas below the froth level, taken where the mean gas fraction passes 60%. Moving that threshold between 50% and 90% moves the holdup by about one percentage point at 0.16 m/s."
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "Results",
+   "blocks": [
+    {
+     "h3": "5.1 One setting decides the answer"
+    },
+    {
+     "p": "Table 2 and Figure 2 give the main result. With single-bubble drag, n = 0, the solved holdup is 13.8% at 0.03 m/s, 8% above the measurement. On that evidence the model would pass. At 0.09 m/s it is 41.8%, double the measured 20.8%, and still rising. At 0.16 m/s the froth reached the top of the model and carried out 17% of the liquid, and at 0.35 m/s 35%. This is consistent with the limit in Eq. (2). It also repeats what Gemello and co-workers reported for the same drag law on this column: acceptable only at 0.03 m/s, with liquid at the top of the domain by 0.16 m/s [3]."
+    },
+    {
+     "table": {
+      "n": 2,
+      "caption": "Gas holdup in per cent: measured, solved by CFD (difference from the measurement in brackets), by Eq. (1) with n = 4, and by the published CFD of Gemello et al. (2018) with 40,000 cells. At n = 2 and 0.35 m/s the froth stood just below the top of the model.",
+      "head": [
+       "U (m/s)",
+       "Measured",
+       "n = 0",
+       "n = 2",
+       "n = 4",
+       "n = 4, finer mesh",
+       "Eq. (1)",
+       "Published CFD"
+      ],
+      "rows": [
+       [
+        "0.03",
+        "12.8%",
+        "13.8% (+8%)",
+        "–",
+        "10.7% (−16%)",
+        "10.8% (−16%)",
+        "10.8%",
+        "12.6%"
+       ],
+       [
+        "0.06",
+        "20.0%",
+        "–",
+        "–",
+        "18.0% (−10%)",
+        "17.2% (−14%)",
+        "18.8%",
+        "17.3%"
+       ],
+       [
+        "0.09",
+        "20.8%",
+        "41.8% (+101%)",
+        "–",
+        "23.2% (+11%)",
+        "22.0% (+6%)",
+        "25.1%",
+        "18.9%"
+       ],
+       [
+        "0.16",
+        "26.3%",
+        "overflows",
+        "42.6% (+62%)",
+        "31.1% (+18%)",
+        "28.0% (+6%)",
+        "35.5%",
+        "24.1%"
+       ],
+       [
+        "0.25",
+        "32.2%",
+        "–",
+        "–",
+        "36.6% (+14%)",
+        "–",
+        "44.4%",
+        "29.6%"
+       ],
+       [
+        "0.35",
+        "37.3%",
+        "overflows",
+        "54.0% (+45%)",
+        "40.3% (+8%)",
+        "–",
+        "51.2%",
+        "34.1%"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "With n = 4 the CFD is within −16% to +18% over the whole range, a mean error of 13%. It is too low at small gas velocities and too high at large ones, so no single exponent fits every point. At 0.16 m/s, n = 2 gives 42.6% and n = 4 gives 31.1%, against a measured 26.3%."
+    },
+    {
+     "p": "The last column shows a better closure on a finer mesh. Gemello and co-workers used the published correction with a floor on the drag at high holdup. Their mean error, worked out here from their table, was 8% with 40,000 cells and 12% with 10,000 [3]. The second figure is close to the 13% found here with 9,520 cells, so part of the gap comes from the mesh and not from the drag law. Reilly's correlation, at 8%, was still closer than the model used here."
+    },
+    {
+     "fig": {
+      "n": 2,
+      "id": "fig2-holdup",
+      "caption": "Gas holdup against superficial gas velocity: measured, and solved with three settings of the drag on crowded bubbles.",
+      "alt": "Measured squares rise and flatten. Diamonds for the n equals 4 setting follow them, crossing from below to above. Triangles for n equals 2 lie well above. The points for n equals 0 start near the measurements and shoot far above them by 0.09 metres per second.",
+      "source": ""
+     }
+    },
+    {
+     "h3": "5.2 What the flow equations add"
+    },
+    {
+     "p": "The Eq. (1) column of Table 2 is the force balance, which contains no flow. At 0.03 m/s it gives 10.8% and the CFD gives 10.7%. With single-bubble drag the two are 13.9% and 13.8%. The whole three-dimensional calculation has reproduced a line of algebra. At this gas rate the bubbles are spread almost evenly across the column, the liquid circulates gently, and there is little for the flow equations to add."
+    },
+    {
+     "p": "At higher gas velocities the two part. At 0.16 m/s the balance gives 35.5% and the CFD 31.1%. The difference is circulation. Gas gathers in the middle of the column, where it drags the liquid up; the liquid returns down the wall (Figure 3 and Figure 4). Gas carried by rising liquid leaves sooner, so the holdup is lower. This is the part of the answer that the flow equations supply, and a correlation or force balance cannot supply it for a new geometry."
+    },
+    {
+     "fig": {
+      "n": 3,
+      "id": "fig3-fields",
+      "caption": "The solved column at one instant, after 40 s, for four gas velocities (n = 4): gas fraction in blue and liquid velocity as arrows on a plane through the axis. The dashed line is the level at rest.",
+      "alt": "Four tall columns. At the lowest gas velocity the liquid is pale and the level just above the dashed line. As the gas velocity rises the column turns darker blue, the level climbs well above the dashed line, and the arrows show large eddies.",
+      "source": "",
+      "live": "bbl59"
+     }
+    },
+    {
+     "p": "The circulation can be checked too. Gemello and co-workers plot the measured liquid velocity on the axis, 1.5 m above the base: about 0.79 m/s at a gas velocity of 0.16 m/s and about 0.20 m/s at 0.03 m/s, each with an error bar of 0.10 m/s (read from their figure). The solved values, 1.0 m above the base, are 0.88 and 0.33 m/s. The first is 12% high, close to the error bar. The second is well outside it. On the finer mesh of Section 5.3 the values are 0.89 and 0.20 m/s, so the excess at 0.03 m/s came from the coarse mesh. The holdup at that gas velocity stayed 16% low on both meshes. Agreement on one quantity does not prove the other."
+    },
+    {
+     "fig": {
+      "n": 4,
+      "id": "fig4-profiles",
+      "caption": "Time-averaged profiles across the column 1.0 m above the base (n = 4): (a) gas fraction; (b) upward liquid velocity.",
+      "alt": "Panel (a): gas fraction is highest on the axis and falls toward the wall, for every gas velocity. Panel (b): liquid velocity is upward on the axis, crosses zero at about seven-tenths of the radius and is downward near the wall.",
+      "source": ""
+     }
+    },
+    {
+     "h3": "5.3 The other settings"
+    },
+    {
+     "p": "Table 3 changes one setting at a time at 0.16 m/s. Bubbles of 5 mm in place of 6.5 mm changed the holdup by less than 1%, and bubbles of 8 mm lowered it by about 3%. The rise velocity of an air bubble in water barely changes over this range, so bubble size matters less than might be expected, as long as the size is roughly right. Adding a force that spreads bubbles by turbulence made the solver fail, after 11 s with the normal time step and after 17 s with the shorter one, so that sensitivity is not reported."
+    },
+    {
+     "p": "The mesh matters more. At 0.16 m/s the finer mesh gave 28.0% in place of 31.1%, closer to the measured 26.3%. Over the four gas velocities repeated, refinement lowered the holdup by up to 10%, and hardly changed it at 0.03 m/s, although the liquid velocity on the axis there fell from 0.33 to 0.20 m/s. The errors against measurement became −16% to +6%, and their mean fell from 14% to 10%. This is a change of similar size to the model's error, from a setting that has no physical meaning, so the results are not yet independent of the mesh. The difference between two meshes is an indication, not a bound."
+    },
+    {
+     "table": {
+      "n": 3,
+      "caption": "CFD settings changed one at a time at 0.16 m/s, where the measured holdup is 26.3%.",
+      "head": [
+       "Setting",
+       "Cells",
+       "Holdup",
+       "Change from base",
+       "Error against measurement"
+      ],
+      "rows": [
+       [
+        "Base: n = 4, 6.5 mm bubbles",
+        "9,520",
+        "31.1%",
+        "–",
+        "+18%"
+       ],
+       [
+        "Crowding exponent n = 2",
+        "9,520",
+        "42.6%",
+        "+37%",
+        "+62%"
+       ],
+       [
+        "5 mm bubbles",
+        "9,520",
+        "31.2%",
+        "+0%",
+        "+19%"
+       ],
+       [
+        "8 mm bubbles",
+        "9,520",
+        "30.2%",
+        "−3%",
+        "+15%"
+       ],
+       [
+        "Finer mesh",
+        "23,296",
+        "28.0%",
+        "−10%",
+        "+6%"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "There was room to refine further, at a cost in time that was not spent. The failure at 0.25 m/s suggests that stability would also need work. In principle there is a limit: a two-fluid model assumes that each cell is larger than a bubble, so the usual test of refining until the answer stops moving [12] eventually runs into the assumption behind the model."
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "What This Means in Practice",
+   "blocks": [
+    {
+     "h3": "6.1 Where the accuracy comes from"
+    },
+    {
+     "p": "The model with n = 4 is a fair model of this column. It would be a mistake to say that CFD predicted the holdup. The equations were the same in every run, and the answer moved from close to the measurement to an overflowing column by changing one exponent. The accuracy came from the closure, and the closure came from earlier measurements."
+    },
+    {
+     "p": "This is the common state of two-phase CFD. A model with single-bubble drag, checked at one low gas flow, looks validated and then fails at the design flow."
+    },
+    {
+     "p": "A check at two gas rates would have caught it. The low rate tests the rise velocity of a bubble, and the high rate tests the crowding correction. They are separate parts of the closure, and passing one test says nothing about the other. The same reasoning applies to any two-phase model: list the closures that matter at the design point, and make sure that at least one measurement is sensitive to each."
+    },
+    {
+     "p": "Tuning has a cost too. The exponent could have been adjusted here until the curve ran through the measurements at one gas velocity. The paper would then report a better number and a weaker result, because the fit would hide the mesh error and the missing bubble sizes inside one constant. Only round numbers were tried here, and the best of the three was kept."
+    },
+    {
+     "h3": "6.2 A working order"
+    },
+    {
+     "list": [
+      "<strong>Start with the correlations.</strong> Take two or more and use the spread as a first estimate of uncertainty. The spread is not a bound: here the measurement lay above all four at every gas velocity, by a fifth on average. Leave freeboard accordingly.",
+      "<strong>Do the force balance.</strong> Equation (1) takes a minute. If CFD at low gas flow does not agree with it, find out why before going further. Use the same drag law and crowding correction in both. Agreement shows that the set-up is consistent, not that the drag is right at the design flow.",
+      "<strong>Ask one question of any two-phase CFD report:</strong> how was the drag reduced for crowded bubbles, and against what data was it checked at the design gas velocity?",
+      "<strong>Calibrate on a small column with the real liquid.</strong> Air and water say little about a liquid that foams or stops bubbles from merging. Read the level with the gas on and off at a low rate and at the design rate; each reading takes minutes.",
+      "<strong>Fix the mesh with the calibration.</strong> A drag setting tuned on one cell size may not be right on another. Refine until the holdup settles, or keep the cell size when moving from the pilot to the plant. Gemello and co-workers instead kept the number of cells fixed in larger columns, on a mesh already shown to be fine enough at pilot scale, with good results.",
+      "<strong>Then use CFD for differences.</strong> Once the drag setting reproduces the pilot column, use it for what correlations cannot do: a larger diameter, internals, an off-centre sparger, or circulation and mixing."
+     ],
+     "ordered": false
+    },
+    {
+     "callout": "In a two-fluid model the drag on crowded bubbles is an input. If it was not checked at the design gas velocity, the holdup has not been predicted."
+    },
+    {
+     "h3": "6.3 Scale-up"
+    },
+    {
+     "p": "Holdup by most correlations does not depend on column diameter once the column is wider than about 0.15 m, a widely used rule of thumb [1]. Circulation does depend on it: an empirical relation from the experimental programme behind these measurements makes the axis velocity rise with the diameter to the power 0.4 [11]. A 2 m column at the same gas velocity would circulate about twice as fast as this one. Faster circulation carries more gas out with the liquid, mixes the column more strongly along its height, and flattens the concentration profile that a tall, narrow pilot column shows. That is where a calibrated CFD model earns its cost. No larger column was solved here, but the published study did: with one correction, chosen on the 0.4 m column and then left alone, its results for columns of 1 and 3 m agreed with measurements to about 10%, the size of the experimental error [3]."
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Limits",
+   "blocks": [
+    {
+     "list": [
+      "<strong>One column, one liquid.</strong> The tests cover air and water in a 0.4 m column. Nothing here validates the model for other liquids, pressures or diameters.",
+      "<strong>One bubble size.</strong> Real columns hold small and large bubbles together, above all at high gas velocity, and the large ones carry most of the gas. The model has none of this.",
+      "<strong>Even gas entry.</strong> The plate's 92 holes were replaced by an even flow over the base.",
+      "<strong>Coarse, stepped mesh.</strong> The cells are about five bubble diameters across, the wall is stepped, and one refinement lowered the holdup by up to 10%.",
+      "<strong>Simple crowding law.</strong> A constant exponent was used on purpose, to show the sensitivity. It is not a recommended closure.",
+      "<strong>Short averages.</strong> Twenty seconds covers only a few turns of the largest eddies, and a longer run would be needed to report velocity fluctuations or mixing times with any confidence. The slow drift in the results is reported above.",
+      "<strong>No mass transfer.</strong> Holdup is only part of the interfacial area; bubble size is the other part."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "Conclusions",
+   "blocks": [
+    {
+     "list": [
+      "Four correlations gave holdups 3% to 43% below measurements on a 0.4 m air and water column. They disagreed most at the lowest gas velocity.",
+      "Two-phase CFD with single-bubble drag was close at 0.03 m/s (8% high), gave at least twice the measured holdup at 0.09 m/s, and overflowed the column at 0.16 m/s and above.",
+      "Reducing the drag by \\((1-\\varepsilon)^4\\) brought the CFD within −16% to +18%. The mean error was 13%, against 8% for the best correlation, and it depends on a setting that has to be calibrated. On a finer mesh, run at the four lowest gas velocities only, the mean error fell from 14% to 10%, and the result still depended on the mesh.",
+      "A published study with a better correction and a finer mesh reached 8% on the same column and held to about 10% in columns up to 3 m. Calibrate on a pilot column, then scale.",
+      "A one-line force balance reproduces the low-flow CFD result and is consistent with the gas velocity at which the uncorrected model fails.",
+      "The flow equations add the circulation, which lowers the holdup at higher gas velocity. That, and the comparison between designs once the drag setting and the mesh are fixed, is the reason to run CFD."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "9",
+   "title": "Data and Code",
+   "blocks": [
+    {
+     "p": "The correlations and the force balance as a short Python script, the files of every completed case, the run and post-processing scripts, the figure script and the results behind the tables are in the model package. The two failed cases can be set up again with the run script. The flow fields of Figure 3 are too large to include and can be regenerated by running the four cases."
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Besagni, G., Inzoli, F., &amp; Ziegenhein, T. (2018). Two-phase bubble columns: A comprehensive review. <em>ChemEngineering, 2</em>(2), 13.",
+   "url": "https://doi.org/10.3390/chemengineering2020013"
+  },
+  {
+   "text": "Lee, Q. F. (2026). CFD of a stirred reactor: Three impellers against textbook power and pumping numbers. <em>Chmltech Online Journal, 106</em>(24).",
+   "url": "https://www.chmltech.com/post/cfd-of-a-stirred-reactor-three-impellers-against-textbook-power-and-pumping-numbers"
+  },
+  {
+   "text": "Gemello, L., Cappello, V., Augier, F., Marchisio, D., &amp; Plais, C. (2018). CFD-based scale-up of hydrodynamics and mixing in bubble columns. <em>Chemical Engineering Research and Design, 136</em>, 846–858.",
+   "url": "https://doi.org/10.1016/j.cherd.2018.06.026"
+  },
+  {
+   "text": "Hughmark, G. A. (1967). Holdup and mass transfer in bubble columns. <em>Industrial &amp; Engineering Chemistry Process Design and Development, 6</em>(2), 218–220.",
+   "url": "https://doi.org/10.1021/i260022a011"
+  },
+  {
+   "text": "Akita, K., &amp; Yoshida, F. (1973). Gas holdup and volumetric mass transfer coefficient in bubble columns: Effects of liquid properties. <em>Industrial &amp; Engineering Chemistry Process Design and Development, 12</em>(1), 76–80.",
+   "url": "https://doi.org/10.1021/i260045a015"
+  },
+  {
+   "text": "Hikita, H., Asai, S., Tanigawa, K., Segawa, K., &amp; Kitao, M. (1980). Gas hold-up in bubble columns. <em>The Chemical Engineering Journal, 20</em>(1), 59–67.",
+   "url": "https://doi.org/10.1016/0300-9467(80)85006-4"
+  },
+  {
+   "text": "Reilly, I. G., Scott, D. S., de Bruijn, T., Jain, A., &amp; Piskorz, J. (1986). A correlation for gas holdup in turbulent coalescing bubble columns. <em>The Canadian Journal of Chemical Engineering, 64</em>(5), 705–717.",
+   "url": "https://doi.org/10.1002/cjce.5450640501"
+  },
+  {
+   "text": "Tomiyama, A., Kataoka, I., Zun, I., &amp; Sakaguchi, T. (1998). Drag coefficients of single bubbles under normal and micro gravity conditions. <em>JSME International Journal Series B, 41</em>(2), 472–479.",
+   "url": "https://doi.org/10.1299/jsmeb.41.472"
+  },
+  {
+   "text": "Simonnet, M., Gentric, C., Olmos, E., &amp; Midoux, N. (2008). CFD simulation of the flow field in a bubble column reactor: Importance of the drag force formulation to describe regime transitions. <em>Chemical Engineering and Processing: Process Intensification, 47</em>(9–10), 1726–1737.",
+   "url": "https://doi.org/10.1016/j.cep.2007.08.015"
+  },
+  {
+   "text": "OpenCFD Ltd. (2019). <em>OpenFOAM v1912 release notes</em>. OpenCFD.",
+   "url": "https://www.openfoam.com/news/main-news/openfoam-v1912"
+  },
+  {
+   "text": "Vanden Abbeele, B. (2023). <em>Scale-independent CFD modeling of gas holdup and liquid velocity in bubble columns</em> [Master’s thesis, Delft University of Technology].",
+   "url": "https://repository.tudelft.nl/file/File_def5a4ec-9901-40ee-8a6d-eaf2476b7e31?preview=1"
+  },
+  {
+   "text": "Lee, Q. F. (2026). How fine does the mesh need to be? Accuracy against computing time in three process CFD cases. <em>Chmltech Online Journal, 106</em>(31).",
+   "url": "https://www.chmltech.com/post/how-fine-does-the-mesh-need-to-be-accuracy-against-computing-time-in-three-process-cfd-cases"
+  }
+ ],
+ "corrections": [],
+ "downloads": [
+  {
+   "file": "chmltech-bubble-column-cfd-model.zip",
+   "label": "Model package",
+   "note": "Correlations, force balance and measured data (Python 3), case set-up for OpenFOAM v1912, run and post-processing scripts, each case's results and trimmed logs, with README"
+  }
+ ]
+}
