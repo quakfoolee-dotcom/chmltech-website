@@ -491,6 +491,7 @@
     if (tab) { openTab(tab); t = tab.parentNode; }
     for (var p = t.parentNode; p && p.nodeType === 1; p = p.parentNode) if (p.tagName === "DETAILS") p.open = true;
     var inner = t.id === "retired" && t.querySelector("details"); if (inner) inner.open = true;
+    if (t.tagName === "DETAILS") t.open = true;
     requestAnimationFrame(function () { t.scrollIntoView(instant ? { behavior: "instant" } : undefined); });
   }
   document.addEventListener("click", function (e) {

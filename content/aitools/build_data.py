@@ -178,7 +178,7 @@ def build():
     order = {k: i for i, (k, _, _) in enumerate(LAYERS)}
     catlist = sorted(cats, key=lambda x: (order[x[0]], x[1]))
     out = {
-        "version": "V9", "as_of": "2026-11-23", "checked": "November 2026", "currency": "USD",
+        "version": "V9", "as_of": (src.get("update") or {}).get("date", "2026-11-23"), "checked": "November 2026", "currency": "USD",
         "layers": [{"id": k, "name": n, "desc": d} for k, n, d in LAYERS],
         "categories": [{"l": l, "c": c, "n": cats[(l, c)]} for l, c in catlist],
         "pm": PM, "dep": DEP,
@@ -219,6 +219,9 @@ def build():
                    "prev_removed_ev": sum(1 for x in out["retired"] if x["prev"] and x["ev"]), "new": sum(t["ch"] == "new" for t in tools), "total": len(tools)}
     assert out["flow"]["prev_total"] == 475, out["flow"]  # the previous published list had 475 entries
     out.pop("version", None)
+    if src.get("update"):  # the latest partial update (news-driven, not a re-check of every tool): shown in the banner and the FAQ
+        nm = {t["id"]: t["n"] for t in tools}; u = src["update"]
+        out["update"] = {"date": u["date"], "added": [nm[i] for i in u["added"]], "removed": u["removed"], "removed_note": u.get("removed_note", {}), "edited": [nm[i] for i in u["edited"]]}
     # final public-wording gate: fail loudly if internal research wording reaches the public file
     hits = []
     def scan(obj, path, note):
