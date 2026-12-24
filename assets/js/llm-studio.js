@@ -10,6 +10,7 @@
   var D = JSON.parse(el.textContent), MODELS = D.models, BENCH = D.benchmarks, BY = {}, MB = {};
   BENCH.forEach(function (b) { BY[b.id] = b; });
   MODELS.forEach(function (m) { MB[m.id] = m; });
+  var START = D.chart_defaults || { studio: [], headline: [] };  // newest models, chosen by build_dataset.py chart_defaults()
   var SLOTS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#6250d6"];
   var INK = "#0B1B33", MUTED = "#5B6472", GRID = "#E9E6DE", AXIS = "#B9B4A8";
   var PROP = "#0B6FA4", OPEN = "#C2571A";
@@ -146,10 +147,8 @@
         .sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (m) { return m.id; }); },
       onchange: function () { drawCurves(); }
     });
-    function curveDefaults() {
-      if (cState.b === "aa_index") return opts.defaults.slice();
-      return MODELS.filter(function (m) { return curvePoints(m, cState.b, "cost").length > 1; })
-        .sort(function (a, b) { return b.s[cState.b].v - a.s[cState.b].v; }).slice(0, 4).map(function (m) { return m.id; });
+    function curveDefaults() {  // the same newest models on every benchmark; one without a result there is left out
+      return opts.defaults.filter(function (id) { return MB[id] && curvePoints(MB[id], cState.b, "cost").length > 0; });
     }
     function drawCurves() {
       var b = BY[cState.b], xm = cState.x, box = $(P + "chart");
@@ -315,12 +314,12 @@
     cPick.set(curveDefaults());
     return { redraw: drawCurves };
   }
-  var mainCurves = CurveView("ls-c-", { defaults: ["gemini-helium", "claude-sonnet-5-6", "gpt-6-1-terra"] });
-  if ($("ls-h-chart")) CurveView("ls-h-", { defaults: ["gpt-6-3-astra", "gpt-6-2-sol", "claude-opus-5-6", "gemini-4-neon", "deepseek-v4-1-flash"], log: true });
+  var mainCurves = CurveView("ls-c-", { defaults: START.studio });
+  if ($("ls-h-chart")) CurveView("ls-h-", { defaults: START.headline, log: true });
 
   // ---------- 2. Compare models ----------
   var kPick = new Picker({
-    defaults: function () { return ["gemini-helium", "claude-sonnet-5-6", "gpt-6-1-terra"]; },
+    defaults: function () { return START.studio; },
     box: $("ls-k-pick"),
     available: function () { return MODELS.filter(function (m) { return Object.keys(m.s || {}).length; })
       .sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (m) { return m.id; }); },
@@ -522,6 +521,6 @@
   }
 
   // ---------- start ----------
-  kPick.set(["gemini-helium", "claude-sonnet-5-6", "gpt-6-1-terra"]);
+  kPick.set(START.studio);
   drawRanks();
 })();

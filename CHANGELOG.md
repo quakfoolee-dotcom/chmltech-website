@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.185 — 2026-12-24
+- **AI Models charts always open on the latest models.** The chart studio (effort curves and Compare tab) now starts with GPT-6.3 Astra, Claude Opus 5.6, Gemini 4 Neon, Claude Sonnet 5.6 and Gemini Helium; the main score-versus-cost chart starts with the three flagships plus DeepSeek V4.1 Flash. The choice is no longer typed into the page: `chart_defaults()` in `content/llm/build_dataset.py` works it out from release dates on every refresh. Switching the benchmark keeps the same models instead of picking high scorers that may be superseded. No scores or prices changed.
+
 ## V5.184 — 2026-12-24
 - **Open-Source LLM Leaderboard: red-team check of the translation and image-to-SVG models.** Two independent agents checked all 34; their findings were confirmed at the source for the main items and applied.
   - Licences: OmniSVG 1.1 4B is now non-commercial (its Qwen2.5-VL 3B base allows research only); StarVector 8B and 1B now carry conditions (OpenRAIL-M base models). StarCoder2 15B and Supertonic 3 moved to "with conditions" to match other OpenRAIL models.
