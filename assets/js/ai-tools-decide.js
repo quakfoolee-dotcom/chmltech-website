@@ -23,11 +23,17 @@
       if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); fn(t.getAttribute(attr)); }
     });
   }
+  // long tables and lists open short; the button shows the rest (and says how many there are)
+  function foldBtn(b, on, more, less, redraw) {
+    b.hidden = !more; if (!more) return;
+    b.textContent = on ? less : more; b.setAttribute("aria-expanded", String(on));
+    b.onclick = redraw;
+  }
   function svgDot(c, r) { return '<svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="' + (r || 5) + '" fill="' + c + '"/></svg>'; }
 
   /* ================= 1. price ladder ================= */
   var LBL = { free: "Has a free plan", oss: "Open source or open core", cav: "Canadian company" };
-  var lad = { hi: "free", layer: "" };
+  var lad = { hi: "free", layer: "", all: false }, LADDER_SHORT = 12;  // LADDER_SHORT: rows shown first on phones
   function ladderRows(layer) {
     var out = [];
     D.categories.forEach(function (c) {
@@ -52,7 +58,8 @@
   }
   function ladder(card) {
     var fig = card.querySelector(".at-fig"), R = ladderRows(lad.layer), isHi = function (t) { return lad.hi === "" ? true : !!t[lad.hi]; };
-    var W = fig.clientWidth, small = W < 620, X0 = 2, X1 = 3000;
+    var W = fig.clientWidth, small = W < 620, X0 = 2, X1 = 3000, full = R, fold = small && R.length > LADDER_SHORT + 3;
+    if (fold && !lad.all) R = R.slice(0, LADDER_SHORT);
     var longest = R.reduce(function (a, r) { return Math.max(a, (r.c + " (" + r.np + ")").length); }, 20);
     var m = { l: small ? 8 : Math.min(330, Math.round(longest * 7.3 + 24)), r: small ? 8 : 70, t: 26, b: 48 };
     var rowH = small ? 52 : 30, iw = W - m.l - m.r, H = m.t + Math.max(1, R.length) * rowH + m.b;
@@ -74,8 +81,8 @@
     var tips = {}, k = 0, table = [];
     R.forEach(function (r, i) {
       var y0 = m.t + i * rowH, cy = small ? y0 + 36 : y0 + rowH / 2;
-      var lab = small ? r.c + " · " + r.np + " prices · median " + K.usd(r.med) : r.c;
-      s += K.text(small ? m.l : m.l - 12, small ? y0 + 15 : cy + 4, lab + (small ? "" : " (" + r.np + ")"), { anchor: small ? "start" : "end", size: small ? 12.5 : 13, weight: 600,
+      var lab = small ? r.c + " (" + r.np + ") · median " + K.usd(r.med) : r.c;
+      s += K.text(small ? m.l : m.l - 12, small ? y0 + 15 : cy + 4, lab + (small ? "" : " (" + r.np + ")"), { anchor: small ? "start" : "end", size: small ? 12 : 13, weight: 600,
         extra: ' class="atl-cat" data-cat="' + K.esc(r.c) + '" tabindex="0" role="link" aria-label="Show ' + K.esc(r.c) + ' on the map" style="cursor:pointer"' });
       if (!small) s += K.text(W - 4, cy + 4, K.usd(r.med), { anchor: "end", size: 13, weight: 600 });
       s += '<rect x="' + X(r.q1).toFixed(1) + '" y="' + (cy - 9) + '" width="' + Math.max(2, X(r.q3) - X(r.q1)).toFixed(1) + '" height="18" rx="4" fill="' + BAND + '"/>';
@@ -93,21 +100,25 @@
         if (t.ep > X1) s += K.text(x + 8, y + 4, "›", { size: 11, fill: MUTED });
         if (t.ep < X0) s += K.text(x - 8, y + 4, "‹", { anchor: "end", size: 11, fill: MUTED });
       });
-      table.push([r.c, layerName[r.l], r.np + " of " + r.n, K.usd(r.q1), K.usd(r.med), K.usd(r.q3),
-        r.tools.filter(function (t) { return t.free; }).length, r.tools.filter(function (t) { return t.oss; }).length, r.tools.filter(function (t) { return t.cav; }).length]);
     });
     s += "</svg>";
     fig.innerHTML = s;
+    full.forEach(function (r) {
+      table.push([r.c, layerName[r.l], r.np + " of " + r.n, K.usd(r.q1), K.usd(r.med), K.usd(r.q3),
+        r.tools.filter(function (t) { return t.free; }).length, r.tools.filter(function (t) { return t.oss; }).length, r.tools.filter(function (t) { return t.cav; }).length]);
+    });
     card.querySelector(".at-cap").textContent = ladderCaption(lad.layer);
     var lg = lad.hi ? [svgDot(HI) + LBL[lad.hi], svgDot(LO, 4) + "Other tools"] : [svgDot(HI) + "Tool"];
     lg.push('<svg width="12" height="14" aria-hidden="true"><line x1="6" x2="6" y1="1" y2="13" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/></svg>Median');
     lg.push('<svg width="18" height="12" aria-hidden="true"><rect x="0" y="1" width="18" height="10" rx="3" fill="' + BAND + '"/></svg>Middle half of tools');
     card.querySelector(".atl-legend").innerHTML = K.legend(lg);
     var ncat = D.categories.filter(function (c) { return !lad.layer || c.l === lad.layer; }).length;
-    card.querySelector(".at-figfoot").innerHTML = '<p class="ll-chartnote">Each dot is one tool\'s cheapest paid plan as published in ' + K.esc(D.checked) +
-      "; the dark tick is the category median and the shaded band holds the middle half of tools. Shown: categories with at least " + LADDER_MIN + " published US-dollar prices (" + R.length + " of " + ncat +
-      (small ? "; each row gives how many" : "; the number after each name is how many") + "). Contact-sales and usage-only tools have no entry price and are not shown; some plans are billed annually or include several seats. <strong>Select a dot to open the tool, or a category name to see it on the map.</strong></p>" +
+    card.querySelector(".at-figfoot").innerHTML = '<button type="button" class="btn btn-ghost ll-showall" hidden></button>' + K.how('Each dot is one tool\'s cheapest paid plan as published in ' + K.esc(D.checked) +
+      "; the dark tick is the category median and the shaded band holds the middle half of tools. Shown: categories with at least " + LADDER_MIN + " published US-dollar prices (" + full.length + " of " + ncat +
+      ("; the number after each name is how many") + "). Contact-sales and usage-only tools have no entry price and are not shown; some plans are billed annually or include several seats.", "Select a dot to open the tool, or a category name to see it on the map.") +
       K.dataTable(["Category", "Layer", "Priced / tools", "25th percentile", "Median", "75th percentile", "Free plan", "Open source", "Canadian company"], table);
+    foldBtn(card.querySelector(".at-figfoot .ll-showall"), lad.all, fold && "Show all " + full.length + " categories", "Show the " + LADDER_SHORT + " lowest-priced only",
+      function () { lad.all = !lad.all; ladder(card); if (!lad.all) card.scrollIntoView(); });
     K.bindTips(card, tips);
   }
   function ladderWire(card) {
@@ -163,7 +174,7 @@
     { k: "ca", h: "Canada hosting", s: "confirmed of checked", pct: false },
     { k: "churn", h: "Vendor changes", s: "acquired, renamed, sunsetting, gone", pct: true, tip: "saw a vendor change: acquired (incl. pending), renamed or merged, sunsetting, or shut down or folded in (share of current plus gone tools)" }
   ];
-  var sc = { sortK: null, dir: -1, layer: "" }, scRows = null;
+  var sc = { sortK: null, dir: -1, layer: "", all: false }, scRows = null, SCORE_SHORT = 16;
   function scoreRows() {
     if (scRows) return scRows;
     scRows = D.categories.map(function (c) {
@@ -193,7 +204,10 @@
     return R;
   }
   function scorecard(card) {
-    var R = scoreVisible(), h = '<thead><tr><th scope="col" class="ats-cat">Category</th>';
+    var R = scoreVisible(), total = R.length, fold = total > SCORE_SHORT + 3;
+    if (fold && !sc.all) R = R.slice(0, SCORE_SHORT);
+    foldBtn(el("ats-all"), sc.all, fold && "Show all " + total + " categories", "Show the first " + SCORE_SHORT + " only", function () { sc.all = !sc.all; scorecard(card); if (!sc.all) card.scrollIntoView(); });
+    var h = '<thead><tr><th scope="col" class="ats-cat">Category</th>';
     COLS.forEach(function (col) {
       var on = sc.sortK === col.k;
       h += '<th scope="col" aria-sort="' + (on ? (sc.dir < 0 ? "descending" : "ascending") : "none") + '"><button type="button" data-ats-sort="' + col.k + '"><span class="ats-ar" aria-hidden="true">' + (on ? (sc.dir < 0 ? "▼" : "▲") : "") + "</span><span>" + K.esc(col.h) + "</span><small>" + K.esc(col.s) + "</small></button></th>";
@@ -298,7 +312,7 @@
   var CLAB = { yes: "Yes", some: "Yes, on some plans only", self: "Self-host only", no: "No", unk: "Not checked" };
   var hostK = function (t) { return t.ca === "yes" ? (t.cap ? "some" : "yes") : t.ca === "self-host" ? "self" : t.ca === "no" ? "no" : "unk"; };
   var frK = function (t) { return t.fr === "yes" ? "yes" : t.fr === "no" ? "no" : "unk"; };
-  var cf = { host: true, cav: false, fr: false, free: false }, carea = "";
+  var cf = { host: true, cav: false, fr: false, free: false }, carea = "", caAll = false, CA_SHORT = 15;
   function caPool() { return D.tools.filter(function (t) { return (t.ca && t.ca !== "unknown") || (t.fr && t.fr !== "unknown") || t.cav; }); }
   // the price column names the pricing model when there is no US-dollar entry price; "free plan" is only an extra tag
   function priceText(t) {
@@ -323,9 +337,12 @@
   function canada(card) {
     var G = caVisible(), n = 0, h = '<thead><tr><th scope="col" class="atc-nm">Tool</th><th scope="col">Hosted in Canada</th><th scope="col">French interface</th><th scope="col">Canadian company</th><th scope="col" class="atc-hide-sm">Free plan</th><th scope="col" class="atc-pr">Price</th></tr></thead>';
     var mk = function (k, cls) { return '<td' + (cls ? ' class="' + cls + '"' : "") + '><span class="atc-mk' + (k === "some" ? " atc-mk-w" : "") + '">' + (MARK[k] || "") + '</span><span class="visually-hidden">' + (k === "flag" ? "Yes" : CLAB[k] || "") + "</span></td>"; };
+    var total = G.reduce(function (a, g) { return a + g.ts.length; }, 0), fold = total > CA_SHORT + 3;
     G.forEach(function (g) {
+      if (fold && !caAll && n >= CA_SHORT) return;
       h += '<tbody><tr class="atc-grp"><th scope="rowgroup" colspan="6">' + K.esc(g.c) + " · " + g.ts.length + "</th></tr>";
       g.ts.forEach(function (t) {
+        if (fold && !caAll && n >= CA_SHORT) return;
         n++;
         var pt = priceText(t);
         h += '<tr class="atc-row" data-atc-id="' + K.esc(t.id) + '"><th scope="row" class="atc-nm"><button type="button" data-atc-open="' + K.esc(t.id) + '">' + K.esc(t.n) + '</button><span class="atc-v">' + K.esc(t.v) + "</span>" +
@@ -336,7 +353,8 @@
     });
     if (!n) h += '<tbody><tr><td colspan="6" class="atc-empty">No checked tool meets all of these filters yet. Remove a filter, or <a href="contact">ask us to check a tool you use</a>.</td></tr></tbody>';
     card.querySelector(".atc-t").innerHTML = h;
-    el("atc-count").textContent = n + (n === 1 ? " tool" : " tools") + " shown";
+    el("atc-count").textContent = total + (total === 1 ? " tool matches" : " tools match") + (n < total ? "; the first " + n + " are shown" : "");
+    foldBtn(el("atc-all"), caAll, fold && "Show all " + total + " tools", "Show the first " + CA_SHORT + " only", function () { caAll = !caAll; canada(card); if (!caAll) card.scrollIntoView(); });
   }
   function canadaPng(card) {
     var G = caVisible(), W = 820, rh = 22, cov = caCoverage(), cx = [470, 570, 670, 760], s = "", y = 8;
@@ -436,9 +454,9 @@
     var foot = card.querySelector(".at-figfoot"), cl = D.retired.filter(function (x) { return !x.ev; }).length;
     var ns = all.map(function (r) { return r.n; });
     foot.innerHTML = (all.length > RISK_TOP ? '<button type="button" class="gr-link atr-more" aria-expanded="' + riskAll + '">' + (riskAll ? "Show the top " + RISK_TOP + " only" : "Show all " + all.length + " categories") + "</button>" : "") +
-      '<p class="ll-chartnote">Vendor changes: current tools marked acquired, acquisition pending, renamed, merged or sunsetting, plus tools that shut down, were folded into another product, acquired, renamed or are being retired and are now gone. ' +
+      K.how('Vendor changes: current tools marked acquired, acquisition pending, renamed, merged or sunsetting, plus tools that shut down, were folded into another product, acquired, renamed or are being retired and are now gone. ' +
       "Shown: the " + all.length + " categories with at least " + RISK_MIN + " current tools; they hold " + Math.min.apply(null, ns) + " to " + Math.max.apply(null, ns) + " tools each (current plus gone), so a difference of one or two tools is noise. " +
-      "Each product counts once: " + cl + " removed entries that were duplicates or list clean-ups (not AI products, out of scope) are not counted.</p>" +
+      "Each product counts once: " + cl + " removed entries that were duplicates or list clean-ups (not AI products, out of scope) are not counted.", "Select a category to see its tools on the map.") +
       K.dataTable(["Category", "Vendor changes", "Tools (current + gone)", "Share", "Acquired", "Renamed or merged", "Sunsetting", "Shut down or folded in"],
         all.map(function (r) { return [r.c, r.k, r.n, pct(r.k, r.n) + "%", r.acq, r.ren, r.sun, r.gone]; }));
     var more = foot.querySelector(".atr-more");

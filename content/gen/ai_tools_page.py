@@ -74,14 +74,28 @@ def group(key, legend, items, open_=False, note=""):
             f'<fieldset><legend class="visually-hidden">{legend}</legend>{note}<div class="gr-opts">{opts}</div></fieldset></details>')
 
 
+def how(inner, label="How to read this chart"):
+    """Folded explanation under a chart: still on the page, one click away."""
+    return f'<details class="at-how"><summary>{label}</summary><p class="ll-chartnote">{inner}</p></details>'
+
+
+def tabs(name, label, items):
+    """Tab bar for stacked chart cards; items = (panel id, label). The panels after the first start hidden; ai-tools.js switches them."""
+    return (f'<div class="ll-tabs at-tabbar" role="tablist" aria-label="{esc(label)}">' + "".join(
+        f'<button type="button" class="ll-tab" role="tab" id="att-{pid}" aria-controls="{pid}" aria-selected="{"false" if i else "true"}" tabindex="{-1 if i else 0}">{esc(l)}</button>'
+        for i, (pid, l) in enumerate(items)) + "</div>")
+
+
 PNG_ICON = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
             '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>')
 
 
-def chart(cid, title, cap, wide=True, ctl="", fig="", after="", nojs="The interactive chart needs JavaScript; the caption above gives its main finding."):
+def chart(cid, title, cap, wide=True, ctl="", fig="", after="", tab=None, nojs="The interactive chart needs JavaScript; the caption above gives its main finding."):
     """A chart card. ctl: controls above the figure; fig: extra static markup inside .at-fig (HTML charts); after: markup after the footnote.
     The PNG button shows its label on wide cards and only the icon on narrow ones (container query in ai-tools.css); its accessible name always says what it does."""
-    return (f'<figure class="ll-chartcard at-chart{" at-wide-ch" if wide else ""}" id="at-ch-{cid}"><div class="at-chhead"><div><h3>{esc(title)}</h3>'
+    # tab: None = a plain card, True = the open tab panel, False = a tab panel that starts hidden
+    tabattr = "" if tab is None else f' role="tabpanel" aria-labelledby="att-at-ch-{cid}"' + ("" if tab else " hidden")
+    return (f'<figure class="ll-chartcard at-chart{" at-wide-ch" if wide else ""}" id="at-ch-{cid}"{tabattr}><div class="at-chhead"><div><h3>{esc(title)}</h3>'
             f'<p class="at-cap">{esc(cap)}</p></div><button type="button" class="btn btn-ghost at-pngbtn" data-png aria-label="Download PNG: {esc(title)}" title="Download PNG">'
             f'{PNG_ICON}<span class="at-pngl">Download PNG</span></button></div>{ctl}'
             f'<div class="at-fig"><div class="ll-chartnote at-chwait">{nojs}</div>{fig}</div><div class="at-figfoot"></div>{after}<div class="at-tip" hidden></div></figure>')
@@ -155,7 +169,7 @@ def build():
     cap_score = (f"{sc_open} of {len(C)} categories let you self-host at least half their tools; " +
                  (f"in {len(hidn)} ({', '.join(hidn[:3])}{' and ' + str(len(hidn) - 3) + ' more' if len(hidn) > 3 else ''}) most vendors hide the price behind a sales call."
                   if hidn else "in none of them do most vendors hide the price behind a sales call."))
-    h_compare = f"{sc_open} of {len(C)} categories let you self-host at least half their tools; in {len(hidn)}, most prices are hidden."
+    h_compare = f"{sc_open} of {len(C)} categories let you self-host at least half their tools."
     # open source vs paid, bubble
     cap_open = (f"{share(lay['L2'], lambda t: t.get('pm') in ('open-source', 'open-core'))}% of the builder stack is open source or open core; "
                 f"{share(lay['L4'], lambda t: t.get('pm') == 'enterprise')}% of business-function tools only quote through sales.")
@@ -176,7 +190,7 @@ def build():
     cap_risk = (f"{and_list([r[0] for r in tops])}: {tops[0][1]} of {tops[0][2]} tools ({pct(tops[0][1], tops[0][2])}%) saw a vendor change (acquired, renamed or merged, sunsetting, or shut down or folded in), "
                 f"the highest share of the {len(risk)} categories shown; the middle category is at {rnd(100 * med_share)}%. "
                 "In fast-churning categories, prefer tools that let you export your data.")
-    h_risk = f"In {tops[0][0]}, {tops[0][1]} of {tops[0][2]} tools saw a vendor change: acquired, renamed, sunsetting or shut down."
+    h_risk = f"{tops[0][1]} of {tops[0][2]} {tops[0][0]} saw a vendor change."
     F = D["flow"]
     cap_flow = (f"{F['kept']} of the previous {F['prev_total']} tools were unchanged, {F['updated']} needed updates and {F['prev_removed']} were removed "
                 f"({F['prev_removed_ev']} retired products, {F['prev_removed'] - F['prev_removed_ev']} duplicates or list clean-ups); {F['new']} new tools make up {pct(F['new'], F['total'])}% of this list.")
@@ -242,7 +256,7 @@ def build():
     retired = "".join(f'<li><strong>{esc(r["pn"])}</strong> <span>{esc(r.get("cc") or "")}</span> – {esc(r.get("reason") or "")}</li>'
                       for r in sorted([r for r in R if r.get("ev")], key=lambda r: r["pn"].lower()))
     faq = [
-        ("How current is this list?", f"Every tool was checked against its vendor's own website and pricing page in {D['checked']}. Prices are list prices in US dollars unless marked, and vendors change them often, so confirm on the vendor's page before you buy."),
+        ("How current is this list?", f"Every tool was checked against its vendor's own website and pricing page in {D['checked']}.{late_note} Prices are list prices in US dollars unless marked, and vendors change them often, so confirm on the vendor's page before you buy."),
         ("What does cost per output mean?", "For each category we picked the unit the work is paid in: a seat per month for most business software, an image, a minute of video, a million tokens, an hour of transcription, a resolved support conversation. The cost is the entry paid plan's price divided by what that plan includes, or the vendor's metered rate. Where credits are opaque, the price is contact-sales, or the plan's units are unclear, we say \"Not comparable\" instead of guessing. Prices that were promotions at check time are marked as such."),
         ("How was the list checked?", "The list was rebuilt category by category from vendors' own pages, with AI-assisted research. Two independent reviews then re-checked every website, every acquisition and shutdown claim, prices for the best-known and flagged tools, a random sample of entries, newly added tools and the Canada claims. Errors found were corrected before publishing."),
         ("What do the Canada filters mean?", "\"Data can stay in Canada\" means the vendor documents a Canadian hosting region or data-residency option for the product, sometimes only on certain plans (see the note on each tool). \"Data in Canada if self-hosted\" means you can run it on your own Canadian servers or cloud account. These were researched for the most-used tools; Unknown means not confirmed, not no."),
@@ -263,13 +277,13 @@ def build():
                   '<button type="button" data-atl-h="cav" aria-pressed="false">Canadian company</button><button type="button" data-atl-h="" aria-pressed="false">None</button></div></div>'
                   '<div class="atl-legend"></div>')
     score_ctl = (f'<div class="at-ctl"><label class="at-sel"><span>Layer</span><select id="ats-layer">{lay_opts}</select></label><div class="ats-scale"></div>'
-                 '<p class="at-ctl-hint">Select a column heading to sort, or a category to see its tools on the map.</p></div>')
+                 '<p class="at-ctl-hint">Select a column heading to sort, or a category to see its tools on the map.<span class="at-swipe"> Swipe the table sideways for more columns.</span></p></div>')
     score_fig = '<div class="ats-tw" role="region" aria-label="Category scorecard (scrolls sideways)" tabindex="0"><table class="ats-t"></table></div>'
-    score_after = ('<p class="ll-chartnote">Shares are of each category\'s current tools, except Vendor changes, which is a share of current plus gone tools. Typical entry is the median cheapest paid plan where at least '
+    score_after = ('<button type="button" class="btn btn-ghost ll-showall" id="ats-all" hidden></button>' + how('Shares are of each category\'s current tools, except Vendor changes, which is a share of current plus gone tools. Typical entry is the median cheapest paid plan where at least '
                    f'{MED_MIN} tools publish a US-dollar price; medians from fewer than {LADDER_MIN} prices are in italics with the number of prices. <strong>Canada hosting</strong> counts the tools that can keep data in Canada (in the vendor\'s Canadian cloud, or self-hosted on your own '
                    'Canadian servers) out of the tools checked so far; most tools have not been checked yet, so a low number or "not checked" does not mean "not available". '
                    '<strong>Vendor changes</strong> counts current tools marked acquired, acquisition pending, renamed, merged or sunsetting, plus tools that shut down, were folded in, acquired, renamed or are being retired and are now gone; '
-                   'each product counts once, and duplicates and list clean-ups are not counted.</p>')
+                   'each product counts once, and duplicates and list clean-ups are not counted.', 'How to read this table'))
     area_opts = '<option value="">All areas</option>' + "".join(f'<option value="{l["id"]}">{esc(l["name"])}</option>' for l in L)
     canada_ctl = ('<div class="atc-cov"></div>'
                   f'<div class="at-ctl"><label class="at-sel"><span>Area</span><select id="atc-area">{area_opts}</select></label>'
@@ -280,37 +294,40 @@ def build():
                   '<button type="button" class="atc-chip" data-atc-f="free" aria-pressed="false">Free plan</button></div></div>'
                   '<div class="atc-keys"></div>')
     canada_fig = '<p class="atc-count" id="atc-count" role="status" aria-live="polite"></p><div class="atc-tw"><table class="atc-t"></table></div>'
-    canada_after = ('<p class="ll-chartnote">Filters combine (a tool must meet all of the selected ones). "Hosted in Canada" means the vendor documents Canadian data residency for at least one plan, '
+    canada_after = ('<button type="button" class="btn btn-ghost ll-showall" id="atc-all" hidden></button>' + how('Filters combine (a tool must meet all of the selected ones). "Hosted in Canada" means the vendor documents Canadian data residency for at least one plan, '
                     'often only enterprise plans: read the note in the tool\'s details. "Self-host" means you can run it on Canadian servers yourself. '
-                    'A star marks hosting that applies only to some plans, tiers or tenants. <strong>A dash means the point has not been checked yet; it is not a "no".</strong> A blank Canadian company cell means the vendor is not Canadian. Shown: every tool with Canadian hosting, French interface or Canadian-company information.</p>'
+                    'A star marks hosting that applies only to some plans, tiers or tenants. <strong>A dash means the point has not been checked yet; it is not a "no".</strong> A blank Canadian company cell means the vendor is not Canadian. Shown: every tool with Canadian hosting, French interface or Canadian-company information.', 'How to read this table') +
                     '<div class="atc-cta"><p>Need data to stay in Canada for privacy rules or clients?</p><a class="btn" href="digital-assessment">Take the free Digital Assessment</a>'
                     '<p class="atc-cta-sub">We\'ll look at your industry and processes and suggest a stack that keeps your data in Canada.</p></div>')
     ca_list = sorted([t for t in T if t.get("ca") in ("yes", "self-host")], key=lambda t: t["n"].lower())
     canada_nojs = (f'<p>With JavaScript off, the {len(ca_list)} tools that can keep data in Canada are listed here (* only on some plans; '
                    '"self-host" means only if you run it yourself). Turn on JavaScript to filter them and see French-interface and Canadian-company details.</p><ul class="at-nojs-list">' +
                    "".join(f'<li>{esc(t["n"])}{" *" if t.get("cap") else ""}{" (self-host)" if t.get("ca") == "self-host" else ""}</li>' for t in ca_list) + "</ul>")
-    body = f'''<section class="page-hero dark course-hero gr-hero at-hero"><div class="container"><div class="stack-lg">
+    body = f'''<section class="page-hero dark course-hero gr-hero at-hero ll-hero-2"><div class="container"><div class="stack-lg">
   <p class="crumbs"><a href="./">Home</a> / AI tools landscape</p>
-  <p class="eyebrow">AI tools landscape · {esc(D["checked"])}</p>
   <h1 class="h-xl" style="font-size:clamp(34px,4.4vw,56px)">The AI tools landscape, mapped and priced.</h1>
-  <p class="lead">{n:,} current AI tools in {len(C)} categories, from the assistants and model platforms to the builder stack, agents and the business and creative apps on top. See what each kind of tool costs, compare categories, check which tools can keep your data in Canada, and put up to three tools side by side.</p>
+  <p class="lead">Compare {n:,} current AI tools in {len(C)} categories: what they cost, which ones can keep your data in Canada, and which vendors have changed. Put up to three tools side by side.</p>
   <div class="stat-row"><div><strong>{n:,}</strong><span>tools</span></div><div><strong>{usd(med_all)}</strong><span>typical cheapest paid plan a month</span></div><div><strong>{n_cmp}</strong><span>with comparable cost per output</span></div><div><a class="at-statlink" href="#canada"><strong>{n_ca}</strong><span>offer hosting in Canada on at least one plan (+{n_self} if self-hosted)</span></a></div></div>
-  <div class="btn-row"><a class="btn" href="#costs">What it costs</a><a class="btn btn-ghost-dark" href="#canada">Canada check</a><a class="btn btn-ghost-dark" href="#map">Explore the map</a></div>
+  <div class="btn-row"><a class="btn" href="#map">Find a tool</a><a class="btn btn-ghost-dark" href="#costs">See what tools cost</a></div>
+  <p class="ll-related">Related: <a href="llm-leaderboard">LLM leaderboard</a> <span aria-hidden="true">·</span> <a href="open-source-llm-leaderboard">Open-source LLM leaderboard</a></p>
 </div></div></section>
 
-<div class="at-banner"><div class="container"><p><strong>Checked {esc(D["checked"])}.</strong> Every tool was re-checked against its vendor's own site, then by an independent reviewer.{late_note} {F["new"]} of the {n:,} tools ({pct(F["new"], F["total"])}%) are new since the previous list (<a href="#at-ch-flow">how the list changed</a>). {n_ev} earlier tools have shut down, been folded in, acquired, renamed or are being retired: <a href="#retired">see which</a>.</p></div></div>
+<div class="at-banner"><div class="container"><p><strong>Checked {esc(D["checked"])}</strong> against each vendor's own site. {F["new"]} of the {n:,} tools are new since the previous list (<a href="#at-ch-flow">how it changed</a>), and {n_ev} earlier ones have been retired, renamed, acquired or folded in (<a href="#retired">see which</a>).</p></div></div>
 
-<section class="section at-sec" id="costs" aria-labelledby="at-costs-h"><div class="container">
+<nav class="ll-jump at-jump" aria-label="On this page"><div class="container"><ul>
+  <li><a href="#costs">Costs</a></li><li><a href="#compare">Compare categories</a></li><li><a href="#canada">Canada check</a></li><li><a href="#map">All tools</a></li><li><a href="#risk">Vendor risk</a></li><li><a href="#faq">Method and FAQ</a></li>
+</ul></div></nav>
+
+<section class="section at-sec ll-sec" id="costs" aria-labelledby="at-costs-h"><div class="container">
   <div class="section-head"><div class="stack"><p class="eyebrow">What it costs</p><h2 class="h-lg" id="at-costs-h">Half of priced AI tools start at {usd(med_all)} a month or less.</h2></div>
-  <p>The price ladder shows every published entry price by category; the spread shows how far apart tools doing the same job are; the calculator turns that into a monthly estimate. Select any dot to open the tool.</p></div>
-  <div class="at-chgrid">
-  {chart("ladder", "What a paid plan costs in each category", cap_ladder, True, ladder_ctl)}
-  {chart("spread", "Same job, very different cost", cap_spread)}
-  </div>
-  <div class="at-costwrap" id="cost">
+  <p>See entry prices by category, how far apart tools doing the same job are, or a monthly estimate for your own volume. Select any dot to open the tool.</p></div>
+  {tabs("cost", "Cost charts", [("at-ch-ladder", "Price by category"), ("at-ch-spread", "Cost per output"), ("cost", "Monthly calculator")])}
+  {chart("ladder", "What a paid plan costs in each category", cap_ladder, True, ladder_ctl, tab=True)}
+  {chart("spread", "Same job, very different cost", cap_spread, tab=False)}
+  <div class="ll-chartcard at-costwrap" id="cost" role="tabpanel" aria-labelledby="att-cost" hidden>
   <h3 class="at-subh" id="at-cost-h">What will the work cost each month?</h3>
   <p class="at-subp">Pick a category and enter how much work you expect. Tools are ranked on their entry plan's cost per unit, scaled to your volume. Plans have minimums and caps, so treat this as a first cut and check the shortlisted vendors' pricing pages.</p>
-  <div class="ll-chartcard at-costcard" role="region" aria-labelledby="at-cost-h">
+  <div class="at-costcard">
     <div class="at-costctl">
       <label class="gr-sort"><span>Category</span><select id="at-cost-cat">{cat_opts}</select></label>
       <label class="gr-sort" hidden><span>Priced</span><select id="at-cost-usel"></select></label>
@@ -324,25 +341,24 @@ def build():
   </div>
 </div></section>
 
-<section class="section sand at-sec" id="compare" aria-labelledby="at-cmp-sec-h"><div class="container">
+<section class="section sand at-sec ll-sec" id="compare" aria-labelledby="at-cmp-sec-h"><div class="container">
   <div class="section-head"><div class="stack"><p class="eyebrow">Compare categories</p><h2 class="h-lg" id="at-cmp-sec-h">{esc(h_compare)}</h2></div>
-  <p>Before you shortlist, see what kind of market you are shopping in: free to try, open source, self-hostable, sales-led, Canadian, stable. Drawn from the same data as the map.</p></div>
-  <div class="at-chgrid at-cmpgrid">
-  {chart("score", "Category scorecard: how free, open and Canadian each market is", cap_score, True, score_ctl, score_fig, score_after)}
-  {chart("open", "Open source versus paid, by layer", cap_open, False)}
-  {chart("bubble", "Where each category sits on price and free access", cap_bubble, False)}
-  </div>
+  <p>Before you shortlist, see what kind of market you are shopping in: free to try, open source, self-hostable, sales-led, Canadian, stable.</p></div>
+  {tabs("cmp", "Category comparisons", [("at-ch-score", "Scorecard"), ("at-ch-open", "Open source or paid"), ("at-ch-bubble", "Price and free plans")])}
+  {chart("score", "Category scorecard: how free, open and Canadian each market is", cap_score, True, score_ctl, score_fig, score_after, tab=True)}
+  {chart("open", "Open source versus paid, by layer", cap_open, tab=False)}
+  {chart("bubble", "Where each category sits on price and free access", cap_bubble, tab=False)}
 </div></section>
 
-<section class="section at-sec" id="canada" aria-labelledby="at-ca-h"><div class="container">
+<section class="section at-sec ll-sec" id="canada" aria-labelledby="at-ca-h"><div class="container">
   <div class="section-head"><div class="stack"><p class="eyebrow">Canada check</p><h2 class="h-lg" id="at-ca-h">{esc(h_canada)}</h2></div>
   <p>If privacy rules, a client contract or public-sector work mean data must stay in Canada, start here. Hosting has been checked for the most-used tools first; the bar shows how far the checks go.</p></div>
-  {chart("canada", "Which AI tools can keep your data in Canada?", cap_canada, True, canada_ctl, canada_fig, canada_after, canada_nojs)}
+  {chart("canada", "Which AI tools can keep your data in Canada?", cap_canada, True, canada_ctl, canada_fig, canada_after, nojs=canada_nojs)}
 </div></section>
 
-<section class="section sand gr-section" id="map" style="scroll-margin-top:84px" aria-labelledby="at-h"><div class="container">
+<section class="section sand gr-section ll-sec" id="map" aria-labelledby="at-h"><div class="container">
   <div class="section-head"><div class="stack"><p class="eyebrow">Landscape map</p><h2 class="h-lg" id="at-h">Five layers, {len(C)} categories, {n:,} tools.</h2></div>
-  <p>Browse every tool. Start with the foundation models and work down to the business and creative apps, or jump to the layer you need. Select any tool for its price, cost per output, Canada notes and sources. Use the filters to narrow the map; switch to the list to sort by price.</p></div>
+  <p>Search or filter, then select a tool for its price, cost per output, Canada notes and sources. Switch to the list to sort by price.</p></div>
   <div class="gr-finder at-root" id="at-root" data-src="assets/data/ai-tools.json?v={dv}">
     <div class="gr-mobilebar"><button type="button" class="btn btn-ghost gr-filter-btn" aria-expanded="false" aria-controls="gr-filters">Filters<span class="gr-badge" data-active-n hidden></span></button></div>
     <aside class="gr-filters" id="gr-filters" aria-label="Filters">
@@ -380,21 +396,22 @@ def build():
   </div>
 </div></section>
 
-<section class="section at-sec" id="risk" aria-labelledby="at-risk-h"><div class="container">
+<section class="section at-sec ll-sec" id="risk" aria-labelledby="at-risk-h"><div class="container">
   <div class="section-head"><div class="stack"><p class="eyebrow">Vendor risk</p><h2 class="h-lg" id="at-risk-h">{esc(h_risk)}</h2></div>
   <p>AI vendors are bought, renamed and shut down often. Check how much a category has moved before you build a process on one tool, and keep a way to export your data.</p></div>
   <div class="atr-grid">
   {chart("risk", "Vendor changes by category: acquired, renamed, sunsetting or shut down", cap_risk, True)}
   <div class="ll-chartcard atr-retired" id="retired" aria-labelledby="atr-ret-h"><h3 id="atr-ret-h">Recently retired</h3>
   <p class="at-cap">{n_ev} tools from earlier versions of this list have shut down, been folded into another product, acquired, renamed or are being retired. Not listed: {n_clean} more entries removed in {esc(D["checked"])} as duplicates of other entries or in list clean-up (not AI products, out of scope). Of all {len(R)} removed entries, {F["prev_removed"]} were on the previous list.</p>
-  <div class="atr-list" role="region" aria-label="Retired tools" tabindex="0"><ul>{retired}</ul></div></div>
+  <details class="ll-more atr-fold"><summary>Show the {n_ev} retired tools</summary><div class="atr-list"><ul>{retired}</ul></div></details></div>
   </div>
 </div></section>
 
-<section class="section sand" id="faq"><div class="container at-faqwrap">
+<section class="section sand ll-sec" id="faq"><div class="container at-faqwrap">
   <div class="section-head"><div class="stack"><p class="eyebrow">Method and FAQ</p><h2 class="h-lg">How this map is built.</h2></div></div>
-  {chart("flow", "How this list changed from the previous one", cap_flow)}
   {faq_html}
+  <details class="at-faq at-flowfold"><summary>How has this list changed from the previous one?</summary>
+  {chart("flow", "How this list changed from the previous one", cap_flow)}</details>
   <div class="at-cta card"><div><h3>Not sure which tools your business needs?</h3><p>The free Digital Assessment looks at your industry and problems first, then suggests where software and AI can help. For model choices behind these tools, see the AI Models leaderboard.</p></div>
   <div class="btn-row"><a class="btn" href="digital-assessment">Start the free assessment</a><a class="btn btn-ghost" href="llm-leaderboard">AI Models leaderboard</a></div></div>
   <p class="at-legal">Product names, logos and trademarks belong to their owners and are used only to identify the products. Listing is not an endorsement, and no vendor paid to be listed.</p>
@@ -405,6 +422,8 @@ def build():
 <dialog class="at-cmp" id="at-cmp" aria-labelledby="at-cmp-h"><div class="at-d-in"><div class="at-d-top"><h2 id="at-cmp-h">Compare</h2><button type="button" class="at-x" data-x aria-label="Close">×</button></div><div id="at-cmp-body"></div></div></dialog>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>'''
 
+    # without JavaScript there are no tabs to press: show every panel
+    body += '\n<noscript><style>.at-tabbar{display:none}[role=tabpanel][hidden]{display:block!important;margin-top:20px}</style></noscript>'
     head, foot = shell(n)
     desc = (f"Interactive map of {n:,} current AI tools in {len(C)} categories, checked {D['checked']}: assistants, agents, builder stack, business and creative apps. "
             "Filter by price, open source and Canadian data residency; compare cost per output.")
