@@ -1,5 +1,15 @@
 # Changelog
 
+## V5.177 — 2026-12-24
+- **Open-Source LLM Leaderboard refreshed** (`open-source-llm-leaderboard`, snapshot of December 24, 2026): 48 models added, 421 in total, 1,137 results on 49 boards.
+  - New models include Qwen4 35B-A3B, GLM-5.4, DeepSeek V4.1 Flash (1214), Mistral 5 Nano and Flash, Amazon Ergo, Muse Glimmer 1.5, Tencent Hy4.1-flash, Cohere Transcribe 2 and PaddleOCR-VL 1.8.
+  - Arena, Artificial Analysis, Terminal-Bench, Epoch, Vals, OmniDocBench, Open ASR and Open TTS boards read again; downloads, likes and OpenRouter prices refreshed for every model. MTEB and ViDoRe were not read again.
+  - Artificial Analysis Index v5.1.1 replaces v5.0.2, which is kept as a separate benchmark. Vals v2.3, Open ASR multilingual and Open TTS columns were replaced in full because the maintainers re-scored them.
+  - New: "new" tag, "New in this update" filter, "Newest first" sort, sort menu on desktop, "What changed" section and update banner.
+  - Fixed: two pairs of models shared an ID; models available only in Ollama's cloud showed "No Ollama".
+  - Checked by script against each board and in a browser; no second independent review.
+- Data: `content/oss/refresh_2026-12-24/` and `content/oss/scripts/refresh_2026_12_24.py`, run after `merge_all.py` and `apply_redteam.py`.
+
 ## V5.176 — 2026-12-23
 - **Vol. 106, Issue 60 has a new, clearer title:** "How Strong Is the Evidence for Physical AI? A Review of 41 Published Deployments" (was "Who Checked the Numbers? Grading the Published Evidence on 41 Physical AI Deployments"). The web address, findings and text are unchanged.
 - Updated to match: cover, PDF, Insights card, search title, llms.txt, related cards, and the references in Issues 61 and 62 with their PDFs.

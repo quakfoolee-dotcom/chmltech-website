@@ -27,9 +27,9 @@
 </div></section>
 
 <div class="ll-update" role="note"><div class="container ll-update-row">
-  <span class="ll-update-tag">First edition</span>
-  <span class="ll-update-text"><strong>{{N_MODELS}} models and {{N_SCORES}} benchmark results</strong> · snapshot of {{DATE}}</span>
-  <a class="ll-update-link" href="#method">How it is built <span aria-hidden="true">&darr;</span></a>
+  <span class="ll-update-tag">Updated December 24</span>
+  <span class="ll-update-text"><strong>{{N_NEW}} new models, including Qwen4 35B-A3B, GLM-5.4, DeepSeek V4.1 Flash (1214), Mistral 5 Nano and Flash, Amazon Ergo and Muse Glimmer 1.5</strong> · {{N_SCORES}} benchmark results</span>
+  <a class="ll-update-link" href="#whatsnew">What changed <span aria-hidden="true">&darr;</span></a>
 </div></div>
 
 <section class="section" id="usecases" style="scroll-margin-top:84px"><div class="container">
@@ -45,7 +45,7 @@
   <div class="os-toolbar">
     <label class="search gr-search os-search"><span class="visually-hidden">Search models</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="Search model, developer or licence" autocomplete="off"></label>
     <label class="gr-sort"><span>Rank by</span><select id="bench"></select></label>
-    <label class="gr-sort os-sortm"><span>Sort by</span><select id="sortm"><option value="score">Score</option><option value="n">Model name</option><option value="p">Parameters</option><option value="mem">Memory needed</option><option value="dl">Downloads</option></select></label>
+    <label class="gr-sort os-sortm"><span>Sort by</span><select id="sortm"><option value="score">Score</option><option value="n">Model name</option><option value="p">Parameters</option><option value="mem">Memory needed</option><option value="dl">Downloads</option><option value="rel">Newest first</option></select></label>
   </div>
   <div class="os-bdesc" id="bdesc" aria-live="polite"></div>
   <div class="os-filters">
@@ -53,6 +53,7 @@
     <label>Size<select id="f-size"><option value="">Any size</option><option value="0-4">Under 4B parameters</option><option value="4-16">4B to 16B</option><option value="16-40">16B to 40B</option><option value="40-150">40B to 150B</option><option value="150-">Over 150B</option></select></label>
     <label>Developer<select id="f-dev"><option value="">All developers</option></select></label>
     <label>Region<select id="f-rg"><option value="">All regions</option><option>North America</option><option>China</option><option>Europe</option><option>Other</option></select></label>
+    <label class="os-chk"><input type="checkbox" id="f-new"> New in this update</label>
     <label class="os-chk"><input type="checkbox" id="f-fit"> Fits my hardware</label>
     <label class="os-chk"><input type="checkbox" id="f-ol"> In Ollama</label>
     <label class="os-chk"><input type="checkbox" id="f-leg"> Hide older models</label>
@@ -84,6 +85,21 @@
   <ul class="ll-legend os-legend" id="legend"></ul>
 </div></section>
 
+<section class="section" id="whatsnew" style="scroll-margin-top:84px"><div class="container">
+  <div class="section-head"><div class="stack"><p class="eyebrow">What changed</p><h2 class="h-md">Since the November 28 snapshot</h2></div>
+  <p>{{N_NEW}} models added, and benchmark boards, downloads and hosted prices read again on {{DATE}}. To list only the new models, tick "New in this update" in the explorer.</p></div>
+  <div class="ll-news ll-news2">
+    <article class="card"><h3>New models</h3><ul>{{NEW_LIST}}</ul></article>
+    <article class="card"><h3>Benchmark updates</h3><ul>
+      <li>Artificial Analysis replaced version 5.0.2 of its Intelligence Index with 5.1.1, which scores most models about two points lower. The old results are kept as a separate benchmark, and the two should not be compared.</li>
+      <li>The Vals Index moved to version 2.3. Models it no longer lists have lost their Vals score here.</li>
+      <li>The Open ASR multilingual average now covers 15 languages instead of 8, and the Open TTS error rates were re-scored with harder sentences. Both columns were replaced in full.</li>
+      <li>Not read again: the MTEB and ViDoRe embedding and reranking boards, and the boards marked with an earlier date in the benchmark table below.</li></ul>
+      <h3 style="margin-top:18px">Not listed yet</h3><ul>
+      <li>MiniMax M4, Kimi K3.2 Flash and Step 5 appear on benchmark boards, but their developers had not published the weights on Hugging Face as of {{DATE}}.</li></ul></article>
+  </div>
+</div></section>
+
 <section class="section sand" id="method" style="scroll-margin-top:84px"><div class="container">
   <div class="section-head"><div class="stack"><p class="eyebrow">Methodology</p><h2 class="h-lg">How this database is built and checked.</h2></div>
   <p>Data as of {{DATE}}. {{N_SCORES}} benchmark results across {{N_BENCH}} benchmarks, each linked to the board it came from.</p></div>
@@ -91,7 +107,7 @@
     <article class="card"><h3>Find the models</h3><p>Five research agents, one per model type, pulled Hugging Face's own lists of the most downloaded and trending models, checked every major developer's releases, and cross-checked the benchmark boards for open models we had missed. Only the developer's official repository is listed; fine-tunes, merges and re-uploads are not.</p></article>
     <article class="card"><h3>Facts from the source</h3><p>Parameters, context length, licence, gated access and 30-day downloads come from Hugging Face's public data for each repository. Ollama tags and file sizes come from the Ollama library; hosted prices from OpenRouter. Release dates come from Epoch AI or Artificial Analysis where they list the model; otherwise the date the Hugging Face repository was created is shown as a month, since it can come a few weeks before the public launch.</p></article>
     <article class="card"><h3>Scores from benchmark maintainers</h3><p>Rankings use results each benchmark publishes on its own board or data file. Scores developers report about their own models are not used. Where a board is run by a model's own developer, the details say so.</p></article>
-    <article class="card"><h3>Checked by a red team</h3><p>Three separate agents re-checked the data against the original sources: every score (958 results on 48 boards), every conditional or non-commercial licence plus the most downloaded ones, a random sample of model facts, and models that were missing. Their 105 findings were fixed before publishing, and 49 models were added.</p></article>
+    <article class="card"><h3>Checked by a red team</h3><p>For the first edition in November 2026, three separate agents re-checked the data against the original sources: every score (958 results on 48 boards), every conditional or non-commercial licence plus the most downloaded ones, a random sample of model facts, and models that were missing. Their 105 findings were fixed before publishing, and 49 models were added. For the December 24 update, scores were read from each board's own data or page and matched to models by name; the update has not had a second independent review.</p></article>
     <article class="card"><h3>Memory is an estimate</h3><p>Memory needed is the published 4-bit file size where one exists, otherwise parameters × 0.6 GB per billion at 4-bit, × 1.07 at 8-bit and × 2 at 16-bit, plus room for the conversation. Real use depends on context length and software.</p></article>
     <article class="card"><h3>Open weights is not open source</h3><p>Most models here publish their weights but not their training data, and many licences carry conditions such as user or revenue caps, use policies or regional limits. Each licence is summarised in plain words with a link to the full text. This is not legal advice; read the licence before building on a model.</p></article>
   </div>
