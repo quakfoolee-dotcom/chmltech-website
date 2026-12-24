@@ -277,6 +277,96 @@ for t in TBN:
         c = t['directions']; s = dict(bench='translate_bench', value=t['overall'], board_entry=t['entry'], source_url='https://github.com/takechanman1228/translate-bench/blob/main/results/overall.json', as_of=DAY,
             note=f"4-bit version. Error-free translations {t['error_free']}%, hard cases passed {t['hard']}%." + (f' Covers {c} of the 18 directions, so not exactly the same test.' if c < 18 else ''))
         m['scores'].append(s); log.append(dict(repo=t['repo'], bench='translate_bench', action='added result', now=t['overall']))
+# ---- 10. second pass on 2026-12-24: older boards read again, third red team (redteam3_*.json) ----
+def put(r, b, v, **k):
+    m = by[r]; old = [s for s in m['scores'] if s['bench'] == b]
+    if old and abs(old[0]['value'] - v) < .06 and b.startswith('aa_'): old[0]['as_of'] = DAY; return
+    m['scores'] = [s for s in m['scores'] if s['bench'] != b]; m['scores'].append(dict(bench=b, value=v, as_of=DAY, **k))
+    if not old or abs(old[0]['value'] - v) >= .05: log.append(dict(repo=r, bench=b, action='second pass: ' + ('updated' if old else 'added result'), was=old[0]['value'] if old else None, now=v))
+# MTEB and ViDoRe: averages worked out with the mteb package (2.28.16) from the maintainers' results dataset; only models with every task
+for r, v in load(f'{D}/mteb_20261224.json').items():
+    if r in by:
+        for b, x in v.items(): put(r, b, x, source_url=bench[b]['url'], data_url='https://huggingface.co/datasets/mteb/results')
+for b in bench.values():
+    if b['id'].startswith(('mteb', 'vidore')): b['as_of'] = DAY
+for t in load(f'{D}/aa_evals_20261224.json'):
+    if len(t['repos']) == 1: put(t['repos'][0], t['bench'], t['value'], board_entry=t['entry'], source_url=bench[t['bench']]['url'])
+for b in ('aa_gpqa', 'aa_hle', 'aa_tb21', 'aa_tbhard', 'aa_lcb'): bench[b]['as_of'] = f'{DAY} for models the page shows; 2026-11-28 for the others'
+CODING = {'deepseek-ai/DeepSeek-V4.1-Flash-1214': (48.99, 'DeepSeek Harness', 'DeepSeek V4.1 Flash 1214 (Max)'), 'mistralai/NemoChonk-Flash-422B-A24B-Preview': (47.46, 'Mistral Vibe', 'Mistral 5 Flash (Max)'),
+ 'mistralai/NemoChonk-Nano-95B-A7B-Preview': (41.65, 'Mistral Vibe', 'Mistral 5 Nano (Max)'), 'meta-models/Muse-Glimmer-1.5-30B': (35.79, 'Muse Code', 'Muse Glimmer 1.5 (Xhigh)')}
+for r, (v, sc, st) in CODING.items(): put(r, 'aa_coding', v, scaffold=sc, setting=st, source_url=bench['aa_coding']['url'])
+for m in d['models']:
+    for s in m['scores']:
+        if s['bench'] == 'aa_coding': s['as_of'] = DAY  # the six earlier values were on the board unchanged
+bench['aa_coding']['as_of'] = f'retrieved {DAY}'
+for m in d['models']:
+    for s in m['scores']:
+        if s['bench'] == 'tts_arena_v2_elo':
+            s['value'] = {'Chatterbox': 1489, 'CosyVoice 2.0': 1380, 'Magpie Multilingual': 1445, 'Maya 1': 1411}.get(s.get('board_entry') or s.get('board_name'), s['value']); s['as_of'] = DAY
+bench['tts_arena_v2_elo']['as_of'] = DAY
+# OCRBench v2 -> v2.2: a harder, re-checked test set, so the old values stay under their own name
+OC = load(f'{D}/ocrbench_v22.json')
+OCM = {'Kimi-K3.1-Pro': 'moonshotai/Kimi-K3.1-Pro', 'GLM-5.4': 'zai-org/GLM-5.4', 'Qwen4-35B-A3B': 'Qwen/Qwen4-35B-A3B', 'Muse-Glimmer-1.5-30B': 'meta-models/Muse-Glimmer-1.5-30B',
+ 'MiniCPM-V-4.7-35B-A3B': 'openbmb/MiniCPM-V-4.7-35B-A3B', 'SenseNova-Loop-9B': 'sensenova/SenseNova-Loop-9B', 'Molmo3-8B': 'allenai/Molmo3-8B', 'Apertus-v1.5-8B': 'swiss-ai/Apertus-v1.5-8B'}
+for l, lang in (('en', 'English'), ('cn', 'Chinese')):
+    o = bench[f'ocrbench_v2_{l}']; b = dict(o, id=f'ocrbench_v22_{l}', name=f'OCRBench v2.2 - {lang}, private set (2026.12)', as_of=f'2026.12 release, retrieved {DAY}',
+        caveat='Replaced OCRBench v2 in December 2026 with a harder, re-checked test set; do not compare the two.')
+    if l == 'cn': b['measures'] = 'Average over 4 Chinese text-in-image skills: recognition, extraction, parsing, reasoning.'
+    o['name'] = o['name'].replace(' (2026.09)', ' (2026.09, previous version)'); o['caveat'] = 'Replaced by OCRBench v2.2 in December 2026; do not compare the two.'
+    d['benchmarks'].insert(d['benchmarks'].index(o), b); bench[b['id']] = b
+    for n, r in OCM.items(): put(r, b['id'], OC[l][n], board_entry=n, source_url=b['url'])
+bench['translate_bench'] = next(b for b in d['benchmarks'] if b['id'] == 'translate_bench')
+# general models on Translate Bench: they join the Translation tab
+for t in TBN:
+    m = by.get(t['repo'])
+    if m and m.get('type') != 'translation':
+        c = t['directions']; m['tasks'] = m['tasks'] + ['translate']
+        put(t['repo'], 'translate_bench', t['overall'], board_entry=t['entry'], source_url='https://github.com/takechanman1228/translate-bench/blob/main/results/overall.json',
+            note=f"4-bit version, thinking off. Error-free translations {t['error_free']}%, hard cases passed {t['hard']}%." + (f' Covers {c} of the 18 directions, so not exactly the same test.' if c < 18 else ''))
+bench['translate_bench']['caveat'] = 'Run by one person, who publishes every translation and judgement. Models ran as 4-bit versions, and part of the score comes from AI judges. The hard cases cover 11 of the 18 directions. It has no margin of error, so treat gaps of a point or two as ties. Test your own languages and documents.'
+PLN2 = 'Commercial use is free after registering with Preferred Networks, if neither you nor any affiliate has annual revenue above 1 billion yen; above that a commercial licence is needed. Products and services that use or pass on the model must say "Built with PLaMo", and models made from it must have PLaMo in the name.'
+FIX3 = {**{f'tencent/Hy-MT2-{z}': dict(context_tokens=8192) for z in ('30B-A3B', '7B', '1.8B')},
+ **{f'pfnet/plamo-3-translate-{z}': dict(license_note=PLN2) for z in ('0.8b', '2b', '8b', '31b')},
+ 'tencent/Hy-MT3-7B': dict(gguf_q4_gb=5.1), 'tencent/Hy-MT3-1.8B': dict(gguf_q4_gb=1.3),
+ 'IndexTeam/Index-Translate-35B-A3B-preview': dict(notes='Preview release. Built on Qwen3.5. Also translates text inside images. A later version that also takes speech, Index-Translate-Omni 35B, came out in November 2026.'),
+ 'nvidia/Riva-Translate-4B-Instruct-v2': dict(notes='Translates between English and 36 other languages. Weights were updated in June 2026.'),
+ 'NiuTrans/LMT-60-8B': dict(notes='Also available in smaller sizes. Weights were replaced in May 2026.'),
+ 'CohereLabs/command-a-translate-08-2025': dict(released='2025-08-28', released_source='Cohere changelog', context_tokens=16384, notes='Built on Command A. Takes 8K tokens in and writes up to 8K. Needs server hardware.'),
+ 'Unbabel/Tower-Plus-72B': dict(license_note='Non-commercial use only; derivatives must keep the same licence. The Qwen licence of its base model also applies.'),
+ 'dots-studio/dots.mocr-svg': dict(notes='Turns charts, app and web layouts, scientific figures and logos into SVG. Its developer says it does not handle every case well yet.',
+     license_note='MIT with an added agreement: commercial use is allowed, but a list of prohibited uses applies and breaking it ends the licence. Modified versions you distribute must say "Built with dots.mocr".')}
+for r, f in FIX3.items():
+    m = by[r]
+    for k, v in f.items():
+        if m.get(k) != v: log.append(dict(repo=r, field=k, action='red team 3: corrected', was=m.get(k), now=v)); m[k] = v
+# licence sweep of all models: one rule - a use policy or a restricted base model means "with conditions"
+NEMO = dict(license_name='NVIDIA Nemotron Open Model License', license_note='Commercial use allowed. Keep the licence and notices; your rights end if you sue anyone claiming the model infringes a patent or copyright.')
+LL = 'Labelled Apache 2.0, but {} Llama 3.2 3B, so Meta\'s Llama 3.2 terms are likely to apply too: an acceptable-use policy, "Built with Llama", and a separate licence above 700M monthly users.'
+HAR = dict(license_class='cond', license_name='MIT, Gemma 3 architecture', license_note="Labelled MIT, but its files show Google's Gemma 3 design and the card does not name a base model. If it was built from Gemma 3, Google's Gemma terms and prohibited-use policy apply too. Check before commercial use.")
+INK = dict(license_class='cond', license_note="Apache 2.0, and the model card links an acceptable-use policy that the developer says you accept by downloading or using the model. Commercial use is allowed within it.")
+APE = dict(license_class='cond', license_note='Apache 2.0, and you must agree to an acceptable-use policy to get the files. Commercial use is allowed within it.')
+VIB = dict(license_class='cond', license_note='Labelled MIT, but the card says it is for research and development only, advises against commercial use without further testing, and lists uses it is not licensed for, such as imitating a voice without consent.')
+AI2 = dict(license_note='Permissive; commercial use allowed. The card says it is intended for research and education under Ai2\'s responsible use guidelines.')
+FIX4 = {'maya-research/maya1': dict(license_class='cond', license_name='Apache 2.0, Llama 3.2 base model', license_note=LL.format('an early version of its card named its base model as')),
+ 'canopylabs/orpheus-3b-0.1-ft': dict(license_name='Apache 2.0, Llama 3.2 base model', license_note=LL.format('built on')),
+ 'microsoft/harrier-oss-v1-27b': HAR, 'microsoft/harrier-oss-v1-270m': HAR, 'nvidia/Riva-Translate-4B-Instruct-v2': dict(license_class='cond'),
+ **{f'nvidia/NVIDIA-Nemotron-3-{z}-BF16': NEMO for z in ('Super-120B-A12B', 'Nano-30B-A3B', 'Nano-4B')},
+ **{f'swiss-ai/Apertus-v1.5-{z}': APE for z in ('70B', '8B')}, **{f'meta-models/Muse-Glimmer-{z}': dict(license_class='cond') for z in ('30B', '1.5-30B')},
+ **{f'thinkingmachines/{z}': INK for z in ('Inkling', 'Inkling-Small', 'Inkling-2-Small', 'Inkling-2-Mini')},
+ 'kyutai/pocket-tts': dict(license_class='cond', license_note='CC BY 4.0: commercial use allowed with credit. Getting the files means accepting a list of prohibited uses, such as cloning a voice without consent.'),
+ 'microsoft/VibeVoice-1.5B': VIB, 'microsoft/VibeVoice-Realtime-0.5B': VIB,
+ 'dots-studio/dots.ocr': dict(license_note='MIT with an added agreement: commercial use is allowed, but a list of prohibited uses applies and breaking it ends the licence. Modified versions you distribute must say "Built with dots.ocr".'),
+ 'MiniMaxAI/MiniMax-M2.5': dict(license_name='MiniMax Model License'),
+ 'nari-labs/Dia-1.6B-0626': dict(license_note='Permissive licence, but the card says it is for research and education, and forbids imitating real people without permission and deceptive content.'),
+ **{f'allenai/{z}': AI2 for z in ('Olmo-3.1-32B-Instruct', 'Olmo-3-7B-Instruct', 'Molmo2-8B', 'olmOCR-2-7B-1025')},
+ 'llm-jp/llm-jp-4.1-8b-thinking': dict(license_note='Permissive licence, but the card says it is not intended for direct use in production services.'),
+ 'inclusionAI/LingSante-3.1-flash': dict(license_note='Permissive licence, but the card says it is for research and evaluation and is not a medical device.')}
+for r, f in FIX4.items():
+    m = by[r]
+    for k, v in f.items():
+        if m.get(k) != v: log.append(dict(repo=r, field=k, action='red team 3: corrected', was=m.get(k), now=v)); m[k] = v
+m = by['nvidia/llama-nemotron-embed-1b-v2']; m['license_note'] += ' The Llama 3.2 licence also applies.'
+m = by['Aleph-Alpha/Kolibri-1']; m.update(hf_repo='Aleph-Alpha/Bienenelfe-1', name='Bienenelfe 1 (was Kolibri 1)', license_url='https://huggingface.co/Aleph-Alpha/Bienenelfe-1')
 d['as_of'] = DAY
 json.dump(d, open(f'{R}/models_final.json', 'w', encoding='utf-8'), indent=1)
 json.dump(log, open(f'{D}/changes.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)

@@ -1,5 +1,15 @@
 # Changelog
 
+## V5.186 — 2026-12-24
+- **Open-Source LLM Leaderboard: "What changed" now reads as the December 24, 2026 update**, not "Since the November 28 snapshot". All boards checked again.
+  - OCRBench v2.2 (2026.12) added for 8 models, with v2 kept as the previous version. MTEB and ViDoRe recomputed from the maintainers' results. New results on Artificial Analysis's coding agent index, GPQA, Terminal-Bench 2.1 and Hard, and LiveCodeBench. TTS Arena ratings updated.
+  - 52 benchmarks and 1,231 results (was 50 and 1,177).
+  - Five text-in-image boards (Arena Vision OCR, Arena Document, OCRBench) moved to the Vision tab. They were filed under Document OCR, where none of their models appear.
+- **Third red-team check: the ten added models, translation scores, and the licences of all 470 models.**
+  - Translate Bench scores added for 9 general models (Gemma 4, Qwen3.5, EuroLLM). Gemma 4 31B leads, not Hy-MT3.
+  - 15 models moved from free to "with conditions" (use policy or stricter base model): Inkling x4, Muse Glimmer x2, Apertus x2, VibeVoice x2, Harrier 27B and 270M, Maya1, Pocket TTS and Riva Translate.
+  - Nemotron 3 licence name and note corrected; notes added for Olmo, Molmo 2, LingSante, llm-jp, Dia, Orpheus and dots.ocr. Hy-MT2 context 8K. Kolibri 1 is now Bienenelfe 1.
+
 ## V5.185 — 2026-12-24
 - **AI Models charts always open on the latest models.** The chart studio (effort curves and Compare tab) now starts with GPT-6.3 Astra, Claude Opus 5.6, Gemini 4 Neon, Claude Sonnet 5.6 and Gemini Helium; the main score-versus-cost chart starts with the three flagships plus DeepSeek V4.1 Flash. The choice is no longer typed into the page: `chart_defaults()` in `content/llm/build_dataset.py` works it out from release dates on every refresh. Switching the benchmark keeps the same models instead of picking high scorers that may be superseded. No scores or prices changed.
 
