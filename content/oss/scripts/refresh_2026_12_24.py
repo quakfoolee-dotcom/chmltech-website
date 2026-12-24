@@ -234,6 +234,49 @@ for b in bench.values():
         b['as_of'] = 'release 2026-12-16; results table updated 2026-12-22'; b['name'] = b['name'].replace(' (release 2026-11-06)', ' (release 2026-12-16)')
         if 'table.csv' in b['url']: b['url'] = LBU
         if b['id'] in ('lb_overall', 'lb_coding'): b['caveat'] = 'The December 16, 2026 release changed the coding and design tasks, so values are not comparable with earlier snapshots.'
+# ---- 9. translation and image-to-SVG types: second red team (redteam_types_*.json) and Translate Bench ----
+HYMT = {'released_source': "Release date in Tencent's model card"}
+GEM = " Google's Gemma terms also apply, because it is built on Gemma."
+TG = dict(released='2026-01-15', released_source='Google announcement', languages=55, context_tokens=2048)
+NLLB = dict(context_tokens=512, notes='Older model, still widely used for its language coverage. Research model: its card says it is not for production, and that text over 512 tokens may lose quality.')
+OPUS = dict(license_note="Commercial use allowed. The Hugging Face page says Apache 2.0, while the developer's own project says CC BY 4.0, so credit the authors.")
+RAIL = 'Labelled Apache 2.0, but built on {}, whose BigCode OpenRAIL-M licence bans certain harmful uses and requires passing those limits on. Commercial use is allowed.'
+SV = dict(license_class='cond', license_name='Apache 2.0, OpenRAIL-M base model', modalities_in=['image'], notes='Made for icons, logos and diagrams; the card says it does not work on photos or illustrations.')
+PLN = 'Commercial use is free after registering with Preferred Networks, while annual revenue including affiliates is 1 billion yen or less; above that a commercial licence is needed. Products that redistribute it must say "Built with PLaMo".'
+FIX2 = {**{f'tencent/Hy-MT3-{z}': dict(HYMT, released='2026-11-24', context_tokens=8192) for z in ('30B-A3B', '7B', '1.8B')},
+ **{f'tencent/Hy-MT2-{z}': dict(HYMT, released='2026-05-21') for z in ('30B-A3B', '7B', '1.8B')},
+ **{f'google/translategemma-{z}-it': dict(TG) for z in ('27b', '12b', '4b')},
+ **{f'facebook/nllb-200-{z}': NLLB for z in ('3.3B', 'distilled-1.3B', 'distilled-600M')},
+ **{f'Helsinki-NLP/opus-mt-{z}': OPUS for z in ('en-fr', 'fr-en')},
+ **{f'pfnet/plamo-3-translate-{z}': dict(license_note=PLN, context_tokens=32768) for z in ('0.8b', '2b', '8b', '31b')},
+ **{f'xiaomi-research/MiLMMT-46-{z}-v1.0': dict(context_tokens=c, notes='Built on Gemma 3.') for z, c in (('12B', 131072), ('4B', 131072), ('1B', 32768))},
+ 'IndexTeam/Index-Translate-9B': dict(modalities_in=['text', 'image'], context_tokens=262144, gguf_q4_gb=5.8, gguf_q4_source='IndexTeam/Index-Translate-9B-GGUF (Q4_K_M)', notes='Built on Qwen3.5. Also translates text inside images.'),
+ 'CohereLabs/North-Small-Translate-1.0': dict(license_note='Non-commercial use only; commercial use needs a separate agreement with Cohere.'),
+ 'sarvamai/sarvam-translate': dict(context_tokens=8192, notes='Translates between English and the 22 official Indian languages. From one Indian language to another, go through English. Built on Gemma 3 4B.',
+     license_note='Commercial use allowed, but software you distribute with it may have to be released under the GPL.' + GEM),
+ 'Unbabel/Tower-Plus-72B': dict(context_tokens=131072), 'Unbabel/Tower-Plus-9B': dict(license_note='Non-commercial use only; derivatives must keep the same licence.' + GEM),
+ 'Unbabel/Tower-Plus-2B': dict(license_note='Non-commercial use only; derivatives must keep the same licence.' + GEM),
+ 'google/madlad400-10b-mt': dict(gguf_q4_gb=6.0, gguf_q4_source='google/madlad400-10b-mt (model-q4k.gguf)'), 'google/madlad400-3b-mt': dict(gguf_q4_gb=1.7, gguf_q4_source='google/madlad400-3b-mt (model-q4k.gguf)'),
+ 'starvector/starvector-8b-im2svg': dict(SV, context_tokens=16000, license_note=RAIL.format('StarCoder2 7B')), 'starvector/starvector-1b-im2svg': dict(SV, context_tokens=8192, license_note=RAIL.format('StarCoderBase 1B')),
+ 'OmniSVG/OmniSVG1.1_4B': dict(license_class='no', license_name='Apache 2.0, non-commercial base model', license_note='Labelled Apache 2.0, but built on Qwen2.5-VL 3B, whose licence allows only research and evaluation. Commercial use needs a licence from Alibaba, so treat it as non-commercial.'),
+ 'InternSVG/InternSVG-8B': dict(context_tokens=32768),
+ # same licence family, same class as the other OpenRAIL models on the page
+ 'bigcode/starcoder2-15b': dict(license_class='cond'), 'Supertone/supertonic-3': dict(license_class='cond')}
+for r, f in FIX2.items():
+    m = by[r]
+    for k, v in f.items():
+        if m.get(k) != v: log.append(dict(repo=r, field=k, action='red team 2: corrected', was=m.get(k), now=v)); m[k] = v
+TBN = load(f'{D}/translate_bench.json')
+d['benchmarks'].append(dict(id='translate_bench', name='Translate Bench v0.1 - Overall', maintainer='takechanman1228 (independent developer)', higher_better=True, unit='points',
+    measures='Mean of three scores from 0 to 100: closeness to human translations (COMET-22), share of translations two AI judges found free of errors, and pass rate on 208 hard cases. English paired with nine languages, in both directions.',
+    url='https://translatebench.com/', as_of=f'retrieved {DAY} (release v0.1)', task='translate',
+    caveat='Run by one person, who publishes every translation and judgement. Models ran as 4-bit versions, and part of the score comes from AI judges. It has no margin of error, so treat gaps of a point or two as ties. Test your own languages and documents.'))
+for t in TBN:
+    m = by.get(t['repo'])
+    if m and m.get('type') == 'translation':
+        c = t['directions']; s = dict(bench='translate_bench', value=t['overall'], board_entry=t['entry'], source_url='https://github.com/takechanman1228/translate-bench/blob/main/results/overall.json', as_of=DAY,
+            note=f"4-bit version. Error-free translations {t['error_free']}%, hard cases passed {t['hard']}%." + (f' Covers {c} of the 18 directions, so not exactly the same test.' if c < 18 else ''))
+        m['scores'].append(s); log.append(dict(repo=t['repo'], bench='translate_bench', action='added result', now=t['overall']))
 d['as_of'] = DAY
 json.dump(d, open(f'{R}/models_final.json', 'w', encoding='utf-8'), indent=1)
 json.dump(log, open(f'{D}/changes.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
