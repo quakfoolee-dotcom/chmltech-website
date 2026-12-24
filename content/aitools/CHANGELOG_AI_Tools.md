@@ -5,6 +5,14 @@ Page: `content/gen/ai_tools_page.py` → `ai-tools.html`. Scripts: `assets/js/ai
 `assets/js/ai-tools-decide.js` (from V5). Styles: `assets/css/ai-tools.css` (plus the shared `styles.css`, `grants.css`, `llm.css`).
 Each draft was reviewed as a self-contained preview, `ai-tools_Draft_V<n>.html`.
 
+## December 24, 2026 update (site V5.193)
+- 4 added, 1 retired, 14 edited (incl. Smithery). Script with sources: `research/update_2026-12-24.py`. New `update` block in the data drives the banner and the "What changed" list.
+- Held back, not confirmed on the company's own page: OpenAI self-serve fine-tuning closing to new jobs (Dec 15); Conductor's cloud closing and app wind-down (conflicts with the ADE red-team finding).
+- Candidates not added yet: Lumo Code (Proton), ZCode (Z.ai), Ateve, Cresta, LM Studio Bionic, Claude Ship.
+
+## Data fix – Smithery acquired (site V5.192, Dec 24, 2026)
+- T0187 Smithery: badge Acquired, vendor Arcade.dev, pricing Free, status note. Sources: smithery.ai/future and arcade.dev/blog/smithery-joins-arcade. `public_text_overrides.json` updated to match.
+
 ## V6 – Agentic Development Environments category (site V5.144, Dec 9, 2026)
 - New L3 category **Agentic Development Environments** (51 categories, 1,019 tools): 31 tools that run and supervise several coding agents at once, usually one git worktree per agent. AgentsRoom, Claude Squad, cmux, Conductor, DAEX (formerly ADE), Emdash, Herdr, JetBrains Air, Nimbalyst, Orca, Paradev (formerly Superset), Parallel Code, Polyscope, Pragma, Sculptor, Vibe Kanban, Vicoa, Xum (formerly Mux); second round: T3 Code, Paseo, Agentastic, plus 10 from a screen of about 197 open-source orchestrators (kept only if company-backed or about 1,000+ GitHub stars, an ADE, and active in the last 3 months): Orchestrator.inc, Traycer, OpenChamber, bb, Agent of Empires, Maestro, Supacode, Jean, Ghostex, Kandev. First alternate: agent-deck. Warp, Google Antigravity and OpenAI Codex (cloud) also list it as a secondary category.
 - Researched by two research agents from vendor pages and repo LICENSE files, then checked by an independent red team (16 records fact-checked, coverage review, browser QC). Red-team fixes: Conductor's status (acquired by Meta, still developed; cloud not shutting down), JetBrains Air shown as free to use (the $20 seat is an optional governance plan), Nimbalyst Teams not priced while free in beta, Xum's new website, public notes reworded, private names removed, cmux and Pragma added.

@@ -195,10 +195,28 @@ def build():
     cap_flow = (f"{F['kept']} of the previous {F['prev_total']} tools were unchanged, {F['updated']} needed updates and {F['prev_removed']} were removed "
                 f"({F['prev_removed_ev']} retired products, {F['prev_removed'] - F['prev_removed_ev']} duplicates or list clean-ups); {F['new']} new tools make up {pct(F['new'], F['total'])}% of this list.")
     n_ev = sum(1 for r in R if r.get("ev"))
-    late = [t for t in T if t.get("ck")]
-    late_cats = sorted({t["c"] for t in late})
+    # categories added after the main pass (every tool in them carries a later month); a single re-checked tool is not a new category
+    late_cats = sorted(c["c"] for c in C if all(t.get("ck") for t in by_cat[c["c"]]))
+    late = [t for t in T if t["c"] in late_cats]
     late_note = (f" The {', '.join(late_cats)} category ({len(late)} tools) was added and checked in {late[0]['ck']}." if late else "")
     n_clean = len(R) - n_ev
+    U = D.get("update")
+    if U:
+        import datetime
+        ud = datetime.date.fromisoformat(U["date"]).strftime("%B %-d, %Y")
+        nn = lambda k, w: f"{k} {w}" + ("" if k == 1 else "s")
+        banner = (f'<strong>Updated {ud}:</strong> {nn(len(U["added"]), "tool")} added, {len(U["removed"])} retired and {len(U["edited"])} edited (<a href="#update">see the changes</a>). '
+                  f'The full list was last checked against each vendor\'s own site in {esc(D["checked"])}. {n_ev} earlier tools have been retired, renamed, acquired or folded in (<a href="#retired">see which</a>).')
+        by_name = {t["n"]: t for t in T}
+        note = lambda x: esc(by_name[x].get("sn") or by_name[x]["d"])
+        upd_html = (f'<details class="at-faq" id="update"><summary>What changed in the {ud} update?</summary>'
+                    f'<p>This update covers launches, acquisitions, renames and shutdowns since the {esc(D["checked"])} check. It did not re-check every tool or price; tools it touched say "Checked December 2026" in their details.</p>'
+                    f'<h3>Added</h3><ul>{"".join(f"<li><strong>{esc(x)}</strong>: {esc(by_name[x]['d'])}.</li>" for x in U["added"])}</ul>'
+                    f'<h3>Retired</h3><ul>{"".join(f"<li><strong>{esc(x)}</strong>: {esc(U['removed_note'].get(x) or next(r['reason'] for r in R if r['pn'] == x))}.</li>" for x in U["removed"])}</ul>'
+                    f'<h3>Edited</h3><ul>{"".join(f"<li><strong>{esc(x)}</strong>: {note(x).rstrip('.')}.</li>" for x in U["edited"])}</ul></details>')
+    else:
+        banner = f'<strong>Checked {esc(D["checked"])}</strong> against each vendor\'s own site. {n_ev} earlier tools have been retired, renamed, acquired or folded in (<a href="#retired">see which</a>).'
+        upd_html = ""
 
     # ---------- landscape map (static, crawlable) ----------
     lay_html = []
@@ -256,7 +274,7 @@ def build():
     retired = "".join(f'<li><strong>{esc(r["pn"])}</strong> <span>{esc(r.get("cc") or "")}</span> – {esc(r.get("reason") or "")}</li>'
                       for r in sorted([r for r in R if r.get("ev")], key=lambda r: r["pn"].lower()))
     faq = [
-        ("How current is this list?", f"Every tool was checked against its vendor's own website and pricing page in {D['checked']}.{late_note} Prices are list prices in US dollars unless marked, and vendors change them often, so confirm on the vendor's page before you buy."),
+        ("How current is this list?", f"Every tool was checked against its vendor's own website and pricing page in {D['checked']}.{late_note}{" Tools changed since then are marked in their details." if D.get("update") else ""} Prices are list prices in US dollars unless marked, and vendors change them often, so confirm on the vendor's page before you buy."),
         ("What does cost per output mean?", "For each category we picked the unit the work is paid in: a seat per month for most business software, an image, a minute of video, a million tokens, an hour of transcription, a resolved support conversation. The cost is the entry paid plan's price divided by what that plan includes, or the vendor's metered rate. Where credits are opaque, the price is contact-sales, or the plan's units are unclear, we say \"Not comparable\" instead of guessing. Prices that were promotions at check time are marked as such."),
         ("How was the list checked?", "The list was rebuilt category by category from vendors' own pages, with AI-assisted research. Two independent reviews then re-checked every website, every acquisition and shutdown claim, prices for the best-known and flagged tools, a random sample of entries, newly added tools and the Canada claims. Errors found were corrected before publishing."),
         ("What do the Canada filters mean?", "\"Data can stay in Canada\" means the vendor documents a Canadian hosting region or data-residency option for the product, sometimes only on certain plans (see the note on each tool). \"Data in Canada if self-hosted\" means you can run it on your own Canadian servers or cloud account. These were researched for the most-used tools; Unknown means not confirmed, not no."),
@@ -312,7 +330,7 @@ def build():
   <p class="ll-related">Related: <a href="llm-leaderboard">LLM leaderboard</a> <span aria-hidden="true">·</span> <a href="open-source-llm-leaderboard">Open-source LLM leaderboard</a></p>
 </div></div></section>
 
-<div class="at-banner"><div class="container"><p><strong>Checked {esc(D["checked"])}</strong> against each vendor's own site. {F["new"]} of the {n:,} tools are new since the previous list (<a href="#at-ch-flow">how it changed</a>), and {n_ev} earlier ones have been retired, renamed, acquired or folded in (<a href="#retired">see which</a>).</p></div></div>
+<div class="at-banner"><div class="container"><p>{banner}</p></div></div>
 
 <nav class="ll-jump at-jump" aria-label="On this page"><div class="container"><ul>
   <li><a href="#costs">Costs</a></li><li><a href="#compare">Compare categories</a></li><li><a href="#canada">Canada check</a></li><li><a href="#map">All tools</a></li><li><a href="#risk">Vendor risk</a></li><li><a href="#faq">Method and FAQ</a></li>
@@ -409,6 +427,7 @@ def build():
 
 <section class="section sand ll-sec" id="faq"><div class="container at-faqwrap">
   <div class="section-head"><div class="stack"><p class="eyebrow">Method and FAQ</p><h2 class="h-lg">How this map is built.</h2></div></div>
+  {upd_html}
   {faq_html}
   <details class="at-faq at-flowfold"><summary>How has this list changed from the previous one?</summary>
   {chart("flow", "How this list changed from the previous one", cap_flow)}</details>

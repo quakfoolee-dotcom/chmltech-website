@@ -1,5 +1,18 @@
 # Changelog
 
+## V5.193 — 2026-12-24
+- **AI Tools Landscape: December 24, 2026 update (1,022 tools).** Covers launches, acquisitions, renames and shutdowns since the November check; not a re-check of every tool.
+  - Added 4 coding agents: Muse Code (Meta), Kimi Code, Sakana Code, Perplexity for Engineering.
+  - Retired: remove.bg (standalone site closed December 1, moved into Canva).
+  - Renamed: Cursor is now Grok Build (with its cloud agents and Bugbot).
+  - Acquired: Cline and Chroma (Replit), Listen Labs (Salesforce), Otterly.AI (team.blue, majority), Smithery (Arcade.dev). Pending: OpenHands (micro1), Zenity (F5), Pigment (SAP).
+  - Closing: Google Jules (December 31), Lavender's email coach (December 31), Mem (read-only, closes January 15). Chroma Cloud has closed; the open-source database continues.
+- Banner now gives the update date, and a new "What changed" list on the page names every tool added, retired or edited. Menu count updated site-wide.
+
+## V5.192 — 2026-12-24
+- **AI Tools Landscape: Smithery marked as acquired.** Arcade.dev announced the purchase on August 5, 2026; Smithery's proxy, API, accounts and hosted connections shut down on October 31, and its free public directory stays online. Vendor, description, pricing (now Free) and status updated from both companies' pages. Vendor changes in MCP & Tool Integration go from 4 to 5 of 19 tools.
+- The "added later" note names a category only when every tool in it was added later, not when one tool is re-checked.
+
 ## V5.191 — 2026-12-24
 - **AI Tools Landscape: brand logos.** 674 of 1,019 tools now show their own icon on the map, in the tool details and in search results; the rest keep their initials. Every icon was fetched from the tool's own website and is shown only to identify the product.
 - **Logo workflow fixed** (`.github/workflows/ai-logos.yml`): the rebuild step now uses the Python that has Pillow. The fetch script trims empty borders and skips icons that are white, under 24 px, or belong to a documentation host.
