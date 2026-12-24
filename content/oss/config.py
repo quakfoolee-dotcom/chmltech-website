@@ -22,7 +22,7 @@ BENCH_TAB = {
   "oasr_en_wer":"asr","oasr_en_rtfx":"asr","oasr_multi_er":"asr","oasr_longform_wer":"asr",
   "tts_arena_v2_elo":"tts","aa_speech_arena_elo":"tts","otts_en_wer":"tts","otts_en_utmos":"tts","otts_en_clone_sim":"tts",
 }
-DEFAULT_BENCH = {"chat":"arena_text","code":"arena_webdev","embed":"mteb_multi_v2","rerank":"vidore_v3_1_rerank",
+DEFAULT_BENCH = {"chat":"aa_index","code":"arena_webdev","embed":"mteb_multi_v2","rerank":"vidore_v3_1_rerank",
   "vision":"aa_mmmu_pro","ocr":"omnidocbench","asr":"oasr_en_wer","tts":"aa_speech_arena_elo"}
 # Use-case cards: title, description, tab, bench, extra filter
 CARDS = [
@@ -74,5 +74,7 @@ HW = [
 DEFAULT_HW = 2  # 12 GB
 EUROPE = {"France","Germany","Switzerland","Portugal","Netherlands","United Kingdom","Italy","Spain","Finland","Poland","Sweden","Norway","Denmark","Belgium","Austria","Ireland","Czechia","Greece","European Union","EU","Portugal/EU"}
 # Panel fallback order: first benchmark where at least 3 fitting models (or all ranked) have results
+# "Can I run it?" ranks chat on Arena Text: few small models have an AA Index result, so the default there could pick a weak one
+PANEL_FIRST = {"chat":"arena_text"}
 PANEL_BENCH = {"chat":["aa_index","aa_gpqa","arena_text"],"code":["tbench","lb_coding","arena_webdev","aa_tb41"],
   "vision":["aa_mmmu_pro","arena_vision"],"ocr":["omnidocbench","arena_vision_ocr","ocrbench_v2_en"]}

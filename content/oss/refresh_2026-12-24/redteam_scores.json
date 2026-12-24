@@ -1,0 +1,293 @@
+{
+ "checked": 665,
+ "findings": [
+  {
+   "repo": "deepseek-ai/DeepSeek-V4-Flash",
+   "field": "scores.arena_webdev",
+   "current": 1582.0,
+   "correct": 1430.9,
+   "evidence_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/webdev/full-00000-of-00001.parquet",
+   "severity": "high",
+   "note": "Wrong checkpoint. \"DeepSeek-V4-Flash (High)\" first appears in Arena history on 2026-07-31 (as deepseek-v4-flash-high), the day of the 0731 release; on the same day the April model appears as \"...-flash-high-preview\". Move 1582.0 (ci 1572.6-1591.4, 4,775 votes, rank 61) to deepseek-ai/DeepSeek-V4-Flash-0731 and give the April repo \"DeepSeek-V4-Flash Preview (High)\" = 1430.9 (9,905 votes, rank 117). Inherited from the November data."
+  },
+  {
+   "repo": "stepfun-ai/Step-5-Preview",
+   "field": "scores.vals_index",
+   "current": null,
+   "correct": 53.28,
+   "evidence_url": "https://www.vals.ai/benchmarks/vals_index",
+   "severity": "high",
+   "note": "Dropped by mistake: change log says \"not on the v2.3 board\" (was 53.059), but the v2.3 board lists \"Step 5 Preview\" at 53.28 (rank 31). Missing from the VALS dict in refresh_2026_12_24.py. Also makes the page text \"Models it no longer lists have lost their Vals score\" untrue."
+  },
+  {
+   "repo": "Qwen/Qwen3.8-27B",
+   "field": "scores.arena_text",
+   "current": 1438.0,
+   "correct": 1435.0,
+   "evidence_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text_style_control/latest-00000-of-00001.parquet",
+   "severity": "medium",
+   "note": "Arena publishes two rows named \"Qwen3.8-27B\"; the refresh took the one with only 559 votes (CI 1413-1463). The established row has 40,963 votes: 1435.0, rank 118, which was also the November value. Update ci95/votes/rank too."
+  },
+  {
+   "repo": "*",
+   "field": "benchmark.oasr_multi_er",
+   "current": "measures: \"Average error rate across Chinese, German, French, Italian, Spanish, Portuguese, Hindi and Dutch; only given for models covering all 8.\"",
+   "correct": "Average over up to 15 languages (those 8 plus Armenian, Urdu, Vietnamese, Turkish, Polish, Nepali, Korean), taken over the languages each model supports",
+   "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+   "severity": "high",
+   "note": "Description contradicts the new name, caveat and data: listed models cover 6 to 15 languages. Averages with different coverage are ranked together (Cohere Transcribe 2: 3.57 on 10/15; Whisper large-v3: 16.26 on 15/15, driven by Nepali 81.02 and Armenian 50.14), so show coverage beside the score."
+  },
+  {
+   "repo": "*",
+   "field": "benchmark.arena_document",
+   "current": "notes: \"Only four open-weight models are on this board.\"",
+   "correct": "10 open-weight models (or drop the count)",
+   "evidence_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/document_style_control/latest-00000-of-00001.parquet",
+   "severity": "medium",
+   "note": "The 2026-12-23 board has 10 rows with a non-proprietary licence and the data lists all 10."
+  },
+  {
+   "repo": "*",
+   "field": "benchmark.otts_en_wer",
+   "current": "measures: \"averaged over Seed-TTS, CV3-Eval, MiniMax and ZTTS2 test sets\"",
+   "correct": "Seed-TTS, CV3-Eval, MiniMax, ZTTS2-Mini-clean and Gradium-hard",
+   "evidence_url": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard",
+   "severity": "medium",
+   "note": "Gradium hard sentences were added to the no-cloning average in v1.9.0 (2026-12-09); the description omits the set that caused the change. The cloning average still uses the four older sets."
+  },
+  {
+   "repo": "*",
+   "field": "benchmark.lb_overall / lb_reasoning / lb_data / lb_research / lb_long / lb_coding (as_of)",
+   "current": "release 2026-11-06; site updated 2026-11-11 (lb_coding: retrieved 2026-11-28); new scores as_of 2026-11-06",
+   "correct": "question release 2026-11-06; results table updated 2026-12-22",
+   "evidence_url": "https://livebench.ai/data/20261106/table.csv",
+   "severity": "medium",
+   "note": "table.csv has Last-Modified 22 Dec 2026 and includes models released after 11 Nov, e.g. DeepSeek V4.1 Flash 1214 (Dec 14). Scores for models added in this refresh are dated before the models existed."
+  },
+  {
+   "repo": "*",
+   "field": "text (body.html, What changed, Open TTS)",
+   "current": "the Open TTS error rates were re-scored with harder sentences",
+   "correct": "a set of hard sentences was added to the test and the text normaliser was changed",
+   "evidence_url": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard",
+   "severity": "low",
+   "note": "Partly true: v1.9.0 added one hard-sentence set to the four existing ones, and v1.9.0, v1.10.0 and v1.11.0 changed the normaliser."
+  },
+  {
+   "repo": "*",
+   "field": "text (body.html, Checked by a red team)",
+   "current": "the update has not had a second independent review",
+   "correct": "update once these findings are applied",
+   "evidence_url": "",
+   "severity": "low",
+   "note": "No longer accurate after this review."
+  },
+  {
+   "repo": "SperoAI/odesa-1-pro",
+   "field": "scores.oasr_* (caveat)",
+   "current": "no note",
+   "correct": "add: the board flags this entry as an ensemble",
+   "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+   "severity": "low",
+   "note": "Values match the board. The changelog for v1.20.0 says it was rerun with the open weights and \"flagged as an ensemble\", so it is not a like-for-like single model; it is near the top of English WER (4.96)."
+  },
+  {
+   "repo": "thinkingmachines/Inkling-2-Small",
+   "field": "scores.tbench (as_of)",
+   "current": "2026-11-26, no board_entry",
+   "correct": "2026-12-24, board_entry \"Inkling Small 2\"",
+   "evidence_url": "https://www.tbench.ai/",
+   "severity": "low",
+   "note": "Value 13.03 still matches; the name match failed because the board writes \"Inkling Small 2\"."
+  },
+  {
+   "repo": "*",
+   "field": "scores.otts_* (board_entry)",
+   "current": "e.g. \"gradium/phonon-31m-enPARETO¹\", \"Zyphra/ZONOS3-Mini¹²\", \"k2-fsa/OmniVoicePARETO\"",
+   "correct": "names without badge text and footnote marks",
+   "evidence_url": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard",
+   "severity": "low",
+   "note": "Badge and footnote text leaked into 11 board_entry values; the scores are right."
+  },
+  {
+   "repo": "nvidia/canary-qwen-2.5b",
+   "field": "scores.oasr_en_wer / oasr_en_rtfx / oasr_longform_wer",
+   "current": "kept from 2026-11-26 without a note",
+   "correct": "keep, but add \"No longer on the board; last listed value shown\" as is done for Arena",
+   "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+   "severity": "medium",
+   "note": "Row is no longer on the v1.21.0 board, while the benchmark as_of says 2026-12-23. The current rows for other models have unchanged English scores, so the old value stays comparable."
+  },
+  {
+   "repo": "ibm-granite/granite-4.0-1b-speech",
+   "field": "scores.oasr_en_wer / oasr_en_rtfx",
+   "current": "kept from 2026-11-26 without a note",
+   "correct": "keep, but add \"No longer on the board; last listed value shown\" as is done for Arena",
+   "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+   "severity": "medium",
+   "note": "Row is no longer on the v1.21.0 board, while the benchmark as_of says 2026-12-23. The current rows for other models have unchanged English scores, so the old value stays comparable."
+  },
+  {
+   "repo": "CohereLabs/cohere-transcribe-03-2026",
+   "field": "scores.oasr_en_wer / oasr_en_rtfx / oasr_longform_wer",
+   "current": "kept from 2026-11-26 without a note",
+   "correct": "keep, but add \"No longer on the board; last listed value shown\" as is done for Arena",
+   "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+   "severity": "medium",
+   "note": "Row is no longer on the v1.21.0 board, while the benchmark as_of says 2026-12-23. The current rows for other models have unchanged English scores, so the old value stays comparable."
+  },
+  {
+   "repo": "FunAudioLLM/Fun-ASR-Nano-2512",
+   "field": "scores.oasr_en_wer / oasr_en_rtfx",
+   "current": "kept from 2026-11-26 without a note",
+   "correct": "keep, but add \"No longer on the board; last listed value shown\" as is done for Arena",
+   "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+   "severity": "medium",
+   "note": "Row is no longer on the v1.21.0 board, while the benchmark as_of says 2026-12-23. The current rows for other models have unchanged English scores, so the old value stays comparable."
+  }
+ ],
+ "missing_scores": [
+  {
+   "repo": "deepseek-ai/DeepSeek-V4-Flash-0731",
+   "bench": "arena_webdev",
+   "value": 1582.0,
+   "board_entry": "DeepSeek-V4-Flash (High)",
+   "evidence_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/webdev/full-00000-of-00001.parquet"
+  },
+  {
+   "repo": "stepfun-ai/Step-5-Preview",
+   "bench": "vals_index",
+   "value": 53.28,
+   "board_entry": "Step 5 Preview",
+   "evidence_url": "https://www.vals.ai/benchmarks/vals_index"
+  },
+  {
+   "repo": "reflection/Beam-1.0-501B-A23B",
+   "bench": "vals_index",
+   "value": 41.65,
+   "board_entry": "Beam 1.0",
+   "evidence_url": "https://www.vals.ai/benchmarks/vals_index"
+  },
+  {
+   "repo": "reflection/Beam-1.0-501B-A23B",
+   "bench": "tbench",
+   "value": 6.36,
+   "board_entry": "Beam 1.0",
+   "evidence_url": "https://www.tbench.ai/"
+  },
+  {
+   "repo": "reflection/Beam-1.0-501B-A23B",
+   "bench": "aa_tb41",
+   "value": 3.03,
+   "board_entry": "Beam 1.0",
+   "evidence_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+   "bench": "tbench",
+   "value": 0.3,
+   "board_entry": "Nemotron 3.5 Super VL",
+   "evidence_url": "https://www.tbench.ai/"
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+   "bench": "aa_tb41",
+   "value": 0,
+   "board_entry": "Nemotron 3.5 Super VL",
+   "evidence_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+   "bench": "arena_webdev",
+   "value": 1407.1,
+   "board_entry": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+   "evidence_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/webdev/latest-00000-of-00001.parquet"
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+   "bench": "lb_coding",
+   "value": 54.1,
+   "board_entry": "nemotron-super-vl-3.5",
+   "evidence_url": "https://livebench.ai/data/20261106/table.csv"
+  },
+  {
+   "repo": "Qwen/Qwen3.8-2.4T-A95B",
+   "bench": "lb_coding",
+   "value": 60.9,
+   "board_entry": "qwen3.8-max (same row as its other LiveBench scores)",
+   "evidence_url": "https://livebench.ai/data/20261106/table.csv"
+  },
+  {
+   "repo": "mistralai/Mistral-Large-4-1T-A52B",
+   "bench": "lb_coding",
+   "value": 79.4,
+   "board_entry": "mistral-large-4-0 (same row as its other LiveBench scores)",
+   "evidence_url": "https://livebench.ai/data/20261106/table.csv"
+  },
+  {
+   "repo": "meta-models/Muse-Glimmer-30B",
+   "bench": "arena_webdev",
+   "value": 1351.9,
+   "board_entry": "Muse Glimmer",
+   "evidence_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/webdev/latest-00000-of-00001.parquet"
+  },
+  {
+   "repo": "deepseek-ai/DeepSeek-V3.2",
+   "bench": "arena_webdev",
+   "value": 1325.9,
+   "board_entry": "DeepSeek-V3.2 (non-thinking row, as already used for arena_text)",
+   "evidence_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/webdev/latest-00000-of-00001.parquet"
+  },
+  {
+   "repo": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+   "bench": "arena_vision",
+   "value": 1140.2,
+   "board_entry": "Mistral Small 3.2 (2506)",
+   "evidence_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/vision_style_control/latest-00000-of-00001.parquet"
+  },
+  {
+   "repo": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+   "bench": "arena_vision_ocr",
+   "value": 1141.1,
+   "board_entry": "Mistral Small 3.2 (2506)",
+   "evidence_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/vision_style_control/latest-00000-of-00001.parquet"
+  },
+  {
+   "repo": "Qwen/Qwen2.5-Coder-32B-Instruct",
+   "bench": "eci",
+   "value": 118.88,
+   "board_entry": "Qwen2.5-Coder-32B",
+   "evidence_url": "https://epoch.ai/data/eci_scores.csv"
+  },
+  {
+   "repo": "Qwen/Qwen2.5-Coder-14B-Instruct",
+   "bench": "eci",
+   "value": 113.62,
+   "board_entry": "Qwen2.5-Coder-14B",
+   "evidence_url": "https://epoch.ai/data/eci_scores.csv"
+  },
+  {
+   "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "bench": "eci",
+   "value": 107.28,
+   "board_entry": "Qwen2.5-Coder (7B)",
+   "evidence_url": "https://epoch.ai/data/eci_scores.csv"
+  },
+  {
+   "repo": "Qwen/Qwen2.5-7B-Instruct",
+   "bench": "eci",
+   "value": 116.37,
+   "board_entry": "Qwen2.5-7B",
+   "evidence_url": "https://epoch.ai/data/eci_scores.csv"
+  }
+ ],
+ "unverified": [
+  "aa_index: 11 values checked against unrounded numbers embedded in Artificial Analysis evaluation pages; the other 10 only against WebFetch's reading of the leaderboard, whose table was truncated.",
+  "vals_index: checked through a WebFetch reading only (stored copy of 2026-12-23).",
+  "Arena \"Hy4\" is licensed \"Proprietary\" on the board and entered it on 2026-11-19, after the weights. No evidence that it differs from the open weights, none that it is the same; page treats it as tencent/Hy4.",
+  "Arena \"Mistral Large 4\" has collected votes since 2026-10-08, before the 2026-10-29 release date, so preview and release votes may be mixed. tbench lists \"Mistral Large 4\" 27.58 dated 2026-10-06; leaving it out is right.",
+  "Four Qwen2.5 ECI rows in missing_scores: Epoch does not write \"Instruct\".",
+  "61 aa_tb41 and aa_mmmu_pro values for models no longer shown and all aa_gpqa, aa_hle, aa_tb21, aa_tbhard, aa_lcb, aa_coding and aa_index_502 values carried from November could not be re-read on the current boards.",
+  "Not rechecked: MTEB, ViDoRe, Agentset, OCRBench, olmOCR, OpenCompass, SWE-bench, Aider, TTS Arena V2 (not part of this refresh)."
+ ]
+}

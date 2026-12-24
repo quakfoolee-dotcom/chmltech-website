@@ -1,5 +1,15 @@
 # Changelog
 
+## V5.179 — 2026-12-24
+- **Open-Source LLM Leaderboard: Chat tab now opens on the Artificial Analysis Intelligence Index** instead of Arena Text, so new models such as DeepSeek V4.1 Flash (1214), GLM-5.4 and Amazon Ergo show first. The "Can I run it?" panel still ranks chat on Arena Text, because few small models have an Index result.
+- **Red-team check of the December 24 update** by two independent agents (facts and licences of all 48 new models; 665 scores). Corrections applied:
+  - Licence notes: NeuTTS Mini 1 (US$1M revenue limit), Muse Glimmer (Meta usage policy), Caramel-2 and Bienenelfe Mini.
+  - Scores: DeepSeek V4 Flash WebDev was from a newer checkpoint, Qwen3.8 27B Arena Text used a duplicate row, Step 5 Preview's Vals score restored, 17 missing results added, notes on results no longer on the Open ASR board.
+  - Facts: six Ollama tags, release dates, reasoning modes and 4-bit file sizes; benchmark descriptions and dates.
+- **Five more models:** OCRia-1, SenseNova Loop 9B, Raon-1 mini, LingSante 3.1 Flash and EmbeddingGemma Biomed. 53 new since November, 426 in total, 1,160 results.
+- **LiveBench release of December 16** now used. Coding and overall scores replaced in full (task set changed); added after the red-team check and verified by script.
+- Findings: `content/oss/refresh_2026-12-24/redteam_facts.json` and `redteam_scores.json`.
+
 ## V5.178 — 2026-12-24
 - **AI Models (LLM leaderboard): data as of Dec 24, 2026** (previous snapshot Dec 7). 72 models (was 61), 19 benchmarks, 689 results (was 653).
   - **Added:** GPT-6.3 Astra, GPT-Ada (limited access), Claude Opus 5.6, Claude Sonnet 5.6, Gemini Helium, Muse Ember 1.1, Muse Glimmer 1.5, Mistral 5 Flash and Nano (previews), Kimi K3.2 Flash (API not open yet, so no price), SubQ Savant 1.5, Ling 3.2 Flash. DeepSeek V4.1 Flash now shows the 1214 update only. **Removed:** Gemini 4 Argon (shut down Dec 15). Replaced models are marked superseded.
