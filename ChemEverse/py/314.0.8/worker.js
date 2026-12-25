@@ -76,6 +76,15 @@ def figures():
         for n in plt.get_fignums()[:12]:
             f = plt.figure(n)
             w, h = f.get_size_inches()
+            try:   # a label outside the picture would be cut off: make room for it
+                f.canvas.draw()
+                x = f.get_tightbbox(f.canvas.get_renderer())
+                if min(x.x0, x.y0, w - x.x1, h - x.y1) < -0.005 and f.get_layout_engine() is None:
+                    with warnings.catch_warnings():
+                        warnings.simplefilter('ignore')
+                        f.tight_layout()
+            except Exception:
+                pass
             b = io.BytesIO()
             f.savefig(b, format='png', dpi=min(110, 2400 / max(w, h)))
             out.append(base64.b64encode(b.getvalue()).decode())
