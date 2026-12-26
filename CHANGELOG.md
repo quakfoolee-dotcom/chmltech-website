@@ -1,5 +1,13 @@
 # Changelog
 
+## V5.199 — 2026-12-26
+- **Journal Vol. 106, Issue 45 revised ("Frontier AI Model Families in 2026"): releases through December 26, 2026.** Same issue and URL; the page shows the revision date and what changed.
+  - Added: Claude Opus 5.6 and Sonnet 5.6, Gemini Helium, Muse Glimmer 1.5 and Muse Ember, Mistral 5 Nano and Flash, Voxtral 3.1, Kimi K3.2 Flash, GPT-Ada, Muse Image 2, Muse Video 2 and Muse Realtime Voice, HappyWan, HappyOyster 1.5, Gemini Live 1, Nemotron 3.5 and others. The catalog goes from 172 to 197 releases.
+  - **Licensing finding corrected:** Zhipu AI published GLM-5.4's weights on December 23, so eight labs keep their flagship closed and seven publish its weights (was nine and six).
+  - New Table 6: at four of eight labs compared, a newer, cheaper model scores level with or above the flagship; at the other four the flagship leads. The workload table is now Table 7.
+  - Red-team check by an AI agent; its findings were checked and fixed.
+  - Arena positions as of December 23; more list prices; Figures 1–4, data download and PDF rebuilt.
+
 ## V5.198 — 2026-12-26
 - **Journal Vol. 106, Issues 41–44 and 46–48: the "Use of AI" paragraph was removed** from the end of each paper, on the pages and in the PDFs, at the author's request (Issues 50–54 were done in V5.197). Their related-article cards also picked up newer papers.
 - **Issues 50–54: revision notes reworded.** "A second independent review" is now "a further check of the model and text", since the checks were made with AI agents and not by outside reviewers. The same words were changed in the notes of the five model packages; no code or result changed.
