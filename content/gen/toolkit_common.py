@@ -17,6 +17,10 @@ TOOLKITS = [
     ('digital-ai-adoption-toolkit', 'Digital & AI Adoption', 'AI use cases, scoring and a three-pilot plan'),
     ('operations-excellence-toolkit', 'Operations Excellence', 'OEE, waste walk, 5-Why and an improvement plan'),
     ('financial-health-toolkit', 'Financial Health & Cash', 'Cash cycle, ratio check and a 13-week cash flow'),
+    ('investment-business-case-toolkit', 'Investment Business Case', 'NPV, IRR, payback, scenarios and funding offsets'),
+    ('corporate-strategy-growth-toolkit', 'Corporate Strategy & Growth', 'Ansoff growth options, portfolio and make, buy or partner'),
+    ('strategic-planning-execution-toolkit', 'Strategic Planning & Execution', 'OKRs, KPI tree, 90-day plan and quarterly review'),
+    ('market-customer-toolkit', 'Market & Customer', 'Segments, value proposition, pricing and sales funnel'),
 ]
 
 
@@ -112,10 +116,13 @@ def download_dialog(xlsx, fname, title, ref, paper):
 NOTE = '<p class="muted" style="font-size:13.5px;margin-top:12px">Your answers stay in this browser'
 
 
-def write(slug, title, desc, main, report, dialog, script, crumb=None):
+def write(slug, title, desc, main, report, dialog, script, crumb=None, css=None):
     assert main.count(NOTE) == 1
     main = main.replace('\n  ' + NOTE, report + '\n  ' + NOTE).replace('</main>', dialog + '\n</main>')
-    html = (head(title, desc, 'https://www.chmltech.com/' + slug, crumb) + '</head>\n<body>\n' + header(slug) + '\n' + main + '\n' + footer() + '\n'
+    hd = head(title, desc, 'https://www.chmltech.com/' + slug, crumb)
+    if css:  # an extra stylesheet for one toolkit (wave 2: assets/css/toolkit-<prefix>.css), loaded after toolkit.css
+        hd = hd.replace('</head>', '') + f'<link rel="stylesheet" href="assets/css/{css}">\n'
+    html = (hd + '</head>\n<body>\n' + header(slug) + '\n' + main + '\n' + footer() + '\n'
             f'<script src="assets/js/main.js" defer></script>\n<script src="assets/js/{script}" defer></script>\n'
             '<script src="assets/js/download.js" defer></script>\n'
             '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n</body>\n</html>\n')
