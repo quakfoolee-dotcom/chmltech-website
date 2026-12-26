@@ -26,7 +26,7 @@ META = dict(
     title='Designing a Lighter Bracket With Few Simulations: What AI-Assisted Design Adds and Where It Misleads',
     short_title='Designing a Lighter Bracket With Few Simulations',
     meta='Of 240 bracket designs that models promised would pass, two did. A thickness rule, a guided search and a buckling check do better.',
-    revision_note="follows a second independent review. The simulation results first reported are unchanged. The thickness rule now comes with a warning and a term for buckling. A simple search without a model was added; it did as well as the guided search with 25 simulations and worse with 40 or more. Buckling was also calculated for a pin that can tilt in its fork. The free form's saving in steel cost was withdrawn, because it is cut from a larger plate.",
+    revision_note="follows a further check of the model and text. The simulation results first reported are unchanged. The thickness rule now comes with a warning and a term for buckling. A simple search without a model was added; it did as well as the guided search with 25 simulations and worse with 40 or more. Buckling was also calculated for a pin that can tilt in its fork. The free form's saving in steel cost was withdrawn, because it is cut from a larger plate.",
     keywords=['design optimization', 'surrogate model', 'Bayesian optimization', 'topology optimization', 'finite element analysis', 'generative design', 'lightweight design', 'small and medium-sized enterprises'],
 )
 DIVISION = "Division of Artificial Intelligence and Machine Learning"

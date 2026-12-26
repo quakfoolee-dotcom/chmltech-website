@@ -17,5 +17,5 @@ Python 3 with numpy, scipy, scikit-learn, scikit-image, gmsh and scikit-fem. A s
 Changelog
 - V1 (Dec 22 2026): first version.
 - V2 (Dec 22 2026), after an independent review: `checks_V2.py` added.
-- V3 (Dec 26 2026), after a second independent review: `checks_V3.py` and `calculix_V3.py` added. The V1 and V2 results are unchanged. Buckling factors with the pin "held" assume that the whole edge of the
+- V3 (Dec 26 2026), after a further check of the model and text: `checks_V3.py` and `calculix_V3.py` added. The V1 and V2 results are unchanged. Buckling factors with the pin "held" assume that the whole edge of the
   hole stays flat; `checks_V3.json` gives the factors for a pin held at one point.

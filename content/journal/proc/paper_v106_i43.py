@@ -238,8 +238,6 @@ This paper compared three ways to automate visual inspection on cost, on four pr
 The images were reduced in resolution and the methods simplified to run on a small computer, so the absolute costs are pessimistic, while the supervised results are best cases for known defect kinds. The model is available for download so that a plant can rerun the comparison on its own images.
 
 <strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. Two of the references are the author's own papers in this journal.
-
-<strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the questions and the method and checked the results.
 """
 
 _NAME = {"pcb1": "Circuit board (PCB1)", "capsules": "Capsules", "cashew": "Cashew", "macaroni1": "Macaroni"}

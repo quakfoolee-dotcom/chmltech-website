@@ -232,8 +232,6 @@ The data are one plant and one year, so the numbers are indicative. The model is
 <strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. One of the references is the author's own paper in this journal.
 
 <strong>Data.</strong> The electricity data are from the UCI Machine Learning Repository, dataset 851, licensed CC BY 4.0, and are included unchanged in the download.
-
-<strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the questions and the method and checked the results.
 """
 
 _ANN = 12 / _RJ["test_months"]

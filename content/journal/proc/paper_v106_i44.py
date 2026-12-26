@@ -241,8 +241,6 @@ This paper compared soft sensors with lab-only estimates on the Tennessee Eastma
 The plant is simulated, swings faster than many real ones and was chosen where a soft sensor can work, so these results are a best case. The model and the simulator source are available for download so that a plant can rerun the comparison with its own lab interval and, in time, its own data.
 
 <strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. Three of the references are the author's own papers in this journal.
-
-<strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the questions and the method and checked the results.
 """
 
 _L = _RJ["learning"]; _NS = _RJ["ns"]

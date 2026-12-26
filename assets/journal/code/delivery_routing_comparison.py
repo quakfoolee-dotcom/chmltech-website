@@ -13,7 +13,7 @@ as the first customer allowed, which made the solver's trucks wait); the solver 
 a dispatcher who parks a truck on light days; margins for the dispatcher too; a flat time that is right on average; plans are saved and
 driven again with a meal break, with shared bad days, and with order sizes that matter more (checks()).
 
-V3 (Dec 23 2026), after a second independent review: every plan now uses the same driving times, learned from records (in V2 the flat times and the rule of
+V3 (Dec 23 2026), after a further check of the model and text: every plan now uses the same driving times, learned from records (in V2 the flat times and the rule of
 thumb came with 32 km/h, about 19% too slow, which hid a margin in them; that is now a test of its own, "32"); the dispatcher's planned cost starts at the
 best departure, as the solver's does; a dispatcher with six areas who parks trucks, which is the cheapest dispatcher found; up to three single stops handed
 over between trucks; a one-line formula with the size of the order; margins on stops only and on driving only; OR-Tools with the same shift and overtime.

@@ -249,8 +249,6 @@ This paper compared five maintenance policies on cost on NASA's C-MAPSS run-to-f
 The data are simulated and favourable to both age-based and condition-based policies, so these numbers are best cases. The model is available for download so that a plant can rerun the comparison with its own costs and, in time, its own machines.
 
 <strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. One of the references is the author's own paper in this journal.
-
-<strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the questions and the method and checked the results.
 """
 
 

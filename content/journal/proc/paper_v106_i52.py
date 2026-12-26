@@ -24,7 +24,7 @@ META = dict(
     title='Vehicle Routing for a Small Delivery Fleet: A Better Solver or Better Stop Times?',
     short_title='Vehicle Routing for a Small Delivery Fleet',
     meta='A free solver beat a careful dispatcher by 3% to 6% on cost. Learned stop times with a 15% margin did more for on-time delivery.',
-    revision_note="follows a second independent review, and every plan was made and driven again. Two conclusions changed: the solver's saving against the best dispatcher is 3%, not 6%, and averages learned from records do reduce late deliveries by themselves.",
+    revision_note="follows a further check of the model and text, and every plan was made and driven again. Two conclusions changed: the solver's saving against the best dispatcher is 3%, not 6%, and averages learned from records do reduce late deliveries by themselves.",
     keywords=['vehicle routing', 'time windows', 'last-mile delivery', 'service time', 'telematics', 'machine learning', 'PyVRP', 'small and medium-sized enterprises'],
 )
 DIVISION = "Division of Artificial Intelligence and Machine Learning"

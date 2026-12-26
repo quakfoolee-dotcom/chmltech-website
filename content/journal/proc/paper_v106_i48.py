@@ -269,8 +269,6 @@ This paper simulated 25 ways of looking after three plant models over three year
 These results describe the model and its assumptions, not measured plants. The model is available for download so that a plant can enter its own values.
 
 <strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. Four of the references are the author's own papers in this journal.
-
-<strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the questions and the method and checked the results.
 """
 
 _B = {k: v[0] for k, v in _RJ["inputs"].items()}; _SH = _RJ["shares"]; _Jt = _RJ["joint"]; _PR = _RJ["pairs"]; _BL = _RJ["blocks"]; _VR = _RJ["variants"]
