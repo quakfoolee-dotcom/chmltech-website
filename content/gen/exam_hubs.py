@@ -79,6 +79,8 @@ COURSES = {
     "91ca0386-ec82-483d-8ec7-d6b13f02a0b5": "ai_agents",
     "ac58bd83-591d-4c25-9aac-71755f469d3c": "quality_lean",
     "ai-agents-for-business-operations": "ai_agents",
+    "agentic-rag-in-business": "ai_agents",
+    "agentic-rag-in-engineering": "ai_agents",
     "ai-awareness-for-everyone": "ai_use_cases",
     "b4b6581a-31f8-43f9-8796-268c83448b9f": "operations",
     "building-your-ai-operating-system": "ai_agents",

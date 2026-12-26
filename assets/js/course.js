@@ -360,6 +360,39 @@
   }
 
   var CALCS = {
+    eng_cross_check: {
+      inputs: [['n', 'Values to compare', 2000, 50], ['c', 'Conflicts among them (%)', 3, 0.5, 100], ['tm', 'Minutes per value, by hand', 1.5, 0.1], ['fm', 'Conflicts found by hand (%)', 75, 1, 100], ['fa', 'Conflicts found by the agent (%)', 90, 1, 100], ['ff', 'False flags on correct values (%)', 4, 0.5, 100], ['tf', 'Minutes to check one flag', 5, 0.5], ['s', 'Sample of unflagged values', 200, 10], ['r', 'Cost of one hour (CA$)', 95, 5], ['mc', 'Average cost of one missed conflict (CA$)', 3000, 100]],
+      strict: true,
+      calc: function (v) {
+        var K = v.n * v.c / 100, hitA = K * v.fa / 100, hitM = K * v.fm / 100, fls = (v.n - K) * v.ff / 100, flags = hitA + fls;
+        var smp = Math.min(v.s, Math.max(0, v.n - flags)), hM = v.n * v.tm / 60, hA = (flags * v.tf + smp * v.tm) / 60;
+        var mM = K - hitM, mA = K - hitA, cM = hM * v.r + mM * v.mc, cA = hA * v.r + mA * v.mc, d = cM - cA, dh = hM - hA;
+        function n0(x) { return fmt(Math.round(x), 0); }
+        return [['Hours by hand', fmt(hM, 1)], ['Hours with the agent: flags and sample', fmt(hA, 1)],
+          ['Hours saved', (dh < 0 ? '−' : '') + fmt(Math.abs(dh), 1)],
+          ['Flags to check', n0(flags) + ' (' + n0(hitA) + ' real, ' + n0(fls) + ' false)'],
+          ['Conflicts missed by hand', n0(mM) + ' of ' + n0(K)], ['Conflicts missed by the agent', n0(mA) + ' of ' + n0(K)],
+          ['Total cost by hand: hours and misses', money(cM)], ['Total cost with the agent: hours and misses', money(cA)],
+          ['Result', Math.round(d) === 0 ? 'No difference' : (d > 0 ? 'Agent and engineer cost ' + money(d) + ' less' : 'By hand costs ' + money(-d) + ' less')]];
+      }
+    },
+    agentic_rag_value: {
+      inputs: [['q', 'Questions per month', 900, 10], ['u', 'Share sent to the assistant (%)', 70, 1, 100], ['a', 'Useful answers, without a correct "I do not know" (%)', 84.5, 0.5, 100], ['w', 'Wrong answers (%)', 11, 1, 100], ['t0', 'Minutes per question today', 14, 1], ['t1', 'Minutes per question with the assistant, with checking', 5, 1], ['r', 'Cost of one hour of work (CA$)', 42, 1], ['ai', 'AI use per question (CA$)', 0.16, 0.01], ['fix', 'Fixed cost per month: platform and upkeep (CA$)', 1600, 50], ['once', 'One-time cost (CA$)', 28000, 500], ['miss', 'Wrong answers that nobody notices (%)', 0, 1, 100], ['mc', 'Cost of one unnoticed wrong answer (CA$)', 400, 10]],
+      check: function (v) { return v.a + v.w > 100 ? 'Useful and wrong answers cannot add up to more than 100%' : ''; }, strict: true,
+      calc: function (v) {
+        function m(n) { var r = Math.round(n); return (r < 0 ? '−' : '') + money(Math.abs(r)); }
+        var n = v.q * v.u / 100, a = v.a / 100, min = n * (a * v.t0 - v.t1), val = min / 60 * v.r, cost = n * v.ai + v.fix;
+        var loss = n * v.w / 100 * v.miss / 100 * v.mc, net = val - cost - loss, good = n * a;
+        // break-even: a*t0 - t1 = (running cost + loss) per question, in minutes
+        var be = n > 0 && v.r > 0 && v.t0 > 0 ? (v.t1 + (cost + loss) / n * 60 / v.r) / v.t0 * 100 : null;
+        var pay = v.once <= 0 ? 'No one-time cost to recover' : (net <= 0 ? 'Not at these numbers' : (v.once / net > 120 ? 'More than 10 years' : (v.once / net < 1 ? 'Less than 1 month' : fmt(v.once / net, 0) + ' months')));
+        return [['Useful answers per month', fmt(Math.round(good), 0)], ['Hours saved per month', (min < 0 ? '−' : '') + fmt(Math.abs(min / 60), 0)],
+          ['Value of those hours', m(val)], ['Running cost per month', m(cost)], ['Cost of unnoticed wrong answers per month', m(loss)],
+          ['Running cost per useful answer', good > 0 ? '$' + fmt(cost / good, 2) : 'No useful answers'],
+          ['Useful answers needed to break even', be === null ? 'Enter questions, minutes and hourly cost' : (be > 100 ? 'More than 100%: not possible' : fmt(Math.ceil(be), 0) + '%')],
+          ['Payback of the one-time cost', pay], ['Net value per month', m(net)]];
+      }
+    },
     price_volume: {
       inputs: [['p0', 'Current average price per unit (CA$)', 400, 1], ['p1', 'New average price per unit (CA$)', 420, 1], ['c0', 'Variable cost per unit now (CA$)', 240, 1], ['c1', 'Variable cost per unit after the change (CA$)', 240, 1], ['q0', 'Units sold per year now', 3000, 10], ['q1', 'Units you expect to sell after the change', 2850, 10]],
       calc: function (v) {
@@ -735,6 +768,9 @@
     host.appendChild(form); host.appendChild(out);
     function render() {
       var v = {}; Array.prototype.forEach.call(form.querySelectorAll('input'), function (i) { var mx = parseFloat(i.getAttribute('max')); v[i.getAttribute('data-k')] = Math.max(0, Math.min(isNaN(mx) ? Infinity : mx, parseFloat(i.value) || 0)); });
+      // strict calculators: an empty field or impossible input gives a message, never a result
+      var msg = C.strict && Array.prototype.some.call(form.querySelectorAll('input'), function (i) { return i.value.trim() === ''; }) ? 'Fill in every field to see a result' : (C.strict && Array.prototype.some.call(form.querySelectorAll('input'), function (i) { var x = parseFloat(i.value), hi = parseFloat(i.getAttribute('max')); return isNaN(x) || x < 0 || x > hi; }) ? 'Enter a number from 0 to 100 for each percentage, and no negative numbers' : '') || (C.check ? C.check(v) : '');
+      if (msg) { out.innerHTML = '<p class="lab-note" role="status">' + esc(msg) + '.</p>'; return; }
       var res = C.calc(v);
       out.innerHTML = '<div class="metric-grid">' + res.map(function (r, i) { return '<div class="metric' + (i === res.length - 1 ? ' metric-key' : '') + '"><span>' + esc(r[0]) + '</span><strong>' + esc(r[1]) + '</strong></div>'; }).join('') + '</div>' +
         (L.config.note ? '<p class="lab-note">' + esc(L.config.note) + '</p>' : '');
