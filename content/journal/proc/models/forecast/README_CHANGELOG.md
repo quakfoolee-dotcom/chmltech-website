@@ -21,5 +21,5 @@ Python 3 with numpy, pandas, numba, lightgbm and chronos-forecasting. About 1.5 
 
 Changelog
 - V1 (Dec 22 2026): first version.
-- V2 (Dec 22 2026), after an independent review: department instead of product age as the categorical feature of the gradient boosting model, no future prices, fewer years now really cut from the data, Croston and TSB tuned like smoothing, slow smoothing added.
+- V2 (Dec 22 2026), after a check of the model and text: department instead of product age as the categorical feature of the gradient boosting model, no future prices, fewer years now really cut from the data, Croston and TSB tuned like smoothing, slow smoothing added.
 - V3 (Dec 23 2026), after a further check of the model and text: `more_V3.py`, `curve_V3.py` and `trim_V3.py` added; in `lgbm.py`, with shortened history, three features no longer reach back before the cut. No forecast with the full history changed.

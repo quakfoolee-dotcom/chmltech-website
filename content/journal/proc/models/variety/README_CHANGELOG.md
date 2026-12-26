@@ -8,6 +8,6 @@ Python 3 with numpy, scipy and numba. `IN` lists every input with its base value
 
 Changelog
 - V1 (Dec 22 2026): first version.
-- V2 (Dec 22 2026), after an independent review: a sounder use of switching counted from stock-outs, a choice model with one segment, three other kinds of customers, wrong inputs, every input halved and doubled.
+- V2 (Dec 22 2026), after a check of the model and text: a sounder use of switching counted from stock-outs, a choice model with one segment, three other kinds of customers, wrong inputs, every input halved and doubled.
 - V3 (Dec 26 2026), after a further check of the model and text: `checks_V3.py` added. It tests apart the two changes in the market with judged pairs, adds a choice model with a term for every variant, shows why one switching
   rate cuts too much, and gives the spreadsheet rules a year of sales. The model and its results (V2) are unchanged.
