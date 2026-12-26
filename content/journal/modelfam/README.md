@@ -9,6 +9,7 @@ Status: published as Vol. 106, Issue 45 (site V5.154; last published revision V5
 - PDF: `python3 content/journal/proc/print_pdf.py . <slug> 106 45 <out.pdf>`.
 
 ## Changelog
+- **V7.1 (2026-12-26, site V5.201)**: "Independent" dropped from the checks sentence in Section 2.3; data download note no longer says "with sources".
 - **V7 (2026-12-26)**: red-team check of V6 by an AI agent (2 blockers, 11 majors, 13 minors); claims re-checked before fixing.
   - Added: Muse Image 2, Muse Video 2, Muse Realtime Voice, Muse Voice Transcribe, Muse Spark 1.3, HappyWan, Gemini Live 1, DeepSeek V4-Pro. Catalog 197 entries in 59 families. Meta now counts four output types in Figure 2.
   - Status: Claude Mythos Preview and Muse Wonder moved to "announced, preview or invitation only" (11 entries), so restricted models are treated alike.
