@@ -132,6 +132,9 @@ TOPIC = {
     "gas-holdup-in-a-bubble-column-how-far-to-trust-two-phase-cfd": ["process-engineering"],  # Issue 59
     "how-fast-can-you-add-permanganate-cfd-of-hot-spots-in-graphene-oxide-oxidation-from-glassware-to-pilot-reactor": ["process-engineering"],  # Issue 66
     "from-cfd-to-a-digital-twin-can-one-thermocouple-find-the-hidden-hot-spot-in-a-graphene-oxide-reactor": ["process-engineering"],  # Issue 67
+    "how-evenly-does-a-manifold-share-its-flow-cfd-and-a-sizing-rule": ["process-engineering"],  # Issue 63
+    "temperature-swings-at-a-mixing-tee-what-steady-cfd-cannot-see": ["process-engineering"],  # Issue 64
+    "cyclone-separator-pressure-drop-swirl-and-cut-size-by-hand-and-by-cfd": ["process-engineering"],  # Issue 65
     "mighty-models-terrible-teammates-a-review-and-critique-of-under-informing-in-multi-agent-ai": ["artificial-intelligence"],  # Issue 32
 }
 
