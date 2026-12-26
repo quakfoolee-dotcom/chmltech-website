@@ -1,14 +1,31 @@
 # Vol. 106, Issue 45 (revised): Frontier AI Model Families in 2026 (build notes)
 
-Status: published as Vol. 106, Issue 45 (site V5.154; Section 8 revised in V5.155). The issue number is provisional, because Issues 41–44 are reserved for the AI for smart manufacturing drafts.
+Status: published as Vol. 106, Issue 45 (site V5.154; last published revision V5.157). V7 published as site V5.200. The issue number is provisional, because Issues 41–44 are reserved for the AI for smart manufacturing drafts.
 
 - `paper_v106_i45.py` writes `content/journal/<slug>.json` (citations as `[@key]`, numbered by `agentic/jmark.number_refs`). Run: `python3 -I paper_v106_i45.py <repo>`.
 - `../figure-scripts/modelfam_figs.py` writes `content/journal/figures/<slug>/fig1a, fig1b, fig2..fig4.svg` in the journal style (`style.py`) and the chart data to `../figure-scripts/data/modelfam/*.csv`. Figs 1a and 1b carry an inline `max-height:none` so the tall lineage chart is not capped at 520 px by `journal.css`.
-- Data download: `assets/journal/code/modelfam_data_v106_i45.zip` (the four CSVs).
+- Data download: `assets/journal/code/modelfam_data_v106_i45.zip` (five CSVs).
 - Page: slug added to `TOPIC` in `content/gen/journal_pages.py` (artificial-intelligence); then `python3 content/gen/add_journal_paper.py <slug>`.
 - PDF: `python3 content/journal/proc/print_pdf.py . <slug> 106 45 <out.pdf>`.
 
 ## Changelog
+- **V7 (2026-12-26)**: red-team check of V6 by an AI agent (2 blockers, 11 majors, 13 minors); claims re-checked before fixing.
+  - Added: Muse Image 2, Muse Video 2, Muse Realtime Voice, Muse Voice Transcribe, Muse Spark 1.3, HappyWan, Gemini Live 1, DeepSeek V4-Pro. Catalog 197 entries in 59 families. Meta now counts four output types in Figure 2.
+  - Status: Claude Mythos Preview and Muse Wonder moved to "announced, preview or invitation only" (11 entries), so restricted models are treated alike.
+  - Table 6 extended from six to eight labs by a stated rule (highest-scoring cheaper model on v5.1.1), with cost per index task; text no longer says price tier is a weak guide.
+  - Corrected: price-gap claim in Section 5.4, Hydrogen described as succeeded rather than withdrawn, Qwen3.8 plotted as open weights, inclusion rule reworded to match practice, "each entry tied to a source" removed.
+  - Sections 4.9 to 4.11 updated for MAI-Transcribe-2.5, Mistral 5, Small 4, Voxtral 3.1 and Kimi K3.2 Flash. 73 references.
+  - Open for the author: whether to restore an AI-assistance statement (removed in V4.1).
+- **V6 (2026-12-26)**: releases through December 26 added; evidence cut-off moved from December 19 to December 26.
+  - Catalog 172 to 190 lineage releases in 58 families; announced or preview entries 5 to 10.
+  - Released after the previous cut-off: Claude Opus 5.6 and Sonnet 5.6, Kimi K3.2 Flash, Voxtral 3.1 (preview), GPT-Ada (invitation only). GPT-6.2 Cyber, Cascade-3 and Dory2.0 are in the text only.
+  - Missed by V5 although released before its cut-off: Gemini Helium, Muse Glimmer 1.5, Mistral 5 Nano and Flash (preview), HappyOyster 1 and 1.5 (Alibaba now counts a world model in Figure 2), Muse Ember and 1.1, Gemini Transcribe 1, MAI-Transcribe-2.5 (preview; earlier Transcribe versions not cataloged), Cohere Transcribe 2, Mistral Small 4, Nemotron 3.5.
+  - Licensing finding revised: GLM-5.4 weights published December 23, so eight flagships closed and seven open (was nine and six).
+  - "Flagship" redefined as the model a lab places at the top of its generally available line-up; the old definition (most capable) no longer matched the table.
+  - New Table 6 (flagship against a newer, cheaper tier; Artificial Analysis Index v5.1.1, from the site's December 24 leaderboard data); the workload table is now Table 7.
+  - Arena snapshot December 17 to December 23, with positions for DeepSeek, Mistral, Moonshot, NVIDIA and SpaceXSI added. Prices added for Qwen4-Max, Qwen4-35B-A3B, Nova 2 Lite, Muse Wonder and Muse Ember 1.1.
+  - Mistral Large 4 plotted at October 29 (weights published), not October 6 (API preview).
+  - Cadence figures recomputed.
 - **V5.2 (2026-12-20)**: revision note removed from Section 1; Figure 1a footnote wrapped to two lines so Figure 1a renders at the same width as Figure 1b.
 - **V5.1 (2026-12-19)**: red-team and fact/reference-check fixes on V5.
   - Section 5.4 no longer calls Zhipu's flagship open; the abstract's price claim is limited to labs with API prices; "flagship" defined as the most capable generally available model; "as of the cut-off" added for Zhipu's closed status.
