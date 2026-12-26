@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.201 — 2026-12-26
+- **Journal Vol. 106, Issue 45: two wording corrections.** Section 2.3 now says "Fact and reference checks", and the data download note says that sources are in the paper's reference list, not in the files. No figure, table or result changed; PDF rebuilt.
+
 ## V5.200 — 2026-12-26
 - **Journal Vol. 106, Issue 45 revised ("Frontier AI Model Families in 2026"): releases through December 26, 2026.** Same issue and URL; the page shows the revision date and what changed.
   - Added: Claude Opus 5.6 and Sonnet 5.6, Gemini Helium, Muse Glimmer 1.5 and Muse Ember, Mistral 5 Nano and Flash, Voxtral 3.1, Kimi K3.2 Flash, GPT-Ada, Muse Image 2, Muse Video 2 and Muse Realtime Voice, HappyWan, HappyOyster 1.5, Gemini Live 1, Nemotron 3.5 and others. The catalog goes from 172 to 197 releases.
