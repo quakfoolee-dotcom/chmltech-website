@@ -6,12 +6,17 @@ Two things decide a plan's quality and are varied separately:
   what the plan knows    one flat service time, a rule of thumb by customer type, averages learned from past stops,
                          or gradient boosting on the same records.
 Every plan is then driven on the same simulated days, whose true service and travel times no planner sees.
-Time unit: minutes in the simulator, seconds in the solver. Run: python3 routing_V2.py  (about 40 minutes on two cores)
+Time unit: minutes in the simulator, seconds in the solver. Run: python3 routing_V3.py  (about 80 minutes on two cores)
 
 V2 (Dec 22 2026), after an independent review: every truck now leaves at the time that its plan assumes (V1 sent all trucks out as early
 as the first customer allowed, which made the solver's trucks wait); the solver stops after a fixed number of iterations, so results repeat;
 a dispatcher who parks a truck on light days; margins for the dispatcher too; a flat time that is right on average; plans are saved and
 driven again with a meal break, with shared bad days, and with order sizes that matter more (checks()).
+
+V3 (Dec 23 2026), after a second independent review: every plan now uses the same driving times, learned from records (in V2 the flat times and the rule of
+thumb came with 32 km/h, about 19% too slow, which hid a margin in them; that is now a test of its own, "32"); the dispatcher's planned cost starts at the
+best departure, as the solver's does; a dispatcher with six areas who parks trucks, which is the cheapest dispatcher found; up to three single stops handed
+over between trucks; a one-line formula with the size of the order; margins on stops only and on driving only; OR-Tools with the same shift and overtime.
 """
 import os
 os.environ["OMP_NUM_THREADS"] = "1"
@@ -82,17 +87,20 @@ def travel(d, t, r): return d / free_speed(d) * 60 * congestion(t) * np.exp(r.no
 
 
 def learn(C, S, L, how):                                  # returns service(i, q) and travel-minutes matrix used for planning
-    if how == "flat": sv = lambda i, q: np.full(len(i), FLAT); T = C.D / 32 * 60
-    elif how == "flatright": sv = lambda i, q: np.full(len(i), S[:, 3].mean()); T = C.D / 32 * 60
-    elif how == "rule": sv = lambda i, q: RULE[C.typ[i]]; T = C.D / 32 * 60
+    bins = np.array([0, 3, 6, 10, 16, 25, 40, 200.]); mid = np.digitize(L[:, 0], bins) - 1; sp = np.array([L[mid == b, 0].sum() / max(L[mid == b, 2].sum(), 1e-9) for b in range(7)])
+    T = C.D / np.maximum(sp[np.clip(np.digitize(C.D, bins) - 1, 0, 6)], 1e-3)      # average speed by distance band
+    if how == "flat": sv = lambda i, q: np.full(len(i), FLAT)
+    elif how == "flatright": m = S[:, 3].mean(); sv = lambda i, q: np.full(len(i), m)
+    elif how == "rule": sv = lambda i, q: RULE[C.typ[i]]
     elif how == "true": sv = lambda i, q: C.base[i] * (.6 + .4 * q / C.q[i]); T = C.D / np.maximum(free_speed(C.D), 1) * 60 * congestion(np.arange(420, 900)).mean()
     else:
         ty = np.array([S[S[:, 1] == t, 3].mean() for t in range(4)]); cnt = np.bincount(S[:, 0].astype(int), minlength=C.n); tot = np.bincount(S[:, 0].astype(int), S[:, 3], minlength=C.n)
         avg = (tot + 3 * ty[C.typ]) / (cnt + 3)                                       # shrunk towards the type's average
         qa = (np.bincount(S[:, 0].astype(int), S[:, 2], minlength=C.n) + 1e-9) / np.maximum(cnt, 1)
-        bins = np.array([0, 3, 6, 10, 16, 25, 40, 200.]); mid = np.digitize(L[:, 0], bins) - 1; sp = np.array([L[mid == b, 0].sum() / max(L[mid == b, 2].sum(), 1e-9) for b in range(7)])
-        T = C.D / np.maximum(sp[np.clip(np.digitize(C.D, bins) - 1, 0, 6)], 1e-3)      # average speed by distance band
         if how == "average": sv = lambda i, q: avg[i]
+        elif how == "formula":                                                        # minutes = customer's average x (a + b x order size / usual size), fitted on the records
+            ci = S[:, 0].astype(int); u = S[:, 2] / np.maximum(qa[ci], 1); ab = np.linalg.lstsq(np.column_stack([avg[ci], avg[ci] * u]), S[:, 3], rcond=None)[0]
+            sv = lambda i, q: avg[i] * (ab[0] + ab[1] * q / np.maximum(qa[i], 1))
         else:
             X = np.column_stack([avg[S[:, 0].astype(int)], S[:, 1], S[:, 2], S[:, 2] / np.maximum(qa[S[:, 0].astype(int)], 1)])
             g = HistGradientBoostingRegressor(max_iter=150, learning_rate=.05, max_leaf_nodes=15, min_samples_leaf=30, random_state=0).fit(X, S[:, 3])
@@ -116,15 +124,19 @@ def plan_solver(C, i, q, sv, T, secs, trucks=K, seed=0):
 
 
 @nb.njit(cache=True)
-def score(rt, T, sv, e, l, D, late_w):                    # planned cost of one route in minutes-equivalents; T, D include the depot as index 0
+def score(rt, T, sv, e, l, D, late_w):                    # planned cost of one route in minutes-equivalents, leaving at the best time; T, D include the depot as index 0
     if len(rt) == 0: return 0.
-    t = max(390., e[rt[0]] - T[0, rt[0]]); st = t; c = 0.; p = 0
+    t0 = max(390., e[rt[0]] - T[0, rt[0]]); t = t0; c = 0.; p = 0; late = False; tot = 0.
     for j in rt:
-        t += T[p, j]; c += D[p, j]
+        t += T[p, j]; tot += T[p, j] + sv[j]; c += D[p, j]
         if t < e[j]: t = e[j]
-        elif t > l[j]: c += late_w * (1 + (t - l[j]) / 30.)
+        elif t > l[j]: c += late_w * (1 + (t - l[j]) / 30.); late = True
         t += sv[j]; p = j
-    t += T[p, 0]; c += D[p, 0]; dur = t - st
+    t += T[p, 0]; tot += T[p, 0]; c += D[p, 0]; dur = t - t0
+    if not late:                                          # latest departure that still meets every window
+        n = len(rt); b = l[rt[n - 1]]
+        for k in range(n - 1, 0, -1): b = min(b - T[rt[k - 1], rt[k]] - sv[rt[k - 1]], l[rt[k - 1]])
+        dur = max(t - max(b - T[0, rt[0]], t0), tot)
     return dur + c * 1.34 + max(0., dur - 480.) * .5      # C$0.85/km against C$38/h: 1 km = 1.34 minutes
 
 
@@ -206,6 +218,24 @@ def plan_territory(C, i, q, sv, T, terr, resolve=False, polish=True):
     return [list(map(int, a)) for a in R if len(a)]
 
 
+def handover(C, i, q, sv, T, R, most=3):                  # up to `most` single stops moved to another truck, each time the one that saves most
+    Tt, s, e, l, D = local(C, i, sv, T); sc = lambda a: score(np.array(a, dtype=np.int64), Tt, s, e, l, D, 40.) if len(a) else -150.; R = [list(a) for a in R]
+    for _ in range(most):
+        c = [sc(a) for a in R]; ld = [q[np.array(a) - 1].sum() for a in R]; best = (-1e-6,)
+        for x, a in enumerate(R):
+            for j in a:
+                a2 = [k for k in a if k != j]; g = sc(a2) - c[x]
+                for y, b in enumerate(R):
+                    if y == x or ld[y] + q[j - 1] > CAP: continue
+                    for p in range(len(b) + 1):
+                        b2 = b[:p] + [j] + b[p:]; v = g + sc(b2) - c[y]
+                        if v < best[0]: best = (v, x, y, a2, b2)
+        if len(best) == 1: break
+        _, x, y, a2, b2 = best; im = lambda a: list(improve(np.array(a, dtype=np.int64), Tt, s, e, l, D, 40.)) if len(a) else []
+        R[x] = im(a2); R[y] = im(b2); R = [a for a in R if a]
+    return [list(map(int, a)) for a in R]
+
+
 def plan_ortools(C, i, q, sv, T, secs):                   # second, independent solver as a cross-check
     from ortools.constraint_solver import pywrapcp, routing_enums_pb2 as E
     n = len(i); ix = np.r_[0, i + 1]; D = C.D[np.ix_(ix, ix)]; U = T[np.ix_(ix, ix)] + np.r_[0., sv][:, None]; m = pywrapcp.RoutingIndexManager(n + 1, K, 0); r = pywrapcp.RoutingModel(m)
@@ -214,7 +244,7 @@ def plan_ortools(C, i, q, sv, T, secs):                   # second, independent 
     qc = r.RegisterUnaryTransitCallback(lambda x: int(np.r_[0, q][m.IndexToNode(x)])); r.AddDimensionWithVehicleCapacity(qc, 0, [CAP] * K, True, "c")
     for k in range(1, n + 1): d.CumulVar(m.NodeToIndex(k)).SetRange(int(C.tw[i[k - 1], 0] * 10), int(C.tw[i[k - 1], 1] * 10))
     for v in range(K):
-        d.CumulVar(r.Start(v)).SetRange(DAY0 * 10, 18 * 600); d.SetSpanCostCoefficientForVehicle(round(WAGE * 100 / 600), v); d.SetSpanUpperBoundForVehicle((OTAFTER + 30) * 10, v)
+        d.CumulVar(r.Start(v)).SetRange(DAY0 * 10, 18 * 600); d.SetSpanCostCoefficientForVehicle(round(WAGE * 100 / 600), v); d.SetSpanUpperBoundForVehicle((OTAFTER + 150) * 10, v); d.SetSoftSpanUpperBoundForVehicle(pywrapcp.BoundCost(OTAFTER * 10, round(WAGE * (OT - 1) * 100 / 600)), v)
         r.AddVariableMinimizedByFinalizer(d.CumulVar(r.End(v))); r.AddVariableMaximizedByFinalizer(d.CumulVar(r.Start(v)))
     p = pywrapcp.DefaultRoutingSearchParameters(); p.first_solution_strategy = E.FirstSolutionStrategy.PARALLEL_CHEAPEST_INSERTION; p.local_search_metaheuristic = E.LocalSearchMetaheuristic.GUIDED_LOCAL_SEARCH; p.time_limit.FromMilliseconds(int(secs * 1000))
     z = r.SolveWithParameters(p)
@@ -301,7 +331,7 @@ def realise(C, i, q, R, T, z, reps, seed, lab=None, brk=False, dayf=0., noise=1.
     return dict(minutes=z[0], km=z[1], late=z[2], latemin=z[3], ot=z[4], cost=z[5], wait=z[6], trucks=len(R), stops=n, fam=fam, over=int(ld > CAP), cost5=z[5] + TRUCK * (f - len(R)), cost5day=f * (TRUCK + 8 * WAGE) + KM * z[1] + z[4] * WAGE * OT / 60)
 
 
-INFO = ["flat", "flatright", "rule", "average", "boost", "true"]
+INFO = ["flat", "flatright", "rule", "average", "formula", "boost", "true"]
 
 
 @functools.lru_cache(8)
@@ -310,29 +340,31 @@ def setup(seed, KT, days=60):
 
 
 def one_day(a):                                           # everything for one day of one city
-    warnings.filterwarnings("ignore"); seed, d, its, KT, reps = a; C, terr, LN = setup(seed, KT); lab = terr[KT[1]][0]; out = {}; P = {}; k5 = KT[1]
+    warnings.filterwarnings("ignore"); seed, d, its, KT, reps = a; C, terr, LN = setup(seed, KT); out = {}; P = {}; slow = C.D / 32 * 60
     r = np.random.default_rng([seed, 1000 + d]); i, q = C.orders(r); true = C.base[i] * (.6 + .4 * q / C.q[i])
-    def ev(nm, R, T, z, ok=1): P[nm] = (R, z, T); out[nm] = dict(realise(C, i, q, R, T, z, reps, [seed, d, 9], lab), ok=int(ok))
+    def ev(nm, R, T, z, ok=1, k=6): P[nm] = (R, z, T); out[nm] = dict(realise(C, i, q, R, T, z, reps, [seed, d, 9], terr[k][0]), ok=int(ok))
+    def disp(h, z, T, ks, b=""):
+        for k in ks: Q = plan_territory(C, i, q, z, T, terr[k]); ev(f"terr{k}{b}|{h}", Q, T, z, k=k); ev(f"park{k}{b}|{h}", park(C, i, q, z, T, Q), T, z, k=k)
+        if 6 in ks: ev(f"hand6{b}|{h}", handover(C, i, q, z, T, P[f"park6{b}|{h}"][0]), T, z)
+    def sol(h, z, T, b=""): R, ok = plan_solver(C, i, q, z, T, its); ev(f"solver{b}|{h}", R, T, z, ok)
     for h in INFO:
         sv, T = LN[h]; z = sv(i, q); out[f"mae|{h}"] = dict(mae=float(abs(z - true).mean()), bias=float((z - true).mean()))
-        for k in KT: ev(f"terr{k}|{h}", plan_territory(C, i, q, z, T, terr[k]), T, z)
-        ev(f"terrplain{k5}|{h}", plan_territory(C, i, q, z, T, terr[k5], polish=False), T, z); ev(f"park|{h}", park(C, i, q, z, T, P[f"terr{k5}|{h}"][0]), T, z)
-        R, ok = plan_solver(C, i, q, z, T, its); ev(f"solver|{h}", R, T, z, ok)
+        disp(h, z, T, KT if h == "average" else (5, 6)); sol(h, z, T)
+        if h in ("rule", "average"): disp(h, z, slow, (6,), "@32"); sol(h, z, slow, "@32")
         for bf in (1.15, 1.3):
             b = f"+{round(100 * (bf - 1))}%"
-            if h in ("rule", "average", "boost"): R, ok = plan_solver(C, i, q, z * bf, T * bf, its); ev(f"solver{b}|{h}", R, T * bf, z * bf, ok)
-            if h in ("rule", "average"): Q = plan_territory(C, i, q, z * bf, T * bf, terr[k5]); ev(f"terr{k5}{b}|{h}", Q, T * bf, z * bf); ev(f"park{b}|{h}", park(C, i, q, z * bf, T * bf, Q), T * bf, z * bf)
+            if h in ("rule", "average", "formula", "boost"): sol(h, z * bf, T * bf, b); disp(h, z * bf, T * bf, (5, 6), b)
         if h == "average":
-            ev(f"terrsolver{k5}|{h}", plan_territory(C, i, q, z, T, terr[k5], True), T, z); R, ok = plan_ortools(C, i, q, z, T, 4)
+            ev("terrplain5|average", plan_territory(C, i, q, z, T, terr[5], polish=False), T, z, k=5); ev("terrsolver5|average", plan_territory(C, i, q, z, T, terr[5], True), T, z, k=5)
+            sol(h, z * 1.15, T, "+stops"); sol(h, z, T * 1.15, "+driving"); R, ok = plan_ortools(C, i, q, z, T, 4)
             if ok: ev("ortools|average", R, T, z)
-            if d < 5: R, ok = plan_solver(C, i, q, z, T, 10 * its); ev("solverlong|average", R, T, z, ok)
     return out, (seed, d, {k: (R, np.asarray(z), None) for k, (R, z, T) in P.items() if k.split("|")[1] in ("average", "rule", "flat", "true")})
 
 
 def redrive(a):                                           # the same plans on harder days
     (seed, d, P), KT, reps = a; C, terr, LN = setup(seed, KT); r = np.random.default_rng([seed, 1000 + d]); i, q = C.orders(r); out = {}
     for nm, kw in dict(base={}, breaks=dict(brk=True), day10=dict(dayf=.10), day15=dict(dayf=.15), quiet=dict(noise=0.)).items():
-        for k in ("terr5|average", "terr5+15%|average", "park|average", "park+15%|average", "solver|average", "solver+15%|average", "solver|true"):
+        for k in ("terr5|average", "park6|average", "park6+15%|average", "hand6|average", "hand6+15%|average", "solver|average", "solver+15%|average", "solver|true"):
             T = LN[k.split("|")[1]][1] * (1.15 if "+15%" in k else 1.); out[f"{nm}|{k}"] = realise(C, i, q, P[k][0], T, P[k][1], reps if nm != "quiet" else 1, [seed, d, 11], **kw)
     return out
 
@@ -347,12 +379,12 @@ def summary(o):
 
 
 if __name__ == "__main__":
-    t = time.time(); test = sys.argv[1:] == ["test"]; seeds, days, its, reps = ((1,), 4, 500, 10) if test else ((1, 2, 3, 4), 18, ITS, 40); KT = (4, 5, 6)
+    t = time.time(); test = sys.argv[1:] == ["test"]; seeds, days, its, reps = ((1,), 4, 500, 10) if test else ((1, 2, 3, 4), 18, ITS, 40); KT = (4, 5, 6, 7)
     jobs = [(s, d, its, KT, reps) for s in seeds for d in range(days)]
     from ckpt import Keep; kp = Keep("test.keep" if test else "routing.keep")
     with Pool(1 if test else 2) as p: o = kp.run(p, one_day, jobs); pl = [x[1] for x in o]; o = [x[0] for x in o]; h = p.map(redrive, [(x, KT, 100) for x in pl], chunksize=1)
     R = summary(o); R["_meta"] = dict(seeds=len(seeds), days=len(jobs), reps=reps, its=its, KT=KT); keep = ("cost", "late", "stops", "km", "trucks", "cost5", "cost5day", "wait")
-    f = "test" if test else "results_V2"; json.dump(dict(summary=R, harder=summary(h), daily=[{k: {m: v[m] for m in keep if m in v} for k, v in x.items()} for x in o]), open(f + ".json", "w")); pickle.dump(pl, open("plans.pkl", "wb"))
+    f = "test" if test else "results_V3"; json.dump(dict(summary=R, harder=summary(h), daily=[{k: {m: v[m] for m in keep if m in v} for k, v in x.items()} for x in o]), open(f + ".json", "w")); pickle.dump(pl, open("plans.pkl", "wb"))
     for k, v in list(R.items()) + list(summary(h).items()):
         if "cost" in v: print(f"{k:28s}", f"c/s={v['cost_stop']:.2f} late={100 * (1 - v['ontime']):.2f}%", " ".join(f"{m}={v[m]:.2f}" for m in ("km", "minutes", "wait", "ot", "trucks", "fam", "over")), v.get("ok"))
     print({k: v for k, v in R.items() if k.startswith("mae")}, time.time() - t)
