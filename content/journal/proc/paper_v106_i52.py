@@ -287,8 +287,6 @@ A small delivery fleet was planned in several ways with different knowledge abou
 The numbers belong to a simulated fleet. The steps are cheap to test on any fleet's own records.
 
 <strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. One of the references is the author's own paper in this journal, and one is a software vendor's web page, cited only for its claim.
-
-<strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the question and is responsible for the content.
 """
 
 

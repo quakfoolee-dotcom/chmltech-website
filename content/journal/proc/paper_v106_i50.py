@@ -260,8 +260,6 @@ On 3,000 products from three stores, forecast weekly for a year:
 Whether a few percent of accuracy matters depends on what the forecast is used for. The next paper puts these forecasts to work on orders and stock.
 
 <strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. Three of the references are the author's own papers in this journal.
-
-<strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the question and is responsible for the content.
 """
 
 

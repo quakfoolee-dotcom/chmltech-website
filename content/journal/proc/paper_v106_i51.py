@@ -271,8 +271,6 @@ Real weekly sales of 3,000 products were run for a year under an ordering rule f
 These are results for one set of consumer products and assumed costs. The direction of the changes should carry over more safely than the amounts.
 
 <strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. Three of the references are the author's own papers in this journal.
-
-<strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the question and is responsible for the content.
 """
 
 
