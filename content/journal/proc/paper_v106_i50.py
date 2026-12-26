@@ -2,6 +2,9 @@
 Paper B1 of the series "AI for smart manufacturing" (Track B). Model: models/forecast/ (V2); figures: figure-scripts/forecast_figs.py (V2).
 
 Changelog
+  V4 (published Dec 25 2026): after a second independent red team. No forecast changed. Ranges in Table 2 now allow for products sold in more than one store and for weeks that share shocks, and are given for
+    13 weeks as well; the average of the two newer models added, and how the averages were chosen disclosed; the explanations of Croston's and gradient boosting's low forecasts replaced by tested ones;
+    the short-history test repeated after a small correction; lighter settings tried on small ranges; the pretrained model tested without leading zeros; four overstatements reworded.
   V3 (Dec 22 2026): three schematics added (how the test runs, what each method learns from, mean and median); figures renumbered. No result changed.
   V2 (Dec 22 2026): after an independent reference check and red team. A coding error in the gradient boosting model corrected (product age had been marked as the category
     instead of the department) and all its forecasts refitted; prices of coming weeks no longer given to it; the test with fewer years now really removes the older data; Croston and
@@ -11,15 +14,17 @@ Changelog
 import json, os
 import numpy as np
 _H = os.path.dirname(os.path.abspath(__file__))
-_M = os.path.join(_H, "models", "forecast"); _R = json.load(open(os.path.join(_M, "score_V2.json"), encoding="utf-8")); _C = json.load(open(os.path.join(_M, "curve_V2.json"), encoding="utf-8")); _AB = json.load(open(os.path.join(_M, "ablation_V2.json"), encoding="utf-8"))
+_M = os.path.join(_H, "models", "forecast"); _R = json.load(open(os.path.join(_M, "score_V2.json"), encoding="utf-8")); _Q = json.load(open(os.path.join(_M, "more_V3.json"), encoding="utf-8")); _TR = json.load(open(os.path.join(_M, "trim_V3.json"), encoding="utf-8")); _C3 = json.load(open(os.path.join(_M, "curve_V3.json"), encoding="utf-8")); _C = _C3["main"]; _AB = json.load(open(os.path.join(_M, "ablation_V2.json"), encoding="utf-8"))
 
 SLUG = 'do-machine-learning-and-pretrained-models-beat-simple-forecasts-a-test-on-3000-products'
 PUBLISHED = "2026-12-22"
+REVISED = "2026-12-25"
 META = dict(
     volume=106, issue=50,
     title='Do Machine Learning and Pretrained Models Beat Simple Forecasts? A Test on 3,000 Products and a Year of Weekly Sales',
     short_title='Do ML and Pretrained Models Beat Simple Forecasts?',
     meta='Gradient boosting and a pretrained model against spreadsheet methods on 3,000 products: alone they barely win, averaged with smoothing they do.',
+    revision_note="follows a second independent review. The forecasts are unchanged. The ranges are wider, the averages and how they were chosen are reported in full, and the explanations of why two methods forecast too little were replaced.",
     keywords=['demand forecasting', 'exponential smoothing', 'gradient boosting', 'foundation models', 'Chronos-2', 'M5', 'forecast combination', 'small and medium-sized enterprises'],
 )
 DIVISION = "Division of Artificial Intelligence and Machine Learning"
@@ -96,9 +101,9 @@ This paper asks what a small firm would gain. It treats three stores of the M5 d
 
 ## Three Firms and a Year of Weekly Forecasts
 
-The data are daily unit sales of 3,049 products in each of ten Walmart stores from January 2011 to 2016, with prices, promotions seen as price changes, and a calendar of events [@m5bg, @m5data]. One store was taken in each of the three states: CA_1 in California, TX_2 in Texas and WI_3 in Wisconsin. Sales were added up to weeks, the rhythm at which a small firm reviews its stock. Products with less than about a year of sales before the test's first forecast were left out, and 1,000 of the remaining 2,600 or so were drawn at random in each store.
+The data are daily unit sales of 3,049 products in each of ten Walmart stores from January 2011 to 2016, with prices, promotions seen as price changes, and a calendar of events [@m5bg, @m5data]. One store was taken in each of the three states: CA_1 in California, TX_2 in Texas and WI_3 in Wisconsin. Sales were added up to weeks, the rhythm at which a small firm reviews its stock. Products with less than about a year of sales before the test's first forecast were left out, and 1,000 of the remaining 2,600 or so were drawn at random in each store. Some were drawn in more than one store, so the 3,000 series are {UNIQ} different products.
 
-The result looks like a small wholesaler's range. Half the products sell in most weeks. Of the rest, most sell only in some weeks; those products are {ILN} of the range and {IL} of units. The average product sells about ten units a week. A study of the M5 data found them similar to those of two other retailers [@theorep], but they are still supermarket sales, not a manufacturer's order book, and Section 6 returns to this.
+The result looks like a small wholesaler's range. Just over half the products sell in at least three weeks out of four. The rest are intermittent or lumpy sellers in the terms of Section 4; those products are {ILN} of the range and {IL} of units. The average product sells about ten units a week. A study of the M5 data found them similar to those of two other retailers [@theorep], but they are still supermarket sales, not a manufacturer's order book, and Section 6 returns to this.
 
 Forecasts were made at the end of each of 52 weeks in a row, for each of the following 13 weeks, using only what was known by then: past sales, the last known prices and the calendar of events. That gives 156,000 forecasts for each method. The main measure is the total of the next four weeks, about what a firm needs for a short order cycle. Figure 1 shows the pattern.
 
@@ -118,18 +123,18 @@ TABLE The methods compared. || Simple methods use only the product's own sales, 
 | Croston (SBA) and TSB | Methods made for products that sell only in some weeks, with weights chosen as for smoothing [@sba, @tsb] | A spreadsheet |
 | Gradient boosting | One LightGBM model per firm [@lightgbm], trained on all its products: recent sales, averages, the same weeks last year, price, events and department | A data analyst, clean history, refitting every 13 weeks |
 | Pretrained | Chronos-2, a 120-million-parameter model, given up to three years of each product's sales and nothing else [@chronos2] | A download and a short script; no training |
-| Averages | The plain average of smoothing with one or both of the last two | The above |
+| Averages | Plain averages of smoothing and the last two, in every combination | The above |
 
 Table 1 lists the methods, and Figure 2 shows what the three main kinds learn from. The first seven rows can be run in a spreadsheet, and most ERP systems offer at least one of them.
 
 FIG s2-what-each-learns-from || What the three main methods learn from. The lines are invented. || Diagram in three columns. Exponential smoothing takes one product's own sales, forms a weighted average and gives a forecast of that product. Gradient boosting takes the sales of all the firm's products with prices, events and last year, trains one model on them and forecasts every product. The pretrained model has learned from other people's data and is downloaded; it takes one product's own sales and forecasts that product. Arrows lead from all three to their plain average, which had the lowest error for the next four weeks. ||
 
 
-**The gradient boosting model** predicts each of the 13 weeks ahead directly. Its loss is the Tweedie loss that several leading M5 entries used [@m5acc], which suits sales with many zeros. Four settings were tried on the 26 weeks before the scored year, in one store; the best was used everywhere. A specialist could do better with weeks of work, and a firm without one could do worse.
+**The gradient boosting model** predicts each of the 13 weeks ahead directly. Its loss is the Tweedie loss that several leading M5 entries used [@m5acc], which suits sales with many zeros. Four settings were tried on the 26 weeks before the scored year, in one store; the best was used everywhere, also for the smaller ranges of Section 5.5. A specialist could do better with weeks of work, and a firm without one could do worse.
 
 **The pretrained model** was used as published. A model of this kind can look good because it saw the test data in training. That was checked: M5 is not among the training data listed for Chronos-2, whose authors use it as a test set [@chronos2].
 
-**Mean, not median.** Weekly sales of one product are skewed: many small weeks and a few large ones. The median of such a distribution lies below its mean (Figure 3), and a forecast that minimizes the average miss will aim at the median and run low on purpose [@kolassa20]. Pretrained models report the median by default. Orders need the mean, so the mean was computed here from 13 of the model's 21 quantiles, from 1% to 99%. Section 5.4 shows what happens otherwise.
+**Mean, not median.** Weekly sales of one product are skewed: many small weeks and a few large ones. The median of such a distribution lies below its mean (Figure 3), and a forecast that minimizes the average miss will aim at the median and run low on purpose [@kolassa20]. Pretrained models report the median by default. Orders need the mean, so the mean was computed here from 13 of the model's 21 quantiles, from 1% to 99%. Section 5.4 shows what happens otherwise. For products first sold within the past three years the model was given zeros for the weeks before; leaving them out {TRIM}.
 
 FIG s3-mean-and-median || Why the median runs low. Weekly sales of an invented product that sells nine units a week on average. || Bar chart of the share of weeks by units sold, from 0 to 30. Most weeks lie between 0 and 10, with a long tail of large weeks to the right. The median is 7 and the mean 9; a few large weeks pull the mean up. ||
 
@@ -146,15 +151,15 @@ Bias is the same sum without the absolute value:
 
 TEX \text{bias} = \frac{\sum_{i,t} \left( f_{i,t} - y_{i,t} \right)}{\sum_{i,t} y_{i,t}}
 
-A negative value in Eq. (2) means the method forecasts too little, which empties shelves; a positive one means it fills them with surplus. To show how firm a difference is, the 3,000 products were redrawn 1,000 times with replacement, and the middle 95% of the resulting differences is given. The range covers the choice of products, not a different year.
+A negative value in Eq. (2) means the method forecasts too little, which empties shelves; a positive one means it fills them with surplus. To show how firm a difference is, the products and blocks of 13 weeks in a row were redrawn 2,000 times with replacement, and the middle 95% of the resulting differences is given. A product drawn in two stores was kept or dropped as one, and the blocks allow for weeks that share the same shocks. The range does not cover a different year or other kinds of stores.
 
 Products are also grouped by their demand pattern, using the usual cut-offs for how often they sell and how much the amounts vary [@sbc]: smooth, erratic, intermittent and lumpy.
 
 ## Results
 
-### 5.1 One method is close to simple smoothing; an average beats it
+### 5.1 Neither newer method clearly beats smoothing; an average does
 
-TABLE Error and bias of each method over 52 weeks and 3,000 products. || 4 and 13 weeks: error of the total of the next 4 and 13 weeks, Eq. (1). Bias: of the 4-week total, Eq. (2). Change: in the 4-week error against exponential smoothing, with the middle 95% over redrawn products. Average with: the average of smoothing and that method. Better: share of products forecast better than by exponential smoothing over the year.
+TABLE Error and bias of each method over 52 weeks and 3,000 products. || 4 and 13 weeks: error of the total of the next 4 and 13 weeks, Eq. (1). Bias: of the 4-week total, Eq. (2). Change: in the 4-week error against exponential smoothing, with the middle 95% over redrawn products and weeks. Average with: the average of smoothing and that method. Average of the two newer: gradient boosting and the pretrained model, without smoothing. Better: share of products forecast better than by exponential smoothing over the year.
 | Method | 4 weeks | 13 weeks | Bias | Change | Middle 95% | Better |
 {T2}
 
@@ -164,19 +169,19 @@ The largest step costs nothing. Moving from the 13-week average to exponential s
 
 Neither newer method improved on that by much. Gradient boosting had an error of {E_lgb} and the pretrained model {E_c2}. The differences from smoothing are about one percent or less, and their ranges include zero. Gradient boosting forecast {B_lgb} of the products better than smoothing did, the pretrained model {B_c2}.
 
-Averages did better than any single method. Smoothing averaged with the pretrained model reached {E_two}, {G_two} below smoothing; adding gradient boosting reached {E_combo}, {G_combo} below. The average of three beat smoothing in {W_combo} of the 52 weeks and in all three stores, though weeks that follow each other share most of their data. The methods make different mistakes, and averaging cancels part of them, a result found again and again for fifty years [@m5acc, @comb]. Averaging two simple methods did not do this: smoothing and slow smoothing together scored {E_simple2}. The gain is real but modest: about {PT} units fewer missed for every 100 sold.
+Averages did better than any single method. Smoothing averaged with the pretrained model reached {E_two}, {G_two} below smoothing; adding gradient boosting reached {E_combo}, {G_combo} below. The average of three beat smoothing in {W_combo} of the 52 weeks and in all three stores, though weeks that follow each other share most of their data. Averages were not singled out after the fact: every combination is in Table 2, and on the 22 forecasts made before the scored year the average of all three was already the best for four weeks ({PR3}, against {PRs} for smoothing and {PRn} for the two newer methods together). The methods make different mistakes, and averaging cancels part of them, a result found again and again for fifty years [@m5acc, @comb]. Averaging two simple methods did not do this: smoothing and slow smoothing together scored {E_simple2}. The gain is real but modest: about {PT} units fewer missed for every 100 sold.
 
 The three stores did not agree on the newer methods. In the California and Texas stores both came out 1% to 2.5% better than smoothing. In the Wisconsin store both were worse, gradient boosting {WIb} and the pretrained model {WIc} against {WIs} for smoothing. A firm cannot know beforehand which kind of store it is. The averages won in all three, which is a further argument for them: an average gives up a little of the best case and avoids the worst.
 
-Two simple ideas did badly. Last year's same week is a poor guide to a single product, because one product's week is mostly noise. And borrowing the department's seasonal pattern made smoothing slightly worse: most of these products have little season of their own, and the borrowed pattern added error.
+Two simple ideas did badly. Last year's same week is a poor guide to a single product, because one product's week is mostly noise. And borrowing the department's seasonal pattern made smoothing slightly worse: a pattern borrowed in this simple way added more error than it removed.
 
 ### 5.2 The pattern of demand sets the error, not the method
 
 FIG fig2-by-demand-pattern || Error of the four-week total by demand pattern for five methods. || Grouped bars for smooth, erratic, intermittent and lumpy products. For smooth products errors run from 25% for the average of three to 30% for the 13-week average; for erratic 37% to 45%; for intermittent 38% to 49%; for lumpy 44% to 53%. Within each pattern the average of three is lowest and the 13-week average highest. ||
 
-The same method had an error of {SM} on smooth products and {LU} on lumpy ones (Figure 5). No method closed that gap. The order of the methods hardly changed from one pattern to the next: the 13-week average last, the average of three first, and smoothing, boosting and the pretrained model close together. On lumpy and intermittent products the pretrained model was slightly worse than smoothing.
+The same method had an error of {SM} on smooth products and {LU} on lumpy ones (Figure 5). No method closed that gap. The order of the methods hardly changed from one pattern to the next: the 13-week average last, the average of three first, and smoothing, boosting and the pretrained model close together. On intermittent products the pretrained model was worse than smoothing, {INc} against {INs}, and on lumpy ones a little worse, {LUc} against {LU1}.
 
-Croston's method, made for products that sell in some weeks only, was worse here than smoothing even on those products, and it ran low. Issue 7 of this journal found it needs less stock than a moving average when demand is stable [@j7]; here demand shifts through the year, which may be the reason. TSB, a later method for the same purpose, had no such trouble.
+Croston's method, made for products that sell in some weeks only, was worse here than smoothing even on those products, and it ran low. Issue 7 of this journal found it needs less stock than a moving average when demand is stable [@j7]; here a tuned Croston had to follow changing demand with large weights. The low forecasts come from the correction built into this version, which cuts more the larger the weight. Without it the bias turned from {CRb} to {CPb}, but the error stayed at {CPe}. TSB, a later method for the same purpose, had no such trouble.
 
 **How low can the error go?** Part of the error is chance. Suppose a product sells ten units a week on average and the firm knows this exactly. Sales will still be 7 one week and 13 the next. If the sales of every product varied only as much as independent customers arriving at random would cause, a perfect knowledge of each average would still leave an error of about {FLOOR} on the four-week total. Real demand is more restless than that, so the true floor is higher. The best method here reached {E_combo}. The room for any forecasting method, however clever, is the part between the two, and nobody knows how much of it can be won.
 
@@ -184,15 +189,15 @@ This helps to read claims. A vendor who promises to halve the error on single pr
 
 ### 5.3 Further ahead, machine learning pulls away
 
-For the total of 13 weeks, about the horizon for imported goods, gradient boosting had an error of {E13_lgb} against {E13_ses} for smoothing, a fall of {D13}. The pretrained model reached {E13_c2}.
+For the total of 13 weeks, about the horizon for imported goods, gradient boosting had an error of {E13_lgb} against {E13_ses} for smoothing, a fall of {D13} (range {R13}). The pretrained model reached {E13_c2}.
 
-Part of that lead comes from a weak rival. Smoothing hardly beat the plain 13-week average at this range ({E13_ma13}). Its weights were chosen for the week ahead, and a level that reacts quickly to last month is a poor guide to the next quarter. Slow smoothing did better, {E13_ses10}, and the average of the two smoothings reached {E13_simple2}, as good as the pretrained model. Against that average, gradient boosting was ahead by {D13s}. So the advice to replace the moving average by smoothing holds for short horizons. For long ones the smoothing has to be slow.
+Part of that lead comes from a weak rival. Smoothing hardly beat the plain 13-week average at this range ({E13_ma13}). Its weights were chosen for the week ahead, and a level that reacts quickly to last month is a poor guide to the next quarter. Slow smoothing did better, {E13_ses10}, and the average of the two smoothings reached {E13_simple2}, as good as the pretrained model. Against that average, gradient boosting was ahead by {D13s}, with a range from {R13s}: a lead, but not a sure one. The best result at this range was the average of the two newer methods, {E13_new}. With all three it was {E13_combo}. So the advice to replace the moving average by smoothing holds for short horizons. For long ones the smoothing has to be slow.
 
 What is left of the lead comes mostly from knowing the season. The model was trained again without last year's sales, the week of the year or any holiday and event. Over 13 weeks its error rose to {E13_nc}, barely ahead of the average of the two smoothings. Over four weeks it rose to {E4_nc}, and smoothing was better. A firm whose sales have little season should expect less from it.
 
 ### 5.4 Check the bias before trusting the error
 
-Gradient boosting ran low by {BI_lgb} over four weeks and {BI13_lgb} over 13. The cause was not found; sales over the test year hardly grew. A bias of this size does not show in the error at all, and a buyer who follows the forecast would be a little short of everything.
+Gradient boosting ran low by {BI_lgb} over four weeks and {BI13_lgb} over 13. A likely cause is a trend that ended. Sales of these products fell by {GB} in the year before the test and held steady in the test year. The model had probably learned that sales drift down. It ran lowest in the Wisconsin store, whose sales grew by {GW}. Refitting every quarter did not cure this. A bias of this size does not show in the error at all, and a buyer who follows the forecast would be a little short of everything.
 
 The pretrained model shows the trap more plainly. Used with its default output, the median, it had almost the same four-week error ({E_c2med}, against {E_c2} for the mean) but a bias of {BI_c2med} instead of {BI_c2}. A buyer who looked only at the error would see no difference, and would order {BIA} too little on average.
 
@@ -200,15 +205,15 @@ The pretrained model shows the trap more plainly. Used with its default output, 
 
 A small firm may have far fewer than 1,000 products. The gradient boosting model was therefore trained again on smaller ranges, drawn at random, and scored against smoothing on the same products (Figure 6, left).
 
-With 50 products the trained model was typically {M50} worse than smoothing, and with 100 it was {M100} worse; it won in 4 of 42 trials of these two sizes. At 300 products the two were level, with six wins and six losses. With 1,000 products and more it had a small lead in the middle one of the three stores, and in the Wisconsin store it had none even with the full range. The results at 50 products also swing widely, from 2% better to 55% worse, so a trial on a small range says little about what the model can do.
+With 50 products the trained model was typically {M50} worse than smoothing, and with 100 it was {M100} worse; it won in 4 of 42 trials of these two sizes. At 300 products the two were level, with six wins and six losses. With 1,000 products and more it had a small lead in the middle one of the three stores, and in the Wisconsin store it had none even with the full range. The results at 50 products also swing widely, from 2% better to 55% worse, so a trial on a small range says little about what the model can do. Lighter settings, tried afterwards, helped a little: {L50} worse with 50 products and {L100} with 100, with {LW} wins in the 42 trials.
 
 A likely reason is that such a model learns from products together. Each one adds examples of what follows a slow month or a price cut. With few products there is not enough to learn from, and the model finds patterns in noise. Exponential smoothing treats every product alone and does not have this problem.
 
-**One year of history is not enough either.** When everything older than 52 weeks was removed from the data, for both methods, the trained model with 1,000 products was {Y1} worse than smoothing in the middle store, and worse in all three (Figure 6, right). With two years it was slightly better in two stores and worse in the third, about as with four.
+**One year of history is not enough either.** When everything older than 52 weeks was removed from the data, for both methods, the trained model with 1,000 products was worse than smoothing in all three, by {Y1lo} to {Y1hi} (Figure 6, right). With two years it was slightly better in two stores and worse in the third, about as with four.
 
 The pretrained model learned from other series before it met the firm. It looks at one product at a time, so its accuracy does not depend on how many products the firm has. For a firm with fewer than a few hundred products, or with a single year of records, it is the one of the two to try first, though it was not tested here on shortened histories.
 
-FIG fig3-how-much-data || Error of gradient boosting against exponential smoothing on the same products, by number of products and by years of history. Each dot is one trained model. || Left, dots for ranges of 50, 100, 300, 1,000 and about 2,600 products, with the error change against smoothing on the vertical axis. At 50 products the dots spread from minus 2% to plus 55% with a median near plus 9%; at 100 the median is near plus 6%; at 300 near plus 1%; at 1,000 and 2,600 just below zero. Right, three stores each with one, two and about four years of history: medians near plus 5%, minus 1% and minus 1%, with one store clearly above zero in each case. ||
+FIG fig3-how-much-data || Error of gradient boosting against exponential smoothing on the same products, by number of products and by years of history. Each dot is one trial, scored on 13 forecasts, with the model refitted every 16 weeks. || Left, dots for ranges of 50, 100, 300, 1,000 and about 2,600 products, with the error change against smoothing on the vertical axis. At 50 products the dots spread from minus 2% to plus 55% with a median near plus 9%; at 100 the median is near plus 6%; at 300 near plus 1%; at 1,000 and 2,600 just below zero. Right, three stores each with one, two and about four years of history: medians near plus 5%, minus 1% and minus 1%, with one store clearly above zero in each case. ||
 
 ## Discussion
 
@@ -228,7 +233,7 @@ None of the methods knows that a customer has won a contract or that a competito
 
 - **Supermarket sales.** The products are food, household and hobby goods sold to consumers. Business customers order less often and in larger lots. Error levels will differ; the ranking of methods may too.
 - **Sales, not demand.** When a shelf was empty the data show low sales, and no method can tell the two apart [@fildes22].
-- **One year, one country.** The scored weeks run over one year. The ranges in Table 2 do not cover another year with different shocks.
+- **One year, one country, three stores.** The scored weeks run over one year. The ranges in Table 2 do not cover another year with different shocks, and three stores are too few to say how much stores differ.
 - **One model of each kind.** Other pretrained models exist and new ones appear often. The gradient boosting model was tuned lightly on purpose. Chronos-2 can also take prices and calendars as inputs, which was not tried. It is the average of the methods, not the order among them, that this test supports best.
 - **Weekly totals.** Daily or monthly forecasts may rank the methods differently.
 - **No new products.** Every product had at least a year of sales. A product launched last month has no history for any of these methods to use, and needs judgement or the sales of a similar item.
@@ -249,8 +254,8 @@ On 3,000 products from three stores, forecast weekly for a year:
 - Replacing a 13-week average with exponential smoothing cut the four-week error by {D_ma}.
 - Gradient boosting and a pretrained model, used alone, were within about one percent of smoothing for four weeks ahead.
 - Averaging smoothing with the pretrained model cut the error by a further {G_two}, and adding gradient boosting made it {G_combo}.
-- Over 13 weeks gradient boosting was {D13} better than the usual smoothing and {D13s} better than an average of a fast and a slow one.
-- The trained model needed several hundred products and at least two years of history. With 100 products it was {M100} worse than smoothing, and with one year of history {Y1} worse.
+- Over 13 weeks gradient boosting was {D13} better than the usual smoothing and {D13s} better than an average of a fast and a slow one, the second with a wide range. Its average with the pretrained model did best.
+- The trained model needed several hundred products and at least two years of history. With 100 products it was {M100} worse than smoothing, and with one year of history {Y1lo} to {Y1hi} worse.
 
 Whether a few percent of accuracy matters depends on what the forecast is used for. The next paper puts these forecasts to work on orders and stock.
 
@@ -262,13 +267,18 @@ Whether a few percent of accuracy matters depends on what the forecast is used f
 
 _p = lambda x, d=1: f"{100 * x:.{d}f}%".replace("-", "−")
 _A = _R["all"]; _CL = _R["class"]; _g = lambda a, b, k="wape4": (_A[b][k] - _A[a][k]) / _A[b][k]
-_NM = dict(snaive="Same week last year", naive="Last week", sba="Croston (SBA)", ma13="13-week average", ses10="Slow smoothing", ma4="4-week average", sess="Smoothing + season", ses="Exponential smoothing", tsb="TSB", c2="Chronos-2 (pretrained)", lgb="Gradient boosting", two="Average with pretrained", twol="Average with boosting", combo="Average of all three")
-_ci = lambda k: "– | –" if k == "ses" else f"{100 * _A[k]['vs_ses'][1]:+.1f}% | {100 * _A[k]['vs_ses'][0]:.1f} to {100 * _A[k]['vs_ses'][2]:.1f}".replace("-", "−")
-_T2 = "\n".join(f"| {n} | {_p(_A[k]['wape4'])} | {_p(_A[k]['wape13'])} | {_p(_A[k]['bias'])} | {_ci(k)} | {'–' if k == 'ses' else _p(_A[k]['beats_ses'], 0)} |" for k, n in _NM.items())
+_NM = dict(snaive="Same week last year", naive="Last week", sba="Croston (SBA)", ma13="13-week average", ses10="Slow smoothing", ma4="4-week average", sess="Smoothing + season", ses="Exponential smoothing", tsb="TSB", c2="Chronos-2 (pretrained)", lgb="Gradient boosting", two="Average with pretrained", twol="Average with boosting", new2="Average of the two newer", combo="Average of all three")
+_rg = lambda k: _Q["ranges"][k + "|ses|4"]; _mi = lambda x: x.replace("-", "−")
+_ci = lambda k: "– | –" if k == "ses" else _mi(f"{100 * _rg(k)[0]:+.1f}% | {100 * _rg(k)[1]:.1f} to {100 * _rg(k)[2]:.1f}")
+_T2 = "\n".join(f"| {n} | {_p(_A[k]['wape4'])} | {_p(_A[k]['wape13'])} | {_p(_A[k]['bias'])} | {_ci(k)} | {'–' if k == 'ses' else _p(_A[k]['beats_ses'], 0)} |" for k, n in _NM.items() if k != "new2" or not _A.setdefault(k, dict(wape4=_Q["test"][k]["e4"], wape13=_Q["test"][k]["e13"], bias=_Q["test"][k]["b4"], beats_ses=_Q["new2_beats"])) is None)
 _rel = lambda r: r["lgb"] / r["ses"] - 1
 _by = lambda n, y=9: [_rel(r) for r in _C if r["years"] == y and (r["n"] == n or (n == 0 and r["n"] > 2000))]
 _md = lambda n, y=9: (lambda v: _p(abs(v), 0) if abs(v) >= .02 else _p(abs(v)))(float(np.median(_by(n, y))))
-_sub = dict(T2=_T2, IL=_p(_CL["Intermittent"]["sales"] + _CL["Lumpy"]["sales"], 0), E_ma13=_p(_A["ma13"]["wape4"]), E_ses=_p(_A["ses"]["wape4"]), E_lgb=_p(_A["lgb"]["wape4"]), E_c2=_p(_A["c2"]["wape4"]), E_two=_p(_A["two"]["wape4"]), E_combo=_p(_A["combo"]["wape4"]), E_c2med=_p(_A["c2med"]["wape4"]),
+_y1 = sorted(_by(1000, 1)); _li = lambda n: [_rel(r) for r in _C3["light"] if r["n"] == n]; _r13 = lambda k: _Q["ranges"][k]
+_pr = lambda v: f"{abs(100 * v[2]):.0f}% to {abs(100 * v[1]):.0f}%"
+_sub = dict(T2=_T2, UNIQ=f"{_Q['products']:,}", PR3=_p(_Q["pre"]["combo"]), PRs=_p(_Q["pre"]["ses"]), PRn=_p(_Q["pre"]["new2"]), INc=_p(_CL["Intermittent"]["c2"], 0), INs=_p(_CL["Intermittent"]["ses"], 0), LUc=_p(_CL["Lumpy"]["c2"], 0), LU1=_p(_CL["Lumpy"]["ses"], 0),
+    CRb=_p(_A["sba"]["bias"], 0), CPb="+" + _p(_Q["croston_plain"]["b4"], 0), CPe=_p(_Q["croston_plain"]["e4"], 0), R13=_pr(_r13("lgb|ses|13")), R13s=_pr(_r13("lgb|simple2|13")), E13_new=_p(_Q["test"]["new2"]["e13"]), E13_combo=_p(_A["combo"]["wape13"]), GB=_p(abs(_Q["drift"]["growth_before"]), 0), GW=_p(_Q["store_growth"]["WI_3"], 0),
+    Y1lo=_p(_y1[0], 0), Y1hi=_p(_y1[-1], 0), L50=_p(float(np.median(_li(50))), 0), L100=_p(float(np.median(_li(100))), 0), LW=sum(x < 0 for x in _li(50) + _li(100)), TRIM="made no difference", IL=_p(_CL["Intermittent"]["sales"] + _CL["Lumpy"]["sales"], 0), E_ma13=_p(_A["ma13"]["wape4"]), E_ses=_p(_A["ses"]["wape4"]), E_lgb=_p(_A["lgb"]["wape4"]), E_c2=_p(_A["c2"]["wape4"]), E_two=_p(_A["two"]["wape4"]), E_combo=_p(_A["combo"]["wape4"]), E_c2med=_p(_A["c2med"]["wape4"]),
     D_ma=_p(_g("ses", "ma13"), 0), G_two=_p(_g("two", "ses"), 0), G_combo=_p(_g("combo", "ses"), 0), B_lgb=_p(_A["lgb"]["beats_ses"], 0), B_c2=_p(_A["c2"]["beats_ses"], 0), PT=f"{100 * (_A['ses']['wape4'] - _A['combo']['wape4']):.1f}", SM=_p(_CL["Smooth"]["ses"], 0), LU=_p(_CL["Lumpy"]["ses"], 0),
     E13_lgb=_p(_A["lgb"]["wape13"]), E13_ses=_p(_A["ses"]["wape13"]), E13_c2=_p(_A["c2"]["wape13"]), D13=_p(_g("lgb", "ses", "wape13"), 0), BI_lgb=_p(abs(_A["lgb"]["bias"]), 0), BI13_lgb=_p(abs(_A["lgb"]["bias13"]), 0), BI_c2med=_p(_A["c2med"]["bias"], 0), BI_c2=_p(_A["c2"]["bias"], 0), BIA=_p(abs(_A["c2med"]["bias"]), 0),
     M50=_md(50), M100=_md(100), M300=_md(300), M1000=_md(1000), MALL=_md(0), D_ma4=_p(_g("ses", "ma4"), 0), W_combo=int((np.array(_R["origin"]["combo"]) < np.array(_R["origin"]["ses"])).sum()), E_simple2=_p(_A["simple2"]["wape4"]), E13_ma13=_p(_A["ma13"]["wape13"]), E13_ses10=_p(_A["ses10"]["wape13"]), E13_simple2=_p(_A["simple2"]["wape13"]), D13s=_p(_g("lgb", "simple2", "wape13"), 0), ILN=_p((_CL["Intermittent"]["n"] + _CL["Lumpy"]["n"]) / 3000, 0), FLOOR=_p(_R["floor"], 0), WIb=_p(_R["store"]["WI_3"]["lgb"]), WIc=_p(_R["store"]["WI_3"]["c2"]), WIs=_p(_R["store"]["WI_3"]["ses"]), Y1=_md(1000, 1), Y2=_md(1000, 2), AB=_p((_AB["ses|13"] - _AB["nocal|13"]) / (_AB["ses|13"] - _AB["lgb|13"]), 0), E13_nc=_p(_AB["nocal|13"]), E4_nc=_p(_AB["nocal|4"]))
@@ -281,6 +291,6 @@ ABSTRACT = (
     "Every method forecast the next 13 weeks at the end of each of 52 weeks. "
     f"The largest gain was free: replacing a 13-week average with exponential smoothing cut the error of the four-week total by {_sub['D_ma']}. Used alone, gradient boosting and "
     f"the pretrained model Chronos-2 were within about one percent of smoothing. Averaging smoothing with the pretrained model cut the error by a further {_sub['G_two']}, and adding gradient boosting made it {_sub['G_combo']}. "
-    f"For the total of 13 weeks, gradient boosting cut the error by {_sub['D13']}, but only by {_sub['D13s']} against a mix of fast and slow smoothing. Trained on 100 products instead of 1,000, gradient boosting was {_sub['M100']} worse than smoothing, and with a single year of history {_sub['Y1']} worse. "
+    f"For the total of 13 weeks, gradient boosting cut the error by {_sub['D13']}, but only by {_sub['D13s']} against a mix of fast and slow smoothing. Trained on 100 products instead of 1,000, gradient boosting was {_sub['M100']} worse than smoothing, and with a single year of history {_sub['Y1lo']} to {_sub['Y1hi']} worse. "
     "Error alone can mislead: the pretrained model's default output, the median, had the same error as its mean but ran low by "
     f"{_sub['BIA']}. For a small firm, exponential smoothing comes first, a pretrained model as a second opinion comes next, and a trained model comes last, mainly for long horizons.")

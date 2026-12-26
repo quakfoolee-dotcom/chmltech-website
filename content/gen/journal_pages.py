@@ -360,7 +360,7 @@ def build(ns):
     {secs}
     <section class="j-sec j-refs" id="references"><h2>References</h2><ol>{refs}</ol></section>
     <section class="j-cite-box"><h2>How to cite this article</h2><p>{cite_txt}</p>
-      {f'<p class="j-revnote">This article was first published on {_date(d["published"])}. The revised edition of {_date(d["revised"])} expands the original, corrects technical errors and adds verified references.</p>' if is_rev else ''}</section>
+      {f'<p class="j-revnote">This article was first published on {_date(d["published"])}. The revised edition of {_date(d["revised"])} {d.get("revision_note") or "expands the original, corrects technical errors and adds verified references."}</p>' if is_rev else ''}</section>
   </article>
   <aside class="aside-sticky j-aside">
     <nav class="card j-toc" aria-label="Contents"><p class="eyebrow">Contents</p><ol>{toc}</ol></nav>

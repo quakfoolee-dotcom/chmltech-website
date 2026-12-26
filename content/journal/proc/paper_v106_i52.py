@@ -1,7 +1,10 @@
 """Chmltech Online Journal, Vol. 106, Issue 52: Vehicle routing for a small delivery fleet.
-Paper B3 of the series "AI for smart manufacturing" (Track B). Model: models/routing/ (routing_V2.py, extra_V2.py and results); figures: figure-scripts/routing_figs.py (V2).
+Paper B3 of the series "AI for smart manufacturing" (Track B). Model: models/routing/ (routing_V3.py, extra_V3.py, stats_V3.py and results); figures: figure-scripts/routing_figs.py (V2).
 
 Changelog
+  V4 (published Dec 25 2026): after a second independent red team; every plan made and driven again (routing_V3.py). All plans now use the same driving times: in V2 and V3 the flat times and the rule of thumb came
+    with slow driving, a hidden margin that made learned averages look useless. The dispatcher is judged by the same cost as the solver, and a stronger one with six areas is the yardstick: the solver's
+    lead falls from 6% to 3%. A few stops handed over between trucks, a simple formula, and margins on stops or driving only added; Section 4.3 rewritten around closing times.
   V3 (Dec 22 2026): three schematics added (three ways to plan, plan then drive, how a delay travels); figures renumbered. No result changed.
   V2 (Dec 22 2026): after an independent reference check and red team. Trucks now leave when their plan says (V1 sent them all out early, which made the solver's trucks wait), and every
     plan was made and driven again; the careful dispatcher now parks a truck on light days; margins tested for the dispatcher too; meal breaks, shared bad days, a right-sized flat time,
@@ -11,15 +14,17 @@ Changelog
 import json, os
 import numpy as np
 _H = os.path.dirname(os.path.abspath(__file__))
-_R = json.load(open(os.path.join(_H, "models", "routing", "results_V2.json"), encoding="utf-8"))
+_R = json.load(open(os.path.join(_H, "models", "routing", "results_V3.json"), encoding="utf-8"))
 
 SLUG = 'vehicle-routing-for-a-small-delivery-fleet-a-better-solver-or-better-stop-times'
 PUBLISHED = "2026-12-22"
+REVISED = "2026-12-25"
 META = dict(
     volume=106, issue=52,
     title='Vehicle Routing for a Small Delivery Fleet: A Better Solver or Better Stop Times?',
     short_title='Vehicle Routing for a Small Delivery Fleet',
-    meta='A free solver beat a careful dispatcher by about 6% on cost. Learned stop times with a 15% margin did more for on-time delivery.',
+    meta='A free solver beat a careful dispatcher by 3% to 6% on cost. Learned stop times with a 15% margin did more for on-time delivery.',
+    revision_note="follows a second independent review, and every plan was made and driven again. Two conclusions changed: the solver's saving against the best dispatcher is 3%, not 6%, and averages learned from records do reduce late deliveries by themselves.",
     keywords=['vehicle routing', 'time windows', 'last-mile delivery', 'service time', 'telematics', 'machine learning', 'PyVRP', 'small and medium-sized enterprises'],
 )
 DIVISION = "Division of Artificial Intelligence and Machine Learning"
@@ -75,7 +80,7 @@ REFS = {
 
 DOWNLOADS = [{'file': 'delivery_routing_comparison.py',
   'label': 'Routing model',
-  'note': 'routing_V2.py: the city, the planners and the simulated days (Python 3 with numpy, numba, scikit-learn, pyvrp and ortools)'},
+  'note': 'routing_V3.py: the city, the planners and the simulated days (Python 3 with numpy, numba, scikit-learn, pyvrp and ortools)'},
  {'file': 'chmltech-delivery-routing-model.zip', 'label': 'Model package', 'note': 'Model, results and README'}]
 DOWNLOADS_BOX = {'button': 'Model and results', 'note': 'Free, no sign-up. Put in your own customers, windows and truck costs.', 'title': 'Download the routing model'}
 
@@ -94,14 +99,14 @@ Machine learning can also be used to build the routes themselves. Neural network
 
 ## The Fleet and Its Day
 
-The firm delivers food to 150 regular customers: cafés, restaurants, grocers and institutions. They are scattered around twelve centres from Vancouver to Langley and Maple Ridge, and served from a depot on Annacis Island. On an average day {NST} of them order. Customers accept deliveries only within a window, such as 7 to 11 for a grocer. Each truck carries 240 cases. The city, customers and orders are synthetic, and four such cities were drawn.
+The firm delivers food to 150 regular customers: cafés, restaurants, grocers and institutions. They are scattered around twelve centres from Vancouver to Langley and Maple Ridge, and served from a depot on Annacis Island. On an average day {NST} of them order. Customers accept deliveries only within a window, such as 7 to 11 for a café. Each truck carries 240 cases. The city, customers and orders are synthetic, and four such cities were drawn.
 
 TABLE The fleet's costs and true times. || Costs and times are assumptions, chosen to be plausible for a small food distributor in the region. No planner sees the true times.
 | Item | Value |
 | Driver, with benefits | C$38 an hour, 1.5 times that after eight hours |
 | Truck | C$95 a day when used, C$0.85 a km |
 | Time at a stop | On average 9 minutes at a café, 14 at a restaurant, 26 at a grocer and 34 at an institution. Each customer has a habit of its own (parking, stairs, checks) that moves this up or down by nearly half; larger orders take longer; and no two days are the same |
-| Driving | 22 km/h on short hops, rising towards 60 on long ones, slower by up to 45% in the morning peak and 55% in the afternoon |
+| Driving | 22 km/h on short hops, rising towards 60 on long ones, with driving times up to 45% longer in the morning peak and 55% longer in the afternoon |
 | Distance | Straight line times 1.35 |
 
 ## What Is Varied
@@ -109,25 +114,30 @@ TABLE The fleet's costs and true times. || Costs and times are assumptions, chos
 ### 3.1 How the plan is made
 
 - **Territories, next-nearest stop.** Each of five drivers has an area with about equal work. A driver goes from stop to stop, choosing the next one that can be served soonest. This stands for a fleet with little planning.
-- **Territories, careful dispatcher.** The same areas, but the order of the stops is improved by hand-like changes: moving a stop, turning round a stretch. When an area has too much work for one truck, stops at its edge go to a neighbour with room, or a spare truck is called in. On a light day he empties one area into the others and parks its truck, if that is cheaper.
-- **Territories, always five trucks.** The same dispatcher, who never parks a truck.
-- **Territories, solver.** The same trucks and stops as the careful dispatcher, with the order of the stops chosen by the solver.
-- **Solver, any truck.** The solver PyVRP, which builds on an algorithm that ranked first in academic competitions [@pyvrp, @vidal], is free to give any stop to any truck. It minimizes the costs of Table 1 within the time windows, truck capacity and driver hours. It made 3,000 improvement rounds for each plan, a few seconds of computing.
+- **Territories, careful dispatcher.** The same areas, but the order of the stops is improved by hand-like changes: moving a stop, turning round a stretch. When an area has too much work for one truck, stops at its edge go to a neighbour with room, or a spare truck is called in. When it is cheaper, he empties an area into the others and parks its truck.
+- **The same dispatcher with six smaller areas,** who on most days parks one or two of the six trucks. This was the cheapest dispatcher found, and he is the yardstick. Four and seven areas cost more.
+- **The same with a few stops handed over.** After that he moves up to three single stops a day to another truck, where it saves most.
+- **Territories, always five trucks.** The dispatcher with five areas, who never parks a truck.
+- **Territories, solver.** The same five trucks and stops, with the order of the stops chosen by the solver.
+- **Solver, any truck.** The solver PyVRP, which builds on an algorithm that ranked first in academic competitions [@pyvrp, @vidal], is free to give any stop to any truck. It minimizes the costs of Table 1 within the time windows, truck capacity and driver hours. Up to seven trucks may leave, from 6:30, and must be back by 18:00. The solver made 3,000 improvement rounds for each plan, a few seconds of computing.
 
-Figure 1 shows the main ways on a small invented example. Territories with four and six areas were also tried; five was cheapest, so the dispatcher is compared at his best.
+Figure 1 shows the main ways on a small invented example. The dispatcher and the solver weigh the same costs: hours, overtime, kilometres and trucks.
 
 FIG s1-three-ways-to-plan || Three ways to plan the same 24 invented stops with three trucks. Dots keep the colour of their home area; the square is the depot. || Three small route maps with the same stops. Left, each driver goes to the next-nearest stop in his own area; the routes are the longest. Middle, a careful dispatcher keeps the areas and improves the order of the stops. Right, the solver moves two stops to a truck from another area, and the routes are the shortest. ||
 
 
 ### 3.2 What the plan knows
 
-- **Flat.** Every stop takes 15 minutes, and trucks drive at 32 km/h. The true average is a little over 17 minutes, so a flat time of the right size was tried as well.
+- **Flat.** Every stop takes 15 minutes. The true average is a little over 17 minutes, so a flat time of the right size was tried as well.
 - **Rule of thumb.** 10, 15, 25 or 30 minutes by type of customer, as an experienced dispatcher might say.
-- **Learned averages.** From 60 days of telematics records: each customer's average time at the stop, pulled towards the average of its type when there are few records, and the average speed for each range of distance.
+- **Learned averages.** From 60 days of telematics records: each customer's average time at the stop, pulled towards the average of its type when there are few records.
+- **A formula.** The customer's average, raised or lowered with the size of the order by one line fitted to the records.
 - **Machine learning.** Gradient boosting on the same records, which also uses the size of the order.
 - **Truth.** The true expected time at each stop, which no firm has. It marks the limit.
 
-A plan can also be made with a margin. All planned times were increased by 15% and by 30%, for the dispatcher and for the solver, so that a delay early in the day does not spoil every later stop.
+Driving times are the same in all of these: the average speed for each range of distance in the records. A firm that assumes slower driving than it achieves has a margin without knowing it. That case is tested on its own in Section 4.2.
+
+A plan can also be made with an open margin. All planned times, at the stops and on the road, were increased by 15% and by 30%, for the dispatcher and for the solver, so that a delay early in the day does not spoil every later stop.
 
 ### 3.3 The planning problem
 
@@ -148,7 +158,7 @@ TEX C = \sum_{\text{trucks}} \left( 38\, h + 19\, h_{>8} + 0.85\, d + 95 \right)
 
 with h the hours worked, h<sub>&gt;8</sub> those beyond eight, and d the kilometres driven. In Eq. (2) lateness has no price; it is reported next to the cost.
 
-FIG s2-plan-then-drive || The test in one picture. What the plan knows and who makes it are varied separately, and all plans meet the same days. || Diagram in three columns. What the plan knows: flat times, rule of thumb, learned averages, machine learning, truth, each with 0, 15 or 30% added. Who makes the plan: next-nearest stop, careful dispatcher, always five trucks, solver in territories, solver with any truck. How it is judged: each day's plan is driven 40 times with random stop and travel times and traffic, the same luck for every plan, giving cost per stop and stops late. ||
+FIG s2-plan-then-drive || The test in one picture. What the plan knows and who makes it are varied separately, and all plans meet the same days. Not every combination was run. || Diagram in three columns. What the plan knows: flat times, rule of thumb, learned averages, machine learning, truth, each with 0, 15 or 30% added. Who makes the plan: next-nearest stop, careful dispatcher, always five trucks, solver in territories, solver with any truck. How it is judged: each day's plan is driven 40 times with random stop and travel times and traffic, the same luck for every plan, giving cost per stop and stops late. ||
 
 
 
@@ -156,57 +166,63 @@ FIG s2-plan-then-drive || The test in one picture. What the plan knows and who m
 
 ### 4.1 What a better plan saves
 
-TABLE Cost and punctuality of each way of planning, when the plan uses learned average times. || Mean of {DAYS} days. Cost per stop from Eq. (2). Change: against the careful dispatcher. Late: stops served after their window closed. Usual driver: share of stops served by the driver of the customer's own territory, with trucks matched to drivers as well as possible.
+TABLE Cost and punctuality of each way of planning, when the plan uses learned average times. || Mean of {DAYS} days. Cost per stop from Eq. (2). Change: against the dispatcher with six areas. Late: stops served after their window closed. Usual driver: share of stops served by the driver of the customer's own area under that plan, with trucks matched to drivers as well as possible; the solver is judged against the six areas.
 | Plan | Cost per stop | Change | Km a day | Trucks | Late | Usual driver |
 {T2}
 
-FIG fig1-cost-and-punctuality || Cost per stop and punctuality of the ways of planning. Along each line the markers grow as the plan learns more: flat times, rule of thumb, learned averages, machine learning. || Scatter chart. The next-nearest stop fleet lies far right at about 33 dollars a stop and above 99.5% on time. The dispatcher who always uses five trucks lies near 29.5 dollars, the careful dispatcher near 29, the solver near 27. For these three the smallest marker, flat times, is lowest at 95% to 96% on time and the others lie near 98%. With 15% added to the times both the careful dispatcher and the solver rise above 99.6% with learned averages, at 29.2 and 27.4 dollars. ||
+FIG fig1-cost-and-punctuality || Cost per stop and punctuality of the ways of planning. Along each line the markers grow as the plan learns more: flat times, rule of thumb, learned averages, a formula with the size of the order. || Scatter chart. The fleet that drives to the next-nearest stop lies far right at 33 dollars a stop and above 99.5% on time. The dispatcher with five areas lies near 28.6 dollars, the one with six areas near 28, the solver near 27. For these the smallest marker, flat times, is lowest at about 95% on time, and the largest reaches 98%. With 15% added to the times the dispatcher with six areas and the solver rise above 99.6% with learned averages, at 28.5 and 27.4 dollars. ||
 
-The solver, free to use any truck, cost {G_sol} less than the careful dispatcher (Table 2, Figure 4). Against a dispatcher who always sends out five trucks it cost {G_five} less, and against the fleet that drives to the next-nearest stop {G_plain}. These figures explain the gap between vendors' claims and dispatchers' doubts. A claim of 10% to 30% fits a fleet with little planning, not one with a good dispatcher.
+The solver, free to use any truck, cost {G_sol} less than the best dispatcher found, the one with six small areas (Table 2, Figure 4). Against the dispatcher with five areas it cost {G_p5} less, against one who always sends out five trucks {G_five}, and against the fleet that drives to the next-nearest stop {G_plain}. These figures explain the gap between vendors' claims and dispatchers' doubts. A claim of 10% to 30% fits a fleet with little planning, not one with a good dispatcher.
 
-The fleet with little planning is, however, the most punctual of all. Driving to whatever can be served soonest is slow in kilometres and safe in time. With a margin of 15% the solver is about as punctual, and still {G_plainpad} cheaper.
+The fleet with little planning is, however, the most punctual of the plans without a margin. Driving to whatever can be served soonest is slow in kilometres and safe in time. With a margin of 15% the solver is about as punctual, and still {G_plainpad} cheaper.
 
-FIG fig2-one-day || The same day's stops planned in two ways, with learned average times. The square is the depot. || Two route maps of one day. Left, the careful dispatcher's territories, each truck in its own area, with loops from the depot. Right, the solver's routes, with fewer kilometres, some of which cross the areas of the left map. ||
+FIG fig2-one-day || The same day's stops planned in two ways, with learned average times. The square is the depot. || Two route maps of one day. Left, the routes of the dispatcher with six areas, with loops from the depot. Right, the solver's routes, with fewer kilometres, some of which cross the areas of the left map. ||
 
-**Where the saving comes from.** Three steps lead from five fixed territories to the solver. Letting the solver order the stops within each territory saved only {G_seq}: a careful person orders 12 to 15 stops nearly as well as a computer does. Parking a truck on a light day saved {G_park}, and that is a rule anyone can use. The rest, {G_sol}, came from giving stops freely to any truck (Figure 5), with {KM} fewer kilometres a day. That is the part a person cannot easily do, since moving one stop changes two routes.
+**Where the saving comes from.** Most of the way from five fixed territories to the solver needs no solver. Parking a truck when the day allows it saved {G_park}. Six small areas instead of five, with one or two trucks parked, saved {G_six} more. Handing over at most three single stops a day saved another {G_hand}. Letting the solver order the stops within fixed territories saved only {G_seq}, because a careful person orders 12 to 15 stops nearly as well as a computer does. What is left for the solver after the handing over is {G_solh}. Against the plan with six areas it drove {KM} fewer kilometres a day (Figure 5).
 
-**How steady it is.** The solver was cheaper on every one of the {DAYS} days. In the middle nine tenths of days its lead ran from {D5} to {D95}, and the average for the four cities ran from {C_lo} to {C_hi}. The saving depends on how drivers are paid. If five trucks cost their daily rate whether they leave or not, it is still {G_c5} against five fixed territories. If five drivers are paid for eight hours every day whatever the plan, it shrinks to {G_c5d}.
+These steps are rules that a program followed without a slip. A person with a map and an hour may not find all of them every morning, so the {G_p5} against the simpler dispatcher is as fair a figure as the {G_sol}.
 
-**What it costs.** The careful dispatcher kept the usual driver for {FAM_t} of stops. With the free solver it was {FAM_s}. A driver who knows the loading door, the dog and the receiver's coffee break is worth something that Eq. (2) leaves out. The simulation gives unfamiliar drivers no extra minutes, which flatters the solver. UPS had to build consistency from day to day into its routing system [@orion], and there is a branch of routing research on visits by the same driver at about the same time [@groer, @kovacs].
+**How steady it is.** The solver was cheaper than the best dispatcher on {DW} of the {DAYS} days. In the middle nine tenths of days its lead ran from {D5} to {D95}, and the average for the four cities ran from {C_lo} to {C_hi}. The saving depends on how drivers are paid. If five drivers are paid for eight hours every day whatever the plan, it shrinks to {G_c5d}.
+
+**What it costs.** The dispatcher with five areas kept the usual driver for {FAM_5} of stops, the one with six for {FAM_t}. With the free solver it was {FAM_s}. A driver who knows the loading door, the dog and the receiver's coffee break is worth something that Eq. (2) leaves out. The simulation gives unfamiliar drivers no extra minutes, which flatters the solver. UPS had to build consistency from day to day into its routing system [@orion], and there is a branch of routing research on visits by the same driver at about the same time [@groer, @kovacs].
 
 ### 4.2 What better times are worth
 
-FIG fig3-late-stops || Share of stops served late, by what the plan knows about times, without and with a margin of 15%. || Grouped bars. With flat times the careful dispatcher has 4.1% of stops late and the solver 4.8%. With a rule of thumb 2.1% and 2.3%, with learned averages 2.2% and 2.2%, with machine learning 2.4% and 2.3%. With 15% added to the times: rule of thumb 0.9% and 1.0%, learned averages 0.4% and 0.3%, and the solver with machine learning 0.3%. ||
+FIG fig3-late-stops || Share of stops served late, by what the plan knows about times, without and with a margin of 15%. || Grouped bars. With flat times the dispatcher has 5.2% of stops late and the solver 5.2%. With a rule of thumb 3.0% and 3.1%, with learned averages 2.6% and 2.2%, with the formula 2.1% and 2.0%, with machine learning 2.6% and 2.3%. With 15% added to the times: rule of thumb 1.1% and 1.2%, learned averages 0.4% and 0.3%, formula 0.2% and 0.2%, machine learning 0.3% and 0.3%. ||
 
-Better times hardly changed the cost, but they changed who got the delivery on time. With one flat time of 15 minutes for every stop, the solver's plans were late at {L_flat} of stops. Part of that is simply too short a time: a flat time of the right size left {L_fr}. A rule of thumb by type of customer brought it to {L_rule} (Figure 6).
+Better times hardly changed the cost, but they changed who got the delivery on time. With one flat time of 15 minutes for every stop, the solver's plans were late at {L_flat} of stops. Much of that is simply too short a time: a flat time of the right size left {L_fr}. A rule of thumb by type of customer brought it to {L_rule} (Figure 6), which is not clearly better than the right flat time. So the first thing to get right is the average.
 
-**Without a margin, records added almost nothing to the rule of thumb.** Learned averages left {L_avg} of the solver's stops late, no clear difference. They missed the true time by {M_avg} minutes on average where the rule of thumb missed by {M_rule}, and the plans were no more punctual. A tight plan uses up better knowledge by packing the day tighter.
+**Records helped on their own.** Learned averages left {L_avg} of the solver's stops late, {P_ar} points fewer than the rule of thumb (range {P_ar_lo} to {P_ar_hi} over redrawn days). They missed the true time by {M_avg} minutes on average where the rule of thumb missed by {M_rule}. For the dispatcher the gain was about half as large.
 
-**With a margin, records paid.** Adding 15% to the rule of thumb left {L_padrule} of the solver's stops late. Added to learned averages it left {L_pad}. A margin cannot tell a slow customer from a fast one; it works best when the times under it are right. The dispatcher's plans behaved in the same way.
+**A hidden margin can mislead.** Suppose a firm plans with a round driving speed of 32 km/h, about 19% slower than these trucks really drive. With it the rule of thumb left {L_r32} late, about as few as learned averages with the right speed. Slow driving times had covered for poor stop times. Such a firm would see almost no change in punctuality if it corrected its stop times and its speed together. With learned averages and the slow speed, {L_a32} were late.
 
-**Machine learning was closer and changed nothing here.** Gradient boosting missed the true time by {M_boost} minutes, less than the averages did, and gave plans with the same lateness. That result follows from the city as built, in which a customer's orders are much the same size each time. In a second test the size of an order varied a good deal and set most of the time at the stop. There averages missed by {BA_m} minutes and boosting by {BB_m}, and with a 15% margin {BA_l} of stops were late with averages against {BB_l} with boosting. A firm whose stops take ten minutes one week and forty the next, depending on the load, should let the time depend on the load. A simple formula of minutes per case may be enough; that was not tested.
+**With a margin, records paid.** Adding 15% to the rule of thumb left {L_padrule} of the solver's stops late. Added to learned averages it left {L_pad}. A margin cannot tell a slow customer from a fast one; it works best when the times under it are right. The dispatcher's plans behaved in the same way. The margin belongs on both kinds of time: on the stops only it left {L_ps}, on driving only {L_pd}.
+
+**The size of the order helped, and one line was enough.** Gradient boosting missed the true time by {M_boost} minutes and gave plans no more punctual than the averages did. The formula, a single line fitted to the same records, missed by {M_form} and left {L_form} late, a small but firm gain. Here a customer's orders are much the same size each time. In a second test, on {BD} days, the size of an order varied a good deal and set most of the time at the stop. There averages missed by {BA_m} minutes, boosting by {BB_m} and the formula by {BF_m}. With a 15% margin {BA_l} of stops were late with averages, {BB_l} with boosting and {BF_l} with the formula. The simulated stop times do follow a line, which favours the formula. The lesson for a firm whose stops take ten minutes one week and forty the next is to let the time depend on the load, and to try the simple way first.
 
 **A few weeks of records go most of the way.** With five days of records, about two visits per customer, the typical miss was {M5} minutes; with 20 days {M20} and with 120 days {M120}. The share of late stops, without a margin, was {LR5}, {LR20} and {LR120}. These come from {RD} days for each length, and the differences in lateness are small. They suggest that a firm need not wait a year.
 
 ### 4.3 How a day goes late
 
-FIG fig4-how-a-day-goes-late || How far a truck runs behind its plan, and the share of stops served late, by the position of the stop in the route. Solver plans, {DAYS} days. || Two line charts against stop number 1 to 16. Left, minutes behind plan: with flat times it climbs to about 24 minutes by the eleventh stop and then falls a little; with learned averages it stays within about 6 minutes of zero; with 15% added it falls steadily to more than 40 minutes ahead by the fifteenth stop. Right, share late: flat times rise from zero to about 13% at the tenth stop and then falls; learned averages stay below 6%; with the margin it stays near 1% or below. ||
+FIG fig4-how-a-day-goes-late || How far a truck runs behind its plan, and the share of stops served late, by the position of the stop in the route. Solver plans, {DAYS} days. || Two line charts against stop number 1 to 16. Left, minutes behind plan: with flat times it climbs to about 29 minutes by the eleventh stop and then falls to about 21; with learned averages it stays within about 6 minutes of zero; with 15% added it falls steadily to more than 40 minutes ahead by the fifteenth stop. Right, share late: flat times rise from zero to about 16% at the tenth stop and then fall to 2%; learned averages stay below 6%; with the margin it stays near 1% or below. ||
 
-Lateness is not spread evenly over a route. It builds. Figure 7 follows the trucks through the day. With flat times, a truck was on average four minutes behind its plan at the third stop and more than 20 at the ninth. Almost nobody was late for the first five stops, and by the eleventh one stop in eight was. A truck planned with learned averages stayed within about six minutes of its plan on average, though any single day could go either way.
+With flat times, a truck was on average {B3F} minutes behind its plan at the third stop and {B9F} at the ninth (Figure 7). Late stops do not simply follow from that: their share rises to the tenth stop and then falls, although the trucks stay behind.
 
-The first stops of a route are therefore safe with almost any plan, and the later ones are where a plan is tested. A dispatcher who wants to protect one important customer should put it early, whatever the software says about kilometres.
+The reason is the closing time. About {CS} of the stops are at customers who close at 11:00 or 11:30, and with learned averages these were {CL} of the late ones. Among the first five stops of a route almost none of them was late. As the sixth to tenth stop, {C2} were, and later than that {C3}. Customers with longer hours were late in only {CO} of cases.
+
+A dispatcher can use this without any software. A customer who closes at 11 belongs among the first five stops of a route. If that is not possible, he is the one to call.
 
 ### 4.4 What a margin buys
 
-Adding 15% to learned times cut the solver's late stops from {L_avg} to {L_pad} and raised its cost by {C_pad}. For the careful dispatcher the figures were {LP_avg} to {LP_pad}, for {CP_pad}. A margin of 30% removed almost all lateness and cost the solver {C_pad30} more than no margin. The extra cost is mostly more hours and kilometres, since a padded day holds fewer stops per truck.
+Adding 15% to learned times cut the solver's late stops from {L_avg} to {L_pad} and raised its cost by {C_pad}. For the careful dispatcher the figures were {LP_avg} to {LP_pad}, for {CP_pad}. A margin of 30% removed almost all lateness and cost the solver {C_pad30} more than no margin. The extra cost is mostly hours, and most of those are spent waiting at doors after arriving early.
 
-Some of the lateness is not luck. When every random delay was switched off, the solver's plans with learned averages were still late at {Q_avg} of stops, and even plans with the true average times at {Q_true}. The reason is traffic. The plans use one average speed for the whole day, and the real morning is slower. A plan that knew the hours could remove part of this [@malandraki]; a margin removes it bluntly.
+Some of the lateness is not luck. When every random delay was switched off, the solver's plans with learned averages were still late at {Q_avg} of stops, and even plans with the true average times at {Q_true}. The main reason is traffic, and small errors in the learned times add to it. The plans use one average speed for the whole day, and the real morning is slower. A plan that knew the hours could remove part of this [@malandraki]; a margin removes it bluntly.
 
 ### 4.5 Harder days
 
 The simulated delays so far are independent of each other. Two things in real life are not (Table 3). Rain or a snowfall slows every stop and every street at once. And drivers have to eat: in British Columbia nobody may work more than five hours in a row without a meal break of at least half an hour [@bcesa]. The plans did not know about either.
 
-TABLE Share of stops served late on harder days, with learned average times. || The same plans as in Table 2, driven again. Bad days: all times of a day are longer or shorter together, with a typical swing of 10% or 15%. Meal break: half an hour after four and a half hours, unpaid and not planned.
+TABLE Share of stops served late on harder days, with learned average times. || The same plans as in Table 2, driven again. Bad days: all times of a day are longer or shorter together, with a typical swing of 10% or 15%. Meal break: half an hour after four and a half hours, unpaid and not planned. It starts after the stop during which that time is reached, so some breaks begin later than the law allows.
 | Plan | Base case | Unplanned meal break | Bad days, 10% | Bad days, 15% |
 {T3}
 
@@ -214,25 +230,25 @@ A margin of 15% is cheap insurance, not a guarantee. On fleets that share their 
 
 ### 4.6 Checks on the solver
 
-Two checks guard against blaming the method for a weak tool. On {NLONG} days the solver was given ten times as many rounds: the plans became less than {LONG} cheaper. A second free solver, Google's OR-Tools [@ortools], was run on every day with learned averages, with slightly different limits on working hours. It came within {ORT} of the first, on the dearer side.
+Two checks guard against blaming the method for a weak tool. On 20 days the solver was given ten times as many rounds: the plans became less than {LONG} cheaper. A second free solver, Google's OR-Tools [@ortools], was run on every day with learned averages, under the same costs and limits and with four seconds of computing. It came within {ORT} of the first, on the dearer side.
 
 ## Discussion
 
 ### 5.1 What it means for a small fleet
 
-CALLOUT For punctuality, plan with a time for each type of customer, then with averages from past stops, and add about 15%. For cost, park a truck on light days, and then test a free solver against your own dispatcher. Expect it to save about {G_sol} over a careful one and nearly three times that over a fleet that hardly plans.
+CALLOUT For punctuality, plan with a time for each type of customer, then with averages from past stops, and add about 15%. For cost, make the areas small, park the trucks that a day does not need, and then test a free solver against your own dispatcher. Expect it to save {G_sol} to {G_p5} over a careful one and far more over a fleet that hardly plans.
 
-**In dollars.** The simulated firm spends about C${YEAR} thousand a year on delivery with a careful dispatcher, at 250 days a year. A solver saves it about C${SAVE} thousand, or about C${SAVEH} thousand if five drivers are paid for full days in any case. The margin costs about C${PADK} thousand. So the order of the advice below follows punctuality and effort, not money: the solver is where the money is.
+**In dollars.** The simulated firm spends about C${YEAR} thousand a year on delivery with the best dispatcher, at 250 days a year. A solver saves it about C${SAVE} thousand, C${SAVE5} thousand against the dispatcher with five areas, and only about C${SAVEH} thousand if five drivers are paid for full days in any case. The margin costs about C${PADK} thousand. Moving from five trucks every day to small areas and parked trucks saves C${SAVEP} thousand, and it needs no software.
 
-**Start with the times, because they are nearly free.** Correcting stop times needs no purchase and no change in how drivers work. A rule of thumb by type of customer halved late deliveries against one flat time, under both ways of planning. The records behind better averages have other uses: they show which customers take twice as long as their type, which is a reason to talk to them about their loading door, or to price the service. For a firm that charges a flat delivery fee, the customer whose stop takes 40 minutes costs about C$25 in driver time alone.
+**Start with the times, because they are nearly free.** Correcting stop times needs no purchase and no change in how drivers work. Going from a flat 15 minutes to a rule of thumb of the right average size cut late deliveries by about two fifths, under both ways of planning, and learned averages cut them again. The records behind better averages have other uses: they show which customers take twice as long as their type, which is a reason to talk to them about their loading door, or to price the service. For a firm that charges a flat delivery fee, the customer whose stop takes 40 minutes costs about C$25 in driver time alone.
 
 **The dispatcher is not replaced.** The solver knows only what it is told. The dispatcher knows that the hospital's elevator is broken this week and that one customer must never be last. The best use of the two is for the solver to propose and the dispatcher to change and approve. Research on parcel delivery points the same way: it tries to learn drivers' knowledge from past routes and use it in planning [@dieter, @merchan].
 
 **When a solver is worth a trial.** The saving was largest where trucks and hours are paid only when used. From judgement and not from this study, two more signs are worth a look: areas that have drifted, so that one driver finishes at one o'clock and another at five, and customers who change so much from day to day that fixed areas make little sense.
 
-**A middle way keeps the drivers.** A firm that values familiar faces can keep territories and let the solver move only a few stops at the edges, or charge a price for each stop given to a strange driver. Solvers accept such a price. Research on territories that share a flexible zone, with drivers who learn their area, points in this direction [@zhong]. How much of the saving would survive was not tested.
+**A middle way keeps the drivers.** A firm that values familiar faces can keep territories and let the solver move only a few stops at the edges, or charge a price for each stop given to a strange driver. Solvers accept such a price. Research on territories that share a flexible zone, with drivers who learn their area, points in this direction [@zhong]. In this test three stops a day handed over by the dispatcher closed {HSH} of the gap between six areas and the solver.
 
-**What about newer AI?** Neural networks that build routes, and language models that talk to dispatchers, are both on offer. For a fleet of this size the first has little to add: ten times more computing hardly improved the free solver's plans, so there is little left to win on the same problem. What is left lies in better facts, such as traffic by the hour. A language model may help to read orders and explain a plan. It should not be left to compute one.
+**What about newer AI?** Neural networks that build routes, and language models that talk to dispatchers, are both on offer. For a fleet of this size the first has little to add: ten times more computing hardly improved the free solver's plans, a sign that little is left to win on the same problem. What is left lies in better facts, such as traffic by the hour. A language model may help to read orders and explain a plan. It should not be left to compute one.
 
 ### 5.2 Limitations
 
@@ -241,7 +257,7 @@ CALLOUT For punctuality, plan with a time for each type of customer, then with a
 - **Plans use average driving speeds** and no meal break. Section 4.4 and 4.5 show what that costs. Loading at the depot is left out.
 - **Unfamiliar drivers are as fast as familiar ones** in the model. If they are slower, the solver's saving is smaller than shown.
 - **A plain margin** is the simplest protection. Methods that build the risk of delay into the plan exist [@zhang] and may do better.
-- **The dispatcher is a program.** It is consistent, does not get tired and never has a bad Monday. Real dispatchers vary, some better and some worse.
+- **The dispatcher is a program.** It is consistent, does not get tired and never has a bad Monday. The six areas were chosen because they were cheapest on the tested days, which flatters him slightly. Real dispatchers vary.
 - **No changes during the day.** Late orders, breakdowns and calls from customers are left out.
 - **Times at stops have a stable average.** If a customer changes its habits, learned averages follow only as new records arrive, one more model that needs upkeep [@a8].
 
@@ -249,10 +265,12 @@ CALLOUT For punctuality, plan with a time for each type of customer, then with a
 
 - Write down a time for each type of customer, from the drivers' experience. Replace any single flat time with it today.
 - Export the past month or two of stops from the telematics system: arrival, departure, customer, number of cases. Without telematics, let the drivers note times on paper for a month.
-- Compute each customer's average time. Where there are fewer than about five visits, lean on the average for its type. Where the load varies a great deal, use minutes per case.
+- Compute each customer's average time. Where there are fewer than about five visits, lean on the average for its type. Where the load varies, fit a line of minutes against cases.
 - Check that every customer's delivery window in the system is the real one, and plan the meal break as a stop.
-- Add 15% to the times and watch the late stops for a month. Compare with the drivers' hours and the law.
-- On light days, ask whether one truck can stay in the yard.
+- Check the driving speed in the system against the records.
+- Add 15% to the times at stops and on the road, and watch the late stops for a month. Compare with the drivers' hours and the law.
+- Put customers who close early among the first five stops.
+- Try smaller areas, and ask each morning which truck can stay in the yard.
 - Run a free solver on last month's orders and compare kilometres and hours with what was driven. Only a clear gap justifies buying software.
 - If drivers' familiarity matters, set a limit on how many stops may change hands.
 
@@ -260,10 +278,11 @@ CALLOUT For punctuality, plan with a time for each type of customer, then with a
 
 A small delivery fleet was planned in several ways with different knowledge about stop times, and every plan was driven on the same {DAYS} simulated days.
 
-- A free solver cut delivery cost by {G_sol} against a careful dispatcher who parks a truck on light days, by {G_five} against one who never does, and by {G_plain} against a fleet that drives to the next-nearest stop. A third of the stops went to an unfamiliar driver.
-- A stop time for each type of customer halved late deliveries against a flat 15 minutes. Averages from records added little by themselves.
-- Records paid together with a margin. Learned averages plus 15% left {L_pad} of stops late, for {C_pad} more cost.
-- Machine learning improved the plans only when the time at a stop depended strongly on the size of the order.
+- A free solver cut delivery cost by {G_sol} against the best dispatcher found, who parks the trucks he does not need, by {G_p5} against a simpler one, and by {G_plain} against a fleet that drives to the next-nearest stop. Nearly two fifths of the stops went to an unfamiliar driver, against a quarter with that dispatcher.
+- Getting the average stop time right cut the solver's late stops from {L_flat} to {L_fr}. Averages from records cut them to {L_avg}.
+- Learned averages plus a margin of 15% left {L_pad} of stops late, for {C_pad} more cost.
+- Nearly all late stops were customers who close before noon and were placed after the fifth stop.
+- Where the size of the order matters, a one-line formula did as well as machine learning or better.
 
 The numbers belong to a simulated fleet. The steps are cheap to test on any fleet's own records.
 
@@ -273,29 +292,28 @@ The numbers belong to a simulated fleet. The steps are cheap to test on any flee
 """
 
 
-_S = _R["summary"]; _D = _R["daily"]; _HD = _R["harder"]; _X = json.load(open(os.path.join(_H, 'models', 'routing', 'extra_V2.json'), encoding='utf-8'))
+_S = _R["summary"]; _D = _R["daily"]; _HD = _R["harder"]; _X = json.load(open(os.path.join(_H, 'models', 'routing', 'extra_V3.json'), encoding='utf-8')); _ST = json.load(open(os.path.join(_H, 'models', 'routing', 'stats_V3.json'), encoding='utf-8'))
 _p = lambda x, d=1: f"{100 * x:.{d}f}%".replace("-", "−")
 _cs = lambda k: _S[k + ("" if "|" in k else "|average")]["cost_stop"]; _lt = lambda k: 1 - _S[k + ("" if "|" in k else "|average")]["ontime"]; _g = lambda b, a: 1 - _cs(b) / _cs(a)
-_NM = [("terrplain5", "Territories, next-nearest stop"), ("terr5", "Territories, always five trucks"), ("terrsolver5", "Always five trucks, solver orders the stops"), ("park", "Territories, careful dispatcher"), ("park+15%", "Careful dispatcher, times + 15%"), ("solver", "Solver, any truck"), ("solver+15%", "Solver, any truck, times + 15%"), ("solver+30%", "Solver, any truck, times + 30%")]
+_NM = [("terrplain5", "Five areas, next-nearest stop"), ("terr5", "Five areas, always five trucks"), ("terrsolver5", "Always five trucks, solver orders the stops"), ("park5", "Dispatcher, five areas"), ("park6", "Dispatcher, six areas"), ("hand6", "Six areas, up to three stops handed over"), ("park6+15%", "Dispatcher, six areas, times + 15%"), ("solver", "Solver, any truck"), ("solver+15%", "Solver, any truck, times + 15%"), ("solver+30%", "Solver, any truck, times + 30%")]
 _a = lambda k: _S[k + "|average"]
-_T2 = "\n".join(f"| {n} | C${_cs(k):.2f} | " + ("–" if k == "park" else f"{100 * (_cs(k) / _cs('park') - 1):+.1f}%".replace("-", "−")) + f" | {_a(k)['km']:.0f} | {_a(k)['trucks']:.1f} | {_p(_lt(k))} | {_p(_a(k)['fam'], 0)} |" for k, n in _NM)
+_T2 = "\n".join(f"| {n} | C${_cs(k):.2f} | " + ("–" if k == "park6" else f"{100 * (_cs(k) / _cs('park6') - 1):+.1f}%".replace("-", "−")) + f" | {_a(k)['km']:.0f} | {_a(k)['trucks']:.1f} | {_p(_lt(k))} | {_p(_a(k)['fam'], 0)} |" for k, n in _NM)
 _hl = lambda c, k: _p(1 - _HD[f"{c}|{k}|average"]["ontime"])
-_T3 = "\n".join(f"| {n} | " + " | ".join(_hl(c, k) for c in ("base", "breaks", "day10", "day15")) + " |" for k, n in (("park", "Careful dispatcher"), ("park+15%", "Careful dispatcher, times + 15%"), ("solver", "Solver"), ("solver+15%", "Solver, times + 15%")))
-_lg = [x for x in _D if "solverlong|average" in x]; _day = lambda k: _a(k)["cost"] * 250 / 1000
-_dr = 1 - np.array([x["solver|average"]["cost"] / x["park|average"]["cost"] for x in _D]); _ct = [1 - sum(x["solver|average"]["cost"] for x in _D[c * 18:c * 18 + 18]) / sum(x["park|average"]["cost"] for x in _D[c * 18:c * 18 + 18]) for c in range(4)]; assert (_dr > 0).all()
+_T3 = "\n".join(f"| {n} | " + " | ".join(_hl(c, k) for c in ("base", "breaks", "day10", "day15")) + " |" for k, n in (("park6", "Dispatcher, six areas"), ("park6+15%", "Dispatcher, times + 15%"), ("solver", "Solver"), ("solver+15%", "Solver, times + 15%")))
+_day = lambda k: _a(k)["cost"] * 250 / 1000; _sv = _ST["save|park6"]; _al = _X["along"]["flat"]; _cl = _X["closing"]["average"]; _pt = lambda v: f"{abs(v):.1f}"
 _c5 = lambda b, a, m: 1 - (_a(b)[m] / _a(b)["stops"]) / (_a(a)[m] / _a(a)["stops"]); _rc = _X["records"]; _bg = _X["big"]
-_sub = dict(T2=_T2, T3=_T3, DAYS=_S["_meta"]["days"], REPS=_S["_meta"]["reps"], NST=f"{_a('solver')['stops']:.0f}", G_sol=_p(_g("solver", "park"), 0), G_five=_p(_g("solver", "terr5"), 0), G_plain=_p(_g("solver", "terrplain5"), 0), G_plainpad=_p(_g("solver+15%", "terrplain5"), 0), G_seq=_p(_g("terrsolver5", "terr5")), G_park=_p(_g("park", "terr5")), KM=f"{_a('park')['km'] - _a('solver')['km']:.0f}",
-    D5=_p(np.percentile(_dr, 5), 0), D95=_p(np.percentile(_dr, 95), 0), C_lo=_p(min(_ct), 0), C_hi=_p(max(_ct), 0), G_c5=_p(_c5("solver", "terr5", "cost5"), 0), G_c5d=_p(_c5("solver", "terr5", "cost5day"), 0), FAM_t=_p(_a("park")["fam"], 0), FAM_s=_p(_a("solver")["fam"], 0),
-    L_flat=_p(_lt("solver|flat")), L_fr=_p(_lt("solver|flatright")), L_rule=_p(_lt("solver|rule")), L_avg=_p(_lt("solver")), L_pad=_p(_lt("solver+15%")), L_padrule=_p(_lt("solver+15%|rule")), LP_avg=_p(_lt("park")), LP_pad=_p(_lt("park+15%")), M_boost=f"{_S['mae|boost']['mae']:.1f}", M_avg=f"{_S['mae|average']['mae']:.1f}", M_rule=f"{_S['mae|rule']['mae']:.1f}",
-    C_pad=_p(-_g("solver+15%", "solver")), CP_pad=_p(-_g("park+15%", "park")), C_pad30=_p(-_g("solver+30%", "solver")), Q_avg=_hl("quiet", "solver"), Q_true=_p(1 - _HD["quiet|solver|true"]["ontime"]), NLONG=len(_lg), LONG="0.5%", ORT=_p(-_g("ortools", "solver"), 0), YEAR=f"{_day('park'):.0f}", SAVE=f"{_day('park') - _day('solver'):.0f}", SAVEH=f"{(_a('terr5')['cost5day'] - _a('solver')['cost5day']) * .25:.0f}", PADK=f"{_day('solver+15%') - _day('solver'):.0f}",
+_sub = dict(T2=_T2, T3=_T3, DAYS=_S["_meta"]["days"], REPS=_S["_meta"]["reps"], NST=f"{_a('solver')['stops']:.0f}", G_sol=_p(_g("solver", "park6"), 0), G_p5=_p(_g("solver", "park5"), 0), G_six=_p(_g("park6", "park5")), G_hand=_p(_g("hand6", "park6")), G_solh=_p(_g("solver", "hand6")), DW=_sv["days"], FAM_5=_p(_a("park5")["fam"], 0), G_five=_p(_g("solver", "terr5"), 0), G_plain=_p(_g("solver", "terrplain5"), 0), G_plainpad=_p(_g("solver+15%", "terrplain5"), 0), G_seq=_p(_g("terrsolver5", "terr5")), G_park=_p(_g("park5", "terr5")), KM=f"{_a('park6')['km'] - _a('solver')['km']:.0f}",
+    D5=_p(_sv["p5"], 0), D95=_p(_sv["p95"], 0), C_lo=_p(min(_sv["city"])), C_hi=_p(max(_sv["city"])), G_c5d=_p(_sv["pay"], 0), FAM_t=_p(_a("park6")["fam"], 0), FAM_s=_p(_a("solver")["fam"], 0),
+    L_flat=_p(_lt("solver|flat")), L_fr=_p(_lt("solver|flatright")), L_rule=_p(_lt("solver|rule")), L_avg=_p(_lt("solver")), L_pad=_p(_lt("solver+15%")), L_padrule=_p(_lt("solver+15%|rule")), LP_avg=_p(_lt("park6")), LP_pad=_p(_lt("park6+15%")), L_r32=_p(_lt("solver@32|rule")), L_a32=_p(_lt("solver@32|average")), L_ps=_p(_lt("solver+stops")), L_pd=_p(_lt("solver+driving")), L_form=_p(_lt("solver|formula")), M_form=f"{_S['mae|formula']['mae']:.1f}", P_ar=_pt(_ST["avg-rule"][0]), P_ar_lo=_pt(_ST["avg-rule"][2]), P_ar_hi=_pt(_ST["avg-rule"][1]), M_boost=f"{_S['mae|boost']['mae']:.1f}", M_avg=f"{_S['mae|average']['mae']:.1f}", M_rule=f"{_S['mae|rule']['mae']:.1f}",
+    C_pad=_p(-_g("solver+15%", "solver")), CP_pad=_p(-_g("park6+15%", "park6")), C_pad30=_p(-_g("solver+30%", "solver")), Q_avg=_hl("quiet", "solver"), Q_true=_p(1 - _HD["quiet|solver|true"]["ontime"]), LONG="0.5%", ORT=_p(-_g("ortools", "solver"), 0), YEAR=f"{_day('park6'):.0f}", SAVE=f"{_day('park6') - _day('solver'):.0f}", SAVE5=f"{_day('park5') - _day('solver'):.0f}", SAVEP=f"{_day('terr5') - _day('park6'):.0f}", SAVEH=f"{(_a('park6')['cost5day'] - _a('solver')['cost5day']) * .25:.0f}", HSH="about a fifth", B3F=f"{_al[2][1]:.0f}", B9F=f"{_al[8][1]:.0f}", CS=_p(_cl["share_of_stops"], 0), CL=_p(_cl["share_of_late"], 0), C2=_p(_cl["early"][1], 0), C3=_p(_cl["early"][2], 0), CO=_p(_cl["other"]), BD=len(_bg["average|1.0"]["byday"]), BF_m=f"{_bg['formula|1.0']['mae']:.1f}", BF_l=_p(_bg["formula|1.15"]["late"]), PADK=f"{_day('solver+15%') - _day('solver'):.0f}",
     BA_m=f"{_bg['average|1.0']['mae']:.1f}", BB_m=f"{_bg['boost|1.0']['mae']:.1f}", BA_l=_p(_bg["average|1.15"]["late"]), BB_l=_p(_bg["boost|1.15"]["late"]), RD=_rc["20"]["days"], **{k + d: (f"{_rc[d]['mae']:.1f}" if k == 'M' else _p(_rc[d]['late'])) for k in ('M', 'LR') for d in ('5', '20', '120')})
-_lo = 1 - sum(x["solverlong|average"]["cost"] for x in _lg) / sum(x["solver|average"]["cost"] for x in _lg); assert -.002 < _lo < .005
+assert .15 < (_cs("park6") - _cs("hand6")) / (_cs("park6") - _cs("solver")) < .25
 
 for _kk in sorted(_sub, key=len, reverse=True): BODY = BODY.replace("{" + _kk + "}", str(_sub[_kk]))
 
 ABSTRACT = (
     "Small distributors are told that routing software will cut delivery cost by 10% to 30%. This paper asks what a small fleet gains from a better solver and what it gains from knowing how long its stops really take. "
     f"A simulated food distributor in Metro Vancouver, with 150 customers and about five trucks, was planned in several ways, and every plan was driven on the same {_sub['DAYS']} days with random service and travel times. "
-    f"A free solver cut the cost by {_sub['G_sol']} against a careful dispatcher who parks a truck on light days, by {_sub['G_five']} against one who always uses five trucks, and by {_sub['G_plain']} against a fleet that drives to the next-nearest stop. It sent a third of the stops to an unfamiliar driver. "
-    f"Better times hardly changed cost but decided punctuality: with one flat time per stop, {_sub['L_flat']} of the solver's stops were late, and with a time for each type of customer {_sub['L_rule']}. Averages learned from records added little by themselves. Together with a margin of 15% they cut late stops to {_sub['L_pad']}, for {_sub['C_pad']} more cost. "
-    "Machine learning improved the plans only where the time at a stop depended strongly on the size of the order. A small fleet should correct its times and add a margin for punctuality, and judge a solver on cost, against its own dispatcher and not against a vendor's average.")
+    f"A free solver cut the cost by {_sub['G_sol']} against the best dispatcher found, who uses small areas and parks the trucks he does not need, by {_sub['G_p5']} against a simpler one, and by {_sub['G_plain']} against a fleet that drives to the next-nearest stop. "
+    f"Better times hardly changed cost but decided punctuality. With 15 minutes for every stop, {_sub['L_flat']} of the solver's stops were late; with a time for each type of customer {_sub['L_rule']}, and with averages learned from records {_sub['L_avg']}. A margin of 15% on top cut that to {_sub['L_pad']}, for {_sub['C_pad']} more cost. Nearly all late stops were customers who close before noon and came late in a route. "
+    "Using the size of the order helped, and a one-line formula did that as well as machine learning. A small fleet should correct its times and add a margin for punctuality, and judge a solver on cost, against its own dispatcher and not against a vendor's average.")

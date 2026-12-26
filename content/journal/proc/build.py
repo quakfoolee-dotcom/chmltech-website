@@ -88,6 +88,7 @@ def main(names):
                  sections=sections, references=refs, corrections=getattr(mod, "CORRECTIONS", []), downloads=getattr(mod, "DOWNLOADS", []))
         d = {k: d[k] for k in ["slug", "volume", "issue", "published", "revised", "title", "short_title", "meta", "author",
                                "abstract", "keywords", "sections", "references", "corrections", "downloads"]}
+        if mod.META.get("revision_note"): d["revision_note"] = mod.META["revision_note"]     # what a revised edition changed (V5.168)
         for f in d["downloads"]:
             if not os.path.exists(os.path.join(ASSETS, f["file"])): raise SystemExit(f"missing download {f['file']}")
         json.dump(d, open(os.path.join(HERE, "..", mod.SLUG + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

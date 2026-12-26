@@ -1,5 +1,11 @@
 # Changelog
 
+## V5.194 — 2026-12-25
+- **Journal Vol. 106, Issues 50 and 52 revised after a second independent red team.** Both pages show the revision date and say what changed.
+  - **Issue 52, vehicle routing: two conclusions corrected.** Every plan was made and driven again (`routing_V3.py`). Against the best dispatcher found the free solver saves 3%, not 6% (6% against a simpler one), and averages learned from records do cut late deliveries by themselves (3.1% to 2.2%). In the first version the rule of thumb had been planned with driving about 19% too slow, a hidden margin. New: late stops explained by early closing times, a one-line formula with the order size, a few stops handed over between trucks.
+  - **Issue 50, demand forecasting: forecasts unchanged.** Wider ranges that allow for repeated products and shared weeks, all averages reported, corrected explanations of two methods that forecast too little, short-history test repeated.
+- Journal generator: a paper can carry its own revision note (`revision_note` in `META`).
+
 ## V5.193 — 2026-12-24
 - **AI Tools Landscape: December 24, 2026 update (1,022 tools).** Covers launches, acquisitions, renames and shutdowns since the November check; not a re-check of every tool.
   - Added 4 coding agents: Muse Code (Meta), Kimi Code, Sakana Code, Perplexity for Engineering.

@@ -1,0 +1,9 @@
+"""Paired differences over the 72 days, with ranges from redrawing days (V3). Writes stats_V3.json."""
+import json, numpy as np
+D = json.load(open("results_V3.json"))["daily"]; r = np.random.default_rng(0); B = r.integers(0, len(D), (4000, len(D))); o = {}
+g = lambda k, m: np.array([d[k][m] for d in D])
+def late(a, b): n = g(a, "stops"); x = g(b, "late") - g(a, "late"); v = 100 * x[B].sum(1) / n[B].sum(1); return [float(100 * x.sum() / n.sum())] + [float(q) for q in np.percentile(v, [2.5, 97.5])]
+for nm, a, b in (("rule-flatright", "solver|flatright", "solver|rule"), ("rule-flat", "solver|flat", "solver|rule"), ("avg-rule", "solver|rule", "solver|average"), ("formula-avg", "solver|average", "solver|formula"), ("boost-avg", "solver|average", "solver|boost"), ("avg-rule+15", "solver+15%|rule", "solver+15%|average"),
+                 ("avg-rule@32", "solver@32|rule", "solver@32|average"), ("d avg-rule", "park6|rule", "park6|average"), ("d rule-flatright", "park6|flatright", "park6|rule"), ("d formula-avg", "park6|average", "park6|formula"), ("formula-avg+15", "solver+15%|average", "solver+15%|formula")): o[nm] = late(a, b)
+for k in ("park5", "park6", "park7", "hand6", "terr5", "terrplain5"): c = g("solver|average", "cost"); e = g(k + "|average", "cost"); p = 1 - c / e; o["save|" + k] = dict(total=float(1 - c.sum() / e.sum()), days=int((p > 0).sum()), p5=float(np.percentile(p, 5)), p95=float(np.percentile(p, 95)), city=[float(1 - c[i * 18:i * 18 + 18].sum() / e[i * 18:i * 18 + 18].sum()) for i in range(4)], pay=float(1 - g("solver|average", "cost5day").sum() / g(k + "|average", "cost5day").sum()), truck5=float(1 - g("solver|average", "cost5").sum() / g(k + "|average", "cost5").sum()))
+json.dump(o, open("stats_V3.json", "w")); [print(k, np.round(v, 3) if isinstance(v, list) else v) for k, v in o.items()]

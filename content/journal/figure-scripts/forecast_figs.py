@@ -1,9 +1,10 @@
 """Figures of Vol. 106, Issue 50 (forecasting, B1). Reads models/forecast/score_V2.json and curve_V2.json.
-V1 (Dec 22 2026): first version. V2 (Dec 22 2026): corrected gradient boosting forecasts; slow smoothing added."""
+V1 (Dec 22 2026): first version. V2 (Dec 22 2026): corrected gradient boosting forecasts; slow smoothing added.
+V3 (Dec 23 2026): short-history runs from curve_V3.json."""
 import json, os, numpy as np
 from style import *
 plt.rcParams["axes.axisbelow"] = True
-H = os.path.dirname(os.path.abspath(__file__)); M = os.path.join(H, "..", "proc", "models", "forecast"); R = json.load(open(os.path.join(M, "score_V2.json"))); C = json.load(open(os.path.join(M, "curve_V2.json")))
+H = os.path.dirname(os.path.abspath(__file__)); M = os.path.join(H, "..", "proc", "models", "forecast"); R = json.load(open(os.path.join(M, "score_V2.json"))); C = json.load(open(os.path.join(M, "curve_V3.json")))["main"]
 SLUG = "do-machine-learning-and-pretrained-models-beat-simple-forecasts-a-test-on-3000-products"
 NM = dict(snaive="Same week last year", naive="Last week", sba="Croston (SBA)", ma13="13-week average", tsb="TSB", ma4="4-week average", ses10="Slow smoothing", sess="Smoothing + season", ses="Exponential smoothing", lgb="Gradient boosting", c2="Pretrained (Chronos-2)", combo="Average of three")
 # ---------- Figure 1: error and bias of every method
