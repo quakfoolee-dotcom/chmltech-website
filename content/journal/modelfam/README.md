@@ -1,6 +1,6 @@
 # Vol. 106, Issue 45 (revised): Frontier AI Model Families in 2026 (build notes)
 
-Status: published as Vol. 106, Issue 45 (site V5.154; last published revision V5.157). V7 published as site V5.199. The issue number is provisional, because Issues 41–44 are reserved for the AI for smart manufacturing drafts.
+Status: published as Vol. 106, Issue 45 (site V5.154; last published revision V5.157). V7 published as site V5.200. The issue number is provisional, because Issues 41–44 are reserved for the AI for smart manufacturing drafts.
 
 - `paper_v106_i45.py` writes `content/journal/<slug>.json` (citations as `[@key]`, numbered by `agentic/jmark.number_refs`). Run: `python3 -I paper_v106_i45.py <repo>`.
 - `../figure-scripts/modelfam_figs.py` writes `content/journal/figures/<slug>/fig1a, fig1b, fig2..fig4.svg` in the journal style (`style.py`) and the chart data to `../figure-scripts/data/modelfam/*.csv`. Figs 1a and 1b carry an inline `max-height:none` so the tall lineage chart is not capped at 520 px by `journal.css`.

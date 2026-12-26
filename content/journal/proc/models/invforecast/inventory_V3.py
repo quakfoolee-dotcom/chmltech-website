@@ -2,7 +2,7 @@
 over the same 52 weeks of real sales. Run: B1=<folder of paper B1's files> python3 inventory_V3.py  (about three minutes)
 Order at the end of week o up to S = forecast of the next L+1 weeks + k x sigma. Delivery after L weeks. Unmet demand is lost.
 
-V2 (Dec 22 2026), after an independent review: every forecast is run under every safety stock rule; two more rules (weeks of cover by demand class, and
+V2 (Dec 22 2026), after a check of the model and text: every forecast is run under every safety stock rule; two more rules (weeks of cover by demand class, and
 the spread of past sales instead of past forecast errors); slow smoothing for long lead times; order lines counted; savings by store and half year; safety
 factors tuned on one half year and scored on the other; errors refreshed only once a quarter.
 V3 (Dec 26 2026), after a further check of the model and text: every forecast, the AI ones included, under every rule and at both lead times (V2 ran weeks of cover and the spread of sales with

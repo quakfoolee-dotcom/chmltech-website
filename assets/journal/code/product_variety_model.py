@@ -6,7 +6,7 @@ not offered, some take the nearest variant and others leave. Each variant costs 
   2. which way of choosing the variants to drop comes closest to the best range, using only a firm's own quote history.
 Every firm is drawn at random (IN gives base and range of each input). Run: python3 variety_V2.py  (about 25 minutes, two cores)
 
-V2 (Dec 22 2026), after an independent review: the V1 estimate of switching sent the same share of buyers to the nearest variant however far away it was,
+V2 (Dec 22 2026), after a check of the model and text: the V1 estimate of switching sent the same share of buyers to the nearest variant however far away it was,
 which made the search collapse to one variant in many firms. It is kept as "one switching rate + search" and joined by two sounder uses of the same counts
 (in the one-line rule, and falling with distance from what was asked). Also new: a choice model with a single customer segment, wrong upkeep
 estimates, other cut-off shares, customers of three other kinds, and every input halved and doubled. The withdrawal trials of V1 are dropped.
