@@ -1,4 +1,4 @@
-"""Point related articles to the SME toolkits (V5.161).
+"""Point related articles to the SME toolkits (V5.161; four toolkits added in V5.202).
 
 Each toolkit's "Read next" posts (from content/toolkits/*_main.html) get a sidebar card under the Contents box that links
 back to the toolkit, between <!--tk-side-->...<!--/tk-side--> markers. A post listed by more than one toolkit links to the
@@ -18,6 +18,14 @@ TOOLKITS = [  # slug, main html, card heading, card text
      'Score 34 SME AI use cases for value, effort and risk and leave with a three-pilot plan. Free, with an emailed plan.'),
     ('business-strategy-toolkit', 'business_strategy_main.html', 'Business Strategy Toolkit',
      'PESTLE, Five Forces, competitors, SWOT and TOWS, ending in a one-page strategy. Free, with an emailed plan.'),
+    ('investment-business-case-toolkit', 'invest_case_main.html', 'Investment Business Case Toolkit',
+     'Work out NPV, IRR and payback, test best and worst cases, add grants and a loan, and get a go/no-go. Free, with an emailed plan.'),
+    ('corporate-strategy-growth-toolkit', 'growth_strategy_main.html', 'Corporate Strategy & Growth Toolkit',
+     'Map your portfolio, rank Ansoff growth options and export markets, and choose make, buy or partner. Free, with an emailed plan.'),
+    ('strategic-planning-execution-toolkit', 'execplan_main.html', 'Strategic Planning & Execution Toolkit',
+     'Turn priorities into OKRs, find your biggest KPI lever and build a 90-day plan with a review rhythm. Free, with an emailed plan.'),
+    ('market-customer-toolkit', 'market_customer_main.html', 'Market & Customer Toolkit',
+     'Rank customer segments, test your value proposition and prices, and find the sales funnel stage to fix first. Free, with an emailed plan.'),
 ]
 BLOCK = re.compile(r'\s*<!--tk-side-->.*?<!--/tk-side-->', re.S)
 

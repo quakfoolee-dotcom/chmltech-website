@@ -1,5 +1,15 @@
 # Changelog
 
+## V5.202 — 2026-12-26
+- **Four new free SME toolkits (wave 2)**, each with a fictional worked example, an emailed one-page plan (PDF) and a free Excel workbook that gives the same numbers as the page:
+  - **Investment Business Case** (`investment-business-case-toolkit.html`): cash flows with NPV, IRR, payback and ROI; best, likely and worst cases with a sensitivity chart and break-even benefit; grants, tax credits and a term loan; risks, a go/no-go checklist and a 90-day plan.
+  - **Corporate Strategy & Growth** (`corporate-strategy-growth-toolkit.html`): growth goal and gap, a growth-share portfolio matrix, Ansoff growth options ranked, export markets with Canada's trade agreements (as of December 2026), and make, buy or partner.
+  - **Strategic Planning & Execution** (`strategic-planning-execution-toolkit.html`): OKRs with Balanced Scorecard tags and a quality check, a KPI tree that finds the biggest lever, a 13-week plan, a meeting rhythm and a quarterly review score. It can bring in priorities from the Business Strategy Toolkit.
+  - **Market & Customer** (`market-customer-toolkit.html`): customer segments ranked, a value proposition canvas with a fit check, a pricing check (volume you can lose or must gain), and sales funnel metrics with CAC and lifetime value.
+- All four had an independent red-team review before release (maths re-derived, page and workbook compared on new test cases, claims checked, accessibility, robustness and PDF checks).
+- The Toolkits menu now lists eight toolkits on every page; related posts got a sidebar card linking to the new toolkits; sitemap, llms.txt and lastmod updated.
+- Report worker **V37** (`content/worker/chmltech-report-worker.js`) adds the report kinds `invest`, `growth`, `execplan` and `market`. No new secrets or bindings. Deploy it in Cloudflare for the four emailed reports to work.
+
 ## V5.201 — 2026-12-26
 - **Journal Vol. 106, Issue 45: two wording corrections.** Section 2.3 now says "Fact and reference checks", and the data download note says that sources are in the paper's reference list, not in the files. No figure, table or result changed; PDF rebuilt.
 
