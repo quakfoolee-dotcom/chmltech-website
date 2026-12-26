@@ -1,5 +1,11 @@
 # Changelog
 
+## V5.195 — 2026-12-26
+- **Journal Vol. 106, Issues 51, 53 and 54 revised after a second independent red team.** Each page shows the revision date and says what changed. The results first reported are unchanged; several conclusions were corrected.
+  - **Issue 51, forecast accuracy and inventory cost.** Once an order line costs about 50 cents or more, a better forecast is worth as much as a better safety stock rule, so "rule first" no longer holds everywhere. AI forecasts were also run under weeks of cover, where they save 8%, not 3%. At a ten-week lead time gradient boosting's lead over slow smoothing is too small to be sure of. New: 95% ranges, lot sizes per product (`inventory_V3.py`).
+  - **Issue 53, product variety.** The plain choice model fails when tastes follow no pattern over size, finish and top, not when two options are judged as a pair; a term for every variant repairs it. One switching rate cuts too much for three reasons, not one. The best number of variants ran from 4 to 55, not 9 to 48 (`checks_V3.py`).
+  - **Issue 54, lighter bracket.** The thickness rule now warns about buckling and has a formula for it. Buckling added for a pin that can tilt (1.4 free, 2.3 at one point, 3.6 held flat). A simple search without AI does as well with 25 simulations; the guided search is better from about 40. The free form's saving in steel cost is withdrawn. Simulations confirmed in CalculiX (`checks_V3.py`, `calculix_V3.py`).
+
 ## V5.194 — 2026-12-25
 - **Journal Vol. 106, Issues 50 and 52 revised after a second independent red team.** Both pages show the revision date and say what changed.
   - **Issue 52, vehicle routing: two conclusions corrected.** Every plan was made and driven again (`routing_V3.py`). Against the best dispatcher found the free solver saves 3%, not 6% (6% against a simpler one), and averages learned from records do cut late deliveries by themselves (3.1% to 2.2%). In the first version the rule of thumb had been planned with driving about 19% too slow, a hidden margin. New: late stops explained by early closing times, a one-line formula with the order size, a few stops handed over between trucks.

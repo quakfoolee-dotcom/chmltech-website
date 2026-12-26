@@ -1,9 +1,9 @@
-"""Figures of Vol. 106, Issue 51 (what a better forecast is worth, B2). Reads models/invforecast/results_V2.json.
-V1 (Dec 22 2026): first version. V2 (Dec 22 2026): both forecasts under both rules."""
+"""Figures of Vol. 106, Issue 51 (what a better forecast is worth, B2). Reads models/invforecast/results_V3.json.
+V1 (Dec 22 2026): first version. V2 (Dec 22 2026): both forecasts under both rules. V3 (Dec 26 2026): AI average under weeks of cover, 95% ranges."""
 import json, os, numpy as np
 from style import *
 plt.rcParams["axes.axisbelow"] = True
-H = os.path.dirname(os.path.abspath(__file__)); R = json.load(open(os.path.join(H, "..", "proc", "models", "invforecast", "results_V2.json")))
+H = os.path.dirname(os.path.abspath(__file__)); R = json.load(open(os.path.join(H, "..", "proc", "models", "invforecast", "results_V3.json")))
 SLUG = "what-is-a-better-forecast-worth-accuracy-safety-stock-and-inventory-cost-on-real-sales"
 # ---------- Figure 1: stock against fill rate
 fig, ax = plt.subplots(figsize=(8.6, 4.3))
@@ -17,7 +17,8 @@ for k, lab, c, m in (("combo", "Average of three", ORANGE, "D"), ("c2", "Chronos
 ax.set_xlabel("Forecast error over the three-week order cycle, % of sales"); ax.set_ylabel("Holding cost and lost margin, US$ thousand a year"); ax.set_xlim(0, 42); ax.set_ylim(0, 138); ax.legend(loc="upper left", fontsize=9, ncol=2); save(fig, SLUG, "fig2-cost-against-accuracy")
 # ---------- Figure 3: what each change saves
 c = lambda k: R[k]["best"]["cost"]; mc, sc, me, se = c("ma13|cover|L2"), c("ses|cover|L2"), c("ma13|err|L2"), c("ses|err|L2")
-P = [("Rule: weeks of cover to error-based,\nwith the 13-week average", mc - me, ORANGE), ("Rule: weeks of cover to error-based,\nwith smoothing", sc - se, ORANGE), ("Forecast: 13-week average to smoothing,\nunder weeks of cover", mc - sc, BLUE), ("Forecast: 13-week average to smoothing,\nunder the error-based rule", me - se, BLUE), ("Smoothing to gradient boosting", se - c("lgb|err|L2"), GREEN_D), ("Smoothing to Chronos-2", se - c("c2|err|L2"), GREEN_D), ("Smoothing to the average of three", se - c("combo|err|L2"), GREEN_D), ("Lead time cut from two weeks to one", se - c("ses|err|L1"), NAVY)][::-1]
-fig, ax = plt.subplots(figsize=(8.8, 4.6)); v = [p[1] / 1000 for p in P]; ax.barh(range(len(P)), v, color=[p[2] for p in P], height=.62); ax.axvline(0, color=NAVY, lw=1)
-for i, a in enumerate(v): ax.text(max(a, 0) + .25, i, f"{a:.1f}".replace("-", "−"), va="center", color=NAVY)
-ax.set_yticks(range(len(P)), [p[0] for p in P]); ax.set_xlabel("Saving, US$ thousand a year"); ax.grid(axis="y", visible=False); ax.set_xlim(0, max(v) * 1.12); save(fig, SLUG, "fig3-what-each-change-saves")
+G = R["ranges"]; g = lambda a, b, base: [G[f"{a}|L2>{b}|L2"][q] * c(a + "|L2") / 1000 for q in (0, 1, 2)]
+P = [("Rule: weeks of cover to error-based,\nwith the 13-week average", g("ma13|cover", "ma13|err", 0), ORANGE), ("Rule: weeks of cover to error-based,\nwith smoothing", g("ses|cover", "ses|err", 0), ORANGE), ("Forecast: 13-week average to smoothing,\nunder weeks of cover", g("ma13|cover", "ses|cover", 0), BLUE), ("Forecast: 13-week average to smoothing,\nunder the error-based rule", g("ma13|err", "ses|err", 0), BLUE), ("Smoothing to the average of three,\nunder weeks of cover", g("ses|cover", "combo|cover", 0), GREEN_D), ("Smoothing to the average of three,\nunder the error-based rule", g("ses|err", "combo|err", 0), GREEN_D), ("Smoothing to gradient boosting,\nunder the error-based rule", g("ses|err", "lgb|err", 0), GREEN_D), ("Smoothing to Chronos-2,\nunder the error-based rule", g("ses|err", "c2|err", 0), GREEN_D)][::-1]
+fig, ax = plt.subplots(figsize=(8.8, 5.4)); v = [p[1][0] for p in P]; ax.barh(range(len(P)), v, color=[p[2] for p in P], height=.62); ax.axvline(0, color=NAVY, lw=1)
+for i, p in enumerate(P): ax.plot(p[1][1:], [i, i], color=NAVY, lw=1.4); ax.text(p[1][2] + .4, i, f"{p[1][0]:.1f}", va="center", color=NAVY)
+ax.set_yticks(range(len(P)), [p[0] for p in P]); ax.set_xlabel("Saving, US$ thousand a year"); ax.grid(axis="y", visible=False); ax.set_xlim(-1.2, 28); save(fig, SLUG, "fig3-what-each-change-saves")

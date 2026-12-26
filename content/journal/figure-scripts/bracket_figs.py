@@ -1,5 +1,5 @@
 """Figures of Vol. 106, Issue 54 (design with few simulations, B5). Reads models/bracket/results_V1.json and topo_V1.json; draws stress with fea.py.
-V1 (Dec 22 2026): first version."""
+V1 (Dec 22 2026): first version. V2 (Dec 26 2026): random steps with the thickness rule added to the second chart."""
 import json, os, sys, numpy as np
 from style import *
 plt.rcParams["axes.axisbelow"] = True
@@ -24,7 +24,7 @@ fig, ax = plt.subplots(figsize=(8.8, 4.4)); S = lambda k: np.array([[np.nan if v
 for k, lab, c, ls in (("random", "Spread at random, keep the best", GREY, "-"), ("hand", "One dimension at a time", NAVY, "-"), ("handscale", "One dimension at a time + thickness rule", NAVY, "--"), ("seq", "Guided search (Bayesian)", ORANGE, "-"), ("seqscale", "Guided search + thickness rule", ORANGE, "--")):
     a = S(k); x = np.arange(1, a.shape[1] + 1); md = np.nanmedian(np.where(np.isnan(a), 1e3, a), 0); md = np.where(md > 500, np.nan, md); ax.plot(x, md, color=c, ls=ls, label=lab)
     if k in ("hand", "seq"): lo, hi = np.nanpercentile(a, [10, 90], 0); ax.fill_between(x[11:], lo[11:], hi[11:], color=c, alpha=.10, lw=0)
-ax.set_ylim(0, 100); ax.set_xlim(1, 80); ax.set_xlabel("Simulations used"); ax.set_ylabel("Weight above the best simple shape, %"); ax.legend(loc="upper right"); save(fig, SLUG, "fig2-how-fast-each-search-closes-in")
+q = np.median(np.array(json.load(open(os.path.join(M, "checks_V3.json")))["local"]), 0) * 100; ax.plot(np.arange(10, 81), q[9:], color=GREEN_D, lw=2.2, label="Random steps + thickness rule (no model)"); ax.set_ylim(0, 100); ax.set_xlim(1, 80); ax.set_xlabel("Simulations used"); ax.set_ylabel("Weight above the best simple shape, %"); ax.legend(loc="upper right"); save(fig, SLUG, "fig2-how-fast-each-search-closes-in")
 # ---------- Figure 3: what the check found for the design each model promised would just pass
 fig, ax = plt.subplots(figsize=(8.8, 4.3)); G = (("quad", "Quadratic\nformula"), ("gp", "Gaussian\nprocess"), ("nn", "Neural\nnetwork"), ("gp2", "Gaussian process,\ncautious"), ("nn2", "Neural network,\ncautious")); r = np.random.default_rng(1)
 for i, (k, lab) in enumerate(G):
