@@ -1,0 +1,629 @@
+{
+ "slug": "how-evenly-does-a-manifold-share-its-flow-cfd-and-a-sizing-rule",
+ "volume": 106,
+ "issue": 63,
+ "published": "2026-12-26",
+ "revised": "2026-12-26",
+ "title": "How Evenly Does a Manifold Share Its Flow? CFD, a Hand Model and a Sizing Rule",
+ "short_title": "Manifold Flow Distribution: CFD and a Sizing Rule",
+ "meta": "A five-port manifold solved by CFD and by hand, checked against published measurements, with a one-line rule for how small the ports must be.",
+ "author": {
+  "name": "Quak Foo Lee",
+  "role": "Chief Technology Officer",
+  "org": "Chmltech Ltd.",
+  "division": "Division of Clean Energy Technology Innovation",
+  "location": "Vancouver, BC, Canada"
+ },
+ "abstract": "A manifold feeds several outlets from one pipe, and the outlets rarely get equal flow. How uneven is it, and what fixes it? A published test manifold, a 20 mm header with five 10 mm ports, was solved in OpenFOAM and by hand, and compared with measured port flows at three air rates. The CFD shares were within 0.8 percentage points of the measurements. The last port takes the most, for two reasons of about equal weight: the header pressure rises toward the closed end as the flow slows, and a port loses less when less flow is rushing past it. A textbook hand model leaves out the second effect. It got the split nearly right, but its header pressure was less than half of the CFD value. With port loss and pressure recovery fitted to the CFD, it matched that pressure too; none was measured. The ratio of total port area to header area controls the split. In short headers the spread is about the square of that ratio divided by three; keep the ratio at 0.4 to 0.5 for roughly 10%. Tapering the header cut the spread from 40% to 14%.",
+ "keywords": [
+  "manifold",
+  "flow distribution",
+  "header design",
+  "maldistribution",
+  "area ratio",
+  "sparger",
+  "pressure recovery",
+  "computational fluid dynamics"
+ ],
+ "sections": [
+  {
+   "num": "1",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "p": "One pipe feeds many. It happens in heat exchanger headers, spray bars, burner rails, gas spargers, fuel cell stacks and the inlet pipework of parallel filters or reactors. The designer usually wants the same flow from every outlet. What comes out is uneven, and the pattern surprises people: when the header is short, the outlet farthest from the inlet gets the most."
+    },
+    {
+     "p": "The reason has been understood for a long time, and hand models of it go back at least to the 1950s [1] [2]. Later work has refined the theory [3]. Computational fluid dynamics (CFD) can now solve the flow in full. This paper asks which of the two a designer needs. It takes a manifold whose port flows have been measured [4], solves it by CFD and by a hand model, and compares all three. It then changes the port size, the number of ports, the port length and the shape of the header, to find a rule that can be used before any model is built."
+    },
+    {
+     "p": "The work covers single-phase, turbulent flow in a header that is closed at the far end and discharges through short ports into open space. The physics is the same for a gas at low speed and for a liquid."
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "The Manifold and the Measurements",
+   "blocks": [
+    {
+     "p": "Tomor and Kristóf built the manifold in Figure 1 [4]. The header is a pipe of 20 mm bore. Five round ports, each 10 mm in bore and 12.5 mm long, leave it at a spacing of 60 mm. Air at 24 °C and atmospheric pressure enters at one end; the other end is closed. They measured the flow of each port at three air rates, with header Reynolds numbers of 13,200, 26,000 and 39,200, which correspond to 10, 20 and 30 m/s in the header. The flow of each port was found by a traverse of 21 points with a Pitot tube, and its share has a published uncertainty of 0.5 to 0.8 percentage points. The sum of the port flows ran a few per cent above the flow measured by an orifice plate, so shares are used here and not absolute flows. The header was fed by a contraction only 4.5 diameters ahead of the first port. The flow entering the ports was therefore probably not fully developed, although both the source and this paper assume that it was."
+    },
+    {
+     "p": "Three quantities describe the design. The first is the area ratio, AR, the total area of the ports divided by the area of the header; here it is 5 × (10/20)² = 1.25. The second is the spread, the largest port flow minus the smallest, divided by the average. The third is the velocity head of the header, \\(\\rho V^2/2\\), where V is the velocity at the inlet; pressures below are given as multiples of it."
+    },
+    {
+     "fig": {
+      "n": 1,
+      "id": "fig1-manifold",
+      "caption": "(a) The test manifold, with the measured share of each port at a header Reynolds number of 26,000. (b) Port shares: measured by Tomor and Kristóf (2016), solved here by CFD, by the textbook and corrected hand models, and by the CFD of the source paper. The bars on the measured values are the published uncertainties.",
+      "alt": "Panel (a): a horizontal pipe with air entering at the left, closed at the right, and five short ports below with arrows that lengthen from 15.9% at the first port to 23.9% at the last. Panel (b): grouped columns for five ports. All five sets rise from about 15 to 16% at port 1 to about 24% at port 5 and nearly coincide.",
+      "source": ""
+     }
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "The Hand Model",
+   "blocks": [
+    {
+     "h3": "3.1 Why the last port gets the most"
+    },
+    {
+     "p": "Friction lowers the pressure along the header. Two other effects work the opposite way. Every port takes flow away, so the flow that remains is slower, and slower flow has a higher static pressure. In a short header this wins over friction, and the pressure rises toward the closed end. The second effect is in the ports themselves. Fluid that has to turn out of a fast stream enters the port at a slant, fills only part of it and loses more energy. Near the closed end the stream is slow and the turn is easier. The last port is driven hardest and resists least."
+    },
+    {
+     "h3": "3.2 The equations"
+    },
+    {
+     "p": "The model marches along the header. Across port i the static pressure rises by"
+    },
+    {
+     "tex": "\\Delta p_i = k_i\\,\\rho\\,\\left(V_{i}^{2}-V_{i+1}^{2}\\right)",
+     "n": 1
+    },
+    {
+     "p": "where V is the header velocity before and after the port. A value of k = 0.5 is the ideal, loss-free recovery of Bernoulli's equation. Tomor and Kristóf use 0.5 plus a tenth of the fractional drop in V² at the port [4], and so does the textbook version here. Between ports the pressure falls by ordinary pipe friction with the Blasius friction factor. Each port then passes the flow that uses up the header pressure at its position, as Eq. (2) states:"
+    },
+    {
+     "tex": "p_i = \\frac{\\rho v_i^{2}}{2}\\left(\\zeta + f\\,\\frac{L_2}{d}\\right)",
+     "n": 2
+    },
+    {
+     "p": "Here v is the velocity in the port, d its bore and \\(L_2\\) its length. The header pressure is taken just upstream of the port. In the textbook version the loss coefficient ζ is 1.5, the sum of 0.5 for a sharp entrance and 1.0 for the exit loss, and it is the same for every port. The header pressure at the first port is adjusted until the port flows add up to the inlet flow. The script does this in well under a second. Tomor and Kristóf's own one-dimensional model is more complete: it works with total pressure and has a loss for the turn into the port [4]."
+    },
+    {
+     "p": "A corrected version was made after the CFD had been solved. It uses the port loss and the pressure recovery found in the CFD, as described in Section 5.3."
+    },
+    {
+     "h3": "3.3 A quick rule"
+    },
+    {
+     "p": "The textbook version can be reduced to one line. In a short header with little friction, the static pressure recovers about one velocity head of the header, \\(\\rho V^2/2\\), between the inlet and the closed end. The ports need ζ velocity heads of their own, and their velocity is V/AR. A change in driving pressure of a small fraction changes the flow by half that fraction. The spread S is then about"
+    },
+    {
+     "tex": "S \\approx \\frac{1}{2}\\cdot\\frac{\\rho V^{2}/2}{\\zeta\\,\\rho (V/AR)^{2}/2} = \\frac{AR^{2}}{2\\zeta} \\approx \\frac{AR^{2}}{3}",
+     "n": 3
+    },
+    {
+     "p": "With Eq. (3) a target spread gives the area ratio directly: 0.39 for 5%, 0.55 for 10% and 0.77 for 20%. Air speed, density and header size have all cancelled, provided that the flow is turbulent. What remains is geometry. The derivation leaves out the changing port loss and credits the header with more recovery than it achieves. These two errors nearly cancel, so Eq. (3) is an estimate and not a law. The CFD supports it within about 3 percentage points for area ratios of 0.45 to 0.9. Below that it reads low, by half at 0.2, so for a 5% target use about 0.3 and not 0.39. Published work points the same way: in a study of 3D-printed headers the area ratio was the most influential parameter of the hand models tested [5], and in another manifold the flow became much more even as the area ratio was cut from 0.48 to 0.13, whatever the Reynolds number [6]."
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "The CFD Model",
+   "blocks": [
+    {
+     "p": "The steady flow was solved with simpleFoam in OpenFOAM v1912 [7] and the k–ω SST turbulence model [8] with wall functions. Half of the manifold was modelled, with a symmetry plane through the axes of the header and ports. The ports discharge into an open box 24 mm deep that stands for the room; its sides and floor are at atmospheric pressure. The header extends 100 mm upstream of the first port, where a one-seventh-power velocity profile represents developed pipe flow. The source does not say how far the header runs past the last port, and 35 mm from the centre of that port was assumed; Section 5.4 tests this."
+    },
+    {
+     "p": "The mesh is made of cubes trimmed to the walls: 1.6 mm in the open box, 0.8 mm in the header and 0.4 mm around the ports, or 0.2 mm for ports of 4 and 5 mm. No thin layers were added at the walls, so most wall cells lie in the range where wall functions are least exact (y+ of about 3 to 26, with a median near 12). The turbulence equations use a first-order scheme. The roof of the open box is a solid wall level with the port exits. The base case has 328,322 cells and took about ten minutes for 300 iterations on one processor core. The cases ran for 450 to 900 iterations, except the coarse-mesh check, which had 250. The flow of a port was found by adding up the solver's own cell-to-cell flows across the middle of the port, which conserves mass exactly. The five ports together matched the inlet to within 0.05%. Between the last two saved results no spread changed by more than 0.8 percentage points."
+    },
+    {
+     "p": "A mesh with 119,440 cells gave a spread of 40% and one with 872,364 cells gave 39%, against 40% on the base mesh. The shares do not depend much on the mesh in this case, which is unusual enough to be worth checking each time [9]."
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "Results",
+   "blocks": [
+    {
+     "h3": "5.1 Against the measurements"
+    },
+    {
+     "p": "Table 1 and Figure 1 compare the shares. The CFD is within 0.8 percentage points of the measurement at every port and flow rate. All but one of its fifteen values lie inside the measurement uncertainty; the exception is the first port at the lowest flow. The source paper's own CFD, with 1.2 million cells, is within 0.7 points, and its one-dimensional model within 0.5."
+    },
+    {
+     "p": "The textbook model is within 1.1 points and the corrected one within 0.6. The textbook model gives the first port too little, outside the measurement uncertainty, and the corrected one is near the edge of it. Both exaggerate the spread: 47% and 45% against 40% measured. For sizing, that is the right side to err on."
+    },
+    {
+     "table": {
+      "n": 1,
+      "caption": "Share of the flow through each port, and the spread, at three header Reynolds numbers.",
+      "head": [
+       "Re",
+       "Source",
+       "Port 1",
+       "Port 2",
+       "Port 3",
+       "Port 4",
+       "Port 5",
+       "Spread"
+      ],
+      "rows": [
+       [
+        "13,200",
+        "Measured",
+        "15.9%",
+        "17.8%",
+        "19.9%",
+        "22.3%",
+        "24.1%",
+        "41%"
+       ],
+       [
+        "13,200",
+        "CFD",
+        "16.7%",
+        "18.1%",
+        "19.5%",
+        "21.6%",
+        "24.1%",
+        "37%"
+       ],
+       [
+        "13,200",
+        "Textbook",
+        "15.0%",
+        "17.8%",
+        "20.4%",
+        "22.6%",
+        "24.2%",
+        "46%"
+       ],
+       [
+        "13,200",
+        "Corrected",
+        "15.5%",
+        "17.7%",
+        "20.0%",
+        "22.3%",
+        "24.4%",
+        "45%"
+       ],
+       [
+        "26,000",
+        "Measured",
+        "15.9%",
+        "18.1%",
+        "20.0%",
+        "22.1%",
+        "23.9%",
+        "40%"
+       ],
+       [
+        "26,000",
+        "CFD",
+        "16.2%",
+        "18.1%",
+        "19.7%",
+        "21.8%",
+        "24.2%",
+        "40%"
+       ],
+       [
+        "26,000",
+        "Textbook",
+        "14.8%",
+        "17.8%",
+        "20.5%",
+        "22.7%",
+        "24.3%",
+        "47%"
+       ],
+       [
+        "26,000",
+        "Corrected",
+        "15.4%",
+        "17.7%",
+        "20.0%",
+        "22.4%",
+        "24.5%",
+        "45%"
+       ],
+       [
+        "39,200",
+        "Measured",
+        "15.8%",
+        "18.0%",
+        "20.1%",
+        "22.1%",
+        "24.0%",
+        "41%"
+       ],
+       [
+        "39,200",
+        "CFD",
+        "15.9%",
+        "18.0%",
+        "19.8%",
+        "21.9%",
+        "24.3%",
+        "42%"
+       ],
+       [
+        "39,200",
+        "Textbook",
+        "14.7%",
+        "17.7%",
+        "20.5%",
+        "22.7%",
+        "24.3%",
+        "48%"
+       ],
+       [
+        "39,200",
+        "Corrected",
+        "15.4%",
+        "17.6%",
+        "20.0%",
+        "22.4%",
+        "24.5%",
+        "46%"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "One difference deserves a mention. In the CFD the spread falls from 42% at the highest flow to 37% at the lowest, where friction is a little stronger. The hand models show the same trend, more weakly. The measured shares are the same at all three rates within their uncertainty."
+    },
+    {
+     "h3": "5.2 The area ratio"
+    },
+    {
+     "p": "Table 2 changes one thing at a time at the middle flow rate. The port size dominates. Reducing the bore from 10 to 7 mm halves the port area and cuts the spread from 40% to 11%. At 5 mm it is 5%. Figure 3 places these results on the hand models and on Eq. (3). The flow pattern is in Figure 2: with large ports, the jets lean strongly downstream and use only part of the bore."
+    },
+    {
+     "table": {
+      "n": 2,
+      "caption": "Changes to the base design at a header Reynolds number of 26,000: spread, and static pressure in the header just before the first port, in velocity heads of the header. The short-end case stops the header 10 mm past the last port; the taper narrows it to 30% of its height.",
+      "head": [
+       "Design",
+       "Area ratio",
+       "Spread, CFD",
+       "Spread, textbook",
+       "Spread, corrected",
+       "Pressure: CFD / textbook / corrected"
+      ],
+      "rows": [
+       [
+        "4 mm ports",
+        "0.20",
+        "3%",
+        "1%",
+        "4%",
+        "44.1 / 38.9 / 44.5"
+       ],
+       [
+        "5 mm ports",
+        "0.31",
+        "5%",
+        "3%",
+        "7%",
+        "17.9 / 15.5 / 18.5"
+       ],
+       [
+        "6 mm ports",
+        "0.45",
+        "8%",
+        "6%",
+        "11%",
+        "9.2 / 7.2 / 9.1"
+       ],
+       [
+        "7 mm ports",
+        "0.61",
+        "11%",
+        "11%",
+        "17%",
+        "4.9 / 3.6 / 5.0"
+       ],
+       [
+        "8.5 mm ports",
+        "0.90",
+        "24%",
+        "25%",
+        "29%",
+        "2.3 / 1.4 / 2.3"
+       ],
+       [
+        "10 mm (base)",
+        "1.25",
+        "40%",
+        "47%",
+        "45%",
+        "1.2 / 0.5 / 1.2"
+       ],
+       [
+        "Ten 5 mm",
+        "0.62",
+        "13%",
+        "10%",
+        "18%",
+        "4.5 / 3.6 / 4.8"
+       ],
+       [
+        "Ten 10 mm",
+        "2.50",
+        "112%",
+        "130%",
+        "101%",
+        "0.3 / 0.0 / 0.3"
+       ],
+       [
+        "60 mm long",
+        "1.25",
+        "30%",
+        "44%",
+        "43%",
+        "0.8 / 0.6 / 1.3"
+       ],
+       [
+        "Short end",
+        "1.25",
+        "39%",
+        "47%",
+        "45%",
+        "1.2 / 0.5 / 1.2"
+       ],
+       [
+        "Tapered",
+        "1.25",
+        "14%",
+        "–",
+        "–",
+        "1.7"
+       ]
+      ]
+     }
+    },
+    {
+     "fig": {
+      "n": 2,
+      "id": "fig2-fields",
+      "caption": "Solved air speed and flow lines on the plane through the header and ports, with the share of each port. Colour scales differ.",
+      "alt": "Three stacked panels of a header with five ports. In the first, wide ports carry slanted jets that hug the downstream side, and shares rise from 16% to 24%. In the second, narrow ports carry faster, straighter jets with nearly equal shares. In the third, the header narrows toward its closed end and the first four shares are nearly equal.",
+      "source": "",
+      "live": "mfd63"
+     }
+    },
+    {
+     "p": "Below a spread of about 15% the textbook model starts to read low. With 6 mm ports the CFD gives 8% and the textbook model 6%; with ten 5 mm ports, 13% and 10%. With 5 mm ports the first four ports are nearly equal in the CFD, but the last takes 20.7% against 19.7% for the first. The corrected model errs the other way and reads high in this range, which makes it the better one for design."
+    },
+    {
+     "fig": {
+      "n": 3,
+      "id": "fig3-rule",
+      "caption": "(a) Spread against area ratio: textbook and corrected hand models, Eq. (3) and CFD, with the measurement at 1.25. (b) Rise in static pressure along the header above its value just before the first port, by CFD; dotted lines mark the ports.",
+      "alt": "Panel (a): a curve rising with the square of the area ratio, with CFD points close to it from 0.2 to 0.9 and a little below it at 1.25. Panel (b): pressure steps up at each port to about 0.6 velocity heads for straight headers with 10 and 7 mm ports. For the tapered header it steps up at each port and falls between ports, ending near 0.3.",
+      "source": ""
+     }
+    },
+    {
+     "p": "Figure 3 also shows the pressure along the header. It climbs in steps, one at each port, to about 0.6 velocity heads by the closed end, well short of the one velocity head that Eq. (3) assumes. The steps are almost the same for 10 and 7 mm ports. Changing the ports leaves the pressure recovery alone; it changes how much that recovery matters beside the pressure that drives the ports."
+    },
+    {
+     "h3": "5.3 The two causes, and a corrected model"
+    },
+    {
+     "p": "The solved fields give the loss of each port directly: the header pressure just upstream of the port divided by the velocity head in the port. In the base design it falls from 2.8 at the first port to 1.9 at the last. With 7 mm ports it falls from 2.0 to 1.8, and with 5 mm ports only from 1.8 to 1.7. In the base design the last port passes 1.49 times the flow of the first. The rise in pressure alone would give a factor of 1.23, and the fall in loss alone 1.21. Each effect accounts for about half. That split uses the pressure just upstream of each port. Read at the centre of the port, it would be nearer 40% pressure and 60% loss."
+    },
+    {
+     "p": "This explains an odd result. The textbook model gets the split nearly right while leaving out one of the two causes. It does so because it also overstates the other: it recovers almost one velocity head where the CFD finds 0.6. The two errors offset each other. Tests by Tomor and Kristóf and by others also show that the loss depends on the stream passing the port [4] [10]."
+    },
+    {
+     "fig": {
+      "n": 4,
+      "id": "fig4-loss",
+      "caption": "Loss coefficient of each port in the CFD, on the velocity head of the port, against the ratio of header velocity to port velocity at that port. Each point is one port; the line is Eq. (4).",
+      "alt": "Points from eleven solved cases, 65 ports in all, fall on one rising curve, from about 1.75 where the header is slow compared with the port to about 7 where the header is five times faster. A dashed line marks the textbook value of 1.5.",
+      "source": ""
+     }
+    },
+    {
+     "p": "Figure 4 plots the loss of every port in the straight-header cases with short ports. The points follow one curve:"
+    },
+    {
+     "tex": "\\zeta \\approx 1.72 + 0.86\\left(\\frac{V}{v}\\right)^{1.15}",
+     "n": 4
+    },
+    {
+     "p": "where V is the header velocity just before the port and v the velocity in the port. The largest misfit over the 65 ports is 14%. This ζ already includes the friction in a short port, so the last term of Eq. (2) is dropped when Eq. (4) is used. The recovery factor k in Eq. (1) that reproduces the solved pressure rise is 0.38, almost the same for all five port sizes. The corrected hand model uses Eq. (4) and this value. It reproduces the header pressure of the straight short-port cases within 7%, and that of the ten 10 mm ports, which were used for Eq. (4) but not for k, as 0.34 against 0.29 in the CFD, 17% high. The textbook value there is 0.04. The fit rests on this one shape of port, sharp-edged and 1.25 to 3 bores long, and on calculations. It has not been tested against measured pressures."
+    },
+    {
+     "h3": "5.4 Other changes"
+    },
+    {
+     "p": "<strong>More ports.</strong> Doubling the number of ports to ten without changing the header doubles the area ratio to 2.50, and the CFD spread becomes 112%. Equation (3) was derived for small spreads and does not apply there. Ten 5 mm ports have an area ratio of 0.62 and a spread of 13%, against 11% for five 7 mm ports with nearly the same total area. The total area matters most, and the number of holes it is divided into matters less."
+    },
+    {
+     "p": "<strong>Longer ports.</strong> Ports 60 mm long gave a spread of 30%, against 40% for the short ones. The slanted jet has room to spread and fill the bore. Neither hand model knows this, and both read much too high."
+    },
+    {
+     "p": "<strong>The closed end.</strong> Stopping the header 10 mm past the centre of the last port, in place of 35 mm, gave a spread of 39%. The assumption made about the test rig is therefore not what produces the agreement."
+    },
+    {
+     "p": "<strong>A tapered header.</strong> Narrowing the header along its length keeps the velocity up as the flow leaves, so less pressure is recovered. The roof of the header was sloped down in a straight line to leave 30% of its height at the closed end. The spread fell from 40% to 14%. The first four ports are then within a percentage point of each other, and most of what is left is the last port, at 21.9%. The taper raised the header pressure from 1.2 to 1.7 velocity heads. The hand models were not extended to this shape."
+    },
+    {
+     "h3": "5.5 Why the taper works, and where it stops"
+    },
+    {
+     "p": "A taper attacks the cause. In a straight header the flow slows at every port because the same bore carries less and less gas, and each slowing raises the pressure. If the cross-section shrank in exact step with the flow, the velocity would stay the same and there would be nothing to recover. Friction would then be left on its own, and the pressure would fall a little toward the end."
+    },
+    {
+     "p": "The taper tried here is simple: a flat, sloping roof on a round pipe, starting one port diameter upstream of the first port. It was not optimized. Figure 3 shows the result. The pressure still jumps at each port, then falls back before the next one as the narrowing speeds the flow up again. The ports sit at nearly the same point of each saw-tooth, which is why four of the five agree so well. The last port sees almost the same pressure as the fourth, but its loss is lower (2.5 against 2.9), because little flow passes it."
+    },
+    {
+     "p": "There are practical objections. A tapered header is harder to make, to clean and to drain, and it is right for one set of ports only. If two ports are later blanked off, the taper works against the even split. A cheaper route to a similar end is a header made in two or three steps of standard pipe sizes. That was not tested here."
+    },
+    {
+     "h3": "5.6 The price in pressure"
+    },
+    {
+     "p": "An even split is bought with pressure. Halving the port area with 7 mm ports raised the static pressure needed in the header from 1.2 to 4.9 velocity heads; 5 mm ports need 18. At 20 m/s of air one velocity head is only 240 Pa. In water at 2 m/s it is 2 kPa, and 5 mm ports would then need about 36 kPa."
+    },
+    {
+     "p": "The textbook model is poor here. It gave 0.5 velocity heads for the base design, less than half of the CFD value, 3.6 for 7 mm ports, and for ten 10 mm ports about a seventh. No single safety factor covers that range. The corrected model gave 1.2 for the base design. The source gives no header pressures to check any of these figures against."
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "What This Means in Practice",
+   "blocks": [
+    {
+     "h3": "6.1 Sizing order"
+    },
+    {
+     "list": [
+      "<strong>Set the allowed spread first.</strong> Ten per cent is often good enough for spray headers and purge rails. Reactor feeds and stacks may need less.",
+      "<strong>Size the ports with Eq. (3), and leave room.</strong> For 10%, keep the total port area at 0.4 to 0.5 of the header area; the limit of 0.55 from Eq. (3) has no margin, and ten ports did a little worse than five. For 5% the CFD points to about 0.3, on the evidence of a single case. If that makes the ports too small, enlarge the header; the rule works on the ratio.",
+      "<strong>Then run a hand model with a port loss that changes along the header,</strong> as in Eq. (4). It takes a second and covers many ports and long headers.",
+      "<strong>Do not take the pressure from a constant loss of 1.5.</strong> Up to an area ratio of 0.6 a loss coefficient of about 2 is closer, and near 1.25 about 3 for the first port. The fan or pump also has to supply the velocity head of the header and everything upstream of it.",
+      "<strong>Use CFD for shapes.</strong> A taper, an inlet from the side or the middle, a bend just upstream, or ports of different kinds have no simple coefficient."
+     ],
+     "ordered": false
+    },
+    {
+     "callout": "For turbulent flow, a straight inlet and ports that discharge freely, keep the total port area at 0.4 to 0.5 of the header area. In a short header the spread between ports is then roughly 10%: 7 to 9% by CFD for five ports, and up to 15% by the more cautious hand model with many ports. Check headers longer than about 50 diameters with the hand model."
+    },
+    {
+     "h3": "6.2 When the header is long"
+    },
+    {
+     "p": "The rule ignores friction, which works the other way. The corrected hand model shows where this matters. With ten ports and an area ratio of 0.6, the spread is 17% at a port spacing of three header diameters, 11% at ten and 7% at thirty. Friction first cancels the pressure recovery and then overtakes it, and the first port becomes the favoured one. A header can be tuned to sit at the balance, but the balance holds at one friction factor only, so it moves with flow rate and with fouling. A small area ratio is the robust choice. These figures are from the hand model alone; no long header was solved by CFD."
+    },
+    {
+     "h3": "6.3 A worked example"
+    },
+    {
+     "p": "A purge rail in Vancouver, BC, has to feed twelve instrument cabinets evenly, to within 10%, from a 50 mm header at 10 m/s of air. The area ratio from Eq. (3) is 0.55, so the twelve ports together may have 1,075 mm² out of the header's 1,963 mm², which is a bore of 10.7 mm each. A 10 mm port is the next standard size down, giving an area ratio of 0.48 and an expected spread of 8%. The air would leave each port at about 21 m/s."
+    },
+    {
+     "p": "The corrected model gives more detail. With the ports 500 mm apart, the spread is 8%. With 100 mm between them it is 13%, because there is less friction to offset the recovery, and at 2.5 m it is 15% with the first port favoured. Only the 500 mm layout meets the 10% target. The model reads high for headers like those solved here (18% against 13% in the CFD for ten 5 mm ports), so the 100 mm layout is borderline; slightly smaller ports or a larger header would settle it. The 2.5 m layout needs a larger header."
+    },
+    {
+     "p": "At 500 mm spacing the header needs about 500 Pa of static pressure at the first port, and at 2.5 m about 650 Pa. That excludes the 60 Pa of velocity head in the header and all losses upstream."
+    },
+    {
+     "p": "The example assumes free discharge from every port. If the ports feed tubing, the resistance of the tubing counts as part of the port, and a long run of small tube will even out the flow by itself. The opposite also holds: twelve lines of different length will not share evenly whatever the header does. A packed bed downstream has the same evening effect on the flow that enters it [11]."
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Limits",
+   "blocks": [
+    {
+     "list": [
+      "<strong>One set of measurements.</strong> The comparison rests on a single small manifold with an area ratio of 1.25. The results at other area ratios, for ten ports and for the taper are calculations only.",
+      "<strong>Free discharge.</strong> Ports that lead into pipework or a pressurized vessel at uneven pressure behave differently.",
+      "<strong>Steady, single-phase flow.</strong> Gas and liquid together divide unevenly at every branch, few data exist [12], and none of this applies.",
+      "<strong>Turbulent flow at low speed.</strong> At low Reynolds numbers friction dominates. With gas, port velocities above about a third of the speed of sound need a compressible calculation.",
+      "<strong>One turbulence model</strong> with wall functions was used, on a mesh without wall layers. Real ports have burrs, weld beads and tolerances. A 2% error in bore is a 4% error in area, as large as the spread that a small area ratio is meant to achieve.",
+      "<strong>Straight inlet.</strong> A bend or valve just upstream of the first port was not studied, and the short contraction of the test rig was not modelled.",
+      "<strong>Fitted model.</strong> Equation (4) comes from calculations on one port shape. Rounded or longer ports need their own coefficients."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "Conclusions",
+   "blocks": [
+    {
+     "list": [
+      "CFD gave the measured port flows of a five-port manifold within 0.8 percentage points.",
+      "The last port takes the most flow for two reasons of similar weight: static pressure is recovered as the header flow slows, and the port loss falls as less flow passes by.",
+      "A textbook hand model with a constant port loss gave the shares within 1.1 points through errors that offset each other. It underestimated the pressure by more than half for the largest ports. Do not size a fan or pump from it.",
+      "With the port loss of Eq. (4) and a recovery factor of 0.38, both fitted to the CFD, the same simple model reproduces the CFD pressures. No measured pressures were available. Its spreads err on the high side for five ports.",
+      "The spread follows the ratio of total port area to header area. \\(AR^2/3\\) is a good first estimate for short headers. Keep the ratio at 0.4 to 0.5 for a spread of about 10%.",
+      "Tapering the header cut the spread from 40% to 14% with the same ports, for about half a velocity head of extra pressure."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "9",
+   "title": "Data and Code",
+   "blocks": [
+    {
+     "p": "The two hand models, the fit, the case set-up and meshing script, the run list, each case's results and the figure script are in the model package. The solved flow fields are too large to include and can be regenerated with the scripts."
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Acrivos, A., Babcock, B. D., &amp; Pigford, R. L. (1959). Flow distributions in manifolds. <em>Chemical Engineering Science, 10</em>(1–2), 112–124.",
+   "url": "https://doi.org/10.1016/0009-2509(59)80030-0"
+  },
+  {
+   "text": "Bajura, R. A., &amp; Jones, E. H., Jr. (1976). Flow distribution manifolds. <em>Journal of Fluids Engineering, 98</em>(4), 654–665.",
+   "url": "https://doi.org/10.1115/1.3448441"
+  },
+  {
+   "text": "Wang, J. (2011). Theory of flow distribution in manifolds. <em>Chemical Engineering Journal, 168</em>(3), 1331–1345.",
+   "url": "https://doi.org/10.1016/j.cej.2011.02.050"
+  },
+  {
+   "text": "Tomor, A., &amp; Kristóf, G. (2016). Validation of a discrete model for flow distribution in dividing-flow manifolds: Numerical and experimental studies. <em>Periodica Polytechnica Mechanical Engineering, 60</em>(1), 41–49.",
+   "url": "https://doi.org/10.3311/PPme.8518"
+  },
+  {
+   "text": "Babička Fialová, D., &amp; Jegla, Z. (2021). Experimentally verified flow distribution model for a composite modelling system. <em>Energies, 14</em>(6), 1778.",
+   "url": "https://doi.org/10.3390/en14061778"
+  },
+  {
+   "text": "Jiang, Y., Alawee, W. H., Essa, F. A., Abdullah, A. S., Omara, Z. M., Ahmad, H., Ali, R., Wang, F., &amp; Menni, Y. (2022). Effect of area ratio and Reynolds number on the distribution of discharge in dividing manifold. <em>International Journal of Low-Carbon Technologies, 17</em>, 1271–1279.",
+   "url": "https://doi.org/10.1093/ijlct/ctac018"
+  },
+  {
+   "text": "OpenCFD Ltd. (2019). <em>OpenFOAM v1912 release notes</em>. OpenCFD.",
+   "url": "https://www.openfoam.com/news/main-news/openfoam-v1912"
+  },
+  {
+   "text": "Menter, F. R. (1994). Two-equation eddy-viscosity turbulence models for engineering applications. <em>AIAA Journal, 32</em>(8), 1598–1605.",
+   "url": "https://doi.org/10.2514/3.12149"
+  },
+  {
+   "text": "Lee, Q. F. (2026). How fine does the mesh need to be? Accuracy against computing time in three process CFD cases. <em>Chmltech Online Journal, 106</em>(31).",
+   "url": "https://www.chmltech.com/post/how-fine-does-the-mesh-need-to-be-accuracy-against-computing-time-in-three-process-cfd-cases"
+  },
+  {
+   "text": "Dittrich, R. T. (1972). <em>Experimental study of flow distribution and pressure loss with circumferential inlet and outlet manifolds</em> (NASA TN D-6697). NASA Lewis Research Center.",
+   "url": "https://ntrs.nasa.gov/api/citations/19720011305/downloads/19720011305.pdf"
+  },
+  {
+   "text": "Lee, Q. F. (2026). Packed bed pressure drop and inlet maldistribution: When the inlet jet matters. <em>Chmltech Online Journal, 106</em>(57).",
+   "url": "https://www.chmltech.com/post/packed-bed-pressure-drop-and-inlet-maldistribution-when-the-inlet-jet-matters"
+  },
+  {
+   "text": "Azzopardi, B. J. (n.d.). Headers and manifolds, flow distribution in. <em>Thermopedia</em>.",
+   "url": "https://doi.org/10.1615/AtoZ.h.headers_and_manifolds_flow_distribution_in"
+  }
+ ],
+ "corrections": [],
+ "downloads": [
+  {
+   "file": "chmltech-manifold-cfd-model.zip",
+   "label": "Model package",
+   "note": "Hand model and measured data (Python 3), case set-up for OpenFOAM v1912, run list and post-processing scripts, each case's results and trimmed logs, with README"
+  }
+ ]
+}

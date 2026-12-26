@@ -1,5 +1,15 @@
 # Changelog
 
+## V5.196 — 2026-12-26
+- **Three new Chmltech Online Journal papers: Vol. 106, Issues 63–65, three CFD studies checked against published measurements** (Process Engineering; Division of Clean Energy Technology Innovation). Each has a live looping figure with "Compare all", a downloadable model package and a PDF.
+  - **Issue 63, "How Evenly Does a Manifold Share Its Flow?"** (`post/how-evenly-does-a-manifold-share-its-flow-cfd-and-a-sizing-rule`): why the last port gets the most flow, a corrected hand model and an area-ratio rule. Port flows checked against measurement; header pressures are CFD only.
+  - **Issue 64, "Temperature Swings at a Mixing Tee"** (`post/temperature-swings-at-a-mixing-tee-what-steady-cfd-cannot-see`): averaged CFD and large-eddy simulation of the Vattenfall benchmark. Not a fatigue assessment, and the paper says that it must not be used to clear a tee.
+  - **Issue 65, "Cyclone Separator: Pressure Drop, Swirl and Cut Size"** (`post/cyclone-separator-pressure-drop-swirl-and-cut-size-by-hand-and-by-cfd`): formulas and three turbulence models against one measured Stairmand cyclone. The large-eddy pressure drop changes with the mesh (721 and 925 Pa, 773 measured) and is reported as not converged.
+  - Two independent reviews of each paper. The published text carries the fixes from the second review; those last edits have not had a third review.
+- Live figure engine (`assets/js/gaslive.js`, `assets/css/gaslive.css`): stacked and time-varying cases, share bars, traces and streaks. Issues 57–59 use the same files and were re-tested.
+- Sources: `content/journal/proc/paper_v106_i63.py` to `i65.py`, models in `content/journal/proc/models/{manifold,mixtee,cyclone}/` (solved fields not stored), figures in `content/journal/figure-scripts/`.
+- Insights finder: the papers join "Check a design with CFD simulation". Listing counts, search titles, sitemap and llms.txt updated.
+
 ## V5.195 — 2026-12-26
 - **Journal Vol. 106, Issues 51, 53 and 54 revised after a second independent red team.** Each page shows the revision date and says what changed. The results first reported are unchanged; several conclusions were corrected.
   - **Issue 51, forecast accuracy and inventory cost.** Once an order line costs about 50 cents or more, a better forecast is worth as much as a better safety stock rule, so "rule first" no longer holds everywhere. AI forecasts were also run under weeks of cover, where they save 8%, not 3%. At a ten-week lead time gradient boosting's lead over slow smoothing is too small to be sure of. New: 95% ranges, lot sizes per product (`inventory_V3.py`).

@@ -1,0 +1,702 @@
+{
+ "slug": "temperature-swings-at-a-mixing-tee-what-steady-cfd-cannot-see",
+ "volume": 106,
+ "issue": 64,
+ "published": "2026-12-26",
+ "revised": "2026-12-26",
+ "title": "Temperature Swings at a Mixing Tee: What Steady CFD Cannot See",
+ "short_title": "Mixing Tees: What Steady CFD Cannot See",
+ "meta": "Hot and cold water meeting at a pipe tee, solved by steady and time-resolved CFD and compared with a well-known benchmark experiment, with a hand check for the pipe wall.",
+ "author": {
+  "name": "Quak Foo Lee",
+  "role": "Chief Technology Officer",
+  "org": "Chmltech Ltd.",
+  "division": "Division of Clean Energy Technology Innovation",
+  "location": "Vancouver, BC, Canada"
+ },
+ "abstract": "Where a hot stream joins a cold one at a pipe tee, the wall downstream is washed by patches of hot and cold fluid that alternate, often several times a second. The swings can crack the pipe. Can computational fluid dynamics (CFD) predict them? The Vattenfall tee, a published benchmark with water at 19 and 36 °C, was solved in two ways. An averaged turbulence model, the usual choice, gives one fixed temperature at each point and no swing; its mean wall temperatures were off by 0.16 of the hot-to-cold difference on average. Large-eddy simulation on only 148,289 cells found the swings. Averaged over about 20 seconds, their strength differed from the measurements by 0.019, where the measured values reach 0.19. A finer mesh with a shorter record did no better, so the result gives the size of the swings and is not converged. The share that reaches the metal depends on the water film and the frequency, and neither is well known near a tee. Neither an averaged model nor a hand estimate should be used to clear a tee for thermal fatigue.",
+ "keywords": [
+  "mixing tee",
+  "thermal fatigue",
+  "thermal striping",
+  "large-eddy simulation",
+  "RANS",
+  "turbulent mixing",
+  "T-junction",
+  "computational fluid dynamics"
+ ],
+ "sections": [
+  {
+   "num": "1",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "p": "Tees that join a hot and a cold stream are everywhere: a bypass around a heat exchanger, hydrogen quench into a reactor feed, desuperheating, a tempered water loop. The usual design question is how far downstream the streams are mixed. There is a second question, and it is asked less often: what does the pipe wall go through on the way?"
+    },
+    {
+     "p": "Mixing in a tee is not smooth. Large eddies form where the streams meet, and they carry lumps of hot and cold fluid along the wall. The wall is heated and cooled several times a second. Metal that wants to expand and is held in place by the metal behind it is put under stress, and the stress alternates. Enough cycles start a crack. This is thermal striping, or high-cycle thermal fatigue. It has cracked mixing tees in nuclear plants [1], and industrial piping is exposed to it too [2]. European projects have been devoted to it [3] [4]."
+    },
+    {
+     "p": "Computational fluid dynamics (CFD) is an obvious tool for the job, with a catch. Most industrial CFD is steady: it solves for the average flow and represents the eddies by a turbulence model. Here the eddies are the problem, and the average has removed them. This is known, and it holds even when such a model is marched in time [2]. The purpose of this paper is to put numbers on it with free software and a small computer: how good is the average, what does it cost to resolve the swings, and how much of a swing in the water reaches the metal?"
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "The Benchmark",
+   "blocks": [
+    {
+     "p": "The experiment was done at the Älvkarleby laboratory of Vattenfall in Sweden, and was the subject of a blind benchmark organized by the OECD Nuclear Energy Agency [5]. Cold water at 19 °C flows at 9.0 L/s along a horizontal pipe of 140 mm bore. Hot water at 36 °C joins from above at 6.0 L/s through a branch of 100 mm. The mean velocities are 0.58 and 0.76 m/s, and 0.97 m/s after mixing. Thermocouples 1 mm from the wall recorded the temperature at the top, bottom and both sides of the pipe, from 2 to 20 pipe diameters downstream."
+    },
+    {
+     "p": "Temperatures are given as T*, which is 0 for the cold inlet and 1 for the hot one. Perfect mixing gives 0.40, the hot share of the flow; the report's far-downstream readings are nearer 0.38. The strength of the swings is given by the root-mean-square (RMS) deviation from the mean. The report shows the measurements as charts. They were read from the charts for this paper, with a reading error of about 0.005 for means and 0.002 for RMS values; the report's own error bars are about 0.03 to 0.045 for means and 0.005 for RMS. Points hidden behind others were left out, which leaves 18 means and 18 RMS values within the length that was modelled."
+    },
+    {
+     "p": "Twenty-nine groups took part in the benchmark, with meshes from 0.28 to 70.5 million cells. The best results came from large-eddy simulation, although an averaged model of the same family as the one used here also ranked well for the means on 11 million cells. This paper is not blind: the measurements were known before the runs were made."
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "What Can Be Said by Hand",
+   "blocks": [
+    {
+     "p": "Two things are easy. The mixed temperature is a heat balance. The flow pattern follows from the ratio of the momentum of the two streams, Eq. (1) [6]:"
+    },
+    {
+     "tex": "M_R = \\frac{\\rho_m V_m^{2}\\,D_m D_b}{\\rho_b V_b^{2}\\,\\pi D_b^{2}/4}",
+     "n": 1
+    },
+    {
+     "p": "where m is the main pipe and b the branch. Above 1.35 the main flow bends the branch jet onto the near wall; below 0.35 the jet hits the far wall; between the two it runs through the middle of the pipe [6]. Equation (1) gives 1.04 here, a deflected jet."
+    },
+    {
+     "p": "No comparable hand method gives the size of the swings near the wall. In principle they could be as large as the full difference between the streams. Industry often screens on that difference, and fits sleeves or mixing quills when it exceeds 300 °F, or 167 °C. The authors who report this practice add that the limit has not been validated and may not be on the safe side. They also note that refineries and petrochemical plants do not regularly apply even this limit. Through-wall fatigue cracks were found in one of the two tees they studied, both of which operated below it [2]."
+    },
+    {
+     "p": "Nuclear experience points to much lower figures. At the French reactor Civaux-1, water at about 180 °C met water at about 20 °C, and a pipe elbow just after the tee cracked through and leaked. The French operator now treats mixing zones in stainless steel as vulnerable from a difference of 50 °C, where it once used 80 °C [7]. These numbers are context. They are not limits to design to."
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "The CFD Models",
+   "blocks": [
+    {
+     "h3": "4.1 Steady and time-resolved"
+    },
+    {
+     "p": "Both models used OpenFOAM v1912 [8] on the same geometry: three pipe diameters of main pipe upstream of the tee, 17 downstream, and a branch 350 mm long. The inlet velocities follow power laws matched to the measured ratio of centreline to mean velocity, 1.17 in the main pipe and 1.11 in the branch. They carry no fluctuations of their own; an earlier study of this tee found that inlet conditions had only a minor effect on the swings near the wall [9]. Buoyancy was left out. Its strength relative to the flow is about 0.7% in the mixed stream, and the benchmark report also expected it to be negligible [5]. The water has constant properties."
+    },
+    {
+     "p": "The averaged model solves the equations of the mean flow with the k–ω SST turbulence model [10], which stands in for all the eddies. This is what is normally meant by steady CFD, and the paper uses the two names for the same thing. Turbulent mixing of heat is tied to turbulent mixing of momentum by the turbulent Prandtl number, which is 1.0 here within the flow, the default of the software, and 0.85 in the wall function. The time-resolved model is a large-eddy simulation: eddies larger than the cells are computed, step by step in time, and only the smaller ones are modelled, with the WALE formula [11]. Both use wall functions, so the thin layer next to the wall is not resolved."
+    },
+    {
+     "h3": "4.2 Meshes and running time"
+    },
+    {
+     "p": "The coarse mesh has 148,289 cells of 7.5 mm, and the finer one 455,414 cells of 5 mm, each with two thin layers along the wall. The averaged model used the coarse mesh. A solver that looks for the steady state directly never settled: over its last 1,000 of 3,000 iterations the wall temperatures still moved by up to 0.11 of the difference between the streams. The same model was therefore marched in time, with steps of 6 ms. It came to rest, with no movement left at any thermocouple position after 8 s. That solution is used below. The averaged model was also run on the finer mesh, with a turbulent Prandtl number of 0.85."
+    },
+    {
+     "p": "The coarse time-resolved run took steps of 4 ms and was averaged over 19.5 s of flow, after 4 s that were left out. The finer one took steps of 3 ms and was averaged over 6 s. Both started from the last field of the discarded runs described below, so the flow was already developed. On one processor core the coarse run took 65 minutes and the finer one 1.7 hours. Those earlier runs, started from rest, had cost another 39 minutes on the coarse mesh and 1.7 hours on the finer one. The averaged model took 34 minutes, so on this mesh it was not much cheaper. By the standards of the benchmark both meshes are very small. The time steps are also longer than those of any entry: the fastest fluid crosses up to nearly four cells in one step at a few places near the tee. The convection scheme for temperature is a limited second-order one, which damps the sharpest swings."
+    },
+    {
+     "p": "A first set of runs had to be thrown away. The temperature equation had been solved to a loose tolerance, and heat was not conserved: far downstream, where the mixed temperature must be 0.40, the flow averaged 0.43 to 0.45. An averaged run on the finer mesh failed the same check and was replaced. Nothing in the pictures looked wrong. With a tight tolerance the figure at 11 diameters is 0.40 on both meshes."
+    },
+    {
+     "p": "Averages over a few seconds are not exact. A simple test is to compare the first and second halves of the record. On the coarse mesh the RMS values differ by 0.019 on average and 0.11 at worst, and the means by 0.029 and 0.10. On the finer mesh, with less than a third of the record, the RMS values differ by 0.025 and 0.06, and the means by 0.034 and 0.18. Differences between the two runs that are smaller than this mean nothing."
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "Results",
+   "blocks": [
+    {
+     "h3": "5.1 The average"
+    },
+    {
+     "p": "Figure 1 shows the plane through both pipes. The steady answer is a smooth layer of hot water that thins slowly. At any instant the real picture is different: lobes of hot and cold water with sharp edges. Averaged over time, those lobes mix the streams far faster than the steady model does."
+    },
+    {
+     "fig": {
+      "n": 1,
+      "id": "fig1-tee",
+      "caption": "Temperature on the plane through the two pipes, with distance from the tee in pipe diameters: (a) steady CFD; (b) time-resolved CFD at one instant; (c) time-resolved CFD averaged over 6 s. Panel (a) is from the coarse mesh, (b) and (c) from the finer one.",
+      "alt": "Three views of a tee, blue for cold and red for hot. In the steady view a hot layer hugs the top of the pipe for many diameters with a smooth boundary. In the instantaneous view the boundary breaks into rolling lumps within two diameters. In the averaged view the hot layer fades to an even colour much sooner than in the steady view.",
+      "source": "",
+      "live": "tee64"
+     }
+    },
+    {
+     "p": "Table 1 and Figure 2 make the comparison at the wall. The steady model is off by 0.16 on average, as a fraction of the difference between the streams. At the sides of the pipe, four diameters down, it gives 0.03 where the measured average of the two sides is 0.35. At the bottom, ten diameters down, it gives 0.15 against 0.32. It would tell a designer that the streams stay apart much longer than they do. Changing the mesh and the turbulent Prandtl number together, to a finer mesh and a lower number, did not change this: the error stayed at 0.16, and the sides at four diameters read 0.04."
+    },
+    {
+     "p": "The time-resolved run is off by 0.03 on average on the coarse mesh and 0.07 on the finer one. The finer run lets the hot stream reach the sides too soon: 0.47 against 0.35, four diameters down."
+    },
+    {
+     "table": {
+      "n": 1,
+      "caption": "Mean wall temperature T* at the thermocouples with a readable measurement.",
+      "head": [
+       "Position",
+       "Diameters",
+       "Measured",
+       "Steady",
+       "Coarse mesh",
+       "Finer mesh"
+      ],
+      "rows": [
+       [
+        "Top",
+        "2",
+        "0.59",
+        "0.44",
+        "0.66",
+        "0.68"
+       ],
+       [
+        "Top",
+        "4",
+        "0.53",
+        "0.53",
+        "0.59",
+        "0.66"
+       ],
+       [
+        "Top",
+        "6",
+        "0.54",
+        "0.56",
+        "0.56",
+        "0.56"
+       ],
+       [
+        "Top",
+        "8",
+        "0.47",
+        "0.54",
+        "0.53",
+        "0.50"
+       ],
+       [
+        "Side",
+        "2",
+        "0.11",
+        "0.00",
+        "0.07",
+        "0.22"
+       ],
+       [
+        "Side",
+        "4",
+        "0.37",
+        "0.04",
+        "0.31",
+        "0.46"
+       ],
+       [
+        "Side",
+        "8",
+        "0.44",
+        "0.16",
+        "0.44",
+        "0.49"
+       ],
+       [
+        "Side",
+        "10",
+        "0.44",
+        "0.20",
+        "0.45",
+        "0.46"
+       ],
+       [
+        "Bottom",
+        "2",
+        "0.01",
+        "0.00",
+        "0.01",
+        "0.02"
+       ],
+       [
+        "Bottom",
+        "4",
+        "0.08",
+        "0.00",
+        "0.09",
+        "0.15"
+       ],
+       [
+        "Bottom",
+        "6",
+        "0.26",
+        "0.01",
+        "0.24",
+        "0.29"
+       ],
+       [
+        "Bottom",
+        "8",
+        "0.29",
+        "0.08",
+        "0.29",
+        "0.37"
+       ],
+       [
+        "Bottom",
+        "10",
+        "0.32",
+        "0.15",
+        "0.33",
+        "0.40"
+       ],
+       [
+        "Bottom",
+        "15",
+        "0.35",
+        "0.28",
+        "0.36",
+        "0.40"
+       ],
+       [
+        "Other side",
+        "2",
+        "0.09",
+        "0.00",
+        "0.10",
+        "0.26"
+       ],
+       [
+        "Other side",
+        "4",
+        "0.32",
+        "0.03",
+        "0.30",
+        "0.48"
+       ],
+       [
+        "Other side",
+        "6",
+        "0.39",
+        "0.10",
+        "0.43",
+        "0.49"
+       ],
+       [
+        "Other side",
+        "10",
+        "0.41",
+        "0.22",
+        "0.45",
+        "0.44"
+       ]
+      ]
+     }
+    },
+    {
+     "fig": {
+      "n": 2,
+      "id": "fig2-mean",
+      "caption": "Mean wall temperature along the pipe at four positions around it. The dotted line is perfect mixing.",
+      "alt": "Four panels. Measured squares fall from 0.6 toward 0.4 at the top and rise from near zero toward 0.4 at the sides and bottom. The two time-resolved lines follow them, a little high at the top. The dashed steady line lags far behind at the sides and bottom.",
+      "source": ""
+     }
+    },
+    {
+     "h3": "5.2 The swings"
+    },
+    {
+     "p": "The steady model says nothing about swings. Its RMS is zero even though it was marched in time: the turbulence model damps the eddies until nothing moves."
+    },
+    {
+     "p": "The time-resolved model finds them. The measured RMS peaks at about 0.19 at the sides, four diameters down, and dies away over the next ten (Table 2 and Figure 3). The runs follow that rise and fall at all four positions. The average difference from the measurements is 0.019 on the coarse mesh, or about a fifth of the average swing, and 0.029 on the finer one. Overall the swings come out 12% too strong on the coarse mesh and 18% too strong on the finer one. At the bottom of the pipe, two diameters down, the measurements show almost no swing (0.003) and the runs give 0.03 and 0.05."
+    },
+    {
+     "p": "Refining the mesh did not improve the match, for the swings or for the means. Part of the difference is the shorter record of the finer run, and part is real: both runs overstate most of the swings close to the tee. The team behind the experiment saw such an excess on coarse meshes and put it down to the cells near the wall [9], and several far larger simulations in the benchmark show it at the sides too [5]. The good averages of the coarse run should be read as partly fortunate."
+    },
+    {
+     "table": {
+      "n": 2,
+      "caption": "Strength of the swings, as the RMS of T*, measured and by time-resolved CFD. Steady CFD gives zero everywhere.",
+      "head": [
+       "Position",
+       "Diameters",
+       "Measured",
+       "Coarse mesh",
+       "Finer mesh"
+      ],
+      "rows": [
+       [
+        "Top",
+        "2",
+        "0.145",
+        "0.200",
+        "0.196"
+       ],
+       [
+        "Top",
+        "4",
+        "0.098",
+        "0.150",
+        "0.131"
+       ],
+       [
+        "Top",
+        "6",
+        "0.072",
+        "0.109",
+        "0.116"
+       ],
+       [
+        "Top",
+        "8",
+        "0.056",
+        "0.082",
+        "0.085"
+       ],
+       [
+        "Side",
+        "2",
+        "0.155",
+        "0.125",
+        "0.248"
+       ],
+       [
+        "Side",
+        "4",
+        "0.177",
+        "0.175",
+        "0.194"
+       ],
+       [
+        "Side",
+        "8",
+        "0.074",
+        "0.090",
+        "0.071"
+       ],
+       [
+        "Side",
+        "10",
+        "0.060",
+        "0.070",
+        "0.046"
+       ],
+       [
+        "Bottom",
+        "2",
+        "0.003",
+        "0.033",
+        "0.046"
+       ],
+       [
+        "Bottom",
+        "4",
+        "0.117",
+        "0.128",
+        "0.125"
+       ],
+       [
+        "Bottom",
+        "6",
+        "0.128",
+        "0.121",
+        "0.108"
+       ],
+       [
+        "Bottom",
+        "8",
+        "0.090",
+        "0.083",
+        "0.066"
+       ],
+       [
+        "Bottom",
+        "10",
+        "0.070",
+        "0.065",
+        "0.044"
+       ],
+       [
+        "Bottom",
+        "15",
+        "0.041",
+        "0.037",
+        "0.038"
+       ],
+       [
+        "Other side",
+        "2",
+        "0.145",
+        "0.182",
+        "0.248"
+       ],
+       [
+        "Other side",
+        "4",
+        "0.191",
+        "0.189",
+        "0.190"
+       ],
+       [
+        "Other side",
+        "6",
+        "0.131",
+        "0.131",
+        "0.126"
+       ],
+       [
+        "Other side",
+        "10",
+        "0.069",
+        "0.067",
+        "0.065"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The swings at any one point are far larger than the RMS suggests. At the side wall, four diameters down, the water temperature on the finer mesh ranged from T* of 0.06 to 0.88, a span of 14 °C out of the 17 °C available."
+    },
+    {
+     "fig": {
+      "n": 3,
+      "id": "fig3-rms",
+      "caption": "Strength of the temperature swings near the wall, as the RMS of T*, at four positions around the pipe. Steady CFD gives zero.",
+      "alt": "Four panels. At the top the measured values fall steadily from 0.15. At the sides they peak near 0.18 to 0.19 at four diameters. At the bottom they rise from zero to about 0.13 at six diameters. Both time-resolved lines follow these shapes. The dashed steady line lies on zero.",
+      "source": ""
+     }
+    },
+    {
+     "p": "The thermocouples were not placed at the worst point. The largest RMS solved anywhere along the wall is about 0.31 on the finer mesh, at 1.1 diameters from the tee and 48° around from the top, and 0.28 on the coarse mesh, at 1.4 diameters. Both are well above the largest value at a sensor. A CFD run covers the whole wall and a row of sensors does not."
+    },
+    {
+     "h3": "5.3 How fast"
+    },
+    {
+     "p": "The benchmark analysis found strong peaks near 3.5 Hz in the measured velocities and at some of the thermocouples [5], and the earlier tests on the same rig found one at 3 to 4 Hz in the velocity [9]. The solved temperature at the side walls, two diameters down, swings more slowly (Figure 4). On the finer mesh the energy is spread from about 0.5 to 4 Hz, with the highest point at 2.1 Hz. On the coarse mesh most of it lies in a broad hump below 2 Hz. A record of 6 s resolves frequency only roughly, and the two quantities differ, since the reported peaks are clearest in the velocity. The runs therefore show that a wide band of frequencies is present. They do not establish which one dominates. The frequency matters because it decides how much of the swing reaches the metal."
+    },
+    {
+     "fig": {
+      "n": 4,
+      "id": "fig4-swing",
+      "caption": "(a) Six seconds of the solved water temperature 1 mm from the side wall, two diameters from the tee, on the finer mesh, with the steady answer. (b) Spectrum of the swings at the two side positions; the band is the measured peak. (c) Share of a swing in the water that reaches the metal surface, by Eq. (2).",
+      "alt": "Panel (a): a jagged trace that jumps between near zero and more than half, with a flat dashed line near zero for the steady model. Panel (b): two humps, the coarse mesh lowest in frequency, the finer mesh higher, both to the left of a shaded band from 3 to 4 hertz. Panel (c): three curves falling with frequency; at 3.5 hertz stainless steel sees under a tenth of the swing, and about a quarter when the velocity is five times higher.",
+      "source": ""
+     }
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "From the Water to the Metal",
+   "blocks": [
+    {
+     "h3": "6.1 Damping"
+    },
+    {
+     "p": "The water temperature is not the metal temperature. Heat has to cross the film of slower water at the wall and then warm the steel, and there is little time for it. For a thick wall and a sine wave of frequency f, conduction theory gives the ratio of the swing at the metal surface to the swing in the water:"
+    },
+    {
+     "tex": "\\phi = \\left(1+\\frac{2}{b}+\\frac{2}{b^{2}}\\right)^{-1/2},\\qquad b=\\frac{h}{k\\sqrt{\\pi f/a}}",
+     "n": 2
+    },
+    {
+     "p": "with h the heat transfer coefficient of the film, k the conductivity of the metal and a its thermal diffusivity. In this pipe h is about 2,900 W/m²K from the Dittus–Boelter equation. For stainless steel Eq. (2) gives 8% at 3.5 Hz and 35% at 0.1 Hz. For carbon steel, which conducts better, it gives 4% and 22%. Slow swings get through best. At low frequencies the heat reaches the far side of the wall and the thick-wall assumption ends: near 0.01 Hz for a 10 mm stainless wall, but near 0.1 Hz for a 3 mm stainless wall or a 7 mm carbon steel wall. The metal then follows the water more closely than Eq. (2) says."
+    },
+    {
+     "p": "Dittus–Boelter describes a long straight pipe. Close to a tee the heat transfer is higher, and it varies in time with the same eddies that carry the temperature. Factors of two and three are tried below; they are chosen for illustration and were not measured. The value also belongs to the benchmark's cool water: at 60 °C it is about a third higher. A higher velocity raises it as well: at five times the velocity h is about 10,400 W/m²K. The figures above are therefore on the low side, and Eq. (2) must not be used to dismiss a tee."
+    },
+    {
+     "h3": "6.2 Stress"
+    },
+    {
+     "p": "A thin skin that is heated and cannot expand carries the stress of Eq. (3):"
+    },
+    {
+     "tex": "\\sigma = \\frac{E\\,\\alpha\\,\\Delta T}{1-\\nu}",
+     "n": 3
+    },
+    {
+     "p": "which is 4.5 MPa for each degree in stainless steel and 3.5 MPa in carbon steel. The streams of the benchmark tee differ by only 17 °C. Take a stainless steel tee in a plant in Vancouver, BC, with the same flow pattern and streams that differ by 100 °C. An RMS of 0.19, the largest measured at a sensor, is a sine wave with an amplitude of about 27 °C in the water. Table 3 gives the stress amplitude at the metal surface for three values of the film coefficient."
+    },
+    {
+     "table": {
+      "n": 3,
+      "caption": "Stress amplitude (MPa) at the surface of a stainless steel wall for streams 100 °C apart, by Eqs. (2) and (3), when all of the swing is at one frequency. The film coefficient is one, two and three times the Dittus–Boelter value.",
+      "head": [
+       "Frequency",
+       "Share reaching the metal, 1× film",
+       "1× film",
+       "2× film",
+       "3× film"
+      ],
+      "rows": [
+       [
+        "3.5 Hz",
+        "8%",
+        "9",
+        "18",
+        "25"
+       ],
+       [
+        "1 Hz",
+        "14%",
+        "17",
+        "30",
+        "41"
+       ],
+       [
+        "0.3 Hz",
+        "23%",
+        "28",
+        "47",
+        "60"
+       ],
+       [
+        "0.1 Hz",
+        "35%",
+        "42",
+        "65",
+        "78"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The same water temperatures lead to anything from 9 to 78 MPa, depending on a frequency and a film coefficient that are both uncertain. They are nominal values for smooth metal. Welds, notches and rough surfaces raise the local stress and lower the strength. The swings have peaks above the sine wave, the worst place on the wall sees a stronger swing than any sensor did, and the pipe also carries pressure, weight, thermal expansion loads and any stratification. None of these is in Table 3, and Table 3 is not an upper limit."
+    },
+    {
+     "p": "This is an illustration of what matters and not a fatigue assessment. It gives no ground for accepting a tee. That decision belongs with a piping stress engineer and the design code. Published analyses of real tees show what it involves [12]."
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "What This Means in Practice",
+   "blocks": [
+    {
+     "list": [
+      "<strong>Know which question is being asked.</strong> For the mixed temperature, a heat balance is enough. For the distance to mix, this averaged model on these meshes erred on the long side by a wide margin. For swings, it has no answer.",
+      "<strong>Screen on the temperature difference, and set the limit low.</strong> The 300 °F habit has no validation behind it, and a tee has cracked below it [2]. The French nuclear operator looks at stainless steel mixing zones from 50 °C [7]. Take the limit from your own code or specialist.",
+      "<strong>If CFD is to say anything about swings, use a time-resolved model.</strong> The coarse run here took about an hour and showed at once that the tee has large swings, where they are, and roughly how strong. Then refine and see whether the answer moves [13]; here it did, and a design decision that hung on the exact figure would need meshes of the size used in the benchmark.",
+      "<strong>Save the temperature history at the wall, not just its RMS.</strong> The slow part of the signal reaches the metal best, and it needs a long run to show up. Ten seconds holds only one cycle at 0.1 Hz. Compare the two halves of the record before trusting either.",
+      "<strong>Do not weld in the swing zone.</strong> Here the swings are strongest within about eight pipe diameters of the tee. They do not stop there: at ten diameters the RMS is still 0.06 to 0.07, so eight diameters is not a safe distance. Welds and thickness changes in this stretch are the first places to inspect.",
+      "<strong>Check the heat balance far downstream.</strong> It takes a minute and catches a badly converged run.",
+      "<strong>Watch the part-load cases.</strong> A small hot flow into a large cold one, or a leaking bypass valve, can put the jet on the wall and swing it slowly."
+     ],
+     "ordered": false
+    },
+    {
+     "callout": "A steady CFD picture of a mixing tee looks calm because the calculation has averaged the swings away. It is not evidence that the wall is safe."
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "Limits",
+   "blocks": [
+    {
+     "list": [
+      "<strong>One tee, one flow ratio.</strong> The jet here is deflected and runs through the middle of the pipe. Wall jets and jets that hit the far wall behave differently and were not run.",
+      "<strong>Small meshes and long time steps.</strong> The results are not independent of the mesh, and the frequencies are only roughly known. The team behind the experiment found that coarse meshes overpredict the swings close to the tee [9].",
+      "<strong>Short averages.</strong> The two records are about 20 and 6 seconds long. Swings slower than about 0.3 Hz are not captured reliably.",
+      "<strong>No inlet turbulence, no buoyancy, constant properties.</strong> With a larger temperature difference or a slower flow, buoyancy would keep the hot water at the top.",
+      "<strong>The wall was not solved.</strong> It was treated as insulated, and the metal temperature comes from Eq. (2) with an assumed film coefficient.",
+      "<strong>One averaged model.</strong> The result is for this model on these meshes. The benchmark entry mentioned in Section 2 shows that such a model can do much better for the means on a far finer mesh. It still gives no swings. The solver that never settled gave means that were somewhat closer to the measurements (0.12 on average), but its answer depended on when it was stopped.",
+      "<strong>Readings from charts.</strong> The measured values were read from printed figures."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "9",
+   "title": "Conclusions",
+   "blocks": [
+    {
+     "list": [
+      "An averaged turbulence model of the Vattenfall tee, on small meshes, gave mean wall temperatures that were off by 0.16 of the difference between the streams, with too little mixing, and no information on swings.",
+      "Large-eddy simulation with only 148,289 cells gave means within 0.03 and swings within 0.019 on average, from about 20 seconds of flow and about an hour on one processor core. With 455,414 cells and 6 seconds the figures were 0.07 and 0.029. The runs show the size of the swings and are not converged.",
+      "The solved swings cover a broad band of frequencies up to about 4 Hz. The dominant one was not settled.",
+      "The stress in the wall depends as much on the film coefficient and the frequency as on the swing itself. For streams 100 °C apart, the examples in Table 3 run from 9 to 78 MPa. That is not an upper limit: with the largest swing solved anywhere on the wall, the last figure becomes about 127 MPa, before any allowance for welds, peaks or other loads.",
+      "Neither an averaged CFD model nor a hand estimate should be used to rule out thermal fatigue at a mixing tee."
+     ],
+     "ordered": false
+    }
+   ]
+  },
+  {
+   "num": "10",
+   "title": "Data and Code",
+   "blocks": [
+    {
+     "p": "The hand calculations, the case set-up and meshing script, the program that records the wall temperatures, the values read from the benchmark charts, the results and the figure script are in the model package. The solved fields are too large to include and can be regenerated with the scripts."
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "text": "Miyoshi, K., Nakamura, A., Utanohara, Y., &amp; Kamaya, M. (2018). Numerical simulation of thermal stress fluctuation at a mixing tee for thermal fatigue problems. <em>Mechanical Engineering Journal, 5</em>(4), 18-00272.",
+   "url": "https://doi.org/10.1299/mej.18-00272"
+  },
+  {
+   "text": "Bifano, M. F. P., Kummari, S. R., &amp; Brown, R. G. (2014, March 31). <em>Identification of fatigue risk in mixing tees using an operating history based analysis method</em> [Conference paper 47aa]. AIChE Spring Meeting and Global Congress on Process Safety.",
+   "url": "https://aiche.org/conferences/aiche-spring-meeting-and-global-congress-on-process-safety/2014/proceeding/paper/47aa-identification-fatigue-risk-mixing-tees-using-operating-history-based-analysis-method"
+  },
+  {
+   "text": "Metzner, K.-J., &amp; Wilke, U. (2005). European THERFAT project: Thermal fatigue evaluation of piping system tee-connections. <em>Nuclear Engineering and Design, 235</em>(2–4), 473–484.",
+   "url": "https://doi.org/10.1016/j.nucengdes.2004.08.041"
+  },
+  {
+   "text": "European Commission Joint Research Centre. (2007). <em>Development of a European procedure for assessment of high cycle thermal fatigue in light water reactors: Final report of the NESC-Thermal Fatigue project</em>.",
+   "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC37258"
+  },
+  {
+   "text": "OECD Nuclear Energy Agency. (2011). <em>Report of the OECD/NEA–Vattenfall T-junction benchmark exercise</em> (NEA/CSNI/R(2011)5).",
+   "url": "https://one.oecd.org/document/NEA/CSNI/R(2011)5/en/pdf"
+  },
+  {
+   "text": "Kamide, H., Igarashi, M., Kawashima, S., Kimura, N., &amp; Hayashi, K. (2009). Study on mixing behavior in a tee piping and numerical analyses for evaluation of thermal striping. <em>Nuclear Engineering and Design, 239</em>(1), 58–67.",
+   "url": "https://doi.org/10.1016/j.nucengdes.2008.09.005"
+  },
+  {
+   "text": "OECD Nuclear Energy Agency. (2022). <em>NEA CODAP project topical report: A review of the “post-1998” experience with thermal fatigue in heavy water and light water reactor piping components</em> (NEA/CSNI/R(2019)13).",
+   "url": "https://one.oecd.org/document/NEA/CSNI/R(2019)13/en/pdf"
+  },
+  {
+   "text": "OpenCFD Ltd. (2019). <em>OpenFOAM v1912 release notes</em>. OpenCFD.",
+   "url": "https://www.openfoam.com/news/main-news/openfoam-v1912"
+  },
+  {
+   "text": "Westin, J., Veber, P., Andersson, L., ’t Mannetje, C., Andersson, U., Eriksson, J., Henriksson, M., Alavyoon, F., &amp; Andersson, C. (2008). High-cycle thermal fatigue in mixing tees: Large-eddy simulations compared to a new validation experiment. <em>Proceedings of the 16th International Conference on Nuclear Engineering</em> (ICONE16-48731).",
+   "url": "https://doi.org/10.1115/ICONE16-48731"
+  },
+  {
+   "text": "Menter, F. R. (1994). Two-equation eddy-viscosity turbulence models for engineering applications. <em>AIAA Journal, 32</em>(8), 1598–1605.",
+   "url": "https://doi.org/10.2514/3.12149"
+  },
+  {
+   "text": "Nicoud, F., &amp; Ducros, F. (1999). Subgrid-scale stress modelling based on the square of the velocity gradient tensor. <em>Flow, Turbulence and Combustion, 62</em>(3), 183–200.",
+   "url": "https://doi.org/10.1023/A:1009995426001"
+  },
+  {
+   "text": "Chapuliot, S., Gourdin, C., Payen, T., Magnaud, J. P., &amp; Monavon, A. (2005). Hydro-thermal-mechanical analysis of thermal fatigue in a mixing tee. <em>Nuclear Engineering and Design, 235</em>(5), 575–596.",
+   "url": "https://doi.org/10.1016/j.nucengdes.2004.09.011"
+  },
+  {
+   "text": "Lee, Q. F. (2026). How fine does the mesh need to be? Accuracy against computing time in three process CFD cases. <em>Chmltech Online Journal, 106</em>(31).",
+   "url": "https://www.chmltech.com/post/how-fine-does-the-mesh-need-to-be-accuracy-against-computing-time-in-three-process-cfd-cases"
+  }
+ ],
+ "corrections": [],
+ "downloads": [
+  {
+   "file": "chmltech-mixing-tee-cfd-model.zip",
+   "label": "Model package",
+   "note": "Hand checks and benchmark data (Python 3), case set-up for OpenFOAM v1912, wall-temperature recorder and post-processing scripts, results and trimmed logs, with README"
+  }
+ ]
+}
