@@ -275,8 +275,6 @@ Simulated manufacturers with up to 60 variants of one product were used to find 
 The first step needs no model. It is a list of variants with the cost of keeping each one alive.
 
 <strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. One of the references is the author's own paper in this journal.
-
-<strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the question and is responsible for the content.
 """
 
 

@@ -266,8 +266,6 @@ A steel bracket with six dimensions was lightened in several ways, counting simu
 The rule that follows is old and applies to every new design tool: the model may propose, and the simulation, with an engineer behind it, decides.
 
 <strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. Two of the references are the author's own papers in this journal.
-
-<strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the question and is responsible for the content.
 """
 
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## V5.197 — 2026-12-26
+- **Journal Vol. 106, Issues 50–54: the "Use of AI" paragraph was removed** from the end of each paper, on the pages and in the PDFs, at the author's request. Nothing else in the papers changed, so the revision dates stay as they were.
+
 ## V5.196 — 2026-12-26
 - **Three new Chmltech Online Journal papers: Vol. 106, Issues 63–65, three CFD studies checked against published measurements** (Process Engineering; Division of Clean Energy Technology Innovation). Each has a live looping figure with "Compare all", a downloadable model package and a PDF.
   - **Issue 63, "How Evenly Does a Manifold Share Its Flow?"** (`post/how-evenly-does-a-manifold-share-its-flow-cfd-and-a-sizing-rule`): why the last port gets the most flow, a corrected hand model and an area-ratio rule. Port flows checked against measurement; header pressures are CFD only.
