@@ -1,6 +1,6 @@
 """Global gradient boosting (LightGBM), one model per store, refitted every 13 weeks; direct forecasts 1-13 weeks ahead.
 
-V2 (Dec 22 2026), after an independent review: the department is now the categorical feature (V1 marked the product's age by mistake); prices are the last
+V2 (Dec 22 2026), after a check of the model and text: the department is now the categorical feature (V1 marked the product's age by mistake); prices are the last
 known ones, not those of the weeks to come; "years" now cuts the data themselves, not only the training starts. The calendar of events is known in advance.
 V3 (Dec 23 2026): with shortened history, three 26-week features no longer reach back before the cut. Forecasts with the full history are unchanged."""
 import numpy as np, lightgbm as lgb, sys, time

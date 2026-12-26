@@ -8,7 +8,7 @@ Two things decide a plan's quality and are varied separately:
 Every plan is then driven on the same simulated days, whose true service and travel times no planner sees.
 Time unit: minutes in the simulator, seconds in the solver. Run: python3 routing_V3.py  (about 80 minutes on two cores)
 
-V2 (Dec 22 2026), after an independent review: every truck now leaves at the time that its plan assumes (V1 sent all trucks out as early
+V2 (Dec 22 2026), after a check of the model and text: every truck now leaves at the time that its plan assumes (V1 sent all trucks out as early
 as the first customer allowed, which made the solver's trucks wait); the solver stops after a fixed number of iterations, so results repeat;
 a dispatcher who parks a truck on light days; margins for the dispatcher too; a flat time that is right on average; plans are saved and
 driven again with a meal break, with shared bad days, and with order sizes that matter more (checks()).

@@ -1,4 +1,4 @@
-"""Extra checks for paper B5 (V2, Dec 22 2026), added after an independent review. Run after design_V1.py and topo_V1.py: python3 checks_V2.py  (about 25 minutes, two cores)
+"""Extra checks for paper B5 (V2, Dec 22 2026), added after a check of the model and text. Run after design_V1.py and topo_V1.py: python3 checks_V2.py  (about 25 minutes, two cores)
   buckling    linear buckling of the finished plates (Morley plate elements), weld edge clamped, pin free or held sideways; and the lightest simple shape that also keeps a buckling factor of 3
   scaled      spread designs with the thickness rule (no AI)
   margins     one-shot models asked to stay 0, 5 or 10% inside the limits; and shapes picked at random instead of for low weight, set to the predicted limit
