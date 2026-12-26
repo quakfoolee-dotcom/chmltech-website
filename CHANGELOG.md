@@ -1,5 +1,15 @@
 # Changelog
 
+## V5.203 — 2026-12-26
+- **Two new free courses (44 in total)**, sources in `content/courses/src/`:
+  - **Agentic RAG in Business** (`agentic_rag.py`, `_deep.py`, `_figs.py`): examples from retail, online stores, offices, financial institutions and warehouses.
+  - **Agentic RAG in Engineering** (`agentic_rag_eng.py`, `_eng_deep.py`, `_eng_figs.py`): examples from all engineering disciplines.
+- Each has 19 lessons, "Go deeper" sections, practice problems with worked answers, four labs including a capstone case, an exam bank of 40 questions (20 drawn) and an Excel workbook.
+- **Lesson schematics:** 39 new figures. `_schem.py` draws them and stops the build if text leaves its box, labels overlap or a line crosses a label. New `cschem` style in `course.css`, with a swipe hint on phones.
+- **Course player:** two new calculators (`agentic_rag_value`, `eng_cross_check`). They ask for missing or impossible inputs.
+- Course cards, topic filter, course finder paths (AI Builder, Process Engineering), practice exam links, sitemap and llms.txt updated.
+- **Review:** independent red team checks of both courses and all figures, with fixes applied and verified. The last small wording and layout fixes were tested but not reviewed again. Workbooks were tested in LibreOffice, not in Microsoft Excel. Certificate emails for the new courses were not tested.
+
 ## V5.202 — 2026-12-26
 - **Four new free SME toolkits (wave 2)**, each with a fictional worked example, an emailed one-page plan (PDF) and a free Excel workbook that gives the same numbers as the page:
   - **Investment Business Case** (`investment-business-case-toolkit.html`): cash flows with NPV, IRR, payback and ROI; best, likely and worst cases with a sensitivity chart and break-even benefit; grants, tax credits and a term loan; risks, a go/no-go checklist and a 90-day plan.
