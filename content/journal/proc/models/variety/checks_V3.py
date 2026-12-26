@@ -1,4 +1,4 @@
-"""Further tests for paper B6 (V3, Dec 26 2026), after a second independent review. Uses the model of variety_V2.py unchanged. Run: python3 checks_V3.py  (about 15 minutes, two cores)
+"""Further tests for paper B6 (V3, Dec 26 2026), after a further check of the model and text. Uses the model of variety_V2.py unchanged. Run: python3 checks_V3.py  (about 15 minutes, two cores)
   1. the market "pair" of V2 changed two things at once. Here they are separated: finish and top judged as one look ("look"), and tastes over the 60 variants that follow no pattern ("scatter");
   2. a plain choice model with a term for every variant, for tastes without a pattern;
   3. why one switching rate for every distance cuts too much: a fixed rate, switching to variants one step away only, order errors that do not vanish as the range shrinks;

@@ -334,8 +334,6 @@ This paper proposed a reference architecture and a value map for choosing a firs
 The remaining papers of the series examine each use case in turn, with a model, a baseline and a cost, so that the coarse value scores of this map can be replaced by estimates a firm can test.
 
 <strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms, including use-case selection of the kind described here. Six of the references are the author's own papers in this journal.
-
-<strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the scoring tool, drawing the figures and drafting the text, and independent AI agents checked the references and reviewed the draft. The author set the method, scored every input and checked the results; the scores are his judgement and are given in full in the downloadable inputs.
 """
 
 _w = _IN["base_weights"]

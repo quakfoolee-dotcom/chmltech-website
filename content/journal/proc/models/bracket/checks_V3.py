@@ -1,4 +1,4 @@
-"""Further checks for paper B5 (V3, Dec 26 2026), after a second independent review. Run after checks_V2.py: python3 checks_V3.py  (about 20 minutes, two cores)
+"""Further checks for paper B5 (V3, Dec 26 2026), after a further check of the model and text. Run after checks_V2.py: python3 checks_V3.py  (about 20 minutes, two cores)
   local     a search without a model: 10 spread designs, then random steps round the best one, every design scaled to the thickness it needs; 100 repeats
   tilt      buckling factor when the pin is held sideways at its loaded lowest point only, so that the plate can tilt in the fork
   third     the first sketch scaled for stress, deflection and a buckling factor of 3 with the pin free

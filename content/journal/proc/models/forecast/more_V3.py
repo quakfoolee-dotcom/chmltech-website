@@ -1,4 +1,4 @@
-"""Checks added in V3 (Dec 23 2026) after a second independent review: ranges that allow for products sold in more than one store and for weeks that share shocks; the average of the
+"""Checks added in V3 (Dec 23 2026) after a further check of the model and text: ranges that allow for products sold in more than one store and for weeks that share shocks; the average of the
 two newer models; the averages on the 26 origins before the scored year; what makes Croston's method and gradient boosting run low. Run after score_V2.py. Writes more_V3.json."""
 import numpy as np, json
 from score_V2 import load, ST, O, E0, E1, classes

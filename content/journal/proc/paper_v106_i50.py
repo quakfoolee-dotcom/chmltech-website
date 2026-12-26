@@ -24,7 +24,7 @@ META = dict(
     title='Do Machine Learning and Pretrained Models Beat Simple Forecasts? A Test on 3,000 Products and a Year of Weekly Sales',
     short_title='Do ML and Pretrained Models Beat Simple Forecasts?',
     meta='Gradient boosting and a pretrained model against spreadsheet methods on 3,000 products: alone they barely win, averaged with smoothing they do.',
-    revision_note="follows a second independent review. The forecasts are unchanged. The ranges are wider, the averages and how they were chosen are reported in full, and the explanations of why two methods forecast too little were replaced.",
+    revision_note="follows a further check of the model and text. The forecasts are unchanged. The ranges are wider, the averages and how they were chosen are reported in full, and the explanations of why two methods forecast too little were replaced.",
     keywords=['demand forecasting', 'exponential smoothing', 'gradient boosting', 'foundation models', 'Chronos-2', 'M5', 'forecast combination', 'small and medium-sized enterprises'],
 )
 DIVISION = "Division of Artificial Intelligence and Machine Learning"

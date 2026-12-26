@@ -244,8 +244,6 @@ This paper compared ways to tune a four-setting recipe for an exothermic batch r
 The reactor is simulated and the methods were implemented one way each, so the numbers are indicative. The model is available for download so that a plant can change the reactor, the costs or the safety limit, or replace the simulator with its own trial results.
 
 <strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. Two of the references are the author's own papers in this journal.
-
-<strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the questions and the method and checked the results.
 """
 
 _md = lambda k, n: _M[k]["median"][str(n)]

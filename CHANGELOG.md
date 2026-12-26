@@ -1,5 +1,9 @@
 # Changelog
 
+## V5.198 — 2026-12-26
+- **Journal Vol. 106, Issues 41–44 and 46–48: the "Use of AI" paragraph was removed** from the end of each paper, on the pages and in the PDFs, at the author's request (Issues 50–54 were done in V5.197). Their related-article cards also picked up newer papers.
+- **Issues 50–54: revision notes reworded.** "A second independent review" is now "a further check of the model and text", since the checks were made with AI agents and not by outside reviewers. The same words were changed in the notes of the five model packages; no code or result changed.
+
 ## V5.197 — 2026-12-26
 - **Journal Vol. 106, Issues 50–54: the "Use of AI" paragraph was removed** from the end of each paper, on the pages and in the PDFs, at the author's request. Nothing else in the papers changed, so the revision dates stay as they were.
 

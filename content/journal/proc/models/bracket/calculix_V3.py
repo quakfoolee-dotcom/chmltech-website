@@ -1,5 +1,5 @@
 """The bracket in other software: own mesh and loads, CalculiX (command ccx) with second-order triangles for stress, shells for buckling and solid wedges for the free form (paper B5, V3, Dec 26 2026).
-Written for the second independent review. Run after checks_V2.py: python3 calculix_V3.py  (a few minutes)"""
+Written for a further check of the model and text. Run after checks_V2.py: python3 calculix_V3.py  (a few minutes)"""
 import gmsh,numpy as np,subprocess,re,json,sys,os
 E,NU=200e3,.3;L=300.;P=12000.
 def low(x,d): 

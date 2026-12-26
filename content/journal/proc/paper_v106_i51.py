@@ -24,7 +24,7 @@ META = dict(
     title='What Is a Better Forecast Worth? Accuracy, Safety Stock and Inventory Cost on a Year of Real Sales',
     short_title='What Is a Better Forecast Worth?',
     meta='Forecasts from a 13-week average to AI set a year of orders for 3,000 products. A better safety stock rule and simple smoothing saved far more than AI added on top.',
-    revision_note="follows a second independent review. The costs first reported are unchanged, but two conclusions were corrected: once handling an order line costs money, the forecast is worth as much as the safety stock rule, and gradient boosting's lead over slow smoothing at a ten-week lead time is too small to be sure of. AI forecasts were also tested under the simpler weeks-of-cover rule, where they save more.",
+    revision_note="follows a further check of the model and text. The costs first reported are unchanged, but two conclusions were corrected: once handling an order line costs money, the forecast is worth as much as the safety stock rule, and gradient boosting's lead over slow smoothing at a ten-week lead time is too small to be sure of. AI forecasts were also tested under the simpler weeks-of-cover rule, where they save more.",
     keywords=['inventory control', 'safety stock', 'demand forecasting', 'forecast accuracy', 'service level', 'lead time', 'gradient boosting', 'small and medium-sized enterprises'],
 )
 DIVISION = "Division of Artificial Intelligence and Machine Learning"

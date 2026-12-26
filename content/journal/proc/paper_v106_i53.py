@@ -26,7 +26,7 @@ META = dict(
     title='How Many Options Should a Small Manufacturer Offer? The Cost of Variety and What Order Data Can Tell',
     short_title='How Many Options Should a Small Manufacturer Offer?',
     meta='Simulated firms with 60 variants did best with about half. A one-line cost rule or a choice model on past quotes shows which to drop.',
-    revision_note="follows a second independent review. The losses first reported are unchanged, but two explanations were corrected: the plain choice model fails when tastes follow no pattern over size, finish and top, not when two options are judged together, and a model with a term for every variant repairs it; a single switching rate cuts too much for three reasons, not one. The range of the best number of variants was also misstated.",
+    revision_note="follows a further check of the model and text. The losses first reported are unchanged, but two explanations were corrected: the plain choice model fails when tastes follow no pattern over size, finish and top, not when two options are judged together, and a model with a term for every variant repairs it; a single switching rate cuts too much for three reasons, not one. The range of the best number of variants was also misstated.",
     keywords=['product variety', 'product customization', 'assortment planning', 'complexity cost', 'discrete choice', 'substitution', 'configurator', 'small and medium-sized enterprises'],
 )
 DIVISION = "Division of Artificial Intelligence and Machine Learning"

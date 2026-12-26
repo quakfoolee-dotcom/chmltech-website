@@ -9,6 +9,6 @@ Costs are at the top of the file (`COST`, `HOLD`, `LOST`). `L` in `main()` is th
 Changelog
 - V1 (Dec 22 2026): first version.
 - V2 (Dec 22 2026), after an independent review: every forecast under every safety stock rule, the spread of past sales as a third rule, a charge for order lines, slow smoothing, cover by class, savings by store and half year.
-- V3 (Dec 26 2026), after a second independent review: every forecast, the AI ones included, under every rule at both lead times (V2 ran weeks of cover and the spread of past sales with the simple
+- V3 (Dec 26 2026), after a further check of the model and text: every forecast, the AI ones included, under every rule at both lead times (V2 ran weeks of cover and the spread of past sales with the simple
   forecasts only, although this file said otherwise); 95% ranges from redrawn products and four-week blocks; the charge for order lines for both rules with each forecast, larger lots, and an economic lot
   size for each product. The costs reported in V2 are unchanged.
