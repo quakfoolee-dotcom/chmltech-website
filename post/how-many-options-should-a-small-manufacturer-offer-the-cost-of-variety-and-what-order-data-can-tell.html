@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://www.chmltech.com/post/how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell">
 <meta property="og:locale" content="en_CA">
 <meta property="article:published_time" content="2026-12-22">
-<meta property="article:modified_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-26">
 <meta property="article:author" content="https://www.chmltech.com/about">
 <script type="application/ld+json" data-seo="v1">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.chmltech.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://www.chmltech.com/insights"},{"@type":"ListItem","position":3,"name":"How Many Product Options Should You Offer?","item":"https://www.chmltech.com/post/how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell"}]}]}</script>
 <link rel="stylesheet" href="../assets/css/journal.css?v=684f952a">
@@ -67,17 +67,17 @@
     <p class="j-masthead"><span>Chmltech Online Journal</span><span>Volume 106, Issue 53</span><span>Research article</span></p>
     <h1 class="h-xl j-title">How Many Options Should a Small Manufacturer Offer? The Cost of Variety and What Order Data Can Tell</h1>
     <div class="j-author"><strong>Quak Foo Lee</strong><span>Chief Technology Officer, Chmltech Ltd.</span><span>Division of Artificial Intelligence and Machine Learning · Vancouver, BC, Canada</span></div>
-    <p class="post-meta"><span>Published December 22, 2026</span><span>16 min read</span></p>
+    <p class="post-meta"><span>Published December 22, 2026</span><span>Revised December 26, 2026</span><span>18 min read</span></p>
   </div>
 </section>
 <section class="section j-wrap"><div class="container layout-aside">
   <article class="prose j-paper">
-    <section class="j-abstract" id="abstract"><h2>Abstract</h2><p>Every option that a manufacturer offers wins some orders and adds changeovers, stock, paperwork and mistakes. This paper asks how many options a small manufacturer should offer and whether its own records can tell it which ones to drop. Simulated firms offered a product in up to 60 variants to customers with different tastes, some of whom took a substitute when their first choice was missing. In the base case the best range had about 27 variants; offering all 60 sold 9% more units and lowered the yearly result by 13%. Margin, volume, upkeep and the concentration of tastes moved the best number most, and faster changeovers moved it little. Ten ways of choosing the range were tested on 300 random firms. In the middle firm, keeping everything lost 15% of the best result, the usual 80% cut 2.9%, and a rule that charges each variant its own costs against half its margin 1.8%. Models of customer choice fitted to 1,000 past quotes came closer still, but machine-learned customer segments added nothing, and the plain model failed when customers judged two options as a pair. Assuming that a fixed share of buyers always switches, however far the substitute, led a search to cut far too much. A small firm should first find out what it costs to keep a variant alive, and cut with care: dropping too much cost more than dropping too little.</p>
+    <section class="j-abstract" id="abstract"><h2>Abstract</h2><p>Every option that a manufacturer offers wins some orders and adds changeovers, stock, paperwork and mistakes. This paper asks how many options a small manufacturer should offer and whether its own records can tell it which ones to drop. Simulated firms offered a product in up to 60 variants to customers with different tastes, some of whom took a substitute when their first choice was missing. In the base case the best range had about 27 variants; offering all 60 sold 9% more units and lowered the yearly result by 12%. Margin, volume, upkeep and the concentration of tastes moved the best number most, and faster changeovers moved it little. Ten ways of choosing the range were tested on 300 random firms. In the middle firm, keeping everything lost 15% of the best result, the usual 80% cut 2.9%, and a rule that charges each variant its own costs against half its margin 1.8%. Models of customer choice fitted to 1,000 past quotes came closer still, but machine-learned customer segments added nothing, and the plain model failed where tastes followed no pattern over the options, until it was given a term for every variant. Assuming that a fixed share of buyers always switches, however far the substitute, led a search to cut far too much. A small firm should first find out what it costs to keep a variant alive, and cut with care: dropping too much cost more than dropping too little.</p>
       <p class="j-keywords"><strong>Keywords:</strong> product variety; product customization; assortment planning; complexity cost; discrete choice; substitution; configurator; small and medium-sized enterprises</p></section>
     <aside class="j-dl-box"><div><strong>Download this paper as a PDF</strong> <span>Free. Formatted for printing, with all figures and references.</span></div>
       <button type="button" class="btn" data-jdl>Download PDF</button></aside>
-    <aside class="j-code-box" id="code"><div><strong>Download the Python code</strong> <span>Free, no sign-up. Run it on your own data before changing anything in the plant.</span></div><ul><li><a href="../assets/journal/code/product_variety_model.py" download><strong>Variety model</strong> <code>product_variety_model.py</code></a><span>variety_V2.py: the firms, their customers and the ten ways of choosing (Python 3 with numpy, scipy and numba)</span></li><li><a href="../assets/journal/code/chmltech-product-variety-model.zip" download><strong>Model package</strong> <code>chmltech-product-variety-model.zip</code></a><span>Model, results and README</span></li></ul></aside>
-    <section class="j-sec" id="sec-1"><h2><span class="j-num">1.</span> Introduction</h2><p>Customers like choice, and saying yes to one more colour or size feels free. The bill arrives elsewhere: another changeover on the line, another item in stock, another drawing to keep up to date, another chance to ship the wrong thing. Small manufacturers often know that their range has grown too wide and do not know which options to drop.</p><p>The trade-off has been studied for decades [<a href="#ref-1" class="j-cite">1</a>–<a href="#ref-3" class="j-cite">3</a>], and for shops there is theory on how wide a range should be when each item needs its own stock [<a href="#ref-4" class="j-cite">4</a>]. In a study of 70 car plants, variety hurt productivity and quality much less than conventional wisdom predicts, though complexity in parts did lower productivity [<a href="#ref-5" class="j-cite">5</a>]. At one plant, day-to-day variation in options had no significant short-run effect on direct labour hours but raised overhead, rework and stock [<a href="#ref-6" class="j-cite">6</a>]. A review of the literature found that product complexity goes with worse cost and time, and less clearly with worse quality and delivery [<a href="#ref-7" class="j-cite">7</a>]. A study of bicycle makers added that some kinds of variety, such as frame material, mostly raise production cost and others, such as colour, mostly raise the cost of mismatch between supply and demand [<a href="#ref-8" class="j-cite">8</a>]. Mass customization promises a way out, with configurators, modular designs and late finishing [<a href="#ref-9" class="j-cite">9</a>, <a href="#ref-10" class="j-cite">10</a>].</p><p>The hard part is the customer. When an option disappears, some buyers take the next best one and others leave. A firm that ignores this will either cut too little, because every variant seems to bring in sales, or cut too much. Retail research has methods for estimating it from sales data. At a Dutch supermarket chain one of them pointed to a large rise in profit [<a href="#ref-11" class="j-cite">11</a>], and another, which breaks each product down into its attributes, raised sales by 4% to 6% where it was put to use [<a href="#ref-12" class="j-cite">12</a>]. How to learn switching from days when an item was out of stock is a subject of its own [<a href="#ref-13" class="j-cite">13</a>, <a href="#ref-14" class="j-cite">14</a>]. A small manufacturer has something a supermarket lacks: its quotes record what each customer asked for, and whether the order was won.</p><p>This paper asks two questions. How does the result of a small manufacturer change with the number of options, and what moves the best number? And can the firm's own quote history tell it which options to keep, with a simple rule or with a machine learning model of customer choice? Both are answered by simulation, in which the true best range is known.</p></section><section class="j-sec" id="sec-2"><h2><span class="j-num">2.</span> The Firm and Its Customers</h2><h3>2.1 The range</h3><p>Table 1 lists what is assumed about the firm, which makes one product family, such as a workbench, in 4 sizes, 5 finishes and 3 tops: 60 variants. It makes them in batches for stock. In the base case it receives 3,000 quote requests a year and earns C$450 on each unit sold, after materials and direct labour.</p><p>Each customer has an ideal size, finish and top. Tastes are concentrated, so some variants are asked for far more than others. If the ideal variant is not offered, the customer compares the rest, each of which is worth less the further it is from the ideal, with buying elsewhere. How much less differs from customer to customer: a wrong size weighs most, a wrong finish least. Figure 1 follows one of them. This is a model of discrete choice with random tastes [<a href="#ref-15" class="j-cite">15</a>, <a href="#ref-16" class="j-cite">16</a>].</p><figure class="j-fig" id="figure-1"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-1-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 731.52 313.92" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-1-t">Left, the 60 variants as three blocks, one for each top, with four sizes across and five finishes down. One cell is outlined as asked for but not offered; the same size in another finish is shaded darkest, a different size much paler. Right, a decision chart: if the variant is on offer the customer buys it; if not, he compares the best one left with buying elsewhere, and either switches, so that the sale is kept, or leaves.</title>
+    <aside class="j-code-box" id="code"><div><strong>Download the Python code</strong> <span>Free, no sign-up. Run it on your own data before changing anything in the plant.</span></div><ul><li><a href="../assets/journal/code/product_variety_model.py" download><strong>Variety model</strong> <code>product_variety_model.py</code></a><span>variety_V2.py: the firms, their customers and the ten ways of choosing; checks_V3.py is in the package (Python 3 with numpy, scipy and numba)</span></li><li><a href="../assets/journal/code/chmltech-product-variety-model.zip" download><strong>Model package</strong> <code>chmltech-product-variety-model.zip</code></a><span>Model, results and README</span></li></ul></aside>
+    <section class="j-sec" id="sec-1"><h2><span class="j-num">1.</span> Introduction</h2><p>Customers like choice, and saying yes to one more colour or size feels free. The bill arrives elsewhere: another changeover on the line, another item in stock, another drawing to keep up to date, another chance to ship the wrong thing. Small manufacturers often know that their range has grown too wide and do not know which options to drop.</p><p>The trade-off has been studied for decades [<a href="#ref-1" class="j-cite">1</a>–<a href="#ref-3" class="j-cite">3</a>], and for shops there is theory on how wide a range should be when each item needs its own stock [<a href="#ref-4" class="j-cite">4</a>]. In a study of 70 car plants, variety hurt productivity and quality much less than conventional wisdom predicts, though complexity in parts did lower productivity [<a href="#ref-5" class="j-cite">5</a>]. At one plant, day-to-day variation in options had no significant short-run effect on direct labour hours but raised overhead, rework and stock [<a href="#ref-6" class="j-cite">6</a>]. A review of the literature found that product complexity goes with worse cost and time, and less clearly with worse quality and delivery [<a href="#ref-7" class="j-cite">7</a>]. A study of bicycle makers added that some kinds of variety, such as frame material, mostly raise production cost and others, such as colour, mostly raise the cost of mismatch between supply and demand [<a href="#ref-8" class="j-cite">8</a>]. Mass customization promises a way out, with configurators, modular designs and late finishing [<a href="#ref-9" class="j-cite">9</a>, <a href="#ref-10" class="j-cite">10</a>].</p><p>The hard part is the customer. When an option disappears, some buyers take the next best one and others leave. A firm that ignores this will either cut too little, because every variant seems to bring in sales, or cut too much. Retail research has methods for estimating it from sales data. At a Dutch supermarket chain one of them pointed to a large rise in profit [<a href="#ref-11" class="j-cite">11</a>], and another, which breaks each product down into its attributes, raised sales by 4% to 6% where it was put to use [<a href="#ref-12" class="j-cite">12</a>]. How to learn switching from days when an item was out of stock is a subject of its own [<a href="#ref-13" class="j-cite">13</a>, <a href="#ref-14" class="j-cite">14</a>]. A small manufacturer has something a supermarket lacks: its quotes record what each customer asked for, and whether the order was won.</p><p>This paper asks two questions. How does the result of a small manufacturer change with the number of options, and what moves the best number? And can the firm's own quote history tell it which options to keep, with a simple rule or with a machine learning model of customer choice? Both are answered by simulation, in which the true best range is known.</p></section><section class="j-sec" id="sec-2"><h2><span class="j-num">2.</span> The Firm and Its Customers</h2><h3>2.1 The range</h3><p>Table 1 lists what is assumed about the firm, which makes one product family, such as a workbench, in 4 sizes, 5 finishes and 3 tops: 60 variants. It makes them in batches for stock. In the base case it receives 3,000 quote requests a year and earns C$450 on each unit sold, after materials and direct labour.</p><p>Each customer has an ideal size, finish and top. Tastes are concentrated, so some variants are asked for far more than others. If the ideal variant is not offered, the customer compares the rest, each of which is worth less the further it is from the ideal, with buying elsewhere. Some buy elsewhere even when their ideal is on offer: with the full range the middle firm won 46% of its quotes. How much less differs from customer to customer: a wrong size weighs most, a wrong finish least. Figure 1 follows one of them. This is a model of discrete choice with random tastes [<a href="#ref-15" class="j-cite">15</a>, <a href="#ref-16" class="j-cite">16</a>].</p><figure class="j-fig" id="figure-1"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-1-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 731.52 313.92" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-1-t">Left, the 60 variants as three blocks, one for each top, with four sizes across and five finishes down. One cell is outlined as asked for but not offered; the same size in another finish is shaded darkest, a different size much paler. Right, a decision chart: if the variant is on offer the customer buys it or buys elsewhere; if not, he compares the best one left with buying elsewhere, and either switches, so that the sale is kept, or leaves.</title>
 <defs>
 <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
 </defs>
@@ -98,7 +98,7 @@ L 43.92 89.28
 L 43.92 62.64 
 L 23.76 62.64 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_3">
 <path d="M 23.76 118.8 
@@ -106,7 +106,7 @@ L 43.92 118.8
 L 43.92 92.16 
 L 23.76 92.16 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_4">
 <path d="M 23.76 148.32 
@@ -114,7 +114,7 @@ L 43.92 148.32
 L 43.92 121.68 
 L 23.76 121.68 
 z
-" clip-path="url(#p59fc406462)" style="fill: #b3d2e3; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #b3d2e3; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_5">
 <path d="M 23.76 177.84 
@@ -122,7 +122,7 @@ L 43.92 177.84
 L 43.92 151.2 
 L 23.76 151.2 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_6">
 <path d="M 23.76 207.36 
@@ -130,7 +130,7 @@ L 43.92 207.36
 L 43.92 180.72 
 L 23.76 180.72 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_7">
 <path d="M 46.08 89.28 
@@ -138,7 +138,7 @@ L 66.24 89.28
 L 66.24 62.64 
 L 46.08 62.64 
 z
-" clip-path="url(#p59fc406462)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_8">
 <path d="M 46.08 118.8 
@@ -146,7 +146,7 @@ L 66.24 118.8
 L 66.24 92.16 
 L 46.08 92.16 
 z
-" clip-path="url(#p59fc406462)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_9">
 <path d="M 46.08 148.32 
@@ -154,7 +154,7 @@ L 66.24 148.32
 L 66.24 121.68 
 L 46.08 121.68 
 z
-" clip-path="url(#p59fc406462)" style="fill: #61a2c4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #61a2c4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_10">
 <path d="M 46.08 177.84 
@@ -162,7 +162,7 @@ L 66.24 177.84
 L 66.24 151.2 
 L 46.08 151.2 
 z
-" clip-path="url(#p59fc406462)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_11">
 <path d="M 46.08 207.36 
@@ -170,7 +170,7 @@ L 66.24 207.36
 L 66.24 180.72 
 L 46.08 180.72 
 z
-" clip-path="url(#p59fc406462)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_12">
 <path d="M 68.4 89.28 
@@ -178,7 +178,7 @@ L 88.56 89.28
 L 88.56 62.64 
 L 68.4 62.64 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_13">
 <path d="M 68.4 118.8 
@@ -186,7 +186,7 @@ L 88.56 118.8
 L 88.56 92.16 
 L 68.4 92.16 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_14">
 <path d="M 68.4 148.32 
@@ -194,7 +194,7 @@ L 88.56 148.32
 L 88.56 121.68 
 L 68.4 121.68 
 z
-" clip-path="url(#p59fc406462)" style="fill: #b3d2e3; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #b3d2e3; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_15">
 <path d="M 68.4 177.84 
@@ -202,7 +202,7 @@ L 88.56 177.84
 L 88.56 151.2 
 L 68.4 151.2 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_16">
 <path d="M 68.4 207.36 
@@ -210,7 +210,7 @@ L 88.56 207.36
 L 88.56 180.72 
 L 68.4 180.72 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_17">
 <path d="M 90.72 89.28 
@@ -218,7 +218,7 @@ L 110.88 89.28
 L 110.88 62.64 
 L 90.72 62.64 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_18">
 <path d="M 90.72 118.8 
@@ -226,7 +226,7 @@ L 110.88 118.8
 L 110.88 92.16 
 L 90.72 92.16 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_19">
 <path d="M 90.72 148.32 
@@ -234,7 +234,7 @@ L 110.88 148.32
 L 110.88 121.68 
 L 90.72 121.68 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_20">
 <path d="M 90.72 177.84 
@@ -242,7 +242,7 @@ L 110.88 177.84
 L 110.88 151.2 
 L 90.72 151.2 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_21">
 <path d="M 90.72 207.36 
@@ -250,7 +250,7 @@ L 110.88 207.36
 L 110.88 180.72 
 L 90.72 180.72 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_22">
 <path d="M 135.36 89.28 
@@ -258,7 +258,7 @@ L 155.52 89.28
 L 155.52 62.64 
 L 135.36 62.64 
 z
-" clip-path="url(#p59fc406462)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_23">
 <path d="M 135.36 118.8 
@@ -266,7 +266,7 @@ L 155.52 118.8
 L 155.52 92.16 
 L 135.36 92.16 
 z
-" clip-path="url(#p59fc406462)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_24">
 <path d="M 135.36 148.32 
@@ -274,7 +274,7 @@ L 155.52 148.32
 L 155.52 121.68 
 L 135.36 121.68 
 z
-" clip-path="url(#p59fc406462)" style="fill: #7bb1ce; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #7bb1ce; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_25">
 <path d="M 135.36 177.84 
@@ -282,7 +282,7 @@ L 155.52 177.84
 L 155.52 151.2 
 L 135.36 151.2 
 z
-" clip-path="url(#p59fc406462)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_26">
 <path d="M 135.36 207.36 
@@ -290,7 +290,7 @@ L 155.52 207.36
 L 155.52 180.72 
 L 135.36 180.72 
 z
-" clip-path="url(#p59fc406462)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_27">
 <path d="M 157.68 89.28 
@@ -298,7 +298,7 @@ L 177.84 89.28
 L 177.84 62.64 
 L 157.68 62.64 
 z
-" clip-path="url(#p59fc406462)" style="fill: #559bc0; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #559bc0; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_28">
 <path d="M 157.68 118.8 
@@ -306,7 +306,7 @@ L 177.84 118.8
 L 177.84 92.16 
 L 157.68 92.16 
 z
-" clip-path="url(#p59fc406462)" style="fill: #559bc0; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #559bc0; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_29">
 <path d="M 157.68 177.84 
@@ -314,7 +314,7 @@ L 177.84 177.84
 L 177.84 151.2 
 L 157.68 151.2 
 z
-" clip-path="url(#p59fc406462)" style="fill: #559bc0; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #559bc0; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_30">
 <path d="M 157.68 207.36 
@@ -322,7 +322,7 @@ L 177.84 207.36
 L 177.84 180.72 
 L 157.68 180.72 
 z
-" clip-path="url(#p59fc406462)" style="fill: #559bc0; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #559bc0; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_31">
 <path d="M 180 89.28 
@@ -330,7 +330,7 @@ L 200.16 89.28
 L 200.16 62.64 
 L 180 62.64 
 z
-" clip-path="url(#p59fc406462)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_32">
 <path d="M 180 118.8 
@@ -338,7 +338,7 @@ L 200.16 118.8
 L 200.16 92.16 
 L 180 92.16 
 z
-" clip-path="url(#p59fc406462)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_33">
 <path d="M 180 148.32 
@@ -346,7 +346,7 @@ L 200.16 148.32
 L 200.16 121.68 
 L 180 121.68 
 z
-" clip-path="url(#p59fc406462)" style="fill: #7bb1ce; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #7bb1ce; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_34">
 <path d="M 180 177.84 
@@ -354,7 +354,7 @@ L 200.16 177.84
 L 200.16 151.2 
 L 180 151.2 
 z
-" clip-path="url(#p59fc406462)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_35">
 <path d="M 180 207.36 
@@ -362,7 +362,7 @@ L 200.16 207.36
 L 200.16 180.72 
 L 180 180.72 
 z
-" clip-path="url(#p59fc406462)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #a8ccdf; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_36">
 <path d="M 202.32 89.28 
@@ -370,7 +370,7 @@ L 222.48 89.28
 L 222.48 62.64 
 L 202.32 62.64 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_37">
 <path d="M 202.32 118.8 
@@ -378,7 +378,7 @@ L 222.48 118.8
 L 222.48 92.16 
 L 202.32 92.16 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_38">
 <path d="M 202.32 148.32 
@@ -386,7 +386,7 @@ L 222.48 148.32
 L 222.48 121.68 
 L 202.32 121.68 
 z
-" clip-path="url(#p59fc406462)" style="fill: #cde2ed; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #cde2ed; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_39">
 <path d="M 202.32 177.84 
@@ -394,7 +394,7 @@ L 222.48 177.84
 L 222.48 151.2 
 L 202.32 151.2 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_40">
 <path d="M 202.32 207.36 
@@ -402,7 +402,7 @@ L 222.48 207.36
 L 222.48 180.72 
 L 202.32 180.72 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_41">
 <path d="M 246.96 89.28 
@@ -410,7 +410,7 @@ L 267.12 89.28
 L 267.12 62.64 
 L 246.96 62.64 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_42">
 <path d="M 246.96 118.8 
@@ -418,7 +418,7 @@ L 267.12 118.8
 L 267.12 92.16 
 L 246.96 92.16 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_43">
 <path d="M 246.96 148.32 
@@ -426,7 +426,7 @@ L 267.12 148.32
 L 267.12 121.68 
 L 246.96 121.68 
 z
-" clip-path="url(#p59fc406462)" style="fill: #b3d2e3; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #b3d2e3; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_44">
 <path d="M 246.96 177.84 
@@ -434,7 +434,7 @@ L 267.12 177.84
 L 267.12 151.2 
 L 246.96 151.2 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_45">
 <path d="M 246.96 207.36 
@@ -442,7 +442,7 @@ L 267.12 207.36
 L 267.12 180.72 
 L 246.96 180.72 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_46">
 <path d="M 269.28 89.28 
@@ -450,7 +450,7 @@ L 289.44 89.28
 L 289.44 62.64 
 L 269.28 62.64 
 z
-" clip-path="url(#p59fc406462)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_47">
 <path d="M 269.28 118.8 
@@ -458,7 +458,7 @@ L 289.44 118.8
 L 289.44 92.16 
 L 269.28 92.16 
 z
-" clip-path="url(#p59fc406462)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_48">
 <path d="M 269.28 148.32 
@@ -466,7 +466,7 @@ L 289.44 148.32
 L 289.44 121.68 
 L 269.28 121.68 
 z
-" clip-path="url(#p59fc406462)" style="fill: #61a2c4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #61a2c4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_49">
 <path d="M 269.28 177.84 
@@ -474,7 +474,7 @@ L 289.44 177.84
 L 289.44 151.2 
 L 269.28 151.2 
 z
-" clip-path="url(#p59fc406462)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_50">
 <path d="M 269.28 207.36 
@@ -482,7 +482,7 @@ L 289.44 207.36
 L 289.44 180.72 
 L 269.28 180.72 
 z
-" clip-path="url(#p59fc406462)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #8ebcd5; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_51">
 <path d="M 291.6 89.28 
@@ -490,7 +490,7 @@ L 311.76 89.28
 L 311.76 62.64 
 L 291.6 62.64 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_52">
 <path d="M 291.6 118.8 
@@ -498,7 +498,7 @@ L 311.76 118.8
 L 311.76 92.16 
 L 291.6 92.16 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_53">
 <path d="M 291.6 148.32 
@@ -506,7 +506,7 @@ L 311.76 148.32
 L 311.76 121.68 
 L 291.6 121.68 
 z
-" clip-path="url(#p59fc406462)" style="fill: #b3d2e3; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #b3d2e3; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_54">
 <path d="M 291.6 177.84 
@@ -514,7 +514,7 @@ L 311.76 177.84
 L 311.76 151.2 
 L 291.6 151.2 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_55">
 <path d="M 291.6 207.36 
@@ -522,7 +522,7 @@ L 311.76 207.36
 L 311.76 180.72 
 L 291.6 180.72 
 z
-" clip-path="url(#p59fc406462)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #e0edf4; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_56">
 <path d="M 313.92 89.28 
@@ -530,7 +530,7 @@ L 334.08 89.28
 L 334.08 62.64 
 L 313.92 62.64 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_57">
 <path d="M 313.92 118.8 
@@ -538,7 +538,7 @@ L 334.08 118.8
 L 334.08 92.16 
 L 313.92 92.16 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_58">
 <path d="M 313.92 148.32 
@@ -546,7 +546,7 @@ L 334.08 148.32
 L 334.08 121.68 
 L 313.92 121.68 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_59">
 <path d="M 313.92 177.84 
@@ -554,7 +554,7 @@ L 334.08 177.84
 L 334.08 151.2 
 L 313.92 151.2 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_60">
 <path d="M 313.92 207.36 
@@ -562,7 +562,7 @@ L 334.08 207.36
 L 334.08 180.72 
 L 313.92 180.72 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8; stroke: #ffffff; stroke-width: 0.6; stroke-linejoin: miter"/>
 </g>
 <g id="patch_61">
 <path d="M 27.36 265.68 
@@ -570,7 +570,7 @@ L 44.64 265.68
 L 44.64 248.4 
 L 27.36 248.4 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ffffff; stroke: #e07a3a; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ffffff; stroke: #e07a3a; stroke-width: 2; stroke-linejoin: miter"/>
 </g>
 <g id="patch_62">
 <path d="M 27.36 293.76 
@@ -578,7 +578,7 @@ L 44.64 293.76
 L 44.64 276.48 
 L 27.36 276.48 
 z
-" clip-path="url(#p59fc406462)" style="fill: #2880af"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #2880af"/>
 </g>
 <g id="patch_63">
 <path d="M 46.08 293.76 
@@ -586,7 +586,7 @@ L 63.36 293.76
 L 63.36 276.48 
 L 46.08 276.48 
 z
-" clip-path="url(#p59fc406462)" style="fill: #79b0cd"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #79b0cd"/>
 </g>
 <g id="patch_64">
 <path d="M 64.8 293.76 
@@ -594,7 +594,7 @@ L 82.08 293.76
 L 82.08 276.48 
 L 64.8 276.48 
 z
-" clip-path="url(#p59fc406462)" style="fill: #c2dbe8"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #c2dbe8"/>
 </g>
 <g id="patch_65">
 <path d="M 83.52 293.76 
@@ -602,7 +602,7 @@ L 100.8 293.76
 L 100.8 276.48 
 L 83.52 276.48 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ebf3f8"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ebf3f8"/>
 </g>
 <g id="patch_66">
 <path d="M 429.84 81.36 
@@ -615,7 +615,7 @@ Q 423.36 27.36 423.36 33.84
 L 423.36 74.88 
 Q 423.36 81.36 429.84 81.36 
 z
-" clip-path="url(#p59fc406462)" style="fill: #eaf2f9; stroke: #0b6fa4; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #eaf2f9; stroke: #0b6fa4; stroke-width: 1.3; stroke-linejoin: miter"/>
 </g>
 <g id="patch_67">
 <path d="M 429.84 174.96 
@@ -628,7 +628,7 @@ Q 423.36 117.36 423.36 123.84
 L 423.36 168.48 
 Q 423.36 174.96 429.84 174.96 
 z
-" clip-path="url(#p59fc406462)" style="fill: #eaf2f9; stroke: #0b6fa4; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #eaf2f9; stroke: #0b6fa4; stroke-width: 1.3; stroke-linejoin: miter"/>
 </g>
 <g id="patch_68">
 <path d="M 401.04 282.96 
@@ -641,7 +641,7 @@ Q 394.56 218.16 394.56 224.64
 L 394.56 276.48 
 Q 394.56 282.96 401.04 282.96 
 z
-" clip-path="url(#p59fc406462)" style="fill: #eef6e2; stroke: #4d7f12; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #eef6e2; stroke: #4d7f12; stroke-width: 1.3; stroke-linejoin: miter"/>
 </g>
 <g id="patch_69">
 <path d="M 512.64 282.96 
@@ -654,7 +654,7 @@ Q 506.16 218.16 506.16 224.64
 L 506.16 276.48 
 Q 506.16 282.96 512.64 282.96 
 z
-" clip-path="url(#p59fc406462)" style="fill: #eef6e2; stroke: #4d7f12; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #eef6e2; stroke: #4d7f12; stroke-width: 1.3; stroke-linejoin: miter"/>
 </g>
 <g id="patch_70">
 <path d="M 624.24 282.96 
@@ -667,53 +667,53 @@ Q 617.76 218.16 617.76 224.64
 L 617.76 276.48 
 Q 617.76 282.96 624.24 282.96 
 z
-" clip-path="url(#p59fc406462)" style="fill: #fcefe6; stroke: #e07a3a; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #fcefe6; stroke: #e07a3a; stroke-width: 1.3; stroke-linejoin: miter"/>
 </g>
 <g id="patch_71">
 <path d="M 560.16 83.52 
 Q 560.16 99 560.16 112.691146 
-" clip-path="url(#p59fc406462)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#pba1d4598ea)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 <path d="M 562.56 107.891146 
 L 560.16 112.691146 
 L 557.76 107.891146 
 z
-" clip-path="url(#p59fc406462)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 </g>
 <g id="patch_72">
 <path d="M 405.36 200.16 
 Q 405.36 207.72 405.36 213.491146 
-" clip-path="url(#p59fc406462)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#pba1d4598ea)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 <path d="M 407.76 208.691146 
 L 405.36 213.491146 
 L 402.96 208.691146 
 z
-" clip-path="url(#p59fc406462)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 </g>
 <g id="patch_73">
 <path d="M 552.96 177.12 
 Q 552.96 196.2 552.96 213.491146 
-" clip-path="url(#p59fc406462)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#pba1d4598ea)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 <path d="M 555.36 208.691146 
 L 552.96 213.491146 
 L 550.56 208.691146 
 z
-" clip-path="url(#p59fc406462)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 </g>
 <g id="patch_74">
 <path d="M 664.56 177.12 
 Q 664.56 196.2 664.56 213.491146 
-" clip-path="url(#p59fc406462)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#pba1d4598ea)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 <path d="M 666.96 208.691146 
 L 664.56 213.491146 
 L 662.16 208.691146 
 z
-" clip-path="url(#p59fc406462)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 </g>
 <g id="line2d_1">
 <path d="M 423.36 54.72 
 L 405.36 54.72 
 L 405.36 200.16 
-" clip-path="url(#p59fc406462)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#pba1d4598ea)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: square"/>
 </g>
 <g id="text_1">
 <text style="font-weight: 600; font-size: 11px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="178.56" y="23.229688" transform="rotate(-0 178.56 23.229688)">60 variants: 4 sizes × 5 finishes × 3 tops</text>
@@ -733,7 +733,7 @@ L 177.84 148.32
 L 177.84 121.68 
 L 157.68 121.68 
 z
-" clip-path="url(#p59fc406462)" style="fill: #ffffff; stroke: #e07a3a; stroke-width: 2.4; stroke-linejoin: miter"/>
+" clip-path="url(#pba1d4598ea)" style="fill: #ffffff; stroke: #e07a3a; stroke-width: 2.4; stroke-linejoin: miter"/>
 </g>
 <g id="text_5">
 <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #33415c" x="178.56" y="225.088594" transform="rotate(-0 178.56 225.088594)">size</text>
@@ -764,7 +764,8 @@ z
 <text style="font-weight: 600; font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="441.36" y="239.851875" transform="rotate(-0 441.36 239.851875)">Buys it</text>
 </g>
 <g id="text_14">
-<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #33415c" x="441.36" y="258.464712" transform="rotate(-0 441.36 258.464712)">full margin</text>
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #33415c" transform="translate(424.493789 258.339282)">or buys</text>
+<text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; fill: #33415c" transform="translate(418.306914 274.214487)">elsewhere</text>
 </g>
 <g id="text_15">
 <text style="font-weight: 600; font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="552.96" y="239.851875" transform="rotate(-0 552.96 239.851875)">Switches</text>
@@ -793,7 +794,7 @@ z
 </g>
 </g>
 <defs>
-<clipPath id="p59fc406462">
+<clipPath id="pba1d4598ea">
 <rect x="5.76" y="5.76" width="720" height="302.4"/>
 </clipPath>
 </defs>
@@ -826,12 +827,12 @@ z
 <g id="xtick_1">
 <g id="line2d_1">
 <defs>
-<path id="ma45347096f" d="M 0 0 
+<path id="mccdeb685e5" d="M 0 0 
 L 0 3.5 
 " style="stroke: #4a5568; stroke-width: 0.8"/>
 </defs>
 <g>
-<use xlink:href="#ma45347096f" x="109.24024" y="227.061937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+<use xlink:href="#mccdeb685e5" x="109.24024" y="227.061937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
 </g>
 </g>
 <g id="text_1">
@@ -841,7 +842,7 @@ L 0 3.5
 <g id="xtick_2">
 <g id="line2d_2">
 <g>
-<use xlink:href="#ma45347096f" x="240.333192" y="227.061937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+<use xlink:href="#mccdeb685e5" x="240.333192" y="227.061937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
 </g>
 </g>
 <g id="text_2">
@@ -851,7 +852,7 @@ L 0 3.5
 <g id="xtick_3">
 <g id="line2d_3">
 <g>
-<use xlink:href="#ma45347096f" x="371.426144" y="227.061937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+<use xlink:href="#mccdeb685e5" x="371.426144" y="227.061937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
 </g>
 </g>
 <g id="text_3">
@@ -861,7 +862,7 @@ L 0 3.5
 <g id="xtick_4">
 <g id="line2d_4">
 <g>
-<use xlink:href="#ma45347096f" x="502.519096" y="227.061937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+<use xlink:href="#mccdeb685e5" x="502.519096" y="227.061937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
 </g>
 </g>
 <g id="text_4">
@@ -874,16 +875,16 @@ L 0 3.5
 <g id="line2d_5">
 <path d="M 49.199668 227.061937 
 L 562.559668 227.061937 
-" clip-path="url(#pcd9ec3fec4)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pb7957643fe)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
 </g>
 <g id="line2d_6">
 <defs>
-<path id="m7622186771" d="M 0 0 
+<path id="mf3d0fe5cd4" d="M 0 0 
 L -3.5 0 
 " style="stroke: #4a5568; stroke-width: 0.8"/>
 </defs>
 <g>
-<use xlink:href="#m7622186771" x="49.199668" y="227.061937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+<use xlink:href="#mf3d0fe5cd4" x="49.199668" y="227.061937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
 </g>
 </g>
 <g id="text_5">
@@ -894,11 +895,11 @@ L -3.5 0
 <g id="line2d_7">
 <path d="M 49.199668 191.025937 
 L 562.559668 191.025937 
-" clip-path="url(#pcd9ec3fec4)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pb7957643fe)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
 </g>
 <g id="line2d_8">
 <g>
-<use xlink:href="#m7622186771" x="49.199668" y="191.025937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+<use xlink:href="#mf3d0fe5cd4" x="49.199668" y="191.025937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
 </g>
 </g>
 <g id="text_6">
@@ -909,11 +910,11 @@ L 562.559668 191.025937
 <g id="line2d_9">
 <path d="M 49.199668 154.989937 
 L 562.559668 154.989937 
-" clip-path="url(#pcd9ec3fec4)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pb7957643fe)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
 </g>
 <g id="line2d_10">
 <g>
-<use xlink:href="#m7622186771" x="49.199668" y="154.989937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+<use xlink:href="#mf3d0fe5cd4" x="49.199668" y="154.989937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
 </g>
 </g>
 <g id="text_7">
@@ -924,11 +925,11 @@ L 562.559668 154.989937
 <g id="line2d_11">
 <path d="M 49.199668 118.953937 
 L 562.559668 118.953937 
-" clip-path="url(#pcd9ec3fec4)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pb7957643fe)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
 </g>
 <g id="line2d_12">
 <g>
-<use xlink:href="#m7622186771" x="49.199668" y="118.953937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+<use xlink:href="#mf3d0fe5cd4" x="49.199668" y="118.953937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
 </g>
 </g>
 <g id="text_8">
@@ -939,11 +940,11 @@ L 562.559668 118.953937
 <g id="line2d_13">
 <path d="M 49.199668 82.917937 
 L 562.559668 82.917937 
-" clip-path="url(#pcd9ec3fec4)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pb7957643fe)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
 </g>
 <g id="line2d_14">
 <g>
-<use xlink:href="#m7622186771" x="49.199668" y="82.917937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+<use xlink:href="#mf3d0fe5cd4" x="49.199668" y="82.917937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
 </g>
 </g>
 <g id="text_9">
@@ -954,11 +955,11 @@ L 562.559668 82.917937
 <g id="line2d_15">
 <path d="M 49.199668 46.881937 
 L 562.559668 46.881937 
-" clip-path="url(#pcd9ec3fec4)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pb7957643fe)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
 </g>
 <g id="line2d_16">
 <g>
-<use xlink:href="#m7622186771" x="49.199668" y="46.881937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+<use xlink:href="#mf3d0fe5cd4" x="49.199668" y="46.881937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
 </g>
 </g>
 <g id="text_10">
@@ -969,11 +970,11 @@ L 562.559668 46.881937
 <g id="line2d_17">
 <path d="M 49.199668 10.845937 
 L 562.559668 10.845937 
-" clip-path="url(#pcd9ec3fec4)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pb7957643fe)" style="fill: none; stroke: #e6ecf3; stroke-width: 0.8; stroke-linecap: square"/>
 </g>
 <g id="line2d_18">
 <g>
-<use xlink:href="#m7622186771" x="49.199668" y="10.845937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
+<use xlink:href="#mf3d0fe5cd4" x="49.199668" y="10.845937" style="fill: #4a5568; stroke: #4a5568; stroke-width: 0.8"/>
 </g>
 </g>
 <g id="text_11">
@@ -990,7 +991,7 @@ L 145.946267 227.061937
 L 145.946267 212.291573 
 L 72.534213 212.291573 
 z
-" clip-path="url(#pcd9ec3fec4)" style="fill: #0b6fa4"/>
+" clip-path="url(#pb7957643fe)" style="fill: #0b6fa4"/>
 </g>
 <g id="patch_4">
 <path d="M 203.627165 227.061937 
@@ -998,7 +999,7 @@ L 277.039219 227.061937
 L 277.039219 197.521208 
 L 203.627165 197.521208 
 z
-" clip-path="url(#pcd9ec3fec4)" style="fill: #0b6fa4"/>
+" clip-path="url(#pb7957643fe)" style="fill: #0b6fa4"/>
 </g>
 <g id="patch_5">
 <path d="M 334.720117 227.061937 
@@ -1006,7 +1007,7 @@ L 408.132171 227.061937
 L 408.132171 185.285037 
 L 334.720117 185.285037 
 z
-" clip-path="url(#pcd9ec3fec4)" style="fill: #0b6fa4"/>
+" clip-path="url(#pb7957643fe)" style="fill: #0b6fa4"/>
 </g>
 <g id="patch_6">
 <path d="M 465.813069 227.061937 
@@ -1014,7 +1015,7 @@ L 539.225123 227.061937
 L 539.225123 161.006858 
 L 465.813069 161.006858 
 z
-" clip-path="url(#pcd9ec3fec4)" style="fill: #0b6fa4"/>
+" clip-path="url(#pb7957643fe)" style="fill: #0b6fa4"/>
 </g>
 <g id="patch_7">
 <path d="M 72.534213 212.291573 
@@ -1022,7 +1023,7 @@ L 145.946267 212.291573
 L 145.946267 207.408816 
 L 72.534213 207.408816 
 z
-" clip-path="url(#pcd9ec3fec4)" style="fill: #8fc3e2"/>
+" clip-path="url(#pb7957643fe)" style="fill: #8fc3e2"/>
 </g>
 <g id="patch_8">
 <path d="M 203.627165 197.521208 
@@ -1030,7 +1031,7 @@ L 277.039219 197.521208
 L 277.039219 187.755694 
 L 203.627165 187.755694 
 z
-" clip-path="url(#pcd9ec3fec4)" style="fill: #8fc3e2"/>
+" clip-path="url(#pb7957643fe)" style="fill: #8fc3e2"/>
 </g>
 <g id="patch_9">
 <path d="M 334.720117 185.285037 
@@ -1038,7 +1039,7 @@ L 408.132171 185.285037
 L 408.132171 171.474515 
 L 334.720117 171.474515 
 z
-" clip-path="url(#pcd9ec3fec4)" style="fill: #8fc3e2"/>
+" clip-path="url(#pb7957643fe)" style="fill: #8fc3e2"/>
 </g>
 <g id="patch_10">
 <path d="M 465.813069 161.006858 
@@ -1046,7 +1047,7 @@ L 539.225123 161.006858
 L 539.225123 139.170506 
 L 465.813069 139.170506 
 z
-" clip-path="url(#pcd9ec3fec4)" style="fill: #8fc3e2"/>
+" clip-path="url(#pb7957643fe)" style="fill: #8fc3e2"/>
 </g>
 <g id="patch_11">
 <path d="M 72.534213 207.408816 
@@ -1054,7 +1055,7 @@ L 145.946267 207.408816
 L 145.946267 202.003416 
 L 72.534213 202.003416 
 z
-" clip-path="url(#pcd9ec3fec4)" style="fill: #e07a3a"/>
+" clip-path="url(#pb7957643fe)" style="fill: #e07a3a"/>
 </g>
 <g id="patch_12">
 <path d="M 203.627165 187.755694 
@@ -1062,7 +1063,7 @@ L 277.039219 187.755694
 L 277.039219 166.134094 
 L 203.627165 166.134094 
 z
-" clip-path="url(#pcd9ec3fec4)" style="fill: #e07a3a"/>
+" clip-path="url(#pb7957643fe)" style="fill: #e07a3a"/>
 </g>
 <g id="patch_13">
 <path d="M 334.720117 171.474515 
@@ -1070,7 +1071,7 @@ L 408.132171 171.474515
 L 408.132171 128.231315 
 L 334.720117 128.231315 
 z
-" clip-path="url(#pcd9ec3fec4)" style="fill: #e07a3a"/>
+" clip-path="url(#pb7957643fe)" style="fill: #e07a3a"/>
 </g>
 <g id="patch_14">
 <path d="M 465.813069 139.170506 
@@ -1078,12 +1079,12 @@ L 539.225123 139.170506
 L 539.225123 31.062506 
 L 465.813069 31.062506 
 z
-" clip-path="url(#pcd9ec3fec4)" style="fill: #e07a3a"/>
+" clip-path="url(#pb7957643fe)" style="fill: #e07a3a"/>
 </g>
 <g id="line2d_19">
 <path d="M 49.199668 64.899937 
 L 562.559668 64.899937 
-" clip-path="url(#pcd9ec3fec4)" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #0b2a5a; stroke-width: 1.4"/>
+" clip-path="url(#pb7957643fe)" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #0b2a5a; stroke-width: 1.4"/>
 </g>
 <g id="patch_15">
 <path d="M 49.199668 227.061937 
@@ -1148,12 +1149,12 @@ z
 </g>
 </g>
 <defs>
-<clipPath id="pcd9ec3fec4">
+<clipPath id="pb7957643fe">
 <rect x="49.199668" y="10.845937" width="513.36" height="216.216"/>
 </clipPath>
 </defs>
 </svg>
-</div><figcaption><strong>Figure 2.</strong> What a variant costs per unit sold, by how much it sells, with the base case inputs. Order errors are left out. The dashed line belongs to a rule tested in Section 5.3.</figcaption></figure></section><section class="j-sec" id="sec-3"><h2><span class="j-num">3.</span> Finding the Best Range</h2><p>With 60 variants there are far too many possible ranges to try. The search starts from the full range and removes, one at a time, the variant whose loss helps most; the best point on that path is then improved by adding or removing single variants. The search uses the true behaviour of 4,000 simulated customers, so its answer serves as the benchmark. Results are scored on 12,000 other customers.</p><p>The first question is answered with 40 firms that share the base case costs but differ in their customers' tastes, and by changing one input at a time. For the second, 300 firms were drawn with all inputs random.</p></section><section class="j-sec" id="sec-4"><h2><span class="j-num">4.</span> Choosing Without Knowing the Customers</h2><p>A real firm sees only its records. Each random firm was given a history of 300, 1,000 or 3,000 past quotes: what the customer asked for, what was available and what was bought, if anything. A variant was out of stock for 8% of the quotes, so the history holds some cases in which customers met a gap. Ten ways of choosing the range were compared (Table 2, Figure 3). The first five are within reach of anyone with a spreadsheet.</p><figure class="j-table" id="table-2"><figcaption><strong>Table 2.</strong> Ten ways to choose the range.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Way</th><th>How it decides</th></tr></thead><tbody><tr><td>Keep everything</td><td>No change</td></tr><tr><td>Top 80% of sales</td><td>Keeps the best sellers that make up 80% of units, the usual ABC cut</td></tr><tr><td>Average cost per unit</td><td>Spreads all variety costs evenly over units, as standard costing does, and drops variants whose margin does not cover the average</td></tr><tr><td>Own costs, no switching</td><td>Charges each variant its own costs and drops it if its margin does not cover them. Assumes every buyer of a dropped variant is lost</td></tr><tr><td>Own costs, half switch</td><td>The same, but assumes that half the buyers take another variant</td></tr><tr><td>Own costs, counted switching</td><td>The same, with the share of buyers who switched when their variant was out of stock, counted from the quotes</td></tr><tr><td>One switching rate + search</td><td>Searches for the best range, assuming that the counted share of buyers goes to the nearest variant left, however far away it is</td></tr><tr><td>Distance model + search</td><td>Searches for the best range with a model of how buying falls off as an offer moves away from what was asked for in size, finish or top</td></tr><tr><td>Choice model, one segment</td><td>Searches with a model of what customers buy, fitted to all quotes: one set of preferences for sizes, finishes and tops</td></tr><tr><td>Choice model, five segments</td><td>The same, with five customer segments found in the data by machine learning</td></tr></tbody></table></div><p class="j-table-note">The first five need only sales figures and costs. The others use the quote history. Own costs: changeovers and batch stock from Eq. (1), safety stock and upkeep; order errors are left out.</p></figure><p>The last is a latent class logit [<a href="#ref-15" class="j-cite">15</a>], fitted by expectation-maximization. A segment might be, in effect, buyers who insist on the large size and do not mind the finish. The choice models use what was bought, which quotes were lost and what was available. They do not use what was asked for; the three ways above them do.</p><figure class="j-fig" id="figure-3"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-3-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 731.52 328.918271" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-3-t">Flow chart. Quote records, with what was asked for, what was on offer and what was bought or lost, lead along three routes to a range that is scored against the best range, which knows the customers. Top route: units sold of each variant feed a spreadsheet rule. Middle route: who switched and how far, when a variant was missing, feeds one switching rate or a model of distance. Bottom route: what was bought and lost, out of what was on offer, feeds a model of customer choice with one segment or five. The two lower routes use a computer search.</title>
+</div><figcaption><strong>Figure 2.</strong> What a variant costs per unit sold, by how much it sells, with the base case inputs. Order errors are left out. The dashed line belongs to a rule tested in Section 5.3.</figcaption></figure></section><section class="j-sec" id="sec-3"><h2><span class="j-num">3.</span> Finding the Best Range</h2><p>With 60 variants there are far too many possible ranges to try. The search starts from the full range and removes, one at a time, the variant whose loss helps most; the best point on that path is then improved by adding or removing single variants. The search uses the true behaviour of 4,000 simulated customers, so its answer serves as the benchmark. The ways of choosing are scored on 12,000 other customers.</p><p>The first question is answered with 40 firms that share the base case costs but differ in their customers' tastes, and by changing one input at a time. For the second, 300 firms were drawn with all inputs random.</p></section><section class="j-sec" id="sec-4"><h2><span class="j-num">4.</span> Choosing Without Knowing the Customers</h2><p>A real firm sees only its records. Each random firm was given a history of 300, 1,000 or 3,000 past quotes: what the customer asked for, what was available and what was bought, if anything. A variant was out of stock for 8% of the quotes, so the history holds some cases in which customers met a gap. Ten ways of choosing the range were compared (Table 2, Figure 3). The first five are within reach of anyone with a spreadsheet.</p><figure class="j-table" id="table-2"><figcaption><strong>Table 2.</strong> Ten ways to choose the range.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Way</th><th>How it decides</th></tr></thead><tbody><tr><td>Keep everything</td><td>No change</td></tr><tr><td>Top 80% of sales</td><td>Keeps the best sellers that make up 80% of units, the usual ABC cut</td></tr><tr><td>Average cost per unit</td><td>Spreads all variety costs evenly over units, as standard costing does, and drops variants that did not sell or whose margin does not cover the average</td></tr><tr><td>Own costs, no switching</td><td>Charges each variant its own costs and drops it if its margin does not cover them. Assumes every buyer of a dropped variant is lost</td></tr><tr><td>Own costs, half switch</td><td>The same, but assumes that half the buyers take another variant</td></tr><tr><td>Own costs, counted switching</td><td>The same, with the share of buyers who switched when their variant was out of stock, counted from the quotes</td></tr><tr><td>One switching rate + search</td><td>Searches for the best range, assuming that the counted share of buyers goes to the nearest variant left, however far away it is</td></tr><tr><td>Distance model + search</td><td>Searches for the best range with a model of how buying falls off as an offer moves away from what was asked for in size, finish or top</td></tr><tr><td>Choice model, one segment</td><td>Searches with a model of what customers buy, fitted to all quotes: one set of preferences for sizes, finishes and tops</td></tr><tr><td>Choice model, five segments</td><td>The same, with five customer segments found in the data by machine learning</td></tr></tbody></table></div><p class="j-table-note">The first five need only sales figures and costs. The others use the quote history. Own costs: changeovers and batch stock from Eq. (1), safety stock and upkeep; order errors are left out.</p></figure><p>The last is a latent class logit [<a href="#ref-15" class="j-cite">15</a>], fitted by expectation-maximization. A segment might be, in effect, buyers who insist on the large size and do not mind the finish. The choice models use what was bought, which quotes were lost and what was available. They do not use what was asked for; the three ways above them do.</p><figure class="j-fig" id="figure-3"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-3-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 731.52 328.918271" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-3-t">Flow chart. Quote records, with what was asked for, what was on offer and what was bought or lost, lead along three routes to a range that is scored against the best range, which knows the customers. Top route: units sold of each variant feed a spreadsheet rule. Middle route: who switched and how far, when a variant was missing, feeds one switching rate or a model of distance. Bottom route: what was bought and lost, out of what was on offer, feeds a model of customer choice with one segment or five. The two lower routes use a computer search.</title>
 <defs>
 <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
 </defs>
@@ -1179,7 +1180,7 @@ Q 12.96 106.56 12.96 113.04
 L 12.96 208.08 
 Q 12.96 214.56 19.44 214.56 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #eaf2f9; stroke: #0b6fa4; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #eaf2f9; stroke: #0b6fa4; stroke-width: 1.3; stroke-linejoin: miter"/>
 </g>
 <g id="patch_3">
 <path d="M 199.44 95.76 
@@ -1192,7 +1193,7 @@ Q 192.96 20.16 192.96 26.64
 L 192.96 89.28 
 Q 192.96 95.76 199.44 95.76 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #ffffff; stroke: #8a94a6; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #ffffff; stroke: #8a94a6; stroke-width: 1.3; stroke-linejoin: miter"/>
 </g>
 <g id="patch_4">
 <path d="M 415.44 95.76 
@@ -1205,37 +1206,37 @@ Q 408.96 20.16 408.96 26.64
 L 408.96 89.28 
 Q 408.96 95.76 415.44 95.76 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #f3f5f9; stroke: #8a94a6; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #f3f5f9; stroke: #8a94a6; stroke-width: 1.3; stroke-linejoin: miter"/>
 </g>
 <g id="patch_5">
 <path d="M 368.64 58.32 
 Q 387.36 58.32 404.291146 58.32 
-" clip-path="url(#p3dc1793d0f)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 <path d="M 399.491146 55.92 
 L 404.291146 58.32 
 L 399.491146 60.72 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 </g>
 <g id="patch_6">
 <path d="M 138.24 160.56 
 Q 164.16 109.44 189.271024 59.91548 
-" clip-path="url(#p3dc1793d0f)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 <path d="M 184.959752 63.111249 
 L 189.271024 59.91548 
 L 189.240875 65.281959 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 </g>
 <g id="patch_7">
 <path d="M 591.84 58.32 
 Q 610.56 109.44 628.664874 158.880232 
-" clip-path="url(#p3dc1793d0f)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 <path d="M 629.267962 153.547664 
 L 628.664874 158.880232 
 L 624.760672 155.198221 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 </g>
 <g id="patch_8">
 <path d="M 199.44 200.16 
@@ -1248,7 +1249,7 @@ Q 192.96 124.56 192.96 131.04
 L 192.96 193.68 
 Q 192.96 200.16 199.44 200.16 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #ffffff; stroke: #e07a3a; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #ffffff; stroke: #e07a3a; stroke-width: 1.3; stroke-linejoin: miter"/>
 </g>
 <g id="patch_9">
 <path d="M 415.44 200.16 
@@ -1261,37 +1262,37 @@ Q 408.96 124.56 408.96 131.04
 L 408.96 193.68 
 Q 408.96 200.16 415.44 200.16 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #fcefe6; stroke: #e07a3a; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #fcefe6; stroke: #e07a3a; stroke-width: 1.3; stroke-linejoin: miter"/>
 </g>
 <g id="patch_10">
 <path d="M 368.64 162.72 
 Q 387.36 162.72 404.291146 162.72 
-" clip-path="url(#p3dc1793d0f)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 <path d="M 399.491146 160.32 
 L 404.291146 162.72 
 L 399.491146 165.12 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 </g>
 <g id="patch_11">
 <path d="M 138.24 160.56 
 Q 164.16 161.64 188.292696 162.645529 
-" clip-path="url(#p3dc1793d0f)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 <path d="M 183.596771 160.047783 
 L 188.292696 162.645529 
 L 183.396944 164.843622 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 </g>
 <g id="patch_12">
 <path d="M 591.84 162.72 
 Q 610.56 161.64 627.494115 160.663032 
-" clip-path="url(#p3dc1793d0f)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 <path d="M 622.563852 158.543479 
 L 627.494115 160.663032 
 L 622.840315 163.335511 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 </g>
 <g id="patch_13">
 <path d="M 199.44 304.56 
@@ -1304,7 +1305,7 @@ Q 192.96 228.96 192.96 235.44
 L 192.96 298.08 
 Q 192.96 304.56 199.44 304.56 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #ffffff; stroke: #0b6fa4; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #ffffff; stroke: #0b6fa4; stroke-width: 1.3; stroke-linejoin: miter"/>
 </g>
 <g id="patch_14">
 <path d="M 415.44 304.56 
@@ -1317,37 +1318,37 @@ Q 408.96 228.96 408.96 235.44
 L 408.96 298.08 
 Q 408.96 304.56 415.44 304.56 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #eaf2f9; stroke: #0b6fa4; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #eaf2f9; stroke: #0b6fa4; stroke-width: 1.3; stroke-linejoin: miter"/>
 </g>
 <g id="patch_15">
 <path d="M 368.64 267.12 
 Q 387.36 267.12 404.291146 267.12 
-" clip-path="url(#p3dc1793d0f)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 <path d="M 399.491146 264.72 
 L 404.291146 267.12 
 L 399.491146 269.52 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 </g>
 <g id="patch_16">
 <path d="M 138.24 160.56 
 Q 164.16 213.84 189.297438 265.511399 
-" clip-path="url(#p3dc1793d0f)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 <path d="M 189.355766 260.145153 
 L 189.297438 265.511399 
 L 185.039438 262.244989 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 </g>
 <g id="patch_17">
 <path d="M 591.84 267.12 
 Q 610.56 213.84 628.68702 162.247713 
-" clip-path="url(#p3dc1793d0f)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: none; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 <path d="M 624.831583 165.980755 
 L 628.68702 162.247713 
 L 629.360191 167.571888 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #0b2a5a; stroke: #0b2a5a; stroke-width: 1.6; stroke-linecap: round"/>
 </g>
 <g id="patch_18">
 <path d="M 638.64 228.96 
@@ -1360,7 +1361,7 @@ Q 632.16 92.16 632.16 98.64
 L 632.16 222.48 
 Q 632.16 228.96 638.64 228.96 
 z
-" clip-path="url(#p3dc1793d0f)" style="fill: #eef6e2; stroke: #4d7f12; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p5ef82197d6)" style="fill: #eef6e2; stroke: #4d7f12; stroke-width: 1.3; stroke-linejoin: miter"/>
 </g>
 <g id="text_1">
 <text style="font-weight: 600; font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #0b2a5a" x="74.16" y="128.251875" transform="rotate(-0 74.16 128.251875)">Quote records</text>
@@ -1425,7 +1426,7 @@ z
 </g>
 </g>
 <defs>
-<clipPath id="p3dc1793d0f">
+<clipPath id="p5ef82197d6">
 <rect x="5.76" y="5.76" width="720" height="316.8"/>
 </clipPath>
 </defs>
@@ -2648,7 +2649,7 @@ z
 </clipPath>
 </defs>
 </svg>
-</div><figcaption><strong>Figure 4.</strong> Left, the yearly margin and the result after variety costs. Right, where the cost of variety comes from. Mean of 40 base case firms, dropping the least useful variant first.</figcaption></figure><p>In the base case the best range had 27 of the 60 variants. Offering all 60 sold 9% more units and earned C$49 thousand less a year, 13% of the result (Figure 4, left). The first ten variants brought in 87% of the best result. The curve is flat around its top. A typical firm could offer anywhere from 17 to 38 variants and stay within 3% of its best result. It does not need the exact number, but the band sits in a different place for each firm.</p><p>The right side of Figure 4 shows why the result falls. Changeovers and stock grow more slowly as variants are added, because each addition is a smaller seller. Upkeep grows in a straight line, since a drawing costs the same to maintain whether it sells three units or three hundred. By 60 variants upkeep and order errors made up 64% of the cost of variety. They are also the two parts that a cost system rarely ties to a variant.</p><p>Across the 300 random firms the best number ran from 9 to 48, with 24 in the middle. In the middle firm the full range gave away 15% of the best possible result; in the worst twentieth it turned a profit into a loss. In the best twentieth the full range cost almost nothing. There is no single right number of options for a small manufacturer, only a right number for its own costs and volume.</p><h3>5.2 What moves the best number</h3><figure class="j-fig" id="figure-5"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-5-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 656.031719 280.77718" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-5-t">Dot chart around the base case of 27 variants, two dots for each input. Halved and doubled, the best number of variants moves: margin 13 and 41; concentration of tastes 37 and 16; quotes 19 and 35; upkeep 32 and 21; order errors 30 and 21; changeover time 29 and 25; lead time 27 and 26; how particular customers are 28 and 28.</title>
+</div><figcaption><strong>Figure 4.</strong> Left, the yearly margin and the result after variety costs. Right, where the cost of variety comes from. Mean of 40 base case firms, dropping the least useful variant first.</figcaption></figure><p>In the base case the best range had 27 of the 60 variants. Offering all 60 sold 9% more units and earned about C$46 thousand less a year, 12% of the result (Figure 4, left). The first ten variants brought in 87% of the best result. The curve is flat around its top. A typical firm could offer anywhere from 17 to 38 variants and stay within 3% of its best result. It does not need the exact number, but the band sits in a different place for each firm.</p><p>The right side of Figure 4 shows why the result falls. Changeovers and stock grow more slowly as variants are added, because each addition is a smaller seller. Upkeep grows in a straight line, since a drawing costs the same to maintain whether it sells three units or three hundred. By 60 variants upkeep and order errors made up 64% of the cost of variety. They are also the two parts that a cost system rarely ties to a variant.</p><p>Across the 300 random firms the best number ran from 4 to 55, and from 9 to 48 in nine firms out of ten, with 24 in the middle. In the middle firm the full range gave away 15% of the best possible result; in the worst twentieth it turned a profit into a loss. In the best twentieth the full range cost almost nothing. There is no single right number of options for a small manufacturer, only a right number for its own costs and volume.</p><h3>5.2 What moves the best number</h3><figure class="j-fig" id="figure-5"><div class="j-fig-art"><svg role="img" aria-labelledby="fig-5-t" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 656.031719 280.77718" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="fig-5-t">Dot chart around the base case of 27 variants, two dots for each input. Halved and doubled, the best number of variants moves: margin 13 and 41; concentration of tastes 37 and 16; quotes 19 and 35; upkeep 32 and 21; order errors 30 and 21; changeover time 29 and 25; lead time 27 and 26; how particular customers are 28 and 28.</title>
 <defs>
 <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
 </defs>
@@ -3646,10 +3647,10 @@ z
 </clipPath>
 </defs>
 </svg>
-</div><figcaption><strong>Figure 6.</strong> Yearly result lost against the best range, by way of choosing. 300 random firms, history of 1,000 quotes.</figcaption></figure><figure class="j-table" id="table-3"><figcaption><strong>Table 3.</strong> Result lost against the best range, with a history of 1,000 quotes.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Way</th><th>Variants kept</th><th>Middle firm</th><th>Mean</th><th>Worst twentieth</th></tr></thead><tbody><tr><td>Choice model, one segment</td><td>30</td><td>0.3%</td><td>1.0%</td><td>5%</td></tr><tr><td>Choice model, five segments</td><td>30</td><td>0.8%</td><td>1.3%</td><td>5%</td></tr><tr><td>Distance model + search</td><td>37</td><td>2.4%</td><td>3.4%</td><td>10%</td></tr><tr><td>Own costs, half switch</td><td>29</td><td>1.8%</td><td>4.3%</td><td>16%</td></tr><tr><td>Own costs, counted switching</td><td>23</td><td>2.3%</td><td>8.8%</td><td>51%</td></tr><tr><td>Top 80% of sales</td><td>25</td><td>2.9%</td><td>7.5%</td><td>29%</td></tr><tr><td>Own costs, no switching</td><td>42</td><td>5.3%</td><td>8.7%</td><td>29%</td></tr><tr><td>One switching rate + search</td><td>14</td><td>7.1%</td><td>28.0%</td><td>78%</td></tr><tr><td>Average cost per unit</td><td>54</td><td>10.7%</td><td>29.4%</td><td>124%</td></tr><tr><td>Keep everything</td><td>60</td><td>14.8%</td><td>33.8%</td><td>124%</td></tr></tbody></table></div><p class="j-table-note">300 random firms. Middle firm: half of the firms lost less. Worst twentieth: the loss exceeded by one firm in twenty. A loss above 100% means that the firm loses money.</p></figure><p>The mean and the middle firm tell different stories here (Table 3, Figure 6). Keeping everything cost the middle firm 15% of its best result. The mean is 34%, because a few firms with thin margins and high upkeep lost everything. Both numbers are used below.</p><p><strong>The usual cost accounting hardly improved on keeping everything.</strong> Spreading the cost of variety evenly over all units makes slow movers look as cheap as best sellers. It left 54 of the 60 variants in the range.</p><p><strong>The 80% cut is a fair start.</strong> It ignores costs altogether, and still lost only 2.9% in the middle firm. Its weakness is that it cuts at the same point whether upkeep is C$500 or C$4,500 a variant, and so its worst cases were poor.</p><p><strong>A better rule fits on one line.</strong> Charge each variant its own changeovers, stock and upkeep. Keep it only if half its margin covers them. The half stands for the buyers who would take something else. This rule lost 1.8% in the middle firm and 4.3% on average. It works because the half is about right in these firms: when the range was cut to its best size, 52% of the buyers of dropped variants took another one in the middle firm, and between 27% and 68% in nine firms out of ten.</p><p><strong>The choice models came closest, and the plain one was enough.</strong> With 1,000 quotes the choice model with one set of preferences lost 1.0% on average, and with 300 quotes 1.7%. Letting machine learning find five customer segments did not improve it: 1.3% and 2.6%. For the base case firm the gap between the plain choice model and the half rule was worth about C$2 thousand a year. That is not a reason to hire a specialist.</p><h3>5.4 Counting how customers switch</h3><p>A firm can count, in its own quotes, how often a customer whose variant was out of stock bought another one. How much that count is worth depends on what is done with it.</p><p>The count itself came out a little high, 57% in the middle firm against the 52% who really switched after the cut. A customer who finds the grey finish missing on an ordinary day can choose among more than 50 other variants, and one of them is usually close. After the range is cut by half, the closest one may be gone as well.</p><p><strong>One rate for every distance is a trap.</strong> The natural next step is to tell a computer that this share of buyers will move to the nearest variant left, and let it search for the best range. The search then finds that it can drop almost everything, because the buyers seem to follow wherever they are sent. In 40% of the firms it ended with a single variant. The average loss was 28%, not much better than doing nothing.</p><p><strong>The same count is useful in other ways.</strong> Put in place of the half in the one-line rule, it lost 2.3% in the middle firm, about as much as the half itself, though it failed badly in one firm in twenty. A model of distance does better. It learns from the quotes how much less a customer wants an offer with the wrong size, the wrong finish or the wrong top, and lets buying fall as the offers move away from the request. It lost 2.4% in the middle firm and 3.4% on average, with few bad cases.</p><h3>5.5 How far the ranking holds</h3><p>The simulated customers weigh size, finish and top separately, and so do the choice models. That is an advantage which real customers may not grant. Table 4 repeats the test with customers of three other kinds: some who accept only the exact variant, and a market in which finish and top are judged together as one look.</p><figure class="j-table" id="table-4"><figcaption><strong>Table 4.</strong> Mean loss against the best range when customers behave differently.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Way</th><th>As modelled</th><th>30% exact only</th><th>70% exact only</th><th>Pairs</th></tr></thead><tbody><tr><td>Choice model, one segment</td><td>1.0%</td><td>0.2%</td><td>1.2%</td><td>17.5%</td></tr><tr><td>Choice model, five segments</td><td>1.3%</td><td>0.7%</td><td>2.0%</td><td>6.1%</td></tr><tr><td>Distance model + search</td><td>3.4%</td><td>1.0%</td><td>0.1%</td><td>3.9%</td></tr><tr><td>Own costs, half switch</td><td>4.3%</td><td>4.0%</td><td>6.6%</td><td>5.0%</td></tr><tr><td>Own costs, counted switching</td><td>8.8%</td><td>3.8%</td><td>3.3%</td><td>7.1%</td></tr><tr><td>Top 80% of sales</td><td>7.5%</td><td>9.0%</td><td>12.4%</td><td>9.2%</td></tr><tr><td>Own costs, no switching</td><td>8.7%</td><td>6.1%</td><td>4.7%</td><td>10.2%</td></tr><tr><td>One switching rate + search</td><td>28.0%</td><td>12.7%</td><td>0.7%</td><td>17.6%</td></tr></tbody></table></div><p class="j-table-note">History of 1,000 quotes. The first column has 300 firms, the others 100 each. Exact only: that share of customers buys the variant asked for or nothing. Pairs: finish and top must both be right or count as wrong, and tastes follow no pattern.</p></figure><p>No way was best everywhere. The plain choice model fell from first place to 17.5% when finish and top were judged as a pair, because it cannot express such a taste. Five segments softened the fall. The half rule lost most where few customers switch, as it must. The distance model was never first in the original market and never bad in any. It needs one thing that the choice models do without: a record of what the customer asked for first.</p><p><strong>What if the inputs are wrong?</strong> The half rule was tried with a wrong figure for upkeep. Guessing twice the true cost raised its mean loss from 4.3% to 9.5%; guessing half of it raised it to 4.9%. The share of margin matters in the same way: a rule that kept a variant only if 30% of its margin covered the costs lost 13%, one that used 70% lost 5%. Both point the same way. Cutting too much costs more than cutting too little.</p></section><section class="j-sec" id="sec-6"><h2><span class="j-num">6.</span> Discussion</h2><h3>6.1 What it means for a small manufacturer</h3><aside class="j-callout"><p>Charge every variant its own changeovers, stock and upkeep, and keep it only if half its margin pays for them. Where customers need the exact variant, as with spare parts, assume that far fewer than half will switch. Protect the variants that key customers buy. Cut in steps, not all at once.</p></aside><p><strong>Find out what upkeep costs.</strong> It had one of the strongest influences on the answer and is the input that firms know least. List everything that somebody does each year because the variant exists, from price lists to test certificates, and count the hours. Make a low and a high estimate. Too high a figure is the expensive mistake, since it drops variants that pay their way (Section 5.5), so cut first what fails on the low one. If upkeep is C$1,500 and the margin C$450, a variant must sell four units a year to pay for its paperwork, and seven by the half rule, before any changeover or stock.</p><p><strong>Record every quote, won or lost.</strong> The choice models work because they see what was bought, what was lost and what was on offer. Many firms keep only orders. A record of all quotes costs little, and a note of what was out of stock at the time helps, though the model did almost as well without it. What the customer first asked for is worth a column too: the distance model needs it. An agent that reads quote requests can fill it in, as an earlier paper described [<a href="#ref-19" class="j-cite">19</a>]. A customer who believes that an option does not exist will not ask for it, so such records understate the wish for what is missing.</p><p><strong>Cut in steps.</strong> The curve is flat at the top, so half the cut brings well over half the gain. After each step the firm can watch whether the buyers of the dropped variants come back for something else. This should help against the trap in Section 5.4, since each step is measured with the range that it leaves. It was not simulated.</p><p><strong>Dropping from stock is not the same as refusing.</strong> A slow variant can stay in the catalogue as made to order, at a longer lead time and a price that covers its changeover. That removes its stock, and most of the problem if stock is what makes it expensive. It does not remove upkeep, which is why the drawings and price lists of dead variants deserve a clear-out of their own.</p><p><strong>Where a language model or an image generator fits.</strong> Both can help a customer describe or picture an option. Neither knows what the option costs. A firm that adds a design assistant to its website without a rule for what it may offer is adding variety without a price.</p><h3>6.2 Limitations</h3><ul><li><strong>A simulated firm.</strong> Every input is an assumption, and so are the customers. The ranking of the ways to choose changed with the kind of customer in Section 5.5.</li><li><strong>The half rule fits these firms.</strong> It works where about half the buyers switch. Few firms know their own share, and that is a reason to count it.</li><li><strong>One order, one unit.</strong> A large customer who buys one slow variant along with a hundred fast ones may leave with all the business if it is dropped. That needs a person's judgement.</li><li><strong>Prices stay fixed.</strong> The firm could also charge more for rare options, which often beats dropping them. That was not tested.</li><li><strong>No capacity limit.</strong> If the line is full, the hours freed by fewer changeovers are worth more than their cost, and the best range is smaller.</li><li><strong>Purchased parts are left out.</strong> Fewer variants often mean fewer parts and better prices from suppliers, another reason for a smaller range.</li></ul><h3>6.3 A practical sequence</h3><ul><li>List the variants of one product family with units sold and margin per unit over the past year.</li><li>Estimate the upkeep of a variant in hours and dollars.</li><li>For each variant, add changeovers and batch stock from Eq. (1), safety stock and upkeep.</li><li>Mark the variants for which half the margin does not cover that sum.</li><li>Take out of the list those bought by customers who must be kept, and those that others depend on.</li><li>Move the worst third of the rest to made to order or drop them. Tell customers what replaces each one.</li><li>From today, record in every quote what was first asked for, what was offered and what was bought.</li><li>After six months, repeat the sums with the counted share of buyers who switched. Consider a choice model if the family brings in several hundred quotes a year, and test it against the simple rule before trusting it.</li></ul></section><section class="j-sec" id="sec-7"><h2><span class="j-num">7.</span> Conclusions</h2><p>Simulated manufacturers with up to 60 variants of one product were used to find the best range and to test ten ways of choosing it from their own records.</p><ul><li>In the base case the best range was about 27 of 60 variants. Offering all of them sold 9% more units and lowered the yearly result by 13%.</li><li>Margin, volume, the upkeep of each variant and the concentration of tastes moved the best number most. Faster changeovers moved it little.</li><li>Keeping everything lost 15% of the best result in the middle firm and 34% on average. The 80% cut lost 2.9% and 7.5%. A rule that charges each variant its own costs against half its margin lost 1.8% and 4.3%.</li><li>Models of customer choice fitted to 1,000 past quotes lost about 1.0% on average, and the plain one did as well as the one with machine-learned segments. When customers judged two options as a pair, the plain one lost 17.5%.</li><li>Assuming one switching rate for every distance made a search cut far too much.</li></ul><p>The first step needs no model. It is a list of variants with the cost of keeping each one alive.</p><p><strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. One of the references is the author's own paper in this journal.</p><p><strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the question and is responsible for the content.</p></section>
+</div><figcaption><strong>Figure 6.</strong> Yearly result lost against the best range, by way of choosing. 300 random firms, history of 1,000 quotes.</figcaption></figure><figure class="j-table" id="table-3"><figcaption><strong>Table 3.</strong> Result lost against the best range, with a history of 1,000 quotes.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Way</th><th>Variants kept</th><th>Middle firm</th><th>Mean</th><th>Worst twentieth</th></tr></thead><tbody><tr><td>Choice model, one segment</td><td>30</td><td>0.3%</td><td>1.0%</td><td>5%</td></tr><tr><td>Choice model, five segments</td><td>30</td><td>0.8%</td><td>1.3%</td><td>5%</td></tr><tr><td>Distance model + search</td><td>37</td><td>2.4%</td><td>3.4%</td><td>10%</td></tr><tr><td>Own costs, half switch</td><td>29</td><td>1.8%</td><td>4.3%</td><td>16%</td></tr><tr><td>Own costs, counted switching</td><td>23</td><td>2.3%</td><td>8.8%</td><td>51%</td></tr><tr><td>Top 80% of sales</td><td>25</td><td>2.9%</td><td>7.5%</td><td>29%</td></tr><tr><td>Own costs, no switching</td><td>42</td><td>5.3%</td><td>8.7%</td><td>29%</td></tr><tr><td>One switching rate + search</td><td>14</td><td>7.1%</td><td>28.0%</td><td>78%</td></tr><tr><td>Average cost per unit</td><td>54</td><td>10.7%</td><td>29.4%</td><td>124%</td></tr><tr><td>Keep everything</td><td>60</td><td>14.8%</td><td>33.8%</td><td>124%</td></tr></tbody></table></div><p class="j-table-note">300 random firms. Middle firm: half of the firms lost less. Worst twentieth: the loss exceeded by one firm in twenty. A loss above 100% means that the firm loses money.</p></figure><p>The mean and the middle firm tell different stories here (Table 3, Figure 6). Keeping everything cost the middle firm 15% of its best result. The mean is 34%, because a few firms with thin margins and high upkeep lost everything. Both numbers are used below. The means have standard errors of about 0.2 points for the plain choice model, 0.5 points for the half rule, 0.9 points for the 80% cut and 3.3 points for keeping everything.</p><p><strong>The usual cost accounting hardly improved on keeping everything.</strong> It spreads the cost of variety evenly over all units, so slow movers look as cheap as best sellers. In this family every variant earns the same margin, and then the method cannot tell them apart at all. It kept 54 of the 60 variants, and nearly all that it dropped were those with no recorded sale.</p><p><strong>The 80% cut is a fair start.</strong> It ignores costs altogether, and still lost only 2.9% in the middle firm. Its weakness is that it cuts at the same point whether upkeep is C$500 or C$4,500 a variant, and so its worst cases were poor. Cutting at 70% or 90% did not help: the mean losses were 7.3% and 11.6%.</p><p><strong>A better rule fits on one line.</strong> Charge each variant its own changeovers, stock and upkeep. Keep it only if half its margin covers them. The half stands for the buyers who would take something else. This rule lost 1.8% in the middle firm and 4.3% on average. When the range was cut to its best size, 52% of the buyers of dropped variants took another one in the middle firm, and between 27% and 68% in nine firms out of ten. The rule does not depend on the exact half: keeping 40% of the margin lost 6.8% on average and keeping 60% lost 3.9%. Its worst cases are small firms in which it dropped too much. The rule needs only sales figures, and a firm has a whole year of them. With a year of sales instead of 1,000 quotes it lost 0.9% in the middle firm and 3.3% on average.</p><p><strong>The choice models came closest, and the plain one was enough.</strong> With 1,000 quotes the choice model with one set of preferences lost 1.0% on average, and with 300 quotes 1.7%. Letting machine learning find five customer segments did not improve it: 1.3% and 2.6%. For the base case firm the gap between the plain choice model and the half rule was worth about C$2 thousand a year; over the random firms, some of them larger and with costlier variants, it averaged C$8 thousand. For most small firms that will not pay for a specialist.</p><h3>5.4 Counting how customers switch</h3><p>A firm can count, in its own quotes, how often a customer whose variant was out of stock bought another one. How much that count is worth depends on what is done with it.</p><p>The count itself came out a little high, 57% in the middle firm against the 52% who really switched after the cut. A customer who finds the grey finish missing on an ordinary day can choose among more than 50 other variants, and one of them is usually close. After the range is cut by half, the closest one may be gone as well.</p><p><strong>One rate for every distance is a trap.</strong> The natural next step is to tell a computer that this share of buyers will move to the nearest variant left, and let it search for the best range. The search then finds that it can drop almost everything, because the buyers seem to follow wherever they are sent. In 40% of the firms it ended with a single variant. The average loss was 28%, not much better than doing nothing.</p><p>Three things work together here. The search ignores how far the buyers are sent. The count is too high for a range that has been cut. And the cost of order errors, as modelled, falls to nothing when one variant is left, which rewards the last cuts. With errors charged as for the full range, 15% of the firms still ended with one variant and the loss was 13%. If buyers move only to a variant that differs in one respect, the loss was 5%. With a cautious rate of 30% it was 3%, but that figure was found by trying, and another market may need another.</p><p><strong>The same count is useful in other ways.</strong> Put in place of the half in the one-line rule, it lost 2.3% in the middle firm, about as much as the half itself, though it failed badly in one firm in twenty. Part of that is chance, since 1,000 quotes hold only about 80 stock-outs. A count averaged with a half, as if 20 more cases had been seen, lost 6.2% on average instead of 8.8%. A model of distance does better. It learns from the quotes how much less a customer wants an offer with the wrong size, the wrong finish or the wrong top, and lets buying fall as the offers move away from the request. It lost 2.4% in the middle firm and 3.4% on average, with few bad cases.</p><h3>5.5 How far the ranking holds</h3><p>The simulated customers weigh size, finish and top separately, and so do the choice models. That is an advantage which real customers may not grant. Table 4 repeats the test with customers of other kinds. Some accept only the exact variant. Some judge finish and top together as one look. In the last market tastes follow no pattern: one size may be popular in one finish only. The table adds an eleventh way, a plain choice model with an extra term for every variant.</p><figure class="j-table" id="table-4"><figcaption><strong>Table 4.</strong> Mean loss against the best range when customers behave differently.</figcaption><div class="j-table-scroll"><table><thead><tr><th>Way</th><th>As modelled</th><th>30% exact only</th><th>70% exact only</th><th>One look</th><th>No pattern</th></tr></thead><tbody><tr><td>Choice model, one segment</td><td>1.0%</td><td>0.2%</td><td>1.2%</td><td>1.0%</td><td>16.1%</td></tr><tr><td>Choice model, a term per variant</td><td>1.4%</td><td>1.4%</td><td>3.6%</td><td>1.7%</td><td>3.0%</td></tr><tr><td>Choice model, five segments</td><td>1.3%</td><td>0.7%</td><td>2.0%</td><td>1.4%</td><td>5.6%</td></tr><tr><td>Distance model + search</td><td>3.4%</td><td>1.0%</td><td>0.1%</td><td>2.9%</td><td>4.7%</td></tr><tr><td>Own costs, half switch</td><td>4.3%</td><td>4.0%</td><td>6.6%</td><td>4.8%</td><td>5.2%</td></tr><tr><td>Own costs, counted switching</td><td>8.8%</td><td>3.8%</td><td>3.3%</td><td>8.0%</td><td>12.0%</td></tr><tr><td>Top 80% of sales</td><td>7.5%</td><td>9.0%</td><td>12.4%</td><td>8.9%</td><td>9.6%</td></tr><tr><td>Own costs, no switching</td><td>8.7%</td><td>6.1%</td><td>4.7%</td><td>9.1%</td><td>10.8%</td></tr><tr><td>One switching rate + search</td><td>28.0%</td><td>12.7%</td><td>0.7%</td><td>23.5%</td><td>32.5%</td></tr></tbody></table></div><p class="j-table-note">History of 1,000 quotes. The first column has 300 firms, the others 100 each. Exact only: that share of customers buys the variant asked for or nothing. One look: finish and top must both be right or count as wrong. No pattern: popularity is spread over the 60 variants at random.</p></figure><p><strong>The plain choice model fails when tastes have no pattern.</strong> Judging two options as one look did it no harm (1.0%). Its loss rose to 16% when the popularity of a variant could not be put together from its size, its finish and its top, because the model has no other way to describe it. Five segments softened this. The extra term for every variant cured most of it: the loss was 3%, against 1% in the original market. With both changes at once the figures were 17% without the term and 3% with it. A firm that uses a choice model should therefore include that term, or compare the model's shares with the units sold of each variant.</p><p>The half rule lost most where few customers switch, as it must. The distance model was never first in the original market and never bad in any. It needs one thing that the choice models do without: a record of what the customer asked for first.</p><p><strong>What if the inputs are wrong?</strong> The half rule was tried with a wrong figure for upkeep. Guessing twice the true cost raised its mean loss from 4.3% to 9.5%; guessing half of it raised it to 4.9%. The share of margin matters in the same way: a rule that kept a variant only if 30% of its margin covered the costs lost 13%, one that used 70% lost 5%. Both point the same way. Cutting too much costs more than cutting too little.</p></section><section class="j-sec" id="sec-6"><h2><span class="j-num">6.</span> Discussion</h2><h3>6.1 What it means for a small manufacturer</h3><aside class="j-callout"><p>Charge every variant its own changeovers, stock and upkeep, and keep it only if half its margin pays for them. Where customers need the exact variant, as with spare parts, assume that far fewer than half will switch. Protect the variants that key customers buy. Cut in steps, not all at once.</p></aside><p><strong>Find out what upkeep costs.</strong> It had one of the strongest influences on the answer and is the input that firms know least. List everything that somebody does each year because the variant exists, from price lists to test certificates, and count the hours. Make a low and a high estimate. Too high a figure is the expensive mistake, since it drops variants that pay their way (Section 5.5), so cut first what fails on the low one. If upkeep is C$1,500 and the margin C$450, a variant must sell four units a year to pay for its paperwork, and seven by the half rule, before any changeover or stock.</p><p><strong>Record every quote, won or lost.</strong> The choice models work because they see what was bought, what was lost and what was on offer. Many firms keep only orders. A record of all quotes costs little, and a note of what was out of stock at the time helps, though the model did almost as well without it. What the customer first asked for is worth a column too: the distance model needs it. An agent that reads quote requests can fill it in, as an earlier paper described [<a href="#ref-19" class="j-cite">19</a>]. A customer who believes that an option does not exist will not ask for it, so such records understate the wish for what is missing.</p><p><strong>Cut in steps.</strong> The curve is flat at the top, so half the cut brings well over half the gain. After each step the firm can watch whether the buyers of the dropped variants come back for something else. This should help against the trap in Section 5.4, since each step is measured with the range that it leaves. It was not simulated.</p><p><strong>Dropping from stock is not the same as refusing.</strong> A slow variant can stay in the catalogue as made to order, at a longer lead time and a price that covers its changeover. That removes its stock, and most of the problem if stock is what makes it expensive. It does not remove upkeep, which is why the drawings and price lists of dead variants deserve a clear-out of their own.</p><p><strong>Where a language model or an image generator fits.</strong> Both can help a customer describe or picture an option. Neither knows what the option costs. A firm that adds a design assistant to its website without a rule for what it may offer is adding variety without a price.</p><h3>6.2 Limitations</h3><ul><li><strong>A simulated firm.</strong> Every input is an assumption, and so are the customers. The ranking of the ways to choose changed with the kind of customer in Section 5.5.</li><li><strong>The half rule fits these firms.</strong> It works best where half the buyers or more switch. Few firms know their own share, and that is a reason to count it.</li><li><strong>One order, one unit.</strong> A large customer who buys one slow variant along with a hundred fast ones may leave with all the business if it is dropped. That needs a person's judgement.</li><li><strong>Prices stay fixed.</strong> The firm could also charge more for rare options, which often beats dropping them. That was not tested.</li><li><strong>No capacity limit.</strong> If the line is full, the hours freed by fewer changeovers are worth more than their cost, and the best range is smaller.</li><li><strong>Purchased parts are left out.</strong> Fewer variants often mean fewer parts and better prices from suppliers, another reason for a smaller range.</li></ul><h3>6.3 A practical sequence</h3><ul><li>List the variants of one product family with units sold and margin per unit over the past year.</li><li>Estimate the upkeep of a variant in hours and dollars.</li><li>For each variant, add changeovers and batch stock from Eq. (1), safety stock and upkeep.</li><li>Mark the variants for which half the margin does not cover that sum.</li><li>Take out of the list those bought by customers who must be kept, and those that others depend on.</li><li>Move the worst third of the rest to made to order or drop them. Tell customers what replaces each one.</li><li>From today, record in every quote what was first asked for, what was offered and what was bought.</li><li>After six months, repeat the sums with the counted share of buyers who switched, averaged with a half until there are a few hundred cases. Consider a choice model if the family brings in several hundred quotes a year, and test it against the simple rule before trusting it.</li></ul></section><section class="j-sec" id="sec-7"><h2><span class="j-num">7.</span> Conclusions</h2><p>Simulated manufacturers with up to 60 variants of one product were used to find the best range and to test ten ways of choosing it from their own records.</p><ul><li>In the base case the best range was about 27 of 60 variants. Offering all of them sold 9% more units and lowered the yearly result by 12%.</li><li>Margin, volume, the upkeep of each variant and the concentration of tastes moved the best number most. Faster changeovers moved it little.</li><li>Keeping everything lost 15% of the best result in the middle firm and 34% on average. The 80% cut lost 2.9% and 7.5%. A rule that charges each variant its own costs against half its margin lost 1.8% and 4.3%.</li><li>Models of customer choice fitted to 1,000 past quotes lost about 1.0% on average, and the plain one did as well as the one with machine-learned segments. Where tastes followed no pattern over the options, the plain one lost 16%, and 3% with a term for every variant.</li><li>Assuming the counted switching rate for every distance made a search cut far too much.</li></ul><p>The first step needs no model. It is a list of variants with the cost of keeping each one alive.</p><p><strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. One of the references is the author's own paper in this journal.</p><p><strong>Use of AI.</strong> Claude (Anthropic) assisted in writing the model, drawing the figures and drafting the text. The author set the question and is responsible for the content.</p></section>
     <section class="j-sec j-refs" id="references"><h2>References</h2><ol><li id="ref-1">Lancaster, K. (1990). The economics of product variety: A survey. <em>Marketing Science, 9</em>(3), 189–206. <a href="https://doi.org/10.1287/mksc.9.3.189" rel="noopener" target="_blank">10.1287/mksc.9.3.189</a></li><li id="ref-2">Ramdas, K. (2003). Managing product variety: An integrative review and research directions. <em>Production and Operations Management, 12</em>(1), 79–101. <a href="https://doi.org/10.1111/j.1937-5956.2003.tb00199.x" rel="noopener" target="_blank">10.1111/j.1937-5956.2003.tb00199.x</a></li><li id="ref-3">ElMaraghy, H., Schuh, G., ElMaraghy, W., Piller, F., Schönsleben, P., Tseng, M., &amp; Bernard, A. (2013). Product variety management. <em>CIRP Annals, 62</em>(2), 629–652. <a href="https://doi.org/10.1016/j.cirp.2013.05.007" rel="noopener" target="_blank">10.1016/j.cirp.2013.05.007</a></li><li id="ref-4">van Ryzin, G., &amp; Mahajan, S. (1999). On the relationship between inventory costs and variety benefits in retail assortments. <em>Management Science, 45</em>(11), 1496–1509. <a href="https://doi.org/10.1287/mnsc.45.11.1496" rel="noopener" target="_blank">10.1287/mnsc.45.11.1496</a></li><li id="ref-5">MacDuffie, J. P., Sethuraman, K., &amp; Fisher, M. L. (1996). Product variety and manufacturing performance: Evidence from the International Automotive Assembly Plant Study. <em>Management Science, 42</em>(3), 350–369. <a href="https://doi.org/10.1287/mnsc.42.3.350" rel="noopener" target="_blank">10.1287/mnsc.42.3.350</a></li><li id="ref-6">Fisher, M. L., &amp; Ittner, C. D. (1999). The impact of product variety on automobile assembly operations: Empirical evidence and simulation analysis. <em>Management Science, 45</em>(6), 771–786. <a href="https://doi.org/10.1287/mnsc.45.6.771" rel="noopener" target="_blank">10.1287/mnsc.45.6.771</a></li><li id="ref-7">Trattner, A., Hvam, L., Forza, C., &amp; Herbert-Hansen, Z. N. L. (2019). Product complexity and operational performance: A systematic literature review. <em>CIRP Journal of Manufacturing Science and Technology, 25</em>, 69–83. <a href="https://doi.org/10.1016/j.cirpj.2019.02.001" rel="noopener" target="_blank">10.1016/j.cirpj.2019.02.001</a></li><li id="ref-8">Randall, T., &amp; Ulrich, K. (2001). Product variety, supply chain structure, and firm performance: Analysis of the U.S. bicycle industry. <em>Management Science, 47</em>(12), 1588–1604. <a href="https://doi.org/10.1287/mnsc.47.12.1588.10237" rel="noopener" target="_blank">10.1287/mnsc.47.12.1588.10237</a></li><li id="ref-9">Fogliatto, F. S., da Silveira, G. J. C., &amp; Borenstein, D. (2012). The mass customization decade: An updated review of the literature. <em>International Journal of Production Economics, 138</em>(1), 14–25. <a href="https://doi.org/10.1016/j.ijpe.2012.03.002" rel="noopener" target="_blank">10.1016/j.ijpe.2012.03.002</a></li><li id="ref-10">Hvam, L., Mortensen, N. H., &amp; Riis, J. (2008). <em>Product customization</em>. Springer. <a href="https://doi.org/10.1007/978-3-540-71449-1" rel="noopener" target="_blank">10.1007/978-3-540-71449-1</a></li><li id="ref-11">Kök, A. G., &amp; Fisher, M. L. (2007). Demand estimation and assortment optimization under substitution: Methodology and application. <em>Operations Research, 55</em>(6), 1001–1021. <a href="https://doi.org/10.1287/opre.1070.0409" rel="noopener" target="_blank">10.1287/opre.1070.0409</a></li><li id="ref-12">Fisher, M., &amp; Vaidyanathan, R. (2014). A demand estimation procedure for retail assortment optimization with results from implementations. <em>Management Science, 60</em>(10), 2401–2415. <a href="https://doi.org/10.1287/mnsc.2014.1904" rel="noopener" target="_blank">10.1287/mnsc.2014.1904</a></li><li id="ref-13">Anupindi, R., Dada, M., &amp; Gupta, S. (1998). Estimation of consumer demand with stock-out based substitution: An application to vending machine products. <em>Marketing Science, 17</em>(4), 406–423. <a href="https://doi.org/10.1287/mksc.17.4.406" rel="noopener" target="_blank">10.1287/mksc.17.4.406</a></li><li id="ref-14">Vulcano, G., van Ryzin, G., &amp; Ratliff, R. (2012). Estimating primary demand for substitutable products from sales transaction data. <em>Operations Research, 60</em>(2), 313–334. <a href="https://doi.org/10.1287/opre.1110.1012" rel="noopener" target="_blank">10.1287/opre.1110.1012</a></li><li id="ref-15">Train, K. E. (2009). <em>Discrete choice methods with simulation</em> (2nd ed.). Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511805271" rel="noopener" target="_blank">10.1017/CBO9780511805271</a></li><li id="ref-16">Talluri, K., &amp; van Ryzin, G. (2004). Revenue management under a general discrete choice model of consumer behavior. <em>Management Science, 50</em>(1), 15–33. <a href="https://doi.org/10.1287/mnsc.1030.0147" rel="noopener" target="_blank">10.1287/mnsc.1030.0147</a></li><li id="ref-17">Silver, E. A., Pyke, D. F., &amp; Thomas, D. J. (2017). <em>Inventory and production management in supply chains</em> (4th ed.). CRC Press. <a href="https://doi.org/10.1201/9781315374406" rel="noopener" target="_blank">10.1201/9781315374406</a></li><li id="ref-18">Eppen, G. D. (1979). Effects of centralization on expected costs in a multi-location newsboy problem. <em>Management Science, 25</em>(5), 498–501. <a href="https://doi.org/10.1287/mnsc.25.5.498" rel="noopener" target="_blank">10.1287/mnsc.25.5.498</a></li><li id="ref-19">Lee, Q. F. (2026). From SOP to working agent: Building a quote-request agent for a small fabrication shop, step by step. <em>Chmltech Online Journal, 106</em>(29). <a href="https://www.chmltech.com/post/from-sop-to-working-agent-building-a-quote-request-agent-for-a-small-fabrication-shop" rel="noopener" target="_blank">www.chmltech.com/post/from-sop-to-working-agent-building-a-quote-request-agent-…</a></li></ol></section>
-    <section class="j-cite-box"><h2>How to cite this article</h2><p>Lee, Q. F. (2026). How Many Options Should a Small Manufacturer Offer? The Cost of Variety and What Order Data Can Tell. <em>Chmltech Online Journal</em>, <em>106</em>(53). https://www.chmltech.com/post/how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell</p>
-      </section>
+    <section class="j-cite-box"><h2>How to cite this article</h2><p>Lee, Q. F. (2026). How Many Options Should a Small Manufacturer Offer? The Cost of Variety and What Order Data Can Tell. <em>Chmltech Online Journal</em>, <em>106</em>(53). Revised December 26, 2026. https://www.chmltech.com/post/how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell</p>
+      <p class="j-revnote">This article was first published on December 22, 2026. The revised edition of December 26, 2026 follows a second independent review. The losses first reported are unchanged, but two explanations were corrected: the plain choice model fails when tastes follow no pattern over size, finish and top, not when two options are judged together, and a model with a term for every variant repairs it; a single switching rate cuts too much for three reasons, not one. The range of the best number of variants was also misstated.</p></section>
   </article>
   <aside class="aside-sticky j-aside">
     <nav class="card j-toc" aria-label="Contents"><p class="eyebrow">Contents</p><ol><li><a href="#abstract">Abstract</a></li><li><a href="#sec-1">1. Introduction</a></li><li><a href="#sec-2">2. The Firm and Its Customers</a></li><li><a href="#sec-3">3. Finding the Best Range</a></li><li><a href="#sec-4">4. Choosing Without Knowing the Customers</a></li><li><a href="#sec-5">5. Results</a></li><li><a href="#sec-6">6. Discussion</a></li><li><a href="#sec-7">7. Conclusions</a></li><li><a href="#references">References</a></li></ol></nav>
@@ -3679,7 +3680,7 @@ z
     <p class="form-status" role="status" tabindex="-1"></p>
   </form>
 </dialog>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "How Many Options Should a Small Manufacturer Offer? The Cost of Variety and What Order Data Can Tell", "name": "How Many Options Should a Small Manufacturer Offer? The Cost of Variety and What Order Data Can Tell", "abstract": "Every option that a manufacturer offers wins some orders and adds changeovers, stock, paperwork and mistakes. This paper asks how many options a small manufacturer should offer and whether its own records can tell it which ones to drop. Simulated firms offered a product in up to 60 variants to customers with different tastes, some of whom took a substitute when their first choice was missing. In the base case the best range had about 27 variants; offering all 60 sold 9% more units and lowered the yearly result by 13%. Margin, volume, upkeep and the concentration of tastes moved the best number most, and faster changeovers moved it little. Ten ways of choosing the range were tested on 300 random firms. In the middle firm, keeping everything lost 15% of the best result, the usual 80% cut 2.9%, and a rule that charges each variant its own costs against half its margin 1.8%. Models of customer choice fitted to 1,000 past quotes came closer still, but machine-learned customer segments added nothing, and the plain model failed when customers judged two options as a pair. Assuming that a fixed share of buyers always switches, however far the substitute, led a search to cut far too much. A small firm should first find out what it costs to keep a variant alive, and cut with care: dropping too much cost more than dropping too little.", "keywords": "product variety, product customization, assortment planning, complexity cost, discrete choice, substitution, configurator, small and medium-sized enterprises", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Person", "@id": "https://www.chmltech.com/about#quak-foo-lee", "name": "Quak Foo Lee", "url": "https://www.chmltech.com/about"}, "publisher": {"@type": "Organization", "@id": "https://www.chmltech.com/#organization", "name": "Chmltech Ltd.", "logo": {"@type": "ImageObject", "url": "https://www.chmltech.com/assets/img/chmltech-logo.png"}}, "isPartOf": {"@type": "PublicationIssue", "issueNumber": "53", "isPartOf": {"@type": "PublicationVolume", "volumeNumber": "106", "isPartOf": {"@type": "Periodical", "name": "Chmltech Online Journal"}}}, "mainEntityOfPage": "https://www.chmltech.com/post/how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell", "citation": ["Lancaster, K. (1990). The economics of product variety: A survey. Marketing Science, 9(3), 189–206.", "Ramdas, K. (2003). Managing product variety: An integrative review and research directions. Production and Operations Management, 12(1), 79–101.", "ElMaraghy, H., Schuh, G., ElMaraghy, W., Piller, F., Schönsleben, P., Tseng, M., &amp; Bernard, A. (2013). Product variety management. CIRP Annals, 62(2), 629–652.", "van Ryzin, G., &amp; Mahajan, S. (1999). On the relationship between inventory costs and variety benefits in retail assortments. Management Science, 45(11), 1496–1509.", "MacDuffie, J. P., Sethuraman, K., &amp; Fisher, M. L. (1996). Product variety and manufacturing performance: Evidence from the International Automotive Assembly Plant Study. Management Science, 42(3), 350–369.", "Fisher, M. L., &amp; Ittner, C. D. (1999). The impact of product variety on automobile assembly operations: Empirical evidence and simulation analysis. Management Science, 45(6), 771–786.", "Trattner, A., Hvam, L., Forza, C., &amp; Herbert-Hansen, Z. N. L. (2019). Product complexity and operational performance: A systematic literature review. CIRP Journal of Manufacturing Science and Technology, 25, 69–83.", "Randall, T., &amp; Ulrich, K. (2001). Product variety, supply chain structure, and firm performance: Analysis of the U.S. bicycle industry. Management Science, 47(12), 1588–1604.", "Fogliatto, F. S., da Silveira, G. J. C., &amp; Borenstein, D. (2012). The mass customization decade: An updated review of the literature. International Journal of Production Economics, 138(1), 14–25.", "Hvam, L., Mortensen, N. H., &amp; Riis, J. (2008). Product customization. Springer.", "Kök, A. G., &amp; Fisher, M. L. (2007). Demand estimation and assortment optimization under substitution: Methodology and application. Operations Research, 55(6), 1001–1021.", "Fisher, M., &amp; Vaidyanathan, R. (2014). A demand estimation procedure for retail assortment optimization with results from implementations. Management Science, 60(10), 2401–2415.", "Anupindi, R., Dada, M., &amp; Gupta, S. (1998). Estimation of consumer demand with stock-out based substitution: An application to vending machine products. Marketing Science, 17(4), 406–423.", "Vulcano, G., van Ryzin, G., &amp; Ratliff, R. (2012). Estimating primary demand for substitutable products from sales transaction data. Operations Research, 60(2), 313–334.", "Train, K. E. (2009). Discrete choice methods with simulation (2nd ed.). Cambridge University Press.", "Talluri, K., &amp; van Ryzin, G. (2004). Revenue management under a general discrete choice model of consumer behavior. Management Science, 50(1), 15–33.", "Silver, E. A., Pyke, D. F., &amp; Thomas, D. J. (2017). Inventory and production management in supply chains (4th ed.). CRC Press.", "Eppen, G. D. (1979). Effects of centralization on expected costs in a multi-location newsboy problem. Management Science, 25(5), 498–501.", "Lee, Q. F. (2026). From SOP to working agent: Building a quote-request agent for a small fabrication shop, step by step. Chmltech Online Journal, 106(29)."], "image": "https://www.chmltech.com/assets/media/covers/how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "How Many Options Should a Small Manufacturer Offer? The Cost of Variety and What Order Data Can Tell", "name": "How Many Options Should a Small Manufacturer Offer? The Cost of Variety and What Order Data Can Tell", "abstract": "Every option that a manufacturer offers wins some orders and adds changeovers, stock, paperwork and mistakes. This paper asks how many options a small manufacturer should offer and whether its own records can tell it which ones to drop. Simulated firms offered a product in up to 60 variants to customers with different tastes, some of whom took a substitute when their first choice was missing. In the base case the best range had about 27 variants; offering all 60 sold 9% more units and lowered the yearly result by 12%. Margin, volume, upkeep and the concentration of tastes moved the best number most, and faster changeovers moved it little. Ten ways of choosing the range were tested on 300 random firms. In the middle firm, keeping everything lost 15% of the best result, the usual 80% cut 2.9%, and a rule that charges each variant its own costs against half its margin 1.8%. Models of customer choice fitted to 1,000 past quotes came closer still, but machine-learned customer segments added nothing, and the plain model failed where tastes followed no pattern over the options, until it was given a term for every variant. Assuming that a fixed share of buyers always switches, however far the substitute, led a search to cut far too much. A small firm should first find out what it costs to keep a variant alive, and cut with care: dropping too much cost more than dropping too little.", "keywords": "product variety, product customization, assortment planning, complexity cost, discrete choice, substitution, configurator, small and medium-sized enterprises", "datePublished": "2026-12-22", "dateModified": "2026-12-26", "author": {"@type": "Person", "@id": "https://www.chmltech.com/about#quak-foo-lee", "name": "Quak Foo Lee", "url": "https://www.chmltech.com/about"}, "publisher": {"@type": "Organization", "@id": "https://www.chmltech.com/#organization", "name": "Chmltech Ltd.", "logo": {"@type": "ImageObject", "url": "https://www.chmltech.com/assets/img/chmltech-logo.png"}}, "isPartOf": {"@type": "PublicationIssue", "issueNumber": "53", "isPartOf": {"@type": "PublicationVolume", "volumeNumber": "106", "isPartOf": {"@type": "Periodical", "name": "Chmltech Online Journal"}}}, "mainEntityOfPage": "https://www.chmltech.com/post/how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell", "citation": ["Lancaster, K. (1990). The economics of product variety: A survey. Marketing Science, 9(3), 189–206.", "Ramdas, K. (2003). Managing product variety: An integrative review and research directions. Production and Operations Management, 12(1), 79–101.", "ElMaraghy, H., Schuh, G., ElMaraghy, W., Piller, F., Schönsleben, P., Tseng, M., &amp; Bernard, A. (2013). Product variety management. CIRP Annals, 62(2), 629–652.", "van Ryzin, G., &amp; Mahajan, S. (1999). On the relationship between inventory costs and variety benefits in retail assortments. Management Science, 45(11), 1496–1509.", "MacDuffie, J. P., Sethuraman, K., &amp; Fisher, M. L. (1996). Product variety and manufacturing performance: Evidence from the International Automotive Assembly Plant Study. Management Science, 42(3), 350–369.", "Fisher, M. L., &amp; Ittner, C. D. (1999). The impact of product variety on automobile assembly operations: Empirical evidence and simulation analysis. Management Science, 45(6), 771–786.", "Trattner, A., Hvam, L., Forza, C., &amp; Herbert-Hansen, Z. N. L. (2019). Product complexity and operational performance: A systematic literature review. CIRP Journal of Manufacturing Science and Technology, 25, 69–83.", "Randall, T., &amp; Ulrich, K. (2001). Product variety, supply chain structure, and firm performance: Analysis of the U.S. bicycle industry. Management Science, 47(12), 1588–1604.", "Fogliatto, F. S., da Silveira, G. J. C., &amp; Borenstein, D. (2012). The mass customization decade: An updated review of the literature. International Journal of Production Economics, 138(1), 14–25.", "Hvam, L., Mortensen, N. H., &amp; Riis, J. (2008). Product customization. Springer.", "Kök, A. G., &amp; Fisher, M. L. (2007). Demand estimation and assortment optimization under substitution: Methodology and application. Operations Research, 55(6), 1001–1021.", "Fisher, M., &amp; Vaidyanathan, R. (2014). A demand estimation procedure for retail assortment optimization with results from implementations. Management Science, 60(10), 2401–2415.", "Anupindi, R., Dada, M., &amp; Gupta, S. (1998). Estimation of consumer demand with stock-out based substitution: An application to vending machine products. Marketing Science, 17(4), 406–423.", "Vulcano, G., van Ryzin, G., &amp; Ratliff, R. (2012). Estimating primary demand for substitutable products from sales transaction data. Operations Research, 60(2), 313–334.", "Train, K. E. (2009). Discrete choice methods with simulation (2nd ed.). Cambridge University Press.", "Talluri, K., &amp; van Ryzin, G. (2004). Revenue management under a general discrete choice model of consumer behavior. Management Science, 50(1), 15–33.", "Silver, E. A., Pyke, D. F., &amp; Thomas, D. J. (2017). Inventory and production management in supply chains (4th ed.). CRC Press.", "Eppen, G. D. (1979). Effects of centralization on expected costs in a multi-location newsboy problem. Management Science, 25(5), 498–501.", "Lee, Q. F. (2026). From SOP to working agent: Building a quote-request agent for a small fabrication shop, step by step. Chmltech Online Journal, 106(29)."], "image": "https://www.chmltech.com/assets/media/covers/how-many-options-should-a-small-manufacturer-offer-the-cost-of-variety-and-what-order-data-can-tell.jpg"}</script>
 <!--exam-hub:post--><section class="section xc-sec"><div class="container stack"><p class="eyebrow">Test what you have read</p><h2 class="h-md">Free AI &amp; Agents practice exams</h2><p class="muted">Interactive exams with an explanation for every answer. No sign-up.</p><div class="xc-grid"><a class="xc" href="../exams/ai-agents/AI_Product_Management_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M10 9v11"/></svg></span><b>AI Product Management Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc" href="../exams/ai-agents/AI_Readiness_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 11l1.6 1.6L13 9.7M8.5 16.5h7"/></svg></span><b>AI Readiness Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc" href="../exams/ai-agents/Data_Strategy_for_AI_Exam_100Q_V1"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 4.5 3 3 0 0 0 3 3 2.5 2.5 0 0 0 3-1V5.5a2.5 2.5 0 0 0-3-1zM15 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 4.5 3 3 0 0 1-3 3 2.5 2.5 0 0 1-3-1"/></svg></span><b>Data Strategy for AI Exam</b><span class="xc-m">100 questions · free, with explanations</span><span class="xc-b">Start exam</span></a><a class="xc xc-all" href="../ai-practice-exams"><span class="xc-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.6-.9 3 15.5-3.6.9z"/></svg></span><b>All 24 AI &amp; Agents practice exams</b><span class="xc-m">The full exam library</span><span class="xc-b">Browse all</span></a></div></div></section>
 <!--/exam-hub:post-->
 </main>

@@ -3,10 +3,10 @@
  "volume": 106,
  "issue": 51,
  "published": "2026-12-22",
- "revised": "2026-12-22",
+ "revised": "2026-12-26",
  "title": "What Is a Better Forecast Worth? Accuracy, Safety Stock and Inventory Cost on a Year of Real Sales",
  "short_title": "What Is a Better Forecast Worth?",
- "meta": "Forecasts from a 13-week average to AI set a year of orders for 3,000 products. A better safety stock rule and simple smoothing saved far more than AI added.",
+ "meta": "Forecasts from a 13-week average to AI set a year of orders for 3,000 products. A better safety stock rule and simple smoothing saved far more than AI added on top.",
  "author": {
   "name": "Quak Foo Lee",
   "role": "Chief Technology Officer",
@@ -14,7 +14,7 @@
   "division": "Division of Artificial Intelligence and Machine Learning",
   "location": "Vancouver, BC, Canada"
  },
- "abstract": "A better forecast is only worth what it saves in stock and lost sales. This paper takes the forecasts of a companion paper, from a 13-week average to gradient boosting and a pretrained model, and lets each set the weekly orders of 3,000 products from three stores over a year of real sales worth $4.3 million. With a two-week lead time, two repairs without AI brought most of the gain. A safety stock based on each product's own variability, instead of a fixed number of weeks of cover, cut holding cost and lost margin by 22%; exponential smoothing instead of the 13-week average cut them by 15%; both together by 27%. Averaging smoothing with two AI methods added 3%. The spread of past sales served as well as recorded forecast errors, so a firm can start without a forecast archive. With real methods, a tenth less error was worth 4% to 6% of the cost. Charging one dollar for every order line halved the saving from the better rule, since it orders more often. With a ten-week lead time, gradient boosting beat the usual smoothing by 10%, but a slower smoothing by only 3%. A small firm should give each product its own safety stock, use a simple forecast that suits its lead time, and test an AI forecast on its own past year, in dollars, before paying for it.",
+ "abstract": "A better forecast is only worth what it saves in stock and lost sales. This paper takes the forecasts of a companion paper, from a 13-week average to gradient boosting and a pretrained model, and lets each set the weekly orders of 3,000 products from three stores over a year of real sales worth $4.3 million. With a two-week lead time, two repairs without AI brought most of the gain. A safety stock based on each product's own variability, instead of a fixed number of weeks of cover, cut holding cost and lost margin by 22%; exponential smoothing instead of the 13-week average cut them by 15%; both together by 27%. Averaging smoothing with two AI methods added 3%, or 8% at a firm that keeps weeks of cover. The spread of past sales served as well as recorded forecast errors, so a firm can start without a forecast archive. Once handling an order line costs half a dollar or more, larger lots pay, the saving from the better rule shrinks by a third or more, and the forecast is worth as much as the rule. With a ten-week lead time, gradient boosting beat the usual smoothing by 8%; its lead over a slower smoothing was too small to be sure of. A small firm should give each product its own safety stock, use a simple forecast that suits its lead time, and test an AI forecast on its own past year, in dollars, before paying for it.",
  "keywords": [
   "inventory control",
   "safety stock",
@@ -64,7 +64,7 @@
      "h3": "2.1 Products, sales and orders"
     },
     {
-     "p": "The products are those of the first paper: 1,000 from each of three stores in the public M5 data [12], with their real weekly sales and prices over 52 weeks. Together they sold 1.5 million units worth $4.3 million. The three stores are treated as one firm with 3,000 products. The dollar amounts are in US dollars, the currency of the data."
+     "p": "The products are those of the first paper: 1,000 from each of three stores in the public M5 data [12], with their real weekly sales and prices over 52 weeks. Some products were drawn in more than one store, so they are 1,987 different products. Together they sold 1.5 million units worth $4.3 million. The three stores are treated as one firm with 3,000 products. The dollar amounts are in US dollars, the currency of the data."
     },
     {
      "p": "At the end of every week the firm reviews each product and orders. The order arrives after a lead time of two weeks, so each order has to cover three weeks: the two weeks of waiting and the week until the next review. A sale that cannot be served from the shelf is lost. Lead times of one and ten weeks were also run, the second to stand for imported goods. Every product starts with a full shelf, and the first 12 weeks of each run are not counted."
@@ -99,10 +99,10 @@
      "n": 2
     },
     {
-     "p": "with c the same for every product. Eq. (2) treats a steady seller and an erratic one alike. Each of the two rules was run with the 13-week average and with smoothing."
+     "p": "with c the same for every product. Eq. (2) treats a steady seller and an erratic one alike."
     },
     {
-     "p": "A third rule needs no record of past forecasts. It uses Eq. (1), but σ is the standard deviation of the product's last 52 weekly sales, multiplied by the square root of L + 1."
+     "p": "A third rule needs no record of past forecasts. It uses Eq. (1), but σ is the standard deviation of the product's last 52 weekly sales, multiplied by the square root of L + 1. Every forecast was run under all three rules."
     },
     {
      "h3": "2.3 What it costs"
@@ -118,7 +118,10 @@
      "p": "where V̄ is the average stock valued at selling price. Eq. (3) leaves out the work of ordering, receiving and putting away. Section 5.3 adds it, because it turns out to matter. In the simulation, forecasts see the full sales of a week even when the simulated shelf was empty."
     },
     {
-     "p": "Each forecast was run with a wide range of safety factors, and each is reported at the factor that made Eq. (3) smallest for the year. The choice uses hindsight, but every method gets the same help, so the comparison is fair and the cost levels are slightly flattering. Section 6 tests this."
+     "p": "Each forecast was run with a wide range of safety factors, and each is reported at the factor that made Eq. (3) smallest for the year. The choice uses hindsight, but every method gets the same help, so the comparison is fair and the cost levels are slightly flattering. Section 6 tests this. Orders are rounded up to whole units."
+    },
+    {
+     "p": "The ranges given with the savings are the middle 95% when products and blocks of four weeks are redrawn 2,000 times. They do not cover a different year."
     }
    ]
   },
@@ -238,7 +241,7 @@
      "p": "With the same ordering rule, moving from the 13-week average to exponential smoothing saved $4.6 thousand a year, or 6% (Table 1). Gradient boosting saved a further $0.8 thousand, the pretrained model $1.1 thousand and the average of three $2.0 thousand, 3% of the cost. The curves in Figure 3 lie close together."
     },
     {
-     "p": "How firm are these savings? The average of three was cheaper than smoothing in each of the three stores, in both halves of the year. The two AI methods used alone were cheaper in five of those six cases, by amounts that could be luck. With one year of data, a saving of $0.8 thousand should be read as none."
+     "p": "How firm are these savings? The average of three was cheaper than smoothing in each of the three stores, in both halves of the year. Its saving has a range of 1% to 4%. The two AI methods used alone were cheaper in five of those six cases, but their ranges include zero (−1% to 3% for gradient boosting, 0% to 3% for the pretrained model). With one year of data, such savings should be read as none."
     },
     {
      "p": "The ranking by cost roughly followed the ranking by error, with exceptions. The pretrained model's median had a slightly lower error than its mean (30.3% against 30.6%) and cost $2.0 thousand more. Croston's method had the largest error of all and cost less than the 13-week average. Accuracy is a guide to cost, not a measure of it."
@@ -262,7 +265,7 @@
      }
     },
     {
-     "p": "The line is nearly straight. <strong>Cutting the error by a tenth in this way cut the cost by 7%.</strong> That is the upper end. It describes a forecast that is pulled towards the truth for every product at once. The real changes of method brought less: from the 13-week average to smoothing, 4% for each tenth of error removed, and from smoothing to the average of three, 6%. A fair rule of thumb is 4% to 6% less cost for a tenth less error, with 7% as a ceiling."
+     "p": "The line is nearly straight. <strong>Cutting the error by a tenth in this way cut the cost by 7%.</strong> That describes a forecast that is pulled towards the truth for every product at once. Real changes of method do not follow one rate. From the 13-week average to smoothing, a tenth of error removed was worth 4%, and from smoothing to the average of three 6%. From Croston to smoothing it was 1%. At the ten-week lead time of Section 5.4, gradient boosting made it 10%, and there smoothing had a lower error than the 13-week average and a higher cost. As a first guess for a short lead time, 4% to 6% less cost for a tenth less error will do. It is no substitute for a test in dollars."
     },
     {
      "p": "The real methods all sit at the top end. The step from the moving average to smoothing cut the error over the order cycle by 14%. The best combination cut it by a further 4%. The first paper showed that chance alone sets a floor under the error, and that the best methods are still well above it. How much of the gap can be closed, nobody knows. No method in this test came near."
@@ -282,50 +285,65 @@
     {
      "table": {
       "n": 2,
-      "caption": "Yearly cost of the two rules with the two simple forecasts, two-week lead time.",
+      "caption": "Yearly cost of five forecasts under three rules, two-week lead time.",
       "head": [
        "Forecast",
        "Weeks of cover, Eq. (2)",
        "Error-based, Eq. (1)",
-       "Saved by the rule"
+       "Spread of past sales"
       ],
       "rows": [
        [
         "13-week average",
         "97.0",
         "75.3",
-        "21.7 (22%)"
+        "74.9"
        ],
        [
         "Exponential smoothing",
         "82.1",
         "70.7",
-        "11.4 (14%)"
+        "69.8"
        ],
        [
-        "Saved by the forecast",
-        "14.9 (15%)",
-        "4.6 (6%)",
-        "26.3 (27%) for both"
+        "Gradient boosting",
+        "75.6",
+        "70.0",
+        "69.3"
+       ],
+       [
+        "Pretrained, mean",
+        "78.7",
+        "69.7",
+        "69.4"
+       ],
+       [
+        "Average of all three",
+        "75.3",
+        "68.8",
+        "68.4"
        ]
       ],
-      "note": "$ thousand, at the best safety factor or cover. Last row and column: the saving from changing only that one thing."
+      "note": "$ thousand, each at its best safety factor or cover."
      }
     },
     {
      "fig": {
       "n": 5,
       "id": "fig3-what-each-change-saves",
-      "caption": "Yearly saving from single changes, two-week lead time, before the cost of handling orders.",
-      "alt": "Horizontal bars in thousand dollars a year. Changing the rule from weeks of cover to error-based safety stock saves 21.7 with the 13-week average and 11.4 with smoothing. Changing the forecast from the 13-week average to smoothing saves 14.9 under weeks of cover and 4.6 under the error-based rule. With smoothing and the error-based rule in place, gradient boosting saves 0.6, Chronos-2 1.1 and the average of three 1.9. A lead time of one week instead of two saves 15.5.",
+      "caption": "Yearly saving from single changes, two-week lead time, before the cost of handling orders. The thin lines are 95% ranges.",
+      "alt": "Horizontal bars in thousand dollars a year. Changing the rule from weeks of cover to error-based safety stock saves 21.7 with the 13-week average and 11.4 with smoothing. Changing the forecast from the 13-week average to smoothing saves 14.9 under weeks of cover and 4.6 under the error-based rule. With smoothing and the error-based rule in place, gradient boosting saves 0.8, Chronos-2 1.1 and the average of three 2.0; the ranges of the first two reach below zero. Under weeks of cover the average of three saves 6.8.",
       "source": ""
      }
     },
     {
-     "p": "A firm that starts from weeks of cover on a 13-week average has two repairs open to it, and neither needs AI (Table 2, Figure 5). Changing the rule saves 22%, changing the forecast 15%, and doing both 27%. The two overlap: whichever comes first takes the larger share. Once both are done, the best AI combination adds 3%."
+     "p": "A firm that starts from weeks of cover on a 13-week average has two repairs open to it, and neither needs AI (Table 2, Figure 5). Changing the rule to the error-based one saves 22% (range 20% to 25%), changing the forecast to smoothing 15% (12% to 19%), and doing both 27% (23% to 31%). The two overlap: whichever comes first takes the larger share. Once both are done, the best AI combination adds 3%."
     },
     {
-     "p": "<strong>What the better rule does.</strong> Eq. (2) gives every product the same number of weeks. Figure 6 shows why that is wasteful: one of the two products needs far less, the other more. Table 3 shows that the error-based rule needed less stock in every demand class. The difference lies inside the classes. Among the smooth products, take the steadiest quarter. The cover rule held 4.3 weeks of stock for them and the error-based rule 2.0. For the most restless quarter of the same class both held about 5.4 weeks. The gain comes from knowing which steady-looking product really is steady. It is also concentrated: a twentieth of the products gave 48% of the saving."
+     "p": "<strong>AI is worth more under a poor rule.</strong> For a firm that keeps weeks of cover, the average of three saves 8% over smoothing (range 7% to 10%). Gradient boosting put straight into the old rule saves 22% against the starting point, as much as the better rule does with the old forecast. So an AI forecast can look very good at a firm whose safety stock is set badly. A spreadsheet formula removes most of that advantage."
+    },
+    {
+     "p": "<strong>What the better rule does.</strong> Eq. (2) gives every product the same number of weeks. Figure 6 shows why that is wasteful: one of the two products needs far less, the other more. Table 3 shows that the error-based rule needed less stock in every demand class. The difference lies inside the classes. Among the smooth products, take the steadiest quarter. The cover rule held 4.3 weeks of stock for them and the error-based rule 2.0. For the most restless quarter of the same class both held about 5.4 weeks. The gain comes from knowing which steady-looking product really is steady. It is also concentrated: looking back, a twentieth of the products gave 48% of the saving."
     },
     {
      "fig": {
@@ -398,13 +416,13 @@
      "h3": "5.2 Shorter lead times"
     },
     {
-     "p": "Cutting the lead time from two weeks to one saved $15.5 thousand a year with the same smoothing forecast. Shorter waits shrink both the stock and the error, since a shorter period is easier to forecast. If the firm owns the goods while they travel, each week also ties up $58 thousand of stock on the way, another $14 thousand a year at the same 25%."
+     "p": "Cutting the lead time from two weeks to one saved $15.5 thousand a year with the same smoothing forecast. A shorter wait means fewer weeks to cover, and a smaller miss in units. If the firm owns the goods while they travel, each week also ties up $58 thousand of stock on the way, another $14 thousand a year at the same 25%."
     },
     {
      "h3": "5.3 The cost of handling orders"
     },
     {
-     "p": "The better rules order more often. The error-based rule placed 9.5 thousand more order lines a year than weeks of cover. Each line has to be ordered, received, put away and paid. Table 4 charges for it. Every rule was also allowed to order in lots of one, two, four or eight weeks' sales, whichever was cheapest."
+     "p": "The better rules order more often. The error-based rule placed 9.5 thousand more order lines a year than weeks of cover. Each line has to be ordered, received, put away and paid. Table 4 charges for it. Every rule was also allowed to order in lots of one to twelve weeks' sales, whichever was cheapest."
     },
     {
      "table": {
@@ -412,46 +430,57 @@
       "caption": "Savings when every order line costs money, two-week lead time.",
       "head": [
        "Cost of a line",
-       "Rule: weeks of cover to error-based",
-       "Forecast: 13-week average to smoothing",
-       "Smoothing to the average of three",
+       "Rule alone",
+       "Forecast alone",
+       "Both",
+       "Then the average of three",
        "Best lots"
       ],
       "rows": [
        [
         "Nothing",
         "21.5 (22%)",
-        "4.6 (6%)",
+        "14.7 (15%)",
+        "26.0 (27%)",
         "2.0 (3%)",
         "Any quantity"
        ],
        [
         "$0.50",
         "14.1 (11%)",
-        "5.8 (5%)",
+        "14.7 (12%)",
+        "19.9 (16%)",
         "1.8 (2%)",
         "4 weeks"
        ],
        [
         "$1.00",
-        "11.6 (8%)",
-        "6.9 (5%)",
-        "1.5 (1%)",
-        "4 weeks"
+        "12.4 (9%)",
+        "13.9 (10%)",
+        "17.6 (12%)",
+        "1.6 (1%)",
+        "6 weeks"
        ],
        [
         "$2.00",
         "9.6 (6%)",
-        "6.4 (4%)",
+        "13.7 (8%)",
+        "16.0 (9%)",
         "1.2 (1%)",
         "8 weeks"
        ]
       ],
-      "note": "$ thousand a year, with percentages of the cost before the change. Lots: weeks of sales per order, best choice for smoothing with the error-based rule."
+      "note": "$ thousand a year, with percentages of the cost before the change. The first three columns start from weeks of cover with a 13-week average, the fourth from both changes made. Lots: weeks of sales per order, the best choice after both changes."
      }
     },
     {
-     "p": "At one dollar a line it no longer pays to order most products every week. Lots of four weeks' sales are cheaper, and the saving from the better rule falls to $11.6 thousand, about half. The order of the three changes stays the same. It also shows that smaller lots are no free gain: cutting them from four weeks' sales to two saved $9.2 thousand in stock and lost sales, but took 24 thousand more lines, so it pays only if a line costs less than about 38 cents."
+     "p": "The picture changes. At one dollar a line it no longer pays to order most products every week; lots of six weeks' sales are cheapest. The saving from the better rule falls to $12.4 thousand. Smoothing alone saves $13.9 thousand. <strong>From half a dollar a line upwards, changing the forecast first saves at least as much as changing the rule first.</strong>"
+    },
+    {
+     "p": "The extra order lines are the smaller part of the reason. With lots of four weeks' sales and no charge at all, the better rule already saves only $14.8 thousand instead of $21.7 thousand. A large lot keeps the shelf full for weeks, and so does part of the safety stock's work under either rule."
+    },
+    {
+     "p": "<strong>Lot sizes matter as much.</strong> One lot size in weeks for every product is itself a poor rule. The textbook economic lot, larger in weeks for cheap and slow products, cut the cost at a dollar a line from $126 thousand to $113 thousand after both changes, or 11%. That is about what the better rule or the better forecast saved from the starting point, and eight times what the AI average adds at that charge. Small lots are no free gain either: cutting them from four weeks' sales to two saved $9.2 thousand in stock and lost sales, but took 24 thousand more lines, so it pays only if a line costs less than about 38 cents."
     },
     {
      "h3": "5.4 Long lead times"
@@ -464,98 +493,81 @@
       "n": 5,
       "caption": "Yearly cost with a ten-week lead time.",
       "head": [
-       "Forecast and rule",
+       "Forecast",
        "Error",
-       "Share filled at lowest cost",
-       "Lowest cost",
-       "Against smoothing"
+       "Weeks of cover",
+       "Error-based",
+       "Spread of past sales"
       ],
       "rows": [
        [
-        "13-week average, weeks of cover",
-        "32.9%",
-        "93.2%",
-        "197.9",
-        "+7.0%"
-       ],
-       [
-        "Smoothing, weeks of cover",
-        "31.9%",
-        "95.4%",
-        "199.1",
-        "+7.7%"
-       ],
-       [
         "13-week average",
         "32.9%",
-        "95.4%",
+        "197.9",
         "180.1",
-        "−2.6%"
+        "172.9"
        ],
        [
         "Croston (SBA)",
         "33.1%",
-        "95.5%",
+        "200.9",
         "176.6",
-        "−4.5%"
+        "173.6"
        ],
        [
         "Exponential smoothing",
         "31.9%",
-        "95.7%",
+        "199.1",
         "184.9",
-        "–"
+        "179.6"
        ],
        [
         "Slow smoothing (weight 0.1)",
         "30.6%",
-        "95.3%",
+        "186.8",
         "171.9",
-        "−7.0%"
+        "167.2"
        ],
        [
         "Gradient boosting",
         "28.8%",
-        "96.0%",
+        "177.1",
         "166.1",
-        "−10.2%"
+        "165.3"
        ],
        [
         "Pretrained, mean",
         "30.0%",
-        "95.7%",
+        "191.8",
         "176.7",
-        "−4.5%"
+        "173.0"
        ],
        [
         "Average of all three",
         "28.5%",
-        "96.3%",
+        "181.3",
         "170.0",
-        "−8.1%"
+        "167.3"
        ],
        [
         "Average of three, with slow smoothing",
         "28.2%",
-        "95.9%",
+        "176.8",
         "164.9",
-        "−10.8%"
+        "162.8"
        ]
       ],
-      "note": "3,000 products, $ thousand. Error over the eleven-week order cycle."
+      "note": "3,000 products, $ thousand, each at its best safety factor or cover. Error over the eleven-week order cycle."
      }
     },
     {
-     "p": "Three things change (Table 5). The better rule saves less, 9% with the 13-week average. The usual smoothing loses to the plain 13-week average: its weights were chosen to follow the next week, and a level that follows last month swings too much when it is projected over a quarter. And gradient boosting saves 10% against it."
+     "p": "Three things change (Table 5). The spread of past sales becomes the better measure for σ, for every forecast. A likely reason is that a year holds few separate eleven-week errors to learn from. With it the better rule saves 13% with the 13-week average (range 10% to 15%), less than with a short lead time. And the usual smoothing loses to the plain 13-week average: its weights were chosen to follow the next week, and a level that follows last month swings too much when it is projected over a quarter."
     },
     {
-     "p": "Most of that last gain can be had for nothing. A slow smoothing, which gives only a tenth of the weight to the newest week, cost $172 thousand, close to gradient boosting. Averaging it with the two AI forecasts gave the lowest cost of all, $165 thousand. The lesson for an importer is to match the speed of the smoothing to the length of the order cycle, and only then to compare it with machine learning."
+     "p": "Gradient boosting saves 8% against the usual smoothing (range 6% to 10%). Most of that can be had for nothing. A slow smoothing, which gives only a tenth of the weight to the newest week, cost $167 thousand against $165 thousand for gradient boosting. That is a difference of 1%, with a range from −1% to 3%, so one year of data cannot tell the two apart. Averaging slow smoothing with the two AI forecasts did lower the cost, to $163 thousand, or 3% (range 1% to 4%). The lesson for an importer is to match the speed of the smoothing to the length of the order cycle, and only then to compare it with machine learning."
     },
     {
-     "p": "Gradient boosting's remaining lead comes mostly from knowing the season. In the first paper of this pair the model was also trained without last year's sales and without the calendar of holidays and events. Over 13 weeks its error rose from 28.6% to 29.7%, barely better than an average of quick and slow smoothing [9]. That test was scored on error, not on inventory cost."
-    },
-    {
-     "p": "The bill for the long wait is itself worth noting. With the usual smoothing, the same sales cost $185 thousand a year to serve with a ten-week lead time and $71 thousand with two weeks. If the firm pays for the goods when they are shipped, eight more weeks in transit add about $115 thousand. A buyer who compares a domestic supplier with one overseas should set these amounts against the lower unit price; Issue 5 of this journal works through such a comparison [16]."
+     "p": "The bill for the long wait is itself worth noting. With the usual smoothing, the same sales cost $180 thousand a year to serve with a ten-week lead time and $70 thousand with two weeks. If the firm pays for the goods when they are shipped, eight more weeks in transit add about $115 thousand. A buyer who compares a domestic supplier with one overseas should set these amounts against the lower unit price; Issue 5 of this journal works through such a comparison [16]."
     }
    ]
   },
@@ -614,11 +626,11 @@
         "3%"
        ]
       ],
-      "note": "Percentages of the yearly cost before each change, made one after the other from left to right. Each cell uses the best safety factor for its own costs."
+      "note": "Percentages of the yearly cost before each change, made one after the other from left to right. Each cell uses the best safety factor for its own costs. The unit cost is one minus the margin."
      }
     },
     {
-     "p": "The order of the three changes was the same in every row."
+     "p": "The order of the three changes was the same in every row, also when the forecast was changed before the rule."
     },
     {
      "p": "<strong>Does the hindsight matter?</strong> Each method was given its best safety factor for the year, which no firm knows in January. The test was repeated with the factor chosen on one half of the year and the cost counted in the other. The costs moved by less than half a percent, and the savings stayed the same. The cost is flat near its lowest point: with smoothing, half a unit too low or too high raised it by 6% and 4%."
@@ -633,13 +645,13 @@
      "h3": "7.1 What it means for a small firm"
     },
     {
-     "callout": "Give every product its own safety stock, based on how much its sales or its forecast errors vary, and replace a long moving average by smoothing. On these data the two together saved 27% of holding cost and lost margin with a two-week lead time. The best AI combination added 3%. If handling an order line costs a dollar or more, set sensible lot sizes first; the savings are then smaller."
+     "callout": "Give every product its own safety stock, based on how much its sales or its forecast errors vary, and replace a long moving average by smoothing. On these data the two together saved 27% of holding cost and lost margin with a two-week lead time. The best AI combination added 3%. If handling an order line costs half a dollar or more, set a sensible lot size for each product first; the other savings are then smaller."
     },
     {
-     "p": "<strong>How to use the rule of thumb.</strong> A vendor offers a forecast that is 20% better. First ask: better than what? If the comparison is with last month's sales or a long average, smoothing may deliver most of it for nothing. Then ask for the error over the firm's own order cycle, on the firm's own products, for last year. Suppose that after all this a real gain of 5% remains. By the figures of Section 4 it is worth 2% to 3% of the cost, or some $1.5 to $2 thousand a year for a firm like this one."
+     "p": "<strong>How to use the rule of thumb.</strong> A vendor offers a forecast that is 20% better. First ask: better than what? If the comparison is with last month's sales or a long average, smoothing may deliver most of it for nothing. Then ask for the error over the firm's own order cycle, on the firm's own products, for last year. Suppose that after all this a real gain of 5% remains. By the first guess of Section 4 it is worth 2% to 3% of the cost, or some $1.5 to $2 thousand a year for a firm like this one."
     },
     {
-     "p": "<strong>A better forecast has a price ceiling.</strong> For the firm simulated here, with $4.3 million of sales, the best combination was worth about $2.0 thousand a year over smoothing with a two-week lead time. A subscription or a consultant that costs more than that would lose money. A firm ten times the size, or one with long lead times, faces a different sum."
+     "p": "<strong>A better forecast has a price ceiling.</strong> For the firm simulated here, with $4.3 million of sales, the best combination was worth about $2.0 thousand a year over smoothing with a two-week lead time and a sound rule. A subscription or a consultant that costs more than that would lose money. A firm ten times the size, or one with long lead times, faces a different sum."
     },
     {
      "p": "<strong>Accuracy is not the last test.</strong> The median forecast had a lower error and a higher cost, as earlier work on such data would lead one to expect [4, 17]. A firm that compares methods should run them through its own ordering rule, on its own past year. The model that comes with this paper does that."
@@ -666,12 +678,11 @@
     },
     {
      "list": [
-      "Find out which rule sets the safety stock now. If it is a number of weeks, start there.",
-      "Estimate what an order line costs in time, from placing it to putting the goods away. Set lot sizes for the slow movers accordingly.",
+      "Estimate what an order line costs in time, from placing it to putting the goods away. Set a lot size for each product accordingly.",
+      "Find out which rule sets the safety stock now. A number of weeks for all products is the thing to replace.",
       "Compute, for each product, the spread of its last 52 weeks of sales, times the square root of the order cycle in weeks. Use it as σ in Eq. (1).",
       "Set k for the whole range so that the share of demand filled is the one you want, by running last year's sales through the rule.",
       "Replace the 13-week average by exponential smoothing. For items with long lead times, use a small weight.",
-      "Start saving each week's forecast. After a year, σ can come from the forecast's own errors.",
       "Then test a better forecast on last year's data, in dollars, before paying for it."
      ],
      "ordered": false
@@ -688,15 +699,15 @@
     {
      "list": [
       "With a two-week lead time, a safety stock based on each product's own variability, instead of a fixed number of weeks, saved 22% of holding cost and lost margin with a 13-week average and 14% with smoothing.",
-      "Exponential smoothing instead of the 13-week average saved 15% under the weeks-of-cover rule and 6% under the better rule. The best AI combination added 3%.",
-      "A tenth less forecast error was worth 4% to 6% of the cost with real methods.",
-      "Charging a dollar for every order line halved the saving from the better rule and left the order of the changes as it was.",
-      "With a ten-week lead time the better rule saved 9%. Gradient boosting beat the usual smoothing by 10% and a slow smoothing by 3%."
+      "Exponential smoothing instead of the 13-week average saved 15% under the weeks-of-cover rule and 6% under the better rule.",
+      "The best AI combination added 3% after both changes, and 8% at a firm that keeps weeks of cover.",
+      "When handling an order line costs half a dollar or more, the forecast is worth as much as the rule, and a lot size for each product is worth about as much again.",
+      "With a ten-week lead time gradient boosting beat the usual smoothing by 8%. Its lead over a slow smoothing was too small to be sure of."
      ],
      "ordered": false
     },
     {
-     "p": "These are results for one set of consumer products and assumed costs. The order of the steps should carry over more safely than the amounts."
+     "p": "These are results for one set of consumer products and assumed costs. The direction of the changes should carry over more safely than the amounts."
     },
     {
      "p": "<strong>Competing interests.</strong> The author's firm, Chmltech Ltd., provides AI and digital adoption consulting services to small and mid-sized firms. Three of the references are the author's own papers in this journal."
@@ -782,12 +793,13 @@
   {
    "file": "forecast_to_inventory_cost.py",
    "label": "Inventory model",
-   "note": "inventory_V2.py: a year of weekly orders for 3,000 products under each forecast (Python 3 with numpy and numba; needs the forecast files made by the scripts of Issue 50)"
+   "note": "inventory_V3.py: a year of weekly orders for 3,000 products under each forecast (Python 3 with numpy and numba; needs the forecast files made by the scripts of Issue 50)"
   },
   {
    "file": "chmltech-forecast-inventory-model.zip",
    "label": "Model package",
    "note": "Model, results and README"
   }
- ]
+ ],
+ "revision_note": "follows a second independent review. The costs first reported are unchanged, but two conclusions were corrected: once handling an order line costs money, the forecast is worth as much as the safety stock rule, and gradient boosting's lead over slow smoothing at a ten-week lead time is too small to be sure of. AI forecasts were also tested under the simpler weeks-of-cover rule, where they save more."
 }

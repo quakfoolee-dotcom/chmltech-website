@@ -3,7 +3,7 @@
  "volume": 106,
  "issue": 54,
  "published": "2026-12-22",
- "revised": "2026-12-22",
+ "revised": "2026-12-26",
  "title": "Designing a Lighter Bracket With Few Simulations: What AI-Assisted Design Adds and Where It Misleads",
  "short_title": "Designing a Lighter Bracket With Few Simulations",
  "meta": "Of 240 bracket designs that models promised would pass, two did. A thickness rule, a guided search and a buckling check do better.",
@@ -14,7 +14,7 @@
   "division": "Division of Artificial Intelligence and Machine Learning",
   "location": "Vancouver, BC, Canada"
  },
- "abstract": "Design software promises lighter parts with the help of artificial intelligence. This paper counts how many simulations a small shop needs to find a light steel bracket with and without it, and how often a design that a model calls sound fails when it is checked. The bracket has six dimensions and limits on stress and deflection. From the first sketch, changing one dimension at a time ended 56% above the lightest weight known. A guided search with a statistical model came within 2% after 40 simulations; random designs, each scaled to the plate thickness it needs, came within 11% with no artificial intelligence. Models trained once and then searched for their best design misled: of 240 designs promised to just meet the limits, two passed the check. On shapes picked at random the same models were right about half the time, as they should be; it is the search that finds their hopeful errors. Topology optimization gave a truss-like bracket 12% lighter than the best simple shape. A check that no search had been told about mattered most: without sideways support, the lightest simple shape would buckle at 1.4 times its load. A shop should scale the thickness first, use a guided search for parts made in numbers, and check the final design for every way in which it can fail.",
+ "abstract": "Design software promises lighter parts with the help of artificial intelligence. This paper counts how many simulations a small shop needs to find a light steel bracket with and without it, and how often a design that a model calls sound fails when it is checked. The bracket has six dimensions and limits on stress and deflection. From the first sketch, changing one dimension at a time ended 56% above the lightest weight known. A guided search with a statistical model came within 2% after 40 simulations; a simple search without any model, which scales each design to the plate thickness it needs, came within 5%, and with 25 simulations the two were level. Models trained once and then searched for their best design misled: of 240 designs promised to just meet the limits, two passed the check. On shapes picked at random two of the three models were right about half the time, as they should be; it is the search that finds their hopeful errors. Topology optimization gave a truss-like bracket 12% lighter than the best simple shape, but cut from a larger plate and with a shorter weld. A check that no search had been told about mattered most: without sideways support, the lightest simple shape would buckle at 1.4 times its load. A shop should scale the thickness first, with buckling in mind, use a guided search for parts made in numbers, and check the final design for every way in which it can fail.",
  "keywords": [
   "design optimization",
   "surrogate model",
@@ -49,7 +49,7 @@
    "title": "The Bracket",
    "blocks": [
     {
-     "p": "The part is a plate bracket cut from steel by laser and welded to a column along one edge (Figure 1). It reaches out 300 mm and carries 12 kN, about 1.2 tonnes, on a 24 mm pin near its tip. Six dimensions can change: the depth at the weld, at mid-reach and at the tip, the radii of two lightening holes, and the thickness of the plate."
+     "p": "The part is a plate bracket cut from steel by laser and welded to a column along one edge (Figure 1). It reaches out 300 mm and carries 12 kN, about 1.2 tonnes, on a 24 mm pin near its tip. Six dimensions can change: the depth at the weld, at mid-reach and at the tip, the radii of two lightening holes, and the thickness of the plate. The holes are centred 75 and 175 mm from the weld and the pin 270 mm, each midway between the edges."
     },
     {
      "fig": {
@@ -111,7 +111,7 @@
         "12"
        ]
       ],
-      "note": "All in mm. Holes must keep 12 mm of plate round them, and the pin hole 10 mm."
+      "note": "All in mm. Holes must keep 12 mm of plate round them, and the pin hole 10 mm; between the two holes there must be 15 mm, and between the second hole and the pin hole 12 mm."
      }
     },
     {
@@ -124,7 +124,7 @@
      "p": "The stress and deflection come from a finite element model in plane stress, built with free software [9, 10]. The mesh is fine round the holes, where stress peaks. The first 6 mm next to the weld are left out of the stress check, because a sharp corner there gives a value that depends on the mesh and not on the part. Weld strength needs its own check."
     },
     {
-     "p": "<strong>Checking the simulation.</strong> For a plate with a hole pulled at both ends, the model gave a stress concentration of 3.34 on the gross section, for a hole 0.3 of the plate's width; published solutions give 3.35 to 3.37 [11]. On the best bracket, a mesh twice as fine raised the peak stress by 2%, and one four times as fine by 3%. The deflection changed by less than 0.1%. The peak sits at the edge of the pin hole, so it also depends on how the pin is assumed to press."
+     "p": "<strong>Checking the simulation.</strong> For a plate with a hole pulled at both ends, the model gave a stress concentration of 3.34 on the gross section, for a hole 0.3 of the plate's width; published solutions give 3.35 to 3.37 [11]. On the best bracket, a mesh twice as fine raised the peak stress by 2%, and one four times as fine by 3%. So on a fine mesh that bracket slightly exceeds the stress limit; the deflection changed by less than 0.1%. The peak sits at the edge of the pin hole and depends on how the pin is assumed to press, here hardest at its lowest point. With an even pressure over the lower half of the hole it would be 11% higher. The stresses and deflections were confirmed with other software and another mesh [12]."
     },
     {
      "p": "Each run takes a tenth of a second here, which makes the study possible. In a shop, with a three-dimensional model and an engineer's time, it may take an hour. So the methods are compared by the number of runs they use, not by computing time."
@@ -141,9 +141,9 @@
     {
      "list": [
       "<strong>One dimension at a time.</strong> The engineer's way, made systematic. Starting from the first sketch, change one dimension in the direction that saves weight, keep the change if the design still passes, and halve the steps when nothing helps.",
-      "<strong>Spread at random.</strong> Designs spread evenly over the whole space by Latin hypercube sampling [12], keeping the lightest that passes.",
-      "<strong>Model once.</strong> Spread all runs but one, fit a model, ask it for the lightest design that passes, and use the last run to check that design. Three models were tried: a quadratic formula, a Gaussian process and a small neural network (five networks averaged). A cautious version of the last two demands that the prediction passes with a margin of two standard errors.",
-      "<strong>Guided search.</strong> Start with 12 spread runs, two for each dimension, and fit a Gaussian process. Then place each new run where the expected saving is largest, taking into account the chance that the design fails, add the result and refit. This is Bayesian optimization with constraints [13–15]. Issue 46 used the same idea for tuning a batch recipe [16]."
+      "<strong>Spread at random.</strong> Designs spread evenly over the whole space by Latin hypercube sampling [13], keeping the lightest that passes.",
+      "<strong>Model once.</strong> Spread all runs but one, fit a model, ask it for the lightest design that passes, and use the last run to check that design. Three models were tried: a quadratic formula, a Gaussian process and a small neural network (five networks averaged). A cautious version of the last two demands that the prediction passes with a margin of two standard errors; for the network, the spread of its five members stands in for the standard error.",
+      "<strong>Guided search.</strong> Start with 12 spread runs, two for each dimension, and fit a Gaussian process. Then place each new run where the expected saving is largest, taking into account the chance that the design fails, add the result and refit. This is Bayesian optimization with constraints [14–16]. Issue 46 used the same idea for tuning a batch recipe [17]."
      ],
      "ordered": false
     },
@@ -164,13 +164,19 @@
      "n": 1
     },
     {
-     "p": "where σ and δ are the stress and deflection found by the run and the other two are the limits. With Eq. (1) every run yields a design that just passes, and one dimension drops out of the search. The first, second and last methods were run with and without this rule; the guided search then has five dimensions and starts with 10 spread runs instead of 12."
+     "p": "where σ and δ are the stress and deflection found by the run and the other two are the limits. With Eq. (1) every run yields a design that just passes, and one dimension drops out of the search. The rule says nothing about buckling, which Section 4.4 adds. The first, second and last methods were run with and without this rule; the guided search then has five dimensions and starts with 10 spread runs instead of 12."
     },
     {
-     "p": "Every method was repeated 20 times with different random starts. The yardstick is the best of three long searches of the same six dimensions, each with about 1,900 runs."
+     "list": [
+      "<strong>Random steps.</strong> A search without a model, always with the thickness rule. Start with 10 spread designs, then try random changes to the best one so far, and make the changes smaller after every six failures in a row."
+     ],
+     "ordered": false
     },
     {
-     "p": "The free form came from topology optimization on the same weld line, pin and load, with the standard method and a density filter [17]. It minimizes deflection for a given amount of steel. The method has to be told how much of the 300 × 240 mm field to fill; eight amounts from 20% to 50% were tried. Each result was cut out as a smooth outline, meshed again and checked like every other design, with its thickness set by Eq. (1). Each of the eight took 90 steps of the method, so this route is not counted in simulations like the others."
+     "p": "Random steps were repeated 100 times, every other method 20 times, with different random starts. The yardstick is the best of three long searches of the same six dimensions, each with about 1,900 runs."
+    },
+    {
+     "p": "The free form came from topology optimization on the same weld line, pin and load, with the standard method and a density filter [18]. It minimizes deflection for a given amount of steel. The method has to be told how much of the 300 × 240 mm field to fill; eight amounts from 20% to 50% were tried. Each result was cut out as a smooth outline, meshed again and checked like every other design, with its thickness set by Eq. (1). Each of the eight took 90 steps of the method, so this route is not counted in simulations like the others."
     }
    ]
   },
@@ -182,7 +188,7 @@
      "fig": {
       "n": 3,
       "id": "fig1-three-brackets",
-      "caption": "Stress in three brackets under the same load. The bar on the left is the weld, the arrow the load. Titles give weight and plate thickness.",
+      "caption": "Stress in three brackets under the same load. The bar on the left is the weld, the arrow the load. Titles give weight and plate thickness. The scale ends at the limit, so stress above it, as at the weld corners of the free form, looks the same as stress at the limit.",
       "alt": "Three brackets side by side. The first sketch, 3.78 kg and 12 mm thick, is pale blue almost everywhere: lightly stressed. The best simple shape, 1.36 kg and 5 mm, has a large hole near the weld and a small one at mid-reach, with higher stress at the lower edge and near the holes. The free form, 1.21 kg and 9.5 mm, is an open truss of thin arms from two weld points to the pin.",
       "source": ""
      }
@@ -225,6 +231,13 @@
         "13% (19%)",
         "11% (20%)",
         "8% (15%)"
+       ],
+       [
+        "Random steps + thickness rule",
+        "12% (29%)",
+        "7% (24%)",
+        "5% (19%)",
+        "3% (18%)"
        ],
        [
         "Quadratic formula, used once",
@@ -283,7 +296,7 @@
         "1% (3%)"
        ]
       ],
-      "note": "Middle of 20 repeats, in brackets the worst. For the random designs and the models used once, each column is a fresh set of designs. A model's row counts its proposal only if that passed; otherwise the best of its training designs, which is why the rows of the models look alike."
+      "note": "Middle of 20 repeats (100 for random steps), in brackets the worst. For the random designs and the models used once, each column is a fresh set of designs. A model's row counts its proposal only if that passed; otherwise the best of its training designs, which is why the rows of the models look alike."
      }
     },
     {
@@ -291,7 +304,7 @@
       "n": 4,
       "id": "fig2-how-fast-each-search-closes-in",
       "caption": "Weight of the lightest proven design against simulations used. Middle of 20 repeats; the shaded bands hold the middle 80% for two of the methods.",
-      "alt": "Line chart from 1 to 80 simulations. One dimension at a time levels off at about 56% above the best. Random spread falls slowly to 29%. Guided search stays near 58% during its first 12 runs, then falls to 14% at 20, 7% at 25 and 2% at 40. One dimension at a time with the thickness rule drops to 14% by the sixth run and ends at 11%. Guided search with the thickness rule falls from 18% at 10 runs to 8% at 25 and 1% at 80.",
+      "alt": "Line chart from 1 to 80 simulations. One dimension at a time levels off at about 56% above the best. Random spread falls slowly to 29%. Guided search stays near 58% during its first 12 runs, then falls to 14% at 20, 7% at 25 and 2% at 40. One dimension at a time with the thickness rule drops to 14% by the sixth run and ends at 11%. Guided search with the thickness rule falls from 18% at 10 runs to 8% at 25 and 1% at 80. Random steps with the thickness rule fall together with the guided searches and end a little above them: 12% at 15 runs, 7% at 25, 5% at 40 and 3% at 80.",
       "source": ""
      }
     },
@@ -305,10 +318,13 @@
      "p": "<strong>Guided search found the way.</strong> It learned little from its first 12 runs, which are spread blindly. Then it closed in fast: 7% above the best after 25 runs and 2% after 40. By 40 runs 18 of 20 repeats were within 5%. With 25 runs one repeat was still 64% too heavy, so a firm that stops early takes a gamble. The scatter comes from the first, blind designs: if none of them is both light and within the limits, the search has to find the right region first. Stopping when nothing has improved for a while is no safe answer either: in two of the 20 repeats the search paused for ten runs while it was still more than 40% too heavy. A second search from new designs is a better test."
     },
     {
-     "p": "<strong>The thickness rule was the best bargain.</strong> A single run of the first sketch showed that it had 2.3 times the strength it needed and more than twice the stiffness. Eq. (1) then gave a plate of 5.2 mm and a weight of 1.64 kg, 21% above the best. That is one simulation, one line of arithmetic and a second run to confirm. The size of the gain belongs to the sketch, which had a 12 mm plate; an 8 mm sketch would have saved 35% instead of 57%. And plate comes in steps: rounded up to 6 mm, the part weighs 39% more than the best."
+     "p": "<strong>The thickness rule was the best bargain.</strong> A single run of the first sketch showed that it had 2.3 times the strength it needed and more than twice the stiffness. Eq. (1) then gave a plate of 5.2 mm and a weight of 1.64 kg, 21% above the best. That is one simulation, one line of arithmetic and a second run to confirm. It is a first step, not a finished part: Section 4.4 shows that the thinner plate also needs a check for buckling. The size of the gain belongs to the sketch, which had a 12 mm plate; an 8 mm sketch would have saved 35% instead of 57%. And plate comes in steps: rounded up to 6 mm, the part weighs 39% more than the best."
     },
     {
-     "p": "The rule also turns random designs into a serious method. Every spread design can be scaled to the thickness it needs, and the lightest kept. That came within 13% with 25 runs and 8% with 80, with no model of any kind. This is the fair rival for any AI. The guided search beat it clearly from about 25 runs on."
+     "p": "The rule also turns random designs into a serious method. Every spread design can be scaled to the thickness it needs, and the lightest kept. That came within 13% with 25 runs and 8% with 80, with no model of any kind."
+    },
+    {
+     "p": "<strong>A simple search kept up at first.</strong> Random steps round the best design, each scaled by Eq. (1), use no model at all. With 25 runs they came within 7% in the middle repeat, no worse than the guided search (7%) and with a milder worst case. From 40 runs on the guided search was better: 2% against 5%, and 1% against 3% after 80. It was also steadier. After 40 runs 90% of its repeats were within 5%, against 50% of the simple searches, which can settle in the wrong region and stay there. After 80 runs the worst simple search was still 18% too heavy, the worst guided one 3%. So the statistical model earns its place when a part deserves about 40 runs or more. A search of this kind is the fair rival for any AI, and a vendor's comparison should include it."
     },
     {
      "h3": "4.2 What the model promises and what the check finds"
@@ -408,11 +424,11 @@
         "9%"
        ]
       ],
-      "note": "20 repeats. Found: the higher of stress and deflection as a share of its limit, middle repeat. After repair: weight above the best simple shape when the thickness is then set by Eq. (1), middle repeat."
+      "note": "20 repeats. Found: the higher of stress and deflection as a share of its limit, middle repeat. After repair: weight above the best simple shape when the thickness is then set by Eq. (1), middle repeat. The runs with 15 and 40 simulations, not shown, are counted in the 240. The quadratic formula has 28 coefficients and too few designs to fix them at 25 simulations."
      }
     },
     {
-     "p": "A design asked for exactly at the limit has no room for error, so many failures are to be expected. If the models erred evenly in both directions, about half should pass. A test showed where the rest went. The same models were used on shapes picked at random, with the thickness set so that the model predicted exactly the limit. Of these, 53% passed. The models were not biased; the search was. It looks through thousands of designs for the lowest promised weight, and so it picks the places where the model errs on the hopeful side (Figure 6)."
+     "p": "A design asked for exactly at the limit has no room for error, so many failures are to be expected. If the models erred evenly in both directions, about half should pass. A test showed where the rest went. The Gaussian process and the network were used on shapes picked at random, with the thickness set so that the model predicted exactly the limit. Of these, 53% passed. Those models were not biased; the search was. It looks through thousands of designs for the lowest promised weight, and so it picks the places where the model errs on the hopeful side (Figure 6)."
     },
     {
      "fig": {
@@ -424,10 +440,10 @@
      }
     },
     {
-     "p": "The effect is general. In decision analysis it is called the optimizer's curse [18], and work on surrogates has long warned against trusting a model's optimum without regard to its uncertainty [1, 13]. It is not a matter of the kind of model: the neural network failed like the quadratic formula. A buyer of design software can ask for this in one question: of the designs that the tool proposed as its best, how many passed a full simulation afterwards?"
+     "p": "The effect is general. In decision analysis it is called the optimizer's curse [19], and work on surrogates has long warned against trusting a model's optimum without regard to its uncertainty [1, 14]. It is not a matter of the kind of model: the neural network failed like the quadratic formula. A buyer of design software can ask for this in one question: of the designs that the tool proposed as its best, how many passed a full simulation afterwards?"
     },
     {
-     "p": "More runs shrank the error and did not remove it. With 80 runs, more than the ten per dimension that a common rule of thumb suggests [19], the proposed designs were still overloaded by 8% to 16% in the middle repeat, and a few by half."
+     "p": "More runs shrank the error and did not remove it. With 80 runs, more than the ten per dimension that a common rule of thumb suggests [20], the proposed designs were still overloaded by 8% to 16% in the middle repeat, and a few by half."
     },
     {
      "p": "<strong>Caution helps, at a price.</strong> With a margin of two standard errors, 29 of 80 designs from the Gaussian process passed, and 13 of 80 from the neural network. A plain margin does as well for one of them. Asked to stay 10% inside the limits, with 80 runs, the network had 13 of 20 designs pass and the Gaussian process three. With 25 runs the same margin saved one design in 20 for each. No margin made the check unnecessary."
@@ -442,13 +458,16 @@
      "p": "The free form weighed 1.21 kg on the fine mesh. The best simple shape, corrected for the same fine mesh, weighs 1.38 kg, so the free form is 12% lighter. It looks like a small truss (Figure 3, right), and engineers have drawn such brackets for a hundred years. The computer found it without being shown one."
     },
     {
+     "p": "<strong>Lighter is not the same as cheaper or better.</strong> The free form is cut from a rectangle of plate that weighs 5.3 kg, the best simple shape from one of 2.8 kg. Unless other parts can be cut from the offcuts, it needs more steel, not less. It meets the column along 53 mm of weld, against 241 mm, so each millimetre carries far more. In the strip of 6 mm next to the weld, which the search leaves out for every design, its stress was 350 MPa and rose as the mesh was refined. The welds were not designed or compared, and they could decide the matter."
+    },
+    {
      "p": "The result depended on the amount of steel that it was told to use. With 22.5% of the field filled it gave the lightest design; with 30% it came out nearly as heavy as the simple shape, and with 50% a fifth heavier. With 20% it was heavier too, 1.67 kg, because of a stress peak that kept growing as the mesh was refined. The method minimizes deflection and does not look at stress, so each result had to be checked and thickened afterwards."
     },
     {
      "h3": "4.4 The check that the search did not know about"
     },
     {
-     "p": "None of the searches was told about buckling. It was calculated afterwards for the finished designs (Table 4). The figure is the number of times the load could grow before a perfectly flat plate folds sideways (Figure 7). Real plates are not perfect, and a factor of about 3 is a common wish; codes set their own rules."
+     "p": "None of the searches was told about buckling. It was calculated afterwards for the finished designs (Table 4). The figure is the number of times the load could grow before a perfectly flat plate folds sideways (Figure 7). Real plates are not perfect, so the factor should be well above one. This paper takes 3 as its target, which is an assumption; codes set their own rules."
     },
     {
      "fig": {
@@ -466,46 +485,65 @@
       "head": [
        "Design",
        "Plate",
-       "Pin held sideways",
-       "Pin free to move sideways"
+       "Pin held flat",
+       "Pin held at one point",
+       "Pin free"
       ],
       "rows": [
        [
         "First sketch",
         "12.0 mm",
         "72.3",
+        "45.1",
         "29.4"
        ],
        [
         "First sketch, scaled by Eq. (1)",
         "5.2 mm",
         "5.9",
+        "3.7",
         "2.4"
        ],
        [
         "Best simple shape",
         "5.0 mm",
         "3.6",
+        "2.3",
         "1.4"
        ],
        [
         "Best simple shape, next stock size",
         "6.0 mm",
         "6.2",
+        "3.9",
         "2.5"
        ],
        [
         "Free form",
         "9.5 mm",
         "11.3",
+        "6.5",
         "4.9"
        ]
       ],
-      "note": "Linear buckling of a flat plate, clamped at the weld, under the design load. The model gives the textbook value for a square plate within 0.5%."
+      "note": "Linear buckling of a flat plate, clamped at the weld, under the design load. The model gives the textbook value for a square plate within 0.5%. Held flat: the whole edge of the pin hole stays in the plane. Held at one point: only the loaded lowest point does, so the plate can tilt. The arms of the free form are thick for their width; a solid model gave about 4.3 instead of 4.9 with the pin free."
      }
     },
     {
-     "p": "With the pin held, all pass. With the pin free, the best simple shape has a factor of only 1.4, less than the 1.67 that the paper demands for stress. <strong>A bracket like this, used alone with nothing to hold its tip, should not be built.</strong> A search that was told to keep a factor of 3 with a free pin ended at 1.54 kg with a plate of 6.9 mm, 13% heavier than the best without that limit. The free form, with its thicker plate, has a factor of 4.9 as it is. For an unbraced bracket it is therefore the better design by 21%, not 12%."
+     "p": "With the pin held flat, all are above 3. That takes a snug fork that keeps the plate from tilting. If the plate can tilt on its pin, the best simple shape drops to 2.3. With the pin free it has a factor of only 1.4, less than the 1.67 that the paper demands for stress. <strong>A bracket like this, used alone with nothing to hold its tip, should not be built.</strong>"
+    },
+    {
+     "p": "<strong>The thickness rule can break this limit too.</strong> Halve the thickness, and stress and deflection double, but the buckling factor falls to an eighth. The first sketch scaled by Eq. (1) has a factor of 2.4 with a free pin. The thickness must therefore also satisfy"
+    },
+    {
+     "tex": "t \\ge t_0 \\left( \\frac{\\lambda_{\\text{needed}}}{\\lambda_0} \\right)^{1/3}",
+     "n": 2
+    },
+    {
+     "p": "where λ<sub>0</sub> is the factor calculated at thickness t<sub>0</sub>. For a factor of 3 the sketch needs 5.6 mm and weighs 1.77 kg, so 53% of its weight can go, not 57%."
+    },
+    {
+     "p": "A search that was told to keep a factor of 3 with a free pin ended at 1.54 kg with a plate of 6.9 mm, 13% heavier than the best without that limit. The free form, with its thicker plate, stays above 3 as it is. For an unbraced bracket it is 21% lighter, not 12%, with the open questions of plate and weld."
     },
     {
      "p": "The lesson is wider than this part. An optimizer removes everything that its limits do not protect. The first sketch had a buckling factor of 29 without anybody having asked for it, and nobody would have noticed its loss. The heavier the optimization, the more complete the list of limits has to be."
@@ -520,10 +558,10 @@
      "h3": "5.1 What it means for a small shop"
     },
     {
-     "callout": "Never build a design because a model says that it is safe. Run the full check on the final design, every time, and include what the search was not told: buckling, welds, fatigue. Before buying any AI, scale the thickness: one simulation shows how much of a thick plate is needed. If a part deserves 30 to 40 runs, let a guided search choose them."
+     "callout": "Never build a design because a model says that it is safe. Run the full check on the final design, every time, and include what the search was not told: buckling, welds, fatigue. Before buying any AI, scale the thickness: one simulation and one buckling check show how much of a thick plate is needed. If a part deserves 30 to 40 runs, let a guided search choose them; with fewer, simple random steps do as well."
     },
     {
-     "p": "<strong>What the weight is worth.</strong> The step from the first sketch to the best simple shape saved 2.4 kg of steel. At C$3 a kilogram, an assumed price, that is about C$7 a piece. For ten brackets it does not pay for an afternoon of engineering. For five thousand a year it is about C$36 thousand. The further step to the free form is worth about C$0.50 a piece in steel. Weight pays in other ways when the part moves, has to be lifted or flies."
+     "p": "<strong>What the weight is worth.</strong> The step from the first sketch to the best simple shape saved 2.4 kg of steel. At C$3 a kilogram, an assumed price, that is about C$7 a piece. For ten brackets it does not pay for an afternoon of engineering. For five thousand a year it is about C$36 thousand. That compares finished weights; plate is bought by the rectangle, where the saving is about C$8. The free form saves nothing on this count, since it is cut from a larger plate. Weight pays in other ways when the part moves, has to be lifted or flies."
     },
     {
      "p": "<strong>Which parts deserve it.</strong> Parts made in numbers, parts that move, and parts for which a simulation model already exists. For a single fixture, a safe thick plate is the right answer."
@@ -545,7 +583,7 @@
       "<strong>One part, one load.</strong> The numbers of runs belong to a flat bracket with six dimensions. More dimensions need more runs. The way in which models mislead may well carry over, but it was tested on this part only.",
       "<strong>Loads in the plane only.</strong> The thickness rule is exact for a flat plate loaded in its plane. A push from the side bends the plate, and a 5 mm plate has little to set against it. No side load was included.",
       "<strong>No fatigue, weld or vibration.</strong> Loads that repeat would set a lower stress limit, at the hole edges above all. The weld needs its own calculation.",
-      "<strong>Buckling is linear</strong> and for a flat plate. Real plates, bent by welding, fold earlier.",
+      "<strong>Buckling is linear</strong> and for a flat plate. Real plates, bent by welding, fold earlier. How well a fork holds the pin was assumed, not modelled.",
       "<strong>The engineer is a program.</strong> A real one would notice that a deep, thin bracket is lighter, and would change two dimensions at once. The 56% belongs to one sketch and one habit, not to engineers.",
       "<strong>Fast simulation.</strong> Runs are counted as if each had the same cost. When one run takes a day, 25 is a lot; when it takes a second, brute force is best and no AI is needed.",
       "<strong>Simple models.</strong> Larger networks trained on thousands of brackets may promise better [6]. They would still need the check."
@@ -558,11 +596,11 @@
     {
      "list": [
       "Write down the loads, side loads included, and every way in which the part could fail, before drawing. Decide how it is held sideways.",
-      "Simulate the first sketch and compare stress and deflection with the limits. For a flat part, set the thickness by Eq. (1) and confirm with a second run.",
+      "Simulate the first sketch and compare stress and deflection with the limits. For a flat part, set the thickness by Eq. (1), or by Eq. (2) if that asks for more, and confirm with a second run.",
       "Check the mesh once: refine it and see whether the peak stress moves.",
       "If the part is made in numbers, make the drawing parametric with no more than about six dimensions.",
-      "Put a smallest thickness or a buckling limit into the search itself.",
-      "Run two spread designs per dimension, then let a guided search choose the next 20 to 30.",
+      "Put a buckling limit into the search itself. A smallest thickness is no substitute: this search had one, 5 mm.",
+      "Run two spread designs per dimension, then let a guided search choose the next 20 to 30. Without one, take random steps round the best design, and repeat the search from new designs.",
       "Check the final design on a finer mesh, and for buckling, welds and fatigue.",
       "Round to stock sizes and check again.",
       "Try a free form only after this, and compare the price of the finished part, not its weight."
@@ -580,10 +618,10 @@
     },
     {
      "list": [
-      "From the first sketch, changing one dimension at a time ended 56% above the lightest design. A guided search came within 2% in 40 simulations. Random designs scaled to the thickness they need came within 11%.",
-      "Scaling the thickness after a single simulation removed 57% of the weight of a sketch that had started with a 12 mm plate.",
-      "Models trained once and then searched for their best design were wrong where it counted: two of 240 designs that they called safe passed the check.",
-      "Topology optimization gave a truss-like shape 12% lighter than the best simple shape, after its own check and correction.",
+      "From the first sketch, changing one dimension at a time ended 56% above the lightest design. A guided search came within 2% in 40 simulations. A simple search without a model, with every design scaled to the thickness it needs, came within 5%, and did no worse than the guided one with 25.",
+      "Scaling the thickness after a single simulation removed 57% of the weight of a sketch that had started with a 12 mm plate, or 53% when buckling is taken into account.",
+      "Models trained once and then searched for their best design were wrong where it counted: two of 240 designs that they promised would pass did so.",
+      "Topology optimization gave a truss-like shape 12% lighter than the best simple shape, after its own check and correction. It needs a larger plate to cut from and has a much shorter weld.",
       "The lightest simple shape would fold sideways at 1.4 times the load if its tip were not held. No search had been told to look."
      ],
      "ordered": false
@@ -646,6 +684,10 @@
    "url": "https://doi.org/10.1002/9780470211106"
   },
   {
+   "text": "Dhondt, G. (2004). <em>The finite element method for three-dimensional thermomechanical applications</em>. Wiley.",
+   "url": "https://doi.org/10.1002/0470021217"
+  },
+  {
    "text": "McKay, M. D., Beckman, R. J., &amp; Conover, W. J. (1979). A comparison of three methods for selecting values of input variables in the analysis of output from a computer code. <em>Technometrics, 21</em>(2), 239–245.",
    "url": "https://doi.org/10.1080/00401706.1979.10489755"
   },
@@ -690,5 +732,6 @@
    "label": "Model package",
    "note": "Finite element model, searches, free-form design, results and README"
   }
- ]
+ ],
+ "revision_note": "follows a second independent review. The simulation results first reported are unchanged. The thickness rule now comes with a warning and a term for buckling. A simple search without a model was added; it did as well as the guided search with 25 simulations and worse with 40 or more. Buckling was also calculated for a pin that can tilt in its fork. The free form's saving in steel cost was withdrawn, because it is cut from a larger plate."
 }

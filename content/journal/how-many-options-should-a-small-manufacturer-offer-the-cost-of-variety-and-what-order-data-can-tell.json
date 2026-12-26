@@ -3,7 +3,7 @@
  "volume": 106,
  "issue": 53,
  "published": "2026-12-22",
- "revised": "2026-12-22",
+ "revised": "2026-12-26",
  "title": "How Many Options Should a Small Manufacturer Offer? The Cost of Variety and What Order Data Can Tell",
  "short_title": "How Many Options Should a Small Manufacturer Offer?",
  "meta": "Simulated firms with 60 variants did best with about half. A one-line cost rule or a choice model on past quotes shows which to drop.",
@@ -14,7 +14,7 @@
   "division": "Division of Artificial Intelligence and Machine Learning",
   "location": "Vancouver, BC, Canada"
  },
- "abstract": "Every option that a manufacturer offers wins some orders and adds changeovers, stock, paperwork and mistakes. This paper asks how many options a small manufacturer should offer and whether its own records can tell it which ones to drop. Simulated firms offered a product in up to 60 variants to customers with different tastes, some of whom took a substitute when their first choice was missing. In the base case the best range had about 27 variants; offering all 60 sold 9% more units and lowered the yearly result by 13%. Margin, volume, upkeep and the concentration of tastes moved the best number most, and faster changeovers moved it little. Ten ways of choosing the range were tested on 300 random firms. In the middle firm, keeping everything lost 15% of the best result, the usual 80% cut 2.9%, and a rule that charges each variant its own costs against half its margin 1.8%. Models of customer choice fitted to 1,000 past quotes came closer still, but machine-learned customer segments added nothing, and the plain model failed when customers judged two options as a pair. Assuming that a fixed share of buyers always switches, however far the substitute, led a search to cut far too much. A small firm should first find out what it costs to keep a variant alive, and cut with care: dropping too much cost more than dropping too little.",
+ "abstract": "Every option that a manufacturer offers wins some orders and adds changeovers, stock, paperwork and mistakes. This paper asks how many options a small manufacturer should offer and whether its own records can tell it which ones to drop. Simulated firms offered a product in up to 60 variants to customers with different tastes, some of whom took a substitute when their first choice was missing. In the base case the best range had about 27 variants; offering all 60 sold 9% more units and lowered the yearly result by 12%. Margin, volume, upkeep and the concentration of tastes moved the best number most, and faster changeovers moved it little. Ten ways of choosing the range were tested on 300 random firms. In the middle firm, keeping everything lost 15% of the best result, the usual 80% cut 2.9%, and a rule that charges each variant its own costs against half its margin 1.8%. Models of customer choice fitted to 1,000 past quotes came closer still, but machine-learned customer segments added nothing, and the plain model failed where tastes followed no pattern over the options, until it was given a term for every variant. Assuming that a fixed share of buyers always switches, however far the substitute, led a search to cut far too much. A small firm should first find out what it costs to keep a variant alive, and cut with care: dropping too much cost more than dropping too little.",
  "keywords": [
   "product variety",
   "product customization",
@@ -55,14 +55,14 @@
      "p": "Table 1 lists what is assumed about the firm, which makes one product family, such as a workbench, in 4 sizes, 5 finishes and 3 tops: 60 variants. It makes them in batches for stock. In the base case it receives 3,000 quote requests a year and earns C$450 on each unit sold, after materials and direct labour."
     },
     {
-     "p": "Each customer has an ideal size, finish and top. Tastes are concentrated, so some variants are asked for far more than others. If the ideal variant is not offered, the customer compares the rest, each of which is worth less the further it is from the ideal, with buying elsewhere. How much less differs from customer to customer: a wrong size weighs most, a wrong finish least. Figure 1 follows one of them. This is a model of discrete choice with random tastes [15, 16]."
+     "p": "Each customer has an ideal size, finish and top. Tastes are concentrated, so some variants are asked for far more than others. If the ideal variant is not offered, the customer compares the rest, each of which is worth less the further it is from the ideal, with buying elsewhere. Some buy elsewhere even when their ideal is on offer: with the full range the middle firm won 46% of its quotes. How much less differs from customer to customer: a wrong size weighs most, a wrong finish least. Figure 1 follows one of them. This is a model of discrete choice with random tastes [15, 16]."
     },
     {
      "fig": {
       "n": 1,
       "id": "s1-a-missing-variant",
       "caption": "What happens when the variant asked for is not offered. Left, one customer's view of the range; right, the choice he faces.",
-      "alt": "Left, the 60 variants as three blocks, one for each top, with four sizes across and five finishes down. One cell is outlined as asked for but not offered; the same size in another finish is shaded darkest, a different size much paler. Right, a decision chart: if the variant is on offer the customer buys it; if not, he compares the best one left with buying elsewhere, and either switches, so that the sale is kept, or leaves.",
+      "alt": "Left, the 60 variants as three blocks, one for each top, with four sizes across and five finishes down. One cell is outlined as asked for but not offered; the same size in another finish is shaded darkest, a different size much paler. Right, a decision chart: if the variant is on offer the customer buys it or buys elsewhere; if not, he compares the best one left with buying elsewhere, and either switches, so that the sale is kept, or leaves.",
       "source": ""
      }
     },
@@ -193,7 +193,7 @@
    "title": "Finding the Best Range",
    "blocks": [
     {
-     "p": "With 60 variants there are far too many possible ranges to try. The search starts from the full range and removes, one at a time, the variant whose loss helps most; the best point on that path is then improved by adding or removing single variants. The search uses the true behaviour of 4,000 simulated customers, so its answer serves as the benchmark. Results are scored on 12,000 other customers."
+     "p": "With 60 variants there are far too many possible ranges to try. The search starts from the full range and removes, one at a time, the variant whose loss helps most; the best point on that path is then improved by adding or removing single variants. The search uses the true behaviour of 4,000 simulated customers, so its answer serves as the benchmark. The ways of choosing are scored on 12,000 other customers."
     },
     {
      "p": "The first question is answered with 40 firms that share the base case costs but differ in their customers' tastes, and by changing one input at a time. For the second, 300 firms were drawn with all inputs random."
@@ -226,7 +226,7 @@
        ],
        [
         "Average cost per unit",
-        "Spreads all variety costs evenly over units, as standard costing does, and drops variants whose margin does not cover the average"
+        "Spreads all variety costs evenly over units, as standard costing does, and drops variants that did not sell or whose margin does not cover the average"
        ],
        [
         "Own costs, no switching",
@@ -291,13 +291,13 @@
      }
     },
     {
-     "p": "In the base case the best range had 27 of the 60 variants. Offering all 60 sold 9% more units and earned C$49 thousand less a year, 13% of the result (Figure 4, left). The first ten variants brought in 87% of the best result. The curve is flat around its top. A typical firm could offer anywhere from 17 to 38 variants and stay within 3% of its best result. It does not need the exact number, but the band sits in a different place for each firm."
+     "p": "In the base case the best range had 27 of the 60 variants. Offering all 60 sold 9% more units and earned about C$46 thousand less a year, 12% of the result (Figure 4, left). The first ten variants brought in 87% of the best result. The curve is flat around its top. A typical firm could offer anywhere from 17 to 38 variants and stay within 3% of its best result. It does not need the exact number, but the band sits in a different place for each firm."
     },
     {
      "p": "The right side of Figure 4 shows why the result falls. Changeovers and stock grow more slowly as variants are added, because each addition is a smaller seller. Upkeep grows in a straight line, since a drawing costs the same to maintain whether it sells three units or three hundred. By 60 variants upkeep and order errors made up 64% of the cost of variety. They are also the two parts that a cost system rarely ties to a variant."
     },
     {
-     "p": "Across the 300 random firms the best number ran from 9 to 48, with 24 in the middle. In the middle firm the full range gave away 15% of the best possible result; in the worst twentieth it turned a profit into a loss. In the best twentieth the full range cost almost nothing. There is no single right number of options for a small manufacturer, only a right number for its own costs and volume."
+     "p": "Across the 300 random firms the best number ran from 4 to 55, and from 9 to 48 in nine firms out of ten, with 24 in the middle. In the middle firm the full range gave away 15% of the best possible result; in the worst twentieth it turned a profit into a loss. In the best twentieth the full range cost almost nothing. There is no single right number of options for a small manufacturer, only a right number for its own costs and volume."
     },
     {
      "h3": "5.2 What moves the best number"
@@ -425,19 +425,19 @@
      }
     },
     {
-     "p": "The mean and the middle firm tell different stories here (Table 3, Figure 6). Keeping everything cost the middle firm 15% of its best result. The mean is 34%, because a few firms with thin margins and high upkeep lost everything. Both numbers are used below."
+     "p": "The mean and the middle firm tell different stories here (Table 3, Figure 6). Keeping everything cost the middle firm 15% of its best result. The mean is 34%, because a few firms with thin margins and high upkeep lost everything. Both numbers are used below. The means have standard errors of about 0.2 points for the plain choice model, 0.5 points for the half rule, 0.9 points for the 80% cut and 3.3 points for keeping everything."
     },
     {
-     "p": "<strong>The usual cost accounting hardly improved on keeping everything.</strong> Spreading the cost of variety evenly over all units makes slow movers look as cheap as best sellers. It left 54 of the 60 variants in the range."
+     "p": "<strong>The usual cost accounting hardly improved on keeping everything.</strong> It spreads the cost of variety evenly over all units, so slow movers look as cheap as best sellers. In this family every variant earns the same margin, and then the method cannot tell them apart at all. It kept 54 of the 60 variants, and nearly all that it dropped were those with no recorded sale."
     },
     {
-     "p": "<strong>The 80% cut is a fair start.</strong> It ignores costs altogether, and still lost only 2.9% in the middle firm. Its weakness is that it cuts at the same point whether upkeep is C$500 or C$4,500 a variant, and so its worst cases were poor."
+     "p": "<strong>The 80% cut is a fair start.</strong> It ignores costs altogether, and still lost only 2.9% in the middle firm. Its weakness is that it cuts at the same point whether upkeep is C$500 or C$4,500 a variant, and so its worst cases were poor. Cutting at 70% or 90% did not help: the mean losses were 7.3% and 11.6%."
     },
     {
-     "p": "<strong>A better rule fits on one line.</strong> Charge each variant its own changeovers, stock and upkeep. Keep it only if half its margin covers them. The half stands for the buyers who would take something else. This rule lost 1.8% in the middle firm and 4.3% on average. It works because the half is about right in these firms: when the range was cut to its best size, 52% of the buyers of dropped variants took another one in the middle firm, and between 27% and 68% in nine firms out of ten."
+     "p": "<strong>A better rule fits on one line.</strong> Charge each variant its own changeovers, stock and upkeep. Keep it only if half its margin covers them. The half stands for the buyers who would take something else. This rule lost 1.8% in the middle firm and 4.3% on average. When the range was cut to its best size, 52% of the buyers of dropped variants took another one in the middle firm, and between 27% and 68% in nine firms out of ten. The rule does not depend on the exact half: keeping 40% of the margin lost 6.8% on average and keeping 60% lost 3.9%. Its worst cases are small firms in which it dropped too much. The rule needs only sales figures, and a firm has a whole year of them. With a year of sales instead of 1,000 quotes it lost 0.9% in the middle firm and 3.3% on average."
     },
     {
-     "p": "<strong>The choice models came closest, and the plain one was enough.</strong> With 1,000 quotes the choice model with one set of preferences lost 1.0% on average, and with 300 quotes 1.7%. Letting machine learning find five customer segments did not improve it: 1.3% and 2.6%. For the base case firm the gap between the plain choice model and the half rule was worth about C$2 thousand a year. That is not a reason to hire a specialist."
+     "p": "<strong>The choice models came closest, and the plain one was enough.</strong> With 1,000 quotes the choice model with one set of preferences lost 1.0% on average, and with 300 quotes 1.7%. Letting machine learning find five customer segments did not improve it: 1.3% and 2.6%. For the base case firm the gap between the plain choice model and the half rule was worth about C$2 thousand a year; over the random firms, some of them larger and with costlier variants, it averaged C$8 thousand. For most small firms that will not pay for a specialist."
     },
     {
      "h3": "5.4 Counting how customers switch"
@@ -452,13 +452,16 @@
      "p": "<strong>One rate for every distance is a trap.</strong> The natural next step is to tell a computer that this share of buyers will move to the nearest variant left, and let it search for the best range. The search then finds that it can drop almost everything, because the buyers seem to follow wherever they are sent. In 40% of the firms it ended with a single variant. The average loss was 28%, not much better than doing nothing."
     },
     {
-     "p": "<strong>The same count is useful in other ways.</strong> Put in place of the half in the one-line rule, it lost 2.3% in the middle firm, about as much as the half itself, though it failed badly in one firm in twenty. A model of distance does better. It learns from the quotes how much less a customer wants an offer with the wrong size, the wrong finish or the wrong top, and lets buying fall as the offers move away from the request. It lost 2.4% in the middle firm and 3.4% on average, with few bad cases."
+     "p": "Three things work together here. The search ignores how far the buyers are sent. The count is too high for a range that has been cut. And the cost of order errors, as modelled, falls to nothing when one variant is left, which rewards the last cuts. With errors charged as for the full range, 15% of the firms still ended with one variant and the loss was 13%. If buyers move only to a variant that differs in one respect, the loss was 5%. With a cautious rate of 30% it was 3%, but that figure was found by trying, and another market may need another."
+    },
+    {
+     "p": "<strong>The same count is useful in other ways.</strong> Put in place of the half in the one-line rule, it lost 2.3% in the middle firm, about as much as the half itself, though it failed badly in one firm in twenty. Part of that is chance, since 1,000 quotes hold only about 80 stock-outs. A count averaged with a half, as if 20 more cases had been seen, lost 6.2% on average instead of 8.8%. A model of distance does better. It learns from the quotes how much less a customer wants an offer with the wrong size, the wrong finish or the wrong top, and lets buying fall as the offers move away from the request. It lost 2.4% in the middle firm and 3.4% on average, with few bad cases."
     },
     {
      "h3": "5.5 How far the ranking holds"
     },
     {
-     "p": "The simulated customers weigh size, finish and top separately, and so do the choice models. That is an advantage which real customers may not grant. Table 4 repeats the test with customers of three other kinds: some who accept only the exact variant, and a market in which finish and top are judged together as one look."
+     "p": "The simulated customers weigh size, finish and top separately, and so do the choice models. That is an advantage which real customers may not grant. Table 4 repeats the test with customers of other kinds. Some accept only the exact variant. Some judge finish and top together as one look. In the last market tastes follow no pattern: one size may be popular in one finish only. The table adds an eleventh way, a plain choice model with an extra term for every variant."
     },
     {
      "table": {
@@ -469,7 +472,8 @@
        "As modelled",
        "30% exact only",
        "70% exact only",
-       "Pairs"
+       "One look",
+       "No pattern"
       ],
       "rows": [
        [
@@ -477,63 +481,82 @@
         "1.0%",
         "0.2%",
         "1.2%",
-        "17.5%"
+        "1.0%",
+        "16.1%"
+       ],
+       [
+        "Choice model, a term per variant",
+        "1.4%",
+        "1.4%",
+        "3.6%",
+        "1.7%",
+        "3.0%"
        ],
        [
         "Choice model, five segments",
         "1.3%",
         "0.7%",
         "2.0%",
-        "6.1%"
+        "1.4%",
+        "5.6%"
        ],
        [
         "Distance model + search",
         "3.4%",
         "1.0%",
         "0.1%",
-        "3.9%"
+        "2.9%",
+        "4.7%"
        ],
        [
         "Own costs, half switch",
         "4.3%",
         "4.0%",
         "6.6%",
-        "5.0%"
+        "4.8%",
+        "5.2%"
        ],
        [
         "Own costs, counted switching",
         "8.8%",
         "3.8%",
         "3.3%",
-        "7.1%"
+        "8.0%",
+        "12.0%"
        ],
        [
         "Top 80% of sales",
         "7.5%",
         "9.0%",
         "12.4%",
-        "9.2%"
+        "8.9%",
+        "9.6%"
        ],
        [
         "Own costs, no switching",
         "8.7%",
         "6.1%",
         "4.7%",
-        "10.2%"
+        "9.1%",
+        "10.8%"
        ],
        [
         "One switching rate + search",
         "28.0%",
         "12.7%",
         "0.7%",
-        "17.6%"
+        "23.5%",
+        "32.5%"
        ]
       ],
-      "note": "History of 1,000 quotes. The first column has 300 firms, the others 100 each. Exact only: that share of customers buys the variant asked for or nothing. Pairs: finish and top must both be right or count as wrong, and tastes follow no pattern."
+      "note": "History of 1,000 quotes. The first column has 300 firms, the others 100 each. Exact only: that share of customers buys the variant asked for or nothing. One look: finish and top must both be right or count as wrong. No pattern: popularity is spread over the 60 variants at random."
      }
     },
     {
-     "p": "No way was best everywhere. The plain choice model fell from first place to 17.5% when finish and top were judged as a pair, because it cannot express such a taste. Five segments softened the fall. The half rule lost most where few customers switch, as it must. The distance model was never first in the original market and never bad in any. It needs one thing that the choice models do without: a record of what the customer asked for first."
+     "p": "<strong>The plain choice model fails when tastes have no pattern.</strong> Judging two options as one look did it no harm (1.0%). Its loss rose to 16% when the popularity of a variant could not be put together from its size, its finish and its top, because the model has no other way to describe it. Five segments softened this. The extra term for every variant cured most of it: the loss was 3%, against 1% in the original market. With both changes at once the figures were 17% without the term and 3% with it. A firm that uses a choice model should therefore include that term, or compare the model's shares with the units sold of each variant."
+    },
+    {
+     "p": "The half rule lost most where few customers switch, as it must. The distance model was never first in the original market and never bad in any. It needs one thing that the choice models do without: a record of what the customer asked for first."
     },
     {
      "p": "<strong>What if the inputs are wrong?</strong> The half rule was tried with a wrong figure for upkeep. Guessing twice the true cost raised its mean loss from 4.3% to 9.5%; guessing half of it raised it to 4.9%. The share of margin matters in the same way: a rule that kept a variant only if 30% of its margin covered the costs lost 13%, one that used 70% lost 5%. Both point the same way. Cutting too much costs more than cutting too little."
@@ -571,7 +594,7 @@
     {
      "list": [
       "<strong>A simulated firm.</strong> Every input is an assumption, and so are the customers. The ranking of the ways to choose changed with the kind of customer in Section 5.5.",
-      "<strong>The half rule fits these firms.</strong> It works where about half the buyers switch. Few firms know their own share, and that is a reason to count it.",
+      "<strong>The half rule fits these firms.</strong> It works best where half the buyers or more switch. Few firms know their own share, and that is a reason to count it.",
       "<strong>One order, one unit.</strong> A large customer who buys one slow variant along with a hundred fast ones may leave with all the business if it is dropped. That needs a person's judgement.",
       "<strong>Prices stay fixed.</strong> The firm could also charge more for rare options, which often beats dropping them. That was not tested.",
       "<strong>No capacity limit.</strong> If the line is full, the hours freed by fewer changeovers are worth more than their cost, and the best range is smaller.",
@@ -591,7 +614,7 @@
       "Take out of the list those bought by customers who must be kept, and those that others depend on.",
       "Move the worst third of the rest to made to order or drop them. Tell customers what replaces each one.",
       "From today, record in every quote what was first asked for, what was offered and what was bought.",
-      "After six months, repeat the sums with the counted share of buyers who switched. Consider a choice model if the family brings in several hundred quotes a year, and test it against the simple rule before trusting it."
+      "After six months, repeat the sums with the counted share of buyers who switched, averaged with a half until there are a few hundred cases. Consider a choice model if the family brings in several hundred quotes a year, and test it against the simple rule before trusting it."
      ],
      "ordered": false
     }
@@ -606,11 +629,11 @@
     },
     {
      "list": [
-      "In the base case the best range was about 27 of 60 variants. Offering all of them sold 9% more units and lowered the yearly result by 13%.",
+      "In the base case the best range was about 27 of 60 variants. Offering all of them sold 9% more units and lowered the yearly result by 12%.",
       "Margin, volume, the upkeep of each variant and the concentration of tastes moved the best number most. Faster changeovers moved it little.",
       "Keeping everything lost 15% of the best result in the middle firm and 34% on average. The 80% cut lost 2.9% and 7.5%. A rule that charges each variant its own costs against half its margin lost 1.8% and 4.3%.",
-      "Models of customer choice fitted to 1,000 past quotes lost about 1.0% on average, and the plain one did as well as the one with machine-learned segments. When customers judged two options as a pair, the plain one lost 17.5%.",
-      "Assuming one switching rate for every distance made a search cut far too much."
+      "Models of customer choice fitted to 1,000 past quotes lost about 1.0% on average, and the plain one did as well as the one with machine-learned segments. Where tastes followed no pattern over the options, the plain one lost 16%, and 3% with a term for every variant.",
+      "Assuming the counted switching rate for every distance made a search cut far too much."
      ],
      "ordered": false
     },
@@ -709,12 +732,13 @@
   {
    "file": "product_variety_model.py",
    "label": "Variety model",
-   "note": "variety_V2.py: the firms, their customers and the ten ways of choosing (Python 3 with numpy, scipy and numba)"
+   "note": "variety_V2.py: the firms, their customers and the ten ways of choosing; checks_V3.py is in the package (Python 3 with numpy, scipy and numba)"
   },
   {
    "file": "chmltech-product-variety-model.zip",
    "label": "Model package",
    "note": "Model, results and README"
   }
- ]
+ ],
+ "revision_note": "follows a second independent review. The losses first reported are unchanged, but two explanations were corrected: the plain choice model fails when tastes follow no pattern over size, finish and top, not when two options are judged together, and a model with a term for every variant repairs it; a single switching rate cuts too much for three reasons, not one. The range of the best number of variants was also misstated."
 }
