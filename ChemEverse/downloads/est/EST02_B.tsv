@@ -1,0 +1,18 @@
+Discharge request (kW)	200
+Service interval (h)	2
+Starting inventory (kWh)	700
+Protected inventory (kWh)	100
+Standby loss coefficient (1/h)	0.001
+Available recharge power (kW)	120
+Recharge interval (h)	3
+Inventory after standby (kWh)	=(B3*EXP(((-6)*B5)))
+Requested AC energy (kWh)	=(B1*B2)
+Dispatchable AC energy (kWh)	=(MAX(0,(B8-B4))*0.95)
+AC energy supplied (kWh)	=MIN((MIN(B1,300)*B2),B10)
+Unserved demand (kWh)	=(B9-B11)
+Inventory after service (kWh)	=(B8-(B11/0.95))
+AC charging accepted (kWh)	=MIN((MIN(B6,180)*B7),((900-B13)/0.9))
+Unused AC opportunity (kWh)	=((B6*B7)-B14)
+Final inventory (kWh)	=(B13+(B14*0.9))
+Inventory debt (kWh)	=(B3-B16)
+Time to restore start (h)	=((B3-B13)/(0.9*MIN(B6,180)))
