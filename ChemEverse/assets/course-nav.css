@@ -1,0 +1,133 @@
+/* Shared ChemEverse navigation for standalone course pages. Scope it to
+   the header and search so exercises keep their own layout and units. */
+@font-face{font-family:CEText;src:url(ads8/barlow-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:CEText;src:url(ads8/barlow-latin-600-normal.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:CEHeading;src:url(ads8/barlow-semi-condensed-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:CEMono;src:url(ads8/ibm-plex-mono-latin-400-normal.woff2);font-display:swap}
+html { --ce-height:65px; scroll-padding-top:calc(var(--ce-height) + 12px) }
+html[data-theme=dark]{color-scheme:dark}
+#ce-top, #ce-search, .ce-track {
+  --ce-ink:light-dark(#15191e,#e9e7e2); --ce-paper:light-dark(#fff,#0f1216);
+  --ce-muted:light-dark(#59616d,#9ba4ae); --ce-rule:light-dark(#d8dbe0,#2a3038);
+  --ce-panel:light-dark(#f4f3ef,#171b21); --ce-line:light-dark(#2342c8,#8ea2ff);
+  --ce-hot:light-dark(#c94c08,#ff9150);
+  font:17px/1.6 CEText,system-ui,sans-serif; color:var(--ce-ink);
+}
+#ce-top, #ce-search {
+  --line:var(--ce-line); --paper:var(--ce-paper); --hot:var(--ce-hot);
+  --ink:var(--ce-ink); --rule:var(--ce-rule); --muted:var(--ce-muted);
+  color-scheme:light;
+}
+html[data-theme=dark] :is(#ce-top,#ce-search,.ce-track) { color-scheme:dark }
+:is(#ce-top,#ce-search) * {box-sizing:border-box;min-width:0}
+#ce-top { position:sticky;z-index:20;top:0;display:block;width:auto;max-width:none;height:auto;padding:0;margin:0;
+  background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border:0;border-bottom:1px solid var(--rule) }
+#ce-top .ce-wrap {display:flex;align-items:center;flex-wrap:wrap;gap:18px;max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);min-height:64px}
+#ce-top .brand {display:flex;align-items:center;gap:10px;flex-wrap:nowrap;text-decoration:none;color:var(--ink);font:inherit;letter-spacing:normal;padding:0;margin:0}
+#ce-top .brand svg {width:34px;height:34px;flex:none}
+#ce-top .brand b {font:700 22px/1 CEHeading,system-ui,sans-serif}
+#ce-top .brand small {display:block;font:500 12px/1.2 CEText,system-ui,sans-serif;color:var(--muted);margin:0;letter-spacing:normal}
+#ce-top nav {display:flex;flex-wrap:wrap;gap:4px;margin:0 0 0 auto;padding:0;max-width:none;width:auto;min-height:0;align-items:stretch;justify-content:normal}
+#ce-top nav a {color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font:500 17px/1.6 CEText,system-ui,sans-serif}
+#ce-top nav a:hover,#ce-search li a:is(:hover,:focus){background:var(--ce-panel)}
+:is(#ce-top,#ce-search) button {font:500 16px/1 CEText,system-ui,sans-serif;min-height:44px;min-width:0;width:auto;
+  padding:0 18px;margin:0;border-radius:8px;border:1.5px solid var(--rule);background:transparent;color:var(--line);
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:none}
+#ce-top #theme {padding:0 12px}
+#ce-top #theme svg {height:18px;width:18px}
+#ce-top kbd {font:12px CEMono,monospace;border:1px solid var(--rule);border-radius:4px;padding:2px 5px;color:var(--line);background:transparent}
+:is(#ce-top,#ce-search) :is(button,a,input):focus-visible {outline:3px solid var(--hot);outline-offset:2px}
+#ce-search {box-sizing:border-box;width:min(680px,94vw);max-width:94vw;max-height:80dvh;border:1px solid var(--rule);border-radius:12px;padding:0;background:var(--paper);margin:10dvh auto auto}
+#ce-search::backdrop {background:rgb(0 0 0 / .35)}
+#ce-search form {display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--rule);background:var(--paper);margin:0}
+#ce-search input {font:16px CEText,sans-serif;flex:1;color:var(--ink);background:var(--paper);border:1.5px solid var(--rule);border-radius:6px;min-height:44px;padding:0 10px}
+#ce-search ol {list-style:none;margin:0;padding:6px;overflow-y:auto;max-height:56dvh}
+#ce-search li {margin:0;padding:0;overflow-wrap:anywhere}
+#ce-search li a {display:block;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none}
+#ce-search li b {display:block;color:var(--line)}
+#ce-search mark {background:light-dark(#fdeee4,#2e1d12);color:inherit}
+#ce-search #search-open {margin:8px 14px}
+@media(max-width:980px){
+  html {--ce-height:99px}
+  #ce-top .ce-wrap {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;padding-block:6px 2px}
+  #ce-top nav {grid-column:1/-1;width:100%;margin:0;order:3;justify-content:space-between}
+  #ce-top nav a {padding:8px 0;min-height:44px}
+  #ce-top #open-search {margin-left:auto;padding-inline:12px}
+  #ce-top kbd {display:none}
+  #ce-top #theme {min-width:44px}
+  #ce-top .brand {gap:6px}
+  #ce-search button {padding-inline:10px}
+}
+@media(max-width:560px){
+  html {--ce-height:143px}
+  #ce-top nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px}
+  #ce-top nav a {font-size:16px}
+  #ce-top nav a:nth-child(even) {text-align:right}
+}
+@media(max-width:370px){
+  #ce-top .ce-wrap{column-gap:6px}
+  #ce-top .brand b{font-size:19px}
+  #ce-top .brand small{font-size:11px}
+  #ce-top .brand svg{width:28px;height:28px}
+  #ce-top #open-search{padding-inline:8px}
+}
+@media(min-width:901px){
+  body :is(.grid,.lesson-grid) :is(.side,.toc),body .wrap .caprail {top:var(--ce-height);max-height:calc(100dvh - var(--ce-height));overflow-y:auto}
+  body .wrap .caprail .trackside {max-height:calc(100dvh - var(--ce-height) - 14px)}
+}
+body[data-ce=lab] .sticky {top:calc(var(--ce-height) + 10px)}
+.ce-links {display:flex;flex-wrap:wrap;column-gap:18px;row-gap:6px;margin:12px 0;font-size:16px}
+@media print {#ce-top,#ce-search {display:none}}
+
+/* Course introductions follow the graduate and undergraduate overview grid. */
+main.ce-track {width:100%;max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.ce-track .ce-intro,.ce-track .ce-about {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,5vw,76px);align-items:center;margin:0;padding:clamp(28px,4vw,56px) 0;border:0;border-bottom:1px solid var(--ce-rule)}
+.ce-track .ce-badge,.ce-track .mod>div:first-child>:is(small,.code) {display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1.5px solid var(--ce-line);border-radius:999px;color:var(--ce-line);font:600 14px/1.2 CEMono,monospace;letter-spacing:0;text-transform:none;margin:0;background:transparent}
+.ce-track .ce-intro h1 {margin:16px 0 14px;font:700 clamp(34px,5vw,52px)/1.08 CEHeading,sans-serif;letter-spacing:-.01em;text-wrap:balance;color:var(--ce-ink)}
+.ce-track .ce-intro .ce-promise {font:19px/1.6 CEText,sans-serif;color:var(--ce-muted);max-width:520px;margin:0 0 20px}
+.ce-track .ce-intro .ce-cta {display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.ce-track .ce-cta a {font:600 16px/1 CEText,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ce-line);background:var(--ce-line);color:var(--ce-paper);display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.ce-track .ce-cta a+a {background:transparent;color:var(--ce-line)}
+.ce-track .ce-count {display:block;margin:18px 0 0;font:16px/1.6 CEText,sans-serif;color:var(--ce-ink)}
+.ce-track .ce-count a {white-space:nowrap;color:var(--ce-line);text-decoration:underline;text-underline-offset:3px}
+.ce-track .ce-intro .ask {margin:0;border:0;border-radius:14px;background:var(--ce-panel);padding:clamp(18px,2.4vw,30px)}
+.ce-track .ce-intro .ask h2,.ce-track .ce-about h2 {font:700 clamp(25px,2.7vw,34px)/1.08 CEHeading,sans-serif;margin:0 0 14px;text-wrap:balance;color:var(--ce-ink)}
+.ce-track .ask :is(svg,img){display:block;width:100%;max-width:100%;height:auto;border-radius:8px}
+.ce-track .ask p {margin:12px 0 0}
+.ce-track .ce-about {align-items:start;gap:8px clamp(28px,5vw,76px);padding:clamp(28px,3.6vw,48px) 0}
+.ce-track .ce-about p {font-size:18px;margin:0}
+.ce-track .ce-about .ce-note {font-size:16px;margin-top:14px;color:var(--ce-muted)}
+.ce-track .ce-about details {margin:0;padding:12px 16px;border:0;border-left:3px solid var(--ce-line);background:var(--ce-panel);color:var(--ce-ink)}
+.ce-track .ce-about summary {cursor:pointer;font-weight:600}
+.ce-track .ce-about li+li {margin-top:8px}
+.ce-track .ce-about ul {margin:12px 0 0;padding-left:20px}
+.ce-track .ce-about h2,.ce-track h2#outline,.ce-track #outline>h2 {font:700 clamp(26px,3.2vw,34px)/1.08 CEHeading,sans-serif}
+@media(max-width:860px){.ce-track .ce-intro,.ce-track .ce-about {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+  .ce-track .ce-intro h1 {font-size:clamp(32px,8.7vw,40px);line-height:1.1;overflow-wrap:anywhere}
+  .ce-track .ce-cta a {padding-inline:11px}
+  .ce-track .ce-count {font-size:15px;line-height:1.5}
+  .ce-track .ce-intro .ask {padding:16px 12px}
+}
+@media(max-width:370px){.ce-track .ce-intro .ce-cta{display:grid;grid-template-columns:1fr}}
+/* The CAP and laboratory styles use --line for dividers. Keep it scoped away from the logo. */
+html[data-theme=dark] body:is([data-ce=cap],[data-ce=lab]){
+ --ink:#e9e7e2;--muted:#b2bac5;--line:#424c59;--paper:#171b21;--light:#192538;
+ --blue:#9eb3ff;--teal:#7ce4ce;--green:#72e0b0;--hot:#ffac75;color:var(--ink);background:#0f1216
+}
+html[data-theme=dark] :is([data-ce=cap],[data-ce=lab]) :is(h1,h2,h3,h4,.caprail,.capname,.trackside summary,.trackside a,.lessoncard strong,.lessoncard p,.caprail a,.capprogress,.caprail .chapters a) {color:var(--ink)}
+html[data-theme=dark] :is([data-ce=cap],[data-ce=lab]) :is(.card,.box,details,fieldset,.control,.response,.kv>div,.quizbox,.deliverable,.lessoncard,.deeper,.plant,.eqbox,.wbox,.studio,.panel,th,.meters,.editor,.hero figcaption,.zoomnav,.trackside .chapters [aria-current],.trackside a:hover) {background:#1a222e;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] [data-ce=lab] .hero figure {background:#1a222e}
+html[data-theme=dark] :is([data-ce=cap],[data-ce=lab]) :is(main,footer,.caprail) :is(button,input,textarea,select,.btn) {background-color:#172131;color:#dce6ff;border-color:#667999}
+html[data-theme=dark] :is([data-ce=cap],[data-ce=lab]) :is(main,footer) :is(.primary,.on,button:hover,button[aria-pressed=true],.subtabs .active) {background:#2547ad;color:white}
+html[data-theme=dark] [data-ce=cap] :is(.af,.layoutview,.zoomstage,.ask img,.afbar,#equip,#layoutinfo),
+html[data-theme=dark] [data-ce=lab] :is(.stage,.labels span,.hist,.logger,.daqLedger,.dosebar,.flowReadings,.pulseStats,.pulsePlot,.bench,.rigRoute,.inputTrace,.dispControl,.modelCompare,.cstrTracer,.tracerStation) {color-scheme:light;--ink:#152536;--muted:#465b71;--blue:#2342c8;color:#152536;background-color:#f5f8fc}
+html[data-theme=dark] [data-ce=cap] .quizopts button.correct {background:#164834}
+html[data-theme=dark] [data-ce=cap] .quizopts button.incorrect {background:#642428}
+.ce-track .catalog .sub {font:17px/1.6 CEText,sans-serif}
+.ce-track .ce-count a:hover,.ce-track .ce-about a:hover {text-decoration-thickness:2px}
+#ce-top .brand:focus-visible {outline-offset:2px}
+html[data-theme=dark] [data-ce=cap] .ce-intro .ask summary {color:var(--ce-line)}
+html[data-theme=dark] [data-ce=lab] .ce-intro .ce-cta a:first-child {background:var(--ce-line);color:var(--ce-paper)}
+html[data-theme=dark] [data-ce=lab] .labels button {background:transparent}
+html[data-theme=dark] [data-ce=lab] :is(.sticky img,.read figure img,.box>img) {background:#fff;border-radius:8px}
