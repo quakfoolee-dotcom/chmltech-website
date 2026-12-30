@@ -1,0 +1,17 @@
+Quantity	Value	Units	Reasoning	Model key
+Site saturation capacity	1.2	mol/kg	Editable input	sites
+Weak-species affinity × concentration	0.8	1	Editable input	weakact
+Competitor affinity × concentration	1	1	Editable input	strongact
+Release time constant	10	min	Editable input	releasetime
+Time after step	10	min	Editable input	inspecttime
+Initial W loading	=((B2*B3)/(1+B3))	mol/kg	Initially S is absent.	qold
+New equilibrium W loading	=((B2*B3)/((1+B3)+B4))	mol/kg	W feed activity is held fixed.	qnew
+New equilibrium S loading	=((B2*B4)/((1+B3)+B4))	mol/kg	This equilibrium quantity has no specified S kinetic history. The strong species value is an equilibrium target. Its actual instantaneous uptake during weak-species release requires a coupled transient balance.	qstrong
+Total displaced W inventory	=(10*(B7-B8))	mol	Dry mass fixed at 10 kg.	potential
+Instantaneous W loading	=(B8+((B7-B8)*EXP(((-B6)/B5))))	mol/kg	First-order relaxation, independent of local concentration variations.	remaining
+Instantaneous W release rate	=((B10/B5)*EXP(((-B6)/B5)))	mol/min	Positive solid-phase loss supplies extra W to outlet.	release
+Outlet W molar flow	=(0.2+B12)	mol/min	Baseline W feed is 0.2 mol/min at constant volumetric flow.	outrate
+Outlet/feed W ratio	=(B13/0.2)	1	Ratios above one are possible during displacement.	rollup
+Initial peak ratio	=(1+(B10/(0.2*B5)))	1	Peak occurs at t=0 only for the local abrupt-step model.	peak
+Cumulative excess W at inspection	=(B10*(1-EXP(((-B6)/B5))))	mol	Area of outlet excess in mol.	integrated
+Released solid inventory check	=(10*(B7-B11))	mol	Should match cumulative excess; this is the exact mass-balance check.	balance

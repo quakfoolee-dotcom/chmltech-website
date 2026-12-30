@@ -1,0 +1,14 @@
+Quantity	Value	Units	Reasoning	Model key
+Fresh working capacity	1.5	mol/kg	Editable input	q0
+Capacity decay per cycle	0.0025	1/cycle	Editable input	kd
+Cycles completed	500	cycles	Editable input	cy
+Initial adsorbent mass	500	kg	Editable input	mass
+Mass attrition per cycle	0.0004	1/cycle	Editable input	loss
+Required working inventory	400	mol	Editable input	need
+Remaining intrinsic capacity	=EXP(((-B3)*B4))	1	Normalize capacity per surviving mass.	frac
+Working capacity now	=(B2*B8)	mol/kg	Capacity decays on surviving mass basis.	q
+Remaining mass	=(B5*EXP(((-B6)*B4)))	kg	Continuous exponential attrition proxy.	survive
+Available working inventory	=(B9*B10)	mol	Combine physical mass and intrinsic capacity losses.	working
+Inventory margin	=(B11-B7)	mol	Signed margin; negative is below the stated screen.	margin
+Fresh-to-threshold cycles	=MAX(0,(LN(((B2*B5)/B7))/(B3+B6)))	cycles	Continuous screening threshold. Fresh bed may already be inadequate.	limit
+Remaining whole cycles (screen)	=MAX(0,(ROUNDDOWN(B13,0)-B4))	cycles	No operating permission is implied.	left

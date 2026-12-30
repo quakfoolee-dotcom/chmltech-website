@@ -1,0 +1,17 @@
+Quantity	Value	Units	Reasoning	Model key
+Interstitial velocity	0.02	m/s	Editable input	velocity
+Physical axial dispersion	5e-05	m²/s	Editable input	dispersion
+Equilibrium retardation	2	1	Editable input	retard
+Cell width	0.02	m	Editable input	cellwidth
+Explicit step duration	0.1	s	Editable input	timestep
+Advective Courant number	=((B2*B6)/(B4*B5))	1	Advective travel in one step relative to cell width.	courant
+Diffusion number	=((B3*B6)/(B4*(B5^2)))	1	Physical spreading scaled by grid and storage.	diffnumber
+Interior weight margin	=((1-B7)-(2*B8))	1	Nonnegative margin satisfies sufficient positivity condition.	margin
+New cell 1 mean	=((0.6+(B7*(1-0.6)))+(B8*(0.3-0.6)))	1	Inlet flux equals u times unit feed ratio.	first
+New cell 2 mean	=((0.3+(B7*(0.6-0.3)))+(B8*((0.6-(2*0.3))+0.1)))	1	All face fluxes use old cell means.	middle
+New cell 3 mean	=(0.1+((B7+B8)*(0.3-0.1)))	1	Outlet diffusive flux is zero.	last
+Normalized storage change	=((B4*B5)*(((B10+B11)+B12)-1))	m	Subtract old sum 0.6+0.3+0.1=1.	newinventory
+Net boundary flux integral	=((0.9*B2)*B6)	m	Incoming unit-concentration flux minus old outlet flux.	fluxinventory
+Conservative residual	=(B13-B14)	m	Should match round-off at all admissible conditions.	residual
+Numerical dispersion diagnostic	=(((B2*B5)*(1-B7))/2)	m²/s	Leading pure-advection upwind modified-equation term.	numericaldiff
+Numerical/physical dispersion indicator	=(B16/B3)	1	Values greater than one flag possible grid-dominated smoothing, not a quantitative error bound.	diffusionratio

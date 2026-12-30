@@ -1,0 +1,17 @@
+Quantity	Value	Units	Reasoning	Model key
+50% breakthrough	80	min	Editable input	midpoint
+Whole ramp duration	10	min	Editable input	width
+Allowable outlet/feed ratio	0.05	1	Editable input	threshold
+Feed flow	2	L/min	Editable input	feedflow
+Feed concentration	20	mg/L	Editable input	feedconc
+Bed length	1	m	Editable input	bedlength
+Ramp begins	=(B2-(B3/2))	min	Earlier edge of the measured-front surrogate.	start
+Ramp ends	=(B2+(B3/2))	min	Time at which the outlet reaches unity in the ramp model.	end
+Breakthrough time	=(B8+(B4*B3))	min	Solve the specified first crossing.	breaktime
+Input mass to breakthrough	=((B5*B6)*B10)	mg	Convert inlet concentration and flow to total amount.	feedmass
+Escaped mass to breakthrough	=((((0.5*B5)*B6)*B3)*(B4^2))	mg	Area of outlet triangle times inlet mass rate.	escape
+Net captured mass to breakthrough	=(B11-B12)	mg	This includes any dissolved inventory in bed.	captured
+Final net capacity	=((B5*B6)*B2)	mg	Integrate the deficit until the ramp reaches the feed.	capacity
+Capacity utilization	=((100*B13)/B14)	%	Convert ratio to percent. The core balance uses a fraction. Multiply by 100 to report utilization as a percentage.	utilization
+Equivalent unused bed length	=(B7*(1-(B15/100)))	m	U_b is expressed as percent in the workbook.	unused
+Constant-pattern MTZ length proxy	=((B7*B3)/B2)	m	Approximate extent under a constant-pattern translating front; not a direct spatial measurement. If W/t₅₀ approaches or exceeds one, do not interpret this as a physical zone length.	frontlength

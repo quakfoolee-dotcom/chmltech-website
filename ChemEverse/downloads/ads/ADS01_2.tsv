@@ -1,0 +1,17 @@
+Quantity	Value	Units	Reasoning	Model key
+Adsorption pressure	6	bar	Editable input	p
+Temperature	335	K	Editable input	temp
+Heat magnitude	25	kJ/mol	Editable input	heat
+Reference affinity	0.8	bar⁻¹	Editable input	bref
+Saturation capacity	5	mol/kg	Editable input	qs
+Assigned adsorbed volume	0.4	cm³/g	Editable input	vol
+Affinity	=(B5*EXP((((B4*1000)/8.314462618)*((1/B3)-(1/298.15)))))	bar⁻¹	Convert the positive heat from kJ to J, evaluated at the actual temperature. Here Q is entered in kJ/mol. Convert it to J/mol using 1,000 J/kJ before dividing by R = 8.314462618 J/(mol·K). The reference temperature is 298.15 K.	b
+Fugacity parameter	=(B8*B2)	1	Assume ideal pure gas and use fugacity equal to p.	z
+Fraction occupied	=(B9/(1+B9))	1	Occupied fraction from the lattice model.	theta
+Absolute loading	=(B6*B10)	mol/kg	Inventory for the assigned adsorbed phase.	qabs
+Free-gas concentration	=((B2*100000)/(8.314462618*B3))	mol/m³	Convert bar to Pa and use ideal-gas density.	cgas
+Reference inventory	=((B7*0.001)*B12)	mol/kg	Convert cm³/g to m³/kg and multiply by free-gas concentration.	nref
+Excess loading	=(B11-B13)	mol/kg	Quantity relative to the stipulated dividing surface.	qexc
+Excess correction fraction	=((100*B13)/B11)	%	Relative discrepancy if one interprets excess uptake as absolute.	pct
+Low-pressure absolute loading	=(((B6*B8)*0.1)/(1+(B8*0.1)))	mol/kg	Illustrative fixed regeneration pressure of 0.10 bar at the same T.	qlow
+Equilibrium working capacity	=(B11-B16)	mol/kg	Available inventory ceiling per kg per ideal two-state cycle.	working

@@ -1,0 +1,17 @@
+Quantity	Value	Units	Reasoning	Model key
+Evacuation pressure (absolute)	0.15	bar	Editable input	pv
+Feed per bed-cycle	300	mol	Editable input	feed
+Feed CO₂ fraction	0.15	1	Editable input	yco
+Dry adsorbent mass	100	kg	Editable input	mass
+Vacuum electrical performance factor	0.35	1	Editable input	eta
+Feed-state CO₂ loading	=(((2*10)*B4)/(1+(10*B4)))	mol/kg	Use q_s=2, b=10 bar⁻¹, P₀=1 bar.	qa
+Vacuum-state CO₂ loading	=((((2*10)*0.35)*B2)/(1+((10*0.35)*B2)))	mol/kg	Use nominal desorbate CO₂ fraction x_d=0.35.	qd
+Usable CO₂ swing	=(0.65*(B7-B8))	mol/kg	Apply the fixed utilization correction.	working
+Recovered CO₂ per cycle	=MIN((B3*B4),(B5*B9))	mol	Respect the finite impurity inventory.	capture
+CO₂ recovery	=((100*B10)/(B3*B4))	%	Normalize by inlet CO₂.	rec
+Total evacuated moles	=((B10/0.35)+(0.03*B5))	mol	Include a synthetic inert evacuation debit.	evac
+Vacuum product CO₂	=((100*B10)/B12)	%	Actual mixed product fraction from the reduced model.	cofraction
+Equivalent suction gas volume	=(((B12*8.314462618)*298)/(100000*B2))	m³	Assume all evacuated gas is at 298 K and the specified suction pressure.	vol
+Vacuum electrical work	=((((B12*0.008314462618)*298)*LN((1/B2)))/B6)	kJ	Use R in kJ/(mol K), T=298 K and P₀=1 bar.	work
+Specific vacuum electricity	=(B15/((3600*4.401e-05)*B10))	kWh/t CO₂	Molar mass of CO₂ = 44.01×10⁻⁶ t/mol.	energy
+N₂ remaining in feed-side exhaust	=((B3*(1-B4))-(B12-B10))	mol	The exhausted inert amount must remain nonnegative.	innert

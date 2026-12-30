@@ -1,0 +1,16 @@
+Quantity	Value	Units	Reasoning	Model key
+Wet bed volume	500	L	Editable input	vb
+Reference wet-bed capacity (before utilization)	1	mol charge/L	Editable input	qb
+Endpoint utilization	0.65	1	Editable input	util
+Inlet throughput	1	m³/h	Editable input	flow
+Feed A concentration	3	mmol/L	Editable input	cf
+Regeneration duration	3	h	Editable input	off
+Usable target inventory	=((B2*B3)*B4)	mol	Use dynamic endpoint inventory; A is monovalent.	usable
+Target capture rate	=((B5*B6)*0.95)	mol/h	Constant synthetic captured fraction η=0.95.	rate
+Service duration	=(B8/B9)	h	Finish service at assumed inventory endpoint.	service
+Gross water	=(B5*B10)	m³	Service flow times duration.	treated
+Treated bed volumes	=((1000*B11)/B2)	1	Convert m³ to litres and normalize.	bedvol
+Waste/rinse water	=((4*B2)/1000)	m³	Synthetic dose of four bed volumes from treated water.	waste
+Net treated water	=(B11-B13)	m³	Product accounting boundary.	net
+Single-bed net productivity	=(B14/(B10+B7))	m³/h	Include regeneration downtime.	average
+Two-bed nominal margin	=(B10-B7)	h	Positive suggests time for ideal alternating service; confirm transitions.	margin

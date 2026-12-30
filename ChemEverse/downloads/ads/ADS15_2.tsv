@@ -1,0 +1,19 @@
+Quantity	Value	Units	Reasoning	Model key
+Adsorption duration	120	s	Editable input	ta
+Regeneration duration	60	s	Editable input	tr
+Adsorption rate parameter	0.035	s⁻¹	Editable input	ka
+Regeneration rate parameter	0.024	s⁻¹	Editable input	kr
+Dry adsorbent mass	120	kg	Editable input	mass
+Nonproductive hold	30	s	Editable input	dead
+Adsorption relaxation factor	=EXP(((-B4)*B2))	1	Fraction of departure from q_H unresolved.	af
+Regeneration relaxation factor	=EXP(((-B5)*B3))	1	Fraction of departure from q_L unresolved.	bf
+Cycle contraction factor	=(B8*B9)	1	Maps one state error to the next.	contraction
+Recurring start loading	=((((B9*(1-B8))*2)+((1-B9)*0.2))/(1-B10))	mol/kg	Use q_H=2.0 and q_L=0.20 mol/kg.	qstar
+Recurring adsorption endpoint	=(2+((B11-2)*B8))	mol/kg	Use exact adsorption-stage relaxation.	qend
+Recurring working capacity	=(B12-B11)	mol/kg	Difference between high and low recurring states.	wing
+Recovered amount per cycle	=(B6*B13)	mol	Assume enough feed to reach the prescribed targets.	ncap
+Complete period	=((B2+B3)+B7)	s	Include nonproductive hold.	cyctime
+Normalized productivity	=((3600*B13)/B15)	mol/(kg h)	Normalize relative to dry mass and total cycle time.	prod
+Cycles to 1% initial state error	=ROUNDUP((LN(0.01)/LN(B10)),0)	cycles	Cycle count for initially nonzero state error.	nconv
+Loading after five cycles starting at q_L	=(B11+((0.2-B11)*(B10^5)))	mol/kg	Exact state after five complete cycles.	q5
+Productivity slope versus adsorption time	=((3600*((((((B4*B8)*((1-B9)^2))*1.8)/((1-B10)^2))*B15)-B13))/(B15^2))	mol/(kg h s)	Local slope holding all other model inputs fixed.	deriv

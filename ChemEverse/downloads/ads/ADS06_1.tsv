@@ -1,0 +1,16 @@
+Quantity	Value	Units	Reasoning	Model key
+Bed length	1	m	Editable input	length
+Interstitial velocity	0.02	m/s	Editable input	velocity
+Linear distribution coefficient	0.003	m³/kg	Editable input	distcoef
+Axial dispersion	2e-05	m²/s	Editable input	dispersion
+Feed concentration	4	mol/m³	Editable input	concentration
+Superficial velocity	=(0.4*B3)	m/s	Use dry-bed geometry ε=0.40.	superficial
+Retardation	=(1+((400*B4)/0.4))	1	Bulk dry mass density is 400 kg/m³, not a pellet skeletal density.	retard
+Effective drift velocity	=(B3/B8)	m/s	Retardation describes concentration motion under linear equilibrium.	drift
+Axial Péclet number	=((B3*B2)/B5)	1	Compare convective travel with longitudinal mixing.	peclet
+Void travel time	=((B2/B3)/60)	min	Convert seconds to minutes.	voidtime
+Mean arrival time	=(B8*B11)	min	First-passage mean in linear-equilibrium moment approximation. The transport equations use seconds. Here the void residence time was already converted to minutes, so multiplying by dimensionless R gives minutes directly.	meantime
+Arrival standard deviation	=(SQRT(((((2*B5)*B2)*(B8^2))/(B3^3)))/60)	min	Compute dimensional temporal spread and convert to minutes.	sigma
+Relative temporal spread	=(B13/B12)	1	This is a dimensionless quantity.	relativewidth
+Saturated inventory per area	=(((0.4*B8)*B6)*B2)	mol/m²	Count fluid plus adsorbed solute at uniform feed concentration.	inventory
+Feed inventory equivalent	=(((B7*B6)*B12)*60)	mol/m²	Independent flux-times-retention check with τ in minutes.	feedcheck

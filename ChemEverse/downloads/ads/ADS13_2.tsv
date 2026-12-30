@@ -1,0 +1,19 @@
+Quantity	Value	Units	Reasoning	Model key
+Regeneration temperature	400	K	Editable input	regen
+Adsorption CO₂ partial pressure	0.06	bar	Editable input	pa
+Regeneration CO₂ partial pressure	0.01	bar	Editable input	pr
+Dry sorbent mass	100	kg	Editable input	mass
+Sensible-heat recovery fraction	0.5	1	Editable input	hr
+Net external heating power	25	kW	Editable input	heater
+Regeneration affinity	=(20*EXP(((30/0.008314462618)*((1/B2)-(1/298)))))	bar⁻¹	Use b₀=20, Q=30 kJ/mol, T₀=298 K.	br
+Adsorption loading	=(((2*20)*B3)/(1+(20*B3)))	mol/kg	Assume q_s=2 mol/kg.	qa
+Residual hot loading	=(((2*B8)*B4)/(1+(B8*B4)))	mol/kg	Evaluate the heated low-state equilibrium.	qr
+Released CO₂	=((0.8*B5)*(B9-B10))	mol	Apply the fixed effective utilization.	released
+Released CO₂ mass	=(0.04401*B11)	kg	Use CO₂ molar mass 0.04401 kg/mol.	comass
+Gross sensible heat	=((B5*1.1)*(B2-298))	kJ	Use c_e=1.10 kJ/(kg K).	sens
+Unrecovered sensible heat	=((1-B6)*B13)	kJ	Apply sensible-heat credit once.	net_sens
+Heat of desorption	=(B11*30)	kJ	The desorption duty is positive when adding heat.	des
+Lumped heat loss	=(0.12*B13)	kJ	Synthetic loss factor relative to baseline sensible duty.	loss
+Net heat supplied	=((B14+B15)+B16)	kJ	Combine the three distinct contributions.	total
+Specific thermal duty	=(B17/(1000*B12))	MJ/kg CO₂	Normalize net heat by recovered CO₂ mass.	specific
+Heater-equivalent time	=(B17/(60*B7))	min	Equivalent heater-supply time only. It does not predict actual TSA elapsed time.	duration

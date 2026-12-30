@@ -1,0 +1,18 @@
+Quantity	Value	Units	Reasoning	Model key
+Adsorption pressure (absolute)	25	bar	Editable input	ph
+Regeneration pressure (absolute)	2	bar	Editable input	pl
+Feed per bed-cycle	650	mol	Editable input	feed
+Feed CO₂ fraction	0.28	1	Editable input	yco
+Dry adsorbent mass	60	kg	Editable input	mass
+Feed hydrogen lost to purge	0.18	1	Editable input	purge
+High-pressure CO₂ loading	=((((2.5*0.4)*B5)*B2)/(1+((0.4*B5)*B2)))	mol/kg	Evaluate Langmuir at the feed partial pressure, with q_s = 2.5 and b = 0.4 bar⁻¹.	qh
+Low-pressure residual loading	=((((2.5*0.4)*0.1)*B3)/(1+((0.4*0.1)*B3)))	mol/kg	Use the prescribed residual CO₂ mole fraction of 0.10.	ql
+Effective cyclic swing	=(0.7*(B8-B9))	mol/kg	Remove retained residual inventory and apply finite bed utilization.	workcap
+Captured CO₂ inventory	=MIN((B4*B5),(B6*B10))	mol	Choose the smaller of feed CO₂ and bed capacity.	capture
+Exported impurity	=((B4*B5)-B11)	mol	Apply CO₂ species conservation.	slip
+Net H₂ export	=((B4*(1-B5))*(1-B7))	mol	Remove light-component purge from the gross hydrogen feed.	nhprod
+Exported product	=(B13+B12)	mol	H₂ and remaining CO₂ form the net product.	product
+Average H₂ purity	=((100*B13)/B14)	%	Divide hydrogen by total exported product.	purity
+H₂ recovery	=((100*B13)/(B4*(1-B5)))	%	Feed hydrogen is the reference amount.	recovery
+Tail gas per cycle	=(B11+((B4*(1-B5))*B7))	mol	Discharge the captured CO₂ plus purge H₂.	tail
+Total balance residual	=((B4-B14)-B17)	mol	Only numerical roundoff should remain.	closure

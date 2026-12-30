@@ -1,0 +1,15 @@
+Quantity	Value	Units	Reasoning	Model key
+Relative pressure p/p₀	0.12	1	Editable input	x
+Monolayer-equivalent uptake	200	cm³(STP)/g	Editable input	vm
+BET constant	130	1	Editable input	cbet
+Pore volume	0.65	cm³/g	Editable input	vp
+Skeletal density	2.1	g/cm³	Editable input	rhos
+Synthetic BET uptake	=(((B3*B4)*B2)/((1-B2)*(1+((B4-1)*B2))))	cm³(STP)/g	Generate model uptake for one pressure point.	uptake
+Linear BET ordinate	=(B2/(B7*(1-B2)))	g/cm³(STP)	Transform to the linear comparison coordinate.	ordinate
+Ideal BET intercept	=(1/(B3*B4))	g/cm³(STP)	Theoretical intercept in the absence of data noise.	intercept
+Ideal BET slope	=((B4-1)/(B3*B4))	g/cm³(STP)	Theoretical slope.	slope
+Nominal BET area	=(((B3*6.02214076e+23)*1.62e-19)/22414)	m²/g	Use stated STP and molecular area.	area
+Relative pressure at monolayer	=(1/(1+SQRT(B4)))	1	Check whether model monolayer point is within the selected interval.	xm
+Cylindrical-equivalent diameter	=((4000*B5)/B11)	nm	Assume geometry only to derive a volume-to-area ratio.	deq
+Envelope-density estimate	=(1/((1/B6)+B5))	g/cm³	Sum skeletal and accessible pore volumes per gram.	rhoenv
+Estimated particle pore fraction	=(B5/((1/B6)+B5))	1	Pore fraction inside pellet envelope, distinct from bed voidage.	eps

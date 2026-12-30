@@ -1,0 +1,15 @@
+Quantity	Value	Units	Reasoning	Model key
+Pressure	2	bar	Editable input	p
+Affinity	0.5	bar⁻¹	Editable input	b
+Saturation loading	5	mol/kg	Editable input	qs
+Comparison exponent n=t	1	1	Editable input	n
+Scaled pressure	=(B3*B2)	1	Dimensionless argument shared by all four models.	x
+Langmuir loading	=((B4*B6)/(1+B6))	mol/kg	Independent homogeneous sites.	ql
+Freundlich trend	=(B4*(B6^B5))	mol/kg	Matched low-pressure asymptote. No finite saturation.	qf
+Sips loading	=((B4*(B6^B5))/(1+(B6^B5)))	mol/kg	Saturating power-law form.	qsi
+Toth loading	=((B4*B6)/((1+(B6^B5))^(1/B5)))	mol/kg	Finite Henry slope and finite saturation.	qt
+Toth local derivative	=((B4*B3)/((1+(B6^B5))^((1/B5)+1)))	mol/(kg·bar)	Pressure sensitivity at this state.	slope
+Toth elasticity	=((B2*B11)/B10)	1	Relative change in loading per relative pressure perturbation.	elastic
+Spread of saturating models	=(MAX(B7,B9,B10)-MIN(B7,B9,B10))	mol/kg	Model-family spread, not a statistical confidence interval.	spread
+Toth residual at 0.1 bar	=(((B4*B3)*0.1)/((1+((B3*0.1)^B5))^(1/B5)))	mol/kg	Explicit fixed low-pressure state.	qtlo
+Toth equilibrium swing	=(B10-B14)	mol/kg	High-state inventory less residual at 0.1 bar.	swing

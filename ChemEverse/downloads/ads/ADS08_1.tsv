@@ -1,0 +1,17 @@
+Quantity	Value	Units	Reasoning	Model key
+Imposed loading increment	1	mol/kg	Editable input	loading
+Positive heat of adsorption	30	kJ/mol	Editable input	heat
+Effective heat capacity	1.2	kJ/(kg·K)	Editable input	capacitycp
+Loading duration	5	min	Editable input	duration
+Heat conductance per dry kg	1	W/(kg·K)	Editable input	conductance
+Initial and sink temperature	298	K	Editable input	temp0
+Heat released per dry kg	=(B2*B3)	kJ/kg	Prescribed uptake increment times positive heat of adsorption.	energy
+Adiabatic temperature rise	=(B8/B4)	K	Upper limit in this fixed-source local model.	adiabatic
+Specific conductance in minute units	=(0.06*B6)	kJ/(kg·min·K)	Convert W to kJ/min.	minuteua
+Thermal time constant	=(B4/B10)	min	Storage divided by heat loss conductance.	tauheat
+Loading/thermal time ratio	=(B5/B11)	1	Characterizes heat removal available during imposed loading.	coolratio
+End-of-loading temperature rise	=((B9*(1-EXP((-B12))))/B12)	K	The cooling factor is bounded by zero and one.	risefinal
+Endpoint absolute temperature	=(B7+B13)	K	Use K when calculating temperature-dependent affinity.	peaktemp
+Affinity ratio	=EXP((((1000*B3)/8.314)*((1/B14)-(1/B7))))	1	Exothermic affinity falls with increasing T.	affinity
+Endpoint affinity-pressure product	=(0.8*B15)	1	Reference bp is fixed at 0.8.	xp
+Equilibrium loading remaining	=((100*(B16/(1+B16)))/(0.8/1.8))	%	Diagnostic only; does not feed back into the prescribed uptake amount.	eqratio

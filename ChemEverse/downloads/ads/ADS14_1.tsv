@@ -1,0 +1,18 @@
+Quantity	Value	Units	Reasoning	Model key
+Initial donor pressure (absolute)	16	bar	Editable input	ph
+Initial receiver pressure (absolute)	1.5	bar	Editable input	pl
+Effective void volume per bed	0.12	m³	Editable input	voidv
+Exchange completion fraction	0.25	1	Editable input	alpha
+Duration of plant slot	60	s	Editable input	slot
+Plant feed rate	6	mol/s	Editable input	flow
+Ideal common pressure	=((B2+B3)/2)	bar	Complete isothermal void-only equilibrium.	peq
+Receiver pressure gain	=((B5*(B2-B3))/2)	bar	Apply incomplete equalization as a fraction of ideal pressure rise.	dp
+Donor pressure after donation	=(B2-B9)	bar	Equal volume means an equal and opposite pressure change.	pd
+Receiver pressure after exchange	=(B3+B9)	bar	Receiver gains the gas lost by donor.	pr
+Void gas transferred	=(((100000*B4)*B9)/(8.314462618*300))	mol	Assume T=300 K, R=8.31446 J/(mol K).	neq
+Baseline gas makeup	=(((100000*B4)*(B2-B3))/(8.314462618*300))	mol	Gas deficit between the two endpoints without transfer.	base_make
+Residual gas makeup	=(B13-B12)	mol	One-to-one debit reduction assumes all internal gas is useful.	makeup
+Fraction of makeup saved	=((100*B12)/B13)	%	The single-pair ideal maximum is 50% in this symmetric void-only screen.	saved
+Estimated net export per slot	=(((0.75*B7)*B6)-B14)	mol	Gross product gas availability is imposed at 75% of feed molar flow.	net
+Average export proxy	=((3600*B16)/B6)	mol/h	Divide the paired-slot output by slot duration, then convert to hourly rate.	rate
+Bed cycle duration	=(4*B6)	s	Four slots per bed; one paired transfer per slot.	cycle
