@@ -1,0 +1,3483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChemEverse LAB09 V3.2.1 | H-301 Hydraulic Laboratory</title>
+<style>
+:root{
+ --ink:#153347;--teal:#00776d;--green:#008b80;
+ --line:#d3e1e7;--muted:#526e7e;--pale:#e6f5f1;
+ --orange:#d87228;--blue:#1676a4;--bg:#f1f6f8
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:white;
+ font:14px/1.48 "Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--teal)}
+button,select{background:white;border:1px solid #c4d5dd;
+ border-radius:6px;padding:7px 11px;font-weight:600;
+ font-size:13px;cursor:pointer;white-space:nowrap}
+button:hover,button.on{background:var(--pale);color:var(--teal);border-color:#91cbbd}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.orange{background:var(--orange);color:white;border-color:var(--orange)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{
+ outline:3px solid #f0ac49;outline-offset:2px}
+input[type=number],textarea{
+ border:1px solid #c4d5dd;border-radius:6px;
+ padding:8px;background:#fbfdfe;width:100%}
+input[type=range]{min-width:65px}
+textarea{min-height:100px;resize:vertical}
+h1,h2,h3,p{margin:0}
+h1{font-size:21px;letter-spacing:-.45px}
+h2{font-size:20px;letter-spacing:-.35px}
+h3{font-size:15px;margin:16px 0 8px}
+p{margin:8px 0 12px;line-height:1.65}
+small,.muted{color:var(--muted)}
+[hidden]{display:none!important}
+header,nav,.bar,.flex,.clock,.actions,.scenario{
+ display:flex;align-items:center;gap:7px}
+header{padding:12px 19px;gap:12px}
+.logo{width:43px;height:43px;flex-shrink:0;
+ background:var(--teal);border-radius:10px;
+ display:grid;place-items:center;color:white;
+ font-size:19px;font-weight:800}
+.brand{font-size:12px;color:var(--teal);letter-spacing:1.4px;font-weight:750}
+.grow{flex:1}
+.badge{font-size:11px;font-weight:700;padding:5px 9px;
+ border-radius:5px;background:var(--pale);color:var(--teal)}
+nav{border-block:1px solid var(--line);padding:0 13px;
+ overflow:auto;gap:2px;background:white}
+nav button{height:43px;border:0;border-bottom:3px solid transparent;
+ border-radius:0;padding:0 12px;background:white}
+nav button.on{border-bottom-color:var(--teal);background:white}
+.scenario{background:#edf6f5;padding:8px 15px;overflow:auto;
+ border-bottom:1px solid #c8dedb}
+.scenario strong{font-size:12px;color:#006b62;white-space:nowrap}
+.scenario button{font-size:12px;flex-shrink:0}
+.scenario button.on{color:white;background:var(--teal);border-color:var(--teal)}
+.scenario #activeScenario{white-space:nowrap;color:#865019;background:#fff1d9;
+ font-size:12px;font-weight:700;padding:6px 9px;border-radius:5px}
+.bar{background:white;padding:8px 13px;overflow:auto;border-bottom:1px solid var(--line)}
+.bar>*{flex-shrink:0}
+.bar button,.bar select{font-size:12px}
+.bar .sep{height:23px;border-left:1px solid var(--line)}
+.inline{display:flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap}
+#work{display:flex;height:clamp(480px,64vh,850px);min-width:0;
+ border-bottom:1px solid var(--line)}
+#view{flex:1;position:relative;overflow:hidden;min-width:0;
+ background:radial-gradient(ellipse at 48% 36%,#f9fcfd,#d9e5eb)}
+#gl,#hud{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{touch-action:none;cursor:grab}
+#hud:active{cursor:grabbing}
+#view.night{background:radial-gradient(ellipse at 48% 36%,#274458,#0a1c2b)}
+#tools{position:absolute;right:12px;top:12px;display:grid;gap:5px}
+#tools button{width:35px;height:35px;padding:0;font-size:18px;
+ box-shadow:0 2px 5px #13364d12}
+#hint{position:absolute;left:13px;top:12px;color:#405e70;
+ font-size:12px;background:#ffffffdc;padding:6px 10px;border-radius:5px;
+ pointer-events:none;max-width:75%}
+#legend{position:absolute;bottom:12px;left:12px;display:flex;gap:12px;
+ padding:8px 11px;font-size:11px;background:#fffffff0;
+ flex-wrap:wrap;border-radius:6px;max-width:85%;pointer-events:none}
+#legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+#view.night #legend,#view.night #hint{background:#102e42e8;color:#e3f4ff}
+#view:fullscreen{width:100%;height:100%;background:#e4edf2}
+aside{width:314px;flex-shrink:0;border-left:1px solid var(--line);
+ background:white;padding:17px;overflow:auto}
+aside select{width:100%;margin-bottom:10px}
+aside h2{margin:7px 0;font-size:20px}
+aside p{font-size:13px;color:var(--muted)}
+.eyebrow{letter-spacing:1.2px;font-size:11px;font-weight:750;color:var(--teal)}
+.kv{display:flex;justify-content:space-between;gap:8px;
+ padding:7px 0;border-bottom:1px solid #e5edf0;
+ font-size:13px;color:var(--muted)}
+.kv b{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chips button{font-size:12px;padding:6px 9px}
+.control{margin:10px 0}
+.control label{display:flex;justify-content:space-between;gap:7px;
+ font-size:12px;font-weight:650;margin:5px 0}
+.control input[type=range]{width:100%}
+output{font:600 13px Consolas,monospace;color:var(--teal)}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+.note,.good,.info{padding:12px 14px;
+ border-radius:6px;margin:12px 0;font-size:13px;line-height:1.6}
+.note{background:#fff4df;color:#805016;border-left:3px solid #df9c31}
+.good{background:#e1f5ed;color:#12674e;border-left:3px solid #14835c}
+.info{background:#eaf4fa;color:#1a4e6b;border-left:3px solid #1a85ac}
+.readout{background:#edf7f4;padding:13px;border-radius:8px;margin:12px 0}
+.readout b.big{font-size:24px;color:#006b60;display:block}
+#layers{position:absolute;right:54px;top:12px;
+ background:white;border:1px solid var(--line);padding:14px;
+ box-shadow:0 5px 18px #15354922;border-radius:8px;z-index:4}
+#layers label{display:block;font-size:13px;margin:7px 0}
+#layers input[type=range]{width:125px}
+#clock{padding:9px 15px;background:#f1f7f7;
+ border-bottom:1px solid var(--line);gap:9px;overflow:auto}
+#clock input[type=range]{flex:1;min-width:110px}
+#stamp{font-weight:750;color:var(--teal);min-width:78px;font-variant-numeric:tabular-nums}
+#clock small{white-space:nowrap;font-size:12px}
+#runbar{padding:10px 14px;border-bottom:1px solid var(--line);
+ background:white;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#runbar button,#runbar select{font-size:12px}
+#status{font-size:12px;color:var(--teal);font-weight:700}
+#stable{font-size:12px;padding:5px 9px;background:#e9eff2;
+ border-radius:16px;font-weight:650}
+#stable.yes{background:#dff4e8;color:#147751}
+#feedback{font-size:13px;padding:9px 16px;color:var(--teal);
+ background:#f6fafb;border-bottom:1px solid var(--line)}
+.metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:9px;padding:12px 15px;background:#f4f8fa;border-bottom:1px solid var(--line)}
+.metric{padding:10px 12px;border:1px solid #d7e4ea;background:white;
+ border-radius:8px;border-top:3px solid var(--blue);min-width:0}
+.metric:nth-child(2){border-top-color:var(--orange)}
+.metric:nth-child(3){border-top-color:var(--teal)}
+.metric:nth-child(4){border-top-color:#7c5bb4}
+.metric:nth-child(5){border-top-color:#597e90}
+.metric:nth-child(6){border-top-color:#1d9678}
+.metric small{display:block;font-size:11px}
+.metric b{display:block;font:700 clamp(17px,2vw,25px) Consolas,monospace;
+ margin:4px 0;overflow-wrap:anywhere}
+#warning{margin:8px 15px}
+.page{max-width:1450px;margin:auto;padding:20px 24px 40px}
+.page>p{color:var(--muted)}
+.page h2{margin-bottom:10px}
+.panel{display:none}
+.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:13px 0}
+.card{border:1px solid var(--line);border-radius:9px;background:white;
+ padding:16px;min-width:0;margin-bottom:12px}
+.card h3{margin:0 0 8px}
+.card p{color:var(--muted);font-size:13px}
+.card .flex{flex-wrap:wrap}
+.equipmentGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px}
+.equipmentGrid article{background:#f1f7f8;border:1px solid var(--line);
+ padding:13px;border-radius:8px}
+.equipmentGrid b{color:var(--teal)}
+.chart{width:100%;height:275px;display:block;cursor:crosshair}
+#moody{height:430px}
+.legend{font-size:12px;color:var(--muted);margin-top:8px}
+.scroll{overflow:auto;border:1px solid var(--line);
+ border-radius:7px;max-height:475px;margin:12px 0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+td,th{text-align:left;padding:9px 11px;border-bottom:1px solid #e1eaee}
+th{background:#e9f2f5;position:sticky;top:0;z-index:1}
+tr:nth-child(even) td{background:#f7fafc}
+.data td,.data th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.data td{font-family:Consolas,monospace}
+.equation{display:flex;align-items:center;gap:16px;
+ background:#f3f8fc;border:1px solid #e1ebf2;
+ border-left:3px solid #008b86;border-radius:6px;
+ margin:16px 0;padding:19px 20px;overflow:auto}
+.equation math{font-size:1.4rem;color:#102e46;
+ margin-inline:auto;flex-shrink:0;min-width:max-content}
+math{font-family:"Cambria Math","STIX Two Math",serif}
+.eqnum{color:#60788c;font-size:14px;white-space:nowrap}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:700;color:var(--teal)}
+.quizitem{padding:15px;background:#f4f8fa;border:1px solid var(--line);
+ border-radius:8px;margin:12px 0}
+.quizitem label{display:block;padding:7px;cursor:pointer}
+.quizitem.correct{border-left:4px solid #14966a}
+.quizitem.wrong{border-left:4px solid #dd7028}
+.explain{font-size:13px;line-height:1.6}
+#score{font-size:22px;color:var(--teal);font-weight:750}
+#energyBar{height:34px;display:flex;border-radius:6px;overflow:hidden;
+ background:#e5edf1;margin:13px 0}
+#energyBar span{color:white;display:grid;place-items:center;overflow:hidden;font-size:12px}
+#pid{width:100%;min-width:800px;display:block;background:#f7fbfd}
+#pid [data-tag]{cursor:pointer}
+#pid [data-tag]:hover{fill:#c7eee4}
+.pass{color:#08754c;font-weight:bold}
+.fail{color:#b63131;font-weight:bold}
+.review{color:#a56818;font-weight:bold}
+footer{background:#163649;color:#dfedf3;padding:10px 17px;
+ font-size:12px;display:flex;gap:15px;justify-content:space-between}
+@media(max-width:1050px){
+ aside{width:270px;padding:13px}
+ .metrics{grid-template-columns:repeat(3,1fr)}
+ header small{display:none}
+ nav button{padding-inline:9px}
+}
+@media(max-width:740px){
+ h1{font-size:17px}
+ .logo,.badge{display:none}
+ header{padding:10px 13px}
+ #work{position:relative;height:58vh;min-height:380px}
+ aside{position:absolute;right:0;top:0;bottom:0;z-index:7;
+ box-shadow:-6px 0 16px #19344222;max-width:90%}
+ .page{padding:14px}
+ .grid{grid-template-columns:1fr}
+ .metrics{grid-template-columns:repeat(2,1fr)}
+ .metric{padding:9px}
+ .equation math{font-size:1.16rem}
+ .chart{height:245px}
+ #moody{height:345px}
+ #legend{font-size:10px;gap:6px}
+ .scenario,.bar{padding:6px 9px}
+}
+</style>
+</head>
+<body><a style="display:block;background:#163984;color:white;padding:7px 16px;font-size:16px" href="lab-09.html#simulation">ChemEverse · Return to LAB09</a>
+<header>
+<div class="logo">CE</div>
+<div>
+<div class="brand">CHEMEVERSE · CHMLTECH ACADEMY</div>
+<h1>LAB09 · Pipe friction and flow regimes</h1>
+<small>L-701 Virtual Laboratory / H-301 Hydraulic Experimental Facility</small>
+</div>
+<div class="grow"></div>
+<span class="badge">V3.2.1 · ENGINEERING PREVIEW</span>
+<button id="inspectorButton">Inspector</button>
+<button id="fullButton">⛶ Fullscreen</button>
+</header>
+
+<nav id="nav">
+<button data-tab="lab" class="on">3D Laboratory</button>
+<button data-tab="drawing">P&amp;ID</button>
+<button data-tab="equipment">Equipment</button>
+<button data-tab="procedure">Experiments</button>
+<button data-tab="live">Live Data</button>
+<button data-tab="energy">Hydraulic Energy</button>
+<button data-tab="analysis">Analysis</button>
+<button data-tab="notebook">Notebook</button>
+<button data-tab="theory">Theory</button>
+<button data-tab="examples">Worked Examples</button>
+<button data-tab="quiz">Assessment</button>
+<button data-tab="report">Report</button>
+<button data-tab="verification">Verification</button>
+</nav>
+
+<div class="scenario" id="scenarios">
+<strong>EXPERIMENTAL SCENARIO</strong>
+<button data-scenario="normal" class="on">Normal</button>
+<button data-scenario="offset">Zero error +120 Pa</button>
+<button data-scenario="gain">Span error +8%</button>
+<button data-scenario="drift">Drift</button>
+<button data-scenario="noise">Noise</button>
+<button data-scenario="challenge">Mystery fault</button>
+<div class="grow"></div>
+<span id="activeScenario">Normal measurement</span>
+</div>
+
+<section id="lab" class="panel active">
+<div class="bar">
+<button data-camera="full" class="on">Full Rig</button>
+<button data-camera="pump">Pump Assembly</button>
+<button data-camera="tank">Reservoir</button>
+<button data-camera="meter">Flowmeter</button>
+<button data-camera="test">Test Section</button>
+<button data-camera="manometer">Manometer</button>
+<button data-camera="panel">Control Panel</button>
+<span class="sep"></span>
+<button id="cut">Cutaway</button>
+<button id="explode">Exploded</button>
+<button id="night">Night</button>
+<button id="layerButton">Layers</button>
+<button id="resetView">Reset View</button>
+</div>
+<div id="work">
+<div id="view">
+<canvas id="gl" aria-label="WebGL hydraulic laboratory"></canvas>
+<canvas id="hud" aria-label="Interactive apparatus selection and camera controls"></canvas>
+<div id="hint">Drag to rotate · Shift-drag to pan · Scroll to zoom · Double-click to focus</div>
+<div id="tools">
+<button id="zoomIn" title="Zoom in">+</button>
+<button id="zoomOut" title="Zoom out">−</button>
+<button id="fit" title="Fit">⌂</button>
+<button id="panMode" title="Pan">✥</button>
+<button id="front" title="Front">F</button>
+<button id="top" title="Top">T</button>
+</div>
+<div id="layers" hidden>
+<strong>Visible layers</strong>
+<label><input type="checkbox" id="showFrame" checked> Support structure</label>
+<label><input type="checkbox" id="showPipes" checked> Process piping</label>
+<label><input type="checkbox" id="showInstruments" checked> Instruments</label>
+<label><input type="checkbox" id="showTags" checked> Equipment tags</label>
+<label><input type="checkbox" id="showFlow" checked> Water circulation</label>
+<label><input type="checkbox" id="showRoom" checked> Laboratory surroundings</label>
+<label><input type="checkbox" id="fallback"> Schematic fallback</label>
+<label>Rotation sensitivity</label>
+<input type="range" id="sensitivity" min="2" max="15" value="7">
+</div>
+<div id="legend">
+<span><i style="background:#009b9d"></i>Active pipe</span>
+<span><i style="background:#83a2b5"></i>Isolated pipe</span>
+<span><i style="background:#dc7028"></i>High pressure</span>
+<span><i style="background:#287cb5"></i>Low pressure</span>
+<span id="rendererLabel">WebGL</span>
+</div>
+</div>
+
+<aside id="side">
+<div class="eyebrow">Equipment inspector</div>
+<h2 id="inspectTitle">H-301 · Hydraulic bench</h2>
+<p id="inspectText">Select a component or a camera preset to examine the experimental apparatus.</p>
+<select id="equipmentPick" aria-label="Inspect equipment"></select>
+<div class="readout" id="inspectData"></div>
+<div class="chips">
+<button id="focusSelected">Focus</button>
+<button id="showDrawing">Show P&amp;ID</button>
+<button id="isolate">Isolate</button>
+</div>
+<div id="pumpParts" hidden>
+<h3>Pump internals</h3>
+<div class="chips">
+<button data-part="Impeller">Impeller</button>
+<button data-part="Seal">Seal</button>
+<button data-part="Bearings">Bearings</button>
+<button data-part="Coupling">Coupling</button>
+</div>
+</div>
+<hr>
+<div class="eyebrow">Experiment controls</div>
+<div class="control">
+<label>Active test section</label>
+<div class="chips" id="pipeButtons">
+<button data-d="10">A · 10 mm</button>
+<button data-d="15" class="on">B · 15 mm</button>
+<button data-d="20">C · 20 mm</button>
+<button data-d="25">D · 25 mm</button>
+</div>
+</div>
+<div class="control">
+<label>Pump speed <output id="rpmOut">1600 rpm</output></label>
+<input id="rpm" type="range" min="0" max="3000" step="25" value="1600">
+</div>
+<div class="control">
+<label>Valve opening <output id="valveOut">65%</output></label>
+<input id="valve" type="range" min="0" max="100" value="65">
+</div>
+<div class="control">
+<label>Valve characteristic</label>
+<select id="characteristic">
+<option value="linear">Linear capacity</option>
+<option value="equal">Equal percentage</option>
+</select>
+</div>
+<div class="control">
+<label>Water temperature <output id="tempOut">20 °C</output></label>
+<input id="temp" type="range" min="15" max="40" value="20">
+</div>
+<div class="control">
+<label>Pressure taps</label>
+<select id="length"></select>
+</div>
+<div class="control">
+<label>Pipe material</label>
+<select id="material">
+<option value="polymer">Smooth polymer</option>
+<option value="copper">Copper</option>
+<option value="steel">Commercial steel</option>
+</select>
+</div>
+<div class="control">
+<label>Transmitter range</label>
+<select id="range">
+<option value="1000">±1 kPa</option>
+<option value="10000" selected>±10 kPa</option>
+<option value="100000">±100 kPa</option>
+</select>
+</div>
+<div class="control">
+<label>Experiment seed</label>
+<input id="seed" type="number" min="1" max="4294967295" value="701">
+</div>
+<div class="note">Reset before changing the experimental specimen or instrument configuration. Tap spacing may change during operation.</div>
+</aside>
+</div>
+</section>
+
+<div id="clock" class="clock">
+<button id="playback">▶ Replay</button>
+<button id="latestButton">Live</button>
+<strong id="stamp">0.00 s</strong>
+<input id="timeline" type="range" min="0" max="0" value="0" aria-label="Experimental history">
+<small id="timelineLabel">No history</small>
+<select id="replaySpeed" aria-label="Replay speed">
+<option value="1">1× replay</option>
+<option value="5">5× replay</option>
+<option value="10">10× replay</option>
+</select>
+</div>
+
+<div id="runbar">
+<button id="start" class="primary">▶ Start</button>
+<button id="pause">Ⅱ Pause</button>
+<button id="reset">↻ Reset run</button>
+<button id="record" class="orange">● Record</button>
+<select id="speed">
+<option value="1">1× speed</option>
+<option value="5">5× speed</option>
+<option value="10">10× speed</option>
+<option value="25">25× speed</option>
+</select>
+<select id="average">
+<option value="1">Single reading</option>
+<option value="20">5 s average</option>
+<option value="40">10 s average</option>
+<option value="80">20 s average</option>
+</select>
+<label class="inline"><input type="checkbox" id="auto">Auto-record</label>
+<div class="grow"></div>
+<span id="status">Ready</span>
+<span id="stable">Not tested</span>
+</div>
+
+<div class="metrics">
+<div class="metric"><small>FT-301 · FLOW</small><b id="qReading">—</b><small>L/min · Measured</small></div>
+<div class="metric"><small>PDT-301 · ELECTRONIC</small><b id="pReading">—</b><small>Pa · Measured</small></div>
+<div class="metric"><small>PDI-301 · REFERENCE</small><b id="mReading">—</b><small id="manUnit">Pa · Independent</small></div>
+<div class="metric"><small>PDT − PDI</small><b id="diffReading">—</b><small>Pa · Discrepancy</small></div>
+<div class="metric"><small>TT-301 · WATER</small><b id="tReading">—</b><small>°C · Measured</small></div>
+<div class="metric"><small>WI-301 · ELECTRICAL</small><b id="wReading">—</b><small>W · Estimated</small></div>
+</div>
+<div id="feedback" role="status">Select a scenario, then press Start.</div>
+<div class="note" id="warning" hidden></div>
+
+<section id="drawing" class="panel">
+<div class="page">
+<h2>H-301-PID-001 · Hydraulic circuit</h2>
+<p>Select an equipment tag to inspect its three-dimensional representation.</p>
+<div class="scroll" style="max-height:none"><svg id="pid" viewBox="0 0 1120 580"></svg></div>
+<div class="note">Educational functional schematic. It is not a construction or operating drawing.</div>
+</div>
+</section>
+
+<section id="equipment" class="panel">
+<div class="page">
+<h2>Equipment and instrumentation register</h2>
+<div class="equipmentGrid" id="register"></div>
+<h3>Physical design basis</h3>
+<div class="scroll"><table>
+<thead><tr><th>Attribute</th><th>Teaching-model dimension</th></tr></thead>
+<tbody>
+<tr><td>Facility envelope</td><td>10.5 × 1.1 × 2.1 m</td></tr>
+<tr><td>Test sections</td><td>Four × 9 m</td></tr>
+<tr><td>Centreline elevations</td><td>0.85, 1.07, 1.29 and 1.51 m</td></tr>
+<tr><td>Development section</td><td>3.5 m</td></tr>
+<tr><td>Pressure taps</td><td>10 per specimen; 40 total</td></tr>
+<tr><td>Measurement length</td><td>1–5 m</td></tr>
+<tr><td>Common suction bore</td><td>32 mm</td></tr>
+<tr><td>Common header bore</td><td>25 mm</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section id="procedure" class="panel">
+<div class="page">
+<h2>Twelve experimental investigations</h2>
+<p>Develop an experimental plan, record measurements, establish uncertainty and interpret the outcome.</p>
+<div class="grid" id="tasks"></div>
+<div class="card">
+<h3>Automated valve-response investigation</h3>
+<p>The automated sequence changes the opening at 15-second intervals:
+20%, 40%, 60%, 80%, 100%, 40%, then 0%. The selected instrument scenario is preserved.</p>
+<div class="flex">
+<button class="primary" id="schedule">▶ Run 105-second experiment</button>
+<button id="cancel">Cancel schedule</button>
+</div>
+<div class="note">The idealized shut-off example is not an instruction to operate a real pump against a closed discharge.</div>
+</div>
+</div>
+</section>
+
+<section id="live" class="panel">
+<div class="page">
+<h2>Experimental response history</h2>
+<div class="bar">
+<select id="window">
+<option value="0">Complete history</option>
+<option value="15">Last 15 s</option>
+<option value="30">Last 30 s</option>
+<option value="60">Last 60 s</option>
+<option value="120">Last 120 s</option>
+<option value="300">Last 300 s</option>
+</select>
+<label class="inline"><input id="markers" type="checkbox" checked>Setting changes</label>
+<button id="historyCSV">↓ Full history CSV</button>
+<label class="inline">Valve<input id="liveValve" type="range" min="0" max="100"><output id="liveValveOut"></output></label>
+<label class="inline">RPM<input id="liveRPM" type="range" min="0" max="3000" step="25"><output id="liveRPMOut"></output></label>
+</div>
+<div class="grid" id="liveGraphs"></div>
+<div class="card"><h3>Experimental event log</h3>
+<div class="scroll"><table>
+<thead><tr><th>Time</th><th>Setting</th><th>Previous</th><th>New</th></tr></thead>
+<tbody id="eventRows"></tbody></table></div></div>
+</div>
+</section>
+
+<section id="energy" class="panel">
+<div class="page">
+<h2>Hydraulic operating point and energy distribution</h2>
+<div class="info" id="energyTime"></div>
+<div class="grid">
+<div class="card"><h3>Pump and system curves</h3>
+<canvas class="chart" id="pumpChart"></canvas>
+<div class="legend">Blue: pump · Orange: system · Green: selected operating point.</div></div>
+<div class="card"><h3>Hydraulic and energy grade lines</h3>
+<canvas class="chart" id="gradeChart"></canvas>
+<div class="legend">Blue: energy grade line · Orange: hydraulic grade line.</div></div>
+<div class="card"><h3>Static pressure distribution</h3>
+<canvas class="chart" id="circuitChart"></canvas>
+<div class="legend">Calculated gauge pressure at assigned station elevations.</div></div>
+<div class="card"><h3>Electrical input and hydraulic output</h3>
+<canvas class="chart" id="powerChart"></canvas>
+<div class="legend">Orange: estimated electrical input · Blue: hydraulic output.</div></div>
+</div>
+<div class="card">
+<h3>Hydraulic energy balance</h3>
+<div id="energyBar"></div>
+<div class="scroll"><table>
+<thead><tr><th>Segment</th><th>Bore</th><th>Length</th><th>Head (m)</th><th>ΔP (Pa)</th><th>Share</th><th>Power (W)</th></tr></thead>
+<tbody id="energyRows"></tbody></table></div>
+<div id="energyExplanation" class="good"></div>
+</div>
+</div>
+</section>
+
+<section id="analysis" class="panel">
+<div class="page">
+<h2>Experimental analysis</h2>
+<div class="flex" style="flex-wrap:wrap">
+<label class="inline"><input id="compare" type="checkbox" checked>Compare with theory</label>
+<label class="inline"><input id="allRuns" type="checkbox" checked>All runs</label>
+<label class="inline"><input id="transient" type="checkbox">Include transients</label>
+<label class="inline"><input id="student" type="checkbox">Student calculation mode</label>
+</div>
+<div id="analysisBody">
+<div id="analysisReadout" class="info"></div>
+<div class="card">
+<h3>Interactive Moody diagram</h3>
+<canvas id="moody" class="chart"></canvas>
+<div class="legend">Darcy friction factor · Logarithmic axes · Shaded transition region · Standard uncertainty bars.</div>
+<div id="pointInfo" class="muted">Hover over an experimental measurement.</div>
+</div>
+<div class="grid" id="analysisGraphs"></div>
+<div id="runLegend" class="card"></div>
+</div>
+</div>
+</section>
+
+<section id="notebook" class="panel">
+<div class="page">
+<h2>Electronic laboratory notebook</h2>
+<div class="flex" style="flex-wrap:wrap">
+<button id="csv" class="primary">↓ Export CSV</button>
+<button id="backup">↓ Backup JSON</button>
+<button id="restore">Restore backup</button>
+<input id="restoreFile" type="file" accept=".json" hidden>
+<button id="clear">Clear records</button>
+</div>
+<p id="count"></p>
+<div class="scroll"><table class="data">
+<thead><tr><th>Run</th><th>Time (s)</th><th>n</th><th>RPM</th>
+<th>Valve %</th><th>D mm</th><th>L m</th><th>Q L/min</th>
+<th>PDT Pa</th><th>PDI Pa</th><th>T °C</th><th>Re</th>
+<th>Darcy f</th><th>u(f) %</th><th>Validity</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<h3>Observations and engineering conclusions</h3>
+<textarea id="notes"></textarea>
+<small id="storage"></small>
+</div>
+</section>
+
+<section id="theory" class="panel">
+<div class="page">
+<h2>Fluid mechanics and experimental methods</h2>
+<div id="equations"></div>
+<h3>Symbols, meanings and units</h3>
+<div class="scroll"><table>
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead>
+<tbody id="symbols"></tbody></table></div>
+<div id="deeper"></div>
+<div class="note">The hydraulic circuit, pump curve, assumed efficiencies and instrument specifications are synthetic teaching models. The calculations exclude cavitation, water hammer, structural loading and thermal accumulation.</div>
+</div>
+</section>
+
+<section id="examples" class="panel">
+<div class="page"><h2>Worked engineering examples</h2><div id="worked"></div></div>
+</section>
+
+<section id="quiz" class="panel">
+<div class="page">
+<div class="flex"><h2>Assessment · 15 graded questions</h2><div class="grow"></div><div id="score">— / 15</div></div>
+<div id="questions"></div>
+<div class="flex"><button id="grade" class="primary">Grade assessment</button><button id="retry">Retry</button></div>
+</div>
+</section>
+
+<section id="report" class="panel">
+<div class="page">
+<h2>Independent experimental report</h2>
+<h3>Objective and hypothesis</h3><textarea id="objective"></textarea>
+<h3>Experimental method</h3><textarea id="method"></textarea>
+<h3>Results and uncertainty</h3><textarea id="results"></textarea>
+<h3>Engineering interpretation</h3><textarea id="conclusion"></textarea>
+<h3>Current run fault diagnosis</h3><textarea id="diagnosis"></textarea>
+<div class="flex" style="margin-top:12px;flex-wrap:wrap">
+<button id="reveal">Reveal challenge fault</button>
+<button id="downloadReport" class="primary">↓ Download report</button>
+<button id="printReport">Print / Save PDF</button>
+</div>
+<p id="faultResult"></p>
+</div>
+</section>
+
+<section id="verification" class="panel">
+<div class="page">
+<div class="flex"><h2>Engineering verification dashboard</h2><div class="grow"></div>
+<button id="test" class="primary">Run self-tests</button></div>
+<div class="note">Automated checks run locally. They do not establish mechanical certification, physical calibration or independent engineering approval.</div>
+<div class="info" id="testSummary">Self-tests have not been run in this session.</div>
+<div class="scroll" style="max-height:none"><table>
+<thead><tr><th>ID</th><th>Acceptance criterion</th><th>Status</th><th>Evidence / remaining work</th></tr></thead>
+<tbody id="testRows"></tbody></table></div>
+<h3>Outstanding validation</h3>
+<ul>
+<li>Independent mechanical interference, structural and nozzle-alignment review.</li>
+<li>Physical comparison with calibrated hydraulic laboratory equipment.</li>
+<li>Verification of instrument calibration assumptions, pump curves and efficiency model.</li>
+<li>Browser performance, mobile interaction and graphics-driver validation.</li>
+<li>Exact comparison against BD-01 camera implementation remains unverified.</li>
+</ul>
+</div>
+</section>
+<footer><span>ChemEverse · H-301 Hydraulic Laboratory</span><span>Standalone offline engineering preview · V3.1</span></footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const PI=Math.PI,G=9.80665,DT=.25;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const finite=Number.isFinite;
+const fmt=(x,n=2)=>finite(x)?x.toFixed(n):"—";
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+function sd(a){
+ if(a.length<2)return 0;
+ const m=mean(a);
+ return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1));
+}
+const ROUGH={polymer:1.5e-6,copper:1.5e-6,steel:45e-6};
+const DIAMS=[10,15,20,25],LETTERS="ABCD";
+const TAPS=[3.5,4.5,5,5.5,6,6.5,7,7.5,8,8.5];
+const SUPPORTS=[.15,1.15,2.15,3.15,4.15,5.25,6.25,7.25,8.25,8.85];
+const COLORS=["#1477a2","#dd742b","#12855d","#8054b4","#c94a68","#536e91"];
+const colorRun=n=>COLORS[(n-1)%COLORS.length];
+const KEY="ChemEverse_LAB09_V31";
+const fields=["notes","objective","method","results","conclusion"];
+const scenarioNames={
+ normal:"Normal measurement",offset:"Zero calibration error · +120 Pa",
+ gain:"Span calibration error · +8%",drift:"Pressure drift · +0.4 Pa/s",
+ noise:"Excessive pressure noise",challenge:"Mystery fault investigation"
+};
+let scenario="normal",D=15,run=1,records=[],history=[],events=[],latest=null;
+let running=false,time=0,accum=0,phase=0,steady=false;
+let state=null,cfg=null,balance=null,active="lab";
+let changedAt=0,lastRecord=-1,lastValve=65,lastRPM=1600;
+let scheduled=false,quizScore=null,diagnoses={},moodyPoints=[];
+let replayIndex=-1,replaying=false,replayAccum=0,memoryOK=true;
+let selected="H-301",selectedPart="",isolate=false;
+let cutaway=false,exploded=false,night=false;
+let currentCamera="full";
+$("length").innerHTML=TAPS.slice(1).map((v,i)=>
+ `<option value="${v-3.5}" ${i===2?"selected":""}>H → L${i+1} · ${(v-3.5).toFixed(1)} m</option>`).join("");
+
+const equipment=[
+["H-301","Hydraulic test bench","Four selectable straight test pipes, common circulation system and independent differential-pressure instruments.","full"],
+["TK-301","Water reservoir","Nominal 100 L teaching reservoir with a separate return, suction connection, baffle and visible water inventory.","tank"],
+["P-301","Centrifugal pump","End-suction pump with a spiral volute, inlet cover, radial discharge, seal and common horizontal drive shaft.","pump"],
+["M-301","Electric motor","Illustrative 0.37 kW finned electric motor with fan grille, terminal enclosure and mounting feet.","pump"],
+["CG-301","Coupling guard","Stationary yellow protective screen surrounding the coupling between the drive and pump.","pump"],
+["VFD-301","Variable-frequency drive","Simulated drive speed command and electrical power indication.","panel"],
+["MF-301","Distribution header","Common 25 mm supply header feeding the selected test section.","meter"],
+["MF-302","Collection header","Common 25 mm return header. Other branches remain isolated.","test"],
+["FV-301","Control valve","The selected capacity characteristic determines the localized pressure loss.","meter"],
+["FT-301","Variable-area flowmeter","Vertical tapered flowmeter. The full circulation path enters at the bottom and exits at the top.","meter"],
+["TT-301","Temperature transmitter","Common discharge-line thermometer upstream of the branch selector.","meter"],
+["TS-301A","10 mm test specimen","Nine metres of straight pipe with ten fixed pressure taps.","test"],
+["TS-301B","15 mm test specimen","Nine metres of straight pipe with ten fixed pressure taps.","test"],
+["TS-301C","20 mm test specimen","Nine metres of straight pipe with ten fixed pressure taps.","test"],
+["TS-301D","25 mm test specimen","Nine metres of straight pipe with ten fixed pressure taps.","test"],
+["SM-301","Pressure selector manifold","Selects the upstream and downstream pressure ports. High and low connections remain distinct.","manometer"],
+["PDT-301","Electronic DP transmitter","Selectable pressure range with independent electronic noise, response time and instrument faults.","manometer"],
+["PDI-301","Reference manometer","Inverted U-tube with trapped air above water. Independent reading resolution and response.","manometer"],
+["PI-301","Suction pressure gauge","Calculated gauge pressure at the pump suction connection.","pump"],
+["PI-302","Discharge pressure gauge","Calculated gauge pressure at the pump discharge connection.","pump"],
+["WI-301","Electrical power indicator","Estimated input from the assumed pump, motor and drive efficiency model.","panel"],
+["DAQ-301","Data acquisition enclosure","Records synthetic measurements at four samples per experimental second.","panel"],
+["FR-301","Stainless support rack","Modular frame with floor feet, cross-bracing, brackets and pipe clamps.","full"]
+];
+$("equipmentPick").innerHTML=equipment.map(e=>`<option value="${e[0]}">${e[0]} · ${e[1]}</option>`).join("");
+$("register").innerHTML=equipment.map(e=>
+ `<article><b>${e[0]}</b><h3>${e[1]}</h3><p>${e[2]}</p>
+ <button data-inspect="${e[0]}">Inspect in 3D</button></article>`).join("");
+const tasks=[
+["01 · Instrument zero verification","Set virtual pump speed to zero. Compare three independent electronic and manometer readings. Investigate the zero difference."],
+["02 · Laminar flow","Reduce flow below Reynolds number 2,300. Compare measured pressure with Hagen–Poiseuille and inspect the development-length estimate."],
+["03 · Transitional flow","Collect readings between Reynolds numbers 2,300 and 4,000. Explain why the interpolation is not experimental proof of transition."],
+["04 · Turbulent friction","Collect eight operating points above Reynolds number 4,000. Compare experimental friction factors on the Moody diagram."],
+["05 · Diameter","Repeat for all four test pipes. Adjust pump speed or valve opening to match flow before comparing pressure losses."],
+["06 · Surface roughness","Compare commercial steel and smooth polymer at similar Reynolds numbers. Determine whether uncertainty can explain the difference."],
+["07 · Temperature","Repeat at 15, 25 and 40 °C. Separate the effect of viscosity from the change in operating point."],
+["08 · Mystery fault","Investigate zero-flow behaviour, changes with flow and time drift. Record your diagnosis before revealing the fault."],
+["09 · Independent pressure reference","Select Zero error +120 Pa. Compare electronic pressure with the manometer equivalent at several stable flow conditions."],
+["10 · Valve characteristics","Compare linear-capacity and equal-percentage characteristics. Reconstruct the model valve resistance using calculated valve head and header velocity."],
+["11 · Roughness estimation","Use valid turbulent observations to invert Colebrook. Investigate negative or poorly resolved estimates."],
+["12 · Throttling versus speed control","Establish equal measured flow using different speed and valve settings. Compare estimated electrical input and discuss efficiency assumptions."]
+];
+$("tasks").innerHTML=tasks.map(t=>`<div class="card"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join("");
+
+/* ============================================================
+   SEGMENTED HYDRAULIC ENGINE
+   ============================================================ */
+function water(T){
+ return{
+ rho:1000*(1-(T+288.9414)/(508929.2*(T+68.12963))*(T-3.9863)**2),
+ mu:2.414e-5*10**(247.8/(T+133.15))
+ };
+}
+function friction(re,rr){
+ if(re<=0)return null;
+ const lam=64/re;
+ if(re<=2300)return lam;
+ let f=.03;
+ for(let i=0;i<24;i++)
+  f=1/(-2*Math.log10(rr/3.7+2.51/(re*Math.sqrt(f))))**2;
+ if(re>=4000)return f;
+ const x=(re-2300)/1700;
+ return lam+(f-lam)*x*x*(3-2*x);
+}
+function hydraulic(q,T,d,L,roughness){
+ const diameter=d/1000;
+ const {rho,mu}=water(T);
+ const v=4*Math.max(0,q)/60000/(PI*diameter**2);
+ const Re=rho*v*diameter/mu;
+ const f=friction(Re,roughness/diameter);
+ const head=Re>0?f*L/diameter*v*v/(2*G):0;
+ return{v,Re,f,rho,mu,head,dp:rho*G*head};
+}
+function settings(){
+ return{D,L:+$("length").value,T:+$("temp").value,
+ material:$("material").value,range:+$("range").value,
+ seed:+$("seed").value,scenario,
+ characteristic:$("characteristic").value};
+}
+function valveK(a,type){
+ if(a<=0)return Infinity;
+ const x=a/100;
+ const capacity=type==="equal"?Math.pow(30,x-1):x;
+ return 3/(capacity*capacity);
+}
+function pump(q,rpm){return 12*(rpm/3000)**2-.006*q*q}
+function branch(d){
+ return DIAMS.map((b,i)=>({
+ tag:LETTERS[i],diameter:b,inlet:b===d,outlet:b===d
+ }));
+}
+function legalBranch(list){
+ return list.length===4&&
+ list.filter(b=>b.inlet&&b.outlet).length===1&&
+ list.every(b=>b.inlet===b.outlet);
+}
+function segments(c){
+ const rise=.22*DIAMS.indexOf(c.D);
+ return[
+ {name:"Suction",d:32,L:.65,K:.65,e:1.5e-6},
+ {name:"Common discharge",d:25,L:1.25,K:1.2,e:1.5e-6},
+ {name:"Flowmeter and fittings",d:25,L:.5,K:2.2,e:1.5e-6},
+ {name:"Distribution header",d:25,L:.8+rise,K:.9,e:1.5e-6},
+ {name:"Branch inlet",d:c.D,L:0,K:.2+.35*(1-c.D/25)**2,e:ROUGH[c.material]},
+ {name:"9 m specimen",d:c.D,L:9,K:0,e:ROUGH[c.material]},
+ {name:"Branch outlet",d:c.D,L:0,K:.2+(1-(c.D/25)**2)**2,e:ROUGH[c.material]},
+ {name:"Collection header",d:25,L:.8+rise,K:.9,e:1.5e-6},
+ {name:"Return piping",d:25,L:12,K:2.1,e:1.5e-6}
+ ];
+}
+function losses(q,c,a){
+ const rows=segments(c).map(s=>{
+  const h=hydraulic(q,c.T,s.d,s.L,s.e);
+  return{...s,v:h.v,f:h.f,head:h.head+s.K*h.v*h.v/(2*G)};
+ });
+ const v=hydraulic(q,c.T,25,0,1.5e-6).v;
+ rows.splice(2,0,{name:"FV-301",d:25,L:0,K:valveK(a,c.characteristic),
+ v,head:a>0?valveK(a,c.characteristic)*v*v/(2*G):0});
+ return rows;
+}
+function system(q,c,a){
+ if(a<=0)return q===0?0:Infinity;
+ return losses(q,c,a).reduce((s,r)=>s+r.head,0);
+}
+function solve(c,rpm,a){
+ if(!legalBranch(branch(c.D)))throw Error("Invalid specimen selection");
+ if(rpm<=0||a<=0)return 0;
+ let lo=0,hi=Math.sqrt(12/.006)*rpm/3000;
+ for(let i=0;i<45;i++){
+  const q=(lo+hi)/2;
+  if(pump(q,rpm)>system(q,c,a))lo=q;
+  else hi=q;
+ }
+ return(lo+hi)/2;
+}
+function energy(c,rpm,a){
+ const q=solve(c,rpm,a);
+ const h=hydraulic(q,c.T,c.D,c.L,ROUGH[c.material]);
+ const head=Math.max(0,pump(q,rpm));
+ const rows=losses(q,c,a);
+ const valve=rows[2];
+ if(a===0)valve.head=head;
+ const residual=head-rows.reduce((s,r)=>s+r.head,0);
+ const power=h.rho*G*q/60000*head;
+ const ratio=rpm>0?q/(26*rpm/3000):0;
+ const etaPump=clamp(.67-.36*(ratio-1)**2,.16,.67);
+ const etaMotor=.84,etaDrive=.95;
+ const electrical=rpm>0?power/(etaPump*etaMotor*etaDrive)+8*(rpm/3000)**2:0;
+ const warnings=[];
+ if(rpm>0&&a===0)warnings.push("Closed discharge: illustrative shut-off boundary.");
+ if(rpm>0&&ratio<.25)warnings.push("Low-flow region outside the illustrative preferred envelope.");
+ if(ratio>1.35)warnings.push("High-flow region outside the illustrative preferred envelope.");
+ if(electrical>370)warnings.push("Estimated demand exceeds the illustrative drive rating.");
+ const entry=h.Re>0?(h.Re<=2300?.06*h.Re:
+ h.Re>=4000?4.4*h.Re**(1/6):null):0;
+ const Le=entry===null?null:entry*c.D/1000;
+ if(h.Re>2300&&h.Re<4000)warnings.push("Transitional flow: friction is interpolated.");
+ if(Le!==null&&Le>3.15)warnings.push("Limited flow-development margin.");
+ return{q,head,h,rows,residual,power,electrical,etaPump,etaMotor,
+ etaDrive,ratio,Le,warnings,valveP:valve.head*h.rho*G,
+ testP:h.dp,totalP:head*h.rho*G};
+}
+function stations(b,c){
+ const r=b.rows,level=.66;
+ let e=level;
+ const z=.85+.22*DIAMS.indexOf(c.D);
+ const a=[{name:"Tank",egl:e,z:level,v:0}];
+ e-=r[0].head;
+ a.push({name:"Suc",egl:e,z:.285,v:r[0].v});
+ e+=b.head;
+ a.push({name:"Pump",egl:e,z:.389,v:r[1].v});
+ e-=r[1].head+r[2].head;
+ a.push({name:"FV",egl:e,z:.46,v:r[2].v});
+ e-=r[3].head+r[4].head+r[5].head;
+ a.push({name:"In",egl:e,z,v:r[6].v});
+ e-=r[6].head;
+ a.push({name:"Out",egl:e,z,v:r[6].v});
+ e-=r[7].head+r[8].head+r[9].head;
+ a.push({name:"Tank",egl:e,z:level,v:0});
+ for(const s of a){
+  s.hgl=s.egl-s.v*s.v/(2*G);
+  s.pressure=b.h.rho*G*(s.hgl-s.z);
+ }
+ return a;
+}
+
+/* Independent measurement channels */
+function generator(seed){
+ let x=seed>>>0;
+ return()=>{
+  x=(Math.imul(x,1664525)+1013904223)>>>0;
+  return x/4294967296;
+ };
+}
+function gaussian(random){
+ return Math.sqrt(-2*Math.log(Math.max(random(),1e-15)))*
+ Math.cos(2*PI*random());
+}
+function newState(c){
+ const fault=c.scenario==="challenge"?
+ ["offset","gain","drift"][Math.floor(generator(c.seed^991)()*3)]:
+ c.scenario;
+ return{q:0,sq:0,sp:0,sm:0,st:c.T,fault,
+ rq:generator(c.seed^12341),rp:generator(c.seed^52397),
+ rm:generator(c.seed^87491),rt:generator(c.seed^7733)};
+}
+function pressureNoise(c,s){
+ return s.fault==="noise"?45:Math.max(1,c.range*.0004);
+}
+function lag(old,target,tau){
+ return old+(target-old)*(1-Math.exp(-DT/tau));
+}
+function measure(s,c,b,t){
+ s.q=lag(s.q,b.q,1.5);
+ const phys=hydraulic(s.q,c.T,c.D,c.L,ROUGH[c.material]);
+ s.sq=lag(s.sq,s.q,.7);
+ s.sp=lag(s.sp,phys.dp,1.2);
+ s.sm=lag(s.sm,phys.dp,1.8);
+ s.st=lag(s.st,c.T,2);
+ const q=+(s.sq+.025*gaussian(s.rq)).toFixed(2);
+ const p=Math.round(s.sp*(s.fault==="gain"?1.08:1)+
+ (s.fault==="offset"?120:0)+(s.fault==="drift"?.4*t:0)+
+ pressureNoise(c,s)*gaussian(s.rp));
+ const T=+(s.st+.04*gaussian(s.rt)).toFixed(1);
+ const mm=Math.round(s.sm/((phys.rho-1.2)*G)*1000+
+ .35*gaussian(s.rm));
+ const manOver=Math.abs(mm)>500,over=Math.abs(p)>c.range;
+ return{
+ flow_Lmin:q,pressure_Pa:over?null:p,temperature_C:T,
+ manometer_mm:manOver?null:mm,
+ reference_Pa:manOver?null:mm/1000*(water(T).rho-1.2)*G,
+ over,manOver
+ };
+}
+function derived(flow,p,T,c,n=1,rp=4){
+ const h=hydraulic(flow,T,c.D,c.L,ROUGH[c.material]);
+ const valid=flow>.1&&finite(p)&&p>0&&p<=c.range;
+ const f=valid?2*p*(c.D/1000)/(h.rho*c.L*h.v**2):null;
+ const uq=Math.hypot(.005*Math.abs(flow),.025/Math.sqrt(n),.01/Math.sqrt(12));
+ const up=Math.hypot(.001*c.range,rp/Math.sqrt(n),1/Math.sqrt(12));
+ const terms=valid?[
+ (5*.05/c.D)**2,(up/p)**2,(.2/h.rho)**2,
+ (.002/c.L)**2,(2*uq/flow)**2]:[];
+ const ur=valid?Math.sqrt(terms.reduce((a,b)=>a+b,0)):null;
+ const estimate=valid&&h.Re>=4000?
+ 3.7*c.D/1000*(10**(-1/(2*Math.sqrt(f)))-
+ 2.51/(h.Re*Math.sqrt(f))):null;
+ return{v:flow>.1?h.v:null,Re:flow>.1?h.Re:null,
+ f,ft:flow>.1?h.f:null,predicted:flow>.1?h.dp:null,
+ uq,up,ur,uf:valid?ur*f:null,terms,
+ deviation:valid?100*(f-h.f)/h.f:null,
+ roughEstimate:estimate!==null&&estimate>=0?estimate:null};
+}
+function stableWindow(a,c,s){
+ if(a.length<40||a.some(r=>r.over))return false;
+ const q=a.map(r=>r.flow_Lmin),p=a.map(r=>r.pressure_Pa);
+ const split=x=>Math.abs(mean(x.slice(0,20))-mean(x.slice(20)));
+ return split(q)<Math.max(.05,.003*Math.abs(mean(q)))&&
+ split(p)<Math.max(pressureNoise(c,s)*1.7,.005*Math.abs(mean(p)),2)&&
+ sd(q)<Math.max(.08,.005*Math.abs(mean(q)))&&
+ sd(p)<Math.max(pressureNoise(c,s)*2,.008*Math.abs(mean(p)));
+}
+function validObservation(a){
+ return a.length>0&&a.every(r=>r.steady&&!r.over)&&
+ a.every(r=>r.valve_percent===a[0].valve_percent&&
+ r.rpm===a[0].rpm&&r.length_m===a[0].length_m);
+}
+function eligible(r,include=false){
+ return (include||r.steady===true)&&!r.over&&r.Darcy_f>0;
+}
+function message(s){$("feedback").textContent=s}
+function currentRow(){return replayIndex>=0?history[replayIndex]:latest}
+let replayCache=null;
+function shownBalance(){
+ if(replayIndex<0)return balance;
+ const r=currentRow();
+ if(!r)return balance;
+ if(!replayCache||replayCache.index!==replayIndex){
+  const c={...cfg,D:r.diameter_mm,L:r.length_m,
+  material:r.material,T:r.setTemperature_C,characteristic:r.characteristic};
+  replayCache={index:replayIndex,b:energy(c,r.rpm,r.valve_percent)};
+ }
+ return replayCache.b;
+}
+function shownConfig(){
+ const r=currentRow();
+ return replayIndex>=0&&r?
+ {...cfg,D:r.diameter_mm,L:r.length_m,T:r.setTemperature_C,
+ material:r.material,characteristic:r.characteristic}:cfg;
+}
+function lock(){
+ const frozen=running||time>0;
+ ["temp","material","range","seed","characteristic"].forEach(k=>$(k).disabled=frozen);
+ document.querySelectorAll("[data-d]").forEach(b=>b.disabled=frozen);
+ ["rpm","valve","liveRPM","liveValve","length"].forEach(k=>$(k).disabled=scheduled||replayIndex>=0);
+ $("record").disabled=!latest||lastRecord===time||replayIndex>=0;
+ $("start").disabled=running;
+ $("pause").disabled=!running&&!replaying;
+}
+function updateControls(){
+ lastValve=+$("valve").value;lastRPM=+$("rpm").value;
+ $("rpmOut").value=lastRPM+" rpm";
+ $("valveOut").value=lastValve+"%";
+ $("tempOut").value=$("temp").value+" °C";
+ $("liveValve").value=lastValve;
+ $("liveRPM").value=lastRPM;
+ $("liveValveOut").value=lastValve+"%";
+ $("liveRPMOut").value=lastRPM+" rpm";
+ if(!running&&time===0)cfg=settings();
+ balance=energy(cfg,lastRPM,lastValve);
+}
+function settingChange(id,value){
+ if(replayIndex>=0)return;
+ const before=id==="valve"?lastValve:id==="rpm"?lastRPM:cfg.L;
+ $(id).value=value;
+ const after=+$(id).value;
+ if(id==="length")cfg.L=after;
+ if(before!==after&&(running||time>0)){
+  const unit=id==="valve"?"%":id==="rpm"?" rpm":" m";
+  const event={time,setting:id==="valve"?"Valve":id==="rpm"?"Pump":"Tap spacing",
+   before:before+unit,after:after+unit};
+  const prev=events.at(-1);
+  if(prev&&prev.time===time&&prev.setting===event.setting)prev.after=event.after;
+  else events.push(event);
+  changedAt=time;steady=false;drawEvents();
+ }
+ updateControls();
+ if(id==="length")buildScene();
+}
+function init(){
+ cfg=settings();
+ if(!Number.isInteger(cfg.seed)||cfg.seed<1||cfg.seed>4294967295){
+  message("Enter a valid positive integer seed.");return false;
+ }
+ if(!legalBranch(branch(D))){message("Invalid pipe selection.");return false}
+ state=newState(cfg);updateControls();
+ events=[{time:0,setting:"Initial",before:"—",after:lastValve+"% / "+lastRPM+" rpm"}];
+ drawEvents();return true;
+}
+const scheduleSteps=[[0,20],[15,40],[30,60],[45,80],[60,100],[75,40],[90,0]];
+function tick(){
+ if(scheduled){
+  const change=scheduleSteps.find(r=>r[0]===time);
+  if(change)settingChange("valve",change[1]);
+ }
+ time=+(time+DT).toFixed(2);
+ const m=measure(state,cfg,balance,time);
+ const r={run,time_s:time,seed:cfg.seed,diameter_mm:cfg.D,
+ length_m:cfg.L,material:cfg.material,roughness_m:ROUGH[cfg.material],
+ range_Pa:cfg.range,setTemperature_C:cfg.T,
+ characteristic:cfg.characteristic,scenario:cfg.scenario,
+ rpm:lastRPM,valve_percent:lastValve,...m,
+ targetFlow_Lmin:balance.q,
+ calculatedPumpHead_m:balance.head,
+ calculatedPipeLoss_Pa:balance.testP,
+ calculatedValveLoss_Pa:balance.valveP,
+ calculatedPower_W:balance.power,
+ calculatedElectrical_W:balance.electrical,
+ visualizationFlow_Lmin:state.q};
+ history.push(r);
+ steady=time-changedAt>=10&&stableWindow(history.slice(-40),cfg,state);
+ r.steady=steady;latest=r;
+ phase=(phase+state.q*.018*DT)%1;
+ if($("auto").checked&&steady){
+  const interval=Math.max(5,+$("average").value*DT);
+  if(time-lastRecord>=interval)record(false);
+ }
+ if(scheduled&&time>=105){
+  scheduled=false;running=false;lock();
+  message("Automated experiment complete. Drag the history slider to inspect earlier operating points.");
+ }
+}
+function record(manual=true){
+ if(!latest||lastRecord===time||replayIndex>=0)return;
+ const n=+$("average").value;
+ if(history.length<n||time-changedAt<n*DT){
+  if(manual)message("Collect a complete observation window at unchanged settings.");
+  return;
+ }
+ if(n>1&&lastRecord>=0&&time-lastRecord<n*DT){
+  if(manual)message("Wait for a new non-overlapping observation window.");
+  return;
+ }
+ const a=history.slice(-n),valid=validObservation(a);
+ if(!manual&&!valid)return;
+ const flow=mean(a.map(r=>r.flow_Lmin));
+ const T=mean(a.map(r=>r.temperature_C));
+ const p=a.some(r=>r.over)?null:mean(a.map(r=>r.pressure_Pa));
+ const ref=a.some(r=>r.manOver)?null:mean(a.map(r=>r.reference_Pa));
+ const mm=a.some(r=>r.manOver)?null:mean(a.map(r=>r.manometer_mm));
+ const d=derived(flow,p,T,cfg,n,pressureNoise(cfg,state));
+ records.push({
+ run,time_s:time,samples:n,seed:cfg.seed,rpm:lastRPM,
+ valve_percent:lastValve,diameter_mm:D,length_m:cfg.L,
+ material:cfg.material,roughness_m:ROUGH[cfg.material],
+ range_Pa:cfg.range,scenario:cfg.scenario,characteristic:cfg.characteristic,
+ flow_Lmin:flow,pressure_Pa:p,reference_Pa:ref,manometer_mm:mm,
+ temperature_C:T,steady:valid,over:p===null,manOver:ref===null,
+ velocity_ms:d.v,Re:d.Re,Darcy_f:d.f,theoretical_f:d.ft,
+ predicted_Pa:d.predicted,uQ_Lmin:d.uq,uP_Pa:d.up,uf:d.uf,
+ relative_uf_percent:d.ur===null?null:d.ur*100,
+ deviation_percent:d.deviation,estimatedRoughness_m:d.roughEstimate,
+ observed_sd_Q:sd(a.map(r=>r.flow_Lmin)),
+ observed_sd_P:p===null?null:sd(a.map(r=>r.pressure_Pa)),
+ calculatedPumpHead_m:balance.head,
+ calculatedValveLoss_Pa:balance.valveP,
+ calculatedElectrical_W:balance.electrical,
+ recorded_utc:new Date().toISOString()});
+ lastRecord=time;save();table();
+ message("Run "+run+" recorded · "+n+" samples · "+
+ (valid?"Steady observation":"Flagged observation, excluded from steady-state analysis"));
+}
+function reset(){
+ running=false;scheduled=false;replaying=false;replayIndex=-1;replayCache=null;
+ if(time>0)run++;
+ time=0;accum=0;phase=0;changedAt=0;lastRecord=-1;
+ latest=null;history=[];events=[];state=null;steady=false;
+ cfg=settings();updateControls();drawEvents();lock();
+ $("diagnosis").value=diagnoses[run]||"";
+ $("faultResult").textContent="";
+ message("New run ready. Notebook preserved. Raw history cleared.");
+ buildScene();refresh();
+}
+function selectPipe(d){
+ if(running||time>0){message("Reset the run before changing the test section.");return}
+ if(!DIAMS.includes(d))return;
+ D=d;cfg=settings();
+ document.querySelectorAll("[data-d]").forEach(b=>b.classList.toggle("on",+b.dataset.d===D));
+ updateControls();buildScene();refresh();
+ message("TS-301"+LETTERS[DIAMS.indexOf(D)]+" selected. Both branch valves are open.");
+}
+function chooseScenario(s){
+ if(s===scenario)return;
+ if(time>0||running){
+  if(!confirm("Changing scenario starts a new run. Notebook records are preserved, but raw history will be cleared. Continue?"))return;
+  reset();
+ }
+ scenario=s;cfg=settings();
+ document.querySelectorAll("[data-scenario]").forEach(b=>
+ b.classList.toggle("on",b.dataset.scenario===s));
+ $("activeScenario").textContent=scenarioNames[s];
+ updateControls();refresh();
+ message("Selected: "+scenarioNames[s]+". Press Start to generate observations.");
+}
+function displayReadings(){
+ const r=currentRow(),b=shownBalance();
+ $("qReading").textContent=r?fmt(r.flow_Lmin):"—";
+ $("pReading").textContent=r?(r.over?"OVER":fmt(r.pressure_Pa,0)):"—";
+ $("mReading").textContent=r?(r.manOver?"OVER":fmt(r.reference_Pa,1)):"—";
+ $("manUnit").textContent=r&&finite(r.manometer_mm)?
+ "Pa · "+r.manometer_mm+" mm":"Pa · Independent";
+ $("diffReading").textContent=r&&finite(r.pressure_Pa)&&finite(r.reference_Pa)?
+ fmt(r.pressure_Pa-r.reference_Pa,1):"—";
+ $("tReading").textContent=r?fmt(r.temperature_C,1):"—";
+ $("wReading").textContent=b?fmt(b.electrical):"—";
+ $("stamp").textContent=fmt(r?.time_s??0)+" s";
+ $("timeline").max=Math.max(0,history.length-1);
+ $("timeline").value=replayIndex>=0?replayIndex:Math.max(0,history.length-1);
+ $("timelineLabel").textContent=history.length?
+ (replayIndex>=0?"Historical":"Live")+" · "+fmt(time,1)+" s · Run "+run:"No history";
+ $("status").textContent=replaying?"Replaying":replayIndex>=0?"Historical":
+ running?"Running":time?"Paused":"Ready";
+ $("stable").textContent=!r?"Not tested":r.over?"Overrange":r.steady?"Steady":"Transient";
+ $("stable").className=r?.steady?"yes":"";
+ $("start").textContent=time?"▶ Resume":"▶ Start";
+ $("playback").textContent=replaying?"Ⅱ Replay":"▶ Replay";
+ const warnings=b?.warnings?.slice()||[];
+ if(r?.over)warnings.push("Electronic pressure transmitter overrange.");
+ if(r?.manOver)warnings.push("Independent manometer exceeds ±500 mm.");
+ $("warning").hidden=!warnings.length;
+ $("warning").textContent=warnings.join(" ");
+ lock();updateInspector();
+}
+function selectHistory(i){
+ if(!history.length)return;
+ running=false;replayIndex=clamp(Math.round(i),0,history.length-1);
+ replayCache=null;
+ const r=currentRow();
+ $("liveValveOut").value=r.valve_percent+"%";
+ $("liveRPMOut").value=r.rpm+" rpm";
+ $("liveValve").value=r.valve_percent;
+ $("liveRPM").value=r.rpm;
+ $("valve").value=r.valve_percent;
+ $("rpm").value=r.rpm;
+ $("valveOut").value=r.valve_percent+"%";
+ $("rpmOut").value=r.rpm+" rpm";
+ $("length").value=r.length_m;
+ refresh();
+}
+function goLive(){
+ replaying=false;replayIndex=-1;replayCache=null;
+ $("valve").value=lastValve;$("rpm").value=lastRPM;
+ $("length").value=cfg.L;
+ updateControls();refresh();
+}
+$("timeline").oninput=e=>{
+ replaying=false;selectHistory(+e.target.value);
+};
+$("latestButton").onclick=goLive;
+$("playback").onclick=()=>{
+ if(!history.length){message("Run an experiment before replaying.");return}
+ if(replaying){replaying=false;displayReadings();return}
+ running=false;
+ if(replayIndex<0||replayIndex===history.length-1)selectHistory(0);
+ replaying=true;replayAccum=0;displayReadings();
+};
+
+/* ============================================================
+   EMBEDDED WEBGL 3D VIEWER
+   Procedural geometry, smooth normals and metallic shading.
+   ============================================================ */
+const canvas=$("gl"),hud=$("hud");
+let gl=null,program=null,buffer=null;
+let vertices=[],groups=[],objects=[],paths=[],tags=[],hits=[];
+let group=null,dirty=true;
+const A=(a,b)=>a.map((v,i)=>v+b[i]);
+const B=(a,b)=>a.map((v,i)=>v-b[i]);
+const K=(a,t)=>a.map(v=>v*t);
+const norm=a=>K(a,1/(Math.hypot(...a)||1));
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],
+ a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const mid=(a,b)=>K(A(a,b),.5);
+const lerp=(a,b,t)=>A(a,K(B(b,a),t));
+const color=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)/255);
+const STEEL="#b6c5ce",DARK="#496172",BRASS="#b98743",
+ BLUE="#277fa9",MOTOR="#267e73",YELLOW="#e7ac2a",BLACK="#253c49";
+let W=900,H=500,S=80;
+let camera={target:[5.25,1,0],yaw:-.12,pitch:.23,span:11.7,px:0,py:0};
+let destination=null;
+let pointers=new Map(),gesture=null;
+let assemblyAngle=0;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const presets={
+ full:[[5.25,1,0],11.7,-.12,.23],
+ pump:[[.88,.32,.18],.93,.66,.32],
+ tank:[[.31,.53,-.08],1.15,-.56,.28],
+ meter:[[.88,1.06,.16],1.58,-.3,.12],
+ test:[[6.3,1.19,0],8.4,-.08,.11],
+ manometer:[[5.85,.98,.28],2.02,-.1,.08],
+ panel:[[7.15,.87,.23],1.65,-.23,.12]
+};
+function initGL(){
+ try{
+  gl=canvas.getContext("webgl",{antialias:true,alpha:true,stencil:true,preserveDrawingBuffer:true});
+  if(!gl)throw Error("WebGL unavailable");
+  function shader(type,source){
+   const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+   return s;
+  }
+  const vs=shader(gl.VERTEX_SHADER,`
+  attribute vec3 pos;
+  attribute vec3 nor;
+  attribute vec3 col;
+  uniform vec3 target;
+  uniform vec2 angles;
+  uniform vec2 factor;
+  uniform vec2 offset;
+  uniform vec3 shift;
+  uniform float spin;
+  uniform float outline;
+  uniform float shadow;
+  varying vec3 N;
+  varying vec3 C;
+  varying vec3 P;
+  void main(){
+   vec3 p=pos;
+   vec3 n=nor;
+   if(abs(spin)>0.000001){
+    float a=cos(spin),b=sin(spin);
+    vec2 yz=p.yz-vec2(0.285,0.17);
+    p.yz=vec2(a*yz.x-b*yz.y,b*yz.x+a*yz.y)+vec2(0.285,0.17);
+    n.yz=vec2(a*n.y-b*n.z,b*n.y+a*n.z);
+   }
+   p+=shift+normalize(n)*outline;
+   P=p;
+   if(shadow>0.5){
+    p.x+=p.y*0.23;
+    p.z-=p.y*0.18;
+    p.y=0.004;
+   }
+   p-=target;
+   float c=cos(angles.x),s=sin(angles.x);
+   float x=c*p.x-s*p.z;
+   float z=s*p.x+c*p.z;
+   float y=cos(angles.y)*p.y-sin(angles.y)*z;
+   float depth=sin(angles.y)*p.y+cos(angles.y)*z;
+   gl_Position=vec4(x*factor.x+offset.x,y*factor.y+offset.y,-depth/45.0,1.0);
+   N=n;C=col;
+  }`);
+  const fs=shader(gl.FRAGMENT_SHADER,`
+  precision highp float;
+  varying vec3 N;
+  varying vec3 C;
+  varying vec3 P;
+  uniform vec2 angles;
+  uniform float metal;
+  uniform float alpha;
+  uniform float highlight;
+  uniform float night;
+  uniform float shadow;
+  uniform float clipPart;
+  uniform float outline;
+  void main(){
+   if(clipPart>0.5 && P.z>(clipPart>1.5?-0.12:0.17))discard;
+   if(outline>0.0){gl_FragColor=vec4(0.93,0.47,0.08,1.0);return;}
+   if(shadow>0.5){gl_FragColor=vec4(0.08,0.15,0.21,0.20);return;}
+   vec3 n=normalize(N);
+   vec3 v=normalize(vec3(sin(angles.x)*cos(angles.y),
+    sin(angles.y),cos(angles.x)*cos(angles.y)));
+   if(dot(n,v)<0.0)n=-n;
+   vec3 l=normalize(vec3(-0.38,0.87,0.62));
+   vec3 l2=normalize(vec3(0.71,0.32,-0.44));
+   float diff=max(dot(n,l),0.0);
+   float fill=max(dot(n,l2),0.0);
+   vec3 h=normalize(l+v);
+   float spec=pow(max(dot(n,h),0.0),mix(20.0,75.0,metal));
+   float rim=pow(1.0-max(dot(n,v),0.0),3.0);
+   vec3 refl=reflect(-v,n);
+   float strip=pow(max(0.0,1.0-abs(refl.y-0.45)*5.0),3.0);
+   vec3 base=C*(0.46+0.51*diff+0.17*fill);
+   base+=vec3(0.85,0.93,1.0)*(spec*(0.12+metal*0.50)+rim*0.13+strip*metal*0.18);
+   base=mix(base,base*vec3(0.66,0.79,0.94),night);
+   base+=highlight*0.02;
+   gl_FragColor=vec4(base,alpha);
+  }`);
+  program=gl.createProgram();
+  gl.attachShader(program,vs);gl.attachShader(program,fs);
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  ["pos","nor","col"].forEach((name,i)=>{
+   const a=gl.getAttribLocation(program,name);
+   gl.enableVertexAttribArray(a);
+   gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,i*12);
+  });
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.BLEND);
+  gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ }catch(e){
+  gl=null;$("fallback").checked=true;
+  message("WebGL error: "+e.message);
+ }
+}
+function begin(tag,layer="equipment",metal=.5,alpha=1,part="",shift=[0,0,0]){
+ group={tag,layer,metal,alpha,part,shift,start:vertices.length/9,count:0};
+ groups.push(group);
+}
+const FRONT=new Set(["SM-301","PDT-301","PDI-301","DAQ-301","VFD-301","WI-301"]);
+function fwd(p){return p[0]>4.8&&p[2]>.2?[p[0],p[1],p[2]+.26]:p}
+function fwdG(p,g){return FRONT.has(g.tag)?fwd(p):p}
+function vertex(p,n,c){
+ p=fwdG(p,group);
+ vertices.push(...p,...n,...c);group.count++;
+}
+function triangle(a,b,c,n,col){
+ vertex(a,n,col);vertex(b,n,col);vertex(c,n,col);
+}
+function quad(a,b,c,d,col){
+ const n=norm(cross(B(b,a),B(c,a))),rgb=color(col);
+ triangle(a,b,c,n,rgb);triangle(a,c,d,n,rgb);
+}
+function box(p,size,col){
+ const v=[];
+ for(const y of [-1,1])for(const z of [-1,1])for(const x of [-1,1])
+  v.push(A(p,[x*size[0]/2,y*size[1]/2,z*size[2]/2]));
+ const faces=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]];
+ faces.forEach(f=>quad(...f.map(i=>v[i]),col));
+ objects.push({p,size,col,group});
+}
+function cylinder(a,b,r,col,n=36,r2=r){
+ const axis=B(b,a),length=Math.hypot(...axis);
+ if(length<1e-8)return;
+ const u=norm(axis);
+ const v=norm(cross(u,Math.abs(u[1])<.9?[0,1,0]:[1,0,0]));
+ const w=cross(u,v),rgb=color(col);
+ const radial=t=>A(K(v,Math.cos(t)),K(w,Math.sin(t)));
+ for(let i=0;i<n;i++){
+  const m=radial(i*2*PI/n),k=radial((i+1)*2*PI/n);
+  const nm=norm(A(m,K(u,(r-r2)/length)));
+  const nk=norm(A(k,K(u,(r-r2)/length)));
+  const p=A(a,K(m,r)),q=A(a,K(k,r));
+  const s=A(b,K(k,r2)),t=A(b,K(m,r2));
+  vertex(p,nm,rgb);vertex(q,nk,rgb);vertex(s,nk,rgb);
+  vertex(p,nm,rgb);vertex(s,nk,rgb);vertex(t,nm,rgb);
+  triangle(a,q,p,K(u,-1),rgb);triangle(b,t,s,u,rgb);
+ }
+ objects.push({a,b,r,col,group});
+}
+function tube(points,r,col,n=20){
+ if(points.length<2)return;
+ const rings=[],rgb=color(col);
+ let previous=null;
+ for(let i=0;i<points.length;i++){
+  const u=norm(B(points[Math.min(i+1,points.length-1)],points[Math.max(i-1,0)]));
+  let v=previous?norm(B(previous,K(u,u.reduce((s,x,j)=>s+x*previous[j],0)))):
+  norm(cross(u,Math.abs(u[1])<.9?[0,1,0]:[1,0,0]));
+  if(Math.hypot(...v)<.5)v=norm(cross(u,[0,0,1]));
+  const w=cross(u,v);
+  previous=v;
+  const ring=[];
+  for(let j=0;j<n;j++){
+   const t=j*2*PI/n;
+   const normal=A(K(v,Math.cos(t)),K(w,Math.sin(t)));
+   ring.push({p:A(points[i],K(normal,r)),n:normal});
+  }
+  rings.push(ring);
+ }
+ for(let i=0;i<rings.length-1;i++){
+  for(let j=0;j<n;j++){
+   const k=(j+1)%n;
+   const a=rings[i][j],b=rings[i][k],c=rings[i+1][k],d=rings[i+1][j];
+   for(const v of [a,b,c,a,c,d])vertex(v.p,v.n,rgb);
+  }
+  objects.push({a:points[i],b:points[i+1],r,col,group});
+ }
+}
+function route(points,r,col,flow=false){
+ const p=[points[0]];
+ for(let i=1;i<points.length-1;i++){
+  const a=points[i-1],b=points[i],c=points[i+1];
+  const l1=Math.hypot(...B(b,a)),l2=Math.hypot(...B(c,b));
+  if(l1<1e-8||l2<1e-8)continue;
+  const dist=Math.min(r*3,l1*.38,l2*.38);
+  const start=lerp(b,a,dist/l1),end=lerp(b,c,dist/l2);
+  p.push(start);
+  for(let j=1;j<=8;j++){
+   const t=j/8;
+   p.push(A(A(K(start,(1-t)**2),K(b,2*t*(1-t))),K(end,t*t)));
+  }
+ }
+ p.push(points.at(-1));tube(p,r,col);
+ if(flow)paths.push(p);
+}
+function ring(p,R,r,col,axis="y",count=32){
+ const pts=[];
+ for(let i=0;i<=count;i++){
+  const t=2*PI*i/count;
+  pts.push(axis==="y"?A(p,[R*Math.cos(t),0,R*Math.sin(t)]):
+   axis==="x"?A(p,[0,R*Math.cos(t),R*Math.sin(t)]):
+   A(p,[R*Math.cos(t),R*Math.sin(t),0]));
+ }
+ tube(pts,r,col,8);
+}
+function flange(x,y,z,r){
+ for(const dx of [-.013,.013])
+  cylinder([x+dx-.006,y,z],[x+dx+.006,y,z],r*1.9,STEEL,24);
+ cylinder([x-.007,y,z],[x+.007,y,z],r*1.58,BLACK);
+ for(let i=0;i<6;i++){
+  const t=i*PI/3,yy=y+r*1.5*Math.cos(t),zz=z+r*1.5*Math.sin(t);
+  cylinder([x-.027,yy,zz],[x+.027,yy,zz],.0035,DARK,6);
+  cylinder([x-.03,yy,zz],[x-.022,yy,zz],.005,STEEL,6);
+ }
+}
+function handwheel(p,R,col){
+ ring(p,R,R*.09,col,"y",28);
+ for(let j=0;j<4;j++){
+  const a=j*PI/2;
+  cylinder(p,A(p,[R*Math.cos(a),0,R*Math.sin(a)]),R*.055,col,8);
+ }
+ cylinder(A(p,[0,-.009,0]),A(p,[0,.009,0]),R*.18,DARK,10);
+}
+function valveBody(x,y,z,on){
+ cylinder([x-.035,y,z],[x+.035,y,z],.029,on?"#168774":"#536f80");
+ cylinder([x-.048,y,z],[x-.033,y,z],.028,BRASS,8);
+ cylinder([x+.033,y,z],[x+.048,y,z],.028,BRASS,8);
+ cylinder([x,y,z],[x,y+.05,z],.008,STEEL);
+ box([x,y+.052,z],[on?.093:.016,.014,on?.016:.093],
+ on?"#1aa282":"#c85a39");
+}
+function tag(id,p,offset=-20){tags.push({id,p:fwd(p),offset})}
+function bolt(p,axis=[0,1,0],r=.007){
+ cylinder(p,A(p,K(axis,.012)),r,STEEL,6);
+}
+function gauge(p){
+ const [x,y,z]=p;
+ cylinder([x,y-.085,z],[x,y,z],.006,BRASS);
+ cylinder([x,y,z-.02],[x,y,z+.02],.043,DARK,28);
+ cylinder([x,y,z+.02],[x,y,z+.024],.038,"#f1f6f5",28);
+ ring([x,y,z+.025],.039,.003,STEEL,"z");
+ for(let i=0;i<=10;i++){
+  const t=(.75+i*.15)*PI;
+  cylinder([x+.028*Math.cos(t),y+.028*Math.sin(t),z+.026],
+  [x+.034*Math.cos(t),y+.034*Math.sin(t),z+.026],.0008,BLACK,5);
+ }
+}
+function buildScene(){
+ vertices=[];groups=[];objects=[];paths=[];tags=[];
+ const c=shownConfig(),idx=DIAMS.indexOf(c.D),Y=.85+idx*.22;
+ const activeColor=c.material==="copper"?"#bf7744":
+ c.material==="steel"?"#849ba6":"#159eac";
+
+ // Laboratory floor, walls, panels and service rails
+ begin("ROOM","room",.05);
+ box([5.25,-.055,0],[20,.1,12],"#c6d4db");
+ for(let i=-4;i<=15;i++)box([i,.0001,0],[.003,.002,11],"#a7b9c4");
+ for(let i=-5;i<=5;i++)box([5.25,.0001,i],[19,.002,.003],"#a7b9c4");
+ box([5.25,2.4,-2.4],[20,4.8,.08],"#dce6e9");
+ box([5.25,.15,-2.32],[20,.3,.05],"#829ba9");
+ for(let i=-2;i<=13;i+=2){
+  box([i,2.15,-2.34],[.035,4.3,.03],"#c1d1d9");
+  box([i+.55,3.05,-2.32],[1.05,.06,.05],"#f7fbfc");
+ }
+
+ // Structural frame
+ begin("FR-301","frame",.82);
+ for(const z of [-.4,.4]){
+  for(const y of [.1,.69,1.86])box([5.25,y,z],[10.5,.043,.043],STEEL);
+ }
+ for(const x of [.04,1.15,2.35,3.35,4.35,5.35,6.45,7.45,8.45,9.45,10.46]){
+  for(const z of [-.4,.4]){
+   box([x,.99,z],[.04,1.78,.04],STEEL);
+   cylinder([x,.02,z],[x,.115,z],.014,DARK,12);
+   cylinder([x,0,z],[x,.021,z],.046,BLACK,18);
+   cylinder([x,.068,z],[x,.083,z],.022,STEEL,6);
+   for(const y of [.69,1.86]){
+    box([x,y,z],[.074,.07,.051],"#8da1ad");
+    cylinder([x,y,z+.025],[x,y,z+.038],.007,DARK,6);
+   }
+  }
+  box([x,.69,0],[.04,.04,.84],STEEL);
+  box([x,1.86,0],[.04,.04,.84],STEEL);
+ }
+ for(const x of [.04,4.35,8.45]){
+  cylinder([x,.12,-.4],[x+1.1,.68,-.4],.012,DARK,8);
+  cylinder([x,.68,-.4],[x+1.1,.12,-.4],.012,DARK,8);
+ }
+ box([.59,.115,0],[1.15,.05,.8],"#899eaa");
+
+ // Reservoir: visible water, perforated baffle, nozzles and sight scale
+ begin("TK-301","equipment",.75);
+ for(const y of [.14,.165,.815,.84])ring([.28,y,-.12],.222,.012,STEEL);
+ cylinder([.28,.13,-.12],[.28,.15,-.12],.225,STEEL,40);
+ cylinder([.28,.84,-.12],[.28,.856,-.12],.23,STEEL,40);
+ cylinder([.28,.856,-.12],[.28,.91,-.12],.023,STEEL);
+ cylinder([.28,.91,-.12],[.28,.92,-.12],.035,DARK);
+ for(let i=0;i<6;i++){
+  const x=.28+.224*Math.cos(i*PI/3),z=-.12+.224*Math.sin(i*PI/3);
+  cylinder([x,.14,z],[x,.84,z],.0055,STEEL,8);
+ }
+ box([.252,.48,-.12],[.009,.48,.34],"#8ea4b4");
+ for(let i=0;i<12;i++)
+  box([.275,.21+i*.045,.105],[i%2?.022:.044,.0025,.004],DARK);
+ cylinder([.46,.285,-.02],[.50,.285,-.02],.024,STEEL);
+ cylinder([.16,.85,-.12],[.16,.89,-.12],.03,STEEL);
+ begin("TK-301","equipment",.05,.58);
+ cylinder([.28,.155,-.12],[.28,.66,-.12],.211,"#379fce",48);
+ begin("TK-301","equipment",.15,.17);
+ cylinder([.28,.15,-.12],[.28,.83,-.12],.218,"#c9f2ff",48);
+ tag("TK-301",[.28,.86,-.12]);
+
+ // Common baseplate and motor foundation
+ begin("P-301","equipment",.65);
+ box([.85,.155,.17],[.71,.035,.27],DARK);
+ for(const x of [.54,.74,.95,1.14]){
+  for(const z of [.069,.271])bolt([x,.174,z]);
+ }
+ for(const x of [.65,.93,1.09]){
+  box([x,.193,.17],[.067,.055,.15],DARK);
+  for(const z of [.11,.23])bolt([x,.222,z]);
+ }
+
+ // Spiral volute casing: variable-radius swept section around X axis
+ begin("P-301","equipment",.5,1,"Volute");
+ const shaft=[.665,.285,.17];
+ const vol=[];
+ for(let i=0;i<=62;i++){
+  const t=i/62*PI*1.92+.12;
+  const R=.064+.033*i/62;
+  vol.push([.665,.285+R*Math.cos(t),.17+R*Math.sin(t)]);
+ }
+ tube(vol,.026,BLUE,14);
+ cylinder([.625,.285,.17],[.705,.285,.17],.085,BLUE,36);
+ cylinder([.665,.358,.142],[.665,.408,.142],.026,BLUE,24);
+ cylinder([.665,.404,.142],[.665,.419,.142],.034,STEEL,24);
+
+ // Bolted suction cover
+ begin("P-301","equipment",.65,1,"Cover",[-.14,0,0]);
+ cylinder([.599,.285,.17],[.63,.285,.17],.096,"#347fa1",40);
+ ring([.599,.285,.17],.084,.005,STEEL,"x");
+ cylinder([.553,.285,.17],[.6,.285,.17],.031,BLUE,24,.052);
+ flange(.553,.285,.17,.019);
+ for(let i=0;i<10;i++){
+  const a=i*PI/5;
+  cylinder([.586,.285+.081*Math.cos(a),.17+.081*Math.sin(a)],
+  [.607,.285+.081*Math.cos(a),.17+.081*Math.sin(a)],.0065,STEEL,6);
+ }
+ // Impeller, individual curved vanes
+ begin("P-301","equipment",.78,1,"Impeller",[-.06,0,0]);
+ cylinder([.651,.285,.17],[.659,.285,.17],.073,"#b88b47",36);
+ cylinder([.634,.285,.17],[.678,.285,.17],.018,BRASS,20);
+ for(let i=0;i<7;i++){
+  const points=[];
+  for(let j=0;j<=12;j++){
+   const t=i*2*PI/7+j*.065,r=.015+j*.0045;
+   points.push([.646,.285+r*Math.cos(t),.17+r*Math.sin(t)]);
+  }
+  tube(points,.0042,"#d1a651",7);
+ }
+ // Bearings, shaft and mechanical seal
+ begin("P-301","equipment",.8,1,"Seal",[.035,0,0]);
+ cylinder([.699,.285,.17],[.735,.285,.17],.043,"#7a8e9c");
+ for(let i=0;i<4;i++)ring([.708+i*.007,.285,.17],.033,.003,BLACK,"x");
+ begin("P-301","equipment",.75,1,"Bearings",[.065,0,0]);
+ cylinder([.735,.285,.17],[.797,.285,.17],.043,"#4290ac");
+ cylinder([.765,.285,.17],[.783,.285,.17],.048,DARK);
+ begin("CG-301","equipment",.85,1,"Coupling",[.11,0,0]);
+ cylinder([.64,.285,.17],[.91,.285,.17],.012,STEEL);
+ cylinder([.797,.285,.17],[.832,.285,.17],.028,STEEL);
+ cylinder([.832,.285,.17],[.843,.285,.17],.031,BLACK);
+ cylinder([.843,.285,.17],[.879,.285,.17],.028,STEEL);
+
+ // Perforated yellow protective guard made with actual ribs
+ begin("CG-301","equipment",.3,1,"Guard",[.11,0,.2]);
+ for(let i=0;i<=9;i++)ring([.79+i*.01,.285,.17],.055,.0026,YELLOW,"x",20);
+ for(let i=0;i<16;i++){
+  const y=.285+.055*Math.cos(i*PI/8),z=.17+.055*Math.sin(i*PI/8);
+  cylinder([.79,y,z],[.88,y,z],.0023,YELLOW,6);
+ }
+ box([.835,.228,.17],[.104,.01,.12],YELLOW);
+
+ // Finned electric motor and rear fan grille
+ begin("M-301","equipment",.55,1,"Motor",[.17,0,0]);
+ cylinder([.884,.285,.17],[1.105,.285,.17],.072,MOTOR,32);
+ for(let i=0;i<24;i++){
+  const a=i*PI/12;
+  const y=.285+.076*Math.cos(a),z=.17+.076*Math.sin(a);
+  cylinder([.901,y,z],[1.09,y,z],.0046,"#307d72",6);
+ }
+ cylinder([.875,.285,.17],[.9,.285,.17],.083,"#256a63",24);
+ cylinder([1.095,.285,.17],[1.14,.285,.17],.081,"#286c65",28);
+ for(let i=1;i<=7;i++)ring([1.145,.285,.17],.01*i,.0018,STEEL,"x",24);
+ for(let i=0;i<8;i++){
+  const a=i*PI/4;
+  cylinder([1.145,.285,.17],[1.145,.285+.07*Math.cos(a),.17+.07*Math.sin(a)],.002,DARK,6);
+ }
+ box([1.004,.382,.17],[.096,.05,.087],"#27665f");
+ box([1.004,.411,.17],[.105,.009,.096],"#3d8177");
+ for(const x of [.965,1.045])for(const z of [.135,.205])bolt([x,.414,z]);
+ route([[1.055,.378,.17],[1.17,.378,.17],[1.17,.125,.17],[1.17,.125,-.35],[7.04,.125,-.35],[7.04,.55,.15]],.006,BLACK);
+ tag("P-301",[.655,.365,.23],-26);
+ tag("M-301",[1.005,.354,.22],-27);
+ tag("CG-301",[.835,.245,.22],32);
+
+ // Main suction and discharge circuit
+ begin("P-301","pipes",.85);
+ route([[.46,.285,-.02],[.51,.285,-.02],[.51,.285,.17],[.553,.285,.17]],.018,STEEL,true);
+ route([[.665,.419,.142],[.665,.47,.142],[.86,.47,.142],[.86,.61,.142]],.016,STEEL,true);
+ begin("FV-301","pipes",.6);
+ cylinder([.71,.47,.142],[.804,.47,.142],.033,BRASS);
+ flange(.715,.47,.142,.014);
+ flange(.8,.47,.142,.014);
+ cylinder([.757,.47,.142],[.757,.555,.142],.008,STEEL);
+ cylinder([.757,.488,.142],[.757,.515,.142],.022,BRASS);
+ handwheel([.757,.56,.142],.046,"#e17528");
+ tag("FV-301",[.757,.56,.142],-25);
+
+ // Suction and discharge mechanical dial indicators
+ begin("PI-301","instruments",.5);
+ route([[.51,.285,.10],[.51,.355,.10],[.53,.355,.25]],.004,BRASS);
+ gauge([.53,.44,.25]);
+ tag("PI-301",[.53,.49,.25],-17);
+ begin("PI-302","instruments",.5);
+ route([[.665,.435,.142],[.665,.45,.30]],.004,BRASS);
+ gauge([.665,.535,.30]);
+ tag("PI-302",[.665,.58,.30],-20);
+
+ // Flowmeter, connected in series
+ begin("FT-301","instruments",.6);
+ cylinder([.86,.585,.142],[.86,.625,.142],.041,BRASS,12);
+ cylinder([.86,1.035,.142],[.86,1.075,.142],.049,BRASS,12);
+ for(const x of [.815,.905])
+  cylinder([x,.62,.142],[x,1.04,.142],.0035,STEEL,8);
+ box([.925,.83,.142],[.024,.41,.008],"#e2e9e9");
+ for(let i=0;i<=25;i++)
+  box([.921,.63+.016*i,.149],[i%5?.009:.019,.0013,.002],DARK);
+ begin("FT-301","instruments",.1,.25);
+ cylinder([.86,.62,.142],[.86,1.04,.142],.018,"#80d0df",28,.033);
+ paths.push([[.86,.61,.142],[.86,1.06,.142]]);
+ tag("FT-301",[.86,.84,.142],-24);
+
+ begin("TT-301","pipes",.85);
+ route([[.86,1.06,.142],[.86,1.69,.142],[1.025,1.69,.142],[1.025,1.69,0],[1.025,1.51,0]],.016,STEEL,true);
+ cylinder([.86,1.34,.142],[.761,1.34,.142],.008,STEEL);
+ begin("TT-301","instruments",.4);
+ box([.72,1.34,.142],[.09,.072,.066],"#147b7a");
+ box([.72,1.34,.18],[.078,.048,.01],BLACK);
+ tag("TT-301",[.72,1.39,.142]);
+
+ // Common header and interchangeable sections
+ begin("MF-301","pipes",.8);
+ route([[1.025,.85,0],[1.025,1.51,0]],.018,STEEL);
+ if(Y<1.51)paths.push([[1.025,1.51,0],[1.025,Y,0]]);
+ begin("MF-302","pipes",.8);
+ route([[10.39,.85,0],[10.39,1.51,0]],.018,STEEL);
+ if(Y>.85)paths.push([[10.39,Y,0],[10.39,.85,0]]);
+ for(let i=0;i<4;i++){
+  const y=.85+i*.22,on=i===idx,tagName="TS-301"+LETTERS[i];
+  const r=.006+DIAMS[i]/2000;
+  begin(tagName,"pipes",c.material==="polymer"?.18:.75);
+  const col=on?activeColor:c.material==="copper"?"#a76c49":"#91a7b5";
+  route([[1.025,y,0],[1.12,y,0]],.016,STEEL,on);
+  cylinder([1.12,y,0],[1.2,y,0],.016,col,20,r);
+  route([[1.2,y,0],[10.2,y,0]],r,col,on);
+  cylinder([10.2,y,0],[10.29,y,0],r,col,20,.016);
+  route([[10.29,y,0],[10.39,y,0]],.016,STEEL,on);
+  if(on){
+   paths.push([[1.12,y,0],[1.2,y,0]]);
+   paths.push([[10.2,y,0],[10.29,y,0]]);
+  }
+  valveBody(1.077,y,0,on);valveBody(10.34,y,0,on);
+  flange(1.16,y,0,r);flange(10.243,y,0,r);
+  for(const x of SUPPORTS){
+   const xx=1.2+x;
+   cylinder([xx,y,-.36],[xx,y,-.023],.008,DARK,8);
+   ring([xx,y,0],r+.002,.0035,BLACK,"x",16);
+   ring([xx,y,0],r+.006,.003,STEEL,"x",16);
+   box([xx,y,-.35],[.038,.055,.032],DARK);
+  }
+  for(let j=0;j<TAPS.length;j++){
+   const x=1.2+TAPS[j],sel=on&&(j===0||TAPS[j]===3.5+c.L);
+   cylinder([x,y,0],[x,y,.044],.005,BRASS,10);
+   cylinder([x,y,.025],[x,y,.036],.009,sel?"#eb832a":BRASS,6);
+   cylinder([x,y,.042],[x,y,.049],.006,DARK,8);
+  }
+  tag(tagName,[2.4,y,.03],-11);
+ }
+ begin("FR-301","frame",.8);
+ for(const x of SUPPORTS)box([1.2+x,1.18,-.36],[.022,1.02,.024],STEEL);
+ begin("MF-302","pipes",.82);
+ route([[10.39,.85,0],[10.39,.27,0],[10.39,.27,-.29],
+ [.58,.27,-.29],[.58,1,-.29],[.16,1,-.29],[.16,1,-.12],[.16,.4,-.12]],.016,STEEL,true);
+
+ // Separate high/low impulse lines and instrument manifold
+ const tx=4.7,lx=4.7+c.L;
+ begin("SM-301","instruments",.7);
+ box([5.05,.58,.26],[.25,.12,.08],"#688796");
+ route([[tx,Y,.049],[tx,Y,.15],[tx,.62,.15],[4.99,.62,.26]],.005,"#da6b2a");
+ route([[lx,Y,.049],[lx,Y,.17],[lx,.54,.17],[5.2,.54,.17],[5.11,.54,.26]],.005,"#247db0");
+ for(const x of [4.97,5.05,5.13]){
+  cylinder([x,.58,.29],[x,.58,.337],.009,BRASS);
+  ring([x,.58,.339],.022,.003,x===4.97?"#c9592d":"#2874a4","z",18);
+ }
+ tag("SM-301",[5.05,.55,.26],33);
+
+ begin("PDT-301","instruments",.54);
+ cylinder([5.55,.60,.205],[5.55,.60,.32],.093,"#277faa",32);
+ cylinder([5.55,.60,.32],[5.55,.60,.335],.086,DARK,32);
+ box([5.55,.60,.342],[.125,.063,.012],"#173b42");
+ box([5.55,.478,.26],[.115,.066,.08],STEEL);
+ for(const x of [5.515,5.585])
+  cylinder([x,.47,.26],[x,.54,.26],.012,STEEL);
+ route([[4.99,.62,.26],[5.38,.62,.26],[5.38,.48,.26],[5.5,.48,.26]],.005,"#d96a27");
+ route([[5.11,.54,.26],[5.32,.54,.26],[5.32,.445,.26],[5.6,.445,.26],[5.6,.48,.26]],.005,"#247db0");
+ tag("PDT-301",[5.55,.70,.3],-24);
+
+ begin("PDI-301","instruments",.35);
+ box([6.25,1.02,.25],[.36,1.12,.032],"#e4edf0");
+ for(const x of [6.069,6.431])
+  box([x,1.02,.26],[.018,1.14,.044],DARK);
+ for(const y of [.46,1.58])
+  box([6.25,y,.26],[.37,.018,.044],DARK);
+ for(let i=0;i<=100;i++){
+  const y=.7+i*.005;
+  box([6.246,y,.272],[i%10?.013:.035,.001,.002],DARK);
+ }
+ route([[4.99,.62,.26],[4.99,.41,.31],[6.17,.41,.31],[6.17,.51,.31]],.005,"#d96a27");
+ route([[5.11,.54,.26],[5.11,.35,.34],[6.33,.35,.34],[6.33,.51,.31]],.005,"#247db0");
+ begin("PDI-301","instruments",.15,.35);
+ route([[6.17,.51,.31],[6.17,1.46,.31],[6.33,1.46,.31],[6.33,.51,.31]],.012,"#9accdf");
+ tag("PDI-301",[6.25,1.53,.31],-25);
+
+ // Electrical and DAQ enclosure
+ begin("DAQ-301","instruments",.35);
+ box([7.15,.88,.262],[.88,.84,.1],"#98b0bd");
+ box([7.15,.88,.316],[.842,.805,.022],"#d7e1e6");
+ box([7.15,.71,.336],[.65,.19,.025],DARK);
+ for(const x of [6.83,7.47])for(const y of [.54,1.23])
+  cylinder([x,y,.33],[x,y,.347],.009,DARK,6);
+ for(let i=0;i<5;i++){
+  const x=6.94+i*.103;
+  cylinder([x,.553,.337],[x,.553,.367],.023,
+  ["#169568","#d84f35","#ebb84b","#1479a3","#087c6c"][i],18);
+ }
+ begin("VFD-301","instruments",.4);
+ box([6.964,1.061,.34],[.33,.29,.055],"#31576a");
+ box([6.964,1.115,.376],[.265,.105,.016],BLACK);
+ for(let i=0;i<3;i++)for(let j=0;j<2;j++)
+  box([6.887+i*.078,.975+j*.039,.375],[.059,.026,.012],"#62899c");
+ tag("VFD-301",[6.96,1.24,.34]);
+ begin("FR-301","frame",.8);box([6.25,.69,.455],[.3,.04,.08],DARK);box([7.15,.69,.45],[.7,.04,.06],DARK);box([5.05,.635,.45],[.06,.15,.06],DARK);box([5.55,.65,.44],[.06,.12,.05],DARK);
+ begin("WI-301","instruments",.4);
+ box([7.32,1.06,.34],[.27,.23,.05],"#344e5e");
+ box([7.32,1.09,.37],[.22,.085,.02],BLACK);
+ tag("WI-301",[7.32,1.21,.34]);
+ tag("DAQ-301",[7.15,.58,.34],29);
+ begin("DAQ-301","instruments",.1);
+ for(let i=0;i<4;i++){
+  route([[6.91+i*.08,.46,.23],[6.91+i*.08,.22,.23],
+   [6.91+i*.08,.22,-.35]],.005,BLACK);
+ }
+ if(gl){
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
+ }
+ dirty=true;
+}
+
+/* Camera model shared by WebGL, labels, flow and selection.
+   Positive local z is towards the viewer.
+   Horizontal mouse drag decreases yaw.
+   Downward drag increases pitch. */
+function project(p){
+ const a=B(p,camera.target);
+ const x=a[0]*Math.cos(camera.yaw)-a[2]*Math.sin(camera.yaw);
+ const z=a[0]*Math.sin(camera.yaw)+a[2]*Math.cos(camera.yaw);
+ return[W/2+camera.px+x*S,
+ H/2+camera.py-(a[1]*Math.cos(camera.pitch)-z*Math.sin(camera.pitch))*S,
+ a[1]*Math.sin(camera.pitch)+z*Math.cos(camera.pitch)];
+}
+function prepare(c){
+ const rect=c.getBoundingClientRect();
+ const w=Math.max(1,rect.width),h=Math.max(1,rect.height);
+ const k=Math.min(devicePixelRatio||1,2);
+ if(c.width!==Math.round(w*k)||c.height!==Math.round(h*k)){
+  c.width=Math.round(w*k);c.height=Math.round(h*k);
+ }
+ const ctx=c.getContext("2d");ctx.setTransform(k,0,0,k,0,0);
+ return{ctx,w,h};
+}
+function visible(o){
+ if(o.layer==="room"&&!$("showRoom").checked)return false;
+ if(o.layer==="frame"&&!$("showFrame").checked)return false;
+ if(o.layer==="pipes"&&!$("showPipes").checked)return false;
+ if(o.layer==="instruments"&&!$("showInstruments").checked)return false;
+ if(isolate&&o.tag!==selected&&o.layer!=="room"){
+  const pumpTags=["P-301","M-301","CG-301","PI-301","PI-302"];
+  if(!(pumpTags.includes(selected)&&pumpTags.includes(o.tag)))return false;
+ }
+ if(cutaway&&!exploded&&(o.part==="Cover"||o.part==="Guard"))return false;
+ return true;
+}
+function tagPos(t){const s={"M-301":[.17,0,0],"CG-301":[.11,0,.2]}[t.id];return exploded&&s?A(t.p,s):t.p}
+function drawGL(){
+ if(!gl)return;
+ const k=Math.min(devicePixelRatio||1,2);
+ const ww=Math.round(W*k),hh=Math.round(H*k);
+ if(canvas.width!==ww||canvas.height!==hh){
+  canvas.width=ww;canvas.height=hh;
+ }
+ gl.viewport(0,0,ww,hh);
+ gl.clearColor(0,0,0,0);
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
+ gl.useProgram(program);
+ const location=name=>gl.getUniformLocation(program,name);
+ gl.uniform3fv(location("target"),camera.target);
+ gl.uniform2f(location("angles"),camera.yaw,camera.pitch);
+ gl.uniform2f(location("factor"),2*S/W,2*S/H);
+ gl.uniform2f(location("offset"),2*camera.px/W,-2*camera.py/H);
+ gl.uniform1f(location("night"),night?1:0);
+ gl.uniform1f(location("outline"),0);
+ function draw(o,shadow=false){
+  if(!visible(o)||!o.count)return;
+  gl.uniform3fv(location("shift"),exploded?o.shift:[0,0,0]);
+  gl.uniform1f(location("metal"),o.metal);
+  gl.uniform1f(location("alpha"),o.alpha);
+  gl.uniform1f(location("spin"),o.part==="Impeller"?assemblyAngle:0);
+  gl.uniform1f(location("shadow"),shadow?1:0);
+  gl.uniform1f(location("clipPart"),cutaway&&currentCamera==="tank"&&o.tag==="TK-301"?2:cutaway&&!exploded&&o.part==="Volute"?1:0);
+  gl.uniform1f(location("highlight"),
+   selectedPart?Number(o.part===selectedPart):Number(o.tag===selected&&selected!=="H-301"));
+  gl.drawArrays(gl.TRIANGLES,o.start,o.count);
+ }
+ gl.depthMask(true);
+ groups.filter(o=>o.layer==="room").forEach(o=>draw(o));
+ if($("showRoom").checked&&!night){
+  gl.depthMask(false);
+  gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.EQUAL,0,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.INCR);groups.filter(o=>o.layer!=="room"&&o.alpha===1).forEach(o=>draw(o,true));gl.disable(gl.STENCIL_TEST);
+  gl.depthMask(true);
+ }
+ groups.filter(o=>o.layer!=="room"&&o.alpha===1).forEach(o=>draw(o));
+ gl.depthMask(false);
+ groups.filter(o=>o.alpha<1).forEach(o=>draw(o));
+ const pick=groups.filter(o=>selectedPart?o.part===selectedPart:selected!=="H-301"&&o.tag===selected);
+ if(pick.length){
+  gl.clear(gl.STENCIL_BUFFER_BIT);gl.enable(gl.STENCIL_TEST);gl.disable(gl.DEPTH_TEST);
+  gl.stencilFunc(gl.ALWAYS,1,255);gl.stencilOp(gl.REPLACE,gl.REPLACE,gl.REPLACE);
+  gl.colorMask(false,false,false,false);pick.forEach(o=>draw(o));gl.colorMask(true,true,true,true);
+  gl.stencilFunc(gl.NOTEQUAL,1,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.KEEP);
+  gl.uniform1f(location("outline"),2.5/S);pick.forEach(o=>draw(o));
+  gl.uniform1f(location("outline"),0);gl.disable(gl.STENCIL_TEST);gl.enable(gl.DEPTH_TEST);
+ }
+ gl.depthMask(true);
+}
+function drawRig(){
+ if(active!=="lab")return;
+ const {ctx:g,w,h}=prepare(hud);
+ W=w;H=h;
+ const minHeight=currentCamera==="full"?3.0:
+ currentCamera==="test"?1.45:camera.span*.92;
+ S=Math.min(W*.94/camera.span,H*.91/minHeight)*camera.zoom;
+ const useGL=gl&&!$("fallback").checked;
+ canvas.style.display=useGL?"block":"none";
+ $("rendererLabel").textContent=useGL?"WebGL 3D":"2D fallback";
+ g.clearRect(0,0,W,H);hits=[];
+ if(useGL&&(dirty||((cutaway||exploded)&&running)))drawGL();
+ dirty=false;
+ const r=currentRow(),b=shownBalance(),c=shownConfig();
+ const y=.85+DIAMS.indexOf(c.D)*.22;
+ const flow=r?.visualizationFlow_Lmin||0;
+ function line(a,b,col,width=1){
+  g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);
+  g.strokeStyle=col;g.lineWidth=width;g.lineCap="round";g.stroke();
+ }
+ function text(p,t,col="#173b55",size=11){
+  g.font="600 "+size+"px Segoe UI,Arial";
+  g.fillStyle=col;g.textAlign="center";g.fillText(t,p[0],p[1]);
+ }
+ if(!useGL){
+  g.fillStyle=night?"#122c40":"#e8f0f4";g.fillRect(0,0,W,H);
+  for(const o of objects){
+   if(!visible(o.group)||o.group.layer==="room")continue;
+   if(o.a)line(project(fwdG(o.a,o.group)),project(fwdG(o.b,o.group)),o.col,Math.max(1,2*o.r*S));
+   else{
+    const p=project(fwdG(o.p,o.group));
+    g.fillStyle=o.col;
+    g.fillRect(p[0]-o.size[0]*S/2,p[1]-o.size[1]*S/2,
+    Math.max(1,o.size[0]*S),Math.max(1,o.size[1]*S));
+   }
+  }
+ }
+ if($("showFlow").checked&&flow>.03&&!isolate&&!["manometer","panel"].includes(currentCamera)){
+  for(const path of paths){
+   const lengths=path.slice(1).map((b,i)=>Math.hypot(...B(b,path[i])));
+   const total=lengths.reduce((s,v)=>s+v,0);
+   if(total<.001)continue;
+   const n=Math.max(1,Math.round(total/.29));
+   for(let i=0;i<n;i++){
+    let t=((i+phase)/n%1)*total,j=0;
+    while(j<lengths.length-1&&t>lengths[j]){t-=lengths[j];j++}
+    const p=project(lerp(path[j],path[j+1],t/(lengths[j]||1)));
+    g.beginPath();g.arc(p[0],p[1],clamp(S*.008,1.5,3.5),0,2*PI);
+    g.fillStyle="#3ce6f5";g.fill();g.strokeStyle="#007c9e";g.lineWidth=.7;g.stroke();
+   }
+  }
+ }
+ if($("showPipes").checked&&!isolate&&!["manometer","panel"].includes(currentCamera)){
+  const a=project([4.7,y,.05]),end=project([4.7+c.L,y,.05]);
+  line(a,end,"#e29537",2);
+  for(const p of [a,end]){
+   g.beginPath();g.arc(p[0],p[1],4,0,2*PI);
+   g.fillStyle="#df722b";g.fill();
+  }
+  if(currentCamera==="test"||S>150){
+   for(let i=0;i<TAPS.length;i++){
+    const p=project([1.2+TAPS[i],y,.05]);
+    text([p[0],p[1]-9],i===0?"H":"L"+i,
+    night?"#fbd395":"#79501d",10);
+   }
+  }
+  for(const x of [2.1,7.7,9.5]){
+   const a=project([x,y,0]),b=project([x+.12,y,0]);
+   const t=Math.atan2(b[1]-a[1],b[0]-a[0]);
+   for(const k of [-.5,.5])
+    line(b,[b[0]-8*Math.cos(t+k),b[1]-8*Math.sin(t+k)],"#006c65",2);
+  }
+ }
+ if($("showInstruments").checked){
+  const delta=finite(r?.manometer_mm)?r.manometer_mm/1000:0;
+  if(!isolate||selected==="PDI-301"){
+   for(const [x,sign] of [[6.17,1],[6.33,-1]]){
+    const foot=project(fwd([x,.51,.31]));
+    const surface=project(fwd([x,.95+sign*delta/2,.31]));
+    line(foot,surface,"#077ea9",clamp(S*.012,2,7));
+    line([surface[0]-4,surface[1]],[surface[0]+4,surface[1]],"#003e69",1);
+   }
+   if(S>150){
+    for(let i=0;i<=10;i++){
+     const p=project(fwd([6.285,.7+i*.05,.33]));
+     text(p,String(i*50-250),"#334c5c",9);
+    }
+   }
+  }
+  if(!isolate||selected==="FT-301"){
+   const floatY=.63+.38*clamp((r?.flow_Lmin||0)/50,0,1);
+   const p=project([.86,floatY,.142]);
+   g.beginPath();g.arc(p[0],p[1],clamp(S*.015,2,7),0,2*PI);
+   g.fillStyle="#e77524";g.fill();
+   if(S>190){
+    for(let i=0;i<=5;i++)text(project([.955,.63+i*.076,.15]),String(i*10),"#244659",10);
+   }
+  }
+  function lcd(pos,t,tag){
+   if(isolate&&selected!==tag)return;
+   const p=project(fwd(pos));
+   const size=clamp(S*.027,9,14);
+   if(S<120)return;
+   g.font="bold "+size+"px Consolas,monospace";
+   const width=g.measureText(t).width+9;
+   g.fillStyle="#102d36";
+   g.fillRect(p[0]-width/2,p[1]-size*.8,width,size*1.55);
+   g.fillStyle="#8bf2c4";g.textAlign="center";g.fillText(t,p[0],p[1]+size*.32);
+  }
+  lcd([5.55,.60,.35],r?(r.over?"OVER":r.pressure_Pa+" Pa"):"PDT-301","PDT-301");
+  lcd([.72,1.34,.19],r?fmt(r.temperature_C,1)+" C":"TT-301","TT-301");
+  lcd([6.964,1.115,.39],(r?.rpm??lastRPM)+" rpm","VFD-301");
+  lcd([7.32,1.09,.39],fmt(b.electrical,1)+" W","WI-301");
+  lcd([7.15,.71,.36],r?fmt(r.flow_Lmin)+" L/min":"DAQ READY","DAQ-301");
+  const sta=stations(b,c);
+  for(const [p0,val,min,max] of [
+   [[.53,.44,.278],sta[1].pressure/1000,-100,100],
+   [[.665,.535,.328],sta[2].pressure/1000,0,200]
+  ]){
+   if(S<150||isolate)continue;
+   const p=project(p0),a=PI*.75+clamp((val-min)/(max-min),0,1)*PI*1.5;
+   const R=.027*S;
+   line(p,[p[0]+R*Math.cos(a),p[1]+R*Math.sin(a)],"#c73f2b",1.6);
+  }
+ }
+
+ // White floating equipment labels with collision avoidance
+ if($("showTags").checked){
+  const occupied=[];
+  const arranged=[...tags].sort((a,b)=>Number(b.id===selected)-Number(a.id===selected));
+  for(const tag of arranged){
+   if(isolate&&tag.id!==selected)continue;
+   const p=project(tagPos(tag));
+   if(p[0]<0||p[0]>W||p[1]<0||p[1]>H)continue;
+   const pipe=tag.id.startsWith("TS-");
+   const i=LETTERS.indexOf(tag.id.at(-1));
+   const name=pipe?tag.id+" · "+DIAMS[i]+" mm":tag.id;
+   g.font="600 11px Segoe UI,Arial";
+   const width=g.measureText(name).width+14;
+   let x=clamp(p[0],width/2+5,W-width/2-5);
+   let yy=clamp(p[1]+tag.offset,42,H-44);
+   let available=false;
+   for(let n=0;n<10;n++){
+    if(!occupied.some(o=>Math.abs(o.x-x)<(o.w+width)/2+4&&Math.abs(o.y-yy)<24)){
+     available=true;break;
+    }
+    yy+=tag.offset>0?24:-24;
+    if(yy<42||yy>H-44)break;
+   }
+   if(!available&&tag.id!==selected)continue;
+   occupied.push({x,y:yy,w:width});
+   line(p,[x,yy],"#607887",1);
+   const chosen=tag.id===selected;
+   g.fillStyle=chosen?"#00776d":"#fffffff2";
+   g.strokeStyle=chosen?"#00645e":"#829ca9";
+   g.lineWidth=1;
+   g.beginPath();
+   if(g.roundRect)g.roundRect(x-width/2,yy-11,width,22,4);
+   else g.rect(x-width/2,yy-11,width,22);
+   g.fill();g.stroke();
+   g.fillStyle=chosen?"white":"#16394e";g.textAlign="center";
+   g.fillText(name,x,yy+4);
+   hits.push({x,y:yy,w:width,h:24,id:tag.id});
+  }
+ }
+ // XYZ orientation gizmo
+ const origin=[W-61,H-57];
+ const axes=[[[1,0,0],"X","#d9534f"],[[0,1,0],"Y","#158c65"],[[0,0,1],"Z","#2079bf"]];
+ const o=project(camera.target);
+ for(const [axis,name,col] of axes){
+  const p=project(A(camera.target,axis));
+  const dx=(p[0]-o[0])/S*29,dy=(p[1]-o[1])/S*29;
+  line(origin,[origin[0]+dx,origin[1]+dy],col,2);
+  text([origin[0]+dx*1.2,origin[1]+dy*1.2],name,col,11);
+ }
+}
+function setCamera(name,smooth=true){
+ const p=presets[name]||presets.full;
+ currentCamera=name;
+ destination={target:[...p[0]],span:p[1],yaw:p[2],pitch:p[3],zoom:1,px:0,py:0};
+ if(!smooth||reduced){
+  camera=destination;destination=null;
+ }
+ document.querySelectorAll("[data-camera]").forEach(b=>b.classList.toggle("on",b.dataset.camera===name));
+ dirty=true;drawRig();
+}
+function focusTag(id){
+ const e=equipment.find(e=>e[0]===id);
+ if(!e)return;
+ setCamera(e[3]);
+ if(id==="H-301")return;
+ const t=tags.find(t=>t.id===id);
+ if(!t)return;
+ const cam=destination||camera;
+ if(id.startsWith("TS-")){
+  cam.target=[5.7,t.p[1],0];cam.span=9.8;
+ }else if(["P-301","M-301","CG-301","PI-301","PI-302"].includes(id)){
+  cam.target=[.85,.31,.17];cam.span=exploded?1.25:.92;
+ }else if(id==="PDI-301"){
+  cam.target=[6.25,1,.29];cam.span=1.55;
+ }else if(id==="PDT-301"){
+  cam.target=[5.55,.59,.28];cam.span=.58;
+ }else if(id==="FT-301"){
+  cam.target=[.86,.83,.142];cam.span=.8;
+ }
+ dirty=true;
+}
+function inspect(id,focus=true){
+ const e=equipment.find(e=>e[0]===id);
+ if(!e)return;
+ selected=id;selectedPart="";
+ $("equipmentPick").value=id;
+ $("inspectTitle").textContent=id+" · "+e[1];
+ $("inspectText").textContent=e[2];
+ $("pumpParts").hidden=!["P-301","M-301","CG-301"].includes(id);
+ if(active!=="lab")showTab("lab");
+ if(focus)focusTag(id);
+ dirty=true;updateInspector();drawRig();
+}
+function updateInspector(){
+ const r=currentRow(),b=shownBalance(),c=shownConfig();
+ if(!b)return;
+ const stat=stations(b,c);
+ let rows=[
+ ["Test pipe",c.D+" mm"],
+ ["Tap spacing",fmt(c.L,1)+" m"],
+ ["Measured flow",r?fmt(r.flow_Lmin)+" L/min":"—"],
+ ["Pressure",r?fmt(r.pressure_Pa,0)+" Pa":"—"]
+ ];
+ if(["P-301","M-301","CG-301","VFD-301","WI-301"].includes(selected)){
+  rows=[
+   ["Speed",(r?.rpm??lastRPM)+" rpm"],
+   ["Pump head",fmt(b.head,3)+" m"],
+   ["Hydraulic power",fmt(b.power)+" W"],
+   ["Electrical estimate",fmt(b.electrical)+" W"],
+   ["Pump efficiency",fmt(b.etaPump*100,1)+"%"]
+  ];
+ }else if(selected==="PDI-301"||selected==="PDT-301"||selected==="SM-301"){
+  rows=[
+   ["Electronic",r?fmt(r.pressure_Pa,0)+" Pa":"—"],
+   ["Reference",r?fmt(r.reference_Pa,1)+" Pa":"—"],
+   ["Water columns",r?fmt(r.manometer_mm,0)+" mm":"—"],
+   ["Difference",r&&finite(r.pressure_Pa)&&finite(r.reference_Pa)?
+   fmt(r.pressure_Pa-r.reference_Pa,1)+" Pa":"—"]
+  ];
+ }else if(selected==="FV-301"){
+  rows=[["Opening",(r?.valve_percent??lastValve)+"%"],
+   ["Valve loss",fmt(b.valveP,1)+" Pa"],
+   ["Header bore","25 mm"]];
+ }else if(selected==="PI-301"||selected==="PI-302"){
+  rows=[["Suction",fmt(stat[1].pressure/1000)+" kPa(g)"],
+  ["Discharge",fmt(stat[2].pressure/1000)+" kPa(g)"]];
+ }else if(selected==="TK-301"){
+  rows=[["Nominal inventory","100 L"],["Water temperature",fmt(c.T,1)+" °C"],
+  ["Density",fmt(water(c.T).rho,2)+" kg/m³"]];
+ }
+ $("inspectData").innerHTML=rows.map(r=>`<div class="kv"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+}
+function wheelAt(x,y){const p=project([.757,.56,.142]);return S>200&&!scheduled&&replayIndex<0&&Math.hypot(p[0]-x,p[1]-y)<16&&!hits.some(h=>Math.abs(x-h.x)<h.w/2&&Math.abs(y-h.y)<h.h/2)}function hitAt(x,y){
+ const h=hits.find(h=>Math.abs(x-h.x)<h.w/2&&Math.abs(y-h.y)<h.h/2);
+ if(h)return h.id;
+ let best=null,dist=28;
+ for(const t of tags){
+  const p=project(tagPos(t)),d=Math.hypot(p[0]-x,p[1]-y);
+  if(d<dist){best=t.id;dist=d}
+ }
+ return best;
+}
+
+/* Corrected grab-and-rotate and touch gestures */
+hud.addEventListener("pointerdown",e=>{
+ destination=null;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ hud.setPointerCapture(e.pointerId);
+ const a=[...pointers.values()];
+ gesture={x:e.clientX,y:e.clientY,moved:0};
+ if(a.length===2){
+  gesture.pinch=Math.hypot(a[1].x-a[0].x,a[1].y-a[0].y);
+  gesture.cx=(a[0].x+a[1].x)/2;
+  gesture.cy=(a[0].y+a[1].y)/2;
+  gesture.moved=100;
+ }
+});
+hud.addEventListener("pointermove",e=>{
+ if(!pointers.has(e.pointerId)){const b=hud.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;hud.style.cursor=wheelAt(x,y)||hitAt(x,y)?"pointer":"";return}
+ const old=pointers.get(e.pointerId);if(gesture&&gesture.moved>5)hud.style.cursor="";
+ const dx=e.clientX-old.x,dy=e.clientY-old.y;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(!gesture)return;
+ gesture.moved+=Math.abs(dx)+Math.abs(dy);
+ const a=[...pointers.values()];
+ if(a.length===2){
+  const dist=Math.hypot(a[1].x-a[0].x,a[1].y-a[0].y);
+  const cx=(a[0].x+a[1].x)/2,cy=(a[0].y+a[1].y)/2;
+  if(gesture.pinch>0)camera.zoom=clamp(camera.zoom*dist/gesture.pinch,.25,12);
+  if(finite(gesture.cx)){
+   camera.px+=cx-gesture.cx;camera.py+=cy-gesture.cy;
+  }
+  gesture.pinch=dist;gesture.cx=cx;gesture.cy=cy;
+ }else if(e.shiftKey||$("panMode").classList.contains("on")||e.buttons===2){
+  camera.px+=dx;camera.py+=dy;
+ }else{
+  const sensitivity=+$("sensitivity").value*.001;
+  camera.yaw-=dx*sensitivity;
+  camera.pitch=clamp(camera.pitch+dy*sensitivity,-1.45,1.45);
+ }
+ dirty=true;drawRig();
+});
+hud.addEventListener("pointerup",e=>{
+ if(gesture&&gesture.moved<5&&pointers.size===1){
+  const rect=hud.getBoundingClientRect();
+  const x=e.clientX-rect.left,y=e.clientY-rect.top;
+  const id=hitAt(x,y);
+  if(id&&!wheelAt(x,y))inspect(id,false);
+  else{
+   const wheel=project([.757,.56,.142]);
+   if(Math.hypot(wheel[0]-x,wheel[1]-y)<16&&!scheduled&&replayIndex<0){
+    settingChange("valve",Math.min(100,lastValve+5));refresh();
+   }
+  }
+ }
+ pointers.delete(e.pointerId);
+ gesture=pointers.size?{moved:100}:null;
+});
+hud.onpointercancel=e=>{pointers.delete(e.pointerId);gesture=null};
+hud.oncontextmenu=e=>e.preventDefault();
+hud.ondblclick=e=>{
+ const b=hud.getBoundingClientRect();
+ const id=hitAt(e.clientX-b.left,e.clientY-b.top);
+ if(id)inspect(id,true);
+};
+hud.addEventListener("wheel",e=>{
+ e.preventDefault();destination=null;
+ camera.zoom=clamp(camera.zoom*Math.exp(-e.deltaY*.0012),.25,12);
+ dirty=true;drawRig();
+},{passive:false});
+document.querySelectorAll("[data-camera]").forEach(b=>b.onclick=()=>setCamera(b.dataset.camera));
+document.querySelectorAll("[data-inspect]").forEach(b=>b.onclick=()=>inspect(b.dataset.inspect));
+$("equipmentPick").onchange=e=>inspect(e.target.value);
+$("focusSelected").onclick=()=>focusTag(selected);
+$("showDrawing").onclick=()=>showTab("drawing");
+$("isolate").onclick=()=>{
+ isolate=!isolate;$("isolate").classList.toggle("on",isolate);
+ if(selected==="H-301")isolate=false;
+ $("isolate").classList.toggle("on",isolate);
+ dirty=true;drawRig();
+};
+document.querySelectorAll("[data-part]").forEach(btn=>btn.onclick=()=>{
+ selectedPart=btn.dataset.part;cutaway=true;
+ $("cut").classList.add("on");
+ $("inspectText").textContent={
+ Impeller:"Curved vanes transfer shaft energy to the water. The displayed rotation is slowed for inspection.",
+ Seal:"The mechanical seal represents the shaft penetration and limits leakage from the casing.",
+ Bearings:"The bearing housing supports the rotating assembly along the common shaft centreline.",
+ Coupling:"The flexible coupling transmits motor torque. The guard is removed only for this virtual internal view."
+ }[selectedPart];
+ setCamera("pump");dirty=true;
+});
+$("cut").onclick=()=>{
+ cutaway=!cutaway;$("cut").classList.toggle("on",cutaway);
+ if(!cutaway)selectedPart="";if(!cutaway||["tank","pump"].includes(currentCamera)){dirty=true;drawRig();return}
+ setCamera("pump");dirty=true;
+};
+$("explode").onclick=()=>{
+ exploded=!exploded;$("explode").classList.toggle("on",exploded);
+ setCamera("pump");
+ const c=destination||camera;c.span=exploded?1.45:.93;dirty=true;
+};
+$("night").onclick=()=>{
+ night=!night;$("night").classList.toggle("on",night);
+ $("view").classList.toggle("night",night);dirty=true;drawRig();
+};
+$("layerButton").onclick=()=>$("layers").hidden=!$("layers").hidden;
+["showFrame","showPipes","showInstruments","showTags","showFlow","showRoom","fallback"].forEach(k=>{
+ $(k).onchange=()=>{dirty=true;drawRig()};
+});
+$("zoomIn").onclick=()=>{destination=null;camera.zoom=clamp(camera.zoom*1.2,.25,12);dirty=true;drawRig()};
+$("zoomOut").onclick=()=>{destination=null;camera.zoom=clamp(camera.zoom/1.2,.25,12);dirty=true;drawRig()};
+$("fit").onclick=()=>setCamera(currentCamera);
+$("resetView").onclick=()=>{
+ isolate=false;selectedPart="";cutaway=false;exploded=false;
+ ["cut","explode","isolate"].forEach(k=>$(k).classList.remove("on"));
+ inspect("H-301",false);setCamera("full");
+};
+$("panMode").onclick=()=>$("panMode").classList.toggle("on");
+$("front").onclick=()=>{destination=null;camera.yaw=0;camera.pitch=0;dirty=true;drawRig()};
+$("top").onclick=()=>{destination=null;camera.yaw=0;camera.pitch=1.45;dirty=true;drawRig()};
+$("inspectorButton").onclick=()=>{
+ $("side").hidden=!$("side").hidden;dirty=true;setTimeout(drawRig,30);
+};
+$("fullButton").onclick=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else await $("view").requestFullscreen();
+ }catch(e){message("Fullscreen unavailable in this browser.")}
+};
+document.addEventListener("fullscreenchange",()=>setTimeout(()=>{dirty=true;drawRig()},100));
+canvas.addEventListener("webglcontextlost",e=>{
+ e.preventDefault();$("fallback").checked=true;drawRig();
+});
+
+/* ============================================================
+   INTERACTIVE P&ID
+   ============================================================ */
+function drawPID(){
+ const line=(d,col="#315975",dash=false)=>
+ `<path d="${d}" fill="none" stroke="${col}" stroke-width="3" ${dash?'stroke-dasharray="7 5"':""}/>`;
+ const text=(x,y,t)=>`<text x="${x}" y="${y}" font-size="13" text-anchor="middle" fill="#173b55">${t}</text>`;
+ const comp=(x,y,id,box=false)=>`<g data-tag="${id}" tabindex="0" role="button"
+ fill="${selected===id?"#a6ebdc":"white"}" stroke="#176e95" stroke-width="2">
+ ${box?`<rect x="${x-40}" y="${y-25}" width="80" height="50" rx="7"/>`:
+ `<circle cx="${x}" cy="${y}" r="27"/>`}
+ <text x="${x}" y="${y+4}" fill="#153c56" stroke="none" font-size="11" text-anchor="middle">${id}</text></g>`;
+ let s=`<rect width="1120" height="580" fill="#f7fbfd"/>
+ <text x="25" y="32" font-size="17" font-weight="bold" fill="#143953">H-301-PID-001 · Rev B · Teaching schematic</text>`;
+ s+=line("M100 390 H175 V90 H440 V400 M920 160 V400 H1020 V505 H12 V312 H38 V332");
+ s+=`<g data-tag="TK-301" tabindex="0" role="button">
+ <rect x="25" y="330" width="100" height="100" rx="12" fill="#d6edf5" stroke="#176e95" stroke-width="2"/>
+ <rect x="30" y="365" width="90" height="60" fill="#72c5df"/>
+ ${line("M38 330 V390")}${text(75,355,"TK-301")}</g>`;
+ s+=comp(175,350,"P-301")+comp(175,255,"FV-301",true)+comp(175,165,"FT-301")+comp(300,90,"TT-301");
+ s+=text(210,210,"↑")+text(385,80,"→")+text(440,125,"MF-301")+text(920,125,"MF-302");
+ for(let i=0;i<4;i++){
+  const y=160+80*i,on=DIAMS[i]===D,col=on?"#008b86":"#9cafbc";
+  s+=`<g data-tag="TS-301${LETTERS[i]}" tabindex="0" role="button">`;
+  s+=line(`M440 ${y} H920`,col);
+  for(const x of [480,880])
+   s+=`<path d="M${x-13} ${y-10} L${x+13} ${y+10} V${y-10}
+   L${x-13} ${y+10} Z" fill="${on?"#bcece4":"#d9e3e9"}" stroke="${col}" stroke-width="2"/>`;
+  s+=text(680,y-12,`TS-301${LETTERS[i]} · ${DIAMS[i]} mm · ${on?"OPEN":"ISOLATED"}`);
+  s+=text(520,y+22,"XV-301"+LETTERS[i])+text(851,y+22,"XV-302"+LETTERS[i]);
+  s+=`<circle cx="610" cy="${y}" r="5" fill="#d96b26"/>
+  <circle cx="770" cy="${y}" r="5" fill="#176e95"/>`;
+  s+=text(700,y+19,"→")+"</g>";
+  if(on){
+   s+=line(`M610 ${y} V445 H635`,"#d96b26",true);
+   s+=line(`M770 ${y} V445 H715`,"#176e95",true);
+  }
+ }
+ s+=comp(675,445,"SM-301",true);
+ s+=line("M655 470 V485 H540 V520 M655 470 V495 H790 V520","#d96b26",true);
+ s+=line("M695 470 V490 H566 V520 M695 470 V480 H816 V520","#176e95",true);
+ s+=comp(553,533,"PDT-301",true)+comp(803,533,"PDI-301",true);
+ s+=text(1000,490,"Return")+text(320,497,"←");
+ $("pid").innerHTML=s;
+ $("pid").querySelectorAll("[data-tag]").forEach(el=>{
+  el.onclick=()=>inspect(el.dataset.tag);
+  el.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")inspect(el.dataset.tag)};
+ });
+}
+
+/* ============================================================
+   SCIENTIFIC PLOTTING
+   ============================================================ */
+const liveSpecs=[
+ ["pipeTime","01 · Test-pipe differential pressure","Blue: measured PDT-301 · Orange: calculated equilibrium target."],
+ ["flowTime","02 · Circulating flow","Blue: measured flow · Orange: equilibrium target."],
+ ["valveTime","03 · Valve opening","Commanded valve travel."],
+ ["rpmTime","04 · Pump speed","Commanded drive speed."],
+ ["headTime","05 · Pump operating head","Calculated equilibrium head."],
+ ["valveDP","06 · Valve differential pressure","Calculated equilibrium valve pressure difference."],
+ ["compareTime","07 · Pipe versus valve loss","Blue: test pipe · Orange: valve."],
+ ["tempTime","08 · Water temperature","Measured liquid temperature."],
+ ["refTime","09 · Independent pressure comparison","Blue: electronic · Green: manometer equivalent."],
+ ["errorTime","10 · Instrument discrepancy","Electronic measurement minus reference pressure."]
+];
+const analysisSpecs=[
+ ["pqChart","Pressure drop versus flow","Experimental uncertainty bars and calculated curves."],
+ ["pvChart","Pressure drop versus velocity","Compare specimens at matched velocity."],
+ ["ffChart","Experimental versus theoretical friction","Dashed line indicates exact agreement."],
+ ["devChart","Deviation versus Reynolds number","Relative departure from model prediction."],
+ ["uChart","Friction-factor uncertainty","Relative standard uncertainty."],
+ ["budgetChart","Uncertainty contribution budget","Latest eligible measurement."]
+];
+function graphCards(specs){
+ return specs.map(s=>`<div class="card"><h3>${s[1]}</h3>
+ <canvas id="${s[0]}" class="chart"></canvas><div class="legend">${s[2]}</div></div>`).join("");
+}
+$("liveGraphs").innerHTML=graphCards(liveSpecs);
+$("analysisGraphs").innerHTML=graphCards(analysisSpecs);
+function graph(id,series,xlabel,ylabel,opt={}){
+ const {ctx:g,w,h}=prepare($(id));
+ if(w<10)return;
+ g.clearRect(0,0,w,h);
+ const L=69,R=w-22,T=opt.events?31:17,B=h-45;
+ let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity,total=0;
+ for(const s of series)for(const p of s.points){
+  if(!finite(p[0])||!finite(p[1]))continue;
+  xmin=Math.min(xmin,p[0]);xmax=Math.max(xmax,p[0]);
+  ymin=Math.min(ymin,p[1]-(p[2]||0));ymax=Math.max(ymax,p[1]+(p[2]||0));total++;
+ }
+ if(!total){xmin=0;xmax=1;ymin=0;ymax=1}
+ const xp=Math.max((xmax-xmin)*.08,Math.abs(xmax)*.002,.000001);
+ const yp=Math.max((ymax-ymin)*.12,Math.abs(ymax)*.002,.000001);
+ xmin=opt.xmin??xmin-xp;xmax=opt.xmax??xmax+xp;
+ ymin=opt.ymin??ymin-yp;ymax=opt.ymax??ymax+yp;
+ if(xmax<=xmin)xmax=xmin+1;
+ if(ymax<=ymin)ymax=ymin+1;
+ const X=x=>L+(x-xmin)/(xmax-xmin)*(R-L);
+ const Y=y=>B-(y-ymin)/(ymax-ymin)*(B-T);
+ function compact(x,span){
+  if(Math.abs(x)>=1e5||Math.abs(span)<.0001)return x.toExponential(1);
+  return x.toFixed(clamp(1-Math.floor(Math.log10(Math.abs(span)||1)),0,6));
+ }
+ g.font="10px Arial";g.lineWidth=1;
+ for(let i=0;i<=5;i++){
+  const y=T+(B-T)*i/5,v=ymax-(ymax-ymin)*i/5;
+  g.beginPath();g.moveTo(L,y);g.lineTo(R,y);
+  g.strokeStyle="#dce7ee";g.stroke();
+  g.fillStyle="#536f85";g.textAlign="right";
+  g.fillText(compact(v,ymax-ymin),L-7,y+3);
+ }
+ const ticks=opt.labels?opt.labels.length-1:4;
+ for(let i=0;i<=ticks;i++){
+  const x=L+(R-L)*i/ticks,v=xmin+(xmax-xmin)*i/ticks;
+  g.beginPath();g.moveTo(x,T);g.lineTo(x,B);g.strokeStyle="#e8eff4";g.stroke();
+  g.fillStyle="#536f85";g.textAlign="center";
+  g.fillText(opt.labels?opt.labels[i]:compact(v,xmax-xmin),x,B+15);
+ }
+ g.fillStyle="#2d526b";g.font="12px Arial";g.textAlign="center";
+ g.fillText(xlabel,(L+R)/2,h-5);
+ g.save();g.translate(12,(T+B)/2);g.rotate(-PI/2);
+ g.fillText(ylabel,0,0);g.restore();
+ if(opt.events&&$("markers").checked){
+  let prev=-100;
+  for(const ev of events){
+   if(ev.time<xmin||ev.time>xmax||ev.time===0)continue;
+   const x=X(ev.time);
+   g.save();g.setLineDash([3,4]);g.strokeStyle="#8b659da0";
+   g.beginPath();g.moveTo(x,T);g.lineTo(x,B);g.stroke();g.restore();
+   if(x-prev>42){
+    g.font="10px Arial";g.fillStyle="#8358a4";g.fillText(ev.after,x,T-8);prev=x;
+   }
+  }
+ }
+ g.save();g.beginPath();g.rect(L,T,R-L,B-T);g.clip();
+ for(const s of series){
+  g.strokeStyle=s.color;g.fillStyle=s.color;g.lineWidth=2;
+  g.setLineDash(s.dash?[6,4]:[]);
+  let prev=null;
+  if(!s.scatter){
+   g.beginPath();
+   for(const p of s.points){
+    if(!finite(p[0])||!finite(p[1])){prev=null;continue}
+    const x=X(p[0]),y=Y(p[1]);
+    if(!prev)g.moveTo(x,y);
+    else{
+     if(s.step)g.lineTo(x,Y(prev[1]));
+     g.lineTo(x,y);
+    }
+    prev=p;
+   }
+   g.stroke();
+  }
+  if(s.scatter||s.points.length===1){
+   g.setLineDash([]);
+   for(const p of s.points){
+    if(!finite(p[0])||!finite(p[1]))continue;
+    const x=X(p[0]),y=Y(p[1]);
+    if(p[2]>0){
+     const u=Y(p[1]+p[2]),v=Y(p[1]-p[2]);
+     g.lineWidth=1.2;g.beginPath();g.moveTo(x,u);g.lineTo(x,v);
+     g.moveTo(x-4,u);g.lineTo(x+4,u);g.moveTo(x-4,v);g.lineTo(x+4,v);g.stroke();
+    }
+    g.beginPath();g.arc(x,y,s.highlight?6:4,0,2*PI);g.fill();
+    if(s.highlight){
+     g.font="bold 11px Arial";g.textAlign="left";
+     g.fillText("Operating point",clamp(x+9,L+3,R-95),clamp(y-12,T+12,B-5));
+    }
+   }
+  }
+ }
+ if(opt.cursor&&replayIndex>=0){
+  const x=X(currentRow().time_s);
+  g.setLineDash([5,3]);g.strokeStyle="#a43459";g.lineWidth=1.8;
+  g.beginPath();g.moveTo(x,T);g.lineTo(x,B);g.stroke();
+ }
+ g.restore();
+ if(!total){
+  g.fillStyle="#8299aa";g.font="13px Arial";g.textAlign="center";
+  g.fillText("Waiting for experimental data",(L+R)/2,(T+B)/2);
+ }
+}
+function drawEvents(){
+ const body=$("eventRows");body.replaceChildren();
+ for(const ev of events){
+  const tr=document.createElement("tr");
+  for(const v of [fmt(ev.time),ev.setting,ev.before,ev.after]){
+   const td=document.createElement("td");td.textContent=v;tr.append(td);
+  }
+  body.append(tr);
+ }
+}
+function drawLive(){
+ const windowSize=+$("window").value;
+ const t=replayIndex>=0?currentRow().time_s:time;
+ const t0=windowSize?Math.max(0,t-windowSize):0;
+ const t1=windowSize?Math.max(10,t):Math.max(10,time);
+ const a=windowSize?history.filter(r=>r.time_s>=t0&&r.time_s<=t1):history;
+ const opt={xmin:t0,xmax:t1,events:true,cursor:true};
+ function trace(key,color,step=false,dash=false){
+  return{color,step,dash,points:a.map(r=>[r.time_s,r[key]])};
+ }
+ const blue=COLORS[0],orange=COLORS[1],green=COLORS[2];
+ const plot=(id,series,y,extra={})=>graph(id,series,"Time (s)",y,{...opt,...extra});
+ plot("pipeTime",[trace("calculatedPipeLoss_Pa",orange,true,true),
+ trace("pressure_Pa",blue)],"Pipe ΔP (Pa)");
+ plot("flowTime",[trace("targetFlow_Lmin",orange,true,true),trace("flow_Lmin",blue)],"Flow (L/min)");
+ plot("valveTime",[trace("valve_percent",orange,true)],"Opening (%)",{ymin:0,ymax:105});
+ plot("rpmTime",[trace("rpm",COLORS[3],true)],"Speed (rpm)");
+ plot("headTime",[trace("calculatedPumpHead_m",green,true)],"Head (m)");
+ plot("valveDP",[trace("calculatedValveLoss_Pa",orange,true)],"Valve ΔP (Pa)");
+ plot("compareTime",[trace("calculatedPipeLoss_Pa",blue,true),
+ trace("calculatedValveLoss_Pa",orange,true)],"Calculated ΔP (Pa)");
+ plot("tempTime",[trace("temperature_C",green)],"Temperature (°C)");
+ plot("refTime",[trace("pressure_Pa",blue),trace("reference_Pa",green)],"Measured ΔP (Pa)");
+ plot("errorTime",[{color:COLORS[3],points:a.map(r=>[r.time_s,
+ finite(r.pressure_Pa)&&finite(r.reference_Pa)?r.pressure_Pa-r.reference_Pa:null])}],
+ "Difference (Pa)");
+}
+function drawEnergy(){
+ const b=shownBalance(),c=shownConfig(),r=currentRow();
+ const rpm=r?.rpm??lastRPM,a=r?.valve_percent??lastValve;
+ $("energyTime").textContent=(replayIndex>=0?"Historical operating point":"Current operating point")+
+ " · "+fmt(r?.time_s??0)+" s · "+rpm+" rpm · Valve "+a+"% · "+
+ fmt(b.q)+" L/min · Head "+fmt(b.head,3)+" m · Hydraulic power "+
+ fmt(b.power)+" W · Electrical estimate "+fmt(b.electrical)+" W";
+ const maxQ=Math.max(2,Math.sqrt(12/.006)*rpm/3000);
+ const maxH=Math.max(.1,pump(0,rpm)*1.25);
+ const pc=[],sc=[];
+ for(let i=0;i<=100;i++){
+  const flow=maxQ*i/100;
+  pc.push([flow,pump(flow,rpm)]);
+  const head=system(flow,c,a);
+  if(head<=maxH)sc.push([flow,head]);
+ }
+ graph("pumpChart",[
+ {color:COLORS[0],points:pc},{color:COLORS[1],points:sc},
+ {color:COLORS[2],scatter:true,highlight:true,points:[[b.q,b.head]]}
+ ],"Flow (L/min)","Head (m)",{xmin:0,xmax:maxQ,ymin:0,ymax:maxH});
+ const sta=stations(b,c);
+ const labels=sta.map(s=>s.name);
+ const config={xmin:0,xmax:sta.length-1,labels};
+ graph("gradeChart",[
+ {color:COLORS[0],points:sta.map((s,i)=>[i,s.egl])},
+ {color:COLORS[1],points:sta.map((s,i)=>[i,s.hgl])}
+ ],"Circuit station","Grade (m)",config);
+ graph("circuitChart",[{color:COLORS[0],points:sta.map((s,i)=>[i,s.pressure])}],
+ "Circuit station","Gauge pressure (Pa)",config);
+ graph("powerChart",[
+ {color:COLORS[0],points:history.map(r=>[r.time_s,r.calculatedPower_W])},
+ {color:COLORS[1],points:history.map(r=>[r.time_s,r.calculatedElectrical_W])}
+ ],"Time (s)","Power (W)",{cursor:true,xmin:0,xmax:Math.max(10,time)});
+ $("energyRows").innerHTML=b.rows.map((r,i)=>{
+  const share=b.head?100*r.head/b.head:0;
+  return`<tr><td style="color:${COLORS[i%6]}">${r.name}</td>
+  <td>${r.d} mm</td><td>${fmt(r.L)} m</td><td>${fmt(r.head,5)}</td>
+  <td>${fmt(r.head*b.h.rho*G,1)}</td><td>${fmt(share,1)}%</td>
+  <td>${fmt(r.head*b.h.rho*G*b.q/60000,3)}</td></tr>`;
+ }).join("")+`<tr><th>Total</th><th></th><th></th><th>${fmt(b.head,5)}</th>
+ <th>${fmt(b.totalP,1)}</th><th>${b.head?"100%":"—"}</th>
+ <th>${fmt(b.power,3)}</th></tr>`;
+ $("energyBar").innerHTML=b.rows.map((r,i)=>{
+  const share=b.head?100*r.head/b.head:0;
+  return`<span style="width:${share}%;background:${COLORS[i%6]}">${share>10?fmt(share,0)+"%":""}</span>`;
+ }).join("");
+ $("energyExplanation").textContent=
+ "The selected "+c.L+" m pressure boundary accounts for "+fmt(b.testP,1)+
+ " Pa within the 9 m specimen. Valve loss: "+fmt(b.valveP,1)+
+ " Pa. Estimated pump efficiency: "+fmt(b.etaPump*100,1)+
+ "%. Head residual: "+Math.abs(b.residual).toExponential(2)+
+ " m. These are equilibrium predictions, not a water-hammer simulation.";
+}
+function moody(rows){
+ const {ctx:g,w,h}=prepare($("moody"));
+ const L=65,R=w-62,T=25,B=h-45;
+ g.clearRect(0,0,w,h);moodyPoints=[];
+ const X=x=>L+(Math.log10(x)-2)/5*(R-L);
+ const lo=Math.log10(.006);
+ const Y=y=>B-(Math.log10(y)-lo)/(-lo)*(B-T);
+ g.fillStyle="#fff0d6";g.fillRect(X(2300),T,X(4000)-X(2300),B-T);
+ g.font="10px Arial";
+ for(let k=2;k<=7;k++)for(let j=1;j<=9;j++){
+  const v=j*10**k;if(v>1e7)continue;
+  const x=X(v);
+  g.beginPath();g.moveTo(x,T);g.lineTo(x,B);
+  g.strokeStyle=j===1?"#a9c1d1":"#e4edf3";g.lineWidth=1;g.stroke();
+  if(j===1){
+   g.fillStyle="#405f78";g.textAlign="center";
+   g.fillText(["","","10²","10³","10⁴","10⁵","10⁶","10⁷"][k],x,B+15);
+  }
+ }
+ for(const v of [.006,.008,.01,.015,.02,.03,.04,.06,.08,.1,.2,.4,.6,1]){
+  const y=Y(v);
+  g.beginPath();g.moveTo(L,y);g.lineTo(R,y);
+  g.strokeStyle="#d9e5ed";g.stroke();
+  g.fillStyle="#405f78";g.textAlign="right";g.fillText(String(v),L-7,y+3);
+ }
+ function curve(points,col,width){
+  g.beginPath();g.lineWidth=width;g.strokeStyle=col;
+  points.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));
+  g.stroke();
+ }
+ if($("compare").checked){
+  curve([[100,.64],[2300,64/2300]],"#087f81",2.4);
+  for(const e of [0,.0001,.0005,.001,.002,.005,.01,.02,.05]){
+   const pts=[];
+   for(let i=0;i<=120;i++){
+    const re=4000*(1e7/4000)**(i/120);
+    pts.push([re,friction(re,e)]);
+   }
+   curve(pts,e===0?"#1673a2":"#7e9cb0",e===0?2.5:1.2);
+   g.fillStyle="#4b687d";g.textAlign="left";
+   g.fillText(e===0?"Smooth":String(e),R+4,Y(pts.at(-1)[1])+3);
+  }
+ }
+ g.save();g.beginPath();g.rect(L,T,R-L,B-T);g.clip();
+ for(const r of rows){
+  if(!(r.Re>=100&&r.Re<=1e7&&r.Darcy_f>0))continue;
+  const x=X(r.Re),y=Y(r.Darcy_f),col=colorRun(r.run);
+  if(r.uf>0){
+   g.strokeStyle=col;g.lineWidth=1;g.beginPath();
+   g.moveTo(x,Y(Math.max(.006,r.Darcy_f-r.uf)));
+   g.lineTo(x,Y(r.Darcy_f+r.uf));g.stroke();
+  }
+  g.beginPath();g.arc(x,y,5,0,2*PI);g.fillStyle=r.steady?col:"#fff";
+  g.fill();g.strokeStyle=r.steady?"#fff":col;g.lineWidth=1.5;g.stroke();
+  moodyPoints.push({x,y,r});
+ }
+ g.restore();
+ g.font="12px Arial";g.fillStyle="#294f69";g.textAlign="center";
+ g.fillText("Reynolds number, Re",(L+R)/2,h-6);
+ g.save();g.translate(13,(T+B)/2);g.rotate(-PI/2);
+ g.fillText("Darcy friction factor",0,0);g.restore();
+ g.font="10px Arial";g.fillText("Laminar",X(500),14);
+ g.fillText("Transition",X(3000),14);g.fillText("Turbulent",X(120000),14);
+ g.fillText("ε / D",R+23,14);
+}
+$("moody").onpointermove=e=>{
+ const rect=$("moody").getBoundingClientRect();
+ const x=e.clientX-rect.left,y=e.clientY-rect.top;
+ const hit=moodyPoints.find(p=>Math.hypot(p.x-x,p.y-y)<10);
+ $("pointInfo").textContent=hit?
+ "Run "+hit.r.run+" · Re "+Math.round(hit.r.Re)+" · f = "+
+ fmt(hit.r.Darcy_f,5)+" ± "+fmt(hit.r.uf,5)+" · "+
+ hit.r.diameter_mm+" mm · "+hit.r.material+
+ (hit.r.steady?" · steady":" · transient"):
+ "Hover over a recorded observation.";
+};
+function budget(){
+ const {ctx:g,w,h}=prepare($("budgetChart"));
+ g.clearRect(0,0,w,h);const r=currentRow();
+ if(!r||r.over||r.flow_Lmin<=.1||r.pressure_Pa<=0||
+ (!r.steady&&!$("transient").checked)){
+  g.fillStyle="#8299aa";g.font="13px Arial";
+  g.fillText("Waiting for an eligible observation",25,50);return;
+ }
+ const c=shownConfig();
+ const d=derived(r.flow_Lmin,r.pressure_Pa,r.temperature_C,c,1,pressureNoise(c,state));
+ const total=d.terms.reduce((a,b)=>a+b,0);
+ const names=["Diameter","Pressure","Density","Length","Flow"];
+ d.terms.forEach((v,i)=>{
+  const val=100*v/total,y=18+i*(h-30)/5;
+  g.fillStyle="#365975";g.font="12px Arial";g.textAlign="left";
+  g.fillText(names[i],5,y+15);
+  g.fillStyle="#e6eff4";g.fillRect(80,y,w-145,20);
+  g.fillStyle=COLORS[i];g.fillRect(80,y,(w-145)*val/100,20);
+  g.fillStyle="#365975";g.fillText(fmt(val,1)+"%",w-57,y+15);
+ });
+}
+function drawAnalysis(){
+ const r=currentRow(),c=shownConfig();
+ if(r){
+  const d=derived(r.flow_Lmin,r.pressure_Pa,r.temperature_C,c,1,pressureNoise(c,state));
+  const valid=r.steady||$("transient").checked;
+  $("analysisReadout").textContent=
+   "Velocity: "+fmt(d.v,3)+" m/s · Re: "+fmt(d.Re,0)+
+   " · Experimental Darcy f: "+(valid?fmt(d.f,5):"withheld")+
+   " · Relative standard uncertainty: "+
+   (valid&&finite(d.ur)?fmt(d.ur*100)+"%":"—")+
+   " · Estimated entrance length: "+fmt(shownBalance().Le,3)+" m"+
+   (!r.steady?" · Transient observation":"");
+ }else $("analysisReadout").textContent="Start an experiment to obtain measurements.";
+ const selectedRows=records.filter(r=>$("allRuns").checked||r.run===run);
+ const rows=selectedRows.filter(r=>eligible(r,$("transient").checked));
+ const ids=[...new Set(rows.map(r=>r.run))];
+ const grouped=ids.map(id=>rows.filter(r=>r.run===id));
+ const series=fn=>grouped.map(a=>({
+ color:colorRun(a[0].run),scatter:true,points:a.map(fn)
+ }));
+ const pq=series(r=>[r.flow_Lmin,r.pressure_Pa,r.uP_Pa]);
+ const pv=series(r=>[r.velocity_ms,r.pressure_Pa,r.uP_Pa]);
+ const ff=series(r=>[r.theoretical_f,r.Darcy_f,r.uf]);
+ if($("compare").checked){
+  for(const data of grouped){
+   for(const length of [...new Set(data.map(r=>r.length_m))]){
+    const a=data.filter(r=>r.length_m===length),r=a[0],p=[],v=[];
+    const max=a.reduce((m,r)=>Math.max(m,r.flow_Lmin),1)*1.1;
+    for(let i=0;i<=60;i++){
+     const q=max*i/60;
+     const h=hydraulic(q,r.temperature_C,r.diameter_mm,r.length_m,r.roughness_m);
+     p.push([q,h.dp]);v.push([h.v,h.dp]);
+    }
+    pq.unshift({points:p,color:colorRun(r.run),dash:true});
+    pv.unshift({points:v,color:colorRun(r.run),dash:true});
+   }
+  }
+  const fs=rows.map(r=>r.theoretical_f).filter(v=>finite(v)&&v>0);
+  if(fs.length){
+   const a=fs.reduce((x,y)=>Math.min(x,y))*.9;
+   const b=fs.reduce((x,y)=>Math.max(x,y))*1.1;
+   ff.unshift({color:"#718a9b",dash:true,points:[[a,a],[b,b]]});
+  }
+ }
+ graph("pqChart",pq,"Flow (L/min)","ΔP (Pa)");
+ graph("pvChart",pv,"Velocity (m/s)","ΔP (Pa)");
+ graph("ffChart",ff,"Predicted Darcy f","Experimental f");
+ graph("devChart",series(r=>[r.Re,r.deviation_percent]),"Reynolds number","Deviation (%)");
+ graph("uChart",series(r=>[r.Re,r.relative_uf_percent]),"Reynolds number","u(f) / f (%)");
+ moody(rows);budget();
+ $("runLegend").textContent=rows.length+" included / "+selectedRows.length+
+ " observations. Invalid pressure and flow estimates are omitted. ";
+ for(const a of grouped){
+  const span=document.createElement("span");
+  span.style.cssText="margin-right:20px;color:"+colorRun(a[0].run);
+  span.textContent="● Run "+a[0].run+" · "+a[0].diameter_mm+" mm · "+a.length+" points";
+  $("runLegend").append(span);
+ }
+}
+
+/* ============================================================
+   MATHML AND ACADEMIC CONTENT
+   ============================================================ */
+const mi=x=>`<mi>${x}</mi>`,mn=x=>`<mn>${x}</mn>`;
+const mo=x=>`<mo>${x}</mo>`,mt=x=>`<mtext>${x}</mtext>`;
+const mr=x=>`<mrow>${x}</mrow>`;
+const sub=(a,b)=>`<msub>${mr(a)}${mr(b)}</msub>`;
+const sup=(a,b)=>`<msup>${mr(a)}${mr(b)}</msup>`;
+const frac=(a,b)=>`<mfrac>${mr(a)}${mr(b)}</mfrac>`;
+const root=a=>`<msqrt>${a}</msqrt>`;
+const par=a=>mo("(")+a+mo(")");
+const sq=a=>sup(a,mn(2));
+const roman=x=>`<mi mathvariant="normal">${x}</mi>`;
+const M=x=>`<math xmlns="http://www.w3.org/1998/Math/MathML">${x}</math>`;
+function equation(x,n=""){
+ return `<div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+ <mstyle displaystyle="true">${x}</mstyle></math>
+ ${n!==""?`<span class="eqnum">(${n})</span>`:""}</div>`;
+}
+const eq=mo("="),plus=mo("+"),minus=mo("−"),times=mo("×");
+const V=mi("v"),Q=mi("Q"),q=mi("q"),d=mi("D"),l=mi("L");
+const rho=mi("ρ"),mu=mi("μ"),pi=mi("π"),g=mi("g");
+const Re=roman("Re"),f=sub(mi("f"),mi("D"));
+const dp=mi("Δ")+mi("P");
+const pressure=name=>mi("Δ")+sub(mi("P"),roman(name));
+const hp=sub(mi("H"),mi("p")),hs=sub(mi("H"),mi("s"));
+const tw=sub(mi("τ"),mi("w")),kv=sub(mi("K"),mi("v"));
+const U=a=>sub(mi("u"),a);
+const rel=a=>sq(par(frac(U(a),a)));
+const E=[];
+E[1]=V+eq+frac(Q,mi("A"))+eq+frac(mn(4)+Q,pi+sq(d));
+E[2]=Re+eq+frac(rho+V+d,mu);
+E[3]=dp+frac(pi+sq(d),mn(4))+eq+tw+pi+d+l;
+E[4]=dp+eq+frac(mn(4)+tw+l,d);
+E[5]=f+eq+frac(mn(8)+tw,rho+sq(V));
+E[6]=pressure("pipe")+eq+f+frac(l,d)+frac(rho+sq(V),mn(2));
+E[7]=frac(mn(1),mi("r"))+frac(roman("d"),roman("d")+mi("r"))+
+ par(mi("r")+frac(roman("d")+mi("u"),roman("d")+mi("r")))+
+ eq+minus+frac(dp,mu+l);
+E[8]=mi("u")+par(mi("r"))+eq+frac(dp,mn(4)+mu+l)+par(sq(mi("R"))+minus+sq(mi("r")));
+E[9]=dp+eq+frac(mn(128)+mu+l+Q,pi+sup(d,mn(4)));
+E[10]=f+eq+frac(mn(64),Re);
+E[11]=frac(mn(1),root(f))+eq+minus+mn(2)+sub(roman("log"),mn(10))+
+ par(frac(mi("ε"),mn(3.7)+d)+plus+frac(mn(2.51),Re+root(f)));
+E[12]=hp+eq+mn(12)+sq(par(frac(mi("N"),mn(3000))))+minus+mn("0.006")+sq(q);
+E[13]=kv+eq+mn(3)+sq(par(frac(mn(100),mi("a"))));
+const idx=(x,i)=>sub(x,mi(i));
+E[14]=hs+eq+sub(mo("∑"),mi("i"))+idx(mi("f"),"i")+
+ frac(idx(l,"i"),idx(d,"i"))+frac(sq(idx(V,"i")),mn(2)+g)+
+ plus+sub(mo("∑"),mi("j"))+idx(mi("K"),"j")+
+ frac(sq(idx(V,"j")),mn(2)+g)+plus+mi("Δ")+mi("z");
+E[15]=hp+par(q)+eq+hs+par(q);
+E[16]=pressure("valve")+eq+kv+frac(rho+sq(sub(V,roman("header"))),mn(2));
+E[17]=hp+eq+sub(mi("H"),roman("pipe"))+plus+
+ sub(mi("H"),roman("valve"))+plus+sub(mi("H"),roman("other"));
+E[18]=sub(mi("P"),roman("hyd"))+eq+rho+g+Q+hp;
+E[19]=sub(mi("f"),roman("D,exp"))+eq+
+ frac(sq(pi)+sup(d,mn(5))+dp,mn(8)+rho+l+sq(Q));
+const dif=x=>frac(roman("d")+x,x);
+E[20]=dif(f)+eq+mn(5)+dif(d)+plus+dif(dp)+minus+dif(rho)+minus+dif(l)+minus+mn(2)+dif(Q);
+E[21]=frac(U(mi("f")),f)+eq+
+ root(mn(25)+rel(d)+plus+rel(dp)+plus+rel(rho)+plus+rel(l)+plus+mn(4)+rel(Q));
+E[22]=U(Q)+eq+root(sq(sub(mi("u"),roman("Q,cal")))+plus+
+ frac(sq(sub(mi("σ"),Q)),mi("n"))+plus+frac(sq(sub(mi("δ"),Q)),mn(12)));
+E[23]=U(dp)+eq+root(sq(sub(mi("u"),roman("P,cal")))+plus+
+ frac(sq(sub(mi("σ"),mi("P"))),mi("n"))+plus+frac(sq(sub(mi("δ"),mi("P"))),mn(12)));
+E[24]=sub(mi("τ"),mi("s"))+
+ frac(roman("d")+sub(mi("y"),mi("s")),roman("d")+mi("t"))+
+ plus+sub(mi("y"),mi("s"))+eq+sub(mi("y"),roman("true"));
+E[25]=sub(mi("y"),mi("m"))+eq+mi("k")+sub(mi("y"),mi("s"))+
+ plus+mi("b")+plus+mi("c")+mi("t")+plus+mi("η");
+E[26]=dp+eq+par(sub(rho,mi("w"))+minus+sub(rho,mi("a")))+g+mi("Δ")+mi("h");
+E[27]=sub(l,mi("e"))+mo("≈")+mn("0.06")+Re+d;
+E[28]=frac(sub(l,mi("e")),d)+mo("≈")+mn("4.4")+sup(Re,frac(mn(1),mn(6)));
+E[29]=sub(mi("P"),roman("el"))+eq+
+ frac(sub(mi("P"),roman("hyd")),sub(mi("η"),mi("p"))+
+ sub(mi("η"),mi("m"))+sub(mi("η"),mi("d")))+plus+sub(mi("P"),roman("idle"));
+E[30]=mi("ε")+eq+mn("3.7")+d+
+ par(sup(mn(10),minus+frac(mn(1),mn(2)+root(f)))+
+ minus+frac(mn("2.51"),Re+root(f)));
+const theory=[
+["1. Flow rate and regime","Volumetric flow divided by cross-sectional area gives the mean axial velocity. The Reynolds number is calculated separately in every hydraulic segment.",[1,2]],
+["2. Force balance and Darcy–Weisbach","Consider a fully developed horizontal pipe flow. Pressure force balances wall shear because the inlet and outlet momentum fluxes are equal.",[3,4]],
+["","The Darcy factor relates wall shear to kinetic pressure. Substitution gives the pressure loss over the selected measurement length.",[5,6]],
+["3. Laminar pipe flow","For steady, axisymmetric Newtonian flow, the axial momentum equation reduces to a radial differential equation.",[7]],
+["","Integrate using a finite centreline velocity gradient and no slip at the wall. Integrating the resulting parabolic velocity profile across the circular area gives Hagen–Poiseuille.",[8,9]],
+["","Equating this result with Darcy–Weisbach gives the laminar Darcy factor.",[10]],
+["4. Turbulent friction","The Colebrook–White equation is implicit. Its solution depends on Reynolds number and relative roughness. The transition from 2,300 to 4,000 is represented by a teaching interpolation.",[11]],
+["5. Pump characteristic and system resistance","The synthetic pump uses speed in rpm and flow in L/min. The resulting head is in metres. The linear-capacity valve approximation applies to positive opening percentages.",[12,13]],
+["","Every hydraulic segment has its own diameter, velocity and friction factor. The net static elevation difference is zero because the circuit returns to the reservoir.",[14,15]],
+["","The valve pressure loss uses the common-header velocity. The test-pipe pressure loss uses the specimen velocity. These are not interchangeable.",[16,17,18]],
+["6. Experimental friction and uncertainty","Substituting velocity into Darcy–Weisbach gives the measured friction factor. Logarithmic differentiation exposes the relative sensitivity coefficients.",[19,20]],
+["","Independent input uncertainties combine through their squared sensitivity contributions. Near zero pressure, the first-order approximation may be unsuitable.",[21]],
+["","The random contribution decreases with the square root of sample count. The assigned calibration term remains. Resolution is retained conservatively.",[22,23]],
+["7. Dynamic instrument response","The hydraulic flow time constant is 1.5 seconds. The flowmeter, transmitter and reference manometer use 0.7, 1.2 and 1.8 seconds respectively. Electronic gain, offset and drift are simulated independently.",[24,25]],
+["8. Independent differential manometer","An inverted U-tube has air above the two water columns. Its interface-height difference is calculated independently from the physical pressure loss.",[26]],
+["9. Development-length screening","The available straight development section is 3.5 m. These empirical estimates are preliminary screens and do not establish recovery from every upstream disturbance.",[27,28]],
+["10. Electrical input","Pump, motor and drive efficiencies connect hydraulic output to the assumed electrical input. The no-load term is synthetic.",[29]],
+["11. Estimating roughness","Rearranging the turbulent Colebrook relationship provides an estimate of equivalent roughness. A negative estimate must not be interpreted as physical negative roughness.",[30]]
+];
+$("equations").innerHTML=theory.map(t=>
+ (t[0]?`<h3>${t[0]}</h3>`:"")+`<p>${t[1]}</p>`+
+ t[2].map(i=>equation(E[i],i)).join("")).join("");
+const symbols=[
+ [Q,"Volumetric flow","m³/s"],[q,"Pump-curve flow","L/min"],
+ [V,"Mean velocity","m/s"],[mi("A"),"Cross-sectional area","m²"],
+ [d,"Internal diameter","m"],[l,"Pressure measurement length","m"],
+ [rho,"Fluid density","kg/m³"],[mu,"Dynamic viscosity","Pa·s"],
+ [Re,"Reynolds number","1"],[f,"Darcy friction factor","1"],
+ [mi("ε"),"Equivalent roughness","m"],[dp,"Pressure difference","Pa"],
+ [tw,"Wall shear stress","Pa"],[mi("r"),"Radial position","m"],
+ [mi("R"),"Pipe radius","m"],[mi("u"),"Local axial velocity","m/s"],
+ [hp,"Pump head","m"],[hs,"System head","m"],
+ [mi("N"),"Pump rotational speed","rpm"],[mi("a"),"Valve opening","%"],
+ [kv,"Valve resistance coefficient","1"],[g,"Gravity","m/s²"],
+ [idx(l,"i"),"Segment length","m"],[idx(d,"i"),"Segment diameter","m"],
+ [idx(V,"i"),"Segment velocity","m/s"],[idx(mi("K"),"j"),"Local resistance coefficient","1"],
+ [mi("Δ")+mi("z"),"Elevation difference","m"],
+ [sub(mi("P"),roman("hyd")),"Hydraulic power","W"],
+ [sub(mi("P"),roman("el")),"Electrical power","W"],
+ [sub(mi("P"),roman("idle")),"Assumed no-load input","W"],
+ [U(mi("f")),"Standard friction-factor uncertainty","1"],
+ [U(d),"Standard diameter uncertainty","m"],[U(l),"Standard length uncertainty","m"],
+ [U(Q),"Standard flow uncertainty","m³/s"],[U(dp),"Standard pressure uncertainty","Pa"],
+ [U(rho),"Standard density uncertainty","kg/m³"],
+ [mi("n"),"Number of samples","1"],[mi("σ"),"Random standard deviation","Measurement units"],
+ [mi("δ"),"Resolution","Measurement units"],
+ [mi("t"),"Time","s"],[sub(mi("τ"),mi("s")),"Sensor response time","s"],
+ [mi("y"),"Measured quantity","Measurement units"],
+ [mi("k"),"Instrument gain","1"],[mi("b"),"Calibration offset","Measurement units"],
+ [mi("c"),"Drift rate","Measurement units/s"],
+ [mi("η"),"Random error or subscripted efficiency","Measurement units or 1"],
+ [sub(rho,mi("w")),"Water density","kg/m³"],
+ [sub(rho,mi("a")),"Air density","kg/m³"],
+ [mi("Δ")+mi("h"),"Interface elevation difference","m"],
+ [sub(l,mi("e")),"Development length","m"]
+];
+$("symbols").innerHTML=symbols.map(r=>
+ `<tr><td>${M(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+$("deeper").innerHTML=`
+<details class="card"><summary>Go deeper 1 · Why pipe and valve losses move in opposite directions</summary>
+<p>At fixed pump speed, opening the control valve reduces resistance at a specified flow. The equilibrium moves to greater circulation flow and lower pump head.</p>
+${equation(E[6])}
+<p>Velocity increases in the unchanged test section. The resulting friction loss increases while the remaining head across the control valve decreases. This behaviour depends on the pump characteristic and the absence of an independent flow controller.</p></details>
+<details class="card"><summary>Go deeper 2 · Diameter sensitivity</summary>
+${equation(frac(mi("∂")+f,mi("∂")+d)+eq+frac(mn(5)+f,d))}
+<p>A 0.05 mm standard diameter uncertainty contributes 2.5% relative uncertainty in friction factor for a 10 mm specimen and 1% for a 25 mm specimen. At low pressure differences, pressure measurement uncertainty may dominate.</p>
+<p>The propagation model assumes independent inputs. Shared calibration references can introduce covariance terms.</p></details>
+<details class="card"><summary>Go deeper 3 · Stability does not prove accuracy</summary>
+${equation(U(roman("mean"))+eq+frac(mi("σ"),root(mi("n"))))}
+<p>A stable electronic indication can remain biased. Increasing sample count reduces independent random noise, not calibration offsets. Compare the electronic pressure with the independently simulated manometer.</p>
+<p>Using a Fanning friction factor of 0.007 where a Darcy factor of 0.028 is required underpredicts the pressure loss by a factor of four.</p></details>
+<div class="note">Synthetic teaching model. Pump curves, efficiency, roughness and instrument characteristics require independent physical validation. No cavitation, water hammer or temperature accumulation model is included.</div>`;
+
+function worked(){
+ const c={D:15,L:2,T:20,material:"polymer",range:10000,characteristic:"linear"};
+ const h=hydraulic(12,20,15,2,ROUGH.polymer);
+ const x=derived(12,2320,20,c,40,4);
+ const step=(title,text,math)=>`<h3>${title}</h3><p>${text}</p>${math?equation(math):""}`;
+ const a=energy(c,1600,30),b=energy(c,1600,80);
+ const names=["Diameter","Pressure","Density","Length","Flow"];
+ const sum=x.terms.reduce((s,v)=>s+v,0);
+ $("worked").innerHTML=`
+ <div class="card">
+ <h2>Example 1 · Establish a Darcy friction factor</h2>
+ <p>A student measures 12.00 L/min through a 15 mm specimen with 2.00 m pressure spacing, 2,320 Pa differential pressure and water at 20 °C.</p>
+ ${step("Step 1 · Convert the flow","Use consistent SI units.",
+ Q+eq+frac(mn("12.00"),mn(60000))+eq+mn("0.000200")+mt(" m³/s"))}
+ ${step("Step 2 · Determine velocity","The internal diameter is 0.015 m.",
+ V+eq+frac(mn(4)+par(mn("0.000200")),pi+sq(par(mn("0.015"))))+
+ eq+mn(fmt(h.v,4))+mt(" m/s"))}
+ ${step("Step 3 · Determine the flow regime","Density is "+fmt(h.rho,3)+
+ " kg/m³ and viscosity is "+fmt(h.mu,8)+" Pa·s.",
+ Re+eq+frac(mn(fmt(h.rho,2))+times+mn(fmt(h.v,4))+times+mn("0.015"),
+ mn(fmt(h.mu,8)))+mo("≈")+mn(Math.round(h.Re)))}
+ ${step("Step 4 · Calculate the experimental factor","Use measured pressure rather than the theoretical prediction.",
+ f+eq+frac(mn(2)+times+mn(2320)+times+mn("0.015"),
+ mn(fmt(h.rho,2))+times+mn(2)+times+sq(par(mn(fmt(h.v,4)))))+
+ mo("≈")+mn(fmt(x.f,5)))}
+ <div class="good">The experimental Darcy factor is ${fmt(x.f,6)}.
+ Colebrook predicts ${fmt(h.f,6)}. Relative deviation is ${fmt(x.deviation,2)}%.</div>
+ </div>
+ <div class="card">
+ <h2>Example 2 · Opening a control valve</h2>
+ <p>Operate the 15 mm smooth specimen at 1,600 rpm, 2 m tap spacing and 20 °C. Compare 30% and 80% opening.</p>
+ ${step("Step 1 · Evaluate valve resistance","Use the common 25 mm control-valve bore.",
+ kv+eq+mn(3)+sq(par(frac(mn(100),mn(30))))+mo("≈")+mn(fmt(valveK(30,"linear"))))}
+ ${step("Step 2 · Calculate segmented losses","Evaluate the suction, supply, specimen and return sections independently.",E[14])}
+ ${step("Step 3 · Solve the head balance","Find the intersection of the pump and system characteristics.",E[15])}
+ <div class="scroll"><table>
+ <thead><tr><th>Calculated quantity</th><th>30% opening</th><th>80% opening</th></tr></thead>
+ <tbody>${[
+ ["Flow (L/min)",a.q,b.q],["Pump head (m)",a.head,b.head],
+ ["Test-pipe loss (Pa)",a.testP,b.testP],
+ ["Valve loss (Pa)",a.valveP,b.valveP],
+ ["Hydraulic power (W)",a.power,b.power],
+ ["Electrical estimate (W)",a.electrical,b.electrical]
+ ].map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1],3)}</td>
+ <td>${fmt(r[2],3)}</td></tr>`).join("")}</tbody></table></div>
+ ${step("Step 4 · Interpret the redistribution","The available head is shared among the circuit elements.",E[17])}
+ <div class="good">The test-pipe loss increases by ${fmt(100*(b.testP/a.testP-1),1)}%.
+ The valve loss decreases by ${fmt(100*(1-b.valveP/a.valveP),1)}%.</div></div>
+ <div class="card">
+ <h2>Example 3 · Quantify experimental uncertainty</h2>
+ <p>Use Example 1 with a ±10 kPa transmitter and 40 independent observations.</p>
+ ${step("Step 1 · Flow uncertainty","Calibration uncertainty is 0.5% of reading.",
+ U(Q)+eq+root(sq(par(mn("0.060")))+plus+
+ frac(sq(par(mn("0.025"))),mn(40))+plus+
+ frac(sq(par(mn("0.01"))),mn(12)))+mo("≈")+mn(fmt(x.uq,5))+mt(" L/min"))}
+ ${step("Step 2 · Pressure uncertainty","Calibration is 0.1% of the selected range magnitude.",
+ U(dp)+eq+root(sq(mn(10))+plus+frac(sq(mn(4)),mn(40))+plus+
+ frac(mn(1),mn(12)))+mo("≈")+mn(fmt(x.up,3))+mt(" Pa"))}
+ ${step("Step 3 · Combine contributions","Diameter uncertainty is 0.05 mm, length uncertainty 0.002 m and density uncertainty 0.2 kg/m³.",E[21])}
+ <div class="scroll"><table><thead><tr><th>Input</th><th>Relative contribution</th><th>Variance share</th></tr></thead>
+ <tbody>${x.terms.map((v,i)=>`<tr><td>${names[i]}</td>
+ <td>${fmt(Math.sqrt(v)*100,3)}%</td><td>${fmt(v/sum*100,2)}%</td></tr>`).join("")}</tbody></table></div>
+ ${step("Step 4 · Report the result","One combined standard uncertainty is shown.",
+ f+eq+mn(fmt(x.f,5))+mo("±")+mn(fmt(x.uf,5)))}
+ <div class="good">Relative standard uncertainty is ${fmt(x.ur*100,2)}%.
+ Deliberately injected instrument faults are not included in this nominal uncertainty estimate.</div></div>`;
+}
+
+/* ============================================================
+   NOTEBOOK, EXPORT AND REPORT
+   ============================================================ */
+function save(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify({
+   version:3.1,records,diagnoses,quizScore,
+   notes:Object.fromEntries(fields.map(k=>[k,$(k).value]))
+  }));
+  memoryOK=true;
+ }catch(e){memoryOK=false}
+ $("storage").textContent=memoryOK?
+ "Saved locally. Export a backup before moving the HTML file. Raw history is retained until reset.":
+ "Browser storage unavailable or full. Export a backup before closing.";
+}
+function load(){
+ try{
+  const data=JSON.parse(localStorage.getItem(KEY)||
+  localStorage.getItem("ChemEverse_LAB09_V3")||"{}");
+  if(Array.isArray(data.records))
+   records=data.records.filter(r=>r&&finite(r.run)&&finite(r.flow_Lmin));
+  diagnoses=data.diagnoses||{};
+  fields.forEach(k=>$(k).value=data.notes?.[k]||"");
+  run=records.reduce((m,r)=>Math.max(m,r.run),0)+1;
+  quizScore=data.quizScore??null;
+ }catch(e){memoryOK=false}
+}
+function table(){
+ const body=$("rows");body.replaceChildren();
+ for(const r of records.slice(-300).reverse()){
+  const tr=document.createElement("tr");
+  const values=[r.run,fmt(r.time_s),r.samples,r.rpm,r.valve_percent,
+   r.diameter_mm,r.length_m,fmt(r.flow_Lmin,3),fmt(r.pressure_Pa,1),
+   fmt(r.reference_Pa,1),fmt(r.temperature_C,2),
+   $("student").checked?"—":fmt(r.Re,0),
+   $("student").checked?"—":fmt(r.Darcy_f,5),
+   $("student").checked?"—":fmt(r.relative_uf_percent,2),
+   r.over?"Overrange":r.steady?"Steady":"Transient"];
+  values.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});
+  body.append(tr);
+ }
+ $("count").textContent=records.length+" observations · "+
+ new Set(records.map(r=>r.run)).size+" runs · "+
+ records.filter(r=>eligible(r)).length+" eligible steady-state friction points"+
+ (records.length>300?" · Latest 300 displayed":"");
+}
+function download(name,text,mime){
+ const url=URL.createObjectURL(new Blob([text],{type:mime}));
+ const a=document.createElement("a");a.href=url;a.download=name;
+ document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function exportCSV(rows,name){
+ if(!rows.length){message("No observations to export.");return}
+ const hidden=["velocity_ms","Re","Darcy_f","theoretical_f","predicted_Pa",
+ "uQ_Lmin","uP_Pa","uf","relative_uf_percent","deviation_percent",
+ "estimatedRoughness_m","visualizationFlow_Lmin"];
+ const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))].filter(k=>
+ k!=="visualizationFlow_Lmin"&&(!$("student").checked||
+ (!hidden.includes(k)&&!k.startsWith("calculated")&&!k.startsWith("target"))));
+ const esc=v=>{
+  let s=String(v??"");
+  if(typeof v==="string"&&/^[=+\-@]/.test(s))s="'"+s;
+  return'"'+s.replaceAll('"','""')+'"';
+ };
+ const text=[keys.map(esc).join(","),
+ ...rows.map(r=>keys.map(k=>esc(r[k])).join(","))].join("\r\n");
+ download(name,"\ufeff"+text,"text/csv;charset=utf-8");
+}
+function reportText(){
+ return[
+ "CHEMEVERSE | CHMLTECH ACADEMY",
+ "L-701 VIRTUAL LABORATORY · H-301",
+ "LAB09 — PIPE FRICTION AND FLOW REGIMES",
+ "Version 3.1 · "+new Date().toISOString(),
+ "",
+ "1. OBJECTIVE AND HYPOTHESIS",$("objective").value,
+ "",
+ "2. EXPERIMENTAL METHOD",$("method").value,
+ "",
+ "3. RESULTS AND UNCERTAINTY",$("results").value,
+ "",
+ "4. ENGINEERING INTERPRETATION",$("conclusion").value,
+ "",
+ "5. INSTRUMENT FAULT DIAGNOSES",
+ ...Object.entries(diagnoses).map(([id,text])=>"Run "+id+": "+text),
+ "",
+ "6. LABORATORY OBSERVATIONS",$("notes").value,
+ "",
+ "7. RECORDED MEASUREMENTS","Total observations: "+records.length,
+ ...records.map(r=>"Run "+r.run+" | t="+r.time_s+" s | n="+r.samples+
+ " | D="+r.diameter_mm+" mm | L="+r.length_m+" m | "+r.material+
+ " | RPM="+r.rpm+" | Valve="+r.valve_percent+"%"+
+ " | Q="+fmt(r.flow_Lmin,3)+" L/min | PDT="+fmt(r.pressure_Pa,2)+
+ " Pa | PDI="+fmt(r.reference_Pa,2)+" Pa | T="+fmt(r.temperature_C,2)+" C"+
+ ($("student").checked?"":" | Re="+fmt(r.Re,0)+" | f="+fmt(r.Darcy_f,6)+
+ " | u(f)="+fmt(r.uf,6))+" | "+(r.steady?"Steady":"Flagged")),
+ "",
+ "8. ASSESSMENT",quizScore===null?"Not completed":quizScore+" / 15",
+ "",
+ "9. LIMITATIONS",
+ "Synthetic measurements from a simplified hydraulic model.",
+ "Only eligible steady observations support standard friction analysis.",
+ "Injected faults are outside the assigned calibration uncertainty.",
+ "Not physical equipment certification."
+ ].join("\n");
+}
+
+/* ============================================================
+   GRADED ASSESSMENT
+   ============================================================ */
+const quiz=[
+ ["Opening the valve at fixed speed normally causes test-pipe pressure loss to:",
+ ["Decrease","Increase","Remain constant","Become negative"],1,
+ "The increased operating flow raises friction in the unchanged test section."],
+ ["Why can valve pressure loss decrease as circulation increases?",
+ ["Water density vanishes","The pump reverses","Valve resistance falls sufficiently","Pipe length decreases"],2,
+ "The reduction in valve resistance outweighs the flow increase."],
+ ["The laminar Darcy factor at Reynolds number 1,000 is:",
+ ["0.016","0.032","0.064","0.640"],2,"Divide 64 by 1,000."],
+ ["A 15 mm pipe carrying 12 L/min has a mean velocity closest to:",
+ ["0.113 m/s","1.13 m/s","11.3 m/s","113 m/s"],1,
+ "Convert flow into cubic metres per second and divide by area."],
+ ["Doubling the pressure-tap spacing should:",
+ ["Halve flow","Double measured pressure loss","Double pump head","Halve pump head"],1,
+ "Measurement length changes without changing the physical circuit."],
+ ["A 1% diameter uncertainty contributes approximately what friction-factor uncertainty?",
+ ["0.2%","1%","2%","5%"],3,
+ "Friction factor depends on the fifth power of measured diameter."],
+ ["Averaging 100 independent readings reduces random standard uncertainty by a factor of:",
+ ["2","10","100","10,000"],1,"Independent noise decreases with the square root of sample count."],
+ ["Which error is not removed by averaging?",
+ ["Independent noise","Random scatter","Persistent calibration offset","Independent sampling variation"],2,
+ "An offset persists until identified and corrected."],
+ ["At complete valve closure and nonzero pump speed, the ideal model predicts:",
+ ["Maximum flow","Zero flow and finite shut-off head","Zero head","Negative friction"],1,
+ "The closed valve supports a pressure difference without through-flow."],
+ ["A stable pressure indication proves that:",
+ ["Calibration is correct","The model is exact","Bias is absent","The stability screen passed"],3,
+ "Stability does not establish accuracy."],
+ ["Why must FT-301 be connected in series?",
+ ["To increase pressure","To measure all circulating flow","To eliminate viscosity","To reverse the pump"],1,
+ "A dead-ended branch cannot measure the entire circulation."],
+ ["The reference manometer should obtain its signal from:",
+ ["The electronic reading","Pump speed only","Physical pressure with independent response","The selected transmitter range"],2,
+ "Independent measurement is necessary for fault diagnosis."],
+ ["A 0.028 Darcy factor corresponds to a Fanning factor of:",
+ ["0.112","0.028","0.007","0.014"],2,
+ "The Darcy factor is four times the Fanning factor."],
+ ["Changing specimen diameter changes the common-header bore:",
+ ["Not at all","By a factor of two","To the specimen bore","In proportion to pressure"],0,
+ "The common infrastructure remains fixed."],
+ ["Which measurements belong in the default steady-state correlation comparison?",
+ ["All data","Only the largest flow","Only the first reading","Valid observations with fully stable measurement windows"],3,
+ "Dynamic sensor lags can distort transient friction-factor estimates."]
+];
+function makeQuiz(){
+ $("questions").innerHTML=quiz.map((q,i)=>
+ `<div class="quizitem" id="question${i}">
+ <strong>${i+1}. ${q[0]}</strong>
+ ${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}
+ <div class="explain" id="why${i}"></div></div>`).join("");
+}
+$("grade").onclick=()=>{
+ let score=0;
+ quiz.forEach((q,i)=>{
+  const selected=document.querySelector(`input[name="q${i}"]:checked`);
+  const correct=selected&&+selected.value===q[2];
+  if(correct)score++;
+  $("question"+i).className="quizitem "+(correct?"correct":"wrong");
+  $("why"+i).textContent=(correct?"Correct. ":"Answer: "+q[1][q[2]]+". ")+q[3];
+ });
+ quizScore=score;$("score").textContent=score+" / 15";save();
+};
+$("retry").onclick=()=>{
+ makeQuiz();$("score").textContent="— / 15";quizScore=null;save();
+};
+
+/* ============================================================
+   VERIFICATION DASHBOARD
+   ============================================================ */
+function selfTest(){
+ const checks=[];
+ const test=(id,name,fn,evidence)=>{
+  try{checks.push({id,name,status:fn()?"PASS":"FAIL",evidence})}
+  catch(e){checks.push({id,name,status:"FAIL",evidence:e.message})}
+ };
+ const review=(id,name,evidence)=>checks.push({id,name,status:"REVIEW",evidence});
+ const c={D:15,L:2,T:20,material:"polymer",range:10000,
+ seed:701,scenario:"normal",characteristic:"linear"};
+ const close=(a,b,t)=>Math.abs(a-b)<t;
+ const a=energy(c,1600,30),b=energy(c,1600,80);
+ const all=DIAMS.flatMap(d=>TAPS.slice(1).map(x=>({...c,D:d,L:x-3.5})));
+ const lam=hydraulic(.5,20,15,2,ROUGH.polymer);
+ review("MG01","Pump shaft alignment","Common horizontal centreline is represented. Confirm assembly alignment visually.");
+ review("MG02","Coupling guard","Inspect protective screen, coupling clearances and section view.");
+ review("MG03","Pump and motor mounting","Confirm mounting-foot contact and anchors.");
+ review("MG04","Structural frame","Review all cross-members and braces.");
+ review("MG05","Pipe supports","Review clamp contact, rubber inserts and support spacing.");
+ review("MG06","Nozzle alignment","Inspect distinct suction and discharge connection faces.");
+ review("MG07","Flange interfaces","Review mating geometry, gaskets and bolt patterns.");
+ review("MG08","Interference detection","Full mesh-intersection testing remains outstanding.");
+ test("MG09","Tap-to-clamp separation",
+ ()=>TAPS.every(t=>SUPPORTS.every(x=>Math.abs(t-x)>.06)),
+ "Longitudinal separation exceeds 60 mm; full solid interference inspection remains separate.");
+ review("MG10","Adjustable feet","Check floor contact and frame alignment.");
+ review("HC01","Continuous circulation path","Trace reservoir, pump, common instrumentation, selected pipe and return.");
+ review("HC02","FT-301 in series","Confirm the lower inlet and upper outlet in the flowmeter close-up.");
+ test("HC03","Single paired branch",()=>DIAMS.every(d=>legalBranch(branch(d))),
+ "Exactly one inlet/outlet pair selected.");
+ test("HC04","Inactive branches",
+ ()=>DIAMS.every(d=>branch(d).filter(r=>!r.inlet&&!r.outlet).length===3),
+ "Three inactive branch pairs.");
+ review("HC05","Flow direction","Review animated and fixed direction indicators.");
+ review("HC06","Pressure sensing connections","Inspect selected high and low tap routing.");
+ review("HC07","Common temperature sensor","Confirm TT-301 is upstream of branch selection.");
+ test("HC08","Fixed header bores",
+ ()=>all.every(x=>segments(x).filter(r=>r.name.includes("header")).every(r=>r.d===25)),
+ "All configurations retain 25 mm headers.");
+ test("HC09","Tap-spacing independence",()=>DIAMS.every(d=>{
+  const baseline=solve({...c,D:d,L:1},1600,65);
+  return TAPS.slice(1).every(x=>close(baseline,solve({...c,D:d,L:x-3.5},1600,65),1e-9));
+ }),"Four bores and nine spacing selections.");
+ test("HC10","Steady hydraulic balance",
+ ()=>all.every(x=>[20,65,100].every(open=>Math.abs(energy(x,1600,open).residual)<1e-6)),
+ "108 open-flow operating points, tolerance 10⁻⁶ m.");
+ test("IT01","Pump stopped",()=>energy(c,0,60).testP===0,"Zero physical friction loss.");
+ test("IT02","Closed-valve boundary",()=>{
+  const r=energy(c,1600,0);
+  return r.q===0&&r.head>0&&r.power===0&&Math.abs(r.residual)<1e-8;
+ },"Finite shut-off head and zero hydraulic output.");
+ test("IT03","Independent pressure reference",()=>{
+  const s1=newState(c),s2=newState({...c,scenario:"offset"});
+  const m1=measure(s1,c,a,.25),m2=measure(s2,c,a,.25);
+  return m1.manometer_mm===m2.manometer_mm&&m2.pressure_Pa-m1.pressure_Pa===120;
+ },"Electronic offset injection leaves the independent reference unchanged.");
+ test("IT04","Manometer overrange",()=>{
+  const s=newState(c);s.sm=20000;
+  const m=measure(s,c,a,.25);return m.manOver&&m.reference_Pa===null;
+ },"Out-of-range reference is withheld.");
+ test("IT05","Transmitter overrange",()=>{
+  const s=newState(c);s.sp=50000;
+  const m=measure(s,c,a,.25);
+  return m.over&&derived(12,m.pressure_Pa,20,c).f===null;
+ },"Invalid electronic measurement produces no friction factor.");
+ review("IT06","Branch selection interlock","Exercise controls while running and paused.");
+ test("IT07","Speed response",()=>solve(c,2000,65)>solve(c,1200,65),
+ "Increasing speed increases flow.");
+ test("IT08","Averaging-window validity",()=>{
+  const x=Array.from({length:40},()=>({steady:true,over:false,rpm:1600,valve_percent:65,length_m:2}));
+  if(!validObservation(x))return false;
+  x[17].steady=false;return !validObservation(x);
+ },"A single transient sample invalidates the averaging window.");
+ test("IT09","Incomplete selection rejected",()=>{
+  const list=branch(15);list[1].outlet=false;return !legalBranch(list);
+ },"Mismatched paired valves are rejected.");
+ test("IT10","Zero-flow decay",()=>{
+  let q=20;for(let i=0;i<100;i++)q=lag(q,0,1.5);
+  return q<.001;
+ },"First-order flow decreases below the motion threshold.");
+ test("N01","Water density",()=>close(water(20).rho,998.23,.05),"998.23 kg/m³ reference.");
+ test("N02","Water viscosity",()=>close(water(20).mu,.001002,.000005),"0.001002 Pa·s reference.");
+ test("N03","Laminar friction",()=>friction(1000,0)===.064,"64 / 1000.");
+ test("N04","Smooth turbulent friction",()=>close(friction(100000,0),.0179898,.000001),"Colebrook reference.");
+ test("N05","Hagen–Poiseuille equivalence",()=>{
+  const p=128*lam.mu*2*(.5/60000)/(PI*.015**4);
+  return close(p,lam.dp,1e-8);
+ },"Independent laminar expression.");
+ test("N06","Measured friction factor",()=>close(derived(12,2320,20,c).f,.0272165,.00001),
+ "12 L/min, 2 m, 15 mm, 2,320 Pa.");
+ test("N07","Valve opening response",
+ ()=>b.q>a.q&&b.testP>a.testP&&b.valveP<a.valveP&&b.head<a.head,
+ "30% versus 80% opening at 1,600 rpm.");
+ test("N08","Seed repeatability",()=>{
+  const s1=newState(c),s2=newState(c);
+  for(let i=1;i<100;i++){
+   if(JSON.stringify(measure(s1,c,a,i*DT))!==JSON.stringify(measure(s2,c,a,i*DT)))return false;
+  }
+  return true;
+ },"Two independently initialized simulators.");
+ test("N09","Pressure-length proportionality",
+ ()=>close(hydraulic(12,20,15,4,ROUGH.polymer).dp,
+ 2*hydraulic(12,20,15,2,ROUGH.polymer).dp,1e-7),
+ "Doubling pressure spacing doubles the physical pressure difference.");
+ test("N10","Nominal uncertainty",
+ ()=>close(derived(12,2320,20,c,40,4).ur,.01995,.0002),
+ "Approximate independent uncertainty reference: 1.995%.");
+ test("N11","Zero-flow convention",()=>friction(0,0)===null,
+ "No friction-factor estimate at zero flow.");
+ test("N12","Transient exclusion",
+ ()=>!eligible({steady:false,over:false,Darcy_f:.03})&&eligible({steady:true,over:false,Darcy_f:.03}),
+ "Default analysis includes only valid steady observations.");
+ test("N13","Forty pressure taps",
+ ()=>DIAMS.length*TAPS.length===40&&TAPS[0]===3.5&&TAPS.at(-1)===8.5,
+ "Four specimens and ten ports per specimen.");
+ test("N14","Electrical energy ordering",()=>a.electrical>=a.power&&a.power>=0,
+ "Input estimate is not less than hydraulic output.");
+ test("N15","Manometer sign",()=>((water(20).rho-1.2)*G*.1)>0,
+ "Positive upstream interface difference represents positive pressure.");
+ test("V01","Horizontal rotation sign",()=>{
+  const before=-Math.sin(0),after=-Math.sin(-.07);
+  return after>before;
+ },"Mathematical projection: positive local Z moves right under a right drag.");
+ test("V02","Vertical rotation sign",()=>{
+  const before=Math.sin(0),after=Math.sin(.07);
+  return after>before;
+ },"Mathematical projection: positive local Z moves downward under a downward drag.");
+ test("V03","Historical hydraulic reconstruction",()=>{
+  const output=energy({...c},1600,30);
+  return close(output.q,a.q,1e-10)&&close(output.head,a.head,1e-10);
+ },"Repeat equilibrium calculation at an identical historical control state.");
+ test("V00","WebGL renderer running",()=>gl!==null&&!$("fallback").checked,"Fails when the 2D fallback is shown.");review("V04","Camera and gesture behaviour","Verify drag, pinch, pan and focus against the actual BD-01 viewer.");
+ review("V05","Equipment visual fidelity","Check cutaway, exploded view, instrument displays, transparency and label occlusion.");
+ const body=$("testRows");body.replaceChildren();
+ checks.forEach(c=>{
+  const tr=document.createElement("tr");
+  [c.id,c.name,c.status,c.evidence].forEach((v,i)=>{
+   const td=document.createElement("td");td.textContent=v;
+   if(i===2)td.className=c.status.toLowerCase();tr.append(td);
+  });body.append(tr);
+ });
+ const count=s=>checks.filter(c=>c.status===s).length;
+ $("testSummary").textContent=count("PASS")+" automated passes · "+
+ count("FAIL")+" failures · "+count("REVIEW")+" reviews pending · "+
+ new Date().toLocaleString()+". Engineering approval remains pending.";
+}
+
+/* ============================================================
+   USER INTERFACE AND TIMELINE
+   ============================================================ */
+function showTab(id){
+ active=id;
+ document.querySelectorAll("[data-tab]").forEach(b=>
+ b.classList.toggle("on",b.dataset.tab===id));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));
+ dirty=true;requestAnimationFrame(refresh);
+}
+function refresh(){
+ displayReadings();
+ if(active==="lab")drawRig();
+ if(active==="drawing")drawPID();
+ if(active==="live")drawLive();
+ if(active==="energy")drawEnergy();
+ if(active==="analysis"&&!$("student").checked)drawAnalysis();
+ if(active==="notebook")table();
+}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>selectPipe(+b.dataset.d));
+document.querySelectorAll("[data-scenario]").forEach(b=>b.onclick=()=>chooseScenario(b.dataset.scenario));
+["rpm","valve","length"].forEach(id=>$(id).oninput=()=>{
+ settingChange(id,+$(id).value);refresh();
+});
+$("liveValve").oninput=()=>{settingChange("valve",+$("liveValve").value);refresh()};
+$("liveRPM").oninput=()=>{settingChange("rpm",+$("liveRPM").value);refresh()};
+["temp","range","material","characteristic"].forEach(id=>$(id).oninput=()=>{
+ updateControls();buildScene();refresh();
+});
+["window","markers","compare","allRuns","transient"].forEach(id=>$(id).onchange=refresh);
+$("student").onchange=()=>{
+ $("analysisBody").hidden=$("student").checked;table();refresh();
+};
+$("start").onclick=()=>{
+ if(replayIndex>=0)goLive();
+ if(!time&&!init())return;
+ running=true;lock();
+ message("Acquiring measurements at 4 Hz · "+scenarioNames[scenario]);refresh();
+};
+$("pause").onclick=()=>{
+ running=false;replaying=false;
+ message("Paused. Inspect the apparatus or drag the history slider.");refresh();
+};
+$("reset").onclick=()=>{
+ if(history.length&&!confirm("Reset this run? Notebook records remain. Export full raw history first if needed."))return;
+ reset();
+};
+$("record").onclick=()=>{record();refresh()};
+$("schedule").onclick=()=>{
+ if(history.length&&!confirm("Begin a new scheduled experiment? Current raw history will be cleared."))return;
+ reset();selectPipe(15);
+ $("temp").value=20;$("length").value=2;$("material").value="polymer";
+ $("range").value=10000;$("characteristic").value="linear";
+ $("rpm").value=1600;$("valve").value=20;
+ $("window").value=0;$("speed").value=5;
+ updateControls();buildScene();
+ if(!init())return;
+ scheduled=true;running=true;lock();
+ showTab("live");message("105-second scheduled experiment · "+scenarioNames[scenario]);
+};
+$("cancel").onclick=()=>{
+ scheduled=false;running=false;lock();
+ message("Automated sequence cancelled. Observations retained.");refresh();
+};
+$("csv").onclick=()=>exportCSV(records,"ChemEverse_LAB09_V31_Notebook.csv");
+$("historyCSV").onclick=()=>exportCSV(history,"ChemEverse_LAB09_V31_History.csv");
+$("backup").onclick=()=>download("ChemEverse_LAB09_V31_Backup.json",
+ JSON.stringify({version:3.1,records,diagnoses,quizScore,
+ notes:Object.fromEntries(fields.map(k=>[k,$(k).value]))},null,2),"application/json");
+$("restore").onclick=()=>$("restoreFile").click();
+$("restoreFile").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(![3,3.1].includes(data.version)||!Array.isArray(data.records)||
+   !data.records.every(r=>r&&Number.isInteger(r.run)&&r.run>=1&&
+   finite(r.flow_Lmin)&&DIAMS.includes(r.diameter_mm)&&finite(r.length_m)&&
+   finite(r.temperature_C)&&finite(r.roughness_m)&&
+   (finite(r.pressure_Pa)||r.pressure_Pa===null)))
+   throw Error("Invalid V3 measurement records.");
+  if(!confirm("Replace your current notebook with the selected backup?"))return;
+  reset();records=data.records;
+  diagnoses=data.diagnoses&&typeof data.diagnoses==="object"?data.diagnoses:{};
+  fields.forEach(k=>$(k).value=String(data.notes?.[k]??""));
+  run=records.reduce((m,r)=>Math.max(m,r.run),0)+1;
+  quizScore=Number.isInteger(data.quizScore)?data.quizScore:null;
+  $("score").textContent=quizScore===null?"— / 15":quizScore+" / 15";
+  $("diagnosis").value=diagnoses[run]||"";
+  save();table();refresh();message("Notebook restored.");
+ }catch(err){message("Restore failed: "+err.message)}
+ e.target.value="";
+};
+$("clear").onclick=()=>{
+ if(confirm("Delete all recorded observations? Written notes remain.")){
+  records=[];lastRecord=-1;save();table();refresh();
+ }
+};
+$("diagnosis").oninput=()=>{diagnoses[run]=$("diagnosis").value;save()};
+$("reveal").onclick=()=>{
+ if(cfg.scenario!=="challenge"||!records.some(r=>r.run===run)||!state){
+  $("faultResult").textContent="Record a mystery-fault experiment first.";return;
+ }
+ if(!$("diagnosis").value.trim()){
+  $("faultResult").textContent="Write your diagnosis before revealing the fault.";return;
+ }
+ const faultText={
+ offset:"Constant positive electronic offset of 120 Pa.",
+ gain:"Positive electronic span error of 8%.",
+ drift:"Electronic indication drifts upward by 0.4 Pa per second."
+ };
+ $("faultResult").textContent="Simulated fault: "+faultText[state.fault]+
+ " The independent manometer does not inherit this fault.";
+};
+$("downloadReport").onclick=()=>download("ChemEverse_LAB09_V31_Report.txt",
+ reportText(),"text/plain;charset=utf-8");
+$("printReport").onclick=()=>{
+ const win=window.open("","_blank");
+ if(!win){message("Allow the print window in your browser.");return}
+ const pre=win.document.createElement("pre");
+ pre.style.cssText="white-space:pre-wrap;font:13px/1.6 Arial;color:#12354c;padding:20px";
+ pre.textContent=reportText();win.document.body.append(pre);
+ win.document.title="ChemEverse LAB09 H-301 Report";win.print();
+};
+fields.forEach(k=>$(k).oninput=save);
+$("test").onclick=selfTest;
+window.addEventListener("resize",()=>{dirty=true;refresh()});
+
+let previous=performance.now(),lastPaint=0,lastCharts=0;
+function animate(now){
+ const elapsed=Math.min(.4,(now-previous)/1000);
+ previous=now;
+ if(destination){
+  const smooth=1-Math.exp(-elapsed*9);
+  camera.target=lerp(camera.target,destination.target,smooth);
+  for(const k of ["yaw","pitch","span","zoom","px","py"])
+   camera[k]+=(destination[k]-camera[k])*smooth;
+  if(Math.hypot(...B(camera.target,destination.target))<.001&&
+   Math.abs(camera.span-destination.span)<.002&&
+   Math.abs(camera.yaw-destination.yaw)<.002&&
+   Math.abs(camera.pitch-destination.pitch)<.002&&
+   Math.abs(camera.zoom-destination.zoom)<.002){
+   camera=destination;destination=null;
+  }
+  dirty=true;
+ }
+ if(running){
+  accum+=elapsed*(+$("speed").value);
+  let changed=false;
+  while(accum>=DT&&running){
+   accum-=DT;tick();changed=true;
+  }
+  if(changed)displayReadings();
+ }
+ if(replaying&&history.length){
+  replayAccum+=elapsed*(+$("replaySpeed").value);
+  let updated=false;
+  while(replayAccum>=DT&&replaying){
+   replayAccum-=DT;
+   if(replayIndex>=history.length-1){
+    replaying=false;break;
+   }
+   replayIndex++;replayCache=null;updated=true;
+  }
+  if(updated){
+   const r=currentRow();
+   $("liveValveOut").value=r.valve_percent+"%";
+   $("liveRPMOut").value=r.rpm+" rpm";
+   $("liveValve").value=r.valve_percent;
+   $("liveRPM").value=r.rpm;
+   $("valve").value=r.valve_percent;
+   $("rpm").value=r.rpm;
+   $("valveOut").value=r.valve_percent+"%";
+   $("rpmOut").value=r.rpm+" rpm";
+   $("length").value=r.length_m;
+   displayReadings();
+  }
+ }
+ if((running||replaying)&&!reduced){
+  const rpm=currentRow()?.rpm??lastRPM;
+  assemblyAngle=(assemblyAngle+elapsed*rpm/3000*4.5)%(2*PI);
+  if(replaying)phase=(phase+elapsed*(currentRow()?.visualizationFlow_Lmin||0)*.02)%1;
+ }
+ if(active==="lab"&&(dirty||running||replaying)&&now-lastPaint>32){
+  drawRig();lastPaint=now;
+ }
+ if((running||replaying)&&now-lastCharts>280){
+  if(active==="live")drawLive();
+  if(active==="energy")drawEnergy();
+  if(active==="analysis"&&!$("student").checked)drawAnalysis();
+  lastCharts=now;
+ }
+ requestAnimationFrame(animate);
+}
+document.addEventListener("visibilitychange",()=>{
+ previous=performance.now();
+ if(document.hidden&&(running||replaying)){
+  running=false;replaying=false;
+  message("Experiment paused while this tab is hidden.");refresh();
+ }
+});
+
+/* Start standalone application */
+load();
+cfg=settings();
+initGL();
+updateControls();
+buildScene();
+drawPID();
+makeQuiz();
+worked();
+if(quizScore!==null)$("score").textContent=quizScore+" / 15";
+if(innerWidth<740)$("side").hidden=true;
+save();
+table();
+setCamera("full",false);
+refresh();
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
