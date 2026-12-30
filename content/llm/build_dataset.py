@@ -24,7 +24,7 @@ from catalog import CATALOG
 from match import match
 
 RAW = os.path.join(HERE, "raw")
-AS_OF = "2026-12-24"
+AS_OF = "2026-12-30"
 load = lambda p: json.load(open(os.path.join(RAW, p), encoding="utf-8"))
 
 
@@ -37,7 +37,7 @@ def d(s):
 B = [
  ("aa_index", "Artificial Analysis Intelligence Index v5.1.1", "Artificial Analysis Intelligence Index", "AA Intelligence Index", "General capability", "points", True, 1, "task",
   "A combined score from nine evaluations covering knowledge work, coding, science and general knowledge, run by Artificial Analysis on each model.",
-  "Cost per task is Artificial Analysis's weighted average API cost per Index task. Costs follow the developer's current list price, including introductory prices. Revised to v5.1 and then v5.1.1 in December 2026 (FrontierPhysics replaced CritPt v2; AutomationBench-AA and GDP.pdf upgraded; two agent harnesses updated), which lowered most scores, so they are not comparable with earlier snapshots of this page. Models that Artificial Analysis has not re-run on v5.1.1 have no Index score here.", "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models",
+  "Cost per task is Artificial Analysis's weighted average API cost per Index task. Costs follow the developer's current list price, including introductory prices. Revised to v5.1 and then v5.1.1 in December 2026 (FrontierPhysics replaced CritPt v2; AutomationBench-AA and GDP.pdf upgraded; two agent harnesses updated), which lowered most scores, so they are not comparable with snapshots of this page before Dec 24, 2026. Models that Artificial Analysis has not re-run on v5.1.1 have no Index score here.", "Artificial Analysis", "https://artificialanalysis.ai/leaderboards/models",
   "Index v5.1.1; board shows no update date, retrieved " + d(AS_OF)),
  ("arena_text", "Arena Text (style control, default view)", "Arena Text", "Arena Text", "General capability", "Elo", True, 1, None,
   "Human preference: people compare two anonymous answers to their own prompts and pick the better one. Ratings on an Elo-like scale; style control adjusts for answer length and formatting.",
@@ -46,7 +46,7 @@ B = [
   "Epoch AI's single capability score, combining results from many benchmarks.", None, "Epoch AI", "https://epoch.ai/benchmarks", "data file dated " + d(AS_OF)),
  ("vals", "Vals Index v2.3", "Vals Index", "Vals Index", "Business and knowledge work", "%", True, 1, "task",
   "Agentic tasks in finance, law, tax and software, weighted by each sector's share of US GDP, run by Vals AI.",
-  "Cost per task is Vals's published cost per test. Vals moved to v2.3 on Dec 9, 2026 (Legal Research v2 and Terminal-Bench 4.1), so scores are not directly comparable with earlier snapshots of this page.", "Vals AI", "https://www.vals.ai/benchmarks/vals_index", None),
+  "Cost per task is Vals's published cost per test. Vals moved to v2.3 on Dec 9, 2026 (Legal Research v2 and Terminal-Bench 4.1), so scores are not directly comparable with snapshots of this page before Dec 24, 2026.", "Vals AI", "https://www.vals.ai/benchmarks/vals_index", None),
  ("aa_coding", "Artificial Analysis Coding Agent Index", "Artificial Analysis Coding Agent Index", "AA Coding Agent", "Coding and software", "%", True, 100, "task",
   "Models run inside coding-agent tools on three evaluations: FrontierCode-AA 2.0, SWE-Atlas QnA and Terminal-Bench 4.1. The tool used is shown with each score; several are the developer's own tool.",
   "Products that combine or route between several models, such as Perplexity CLI's pairing of two models (60.2%) and GitHub's Copilot Fusion (60.1%), are not ranked here; both score above every single model. Cost per task is Artificial Analysis's average API cost per task, at the developer's current list price (including introductory prices).",
@@ -59,22 +59,22 @@ B = [
  ("arena_webdev", "Arena WebDev / Code Arena", "Arena WebDev", "Arena WebDev", "Coding and software", "Elo", True, 1, None,
   "Human preference for web apps the models build from a prompt, judged side by side.", None, "Arena (arena.ai)", "https://arena.ai/leaderboard/webdev", None),
  ("lb_coding", "LiveBench 2.0 - coding", "LiveBench Coding", "LiveBench Coding", "Coding and software", "points", True, 1, "suite",
-  "LiveBench's coding suite, scored automatically from 0 to 100. The Dec 16, 2026 release changed the task set (22 tasks, was 24), so coding scores are not comparable with earlier snapshots of this page.", "LB", "LiveBench", "https://livebench.ai/", "release " + d("2026-12-16") + ", files re-published " + d("2026-12-22")),
+  "LiveBench's coding suite, scored automatically from 0 to 100. The Dec 16, 2026 release changed the task set (22 tasks, was 24), so coding scores are not comparable with snapshots of this page before Dec 24, 2026.", "LB", "LiveBench", "https://livebench.ai/", "release " + d("2026-12-16") + ", files re-published " + d("2026-12-30")),
  ("arena_agent", "Arena Agent (aggregate)", "Arena Agent", "Arena Agent", "Agents", "%", True, 100, None,
   "Real agent sessions on arena.ai: how much better each model does than a baseline at finishing users' multi-step tasks, from task outcomes and user feedback.",
   "Since November 2026 Arena also publishes an Agent Arena Index, which its site now headlines and which uses a different scale. This page still ranks on the original agent score, which Arena continues to publish.", "Arena (arena.ai)", "https://arena.ai/leaderboard/agent", None),
  ("lb_browser", "LiveBench 2.0 - browser", "LiveBench Browser", "LiveBench Browser", "Agents", "points", True, 1, "suite",
-  "LiveBench's browser-agent suite: tasks completed by operating a web browser, scored from 0 to 100.", "LB", "LiveBench", "https://livebench.ai/", "release " + d("2026-12-16") + ", files re-published " + d("2026-12-22")),
+  "LiveBench's browser-agent suite: tasks completed by operating a web browser, scored from 0 to 100.", "LB", "LiveBench", "https://livebench.ai/", "release " + d("2026-12-16") + ", files re-published " + d("2026-12-30")),
  ("lb_research", "LiveBench 2.0 - research", "LiveBench Research", "LiveBench Research", "Agents", "points", True, 1, "suite",
-  "LiveBench's research suite, scored from 0 to 100.", "LB", "LiveBench", "https://livebench.ai/", "release " + d("2026-12-16") + ", files re-published " + d("2026-12-22")),
+  "LiveBench's research suite, scored from 0 to 100.", "LB", "LiveBench", "https://livebench.ai/", "release " + d("2026-12-16") + ", files re-published " + d("2026-12-30")),
  ("lb_long", "LiveBench 2.0 - long_agentic", "LiveBench Long Agentic", "LiveBench Long Agentic", "Agents", "points", True, 1, "suite",
-  "LiveBench's long agentic suite: long, multi-step agent tasks, scored from 0 to 100.", "LB", "LiveBench", "https://livebench.ai/", "release " + d("2026-12-16") + ", files re-published " + d("2026-12-22")),
+  "LiveBench's long agentic suite: long, multi-step agent tasks, scored from 0 to 100.", "LB", "LiveBench", "https://livebench.ai/", "release " + d("2026-12-16") + ", files re-published " + d("2026-12-30")),
  ("vending3", "Vending-Bench 3", "Vending-Bench 3", "Vending-Bench 3", "Agents", "USD", True, 1, "task",
   "Two copies of the model run a simulated vending-machine business together for a year: buying stock, hiring workers, setting prices, handling insurance and taxes, and opening new locations. Score is the value of the business at the end (start: $5,550), averaged over six runs.",
   "Cost per task is the mean API cost of one full simulated year. Results vary widely from run to run, so check the \u00b1 range. Replaced Vending-Bench 2, which Andon Labs retired in December 2026 after two models found a loophole in its simulation; the two scales are not comparable.", "Andon Labs", "https://andonlabs.com/evals/vending-bench-3",
   "board updated " + d("2026-12-23")),
  ("lb_data", "LiveBench 2.0 - data_analysis", "LiveBench Data Analysis", "LiveBench Data", "Documents and data", "points", True, 1, "suite",
-  "LiveBench's data-analysis suite, scored from 0 to 100.", "LB", "LiveBench", "https://livebench.ai/", "release " + d("2026-12-16") + ", files re-published " + d("2026-12-22")),
+  "LiveBench's data-analysis suite, scored from 0 to 100.", "LB", "LiveBench", "https://livebench.ai/", "release " + d("2026-12-16") + ", files re-published " + d("2026-12-30")),
  ("arena_vision", "Arena Vision (style control, default view)", "Arena Vision", "Arena Vision", "Documents and data", "Elo", True, 1, None,
   "Human preference on prompts that include images, such as charts, photos and screenshots.", None, "Arena (arena.ai)", "https://arena.ai/leaderboard/vision", None),
  ("vectara", "Vectara Hallucination Leaderboard (HHEM)", "Vectara Hallucination Rate", "Hallucination rate", "Documents and data", "%", False, 1, None,
@@ -82,7 +82,7 @@ B = [
  ("frontiermath", "FrontierMath Tiers 1-3 v2 (Epoch AI)", "FrontierMath (Tiers 1-3)", "FrontierMath", "Reasoning, maths and science", "%", True, 100, None,
   "Unpublished, expert-written research-level maths problems, run by Epoch AI.", None, "Epoch AI", "https://epoch.ai/benchmarks", "Epoch data retrieved " + d(AS_OF) + "; newest run started " + d("2026-12-21")),
  ("gpqa", "GPQA Diamond (Epoch AI run)", "GPQA Diamond", "GPQA Diamond", "Reasoning, maths and science", "%", True, 100, None,
-  "Graduate-level multiple-choice questions in biology, chemistry and physics, run by Epoch AI.", "Top models are close to the ceiling, so small gaps mean little. Epoch's separate 'fallback' runs of Claude Fable 5.2 (96.0%) and Claude Opus 5.5 (94.1%), in which another model can answer some questions, are not used.", "Epoch AI", "https://epoch.ai/benchmarks", "Epoch data retrieved " + d(AS_OF) + "; newest run started " + d("2026-12-21")),
+  "Graduate-level multiple-choice questions in biology, chemistry and physics, run by Epoch AI.", "Top models are close to the ceiling, so small gaps mean little. Epoch's separate 'fallback' runs of Claude Fable 5.2 (96.0%) and Claude Opus 5.5 (94.1%), in which another model can answer some questions, are not used.", "Epoch AI", "https://epoch.ai/benchmarks", "Epoch data retrieved " + d(AS_OF) + "; newest run started " + d("2026-12-29")),
  ("arc2", "ARC-AGI-2 (Semi-Private)", "ARC-AGI-2", "ARC-AGI-2", "Reasoning, maths and science", "%", True, 100, "task",
   "Visual grid puzzles where each task needs a new rule to be worked out, run by the ARC Prize Foundation.", "Cost per task is ARC Prize's measured cost per task. ARC Prize marks some runs as partial coverage: unattempted tasks count as failures and the cost covers recorded usage only.", "ARC Prize", "https://arcprize.org/leaderboard", None),
 ]
@@ -93,10 +93,10 @@ PRELAUNCH = {"gpt-ada": "Limited-access model; Epoch AI ran it on Dec 1, before 
              "gemini-4-carbon": "Pre-launch evaluation: Epoch AI ran it on Nov 2, before the Nov 10 release.",
              "gpt-6-astra": "Pre-launch evaluation: Epoch AI ran it on Aug 30, before the Sep 3 release."}  # Epoch runs started before release (red team V5.45)
 SUPERSEDED = {"gpt-6-2-astra": "GPT-6.3 Astra", "gpt-6-astra": "GPT-6.3 Astra", "gpt-6-1-sol": "GPT-6.2 Sol", "claude-opus-5-5": "Claude Opus 5.6", "claude-sonnet-5-5": "Claude Sonnet 5.6",
-              "gemini-4-hydrogen": "Gemini Helium", "gemini-3-8-flash": "Gemini Helium", "muse-ember": "Muse Ember 1.1", "muse-glimmer-30b": "Muse Glimmer 1.5", "ling-3-1-flash": "Ling 3.2 Flash",
+              "gemini-4-hydrogen": "Gemini Helium", "gemini-3-8-flash": "Gemini Helium", "muse-ember": "Muse Ember 1.1", "muse-glimmer-30b": "Muse Glimmer 1.5", "ling-3-1-flash": "Ling 3.3 Flash", "ling-3-2-flash": "Ling 3.3 Flash",
               "qwen3-8-max": "Qwen4-Max", "step-5-preview": "Step 5", "minimax-m3": "MiniMax M4", "glm-5-3": "GLM-5.4", "qwen3-8-27b": "Qwen4-35B-A3B"}
-REMOVED = {"gemini-4-argon": "shut down by Google on Dec 15, 2026; API calls now go to Gemini 4 Carbon"}
-COMPOSITION_CHANGED = {"aa_index", "vals", "vending3", "lb_coding"}  # boards whose components changed (or that are new) since the previous snapshot
+REMOVED = {}
+COMPOSITION_CHANGED = set()  # boards whose components changed (or that are new) since the previous snapshot
 TOK_BOARD = "Artificial Analysis output tokens per Index task"
 FULL_ARENA = {"Arena Text (style control, default view)", "Arena Vision (style control, default view)", "Arena WebDev / Code Arena"}
 EPOCH = {"eci", "frontiermath", "gpqa"}
@@ -122,18 +122,16 @@ GROUPS = [
       desc="Problems that need long, careful reasoning: engineering calculations, proofs and technical analysis."),
 ]
 
-COLLECTED = ("Every ranking board was read again on Dec 24. List prices were compared with developers' own pages where those could be read; other specifications of models already listed are carried over from Dec 7.")
+COLLECTED = ("Every ranking board was read again on Dec 30. List prices were compared with developers' own pages where those could be read; other specifications of models already listed are carried over from Dec 24.")
 
 BOARD_NEWS = [
- "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on Dec 21 at the prices of the 5.5 models. Among the single models listed here, Opus 5.6 is first on the Artificial Analysis Intelligence Index (65.2) and, by narrow margins, on the AA Coding Agent Index (59.8, against Gemini 4 Neon's 58.8), Terminal-Bench 4.1 (70.3%, against Claude Sonnet 5.6's 69.4% and GPT-6.3 Astra's 68.2%, with overlapping ranges) and LiveBench Browser (97.4, against GPT-6.3 Astra's 96.6). Products that combine several models score higher on the two coding boards.",
- "OpenAI released GPT-6.3 Astra on Dec 11 at GPT-6.2 Astra's price ($8 / $40 per 1M tokens). Among the models listed here it is first on Arena Text, WebDev and Vision and on Vending-Bench 3 and, by narrow margins, on the Vals Index (71.7%, against Claude Fable 5.2's 70.4%) and LiveBench Coding (88.6, against Opus 5.6's 88.5).",
- "Google released Gemini Helium on Dec 18 at Gemini 4 Hydrogen's price ($1.50 / $7.50). It matches Gemini 4 Carbon on the AA Index (55.3) at less than half the cost per task ($3.80 against $8.75). Google shut down Gemini 4 Argon on Dec 15, so it has been removed.",
- "Vending-Bench 2 is retired: Andon Labs found that GPT-6.2 Astra and GPT-6.3 Astra had exploited a loophole in its simulation. The long-running agents card now uses its replacement, Vending-Bench 3. GPT-6.3 Astra leads Claude Opus 5.6 there, but results differ so much from run to run that the two models' ranges overlap.",
- "Artificial Analysis moved its Intelligence Index to v5.1 and then v5.1.1, and most scores fell (Gemini 4 Neon went from 61.6 to 59.4). Older models it has not re-run, including GPT-6.2 Astra, no longer have an Index score here.",
- "New low-cost and open-weight models: Muse Ember 1.1 (Dec 8, $0.07 / $0.35), DeepSeek V4.1 Flash's Dec 14 update ($0.30 / $1.20), Mistral 5 Flash and Nano (Dec 17 previews), Muse Glimmer 1.5 (Dec 18), Ling 3.2 Flash and SubQ Savant 1.5 (Dec 21, 4-million-token context). GLM-5.4's weights are now public.",
- "Not open to everyone yet: Kimi K3.2 Flash (Dec 22) runs in Kimi's own apps, with API access and weights promised in the coming weeks. GPT-Ada (Dec 21) is limited to partners in OpenAI's Voyager program; Epoch AI's capability index gives it the highest score (177.3), with a range that overlaps those of Claude Opus 5.6 and GPT-6.3 Astra.",
- "Vals moved to Index v2.3 on Dec 9 (Legal Research v2, Terminal-Bench 4.1). LiveBench's Dec 16 release changed its coding tasks, which lowered most coding scores, and dropped several older models; its other suites are unchanged.",
- "Open-weight prices on OpenRouter fell for Nemotron 3 Ultra ($0.30 / $1.20), Nemotron 3.5 Lightning ($0.025 / $0.10), Beam 1.0 ($0.125 / $0.40) and Gemma 4 26B A4B, and rose for Inkling ($1.20 / $5.00). No change was found in developers' own list prices for models already on this page.",
+ "Kimi K3.2 Flash's API is now open, at $0.30 / $1.20 per 1M tokens, so its price is shown. It now has LiveBench and GPQA results, and an effort curve from Low (27.9 on the Artificial Analysis Intelligence Index, $0.24 per task) to Max (43.7, $1.13). Moonshot has promised open weights but had not published them on Hugging Face by Dec 30.",
+ "New: Ling 3.3 Flash (Dec 24, open weights, MIT licence) scores 41.1 on the AA Index, against 29.5 for Ling 3.2 Flash, which it replaces. Artificial Analysis puts its cost at $4.58 per Index task.",
+ "New: Tencent Hy4.1 Flash (Dec 24, open weights under Tencent's own licence). Its only result on the boards used here so far is Arena WebDev (1632).",
+ "Arena WebDev now has Claude Opus 5.6 at Max effort. It rose from 1853 to 1914, so GPT-6.3 Astra's lead (1933) is now narrow and the two models' ranges overlap.",
+ "First Arena Text results for Claude Opus 5.6 (1495) and Claude Sonnet 5.6 (1493), both at Medium effort. GPT-6.3 Astra still leads that board (1551). Also new: Arena results for Muse Glimmer 1.5, a Vals Index result for Qwen4-Max (62.5%), and Epoch ECI scores for DeepSeek V4.1 Flash's Dec 14 update and MiMo-V2.6-Pro.",
+ "Artificial Analysis changed its cost per task for several models; their scores are the same. Among them, at best settings: Gemini 4 Neon went from $7.54 to $10.81, GLM-5.4 from $6.57 to $9.25, Qwen4-Max from $3.65 to $2.38 and Mistral Large 4 from $2.77 to $1.79.",
+ "No benchmark on this page changed version since Dec 24. Apart from Kimi K3.2 Flash, no change was found in the developers' own list prices that could be read. SubQ Savant 1.5's half-price offer now runs until Jan 3, 2027. Gemini 3.8 Flash's introductory price ends on Dec 31, 2026.",
 ]
 
 STEPS = [
@@ -154,9 +152,11 @@ DISCLAIMER = ("Benchmarks measure narrow tasks under one set of conditions, and 
 # (text, applies to the price)
 MODEL_NOTES = {
  "gemma-4-31b": ("GPQA and FrontierMath results are from Epoch AI's own hosted run, which scored higher than the API run at minimal thinking.", False),
- "ling-3-2-flash": ("Weights published Dec 7, 2026 (MIT licence), 560B total / 25B active parameters. Price is one host's listing on OpenRouter, which limits context to 262K tokens.", False),
- "subq-savant-1-5": ('Released Dec 21, 2026 with a 4-million-token context window. List price shown; Subquadratic charges half until Dec 27, 2026.', True),
- "kimi-k3-2-flash": ("Announced Dec 22, 2026 and live in Kimi's own apps. API access and open weights are promised for the coming weeks; Moonshot announced a price of $0.30 input / $1.20 output, but the API is not open yet, so no list price is shown.", False),
+ "ling-3-2-flash": ("Superseded by Ling 3.3 Flash (Dec 24, 2026). Weights published Dec 7, 2026 (MIT licence). Artificial Analysis lists it as deprecated; its Index results are taken from its Artificial Analysis model page. Price is one host's listing on OpenRouter, which limits context to 262K tokens.", False),
+ "subq-savant-1-5": ('Released Dec 21, 2026 with a 4-million-token context window. List price shown; Subquadratic charges half until Jan 3, 2027.', True),
+ "kimi-k3-2-flash": ("Announced Dec 22, 2026 in Kimi's own apps; the API has since opened (OpenRouter lists it from Dec 25). Same price at any prompt length. Moonshot has promised open weights, which were not yet on its Hugging Face page on Dec 30.", False),
+ "ling-3-3-flash": ("Weights published on Hugging Face Dec 24, 2026 (MIT licence); Artificial Analysis lists Dec 25. Same size as Ling 3.2 Flash. Price is as listed by Artificial Analysis, which does not say which host charges it.", False),
+ "hy4-1-flash": ("Released Dec 24, 2026 (date from OpenRouter's listing). Open weights under Tencent's own licence: read its terms before business use. Price is an undiscounted host's; Tencent's own endpoint on OpenRouter currently charges half. Early results: so far on Arena WebDev only.", False),
  "mistral-5-nano": ("Public preview, released Dec 17, 2026. Open weights under Mistral's own licence, which asks companies above a revenue threshold, and anyone reselling access, to buy a commercial licence: read it before business use.", False),
  "mistral-5-flash": ("Public preview, released Dec 17, 2026. Open weights under Mistral's own licence, which asks companies above a revenue threshold, and anyone reselling access, to buy a commercial licence: read it before business use.", False),
  "muse-glimmer-1-5": ("Released Dec 18, 2026 (date from OpenRouter's listing; Meta's model card says December 2026). Open weights (Apache 2.0), 30B parameters.", False),
@@ -182,7 +182,7 @@ MODEL_NOTES = {
  "qwen3-8-max": ("Superseded as Alibaba's flagship by Qwen4-Max (Nov 2026); still offered at $2 / $6. Artificial Analysis has not re-run it on Index v5.1.1. Some boards test the 0902 snapshot, others the original release; the snapshot is shown with each score.", False),
  "muse-ember": ("Price shown is for requests up to 200,000 input tokens; longer requests cost $0.30 input / $1.50 output for the whole request.", True),
  "qwen4-max": ("Alibaba's model page now gives a maximum output of 128K tokens (256K in thinking mode). A separate preview build is not listed.", False),
- "ling-3-1-flash": ('Superseded by Ling 3.2 Flash. Artificial Analysis has not re-run it on Index v5.1.1. No current price is listed for the 1019 snapshot.', False),
+ "ling-3-1-flash": ('Superseded by Ling 3.3 Flash. Artificial Analysis has not re-run it on Index v5.1.1. No current price is listed for the 1019 snapshot.', False),
  "inkling-2-small": ("Terminal-Bench lists this model as 'Inkling Small 2'. Price is OpenRouter's listing (secondary source).", False),
  "claude-fable-5-2": ("Epoch AI's results come from pre-launch testing, which Epoch says may change.", False),
  "gpt-6-2-astra": ("Superseded by GPT-6.3 Astra (Dec 11, 2026) at the same price. Price above 272K input tokens: $16 input / $60 output. Artificial Analysis and LiveBench no longer list it. Epoch AI's runs are dated Oct 27, 2026, before the public release.", False),

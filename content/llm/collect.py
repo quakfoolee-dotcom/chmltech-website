@@ -3,7 +3,9 @@
 Usage: python3 content/llm/collect.py <download folder> <YYYY-MM-DD retrieved>
 Download folder layout (plain page requests; the AA, Terminal-Bench and ARC pages with the header `RSC: 1`):
   aa/lb.rsc            artificialanalysis.ai/leaderboards/models      aa/coding.rsc  .../agents/coding-agents
-  aam/<slug>.rsc       artificialanalysis.ai/models/<slug>   (output tokens, and scores of deprecated models)
+  aam/<slug>.rsc       artificialanalysis.ai/models/<slug>   (output tokens, and scores of deprecated models). Needed only for models
+                       that are new, changed or deprecated: token rows of a model whose Index score and cost are unchanged are
+                       carried over with their own retrieved_date.
   epoch/eci.csv, epoch/z/*.csv   epoch.ai/data/eci_scores.csv and benchmark_data.zip (unzipped)
   vals/v.html          vals.ai/benchmarks/vals_index
   lb/{table,cost}.csv, lb/m.js   livebench.ai/data/<release>/ and the site's main script (model names, effort)
@@ -18,7 +20,7 @@ import csv, glob, html, json, os, re, statistics, sys
 
 DL, TODAY = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__)); RAW = os.path.join(HERE, "raw")
-AA_VERSION = "v5.1.1"; LB_RELEASE = "20261216"
+AA_VERSION = "v5.1.1"; LB_RELEASE = "20261216"; LB_FILES = "2026-12-30"  # LB_FILES: Last-Modified date of table.csv
 P = lambda *a: os.path.join(DL, *a)
 read = lambda *a: open(P(*a), encoding="utf-8", errors="ignore").read()
 D = json.JSONDecoder()
@@ -63,6 +65,16 @@ def aa():
             q = p["intelligenceIndexOutputTokensPerTask"]
             out.append(row("Artificial Analysis output tokens per Index task", n, q["output"], "tokens", "https://artificialanalysis.ai/models/" + p["release"]["slug"],
                            notes=f"{note}Split as published: reasoning = {q.get('reasoning') or 0} tokens, answer = {q.get('answer') or 0} tokens.", **k))
+    # Token rows of models whose page was not read this time: kept only while the Index score and cost are identical.
+    TOK, prev = "Artificial Analysis output tokens per Index task", json.load(open(os.path.join(RAW, "index.scores.json"), encoding="utf-8"))
+    was = {r["model_as_listed"]: (r["score"], r["cost_per_task_usd"]) for r in prev if r["benchmark"] == I}
+    now = {r["model_as_listed"]: (r["score"], r["cost_per_task_usd"]) for r in out if r["benchmark"] == I}
+    have = {r["model_as_listed"] for r in out if r["benchmark"] == TOK}
+    for r in prev:
+        n = r["model_as_listed"]
+        if r["benchmark"] == TOK and n not in have:
+            if n in now and now[n] == was.get(n): out.append(r)
+            else: print("  AA token row dropped (page not read, or Index result changed):", n)
     s, seen = read("aa", "coding.rsc"), set()
     for m in re.finditer(r'\{"id":"[0-9a-f]{32}","isDefault"', s):
         o = D.raw_decode(s[m.start():])[0]
@@ -114,7 +126,7 @@ def livebench():
             if r[suite] == "": continue
             out.append(row("LiveBench 2.0 - " + suite, g("displayName") or r["model"], float(r[suite]), "mean task score (0-100)", f"https://livebench.ai/data/{LB_RELEASE}/table.csv",
                            developer=g("organization"), setting=g("effort"), votes_or_n=int(c["nq_" + suite]) if c.get("nq_" + suite) else None, cost_total_usd=float(c[suite]) if c.get(suite) else None,
-                           result_date=f"2026-12-22 (release {LB_RELEASE}, files Last-Modified Dec 22, 2026)", notes=f'LiveBench model id "{r["model"]}". cost_total_usd = cost.csv cell for this suite.'))
+                           result_date=f"{LB_FILES} (release {LB_RELEASE}, files Last-Modified {LB_FILES})", notes=f'LiveBench model id "{r["model"]}". cost_total_usd = cost.csv cell for this suite.'))
     return out
 
 
