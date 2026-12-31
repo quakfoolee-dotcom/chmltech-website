@@ -17710,7 +17710,7 @@ $$
 
 ### Persistent uncertainty of the difference
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}
@@ -17842,7 +17842,7 @@ $$
 
 ### Persistent uncertainty of the difference
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}
@@ -17974,7 +17974,7 @@ $$
 
 ### Persistent uncertainty of the difference
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}
@@ -18106,7 +18106,7 @@ $$
 
 ### Persistent uncertainty of the difference
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}
@@ -18238,7 +18238,7 @@ $$
 
 ### Persistent uncertainty of the difference
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}
@@ -18354,7 +18354,7 @@ $$
 
 ### Persistent uncertainty of the difference
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}
@@ -18454,7 +18454,7 @@ $$
 
 ### Persistent uncertainty of the difference
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}
@@ -18554,7 +18554,7 @@ $$
 
 ### Persistent uncertainty of the difference
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}
@@ -18654,7 +18654,7 @@ $$
 
 ### Persistent uncertainty of the difference
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}
@@ -18754,7 +18754,7 @@ $$
 
 ### Persistent uncertainty of the difference
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}

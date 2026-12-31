@@ -13,7 +13,7 @@ Suggested grading for independent study: quizzes and practice 20%, laboratory wo
 All cases are instructional. CoolProp 8.2.0 generated water tables and refrigerant fits. Recheck near-saturation states with direct properties. Do not extrapolate property fits or treat the calibrated scenarios as plant measurements. DWSIM is an optional external installation for the ESF15 comparison. That exercise requires the student to construct and run the flowsheet. No simulated DWSIM observations are supplied.
 
 - ESF01 — System boundaries and useful services. Move the boundary from boiler to plant. Separate purchased energy, internal transfers, losses and useful heat.
-- ESF02 — Reconciling plant measurements. Close mass and enthalpy balances by weighted least squares. Perturb a biased steam meter and inspect residuals.
+- ESF02 — Reconciling plant measurements. Reconcile a steam mass balance by weighted least squares and interpret the residual.
 - ESF03 — Real-fluid properties and phase states. Trace a throttling path on pressure–enthalpy axes. Compare steam-table interpolation with a property library.
 - ESF04 — Entropy generation and lost work. Change a heat exchanger’s approach temperature at fixed duty. Track entropy generation in both streams.
 - ESF05 — Physical and chemical exergy. Vary ambient conditions and fuel reference data. Separate exergy carried out of the plant from exergy destroyed.
@@ -22,13 +22,13 @@ All cases are instructional. CoolProp 8.2.0 generated water tables and refrigera
 - ESF08 — Rankine cycles and turbine extraction. Move condenser pressure and extraction fraction on a temperature–entropy plot. Check steam quality and pump work.
 - ESF09 — Brayton cycles and part-load operation. Sweep pressure ratio and turbine inlet temperature. Compare the optima for net specific work and efficiency.
 - ESF10 — Combined cycles and heat recovery. Match exhaust cooling to feedwater heating, evaporation and superheat. Locate the limiting temperature difference.
-- ESF11 — Cogeneration and steam headers. Balance high- and low-pressure steam headers. Compare a backpressure turbine with throttling at matched steam demand.
+- ESF11 — Cogeneration and steam headers. Compare a backpressure turbine with a pressure-reducing valve at equal process heat.
 - ESF12 — Refrigeration and compressor work. Move evaporating and condensing temperatures on a refrigerant diagram. Account for superheat and pressure drops.
 - ESF13 — Industrial heat pumps. Couple a waste-heat source to process water. Increase the sink temperature and identify a source-capacity limit.
 - ESF14 — Heat integration and utility targets. Shift stream temperatures and run the heat cascade. Identify which hot streams could actually serve the process.
 - ESF15 — Flowsheet simulation and convergence. Rebuild the utility train in DWSIM and a Python property model. Change recycle tolerances and property methods.
-- ESF16 — Part-load and seasonal performance. Fit efficiency curves at several loads and predict a withheld week. Weight operating bins by service delivered.
+- ESF16 — Part-load and seasonal performance. Fit a fuel curve to load data and test it against a week that was not used in the fit.
 - ESF17 — Electrification and emissions. Compare boiler, electric boiler and heat pump at equal delivered heat. Change the electricity emissions factor.
 - ESF18 — Economics of useful energy. Discount capital, maintenance, fuel and replacement costs. Sweep annual operating hours and energy prices.
 - ESF19 — Uncertainty and model validation. Propagate correlated meter and efficiency errors. Test a forecast on an unseen operating period.
-- ESF20 — Capstone · Utility-system selection. Compare three utility configurations against summer and winter duties. Hold product rate and service quality fixed.
+- ESF20 — Capstone · Utility-system selection. Compare four utility options on summer and winter duties at the same product rate and service quality.

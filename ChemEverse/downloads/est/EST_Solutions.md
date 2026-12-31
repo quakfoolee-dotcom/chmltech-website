@@ -7861,11 +7861,11 @@ $$
 Scale resistance heating by current squared at fixed winding temperature.
 
 $$
-P_w=P_r\cdot {\frac{I}{I_n}}^{2}
+P_w=P_r\cdot \left(\frac{I}{I_n}\right)^{2}
 $$
 
 $$
-P_w\approx 11\times {\frac{1363.1881}{962.25045}}^{2}
+P_w\approx 11\times \left(\frac{1363.1881}{962.25045}\right)^{2}
 $$
 
 $$
@@ -7929,11 +7929,11 @@ $$
 Scale resistance heating by current squared at fixed winding temperature.
 
 $$
-P_w=P_r\cdot {\frac{I}{I_n}}^{2}
+P_w=P_r\cdot \left(\frac{I}{I_n}\right)^{2}
 $$
 
 $$
-P_w\approx 11\times {\frac{1168.447}{962.25045}}^{2}
+P_w\approx 11\times \left(\frac{1168.447}{962.25045}\right)^{2}
 $$
 
 $$
@@ -7997,11 +7997,11 @@ $$
 Scale resistance heating by current squared at fixed winding temperature.
 
 $$
-P_w=P_r\cdot {\frac{I}{I_n}}^{2}
+P_w=P_r\cdot \left(\frac{I}{I_n}\right)^{2}
 $$
 
 $$
-P_w\approx 11\times {\frac{1035.3328}{962.25045}}^{2}
+P_w\approx 11\times \left(\frac{1035.3328}{962.25045}\right)^{2}
 $$
 
 $$
@@ -8065,11 +8065,11 @@ $$
 Scale resistance heating by current squared at fixed winding temperature.
 
 $$
-P_w=P_r\cdot {\frac{I}{I_n}}^{2}
+P_w=P_r\cdot \left(\frac{I}{I_n}\right)^{2}
 $$
 
 $$
-P_w\approx 11\times {\frac{919.00324}{962.25045}}^{2}
+P_w\approx 11\times \left(\frac{919.00324}{962.25045}\right)^{2}
 $$
 
 $$
@@ -8133,11 +8133,11 @@ $$
 Scale resistance heating by current squared at fixed winding temperature.
 
 $$
-P_w=P_r\cdot {\frac{I}{I_n}}^{2}
+P_w=P_r\cdot \left(\frac{I}{I_n}\right)^{2}
 $$
 
 $$
-P_w\approx 11\times {\frac{817.91288}{962.25045}}^{2}
+P_w\approx 11\times \left(\frac{817.91288}{962.25045}\right)^{2}
 $$
 
 $$
@@ -8209,11 +8209,11 @@ Scale resistance heating by current squared at fixed winding temperature.
 Scale resistance heating by current squared at fixed winding temperature.
 
 $$
-P_w=P_r\cdot {\frac{I}{I_n}}^{2}
+P_w=P_r\cdot \left(\frac{I}{I_n}\right)^{2}
 $$
 
 $$
-P_w\approx 16\times {\frac{925.24082}{1395.2632}}^{2}
+P_w\approx 16\times \left(\frac{925.24082}{1395.2632}\right)^{2}
 $$
 
 $$

@@ -34,7 +34,7 @@ Attempt all eight quiz questions and one draw from each practice pool per lesson
 
 ## How can equal daily energy require different storage sizes?
 
-- Recover the storage duty from measured AC demand and an import ceiling.
+- Calculate the storage power and energy needed from measured AC demand and an import ceiling.
 - Size converter power and accessible inventory independently.
 - Prove how rearranging a fixed set of loads changes the storage size.
 - Reject an apparently adequate design using its final inventory.
@@ -1957,7 +1957,7 @@ The endpoint loss is still important to thermal design. In the high-resistance c
 
 ![EST03 · Battery packs and power conversion](EST03_study.svg)
 
-Vary Open-circuit cell voltage with the remaining inputs fixed at A or B. Markers show the two specified cases. As cell voltage rises, converter headroom falls. The warm rack stays at the 479.9 kW net AC ceiling. The higher-resistance rack climbs to the same ceiling near 3.72 V.
+Vary Open-circuit cell voltage with the remaining inputs fixed at A or B. Markers show the two specified cases. As cell voltage rises, converter headroom falls. The warm rack stays at the 479.9 kW net AC ceiling. The higher-resistance rack climbs to the same ceiling near 3.70 V.
 
 ## Reserve current for reactive power
 
@@ -2490,7 +2490,7 @@ $$P_{\rm net}=409.04\ \mathrm{kW}$$
 
 ### What to measure
 
-This is the uniform high-resistance case. A single abnormal group can set the same current ceiling while the other groups maintain higher voltages. Use measured string voltage and each parallel current for that case. Multiplying every group by the minimum voltage would understate DC power.
+This is the uniform high-resistance case. A single abnormal group can set the same current ceiling while the other groups maintain higher voltages. For that case, use the string voltage and each parallel current recorded by the battery management system. A battery string stays energized when the converter is off. Shock, arc flash and thermal runaway are possible, and each can kill. Only qualified electrical workers who follow the manufacturer’s procedure may open a pack or measure inside it. Multiplying every group by the minimum voltage would understate DC power.
 
 ### Operating decision
 
@@ -3050,7 +3050,7 @@ $$
 Find the maximum fractional decline that still serves one isolated event.
 
 $$
-t_{E}={\frac{2\cdot d}{\sqrt{{a}^{2}+4\cdot s\cdot d}+a}}^{2}
+t_{E}=\left(\frac{2\cdot d}{\sqrt{{a}^{2}+4\cdot s\cdot d}+a}\right)^{2}
 $$
 
 Solve the retention equality for the positive square root of time, then square it. The rationalized root avoids cancellation.
@@ -3230,11 +3230,11 @@ $$
 Solve the retention equality for the positive square root of time, then square it. The rationalized root avoids cancellation.
 
 $$
-t_{E}={\frac{2\cdot d}{\sqrt{{a}^{2}+4\cdot s\cdot d}+a}}^{2}
+t_{E}=\left(\frac{2\cdot d}{\sqrt{{a}^{2}+4\cdot s\cdot d}+a}\right)^{2}
 $$
 
 $$
-t_{E}\approx {\frac{2\times 0.21052632}{\sqrt{{0.03}^{2}+4\times 0.004\times 0.21052632}+0.03}}^{2}
+t_{E}\approx \left(\frac{2\times 0.21052632}{\sqrt{{0.03}^{2}+4\times 0.004\times 0.21052632}+0.03}\right)^{2}
 $$
 
 $$
@@ -3420,11 +3420,11 @@ $$
 Solve the retention equality for the positive square root of time, then square it. The rationalized root avoids cancellation.
 
 $$
-t_{E}={\frac{2\cdot d}{\sqrt{{a}^{2}+4\cdot s\cdot d}+a}}^{2}
+t_{E}=\left(\frac{2\cdot d}{\sqrt{{a}^{2}+4\cdot s\cdot d}+a}\right)^{2}
 $$
 
 $$
-t_{E}\approx {\frac{2\times 0.21052632}{\sqrt{{0.03}^{2}+4\times 0.01\times 0.21052632}+0.03}}^{2}
+t_{E}\approx \left(\frac{2\times 0.21052632}{\sqrt{{0.03}^{2}+4\times 0.01\times 0.21052632}+0.03}\right)^{2}
 $$
 
 $$
@@ -3503,15 +3503,15 @@ At fixed voltage headroom, allowable current varies inversely with resistance. H
 
 #### 1. Convert 250 equivalent full cycles per year into resistance growth
 
-$$g=0.20N_{\rm yr}/1000$$
+$$r=gn/1000$$
 
 $$0.20(250)/1000$$
 
-$$g=0.05\ \mathrm{yr^{-1}}$$
+$$r=0.05\ \mathrm{yr^{-1}}$$
 
 #### 2. Calculate year-eight power
 
-$$P(t)=P_0/(1+gt)$$
+$$P(t)=P_0/(1+rt)$$
 
 $$500/(1+0.05(8))$$
 
@@ -3519,7 +3519,7 @@ $$P(t)=357.14\ \mathrm{kW}$$
 
 #### 3. Locate the last age meeting 400 kW
 
-$$t_*=(P_0/P_{\rm req}-1)/g$$
+$$t_*=(P_0/P_{\rm req}-1)/r$$
 
 $$(500/400-1)/0.05$$
 
@@ -3848,6 +3848,8 @@ Only one side’s transferable charge counts. Increasing both volumes extends in
 A tank volume multiplied by active-species concentration gives a chemical inventory. Only the portion swept between permitted states contributes to the proposed cycle. Retaining a margin near each extreme can reduce transport limitations at the cost of less accessible energy. Dead legs and poorly mixed regions can make the effective liquid volume smaller than the geometric volume.
 
 In the symmetric case, both tanks begin balanced. Crossover, unequal capacity fade and differing oxidation states can make those inventories diverge. Additional liquid on the already abundant side then adds no paired charge. Sample both circuits and reconcile chemical state with current integrated over time.
+
+Flow-battery electrolytes are commonly strong acids. They burn skin and eyes. Overcharge or side reactions can release hydrogen, which can explode, or other toxic or flammable gas. Only trained staff may take samples. They follow the safety data sheet and the site procedure, with protective equipment, ventilation and spill containment in place.
 
 ![EST05 · Flow batteries and hybrid storage](EST05_detail.svg)
 
@@ -4733,7 +4735,7 @@ Build a matched-duration comparison against a conventional battery using measure
 - Reconcile hot-layer volume and temperature with the tank’s mean enthalpy.
 - Predict the first temperature failure for mixed and displacement draws.
 - Distinguish total stored heat from heat delivered above a service threshold.
-- Design a sensor and numerical refinement test for a finite thermocline.
+- Plan probe heights and a layer-refinement test to locate a thermocline and detect numerical mixing.
 
 ## Define empty from the process side
 
@@ -4780,6 +4782,8 @@ In a real plant, ambient may be cooler than the return. Surfaces adjacent to the
 In ideal displacement the top stream remains at the hot temperature until the interface reaches the outlet. In perfect mixing every small draw is replaced and instantly shared throughout the vessel. The outgoing temperature then decays continuously. Stop crediting heat at the threshold in either case. A finite-layer model can resolve a gradual fall without assuming the tank is uniform.
 
 At fixed flow, a hotter outlet also delivers greater thermal power. A shorter period of hotter service may contain the same energy as a longer period near the threshold. Compare duration together with kW and temperature. If a blending valve reduces tank flow to hold a fixed process temperature, recompute the displacement time using the withdrawal from the tank.
+
+The minimum supply temperature protects the product, not people. Water at 65 °C scalds skin within seconds, and the 87.56 °C outlet is more dangerous still. Wherever people can touch the water, a tempering valve with a high-temperature limit is needed. A qualified person must select and test it.
 
 ![Time above the 65 °C outlet limit](EST06_decision.svg)
 
@@ -5290,7 +5294,7 @@ $$t_s=fV/\dot V$$
 
 $$0.60(50)/10$$
 
-$$t_s=3.00\ \mathrm h$$
+$$t_p=3.00\ \mathrm h$$
 
 #### 3. Time the mixed outlet down to 65 °C
 
@@ -6602,7 +6606,7 @@ Implement a one-dimensional finite-volume enthalpy model with a narrow transitio
 ## Can the available waste heat regenerate the store?
 
 - Draw a closed hydration cycle with separate boundaries for heating, condensation, evaporation and useful heat.
-- Recover the equilibrium pressure from an enthalpy and one measured point.
+- Calculate the equilibrium water vapour pressure from a reaction enthalpy and one measured point.
 - Determine whether heat supply, vapour removal or reaction rate limits a charge.
 - Distinguish a recoverable heat ceiling from the energy guaranteed at a specified load temperature.
 
@@ -7639,6 +7643,8 @@ Vary Overall air pressure ratio with the remaining inputs fixed at A or B. Marke
 Expansion reduces temperature. Restoring the second inlet to 300 K already requires heat in the low-temperature case. Raising both inlets increases the expansion enthalpy drop at the same pressure ratio. A power meter downstream of the generator records the larger output without identifying whether its source was earlier charging or contemporaneous fuel.
 
 Draw a boundary around compressor, store, heater and expander. Include purchased fuel on a lower-heating-value basis and mark where hot exhaust crosses the boundary. If external waste heat replaces fuel, report its quantity, temperature and alternative use. Zero purchase price does not imply zero heat input.
+
+The stage outlet in case A is at 206 K, which is about −67 °C. Ordinary carbon steel can become brittle at such temperatures and break suddenly. Every part that the cold air can reach needs a material rated for its lowest temperature, including during start-up and faults. Real air also carries moisture. The moisture can freeze and block or damage valves, piping and the expander. The dry-air model does not show this ice. Qualified engineers must review the materials and the air drying.
 
 ![Reheat between two air expanders](EST09_principle.svg)
 
@@ -8704,7 +8710,8 @@ Better fuel-cell conversion can coexist with lower total electrical return.
 
 An ideal gas compressed reversibly at constant temperature requires work that grows with the logarithm of absolute pressure ratio. The compressor sees every kilogram produced. A loss during storage does not refund any of that work. Increasing storage pressure improves inventory density but also raises charge demand and changes the usable fraction above the minimum withdrawal pressure.
 
-For each measured batch, record initial and final recoverable mass. A reduction in apparent inventory can reflect an inaccessible pressure heel or a change in gas temperature. Establish the pressure, temperature and real-gas relation before attributing a residual to a physical loss.
+For each measured batch, record initial and final recoverable mass. A reduction in apparent inventory can reflect an inaccessible pressure heel or a change in gas temperature. Treat an unexplained reduction as a possible leak until a leak has been ruled out. Then establish the pressure, temperature and real-gas relation to explain the residual.
+Hydrogen is a serious fire and explosion hazard. It is flammable over a very wide range of concentrations in air and it ignites very easily. Its flame can be almost invisible. Equipment that makes, compresses or stores hydrogen needs leak detection, ventilation and control of ignition sources. Qualified specialists must review the design and the operating procedures. This energy balance does not check any of these.
 
 ![EST10 · Hydrogen and fuel-cell pathways](EST10_study.svg)
 
@@ -9244,7 +9251,7 @@ $$E_{\rm AC}=538.95\ \mathrm{kWh}$$
 
 ### What to measure
 
-Reconcile production and branch mass totals over the same period, correcting for the change in vessel and header inventory. A residual can reflect pressure and temperature compensation or a meter basis mismatch. An unexplained physical loss requires investigation under the site’s hydrogen safety procedures.
+Reconcile production and branch mass totals over the same period, correcting for the change in vessel and header inventory. Treat an unexplained residual first as a possible leak. Follow the site’s hydrogen safety procedures, with leak detection, ventilation and control of ignition sources. Once a leak has been ruled out, check pressure and temperature compensation and look for a meter basis mismatch.
 
 ### Operating decision
 
@@ -9770,7 +9777,7 @@ $$
 Take the lower of the nameplate kVA ceiling and the kVA allowed by rated current at the actual secondary voltage.
 
 $$
-P_w=P_r\cdot {\frac{I}{I_n}}^{2}
+P_w=P_r\cdot \left(\frac{I}{I_n}\right)^{2}
 $$
 
 Scale resistance heating by current squared at fixed winding temperature.
@@ -9943,11 +9950,11 @@ $$
 Scale resistance heating by current squared at fixed winding temperature.
 
 $$
-P_w=P_r\cdot {\frac{I}{I_n}}^{2}
+P_w=P_r\cdot \left(\frac{I}{I_n}\right)^{2}
 $$
 
 $$
-P_w\approx 11\times {\frac{860.96093}{962.25045}}^{2}
+P_w\approx 11\times \left(\frac{860.96093}{962.25045}\right)^{2}
 $$
 
 $$
@@ -10116,11 +10123,11 @@ $$
 Scale resistance heating by current squared at fixed winding temperature.
 
 $$
-P_w=P_r\cdot {\frac{I}{I_n}}^{2}
+P_w=P_r\cdot \left(\frac{I}{I_n}\right)^{2}
 $$
 
 $$
-P_w\approx 11\times {\frac{1022.3911}{962.25045}}^{2}
+P_w\approx 11\times \left(\frac{1022.3911}{962.25045}\right)^{2}
 $$
 
 $$
@@ -10207,7 +10214,7 @@ $$P_{\rm Cu,2}/P_{\rm Cu,1}=1.41$$
 
 ### What to measure
 
-The rated line current is about 962 A. Check true RMS current on each phase, ambient temperature, cooling status and harmonic spectrum. A single overloaded phase can hide in a three-phase average. A gap between true and displacement power factor points to waveform distortion.
+The rated line current is about 962 A. Use installed meters to check true RMS current on each phase and the harmonic spectrum. Also check ambient temperature and cooling status. Do not open energized equipment to take a reading. Electric shock and arc flash can kill. Work on energized equipment is only for qualified electrical workers under the site procedure. A single overloaded phase can hide in a three-phase average. A gap between true and displacement power factor points to waveform distortion.
 
 ### Operating decision
 
@@ -10587,7 +10594,7 @@ The demonstration compares the drop with 5% of sending voltage and current with 
 
 ## Read the voltage profile as a diagnostic
 
-In an unloaded series path the same phasor current flows throughout. The complex voltage varies linearly with distance when impedance per length is uniform. Its magnitude need not form a perfectly straight line. An intermediate meter can reveal a missing branch, a regulator, unequal cable sections or an inconsistent meter reference.
+In a series path with no intermediate loads, the same phasor current flows throughout. The complex voltage varies linearly with distance when impedance per length is uniform. Its magnitude need not form a perfectly straight line. An intermediate meter can reveal a missing branch, a regulator, unequal cable sections or an inconsistent meter reference.
 
 Plot voltages with synchronized load records. A rising temperature can increase drop across a long shift even when receiving power is nearly unchanged. A step change at fixed load is more consistent with switching or tap action. Separate these mechanisms before using the data to identify a single effective impedance.
 
@@ -12836,6 +12843,8 @@ A voltage-only calculation gives an upper bound within its own approximation. Th
 
 For a planning study, replay coincident demand and generation with tap settings and controller actions. Low demand and high generation can create the critical export case. A no-generation interval can establish the critical import case. Record the time and location of each violation before choosing a remedy.
 
+Loss of the utility supply is a separate safety question. If the utility opens the feeder and the generator keeps running, the generator can energize a line that workers believe is dead. Interconnection protection must detect this condition and disconnect the generator. The utility must approve this protection before the generator is connected. Passing the voltage, current and inverter-rating tests does not replace it.
+
 ![Moving the same export changes its voltage](EST14_decision.svg)
 
 **Figure 5 · Moving the same export changes its voltage.** With 4 MW generation and 1 MW local demand, the line exports 3 MW. Moving the combined load and generator farther from the source increases voltage rise. Both cases satisfy the inverter and line-current ratings, but the longer route exceeds 1.05 per unit.
@@ -13436,7 +13445,7 @@ The margin is expressed on nominal voltage. Log inverter terminal voltage, feede
 
 ### Operating decision
 
-Reactive absorption may reduce voltage, but a 4 MVA inverter already exporting 4 MW has no spare apparent-power capacity. Quantify any required real-power reduction and verify phase voltages with the utility’s operating limits before crediting the control strategy.
+Reactive absorption may reduce voltage, but it uses inverter capacity. At 4 MW generation, absorbing 0.60 Mvar needs 4.045 MVA. The 5 MVA inverter in this study can supply it. A 4 MVA inverter would have no spare apparent-power capacity. Quantify any required real-power reduction and verify phase voltages with the utility’s operating limits before crediting the control strategy. The connection also needs interconnection protection and utility approval.
 
 ## Check your reasoning
 
@@ -14846,6 +14855,8 @@ An upstream store can recharge without drawing additional current through the pl
 
 Review each candidate bus over an entire duty cycle. Compare the largest current, lowest and highest bus voltages, signed energy crossing the grid meter, and ending state of charge. A load-transfer proposal should identify which constraints it relieves and which constraints it transfers to a different hour or bus.
 
+A battery location also needs a fire-safety review. A failing lithium-ion cell can go into thermal runaway. It then heats nearby cells and releases toxic and flammable gas, which can burn or explode. Fire-safety specialists must review the site before it is chosen. Their review must include gas detection and venting, fire protection, and separation from people, buildings and process equipment. The review can rule out the bus that is best electrically.
+
 ![Test the reverse journey at night](EST16_decision.svg)
 
 **Figure 5 · Test the reverse journey at night.** For this separate charging test the plant draws 1,000 kW at unity power factor. The grid must deliver 1,150 kW in both lossless arrangements. Only the downstream battery draws charging power through the 1,100 kVA branch.
@@ -15277,7 +15288,7 @@ $$
 M\approx 50\,\text{kVA}
 $$
 
-Grid import remains 1,050 kW while branch loading falls to 95.45%. The 50 kVA margin passes this simplified test. Before selecting the bus, check reactive demand, voltage and the charging interval.
+Grid import remains 1,050 kW while branch loading falls to 95.45%. The 50 kVA margin passes this simplified test. Before selecting the bus, check reactive demand, voltage, the charging interval and battery fire safety at that location.
 
 ## Lab
 
@@ -15337,7 +15348,7 @@ Align branch and utility kW, branch kvar, line voltage, each phase current and t
 
 ### Operating decision
 
-The downstream installation still needs about 25.3 kW more relief at fixed kvar, before operating margin. Alternatively, at 1,050 kW the magnitude of branch reactive flow must fall to 327.87 kvar or less. That requires about 72.1 kvar of local support. Check the inverter’s simultaneous kW and kvar rating, voltage limits and feeder losses before taking credit. A 150 kVA inverter at 150 kW has no such headroom.
+The downstream installation still needs about 25.3 kW more relief at fixed kvar, before operating margin. Alternatively, at 1,050 kW the magnitude of branch reactive flow must fall to 327.87 kvar or less. That requires about 72.1 kvar of local support. Check the inverter’s simultaneous kW and kvar rating, voltage limits and feeder losses before taking credit. A 150 kVA inverter at 150 kW has no such headroom. Do not recommend a location until its battery fire-safety review is complete.
 
 ## Check your reasoning
 
@@ -15751,6 +15762,8 @@ A grid-following inverter normally controls its injection relative to an existin
 
 A seamless transition begins on an energized bus. Black start begins with a dead bus and requires an available power path for controls and auxiliaries before large loads return. This calculation assumes the transition succeeds. Separate engineering studies must establish whether the plant can actually support the proposed mode.
 
+The microgrid must be disconnected from the utility before it runs as an island. An energized island that is still connected can feed power back into a line that utility workers believe is dead. The isolating device must be open, and qualified electrical staff must verify that it is open. Reconnection must follow a procedure approved by the utility. This energy calculation does not check any of these steps.
+
 ![EST17 · Microgrids and outage resilience](EST17_detail.svg)
 
 A shorter warning can exhaust the energy above reserve before the critical service interval ends.
@@ -15791,7 +15804,7 @@ Repeat the analysis over possible outage start times using the corresponding sol
 
 ## Scope
 
-A prepared microgrid separates seamlessly, supports grid-forming operation and supplies stable net solar for exactly one hour. All critical auxiliaries are in the demand. The outage uses a fixed solar profile relative to separation to isolate precharge timing. Analyze transition, black start, reactive support and protection separately.
+A prepared microgrid separates seamlessly, supports grid-forming operation and supplies stable net solar for exactly one hour. All critical auxiliaries are in the demand. The outage uses a fixed solar profile relative to separation to isolate precharge timing. Analyze isolation from the utility, transition, black start, reactive support and protection separately.
 
 ## Equations and units
 
@@ -16236,15 +16249,15 @@ The usable energy depends on when separation occurs. With half an hour of advanc
 
 #### 1. Compute AC delivery above a 100 kWh floor
 
-$$E_u=\eta_d(E_0-E_{\min})$$
+$$E_a=\eta_d(E_0-E_{\min})$$
 
 $$0.95(357-100)$$
 
-$$E_u=244.15\ \mathrm{kWh}$$
+$$E_a=244.15\ \mathrm{kWh}$$
 
 #### 2. Deduct the first hour’s net load
 
-$$E_1=E_u-(P_L-P_{\rm PV})t_1$$
+$$E_1=E_a-(P_L-P_{\rm PV})t_1$$
 
 $$244.15-(180-100)(1)$$
 
@@ -18640,6 +18653,8 @@ Record selected capacities, minimum inventory, charging rule and operating prior
 
 Compare investment options only for a common level of service. An apparently cheaper plant may have deferred loads, violated the process temperature requirement or borrowed inventory from the next week. If a candidate fails, show the minimum change that restores one constraint and check whether another now binds.
 
+An energy result does not approve a battery site. A failing lithium-ion cell can go into thermal runaway. It then heats nearby cells and releases toxic and flammable gas, which can burn or explode. Fire-safety specialists must review the site before it is chosen. Their review must include gas detection and venting, fire protection, and separation from people, buildings and process equipment. The outage test also assumes that the plant is disconnected from the utility. Qualified electrical staff must verify that the isolating device is open before the plant runs alone. Otherwise it can energize a line that workers believe is dead.
+
 ![Challenge the frozen design twice](EST20_decision.svg)
 
 **Figure 5 · Challenge the frozen design twice.** The 1,127 kW upgrade and 1,250 kWh battery clear the design-week non-depletion test. Winter demand still requires up to 1,415.28 kW before dispatch. A separate four-hour isolation test at hour 18 removes grid support and leaves 180 kW of critical load.
@@ -18650,7 +18665,7 @@ Compare investment options only for a common level of service. An apparently che
 
 ## Scope
 
-This three-block screen uses the all-electric ESF20 design week with constant efficiencies, no self-discharge or feeder loss and identical starting and ending inventory. The 28, 63 and 77 hours are totals, not contiguous intervals. A successful energy screen still needs ordered dispatch, temperature and branch checks.
+This three-block screen uses the all-electric EST20 design week with constant efficiencies, no self-discharge or feeder loss and identical starting and ending inventory. The 28, 63 and 77 hours are totals, not contiguous intervals. A successful energy screen still needs ordered dispatch, temperature and branch checks.
 
 ## Equations and units
 

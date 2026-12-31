@@ -12,7 +12,7 @@ react = 0.3
 pf = 0.9
 # Sending line voltage (kV)
 voltage = 13.8
-# Lagging load (Mvar)
+# Reactive demand (Mvar)
 reactive = power*sqrt(1/pf**2-1)
 # Phase resistance (Ω)
 ohm = res*length

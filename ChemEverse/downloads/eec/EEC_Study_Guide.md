@@ -37,7 +37,7 @@ Open EEC20_Review_Key.md after submitting your own engineering recommendation. K
 ## Where did the unmetered energy go?
 
 - Draw nested boundaries that separate purchased energy, transferred energy and process service.
-- Reconcile a meter hierarchy and distinguish unassigned consumption from measured loss.
+- Reconcile a meter hierarchy and distinguish an unassigned energy gap from a physical loss.
 - Quantify compensating boiler and distribution effects at fixed useful heat.
 - Select an independent measurement that can distinguish two explanations of an energy gap.
 
@@ -685,7 +685,7 @@ The new boiler loses 75 MWh less within its boundary and loses 75 MWh more downs
 
 ## Lab
 
-Reconcile utility purchases against useful service and measured losses. Move a shared load across the audit boundary.
+Reconcile utility purchases against useful service and calculated losses. Move a shared load across the audit boundary.
 
 Keep distribution losses at or below 90 MWh. Check useful heat independently before accepting a lower input.
 
@@ -2955,8 +2955,8 @@ Fit separate fixed, standby and grade-dependent terms to a synthetic production 
 
 - Estimate production and heating coefficients conditional on a candidate balance point.
 - Demonstrate how equally accurate calibration fits produce different savings.
-- Distinguish check observations from reporting-period data.
-- Flag a prediction outside the physical and statistical support of the baseline.
+- Explain why validation days must be kept separate from calibration and reporting data.
+- Identify predictions outside the temperature and production range of the baseline data.
 
 ## Construct the question that the baseline must answer
 
@@ -3969,7 +3969,7 @@ Fit a heating hinge on a year of daily data. Compare chronological and random va
 - Construct signed residuals from a frozen energy baseline.
 - Calculate a one-sided cumulative score and the first threshold crossing.
 - Distinguish a continuous measurement offset from a load tied to operating hours.
-- Design a diagnostic check and quantify false-alarm exposure.
+- Design an idle-period check and describe how to test an alarm for false alarms on healthy data.
 
 ## Separate a physical event from its indication
 
@@ -5042,7 +5042,7 @@ The replacement changes capacity, drive efficiency and standby consumption toget
 
 The magnetic circuit consumes energy through hysteresis and induced currents in the iron while ventilation and bearings impose additional losses. At approximately fixed flux and speed these components persist even under light mechanical load. Winding heating depends on resistance and the square of current. At fixed speed the torque-producing component of current roughly follows shaft output. These observations motivate a constant plus quadratic loss model.
 
-The model coefficients here describe a hypothetical motor family. For a 50 kW unit the fixed term is 0.8 kW. Moving to a 100 kW unit doubles this term while halving the quadratic loss coefficient. At 15 kW output, saving a fraction of one kilowatt in copper loss cannot recover the full additional fixed loss. At higher output the balance can reverse. The location of the crossover depends on the family being compared.
+The model coefficients here describe a hypothetical motor family. For a 50 kW unit the fixed term is 0.8 kW. Moving to a 100 kW unit doubles this term while halving the quadratic loss coefficient. At 15 kW output, saving a fraction of one kilowatt in copper loss cannot recover the full additional fixed loss. The two motor losses become equal only at 57.7 kW, which is above the 50 kW rating of the smaller motor. For this pair the balance does not reverse within the rated range. The location of the crossover depends on the motor family and the ratings being compared.
 
 ![EEC06 · Motors and variable-speed drives](EEC06_study.svg)
 
@@ -5053,6 +5053,8 @@ Vary New motor shaft rating with the remaining inputs fixed at A or B. Markers s
 The rectifier, intermediate DC circuit and inverter all dissipate heat. The drive input must cover both useful shaft output and all of the loss accumulated downstream. A drive operating at 98% efficiency and a motor at 94% produce a combined efficiency of 92.12%. The motor efficiency applies to the power arriving at its terminals. Using grid input as that denominator would include the converter twice in the calculation.
 
 Take real power measurements at the grid side of the drive when reconciling a bill. A meter intended for a sinusoidal supply can misrepresent the pulsed output of an inverter. Current alone is also a weak estimator at low load because magnetizing current can remain appreciable. Compare speed, torque, measured input and operating state on a common clock. If speed varies substantially, fit losses against speed as well as torque.
+
+Measuring power at a drive means work near energized parts and a rotating shaft. Drive capacitors can hold a dangerous charge after switch-off. Only qualified electrical workers may open the drive or fit meters, under the site lockout and arc-flash procedures.
 
 ![Trace part-load losses through the drive](EEC06_principle.svg)
 
@@ -5654,7 +5656,7 @@ $$
 
 ### What to measure
 
-Compare shaft torque and speed with true electrical kW upstream of the converter. Use a matched production sequence and separate off, enabled and loaded states. If current alone suggests a large efficiency gain, check voltage, true power factor and harmonics before accepting the result.
+Compare shaft torque and speed with true electrical kW upstream of the converter. Only qualified electrical workers may fit the meters, under the site lockout and arc-flash procedures. Use a matched production sequence and separate off, enabled and loaded states. If current alone suggests a large efficiency gain, check voltage, true power factor and harmonics before accepting the result.
 
 ### Operating decision
 
@@ -6180,7 +6182,7 @@ With 30 m of lift, a pump at 80% speed develops only 38.4 m at shutoff. It has l
 
 With an open valve and known target flow, calculate the system head first. Then solve the scaled pump equation for speed. Using the reference efficiency at the corresponding reduced flow accounts for operation away from the best efficiency point. The teaching curve assumes that the peak efficiency stays constant. Actual manufacturer test data can show additional degradation at low speeds and smaller Reynolds numbers.
 
-Below a critical speed, shutoff head cannot exceed lift and a functioning non-return valve prevents reverse flow. A reported zero in the simulation flags an infeasible service state. It provides no estimate of motor input or allowable operation at shutoff. Verify minimum continuous stable flow, available suction head, seal cooling and operating limits against the actual machine documentation. A feasible algebraic intersection alone cannot establish a suitable operating point.
+Below a critical speed, shutoff head cannot exceed lift and a functioning non-return valve prevents reverse flow. A reported zero in the simulation flags an infeasible service state. It provides no estimate of motor input or allowable operation at shutoff. Do not run a pump in this state. With no flow through the pump, the trapped liquid heats up. It can boil, destroy the seal or rupture the casing. Stop the pump or provide minimum-flow protection. Verify minimum continuous stable flow, available suction head, seal cooling and operating limits against the actual machine documentation. A feasible algebraic intersection alone cannot establish a suitable operating point.
 
 ![How much can the drive save at the required flow?](EEC07_decision.svg)
 
@@ -7321,7 +7323,7 @@ Fit a pump map and system curve from three or more duties. Compare a tested impe
 ## Why is the compressor drawing power between shifts?
 
 - Convert header pressure to an absolute compression ratio.
-- Estimate loaded input and unloaded duty from free-air demand.
+- Estimate loaded power from the pressure ratio and loaded time fraction from free-air demand.
 - Separate the electricity effects of leak repair and pressure reduction.
 - Test the proposed setting against critical end-use pressure.
 
@@ -7350,6 +7352,8 @@ Measure the unloaded plateau with a power logger. At 6,000 h per year the retrof
 During a shutdown the header may still feed instrument purges, desiccant regeneration, control actuators and legitimate continuous services. A meter downstream of the dryer may omit purge air. A compressor inlet estimate includes it. Compare simultaneous flows only after locating the dryer, receiver, branch meters and known continuous users on the same drawing.
 
 In the case model a fraction of aggregate effective leak area is removed. A 75% repair fraction leaves one quarter of the original area. Reducing absolute header pressure from 800 to 700 kPa multiplies residual leakage by another 0.875. For a starting loss of 4 m³/min the result is 0.875 m³/min. This does not imply that finding 75% of the leak locations will recover the same fraction of flow. Large openings can dominate the loss.
+
+Compressed air stores enough energy to injure or kill. Before a leak repair, isolate the line and receiver section, lock it out and release the pressure. Confirm that the pressure is zero. Never search for a leak with bare hands, because an air jet can break the skin.
 
 ![EEC08 · Compressed air and demand losses](EEC08_study.svg)
 
@@ -7383,7 +7387,7 @@ A plant with several compressors can behave differently. One unit may run contin
 
 Air treatment, filters, piping and couplers consume part of the available pressure. Under transient demand the remote tool may dip below its minimum while the compressor discharge gauge remains inside its operating band. A restricted final connection can provoke a plant-wide increase in setpoint. Compare synchronized pressure traces across the suspect branch before assigning the entire deficit to the compressor.
 
-The model assigns a fixed 60 kPa drop and a required end pressure of 500 kPa gauge. These values describe a classroom system. Even a positive steady margin can disappear during concurrent tool operation. Assess the lowest observed pressure, duration of the event, product acceptance and compressor operating limits before recommending control changes. A pressure reduction that lengthens an operation changes the annual service requirement.
+The model assigns a fixed 60 kPa drop and a required end pressure of 500 kPa gauge. These values describe a classroom system. Even a positive steady margin can disappear during concurrent tool operation. Assess the lowest observed pressure, duration of the event, product acceptance and compressor operating limits before recommending control changes. A pressure reduction that lengthens an operation changes the annual service requirement. Confirm that critical pneumatic valves and instruments, including those that move equipment to a safe position, still work at the lower pressure before changing the setpoint.
 
 ## Scope
 
@@ -8442,6 +8446,8 @@ Vary Condensate routed to flash vessel with the remaining inputs fixed at A or B
 At 4,000 kg/h into the vessel, about 610 kg/h flashes. A low-pressure user accepting only 50 kg/h cannot absorb the full stream. The remaining vapour leaves this study boundary uncredited. This example assumes that an external sink can maintain receiver pressure. A real restricted discharge can raise pressure and change both flash yield and drainage behaviour.
 
 The exercise assumes the secondary service can use either throttled live steam or recovered vapour kilogram for kilogram. This can be appropriate for a mass-controlled direct use within its enthalpy tolerance. A heat-limited reboiler needs a separate enthalpy calculation. Equal masses of initially superheated and saturated steam can deliver different heat. Reconcile the service at the consumer before applying an apparent steam credit to the boiler.
+
+A restricted or closed outlet can also raise the pressure above the design limit of the flash vessel. The vessel needs overpressure protection sized by a qualified person. Its vent must discharge to a safe place. Flash steam and hot condensate can scald. Condensate left in a steam line can cause violent water hammer, so lines must be drained and warmed slowly before steam is admitted.
 
 ![How much flash steam has a buyer?](EEC09_principle.svg)
 
@@ -9564,7 +9570,7 @@ Construct hourly profiles of condensate generation and secondary steam use. Comp
 
 - Close a wet-basis mass balance at fixed product specification.
 - Calculate heat recovery as fouling resistance accumulates.
-- Deduct fan input and test the effect of cleaning on production.
+- Calculate the energy saving net of fan input and the annual production left after cleaning stops.
 - Choose a cleaning interval consistent with thermal and delivery constraints.
 
 ## Anchor the comparison to dry solids
@@ -9626,6 +9632,8 @@ A useful diagnostic combines inferred conductance with gas-side differential pre
 Short campaigns keep surfaces cleaner but consume more time in cleaning. Long campaigns raise availability while reducing average recovered duty and increasing fan work. Each proposed interval therefore has an energy result and a separate production result. Under the representative cycle assumption a 200-hour operating interval followed by four hours off cannot deliver 5,900 tonnes in 6,000 scheduled hours.
 
 The longer campaign also requires an end-of-run check. A fan sized for average pressure rise may reach its operating limit before scheduled cleaning. Falling flow can alter moisture removal and invalidate both the assumed product quality and the annual tonne count. For an investment decision, replay the calendar with actual maintenance dates, cleaning utilities, startup scrap and contractual delivery windows. Compare equal amounts of on-spec output and value electricity separately from fuel.
+
+Dryer dust and deposits can be combustible. They can smoulder or ignite in a heat exchanger. The fire and dust-explosion assessment for the dryer sets the maximum interval between cleans. Energy savings and production targets must not override it. Before cleaning, isolate and lock out the dryer, burner and fans.
 
 ## Scope
 
@@ -10249,7 +10257,7 @@ Measure dry solids, product moisture, exhaust flow, temperatures across the core
 
 ### Operating decision
 
-The long campaign clears the order by about 76 tonnes. The shorter schedule produces only 5,882 tonnes. Search intermediate intervals for a better feasible compromise and reserve time for unplanned stoppages. Include labour and lost production in the investment decision.
+The long campaign clears the order by about 76 tonnes. The shorter schedule produces only 5,882 tonnes. Search intermediate intervals for a better feasible compromise, within the maximum interval set by the fire and dust-explosion assessment, and reserve time for unplanned stoppages. Include labour and lost production in the investment decision.
 
 ## Lab
 
@@ -10789,7 +10797,7 @@ Fit separate conductance and pressure curves from two cleaning campaigns. Predic
 - Build a heat loss coefficient from surface, junction and infiltration paths.
 - Separate insulation performance from changes in use and air leakage.
 - Calculate peak heating, a two-bin seasonal estimate and the time to reach setback.
-- Identify the additional measurements needed to transfer a retrofit estimate to a different climate.
+- Identify the weather data and fixed conditions needed to compare a retrofit in another climate.
 
 ## Follow heat from the occupant to the outdoors
 
@@ -11399,7 +11407,7 @@ Compare indoor and outdoor temperatures with heating input during stable unoccup
 
 ### Operating decision
 
-The higher leakage case needs about 20.06 kW, above the 18 kW allowance, despite lower seasonal consumption. Investigate sealing and operating schedules before sizing the heater. Use the time constant to examine recovery separately and maintain the required ventilation rate throughout.
+The higher leakage case needs about 20.06 kW, above the 18 kW allowance, despite lower seasonal consumption. Investigate sealing and operating schedules before sizing the heater. Sealing can make fuel-burning appliances draw their exhaust back into the building and release carbon monoxide, which can kill. A qualified person must check combustion air and venting before and after the sealing work. Use the time constant to examine recovery separately and maintain the required ventilation rate throughout.
 
 ## Lab
 
@@ -11785,7 +11793,7 @@ Obtain hourly weather for three Canadian cities. Hold service and geometry fixed
 
 A ventilation unit brings outdoor air into the building and discharges a similar quantity of conditioned air. During humid weather the outgoing air can accept heat and water vapour from the incoming stream. A recovery device intercepts that exchange. The downstream coil then has less heat and moisture to remove to reach the same final state. Measure both outdoor delivery and the exhausted flow. A fan command alone cannot establish that the building received the intended ventilation.
 
-The useful comparison is between two routes delivering the same quantity and quality of air to the occupied space. Trace outdoor intake, recovery core, coil, supply fan and terminals in order. On the opposite side, identify which exhaust actually returns through the core. Kitchen, process and other incompatible exhaust streams may require separate arrangements. Check the allowable transfer mechanism before counting their heat capacity. A nominally balanced building can have very little exhaust eligible for recovery.
+The useful comparison is between two routes delivering the same quantity and quality of air to the occupied space. Trace outdoor intake, recovery core, coil, supply fan and terminals in order. On the opposite side, identify which exhaust actually returns through the core. Exhaust with toxic, flammable or grease-laden contents, such as kitchen exhaust and some process exhaust, must not pass through a core or wheel that can leak or transfer into the supply air. Allow an exception only after a specialist review approves it. For other streams, check the allowable transfer mechanism before counting their heat capacity. A nominally balanced building can have very little exhaust eligible for recovery.
 
 A field test should include the second air path. If moisture leaves the supply but the exhaust shows no corresponding increase, inspect sensor locations and any condensate drains. Leakage between paths can carry both energy and contaminants, so a favourable apparent enthalpy difference is insufficient evidence of effective separation. Compare the two dry-air mass flows using local pressure and temperature at each measurement station. A volumetric balance at different air densities is an approximation.
 
@@ -14038,9 +14046,9 @@ Use manufacturer maps and measured terminal loads to identify when a second modu
 
 ## Where does the heat from a lighting retrofit go?
 
-- Translate a lighting service specification into connected power and equivalent full-load hours.
+- Estimate connected power from target illuminance and equivalent full-load hours from metered energy.
 - Separate changes due to equipment, planned controls and observed occupant response.
-- Compute the interacting effects on cooling electricity and heating fuel.
+- Calculate how reduced lighting heat changes cooling electricity and heating fuel use.
 - Design a persistence check that compares operating hours at equivalent service.
 
 ## Start at the working surface
@@ -15747,7 +15755,7 @@ Compare the event settlement meter with the actual scheduling record. Check whet
 
 ### Operating decision
 
-The one-hour return produces 1,028 kW and loses about CAD 288 under this assumed contract. A four-hour recovery stays below the prior 900 kW maximum and improves cost. Both schedules increase energy by 18 kWh. Report load flexibility separately from conservation.
+The one-hour return produces 1,028 kW and loses about CAD 288 under this assumed contract. A four-hour recovery stays below the unaffected 900 kW maximum and improves cost. Both schedules increase energy by 18 kWh. Report load flexibility separately from conservation.
 
 ## Lab
 
@@ -17238,7 +17246,7 @@ Write two competing verification plans for 200 drives in three duty groups. Spec
 
 - Calculate an interval for avoided energy over a specified reporting window.
 - Distinguish serial correlation across weeks from covariance between persistent errors.
-- Test how many independent observations a correlated series represents.
+- Calculate the number of independent weeks that a correlated series of weekly readings represents.
 - Defend the wording of a savings claim when uncertainty crosses a contractual threshold.
 
 ## State which energy difference was observed
@@ -17359,7 +17367,7 @@ $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}
 $$
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u=\sqrt{{u_r}^{2}+{u_s}^{2}}
@@ -17504,7 +17512,7 @@ $$
 
 ### Persistent uncertainty of the difference
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}
@@ -17695,7 +17703,7 @@ $$
 
 ### Persistent uncertainty of the difference
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}
@@ -17987,7 +17995,7 @@ $$
 
 ### Persistent uncertainty of the difference
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}
@@ -18121,7 +18129,7 @@ $$
 
 ### Persistent uncertainty of the difference
 
-Persistent offsets scale with duration. This nonnegative variance form avoids cancellation at perfect correlation.
+Persistent offsets scale with duration. This nonnegative variance form avoids round-off error near perfect correlation.
 
 $$
 u_s=n\cdot \sqrt{{\left(u_b-u_m\right)}^{2}+2\cdot u_b\cdot u_m\cdot \left(1-\rho\right)}

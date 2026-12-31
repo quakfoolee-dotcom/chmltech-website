@@ -6372,7 +6372,7 @@ Every kilogram extracted surrenders its enthalpy down to the return state. The r
 
 Fit separate stage efficiencies on low-extraction days. Predict generator output on high-extraction days and test the residual against exhaust flow before assuming constant efficiencies across the map.
 
-Net generation at the specified process-steam demand.
+Net shaft output at the specified process heat demand.
 
 [NIST Chemistry WebBook · Thermophysical properties](https://webbook.nist.gov/chemistry/fluid/) · [CoolProp · Fluid states and saturation calls](https://coolprop.org/coolprop/HighLevelAPI.html)
 
@@ -8827,7 +8827,7 @@ $W_e$ · Generator export · $1058.04255\,\mathrm{kW}$
 $\eta_g$ · Grid primary efficiency · $60\% = 0.6$  
 $F_a$ · Extra fuel input · $1224.58629\,\mathrm{kW}$
 
-The displaced grid input and extra boiler fuel both scale with service demand. Their difference can remain negative even when the generator exports power.
+The displaced grid input and extra boiler fuel both scale with service demand. Their difference would be negative only if the grid efficiency exceeded 0.96 times the boiler efficiency.
 
 ### Study task
 
@@ -12807,7 +12807,7 @@ $$
 $H$ · Annual delivered heat · $5120\,\mathrm{MWh}$  
 $E$ · Annual fuel · $6374.4\,\mathrm{MWh}$
 
-Fixed fuel use consumes a larger share at low load. Weight the two periods by their actual energy totals.
+Fixed fuel use consumes a larger share at low load. Add the heat and the fuel of the two periods, then divide the totals.
 
 **Find annual fuel (MWh).**
 
