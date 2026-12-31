@@ -1,0 +1,1 @@
+import{t as e}from"./progress.Cu0uP2ZT.js";var t=new Set(e());for(let e of document.querySelectorAll(`.m b[data-lessons]`)){let n=e.dataset.lessons.split(`,`),r=n.filter(e=>t.has(e)).length;r&&(e.textContent=r===n.length?`✓ Done`:`${r} of ${n.length} done`,r===n.length&&e.classList.add(`done`))}
