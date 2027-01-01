@@ -1,5 +1,11 @@
 # Changelog
 
+## V5.205 — 2027-01-01
+- **LLM leaderboard: Gemini 3.8 Flash price.** Now $1.50 input / $7.50 output per 1M tokens (was $0.75 / $3.75); Google's introductory price ended on Dec 31, 2026. Source: Google's pricing page, read Jan 1, 2027.
+  - Price frontier labels: Gemini 3.8 Flash leaves Arena Vision, GPQA Diamond and ARC-AGI-2. Muse Spark 1.3 joins Arena Text and Arena Vision; GPT-6.1 Terra joins GPQA Diamond.
+  - Added a dated line to the What changed notes. Scores, published costs per task, the Dec 24, 2026 data date and the archived snapshots are unchanged.
+- V5.204 is reserved by the open Dec 30 leaderboard refresh (PR #160).
+
 ## V5.203 — 2026-12-26
 - **Two new free courses (44 in total)**, sources in `content/courses/src/`:
   - **Agentic RAG in Business** (`agentic_rag.py`, `_deep.py`, `_figs.py`): examples from retail, online stores, offices, financial institutions and warehouses.

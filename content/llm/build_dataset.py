@@ -125,6 +125,7 @@ GROUPS = [
 COLLECTED = ("Every ranking board was read again on Dec 24. List prices were compared with developers' own pages where those could be read; other specifications of models already listed are carried over from Dec 7.")
 
 BOARD_NEWS = [
+ "Price update, Jan 1, 2027: Gemini 3.8 Flash now costs $1.50 input / $7.50 output per 1M tokens, because Google's introductory price ($0.75 / $3.75) ended on Dec 31, 2026. That is the same list price as Gemini Helium, its replacement. Benchmark scores and published costs per task on this page are still those of Dec 24, 2026, so this model's costs per task reflect the old price.",
  "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on Dec 21 at the prices of the 5.5 models. Among the single models listed here, Opus 5.6 is first on the Artificial Analysis Intelligence Index (65.2) and, by narrow margins, on the AA Coding Agent Index (59.8, against Gemini 4 Neon's 58.8), Terminal-Bench 4.1 (70.3%, against Claude Sonnet 5.6's 69.4% and GPT-6.3 Astra's 68.2%, with overlapping ranges) and LiveBench Browser (97.4, against GPT-6.3 Astra's 96.6). Products that combine several models score higher on the two coding boards.",
  "OpenAI released GPT-6.3 Astra on Dec 11 at GPT-6.2 Astra's price ($8 / $40 per 1M tokens). Among the models listed here it is first on Arena Text, WebDev and Vision and on Vending-Bench 3 and, by narrow margins, on the Vals Index (71.7%, against Claude Fable 5.2's 70.4%) and LiveBench Coding (88.6, against Opus 5.6's 88.5).",
  "Google released Gemini Helium on Dec 18 at Gemini 4 Hydrogen's price ($1.50 / $7.50). It matches Gemini 4 Carbon on the AA Index (55.3) at less than half the cost per task ($3.80 against $8.75). Google shut down Gemini 4 Argon on Dec 15, so it has been removed.",
@@ -170,7 +171,7 @@ MODEL_NOTES = {
  "gpt-ada": ("Limited access: the first model in OpenAI's Voyager early-access program (Dec 21, 2026), open to a small group of partners. No price or general release date is published. Of the boards used here, only Epoch AI has results so far, from runs made before the announcement.", False),
  "gpt-6-3-astra": ("Released Dec 11, 2026. Price above 272K input tokens: $16 input / $60 output. A 'persistent' mode, which works on one request for hours, is measured separately by Artificial Analysis and scored below Max on its Index.", False),
  "gemini-4-carbon": ("List price rose from $2.00 input / $10.00 output on Dec 1, 2026, when Google's introductory price ended. Artificial Analysis's cost per task uses the new price.", True),
- "gemini-3-8-flash": ("Introductory price until Dec 31, 2026; $1.50 input / $7.50 output from Jan 1, 2027.", True),
+ "gemini-3-8-flash": ("The introductory price ($0.75 input / $3.75 output) ended on Dec 31, 2026.", False),
  "deepseek-v4-1-flash": ("Peak-hour price shown; DeepSeek charges half outside peak hours. Results are for the Dec 14, 2026 update (1214), which DeepSeek's API now serves; boards that have only tested earlier builds are left out.", True),
  "deepseek-v4-pro": ("Peak-hour price shown; DeepSeek charges half outside peak hours.", True),
  "minimax-m3": ("Price shown is after MiniMax's listed permanent 50% discount.", True),
