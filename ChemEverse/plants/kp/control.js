@@ -22,7 +22,7 @@ function act(cmd){
  case 'flow':flow=!flow;vis();break
  case 'area':areaPick(id);break
  case 'inspect':inspect(selected);break
- case 'unit':pick(id);break
+ case 'unit':pick(id,true);break
  case 'solo':pick(id,true);break
  case 'line':flow=true;pick(id);break
  case 'tab':if(id==='0'&&section&&lab&&sideMode==='lab')enterLab(lab.i,false);else {openTab(id);if(!section&&sideMode==='inspect')inspect(selected)}break
@@ -81,7 +81,7 @@ document.addEventListener('change',e=>{let {id,value:v}=e.target
  if(id==='zone'){matrixZone=Number(v);refreshMatrix()}
  if(id==='rateUnit'){matrixUnit=Number(v);refreshMatrix(true)}
  if(id==='jump')moveMatrix(v)
- if(id==='equip')v?pick(v):areaPick(0)
+ if(id==='equip')v?pick(v,true):areaPick(0)
  if(id==='course')enterLab(+v)
  if(id==='axis'){axis=+v;plot()}
  if(id==='driver'&&lab.choices)applySetting(+v)
@@ -102,7 +102,7 @@ function route(){
  else if(key==='process')openTab(1)
  else if(key==='resources')openTab(8)
  else if(key==='analysis')openTab(6)
- else if(E[key])pick(key)
+ else if(E[key])pick(key,true)
  else if(mill.S[key])pick(key)
  else fullReset()
 }

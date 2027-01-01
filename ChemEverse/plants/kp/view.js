@@ -83,11 +83,15 @@ function drawTags(){
  spots.push([left,Y,hw]);let q=document.createElement('button');q.className=id===selected&&area?'active':'';q.style.cssText=`left:${left}px;top:${Y}px;--stem:${y-Y}px`;q.textContent=label;q.dataset.act=area?'unit:'+id:'area:'+E[id].a;$('labels').append(q)}
 }
 let last=0;const motionPhase=new Map()
-function animate(now){
- requestAnimationFrame(animate);if($('workspace').hidden||!dimW)return
+function applyFit(){
  if(viewPending){viewPending=false;fitView(scope==="trace"&&ties[stream]?[{geometry:{boundingBox:ties[stream].geometry.boundingBox.clone().expandByScalar(2.6)}}]:root.children.filter(o=>o.visible),dimW,dimH,viewDir.clone(),controls.target);
+ if(scope==='unit'){camera.zoom=Math.max(.54,Math.min(1-70/dimH,1-70/dimW));camera.updateProjectionMatrix()}
  if(scope==='experiment'){let k=Math.min(.36,dimH<330?44/dimH:60/dimH);camera.zoom=1-k;camera.updateProjectionMatrix()}
  controls.update();dirty=true}
+}
+function animate(now){
+ requestAnimationFrame(animate);if($('workspace').hidden||!dimW)return
+ applyFit()
  let anim=flow&&now-last>50;if(!dirty&&!anim)return
  camera.updateMatrixWorld()
  if(dirty){drawTags();if(!renderer){let w=canvas.width,h=canvas.height;ctx.putImageData(new ImageData(software(root.children,w,h,moving),w,h),0,0)}}
