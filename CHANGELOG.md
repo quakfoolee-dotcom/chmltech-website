@@ -1,5 +1,14 @@
 # Changelog
 
+## V5.204 — 2026-12-30
+- **LLM leaderboard refreshed to December 30, 2026.** 74 models, 19 benchmarks, 711 results (was 72 and 694). No benchmark changed version, and no agent card changed leader.
+  - Added: Ling 3.3 Flash (replaces Ling 3.2 Flash, now marked superseded) and Tencent Hy4.1 Flash. Both prices are from secondary sources.
+  - Kimi K3.2 Flash: the API is open, so its price ($0.30 / $1.20) is shown and it is no longer marked limited access. New LiveBench and GPQA results and an effort curve.
+  - Arena WebDev: Claude Opus 5.6 now has a Max result, so GPT-6.3 Astra's lead is narrow. First Arena Text results for Opus 5.6 and Sonnet 5.6.
+  - Artificial Analysis changed its cost per task for several models (Gemini 4 Neon $7.54 to $10.81); scores are the same.
+- `collect.py`: token counts of models whose Artificial Analysis score and cost are unchanged are carried over with their own date, so their pages need not be read again.
+- Not checked: Artificial Analysis pages of unchanged models. No independent red-team review.
+
 ## V5.203 — 2026-12-26
 - **Two new free courses (44 in total)**, sources in `content/courses/src/`:
   - **Agentic RAG in Business** (`agentic_rag.py`, `_deep.py`, `_figs.py`): examples from retail, online stores, offices, financial institutions and warehouses.

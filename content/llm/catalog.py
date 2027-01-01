@@ -97,11 +97,13 @@ CATALOG = [
     dict(id="step-5", name="Step 5", dev="StepFun", tier=F, aliases=["Step 5", "step-5", "StepFun: Step 5"], vendor=["step-5", "StepFun: Step 5"]),
     dict(id="step-5-preview", name="Step 5 Preview", dev="StepFun", tier=F, aliases=["Step 5 Preview", "Step-5-Preview", "StepFun: Step 5 Preview"], vendor=["Step-5-Preview", "step-5-preview", "StepFun: Step 5 Preview"]),
     dict(id="hy4", name="Tencent Hy4", dev="Tencent", tier=F, aliases=["Tencent Hy4", "Hy4", "Tencent: Hy4"], vendor=["Tencent: Hy4"]),
+    dict(id="hy4-1-flash", name="Tencent Hy4.1 Flash", dev="Tencent", tier=S, aliases=["Tencent Hy4.1 Flash", "Hy4.1 Flash", "Tencent: Hy4.1 flash"], vendor=["Hy4.1-flash", "Tencent: Hy4.1 flash"]),
     dict(id="inkling", name="Inkling", dev="Thinking Machines Lab", tier=F, aliases=["Inkling", "Thinking Machines: Inkling"], vendor=["Inkling", "Thinking Machines: Inkling"]),
     dict(id="inkling-2-small", name="Inkling 2 Small", dev="Thinking Machines Lab", tier=S, aliases=["Inkling 2 Small", "Thinking Machines: Inkling 2 Small"], vendor=["Inkling 2 Small", "Thinking Machines: Inkling 2 Small"]),
     dict(id="inkling-2-mini", name="Inkling 2 Mini", dev="Thinking Machines Lab", tier=S, aliases=["Inkling 2 Mini", "Thinking Machines: Inkling 2 Mini", "inkling-2-mini"], vendor=["Inkling 2 Mini", "Thinking Machines: Inkling 2 Mini"]),
     dict(id="beam-1-0", name="Beam 1.0", dev="Reflection AI", tier=F, aliases=["Beam 1.0", "Beam", "Beam-1.0-501B-A23B", "Reflection: Beam 1.0 501B A23B"], vendor=["Beam-1.0-501B-A23B", "Reflection: Beam 1.0 501B A23B"]),
     dict(id="subq-savant-1-5", name="SubQ Savant 1.5", dev="Subquadratic", tier=F, aliases=["SubQ Savant 1.5", "subq-savant-1.5"], vendor=["SubQ Savant 1.5"]),
+    dict(id="ling-3-3-flash", name="Ling 3.3 Flash", dev="inclusionAI (Ant Group)", tier=M, aliases=["Ling 3.3 Flash", "Ling-3.3-flash", "inclusionAI: Ling 3.3 Flash"], vendor=["Ling-3.3-flash", "Ling 3.3 Flash"]),
     dict(id="ling-3-2-flash", name="Ling 3.2 Flash", dev="inclusionAI (Ant Group)", tier=M, aliases=["Ling 3.2 Flash", "Ling-3.2-flash", "inclusionAI: Ling 3.2 Flash"], vendor=["Ling-3.2-flash", "inclusionAI: Ling 3.2 Flash"]),
     dict(id="ling-3-1-flash", name="Ling 3.1 Flash", dev="inclusionAI (Ant Group)", tier=M, aliases=["Ling 3.1 Flash", "Ling-3.1-flash", "inclusionAI: Ling 3.1 Flash"], vendor=["Ling-3.1-flash-1019", "Ling-3.1-flash"], snapshots=["1019"], show_snapshot=True),
 ]
