@@ -1,0 +1,16 @@
+Quantity	Value	Units	Reasoning	Model key
+Incremental capital	2000000	CAD	Editable input	capital
+Annual real rate	0.08	1	Editable input	rate
+Discharge avoided	200	m³/d	Editable input	flow
+Electricity intensity	30	kWh/m³	Editable input	energy
+Electricity price	0.1	CAD/kWh	Editable input	tariff
+Other net variable cost	1	CAD/m³	Editable input	other
+Electricity factor	0.3	kg CO₂e/kWh	Editable input	grid
+Energy and price correlation	0	1	Editable input	corr
+Annual volume	=(B4*330)	m³/y	Assume 330 operating days per year at the specified daily throughput.	annual
+Annual capital payment	=((B2*B3)/(1-((1+B3)^(-15))))	CAD/y	Convert the present investment to equal end-of-year payments over 15 years. Divide each payment in CAD by the one-year interval τ to obtain CAD/y.	annuity
+Annual electricity bill	=((B10*B5)*B6)	CAD/y	Use delivered electricity at the incremental price.	bill
+Annual cost before avoided fee	=((B11+B12)+(B10*B7))	CAD/y	Add annualized investment, electricity and other net charges.	total
+Break-even avoided fee	=(B13/B10)	CAD/m³	The avoided liquid fee must cover this amount for nominal financial parity.	breakfee
+Incremental grid emissions	=((B10*B5)*B8)	kg CO₂e/y	Use a declared synthetic grid factor without other credits.	emissions
+Standard uncertainty in fee	=((B5*B6)*SQRT((((0.1^2)+(0.2^2))+(((2*B9)*0.1)*0.2))))	CAD/m³	Propagate only energy and price uncertainty to first order with the prescribed relative standard uncertainties.	uncert

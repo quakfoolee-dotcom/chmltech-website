@@ -1,0 +1,17 @@
+Quantity	Value	Units	Reasoning	Model key
+Wash demand	100	m³/d	Editable input	demand
+Return available	80	m³/d	Editable input	supply
+Raw tracer assay	200	mg/L	Editable input	raw
+Header limit	80	mg/L	Editable input	limit
+Polisher removal	0.75	1	Editable input	remove
+Freshwater tariff	3	CAD/m³	Editable input	price
+Polishing charge	0.5	CAD/m³	Editable input	charge
+Daily installation charge	50	CAD/d	Editable input	fee
+Polished assay	=(B4*(1-B6))	mg/L	Apply the removal fraction to solute at constant flow.	clean
+Optimal raw reuse	=MIN(B3,B2,((B2*B5)/B4))	m³/d	Select the most restrictive raw-flow limit.	direct
+Optimal polished reuse	=MIN(B3,B2,((B2*B5)/B10))	m³/d	The same load budget permits a different polished volume.	treat
+Best raw-layout cost	=(B7*(B2-B11))	CAD/d	Charge only the remaining freshwater demand.	base
+Best polished-layout cost	=(((B7*(B2-B12))+(B8*B12))+B9)	CAD/d	Charge all polished flow and the fixed daily amount.	upgrade
+Net benefit of polishing	=(B13-B14)	CAD/d	Positive benefit favours installing the polisher.	save
+Minimum daily cost	=MIN(B13,B14)	CAD/d	Enumeration completes the two-layout optimization.	opt
+Relaxed lower bound	=MIN(B13,(B14-B9))	CAD/d	Drop the nonnegative installation charge while retaining both feasible sets.	lower

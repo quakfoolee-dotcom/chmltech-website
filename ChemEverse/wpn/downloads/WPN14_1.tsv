@@ -1,0 +1,15 @@
+Quantity	Value	Units	Reasoning	Model key
+Feed salt	25.0	g/L	Editable input	salt
+Electricity tariff	0.1	CAD/kWh	Editable input	tariff
+Delivered heat price	0.006	CAD/kWh	Editable input	steam
+Stack specific work	0.12	kWh/kg	Editable input	coef
+Pump efficiency	0.8	1	Editable input	eff
+Terminal salinity	=(2*B2)	g/L	Retain the incoming salt in half the volume.	brine
+RO pressure	=((0.8*B7)+10)	bar	Use 0.8 bar per g/L at the endpoint and add 10 bar hydraulic allowance.	pressure
+EDR electricity	=((B5*B2)+1)	kWh/m³	Each recovered m³ transfers approximately C kg salt. Add 1 kWh/m³ for auxiliaries.	edwork
+RO electricity	=((2*B8)/(36*B6))	kWh/m³	Two m³ feed per m³ product require pressure work. Divide bar·m³ by 36 to obtain kWh. Pressurizing twice the recovered volume supplies the factor 2. Since 1 bar·m³ = 100 kJ and 1 kWh = 3,600 kJ, divide by 36 bar·m³/kWh.	rowork
+EDR energy cost	=(B9*B3)	CAD/m³	Price stack and auxiliary electricity on a recovered-water basis.	edcost
+RO energy cost	=(B10*B3)	CAD/m³	Apply the same tariff even for extrapolated pressure.	rocost
+Thermal energy cost	=((180*B4)+(1.2*B3))	CAD/m³	Use 180 kWh/m³ of heat and 1.2 kWh/m³ auxiliary electricity.	thermal
+EDR less thermal cost	=(B11-B13)	CAD/m³	Subtract on the common net water basis. A negative value favours EDR over thermal treatment only when EDR is feasible.	gap
+Daily EDR premium	=(50*B14)	CAD/d	Multiply by 50 m³/d net water.	daily

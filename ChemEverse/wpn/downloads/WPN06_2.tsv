@@ -1,0 +1,13 @@
+Quantity	Value	Units	Reasoning	Model key
+Retained liquor	2	L/batch	Editable input	hold
+Purchased wash	8	L/batch	Editable input	wash
+Participating fraction	0.5	1	Editable input	eff
+Initial solute	850	mg/L	Editable input	feed
+Active wash	=(B3*B4)	L/batch	Exclude the wash that bypasses all contacts.	active
+Wash ratio	=(B6/B2)	1	Compare participating wash with retained volume.	ratio
+Three-stage dilution	=(((1+B7)+(B7^2))+(B7^3))	1	Sum the backward concentration increments.	factor
+Final liquor	=(B5/B8)	mg/L	Divide the initial concentration by the full dilution factor.	last
+Second-stage liquor	=(B9*(1+B7))	mg/L	Apply the clean-end balance.	second
+First-stage liquor	=(B9*((1+B7)+(B7^2)))	mg/L	Calculate the concentration of the active overflow before bypass dilution.	first
+Single contact	=(B5/(1+B7))	mg/L	Use the same participating wash for a fair comparison.	single
+Solute in wash outlet	=(B11*B6)	mg/batch	Compare this amount with the decrease in retained solute.	removed

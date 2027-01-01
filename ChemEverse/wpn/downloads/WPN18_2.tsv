@@ -1,0 +1,17 @@
+Quantity	Value	Units	Reasoning	Model key
+Starting volume	80	m³	Editable input	initial
+Operating ceiling	300	m³	Editable input	maximum
+Starting assay	2	kg/m³	Editable input	start
+Outage feed assay	14	kg/m³	Editable input	inlet
+Restart assay limit	8	kg/m³	Editable input	limit
+Outage inflow	8	m³/h	Editable input	flow
+Outage duration	24	h	Editable input	duration
+Restart capacity	16	m³/h	Editable input	capacity
+Available volume	=(B3-B2)	m³	Subtract the measured starting inventory from the operating ceiling.	space
+Quality allowance	=((B2*(B6-B4))/(B5-B6))	m³	Divide initial dilution allowance in kg by excess kg per incoming cubic metre.	quality
+Time to first limit	=(MIN(B10,B11)/B7)	h	Use whichever constraint permits less incoming volume.	first
+Time margin	=(B12-B8)	h	A negative margin requires diversion or reduced inflow. A negative time margin tells you how long you must divert the feed or reduce production.	margin
+Admitted backlog	=MIN((B7*B8),B10,B11)	m³	Stop admission at the first event.	held
+Separate diversion	=((B7*B8)-B14)	m³	All remaining liquid needs a qualified destination.	divert
+Assay at restart	=(((B2*B4)+(B14*B5))/(B2+B14))	kg/m³	Divide retained tracer mass by actual volume after diversion.	assay
+Level recovery time	=(B14/(B9-B7))	h	Assume resumed conditioned inflow at the old rate. The diversion stays separate.	recover

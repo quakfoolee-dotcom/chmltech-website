@@ -1,0 +1,14 @@
+Quantity	Value	Units	Reasoning	Model key
+Inlet target	5.0	eq/m³	Editable input	feed
+Mean treated target	0.5	eq/m³	Editable input	outlet
+Useful bed capacity	300.0	eq	Editable input	cap
+Effluent per regeneration	3.0	m³	Editable input	wash
+Current efficiency	0.9	1	Editable input	eta
+Target charge share	0.75	1	Editable input	share
+Target transfer	=(100*(B2-B3))	eq/d	Multiply the concentration drop by 100 m³/d.	load
+Bed cycles per day	=(B8/B4)	1/d	Divide duty by the measured capture per cycle.	runs
+Service interval	=(24/B9)	h	Divide the 24 h day by the equivalent number of runs.	service
+Regeneration residual	=(B9*B5)	m³/d	Include the complete regeneration and rinse collection.	waste
+Required stack current	=((B8*96485)/(((86400*50)*B6)*B7))	A	Use 96,485 C/eq, 86,400 s/d and 50 active cell pairs. One ampere is one coulomb per second. Multiply eq/d by C/eq, then divide by 86,400 s/d and the number of effective cell pairs.	current
+Stack electricity	=(((B12*30)*24)/1000)	kWh/d	Use an illustrative constant 30 V stack, 24 h/d and 1,000 W/kW. Voltage times current gives watts. Multiply by 24 h/d and divide by 1,000 W/kW.	energy
+Other cation transfer	=((B8*(1-B7))/B7)	eq/d	Subtract target equivalents from useful cation transport.	other
