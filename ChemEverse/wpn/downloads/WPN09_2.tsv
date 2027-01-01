@@ -1,0 +1,14 @@
+Quantity	Value	Units	Reasoning	Model key
+Initial calcium	4.0	mmol/kg	Editable input	ca
+Initial sulfate	5.0	mmol/kg	Editable input	so
+Concentration factor	4.0	1	Editable input	factor
+Free calcium fraction	0.8	1	Editable input	alpha
+Free sulfate fraction	0.8	1	Editable input	beta
+Mean activity coefficient	0.5	1	Editable input	gamma
+Free calcium	=((B2*B4)*B5)	mmol/kg	Concentrate before any solid forms and apply the free fraction.	fc
+Free sulfate	=((B3*B4)*B6)	mmol/kg	Apply the separate sulfate fraction on the same solvent basis.	fs
+Ion activity product	=(((B7^2)*(B8/1000))*(B9/1000))	1	Divide each free molality by the standard 1,000 mmol/kg. The 1 mol/kg reference equals 1,000 mmol/kg, so each activity and the product are dimensionless.	iap
+Saturation ratio	=(B10/2.5e-05)	1	Use a synthetic equilibrium constant of 2.5 × 10⁻⁵.	ratio
+Saturation index	=LOG10(B11)	1	Take a common logarithm of the ratio.	si
+Onset factor	=(B4/SQRT(B11))	1	Scale both free concentrations together at fixed speciation and coefficients.	onset
+Factor headroom	=(B13-B4)	1	Subtract the current factor from the calculated crossing. Negative headroom means the selected concentration factor has already passed saturation.	margin

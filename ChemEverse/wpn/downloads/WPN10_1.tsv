@@ -1,0 +1,14 @@
+Quantity	Value	Units	Reasoning	Model key
+Trial pH	9.0	1	Editable input	ph
+Feed manganese	10.0	mmol/L	Editable input	feed
+Target solids loss	5.0	%	Editable input	loss
+Dry gangue	5.0	kg/d	Editable input	gang
+Wet basis moisture	50.0	%	Editable input	moist
+Residual manganese	=(10^(18-(2*B2)))	mmol/L	Squaring the hydroxide activity gives an exponent of 2pH − 28. Dividing by that square reverses the sign. The solubility constant contributes −13, and converting mol/L to mmol/L adds 3. Together they give 28 − 13 + 3 − 2pH = 18 − 2pH.	resid
+Manganese precipitated	=(100*(B3-B7))	mol/d	Multiply the difference by 100 m³/d. One mmol/L equals one mol/m³.	extent
+Hydroxide bound	=(2*B8)	mol/d	Use two hydroxide ions per Mn(II).	base
+Retained hydroxide	=((0.08895*B8)*(1-(B4/100)))	kg/d	Use 0.08895 kg/mol for the synthetic hydroxide and deduct handling losses.	target
+Dry cake	=(B10+B5)	kg/d	Include retained gangue in the dry denominator.	dry
+Hydroxide grade	=((100*B10)/B11)	%	Divide target hydroxide by all dry solids.	grade
+Wet cake	=(B11/(1-(B6/100)))	kg/d	Correct for moisture as a fraction of wet mass.	wet
+Mn recovery	=((100*(1-(B7/B3)))*(1-(B4/100)))	%	Multiply precipitation fraction by retained fraction.	yieldpct

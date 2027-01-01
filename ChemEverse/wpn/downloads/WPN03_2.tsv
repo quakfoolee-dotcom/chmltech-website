@@ -1,0 +1,13 @@
+Quantity	Value	Units	Reasoning	Model key
+Washer A load	5	kg/d	Editable input	ma
+Washer B load	30	kg/d	Editable input	mb
+B inlet ceiling	30	mg/L	Editable input	cap
+Fresh flow into A	=((1000*B2)/50)	m³/d	Convert kilograms to grams. A alone takes the full 50 mg/L rise.	af
+B limiting profile flow	=((1000*B3)/(150-B4))	m³/d	Use the interval between the limiting inlet and outlet.	bf
+Load through 50 mg/L	=(B2+((B6*(50-B4))/1000))	kg/d	Count all A and the part of B transferred below 50 mg/L.	mid
+Flow bound at 50	=((1000*B7)/50)	m³/d	Divide cumulative load by the available concentration rise.	pin
+Flow bound at 150	=((1000*(B2+B3))/150)	m³/d	Apply the overall contaminant capacity bound.	total
+Minimum fresh intake	=MAX(B8,B9)	m³/d	Both bounds must hold simultaneously. The first bound already covers A.	target
+Transfer from A to B	=MIN(B5,((B6*B4)/50))	m³/d	Transfer at most A’s discharge and respect B’s limiting inlet load.	transfer
+Actual B flow	=((B10-B5)+B11)	m³/d	Add the remaining clean supply to the transfer.	feed
+Actual B inlet concentration	=((50*B11)/B12)	mg/L	Verify the inlet ceiling with the actual blend.	cin

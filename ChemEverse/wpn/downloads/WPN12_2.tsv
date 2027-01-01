@@ -1,0 +1,15 @@
+Quantity	Value	Units	Reasoning	Model key
+Capture	90.0	%	Editable input	capture
+Chloride limit	0.2	%	Editable input	limit
+Upper assay	0.4	%	Editable input	high
+Internal requirement	300.0	kg/d	Editable input	demand
+Buyer capacity	0.0	kg/d	Editable input	buyer
+Captured mass	=((1000*B2)/100)	kg/d	Apply capture to 1,000 kg/d incoming dry solids.	collected
+Finished dry mass	=(0.9*B7)	kg/d	Retain 90% through finishing.	finished
+Passing fraction	=MIN(1,((B3-0.1)/(B4-0.1)))	1	Use an assay floor of 0.10% and a uniform dry-mass distribution. Slider limits prevent negative values. Enter 0.30 for 0.30% and 0.10 for 0.10%. Both differences are in percentage points, so the ratio is dimensionless.	passed
+Qualified dry mass	=(B9*B8)	kg/d	Multiply by the accepted fraction.	qualified
+Internal substitution	=MIN(B5,B10)	kg/d	Displace purchases up to internal demand.	inside
+Sold mass	=MIN(B6,(B10-B11))	kg/d	Sell only qualified surplus with a confirmed outlet.	sale
+Managed residual	=((1000-B11)-B12)	kg/d	Assign all unplaced solids from the original 1,000 kg/d to management.	residue
+Daily contribution	=((((0.6*B11)+(0.25*B12))-(0.08*B7))-(0.12*B13))	CAD/d	Apply CAD/kg prices of 0.60 saved internally and 0.25 received externally, less 0.08 per captured kg and 0.12 per residual kg.	value
+Placed fraction	=((100*(B11+B12))/1000)	%	Divide actual placement by the original 1,000 kg/d.	util

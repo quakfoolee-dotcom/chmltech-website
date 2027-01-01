@@ -1,0 +1,14 @@
+Quantity	Value	Units	Reasoning	Model key
+Measured intake	1050	m³/d	Editable input	fin
+Measured discharge	790	m³/d	Editable input	eff
+Measured losses	200	m³/d	Editable input	loss
+Intake standard deviation	20	m³/d	Editable input	sf
+Discharge standard deviation	10	m³/d	Editable input	sd
+Loss standard deviation	10	m³/d	Editable input	sl
+Raw closure	=((B2-B3)-B4)	m³/d	Keep the positive inlet convention.	gap
+Closure variance	=(((B5^2)+(B6^2))+(B7^2))	m⁶/d²	Add independent variances. Each balance coefficient has unit magnitude.	varsum
+Standardized closure	=(B8/SQRT(B9))	1	Compare this signed statistic with a preselected two-sided threshold.	zscore
+Reconciled intake	=(B2-((B8*(B5^2))/B9))	m³/d	Allocate the inlet share against the residual.	fitin
+Reconciled discharge	=(B3+((B8*(B6^2))/B9))	m³/d	Positive closure increases the fitted outlet.	fitout
+Reconciled losses	=(B4+((B8*(B7^2))/B9))	m³/d	Check that the two fitted outlets add to fitted intake.	fitloss
+Fitted discharge uncertainty	=(B6*SQRT((1-((B6^2)/B9))))	m³/d	Apply the conditional variance formula under the stated error assumptions.	fitunc

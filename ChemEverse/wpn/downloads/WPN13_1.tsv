@@ -1,0 +1,16 @@
+Quantity	Value	Units	Reasoning	Model key
+Feed salinity	10.0	g/L	Editable input	feed
+NF passage	0.6	1	Editable input	passage
+RO recovery	0.7	1	Editable input	recovery
+Tail flux target	15.0	L/(m²·h)	Editable input	flux
+Film coefficient	75.0	L/(m²·h)	Editable input	transfer
+Effective permeability	1.5	L/(m²·h·bar)	Editable input	perm
+RO inlet salinity	=(B2*B3)	g/L	Apply NF passage to the common feed surrogate.	inlet
+Permeate salinity	=(0.01*B8)	g/L	Apply the assumed one percent RO passage to inlet salinity.	product
+RO permeate flow	=(80*B4)	m³/d	Multiply RO recovery by its 80 m³/d feed.	water
+Tail bulk salinity	=((B8-(B4*B9))/(1-B4))	g/L	Divide retained solute by the remaining water fraction.	bulk
+Tail wall salinity	=(B9+((B11-B9)*EXP((B5/B6))))	g/L	Apply film enrichment to the excess above permeate. The exponent is positive for water flow into the membrane. With zero flux, the exponential is one and the wall equals the bulk.	wall
+Osmotic difference	=(0.8*(B12-B9))	bar	Use an illustrative slope of 0.8 bar per g/L.	osm
+Required inlet pressure	=((2+B13)+(B5/B7))	bar	Add a 2 bar loss to osmotic and permeability requirements.	pressure
+Largest constraint ratio	=MAX((B14/60),(B12/40),(B5/25),(B9/0.08))	1	Normalize pressure, wall concentration, flux and product concentration by their respective limits.	index
+Total reject volume	=(100-B10)	m³/d	Deduct final product flow from 100 m³/d feed.	reject

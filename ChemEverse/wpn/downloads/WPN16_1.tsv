@@ -1,0 +1,13 @@
+Quantity	Value	Units	Reasoning	Model key
+Trace input	12	kg/d	Editable input	load
+Planned dry shipment	2000	kg/d	Editable input	ship
+Impurity mass limit	0.003	1	Editable input	grade
+Retained liquor	0.24	m³/d	Editable input	carry
+Liquor concentration ceiling	30	kg/m³	Editable input	chem
+Allowed impurity	=(B3*B4)	kg/d	Apply the dry specification to the planned dry shipment.	allow
+Grade-based liquor ceiling	=(B7/B5)	kg/m³	Assume all retained tracer stays on dried product.	limit
+Binding concentration ceiling	=MIN(B8,B6)	kg/m³	Respect both chemistry and product limits.	bound
+Minimum terminal feed	=MAX(0,((B2/B9)-B5))	m³/d	Count retained liquor as a removal path before sizing the terminal branch.	purge
+Steady liquor concentration	=(B2/(B5+B10))	kg/m³	Recalculate actual concentration even if the branch can close.	conc
+Tracer on dry product	=(B11*B5)	kg/d	Check against the allowed impurity mass.	cake
+Tracer in mixed residue	=(B10*B11)	kg/d	The balance predicts only the tracer mass in the mixed dry residue.	waste

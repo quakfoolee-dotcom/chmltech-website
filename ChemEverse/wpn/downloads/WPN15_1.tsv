@@ -1,0 +1,16 @@
+Quantity	Value	Units	Reasoning	Model key
+Feed rate	5000	kg/h	Editable input	feed
+Feed salt fraction	0.08	1	Editable input	xin
+Brine salt fraction	0.2	1	Editable input	xout
+Elevation coefficient	20	K	Editable input	bcoef
+Condensing lift	10	K	Editable input	lift
+Service coefficient	1.5	kW/(m²·K)	Editable input	uval
+Fraction of ideal heating COP	0.5	1	Editable input	eff
+Liquid concentrate	=((B2*B3)/B4)	kg/h	Divide feed salt load by outlet salt mass fraction.	brine
+Water evaporated	=(B2-B9)	kg/h	Use total mass conservation. Assume no salt in vapour.	vap
+Boiling-point elevation	=(B5*B4)	K	Apply the illustrative law at mixed vessel composition.	rise
+Useful approach	=(B6-B11)	K	Subtract the boiling penalty from saturation lift.	drive
+Evaporative duty	=((B10*2300)/3600)	kW	Use 2,300 kJ/kg and convert hours to seconds to obtain kJ/s. Divide the latent heat load in kJ/h by 3,600 s/h to get kJ/s, or kW.	duty
+Required heater area	=(B13/(B7*B12))	m²	Treat both sides as isothermal and use service U.	area
+Heating COP	=((B8*(350+B6))/B6)	1	Use 350 K at suction and an empirical performance fraction. Use 350 K as the absolute reference temperature. The lift is a temperature difference.	cop
+Electrical demand	=(B13/B15)	kW	Divide heat delivered by the assumed heating COP.	power

@@ -1,0 +1,16 @@
+Quantity	Value	Units	Reasoning	Model key
+Qualified upstream return	600	m³/d	Editable input	reuse
+Fraction treated at terminal stage	1	1	Editable input	share
+Accepted condensate fraction	0.9	1	Editable input	yieldw
+Tracer at splitter	12	kg/d	Editable input	tracer
+Dry shipment capacity at full treatment	2000	kg/d	Editable input	solid
+Tracer mass limit	0.003	1	Editable input	spec
+Residual water to splitter	=((1000-200)-B2)	m³/d	Remove existing water losses and qualified upstream return from gross demand.	tail
+Liquid discharge	=(B8*(1-B3))	m³/d	Count every untreated portion as an external liquid stream.	drain
+Accepted condensate	=((B8*B3)*B4)	m³/d	Credit only condensate meeting the receiving specification.	distill
+Total nonliquid water exits	=(200+((B8*B3)*(1-B4)))	m³/d	Include terminal evaporation and retained moisture, with no unreported liquid waste.	loss
+Freshwater intake	=((1000-B2)-B10)	m³/d	Independently verify that discharge plus water losses matches this intake.	fresh
+Intake headroom	=(400-B12)	m³/d	Negative headroom means the plant misses its 60% reduction target. A positive value is spare intake allowance. A negative value is the daily excess above the target.	margin
+Tracer to liquid outlet	=(B5*(1-B3))	kg/d	The untreated liquid receives its proportional solute load.	liquid
+Maximum tracer in qualified product	=MIN((B5*B3),((B6*B3)*B7))	kg/d	Cap removal by both tracer available and the allowed dry product shipment.	sales
+Minimum tracer in other solids	=((B5*B3)-B15)	kg/d	This lower bound requires a separate outlet. Total residue tonnage needs all species.	residue

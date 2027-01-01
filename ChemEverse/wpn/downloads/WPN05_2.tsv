@@ -1,0 +1,14 @@
+Quantity	Value	Units	Reasoning	Model key
+Permitted transfer	50	m³/d	Editable input	avail
+Pipe capacity	100	m³/d	Editable input	cap
+Matched operating days	300	d/y	Editable input	days
+Net avoided cost	2	CAD/m³	Editable input	price
+Annual connection charge	40000	CAD/y	Editable input	fixed
+Flow if built	=MIN(B2,B3)	m³/d	Select the smaller of physical and permitted capacities.	rate
+Annual reuse if built	=(B7*B4)	m³/y	Count only matched operating days.	vol
+Annual variable benefit	=(B8*B5)	CAD/y	Use net avoided cost per cubic metre.	benefit
+Net result if built	=(B9-B6)	CAD/y	Keep the sign to expose a loss.	margin
+Optimal annual saving	=MAX(0,B10)	CAD/y	Compare the completed line against doing nothing.	saving
+Fraction needed for transfer	=(B7/B3)	1	Divide the useful flow Q by pipe capacity K. The relaxed model needs this fraction to carry Q. If the benefit falls below the fractional charge, the model chooses zero flow and zero investment.	frac
+Relaxed optimum	=MAX(0,(B9-(B6*B12)))	CAD/y	The relaxed objective is linear in flow. Compare full useful operation with zero.	relax
+Relaxation overstatement	=(B13-B11)	CAD/y	Report the absolute difference between the upper bound and feasible savings.	gap

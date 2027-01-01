@@ -1,0 +1,12 @@
+Quantity	Value	Units	Reasoning	Model key
+Return chloride	180	mg/L	Editable input	chlor
+Return sulfate	210	mg/L	Editable input	sulf
+Wash demand	100	m³/d	Editable input	demand
+Return available	80	m³/d	Editable input	supply
+Chloride bound	=((B4*(100-20))/(B2-20))	m³/d	Divide chloride headroom by the extra chloride concentration imported with each substitution.	rc
+Sulfate bound	=((B4*(70-10))/(B3-10))	m³/d	Apply the independent sulfate budget to the same return.	rs
+Maximum return	=MIN(B6,B7,B4,B5)	m³/d	Take the tightest of the two quality and two physical ceilings.	reuse
+Freshwater required	=(B4-B8)	m³/d	Supply only the unmet demand with fresh water.	makeup
+Return to treatment	=(B5-B8)	m³/d	Account for all unused recovery.	unused
+Blended chloride	=(20+(((B2-20)*B8)/B4))	mg/L	Verify the 100 mg/L ceiling independently.	cmix
+Blended sulfate	=(10+(((B3-10)*B8)/B4))	mg/L	Check the 70 mg/L limit before accepting the blend.	smix
