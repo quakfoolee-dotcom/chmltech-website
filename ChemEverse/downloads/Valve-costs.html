@@ -1,0 +1,26 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:17px/1.57 "Segoe UI",sans-serif;color:#153348;background:#f0f6f7;margin:0}main{max-width:920px;background:white;margin:auto;padding:4vw}h1,h2{line-height:1.16}h2{margin:1.7em 0 .5em;font-size:23px}h3,a,summary,b{color:#006e66}h3{font-size:16px}article{border-top:2px solid #d5e2e3;margin-top:30px}article h2{margin-top:20px}table{width:100%;font-size:15px;border-collapse:collapse}td,th{padding:9px 5px;text-align:right;border-bottom:1px solid #d5e2e3}th{background:#e9f3f4}td:first-child,th:first-child{text-align:left}summary{font-weight:600;cursor:pointer}details,.hold{padding:14px;background:#e9f7f3}code{overflow-wrap:anywhere}img{width:100%;max-height:340px;object-fit:cover}li{margin-bottom:9px}.hold{background:#fff1d5}article,details{break-inside:avoid}@media print{body{font-size:11pt}details>*{display:block!important}}</style><title>MOF-01 · Valve costs</title><main><a href="../plants/mof01.html#access-1-VALVES">‹ MOF-01 valve controls</a><style>
+#cost{scroll-margin-top:20px}#estimate{background:#eff6f6;border:1px solid #c9dfdb;border-radius:10px;padding:16px}#estimate select,#estimate input,#estimate button{font:inherit;border:1px solid #95b2b5;color:#103747;border-radius:6px;background:white;padding:7px;max-width:100%;box-sizing:border-box}#estimate select{margin:5px 0 10px}#estimate label{display:grid;grid-template-columns:1fr minmax(90px,24%);gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #c6dadc;font-size:15px}#estimate input{text-align:right;width:100%}#estimate small{display:block}#estimate output{display:block;padding:14px 0;font-size:18px;color:#075b54;font-weight:650}#estimate button{cursor:pointer}#estimate input:invalid{border-color:#a73b23}#estimate strong{display:block}#estimate p{font-size:15px}
+</style>
+<h1 id="cost">What does valve automation cost?</h1><p>Compare the original layout with the revised layout for one production cell. Count the cost of added controls against the savings from removing or simplifying valves.</p>
+<p>Choose one cell layout. Enter installed Canadian dollar amounts, including field connections, commissioning and control I/O. Use the incremental cost of a powered assembly over a manual assembly for conversions. Use the full avoided installed cost for deletions. Enter zero for existing metering or other work that adds no cost.</p>
+<form id="estimate"><strong>Cell layout</strong><select id="routeCost" aria-label="Cost comparison route"><option>Solvothermal</option><option>Liquid-assisted grinding</option><option>Aqueous reflux</option></select><div id="costRows"></div><output id="costResult" aria-live="polite"></output><button type="button" id="resetCost">Clear this route</button><p>Positive savings mean the revised layout costs less. If a replacement spool costs more than the valve, enter zero credit and include the shortfall under Isolation and controls. Pipe unit rates exclude separately quoted valves and fittings. No supplier quotes are assumed. This comparison is independent of the factored economics in the simulation. Entries last until you leave this page.</p></form>
+<script>
+const byId=id=>document.getElementById(id),pick=byId('routeCost'),amounts=[[],[],[]];
+const items=i=>[
+ ['XV-1602L · DN40','Retire the feed to filter A on S16',1],
+ ...(i?[['XV-1703L · DN40','Retire the feed to filter B on S17',1]]:[]),
+ [['XV-1505L · DN125','XV-1502L · DN50','XV-1503L · DN80'][i],'Net credit after replacing the common valve with pipe',1],
+ ['XV-2701L · DN80','Drive premium avoided by using HV-2701L',1],
+ ...(i===0?[['XV-2801L · DN50','Drive premium avoided by using HV-2801L',1]]:[]),
+ ['DN40 pipe','Installed cost per metre × '+[8.36,9.04,8.984][i]+' m',[8.36,9.04,8.984][i]],
+ ['DN80 pipe','Installed cost per metre × '+[.63,.82,.82][i]+' m',[.63,.82,.82][i]],
+ ...(i===0?[['DN50 pipe','Installed cost per metre × 0.76 m',.76]]:[]),
+ ...(i===2?[['XV-0702L · DN100','New reactor selector',-1]]:[]),
+ ['Metering','Incremental cost for both filters',-1],
+ ['Recovery package','Revised connections, supports and fittings',-1],
+ ['Isolation and controls','Additional isolation, engineering and testing',-1]
+];
+function render(){let i=pick.selectedIndex,rows=items(i);byId('costRows').innerHTML=rows.map(([name,desc,k],j)=>'<label><span><b>'+(k>0?'Credit':'Cost')+' · '+name+'</b><small>'+desc+'</small></span><input type="number" inputmode="decimal" step="any" min="0" max="1000000000" placeholder="$" value="'+(amounts[i][j]??'')+'"></label>').join('');calc()}
+function calc(){const i=pick.selectedIndex,rows=items(i);let count=0,total=0;byId('costRows').querySelectorAll('input').forEach((el,j)=>{amounts[i][j]=el.value;if(el.value!==''&&el.validity.valid){total+=el.valueAsNumber*rows[j][2];count++}});byId('costResult').textContent=count===rows.length?'Installed savings per cell   '+new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}).format(total):'Estimate pending · '+count+' of '+rows.length+' inputs entered'}
+pick.onchange=render;byId('costRows').oninput=calc;byId('resetCost').onclick=()=>{amounts[pick.selectedIndex]=[];render()};byId('estimate').onsubmit=e=>e.preventDefault();render()
+</script></main></html>
