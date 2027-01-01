@@ -21,7 +21,7 @@ function inspect(id){
  <div class="row">${linked(s.a)} ${linked(s.b)} ${btn('drawing:'+g.sheet+':'+s.id,'Line P&ID')}</div>
  <h3>Composition</h3>${table(['Component','t/h'],entries(s.m).filter(t=>Math.abs(t[1])>1e-8).map(([k,v])=>tr([geom.chem[k]?.[0]||k,fmt(v,4)])))}
  <p>${g.nodes.join(' · ')}</p><p>${g.note||''}</p>${g.loops.map(t=>`<p><b>${t.Transmitter} · ${t.DCS}</b><br>${t.Function}</p>`).join('')}`:
- `<p>${e.desc}</p><div class="row actions">${btn('solo:'+id,'Isolate') }${btn('area:'+e.a,'Area') }${btn('drawing:'+archive.pid[id],'P&ID')}</div><h3>Trial sizing</h3><p>${size.basis}</p><b>${size.n} × ${fmt(size.need)} ${size.unit}</b><p class="sub">Calculated per duty position. Fixed 3D geometry represents the reference layout.</p><p>${size.moc||'Material selection open'}</p>`}
+ `<p>${e.desc}</p><div class="row actions">${scope==='unit'?btn('whole','Entire mill'):btn('solo:'+id,'Isolate') }${btn('area:'+e.a,'Area') }${btn('drawing:'+archive.pid[id],'P&ID')}</div><h3>Trial sizing</h3><p>${size.basis}</p><b>${size.n} × ${fmt(size.need)} ${size.unit}</b><p class="sub">Calculated per duty position. Fixed 3D geometry represents the reference layout.</p><p>${size.moc||'Material selection open'}</p>`}
  <h3>${e.tag} · Connections</h3>${table(['Stream','Service','t/h'],connections.map(z=>tr([btn('line:'+z.id,z.id),z.name,fmt(mass(z.id))],z.id===stream)))}
  <p class="sub">Gold markers show direction along the selected connection. Boundary lines end at a short tie-in.</p>`)
  vis()
