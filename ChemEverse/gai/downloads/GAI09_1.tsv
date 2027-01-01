@@ -1,0 +1,6 @@
+Record A status	1	code	Input	GAI09_1
+Record B status	0	code	Input	GAI09_1
+Record B target	760	m³/d	Input	GAI09_1
+Eligible records	=IF(B1=1,1,0)+IF(B2=1,1,0)	count	Output	GAI09_1
+Unresolved conflict	=IF(AND(B1=1,B2=1,B3<>700),1,0)	flag	Output	GAI09_1
+Disposition	=IF(B1=1,IF(AND(B2=1,B3<>700),3,1),IF(B2=1,2,0))	code	Output	GAI09_1
