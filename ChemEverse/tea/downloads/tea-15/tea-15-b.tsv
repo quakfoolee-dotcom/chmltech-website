@@ -1,0 +1,18 @@
+TEA15B	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<0.02,B5>0.7),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<0.5,B6>2),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<2,B7>4),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<500,B8>1800),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<600,B9>2200),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<0,B10>500),"Check B10","Ready"))))))))))))
+Input and unit	Value
+Grid intensity (t CO₂e/MWh)	0.55
+Reference electricity use (MWh/t)	1
+New electricity use (MWh/t)	3
+Reference cost ($/t)	1000
+New cost ($/t)	1250
+Carbon value ($/t CO₂e)	100
+	
+Result and unit	Formula
+Reference footprint (t CO₂e/t)	=IF($B$3="Ready",(4+(B6*B5)),"")
+New footprint (t CO₂e/t)	=IF($B$3="Ready",(1+(B7*B5)),"")
+Avoided emissions (t CO₂e/t)	=IF($B$3="Ready",(B13-B14),"")
+Incremental cost ($/t)	=IF($B$3="Ready",(B9-B8),"")
+Abatement cost ($/t CO₂e)	=IF($B$3="Ready",(B16/B15),"")
+Net carbon benefit ($/t)	=IF($B$3="Ready",((B10*B15)-B16),"")

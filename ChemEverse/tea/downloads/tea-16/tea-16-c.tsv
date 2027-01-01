@@ -1,0 +1,19 @@
+TEA16C	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<0.5,B5>1),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<0.5,B6>1),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<0.05,B7>0.95),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<100,B8>7000),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<100,B9>7000),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<0,B10>1500),"Check B10",IF(COUNT(B11)<>1,"Fill B11",IF(OR(B11<0,B11>1800),"Check B11","Ready"))))))))))))))
+Input and unit	Value
+Sensitivity (fraction)	0.9
+Specificity (fraction)	0.85
+Prior success (fraction)	0.4
+Success gain ($k)	4000
+Failure loss magnitude ($k)	3000
+Pilot expense ($k)	250
+Delay cost ($k)	1400
+	
+Result and unit	Formula
+Best immediate value ($k)	=IF($B$3="Ready",MAX(0,((B7*B8)-((1-B7)*B9))),"")
+Positive branch contribution ($k)	=IF($B$3="Ready",(((B7*B5)*B8)-(((1-B7)*(1-B6))*B9)),"")
+Negative branch contribution ($k)	=IF($B$3="Ready",(((B7*(1-B5))*B8)-(((1-B7)*B6)*B9)),"")
+Value with signal ($k)	=IF($B$3="Ready",(MAX(0,B15)+MAX(0,B16)),"")
+Sample information value ($k)	=IF($B$3="Ready",(B17-B14),"")
+Net pilot value ($k)	=IF($B$3="Ready",((B18-B10)-B11),"")

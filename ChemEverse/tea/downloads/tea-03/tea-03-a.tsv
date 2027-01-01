@@ -1,0 +1,17 @@
+TEA03A	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<0,B5>12),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<10,B6>150),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<10,B7>160),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<30,B8>100),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<0,B9>0.3),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<0,B10>12),"Check B10","Ready"))))))))))))
+Input and unit	Value
+Qualification lag (months)	6
+Firm volume (t/y)	60
+New account rate (t/y)	60
+List price ($/kg)	60
+Rebate (fraction)	0.1
+Freight ($/kg)	2
+	
+Result and unit	Formula
+Trading share (fraction)	=IF($B$3="Ready",((12-B5)/12),"")
+Qualified demand (t/y)	=IF($B$3="Ready",(B6+(B13*B7)),"")
+Netback ($/kg)	=IF($B$3="Ready",((B8*(1-B9))-B10),"")
+Plant revenue ($k/y)	=IF($B$3="Ready",(B14*B15),"")
+First-year sales gap ($k/y)	=IF($B$3="Ready",((B7*(1-B13))*B15),"")

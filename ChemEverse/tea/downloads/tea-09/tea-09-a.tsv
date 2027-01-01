@@ -1,0 +1,21 @@
+TEA09A	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<0,B5>150),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<0.1,B6>1),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<30,B7>108),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<35,B8>90),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<0,B9>80),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<0,B10>90),"Check B10",IF(COUNT(B11)<>1,"Fill B11",IF(OR(B11<0,B11>1200),"Check B11","Ready"))))))))))))))
+Input and unit	Value
+Receivable days (d)	45
+Ramp share (fraction)	0.5
+Contract volume (t/y)	90
+Net price ($/kg)	52
+Inventory days (d)	20
+Payable days (d)	30
+Opening balance ($k)	0
+	
+Result and unit	Formula
+Annual revenue ($k/y)	=IF($B$3="Ready",((B7*B6)*B8),"")
+Variable spend ($k/y)	=IF($B$3="Ready",(((B7*B6)*18)/0.675),"")
+Receivables ($k)	=IF($B$3="Ready",((B14*B5)/365),"")
+Inventory ($k)	=IF($B$3="Ready",((B15*B9)/365),"")
+Payables ($k)	=IF($B$3="Ready",((B15*B10)/365),"")
+Working capital ($k)	=IF($B$3="Ready",((B16+B17)-B18),"")
+Cash absorbed ($k)	=IF($B$3="Ready",(B19-B11),"")
+Operating cash for year ($k)	=IF($B$3="Ready",(((B14-B15)-1800)-B20),"")

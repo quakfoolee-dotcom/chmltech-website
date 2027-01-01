@@ -1,0 +1,19 @@
+TEA13B	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<40,B5>95),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<60,B6>108),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<10,B7>20),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<0.8,B8>1),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<3000,B9>10000),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<0.04,B10>0.15),"Check B10","Ready"))))))))))))
+Input and unit	Value
+Customer price ($/kg)	66
+Sales (t/y)	90
+Feed cost ($/kg feed)	18
+On-spec share (fraction)	0.9
+Proposed investment ($k)	8000
+Discount rate (fraction)	0.1
+	
+Result and unit	Formula
+Recovery factor (1/y)	=IF($B$3="Ready",(B10/(1-((1+B10)^(0-10)))),"")
+Available surplus ($k/y)	=IF($B$3="Ready",((B6*(B5-(B7/(0.75*B8))))-1800),"")
+Signed capital ceiling ($k)	=IF($B$3="Ready",(B14/B13),"")
+Feed budget ($k/y)	=IF($B$3="Ready",(((B6*B5)-1800)-(B9*B13)),"")
+Minimum capacity yield (fraction)	=IF($B$3="Ready",(B6/(160*B8)),"")
+Burden at perfect yield ($k/y)	=IF($B$3="Ready",((B6*B7)/B8),"")
+Best yield margin ($k/y)	=IF($B$3="Ready",(B16-B18),"")

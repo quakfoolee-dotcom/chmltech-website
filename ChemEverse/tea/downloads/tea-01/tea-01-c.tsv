@@ -1,0 +1,17 @@
+TEA01C	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<0.1,B5>6),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<20,B6>100),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<0.6,B7>1),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<1,B8>8),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<10,B9>70),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<0.6,B10>1),"Check B10","Ready"))))))))))))
+Input and unit	Value
+Candidate dose (g/attempt)	1.2
+Candidate price ($/kg)	52
+Acceptance (fraction)	0.75
+Reference dose (g/attempt)	2
+Reference price ($/kg)	31
+Reference acceptance (fraction)	0.95
+	
+Result and unit	Formula
+Effective dose (g/good part)	=IF($B$3="Ready",(B5/B7),"")
+Candidate spend ($/good part)	=IF($B$3="Ready",((B13*B6)/1000),"")
+Incumbent spend ($/good part)	=IF($B$3="Ready",((B8*B9)/(1000*B10)),"")
+Saving ($/good part)	=IF($B$3="Ready",(B15-B14),"")
+Price ceiling ($/kg)	=IF($B$3="Ready",((B15*1000)/B13),"")

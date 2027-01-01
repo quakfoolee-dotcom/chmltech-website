@@ -1,0 +1,19 @@
+TEA05B	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<0.02,B5>0.3),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<10,B6>90),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<0,B7>0.15),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<0.4,B8>1),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<200,B9>1500),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<0,B10>500),"Check B10",IF(COUNT(B11)<>1,"Fill B11",IF(OR(B11<5,B11>120),"Check B11","Ready"))))))))))))))
+Input and unit	Value
+Inlet solids (fraction)	0.12
+Dry throughput (kg/h)	40
+Powder water (fraction)	0.04
+Capacity exponent (1)	0.65
+Reference cost ($k)	800
+Isolated outage (h/y)	100
+Lost margin ($/kg dry)	25
+	
+Result and unit	Formula
+Evaporation load (kg/h)	=IF($B$3="Ready",((B6/B5)-(B6/(1-B7))),"")
+One dryer ($k)	=IF($B$3="Ready",(B9*((B14/500)^B8)),"")
+Four dryers ($k)	=IF($B$3="Ready",((4*B9)*((B14/2000)^B8)),"")
+Installed premium ($k)	=IF($B$3="Ready",(B16-B15),"")
+Avoided outage loss ($k/y)	=IF($B$3="Ready",((((0.75*B10)*B6)*B11)/1000),"")
+Annual advantage ($k/y)	=IF($B$3="Ready",(B18-((B17*0.1)/(1-(1.1^(0-10))))),"")

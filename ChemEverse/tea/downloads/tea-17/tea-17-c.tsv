@@ -1,0 +1,18 @@
+TEA17C	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<10,B5>180),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<40,B6>90),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<25,B7>65),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<0,B8>130),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<0.01,B9>0.2),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<2000,B10>12000),"Check B10","Ready"))))))))))))
+Input and unit	Value
+Sales (t/y)	90
+Net price ($/kg)	52
+All-in toll rate ($/kg sold)	56
+Minimum bill (t/y)	60
+Royalty (fraction)	0.08
+Owned plant ($k)	8000
+	
+Result and unit	Formula
+Owned annual value ($k/y)	=IF($B$3="Ready",(((B5*(B6-(18/0.675)))-1800)-((B10*0.1)/(1-(1.1^(0-10))))),"")
+Toll annual value ($k/y)	=IF($B$3="Ready",(((B5*B6)-(MAX(B5,B8)*B7))-150),"")
+Licence annual value ($k/y)	=IF($B$3="Ready",(((B5*B6)*B9)-70),"")
+Sponsor JV value ($k/y)	=IF($B$3="Ready",((B13*0.5)-50),"")
+Best annual value ($k/y)	=IF($B$3="Ready",MAX(0,B13,B14,B15,B16),"")
+Ownership gap ($k/y)	=IF($B$3="Ready",(B13-B17),"")

@@ -1,0 +1,18 @@
+TEA14A	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<-0.95,B5>0.95),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<1,B6>15),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<1,B7>15),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<-6000,B8>6000),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<30,B9>120),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<0.02,B10>0.2),"Check B10","Ready"))))))))))))
+Input and unit	Value
+Shock correlation (1)	0
+Price SD ($/kg sold)	6
+Cost SD ($/kg sold)	5
+Mean NPV ($k)	1500
+Annual sales (t/y)	90
+Discount rate (fraction)	0.1
+	
+Result and unit	Formula
+Covariance ($²/kg²)	=IF($B$3="Ready",((B5*B6)*B7),"")
+Margin SD ($/kg)	=IF($B$3="Ready",SQRT((((B6^2)+(B7^2))-(2*B13))),"")
+Present worth factor (y)	=IF($B$3="Ready",((1-((1+B10)^(0-10)))/B10),"")
+NPV SD ($k)	=IF($B$3="Ready",((B14*B9)*B15),"")
+Distance above zero (1)	=IF($B$3="Ready",(B8/B16),"")
+Approximate loss probability (fraction)	=IF($B$3="Ready",(1/(1+EXP((1.702*B17)))),"")

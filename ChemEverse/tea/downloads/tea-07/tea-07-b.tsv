@@ -1,0 +1,16 @@
+TEA07B	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<1,B5>32),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<0.65,B6>1),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<1000,B7>9000),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<0,B8>5000),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<0,B9>2500),"Check B9","Ready"))))))))))
+Input and unit	Value
+Equivalent unit index (1)	4
+Learning ratio (fraction)	0.85
+Repeatable cost ($k)	5000
+Hardware floor ($k)	2000
+One-time charge ($k)	0
+	
+Result and unit	Formula
+Learning exponent (1)	=IF($B$3="Ready",(LN(B6)/LN(2)),"")
+Remaining fraction (1)	=IF($B$3="Ready",(B5^B12),"")
+Repeatable amount ($k)	=IF($B$3="Ready",(B7*B13),"")
+Unit investment ($k)	=IF($B$3="Ready",((B8+B14)+B9),"")
+Learning saving ($k)	=IF($B$3="Ready",(B7-B14),"")

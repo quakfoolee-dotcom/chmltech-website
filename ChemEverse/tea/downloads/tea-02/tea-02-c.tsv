@@ -1,0 +1,17 @@
+TEA02C	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<8,B5>16),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<0.3,B6>3),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<0.05,B7>1.5),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<8,B8>14),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<0.5,B9>1),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<10,B10>200),"Check B10","Ready"))))))))))))
+Input and unit	Value
+Mean conductivity (S/m)	12
+Process SD (S/m)	1
+Gauge SD (S/m)	0.1
+Lower limit (S/m)	11.5
+Purity pass (fraction)	0.98
+Annual lot rate (lots/y)	100
+	
+Result and unit	Formula
+Measured SD (S/m)	=IF($B$3="Ready",SQRT(((B6^2)+(B7^2))),"")
+Standard margin (1)	=IF($B$3="Ready",((B5-B8)/B13),"")
+Conductivity pass estimate (fraction)	=IF($B$3="Ready",(1/(1+EXP(((0-1.702)*B14)))),"")
+Joint release estimate (fraction)	=IF($B$3="Ready",(B15*B9),"")
+Expected releases (lots/y)	=IF($B$3="Ready",(B16*B10),"")

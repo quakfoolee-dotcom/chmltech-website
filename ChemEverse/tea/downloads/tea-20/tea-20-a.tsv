@@ -1,0 +1,20 @@
+TEA20A	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<38,B5>95),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<20,B6>108),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<0,B7>5),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<30,B8>65),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<2000,B9>14000),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<0,B10>4000),"Check B10",IF(COUNT(B11)<>1,"Fill B11",IF(OR(B11<50,B11>1800),"Check B11","Ready"))))))))))))))
+Input and unit	Value
+Net price ($/kg)	52
+Orders (t/y)	90
+Lost selling time (y)	0
+Toll price ($/kg)	42
+Plant capital ($k)	8000
+Demo continuation PV ($k)	1170
+Demo and delay cost ($k)	350
+	
+Result and unit	Formula
+Full annuity (y)	=IF($B$3="Ready",((1-(1.1^(0-10)))/0.1),"")
+Sales annuity (y)	=IF($B$3="Ready",(B14-((1-(1.1^(0-B7)))/0.1)),"")
+Build NPV ($k)	=IF($B$3="Ready",((((B15*B6)*(B5-(18/0.675)))-(1800*B14))-B9),"")
+Toll NPV ($k)	=IF($B$3="Ready",((B15*((B6*B5)-(MAX(60,B6)*B8)))-(150*B14)),"")
+Staged demo NPV ($k)	=IF($B$3="Ready",(B10-B11),"")
+Best alternative ($k)	=IF($B$3="Ready",MAX(0,B17,B18),"")
+Build advantage ($k)	=IF($B$3="Ready",(B16-B19),"")

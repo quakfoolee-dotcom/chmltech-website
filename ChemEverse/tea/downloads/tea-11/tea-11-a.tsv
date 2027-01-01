@@ -1,0 +1,22 @@
+TEA11A	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<30,B5>160),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<0.5,B6>1),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<0.5,B7>0.95),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<0.6,B8>1),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<35,B9>90),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<2000,B10>14000),"Check B10",IF(COUNT(B11)<>1,"Fill B11",IF(OR(B11<0.01,B11>0.25),"Check B11","Ready"))))))))))))))
+Input and unit	Value
+Orders (t/y)	90
+Availability (fraction)	0.8
+Yield (fraction)	0.75
+Acceptance (fraction)	0.9
+Net price ($/kg)	52
+Capital ($k)	8000
+Real hurdle (fraction)	0.1
+	
+Result and unit	Formula
+Potential release (t/y)	=IF($B$3="Ready",(((200*B6)*B7)*B8),"")
+Shipments (t/y)	=IF($B$3="Ready",MIN(B5,B14),"")
+Feed consumed (t/y)	=IF($B$3="Ready",(B15/(B7*B8)),"")
+Cash costs ($k/y)	=IF($B$3="Ready",((B16*18)+1800),"")
+Operating surplus ($k/y)	=IF($B$3="Ready",((B15*B9)-B17),"")
+Capital recovery factor (1/y)	=IF($B$3="Ready",(B11/(1-((1+B11)^(0-10)))),"")
+Capital recovery ($k/y)	=IF($B$3="Ready",(B10*B19),"")
+Required price ($/kg)	=IF($B$3="Ready",((B17+B20)/B15),"")
+Annual excess ($k/y)	=IF($B$3="Ready",(B18-B20),"")

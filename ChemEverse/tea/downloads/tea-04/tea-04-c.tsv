@@ -1,0 +1,17 @@
+TEA04C	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<0.4,B5>1),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<20,B6>180),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<100,B7>300),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<0.4,B8>0.98),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<0.6,B9>1),"Check B9","Ready"))))))))))
+Input and unit	Value
+Availability (fraction)	0.8
+Orders (t/y)	135
+Dry nameplate (t/y)	200
+Dry product yield (fraction)	0.75
+On-spec share (fraction)	0.9
+	
+Result and unit	Formula
+Saleable capacity (t/y)	=IF($B$3="Ready",(((B7*B5)*B8)*B9),"")
+Shipments (t/y)	=IF($B$3="Ready",MIN(B12,B6),"")
+Dry feed used (t/y)	=IF($B$3="Ready",(B13/(B8*B9)),"")
+Process loss (t/y)	=IF($B$3="Ready",(B14*(1-B8)),"")
+Off-spec solids (t/y)	=IF($B$3="Ready",((B14*B8)*(1-B9)),"")
+Idle feed capacity (t/y)	=IF($B$3="Ready",((B7*B5)-B14),"")

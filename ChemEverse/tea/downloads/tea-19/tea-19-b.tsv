@@ -1,0 +1,18 @@
+TEA19B	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<0,B5>12),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<10,B6>120),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<0,B7>130),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<10,B8>130),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<25,B9>90),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<0,B10>1),"Check B10","Ready"))))))))))))
+Input and unit	Value
+Approval delay (months)	4
+Annual minimum (t/y)	85
+Annual call-off rate (t/y)	60
+Supply rate (t/y)	108
+Net price ($/kg)	52
+Shortfall payment (fraction)	0.5
+	
+Result and unit	Formula
+Contract share (fraction)	=IF($B$3="Ready",((12-B5)/12),"")
+Delivered mass (t)	=IF($B$3="Ready",(MIN(B7,B8)*B13),"")
+Eligible floor (t)	=IF($B$3="Ready",(MIN(B6,B8)*B13),"")
+Covered shortfall (t)	=IF($B$3="Ready",MAX(0,(B15-B14)),"")
+Shortfall proceeds ($k)	=IF($B$3="Ready",((B16*B10)*B9),"")
+Year-one receipts ($k)	=IF($B$3="Ready",((B14*B9)+B17),"")

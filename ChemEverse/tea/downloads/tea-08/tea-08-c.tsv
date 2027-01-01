@@ -1,0 +1,20 @@
+TEA08C	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<30,B5>200),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<5,B6>25),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<1000,B7>25000),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<0.05,B8>0.4),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<0.1,B9>5),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<50,B10>900),"Check B10",IF(COUNT(B11)<>1,"Fill B11",IF(OR(B11<0,B11>2),"Check B11",IF(COUNT(B12)<>1,"Fill B12",IF(OR(B12<800,B12>3000),"Check B12","Ready"))))))))))))))))
+Input and unit	Value
+Dry feed (t/y)	75
+Materials ($/kg feed)	15
+Electricity (kWh/t feed)	10000
+Tariff ($/kWh)	0.15
+Waste ratio (t/t feed)	2
+Treatment ($/t waste)	500
+Consumables ($/kg feed)	0.5
+Fixed burden ($k/y)	1800
+	
+Result and unit	Formula
+Electricity cost ($/kg feed)	=IF($B$3="Ready",((B7*B8)/1000),"")
+Disposal cost ($/kg feed)	=IF($B$3="Ready",((B9*B10)/1000),"")
+Variable rate ($/kg feed)	=IF($B$3="Ready",(((B6+B15)+B16)+B11),"")
+Variable spend ($k/y)	=IF($B$3="Ready",(B5*B17),"")
+Operating cost ($k/y)	=IF($B$3="Ready",(B18+B12),"")
+Average cost ($/kg feed)	=IF($B$3="Ready",(B19/B5),"")

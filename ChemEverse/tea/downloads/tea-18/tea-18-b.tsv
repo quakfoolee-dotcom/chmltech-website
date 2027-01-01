@@ -1,0 +1,17 @@
+TEA18B	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<1,B5>24),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<1,B6>18),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<0,B7>10),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<1,B8>24),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<10,B9>350),"Check B9",IF(COUNT(B10)<>1,"Fill B10",IF(OR(B10<100,B10>3500),"Check B10","Ready"))))))))))))
+Input and unit	Value
+Customer test (months)	16
+Demonstration (months)	6
+Supplier audit (months)	4
+Site readiness (months)	9
+Monthly burn ($k/month)	120
+Funds on hand ($k)	1350
+	
+Result and unit	Formula
+Technical path (months)	=IF($B$3="Ready",(B6+B7),"")
+First shipment (months)	=IF($B$3="Ready",MAX(B13,B8,B5),"")
+Buyer float (months)	=IF($B$3="Ready",(B14-B5),"")
+Pre-release cost ($k)	=IF($B$3="Ready",(B9*B14),"")
+Funding gap ($k)	=IF($B$3="Ready",MAX(0,(B16-B10)),"")

@@ -1,0 +1,145 @@
+/* Case comparisons, experiments and worked examples use the course palette. */
+.matrix,.experiment,.brief{container-type:inline-size}
+.matrix{margin:1.3rem 0}
+.matrix table{table-layout:fixed;border-collapse:collapse;width:100%;font-size:16px;line-height:1.35;font-variant-numeric:tabular-nums}
+.matrix caption{text-align:left;color:var(--muted);font-size:15px;padding-bottom:14px}
+.matrix caption strong{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.matrix :is(th,td){padding:10px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.matrix th:first-child{width:33%;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.matrix .wide-unit{width:19%;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.matrix tbody th{font-weight:500}
+.matrix tbody .wide-unit,.small-unit{color:var(--muted)}
+.matrix thead{background:var(--panel)}
+.matrix td.altered{background:var(--line-soft);font-weight:700;color:var(--line)}
+.matrix tfoot{font-weight:700;border-top:2px solid var(--good);color:var(--good)}
+.matrix tfoot td,.matrix tfoot th{background:color-mix(in srgb,var(--good) 7%,var(--paper))}
+.small-unit{display:none}
+@container(max-width:570px){
+ .matrix .wide-unit{display:none}
+ .matrix th:first-child{width:36%}
+ .matrix :is(th,td){padding:9px 4px;font-size:15px}
+ .matrix .small-unit{display:block;font-weight:400;font-size:14px;margin-top:2px}
+}
+@container(max-width:370px){
+ .matrix :is(th,td){font-size:14px;padding:9px 3px}
+ .matrix th:first-child{width:35%}
+}
+@container(max-width:308px){
+ .matrix :is(th,td){font-size:13px;padding:8px 1px}
+ .matrix th:first-child{width:33%}
+}
+#simulation .experiment{background:var(--panel);padding:clamp(12px,2vw,24px);border-radius:16px}
+.assist-text,.case-panel .calc-step .step-label{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.experiment .presets{gap:7px;margin-bottom:18px}
+.experiment .presets button{background:transparent;border:1px solid var(--line);font:600 15px/1.2 Barlow,sans-serif;padding:8px 11px;min-height:41px;flex:0 1 auto}
+.experiment .presets button[aria-pressed=true]{background:var(--line);color:var(--white)}
+.experiment .presets button:not([aria-pressed=true]):hover{background:var(--line-soft)}
+.experiment .labgrid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:22px;align-items:start}
+.experiment .controls{display:grid;gap:10px}
+.experiment .ctrlrow{display:grid;grid-template-columns:1fr auto;gap:0 5px;align-items:center;min-width:0}
+.experiment .ctrlrow label{margin:0;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.experiment .slider-value{display:flex;align-items:center;color:var(--line);justify-content:end;gap:4px;max-width:100%;font-size:15px;font-weight:600;line-height:1.2}
+.experiment .ctrlrow input[type=number]{border:1px solid transparent;background:transparent;width:9.5ch;min-width:0;color:var(--line);padding:4px 2px;text-align:right;font:600 16px/1.3 Barlow,sans-serif;font-variant-numeric:tabular-nums;min-height:32px}
+.experiment .ctrlrow input[type=number]:hover,.experiment .ctrlrow input[type=number]:focus{background:var(--paper);border-color:var(--line)}
+.experiment .ctrlrow input[type=range]{grid-column:1/-1;min-height:30px;cursor:pointer}
+.experiment .slider-unit{font-size:14px;max-width:9ch}
+.experiment #live-plot{margin:0;border-radius:10px 10px 0 0;padding:12px 10px 8px;line-height:1.32}
+.experiment .metric-title,.experiment .xlabel{text-align:center;font-size:15px;font-weight:600;line-height:1.32}
+.experiment #live-plot .legend{border-top:1px solid var(--rule);padding-top:9px;margin:10px 0 2px;gap:5px 14px;font-size:14px}
+.experiment .legend span{display:flex;align-items:center}
+.experiment .labgrid .inspector{border:1px solid var(--rule);border-top:0;background:var(--paper);padding:8px 12px 11px;border-radius:0 0 10px 10px;display:grid;grid-template-columns:1fr auto;gap:3px;align-items:center;line-height:1.3;font-size:15px}
+.experiment #inspect,.experiment #inspected{grid-column:1/-1;margin:0;min-width:0}
+.experiment #inspect-current{border:none;background:none;padding:3px;min-height:32px;color:var(--line);font-size:14px;text-decoration:underline}
+.experiment #inspected b{font:600 15px/1.35 Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.key-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);gap:1px;border-radius:10px;overflow:hidden;background:var(--rule);margin-top:18px}
+.key-results div{background:var(--paper);padding:14px 12px;min-width:0;line-height:1.3;overflow-wrap:anywhere}
+.key-results strong{font:700 clamp(22px,3.35cqi,30px)/1.15 var(--display);font-variant-numeric:tabular-nums}
+.key-results span{display:inline-block;white-space:nowrap;font-size:15px;font-weight:600}
+.key-results small{display:block;margin-top:8px;font-size:15px;line-height:1.35}
+.experiment .outcome{background:var(--line-soft);border-left:4px solid var(--line);margin:14px 0;padding:12px 15px;font-size:16px;line-height:1.5}
+.experiment #effect{margin:6px 0 12px;background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+.experiment .study-fold{border-top:1px solid var(--rule);margin:0;font-size:15px;min-width:0}
+.experiment .study-fold>summary,.work-tools>summary{padding:10px 0;min-height:44px;font-weight:600;color:var(--line);cursor:pointer}
+.experiment .map-lab{background:var(--paper);margin:4px 0}
+.experiment .config select{width:100%;min-width:0;text-overflow:ellipsis}
+.experiment .range-help{display:grid;grid-template-columns:1fr 1.3fr;gap:8px}
+.experiment .range-help dd{margin:0}
+.experiment .view-mode{margin:8px 0 12px}
+@container(max-width:700px){
+ .experiment .labgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:15px}
+ .experiment .ctrlrow label{font-size:15px}
+ .key-results div{padding:12px 8px}
+}
+@container(max-width:610px){
+ .experiment .labgrid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .experiment .controls{gap:6px}
+ .experiment .presets{display:grid;grid-template-columns:1fr 1fr}
+ .experiment .presets button{padding:7px 5px;font-size:15px;min-height:44px}
+ .experiment .config{display:grid;grid-template-columns:1fr}
+ .key-results{grid-template-columns:1fr 1fr}
+ .key-results div{padding:12px}
+ .key-results strong{font-size:23px}
+ .experiment .ctrlrow label{font-size:16px}
+}
+#examples .case-panel{margin:26px 0 34px;padding:0;border:0;scroll-margin-top:96px}
+#examples .case-panel>h3{font:700 24px/1.25 var(--display);margin:0 0 10px}
+#examples .brief,.worked-answer{border:1px solid var(--rule);border-radius:12px;margin:20px 0;padding:18px 20px}
+.brief b,.worked-answer b{display:block;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--line);margin-bottom:9px}
+.brief dl{display:grid;grid-template-columns:minmax(135px,36%) minmax(0,1fr);gap:6px 14px;margin:0;line-height:1.45}
+.brief dt{color:var(--muted)}
+.brief dd{margin:0;font-variant-numeric:tabular-nums;font-weight:600}
+.brief>div+div{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule)}
+.brief :is(dt,dd,li){overflow-wrap:anywhere}
+.brief ul{margin:0;padding-left:20px}
+.brief li{margin:2px 0}
+#examples .calc-step{padding:15px 0 12px;break-inside:avoid}
+#examples .calc-step h4{margin:0 0 6px;line-height:1.35;font-weight:600}
+#examples .calc-step p{margin:4px 0 8px 35px}
+#examples .calc-step .mathblock{padding:5px 0;margin:4px 0}
+#examples .worked-answer{color:var(--ink);background:color-mix(in srgb,var(--good) 8%,var(--paper));border-color:color-mix(in srgb,var(--good) 54%,var(--rule));break-inside:avoid;margin:12px 0}
+#examples .worked-answer p{margin:0}
+#examples .worked-answer b{color:var(--good)}
+.work-tools{margin:0 0 24px;border-bottom:1px solid var(--rule)}
+@media(max-width:600px){
+ #examples .brief,#examples .worked-answer{padding:14px}
+ .brief dl{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:9px 12px}
+ #examples .calc-step p{margin-left:0}
+}
+@media print{.work-tools,.study-fold{display:none}.matrix td.altered{font-weight:bold;text-decoration:underline}}
+
+#case-inputs{scroll-margin-top:94px}
+
+/* Keep the whole situation and the question in the radio group's legend. */
+#graded-quiz{scroll-margin-top:90px}
+.quiz-intro{color:var(--muted);font-size:16px;line-height:1.55}
+#quiz{margin-top:22px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 10px}
+#quiz>fieldset,#quiz>.score{flex:0 0 100%;box-sizing:border-box}
+#quiz>button{margin-bottom:6px}
+#quiz fieldset{padding:0 0 12px;border:0;border-radius:0;min-width:0;margin:0 0 17px}
+#quiz legend{display:block;box-sizing:border-box;width:100%;padding:20px 0 10px;border-top:1px solid var(--rule);line-height:1.5}
+#quiz .qnum{display:inline-grid;place-items:center;vertical-align:top;background:var(--line);color:var(--white);height:30px;width:30px;border-radius:50%;margin:0 12px 0 0;font:600 14px/1 Barlow,sans-serif}
+#quiz .question-copy{display:inline-block;width:calc(100% - 43px);vertical-align:top;font-size:17px;font-weight:400}
+#quiz .question-copy strong{display:block;margin-top:7px;font-weight:600;color:var(--ink)}
+#quiz label{box-sizing:border-box;line-height:1.42;margin:4px 0 4px 42px;padding:9px 13px;min-height:44px;gap:12px;border:1px solid var(--rule);border-radius:8px;font-size:16px;cursor:pointer;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#quiz label input{height:16px;width:16px;margin:0}
+#quiz label:has(:checked):not(.incorrect,.correct){background:var(--line-soft);border-color:var(--line)}
+#quiz label:has(:focus-visible){outline:2px solid var(--line);outline-offset:2px}
+#quiz .correct{border-color:var(--good)}
+#quiz .incorrect{border-color:var(--hot)}
+#quiz .why{margin:12px 0 0 42px;border:0;border-left:3px solid var(--good);padding:10px 14px;background:var(--panel);color:var(--ink);font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+#quiz .why p{margin:4px 0 0}
+#quiz .verdict{color:var(--good);font-weight:600}
+#quiz [data-grade=wrong] .verdict{color:var(--hot)}
+#quiz [data-grade=wrong] .why{border-color:var(--hot)}
+#quiz .score{display:block;margin:6px 0 0}
+#quiz .score:empty{display:none}
+@media(max-width:620px){
+ #quiz .qnum{width:26px;height:26px;margin-right:8px;font-size:13px}
+ #quiz .question-copy{width:calc(100% - 35px);font-size:16px}
+ #quiz label,#quiz .why{margin-left:0}
+ #quiz label{padding:10px 11px}
+ #quiz legend{padding:16px 0 8px}
+}
+
+/* Separate the workbook action from the closing rule of the results table. */
+#examples table.excel + a.btn[download]{margin-block-start:16px}

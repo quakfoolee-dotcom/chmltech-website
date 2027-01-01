@@ -1,0 +1,17 @@
+TEA12C	
+Units below. $ = CAD, $k = $1,000, US$k = US$1,000	
+Input status	=IF(COUNT(B5)<>1,"Fill B5",IF(OR(B5<0.05,B5>0.8),"Check B5",IF(COUNT(B6)<>1,"Fill B6",IF(OR(B6<2000,B6>14000),"Check B6",IF(COUNT(B7)<>1,"Fill B7",IF(OR(B7<0.01,B7>0.18),"Check B7",IF(COUNT(B8)<>1,"Fill B8",IF(OR(B8<-1600,B8>2600),"Check B8",IF(COUNT(B9)<>1,"Fill B9",IF(OR(B9<1,B9>2),"Check B9","Ready"))))))))))
+Input and unit	Value
+Debt share (fraction)	0.2
+Capital ($k)	8000
+Coupon (fraction)	0.06
+Available cash ($k/y)	380
+Required coverage (times)	1.25
+	
+Result and unit	Formula
+Opening loan ($k)	=IF($B$3="Ready",(B5*B6),"")
+Annual principal ($k/y)	=IF($B$3="Ready",(B12/5),"")
+First interest ($k/y)	=IF($B$3="Ready",(B12*B7),"")
+First service ($k/y)	=IF($B$3="Ready",(B13+B14),"")
+Signed DSCR (times)	=IF($B$3="Ready",(B8/B15),"")
+Covenant shortfall ($k/y)	=IF($B$3="Ready",MAX(0,((B9*B15)-B8)),"")
