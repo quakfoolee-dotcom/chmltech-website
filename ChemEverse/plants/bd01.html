@@ -773,7 +773,350 @@ body #bar #style70{max-width:135px}
 #room64 .groups72{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:15px;padding:12px 0}
 #room64 .groups72>div{border-top:1px solid #cddce4;padding-top:10px}
 @media(max-width:520px){#room64 .sketch72{grid-template-columns:1fr}#room64 .sketch72 svg{max-height:116px}}
-</style></head><body><script>// Basic triangle renderer for browsers without WebGL 2. Reuse the native
+</style><style>
+#areaGuide{position:fixed;inset:var(--guide-top) 0 0 0;background:#fff;overflow:auto;overscroll-behavior:contain;z-index:2000;color:#123348;text-align:left}
+#areaGuide[hidden]{display:none!important}
+body[data-area-guide] > :is(main,#bar,#vizBar,#ops,#strip,footer){visibility:hidden!important}
+body[data-area-guide] #workbar>:not(#buttons){display:none}
+body[data-area-guide] :is(#nav,#buttons) button.on:not(#areaTab){color:#15354a!important;background:white!important;border-bottom-color:transparent!important}
+body[data-area-guide] :is(#nav,#buttons) #areaTab{background:white!important;color:#006c65!important;box-shadow:inset 0 -3px #00766d;border-radius:0}
+#areaGuide .agPage,#doc.description14 .pdPage{max-width:1440px;margin:0 auto;padding:clamp(16px,2.6vw,38px);font:16px/1.52 "Segoe UI",Arial,sans-serif}
+#doc.description14{background:white}
+.agPage .agKicker{font-weight:700;letter-spacing:.075em;text-transform:uppercase;color:#006960;font-size:13px}
+.agPage h2{margin:6px 0 12px;font-size:clamp(25px,2.2vw,32px);line-height:1.22;color:#123348}
+.agPage>p{max-width:80ch;margin:12px 0;color:#354f5f}
+.agPage .agNote,.pdPage .agNote{background:#e8f5f1;border-radius:5px;color:#173f48;padding:11px 14px;max-width:none;margin:12px 0}
+.agGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(18px,2vw,32px);margin:16px 0 30px}
+.agGrid article{margin:0;align-self:stretch;border-top:2px solid #d4e1e1;padding:20px 0 0;display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.agGrid article h3{font-weight:700;font-size:18px;letter-spacing:normal;line-height:1.3;margin:0 0 13px;color:#123348}
+.agGrid article p{color:#354f5f;line-height:1.5;margin:11px 0 13px;font-size:16px;flex:auto}
+.agGrid article .agModel{width:100%;padding:0;display:block;border:0;min-height:0;height:auto;aspect-ratio:2.1;background:linear-gradient(172deg,#e7eff3,#f5fafc);overflow:hidden;border-radius:2px;cursor:zoom-in}
+.agModel canvas{display:block;width:100%;height:auto;position:static;pointer-events:none;filter:drop-shadow(0 6px 4px #14304421);transition:transform .2s}
+.agGrid article .agModel:hover canvas{transform:scale(1.04)}
+.agActions{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.agActions button,.pdPage .agActions button{font:600 14px/1.3 "Segoe UI",Arial,sans-serif;white-space:normal;min-height:38px;height:auto;padding:8px 10px;color:#17394d;background:white;border-radius:6px;border:1px solid #cbdadc;cursor:pointer}
+.agActions button:hover,.pdPage .agActions button:hover{color:#005e57;background:#e6f5f2;border-color:#7bbab4}
+.agActions button:focus-visible,.agGrid button:focus-visible{outline:3px solid #00746b;outline-offset:2px}
+.pdPage .agGrid .agStudy{align-self:flex-start;background:none;border:none;padding:0;color:#006860;font-weight:600;min-height:30px;margin-top:6px}
+@media(max-width:1080px){.agGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:710px){.agGrid{grid-template-columns:minmax(0,1fr);gap:20px}.agGrid article{padding-top:16px}.agActions button,.pdPage .agActions button{min-height:42px}.agPage>p,.pdPage .agGrid article p{font-size:16px}}
+
+#areaGuide{margin:0;padding:0;border:none;max-width:none}
+#areaGuide h2:focus{outline:none}
+#areaGuide .agPage>p,#areaGuide .agGrid article p{font-size:16px;line-height:1.5}
+</style><script>// Orthographic illustrations from the plant's own meshes. Read geometry only,
+// leaving camera, layers, animation and WebGL context untouched.
+window.AreaGuide=(()=>{
+ const cache=new Map();
+ function draw(canvas,roots,azimuth=.36){
+  const ctx=canvas.getContext('2d'), W=canvas.width,H=canvas.height;
+  const c=Math.cos(azimuth),s=Math.sin(azimuth),u=Math.sin(.32),v=Math.cos(.32);
+  const parts=[];
+  let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
+  function add(o,matrix,mat){
+   const p=o.geometry.attributes.position, xyz=new Float32Array(p.count*3);
+   const e=matrix.elements;
+   for(let i=0,j=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    const X=e[0]*x+e[4]*y+e[8]*z+e[12],Y=e[1]*x+e[5]*y+e[9]*z+e[13],Z=e[2]*x+e[6]*y+e[10]*z+e[14];
+    const h=s*X+c*Z,a=c*X-s*Z,b=u*h-v*Y;
+    xmin=Math.min(a,xmin);xmax=Math.max(a,xmax);ymin=Math.min(b,ymin);ymax=Math.max(b,ymax);
+    xyz[j++]=a;xyz[j++]=b;xyz[j++]=v*h+u*Y;
+   }
+   parts.push([xyz,o.geometry.index?.array,mat.color.getHex()]);
+  }
+  for(const root of new Set(roots.filter(Boolean))){
+   root.updateWorldMatrix(true,true);
+   root.traverse(o=>{
+    const mat=Array.isArray(o.material)?o.material[0]:o.material;
+    if(!o.isMesh||!o.geometry?.attributes?.position||!mat?.color||mat.map&&mat.transparent||mat.opacity<.16)return;
+    if(o.isInstancedMesh){
+     const local=o.matrixWorld.clone();
+     for(let i=0;i<o.count;i++){o.getMatrixAt(i,local);add(o,o.matrixWorld.clone().multiply(local),mat)}
+    }else add(o,o.matrixWorld,mat);
+   });
+  }
+  if(!parts.length)return false;
+  const scale=Math.min(.91*W/(xmax-xmin),.86*H/(ymax-ymin)),ox=(W-(xmin+xmax)*scale)/2,oy=(H-(ymin+ymax)*scale)/2;
+  const frame=ctx.createImageData(W,H),pixels=frame.data,depth=new Float32Array(W*H).fill(-Infinity);
+  for(const [p,ix,color] of parts){
+   for(let i=0;i<p.length;i+=3){p[i]=ox+p[i]*scale;p[i+1]=oy+p[i+1]*scale;p[i+2]*=scale}
+   const R=color>>16,G=color>>8&255,B=color&255;
+   const steel=Math.max(R,G,B)-Math.min(R,G,B)<44&&R>100;
+   const count=ix?ix.length:p.length/3;
+   for(let i=0;i<count;i+=3){
+    const a=ix?3*ix[i]:i*3,b=ix?3*ix[i+1]:a+3,d=ix?3*ix[i+2]:a+6;
+    const x=p[a],y=p[a+1],z=p[a+2],x1=p[b]-x,y1=p[b+1]-y,z1=p[b+2]-z,x2=p[d]-x,y2=p[d+1]-y,z2=p[d+2]-z;
+    const det=x1*y2-y1*x2;
+    if(Math.abs(det)<.0001)continue;
+    const dx=(z1*y2-z2*y1)/det,dy=(x1*z2-x2*z1)/det;
+    const inv=1/Math.sqrt(1+dx*dx+dy*dy);
+    const light=(dx*.53+dy*.78+.33)*inv;
+    const glint=steel?60*Math.pow(Math.max(0,(dx*.41+dy*.21+.88)*inv),18):0;
+    const bright=.68+.34*light+.1*inv;
+    const r=R*bright+glint,g=G*bright+glint+3,bl=B*bright+glint+6;
+    const left=Math.ceil(x+Math.min(0,x1,x2)),right=x+Math.max(0,x1,x2),last=y+Math.max(0,y1,y2);
+    for(let Y=Math.ceil(y+Math.min(0,y1,y2));Y<=last;Y++){
+     for(let X=left;X<=right;X++){
+      const A=((X-x)*y2-(Y-y)*x2)/det;
+      if(A<0||A>1)continue;
+      const B1=((Y-y)*x1-(X-x)*y1)/det;
+      if(B1<0||A+B1>1)continue;
+      const k=Y*W+X,Z=z+A*z1+B1*z2;
+      if(Z<=depth[k])continue;
+      depth[k]=Z;
+      const q=k*4;
+      pixels[q]=r;pixels[q+1]=g;pixels[q+2]=bl;pixels[q+3]=255;
+     }
+    }
+   }
+  }
+  for(let j=W;j<depth.length;j++)if(Number.isFinite(depth[j])&&(depth[j-1]-depth[j]>4||depth[j-W]-depth[j]>4)){
+   for(let i=4*j;i<4*j+3;i++)pixels[i]*=.76;
+  }
+  ctx.putImageData(frame,0,0);
+  return true;
+ }
+ function grid(cards){
+  return '<div class="agGrid">'+cards.map(({area,title,tag,text,study,pid},i)=>`<article>
+   <h3>${area} · ${title}</h3>
+   <button type="button" class="agModel" data-unit="${tag}" aria-label="Locate ${tag} in 3D · ${title}" title="Locate ${tag} in 3D"><canvas width="882" height="420" aria-hidden="true"></canvas></button>
+   <p>${text}</p>
+   <div class="agActions"><button type="button" data-unit="${tag}">Locate ${tag}</button><button type="button" data-pg="2" data-sheet="${i}" aria-label="Process flow diagram · ${title}">Process flow diagram</button>${pid?'<button type="button" data-pid="'+i+'">P&amp;ID '+pid+'</button>':''}</div>
+   ${study?'<button class="agStudy" data-step="'+i+'">Study this step →</button>':''}
+  </article>`).join('')+'</div>';
+ }
+ function images(page,cards,group){
+  let i=0;
+  const canvases=page.querySelectorAll('.agModel canvas');
+  function render(){
+   const canvas=canvases[i];
+   if(!canvas?.isConnected||page.hidden)return;
+   const card=cards[i++],key=card.ids.join('|');
+   if(cache.has(key))canvas.getContext('2d').drawImage(cache.get(key),0,0);
+   else if(draw(canvas,card.ids.map(group),card.angle)){
+    const copy=canvas.cloneNode(false);
+    copy.getContext('2d').drawImage(canvas,0,0);
+    cache.set(key,copy);
+   }
+   if(i<cards.length)requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+ }
+ const button='<button type="button" id="areaTab" aria-controls="areaGuide">Process description</button>';
+ function install({nav,id,intro,basis,note,links,cards,group,go}){
+  const page=document.createElement('section');
+  page.id='areaGuide';page.hidden=true;page.setAttribute('aria-labelledby','agTitle');
+  document.body.append(page);
+  const bar=nav.closest('.vpt-views,#workbar')||nav;
+  const resize=()=>page.style.setProperty('--guide-top',Math.max(bar.getBoundingClientRect().bottom,nav.getBoundingClientRect().bottom)+'px');
+  const ro=new ResizeObserver(resize);ro.observe(bar);ro.observe(nav);ro.observe(document.querySelector('header'));
+  const tab=()=>nav.querySelector('#areaTab');
+  function sync(){
+   const active=!page.hidden;
+   if(!tab())return;
+   tab().setAttribute('aria-current',active?'page':'false');
+   const picker=bar.querySelector('.view-picker');
+   if(picker)picker.selectedIndex=active?1:[...nav.querySelectorAll('button')].findIndex(b=>b.classList.contains('on'));
+  }
+  new MutationObserver(sync).observe(nav,{childList:true});
+  function show(){
+   if(!page.firstChild){
+    page.innerHTML=`<div class="agPage"><div class="agKicker">${id} · Reference case</div>
+      <h2 id="agTitle" tabindex="-1">Process description</h2><p>${intro}</p>
+      <p><strong>Reference basis</strong> · ${basis}</p><p class="agNote">${note}</p>
+      <div class="agActions">${links.map(([key,label])=>'<button type="button" data-link="'+key+'">'+label+'</button>').join('')}</div>
+      ${grid(cards)}</div>`;
+   }
+   page.hidden=false;document.body.dataset.areaGuide='open';sync();resize();page.scrollTop=0;
+   if(location.hash!=='#process')history.replaceState(history.state,'',location.pathname+location.search+'#process');
+   images(page,cards,group);
+   page.querySelector('h2').focus({preventScroll:true});
+  }
+  function hide(){
+   if(page.hidden)return;
+   page.hidden=true;delete document.body.dataset.areaGuide;sync();
+   if(location.hash==='#process')history.replaceState(history.state,'',location.pathname+location.search);
+  }
+  nav.addEventListener('click',e=>{
+   const b=e.target.closest('button');
+   if(!b)return;
+   if(b===tab()){e.stopImmediatePropagation();show()}else hide();
+  },true);
+  document.querySelector('header')?.addEventListener('click',e=>{if(e.target.closest('button:not(#full,#dots,#arrows,#run)'))hide()},true);
+  page.addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b)return;
+   const {unit,sheet,link}=b.dataset;
+   hide();if(b.dataset.pid!=null)return go("pid",cards[b.dataset.pid]);go(unit?'unit':sheet!=null?'pfd':link,unit||cards[+sheet]);
+  });
+  window.addEventListener('hashchange',()=>location.hash==='#process'?show():hide());
+  if(location.hash==='#process')show();
+ }
+ return {grid,images,install,button};
+})();
+</script><style>/* Use the same two-row masthead and disclosure navigation as the other tours. */
+body>header{background:#112f42;color:#fff;border-bottom:1px solid #183e50}
+body>header .vpt-home,body>header .vpt-home small,body>header h1{color:white}
+body>header .vpt-home{border-color:#547081}
+body>header .grow small{color:#ccdee6}
+body>header :is(#case,#inspect,#full){background:#1d4055;color:white;border-color:#496779;border-radius:6px}
+body>header #case{color-scheme:dark}
+body>header #case option{background:#17394e;color:white}
+body>header :is(#inspect,#full):hover,body>header #inspect.on{background:#00776d;border-color:#399c90;color:white}
+body>header :focus-visible{outline:2px solid #8ce3cf;outline-offset:1px}
+body>#nav{display:flex;position:relative;align-items:stretch;gap:1px;flex:none;padding:0 12px;overflow:visible;background:white;border:0;border-bottom:1px solid #d5e0e5;z-index:30}
+body[data-area-guide]>#nav{z-index:2001}
+body>#nav .bdFolder{position:relative;display:flex;align-items:stretch}
+body>#nav button{font:600 14px/1.3 "Segoe UI",Arial,sans-serif;white-space:nowrap;min-width:0;letter-spacing:0;cursor:pointer;box-shadow:none;border-radius:0;height:45px;padding:0 11px;background:transparent;color:#173549;border:0;border-bottom:3px solid transparent}
+body>#nav button:is(:hover,[aria-expanded=true]){background:#eef7f6;color:#006b60}
+body>#nav button:focus-visible{outline:2px solid #087e73;outline-offset:-3px}
+body>#nav>button.on,body>#nav .bdCurrent{color:#006f66;border-bottom-color:#00776e}
+body>#nav .bdTrigger::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-3px) rotate(45deg);margin-left:9px}
+body>#nav .bdTrigger[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+#nav .bdDrop{position:absolute;top:calc(100% + 1px);left:0;min-width:198px;padding:5px;max-height:var(--bd-drop-height,65dvh);overflow:auto;overscroll-behavior:contain;background:white;border:1px solid #cddde2;border-radius:0 0 9px 9px;box-shadow:0 9px 24px #132f4526;z-index:2}
+#nav .bdDrop[hidden]{display:none!important}
+#nav .bdFolder:last-child .bdDrop{left:auto;right:0}
+body>#nav .bdDrop button[data-act]{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 12px;height:39px;border:0;border-radius:5px;font-weight:500;line-height:1.3;color:#19384b;text-align:left}
+body>#nav .bdDrop button[data-act]:hover{background:#edf6f6;color:#00665d}
+body:not([data-area-guide])>#nav .bdDrop button[data-act].on{background:#dff3ee;color:#00665d;font-weight:700}
+body:not([data-area-guide])>#nav .bdDrop button.on::after{content:"";width:5px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 3px 10px}
+@media(min-width:1000px) and (max-width:1130px){body>#nav{padding:0 6px}body>#nav button{padding:0 8px}}
+@media(max-width:999px){
+ body>#nav{padding:0 5px}
+ body>#nav button{height:42px;padding:0 9px}
+ body>#nav .bdFolder{position:static}
+ #nav .bdFolder:last-child .bdDrop{right:auto;left:6px;max-width:calc(100vw - 12px);width:430px;padding:8px;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+ #nav .bdDrop:not([hidden]){display:grid;align-items:start}
+ #nav .bdSection>span{display:block;padding:5px 9px 3px;font-size:12px;font-weight:700;color:#006b60;letter-spacing:.02em}
+ #nav .bdSection:first-child{grid-column:1/-1;display:grid;grid-template-columns:inherit;column-gap:inherit}
+ #nav .bdSection:first-child span{grid-column:1/-1}
+ body>#nav .bdDrop button[data-act]{height:40px;padding:0 9px}
+ #nav .bdSection:nth-child(n+2){border-top:1px solid #dfe8ea;padding-top:4px}
+}
+@media(max-width:480px){
+ body>#nav{justify-content:space-evenly;padding:0 2px}
+ body>#nav button{font-size:13px;padding:0 6px}
+ body>#nav .bdTrigger::after{margin-left:6px}
+ #nav .bdFolder:last-child .bdDrop{gap:5px}
+ body>#nav .bdDrop button[data-act]{font-size:14px;padding:0 6px}
+}
+@media(max-width:355px){body>#nav button{padding:0 4px;font-size:12px}#nav .bdSection>span{padding-inline:5px}body>#nav .bdDrop button[data-act]{font-size:13px}}
+@media(max-height:510px) and (orientation:landscape){body>#nav button{height:34px}}
+
+</style><script>// BD-01 has native data-act destinations. Reuse them for every navigation layout.
+window.BDViews=(()=>{
+ const groups=[
+  ['Drawings',[1,2,3]],
+  ['Equipment & lines',[11,12,14,10]],
+  ['Operations',[5,13,17]],
+  ['Analysis',[6,16,15]],
+  ['Cases',[8,9]]
+ ];
+ const compact=matchMedia('(max-width: 999px)');
+ let current, item;
+ const nav=()=>document.getElementById('nav');
+ const buttons=box=>[...box.querySelectorAll('button')].filter(b=>b.offsetWidth);
+ const openButton=()=>nav().querySelector('[aria-expanded="true"]');
+ const panel=b=>b.nextElementSibling;
+ function close(restore=false){
+  const b=openButton();
+  if(!b)return;
+  b.setAttribute('aria-expanded','false');
+  panel(b).hidden=true;
+  if(restore)b.focus({preventScroll:true});
+ }
+ function toggle(b,move){
+  const wasOpen=b===openButton();
+  close();
+  if(wasOpen&&!move)return;
+  const box=panel(b);
+  b.setAttribute('aria-expanded','true');
+  box.hidden=false;
+  const rect=box.getBoundingClientRect();
+  box.style.setProperty('--bd-drop-height',Math.max(80,innerHeight-rect.top-10)+'px');
+  if(move)buttons(box).at(move==='last'?-1:0)?.focus();
+  else box.querySelector('.on')?.scrollIntoView({block:'nearest'});
+ }
+ function folder(key,name,content,active){
+  return `<div class="bdFolder"><button type="button" class="bdTrigger${active?' bdCurrent':''}" aria-expanded="false" aria-controls="bdDrop${key}">${name}</button><div class="bdDrop" id="bdDrop${key}" role="group" aria-label="${name}" hidden>${content}</div></div>`;
+ }
+ function markup(){
+  const fixed=item(0)+AreaGuide.button;
+  if(compact.matches){
+   const sections=[['Drawings & streams',[...groups[0][1],4]],...groups.slice(1)];
+   const all=sections.map(([name,ids])=>`<div class="bdSection"><span>${name}</span>${ids.map(item).join('')}</div>`).join('');
+   return fixed+folder('All','Explore',all,current!==0);
+  }
+  return fixed+groups.map(([name,ids],i)=>folder(i,name,ids.map(item).join(''),ids.includes(current))+(i===0?item(4):'')).join('');
+ }
+ function render(selected,build){
+  current=selected;item=build;
+  return markup();
+ }
+ function sync(){
+  const guide=document.body.hasAttribute('data-area-guide');
+  const active=nav().querySelector('[data-act].on');
+  if(active)active.setAttribute('aria-current',guide?'false':'page');
+  for(const trigger of nav().querySelectorAll('.bdTrigger')){
+   const view=panel(trigger).querySelector('.on');
+   trigger.classList.toggle('bdCurrent',!!view&&!guide);
+   trigger.title=view&&!guide?'Current view · '+view.textContent:'';
+  }
+ }
+ function mount(){
+  const row=nav();
+  new MutationObserver(sync).observe(row,{childList:true});
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-area-guide']});
+  sync();
+  compact.addEventListener('change',()=>{
+   const inside=row.contains(document.activeElement);
+   row.innerHTML=markup();sync();
+   if(inside)focusCurrent();
+  });
+  document.addEventListener('pointerdown',e=>{if(!row.contains(e.target))close()},true);
+  document.addEventListener('focusin',e=>{
+   const b=openButton();
+   if(b&&!b.parentElement.contains(e.target))close();
+  });
+  // Trigger buttons only expand a list. Only destination buttons leave a process page.
+  row.addEventListener('click',e=>{
+   const b=e.target.closest('button');
+   if(!b)return;
+   if(b.classList.contains('bdTrigger')){
+    e.stopImmediatePropagation();
+    toggle(b);
+   }else close();
+  },true);
+  window.addEventListener('resize',()=>close());
+  window.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&openButton()){
+    e.preventDefault();e.stopImmediatePropagation();close(true);return;
+   }
+   const b=e.target.closest?.('button');
+   if(!b||!row.contains(b)||e.metaKey||e.ctrlKey||e.altKey)return;
+   const box=b.closest('.bdDrop'),trigger=b.closest('.bdFolder')?.firstElementChild;
+   const vertical=['ArrowDown','ArrowUp'].includes(e.key);
+   const horizontal=['ArrowLeft','ArrowRight'].includes(e.key);
+   if(!vertical&&!horizontal&&!['Home','End'].includes(e.key))return;
+   e.preventDefault();e.stopImmediatePropagation();
+   if(vertical&&!box){if(trigger)toggle(trigger,e.key==='ArrowUp'?'last':'first');return}
+   const sub=box&&!horizontal;
+   const opts=sub?buttons(box):buttons(row).filter(x=>!x.closest('.bdDrop'));
+   const pos=opts.indexOf(sub?b:trigger||b);
+   const step=['ArrowLeft','ArrowUp'].includes(e.key)?-1:1;
+   const next=e.key==='Home'?0:e.key==='End'?opts.length-1:(pos+step+opts.length)%opts.length;
+   if(!sub)close();
+   opts[next]?.focus();
+  },true);
+ }
+ function focusCurrent(){
+  const row=nav();
+  const b=document.body.hasAttribute('data-area-guide')?row.querySelector('#areaTab'):row.querySelector('.bdCurrent')||row.querySelector('.on');
+  b?.focus({preventScroll:true});
+ }
+ return {render,mount,focusCurrent};
+})();
+</script></head><body><script>// Basic triangle renderer for browsers without WebGL 2. Reuse the native
 // scene, projection, controls, geometry, visibility and hit testing.
 class BDSoftwareRenderer {
   constructor(){
@@ -5080,7 +5423,7 @@ function Op(n){if(requestAnimationFrame(Op),!(xe||!xt)){r5(n);for(let e of Nt["R
 }
 document.addEventListener('toggle',e=>{if(e.target.matches?.('details.oldBasis')&&e.target.isConnected)basisOpen291=e.target.open},true);
 document.addEventListener('keydown',e=>{
- const row=e.target.closest?.('#nav, #bar:has(#vpage29)');
+ const row=e.target.closest?.('#bar:has(#vpage29)');
  if(!row||!e.target.matches('button[data-act],button[data-w29^="page/"]')||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
  let list=[...row.querySelectorAll('button[data-act],button[data-w29^="page/"]')].filter(b=>b.offsetWidth>0);
  let idx=list.indexOf(e.target);
@@ -5089,13 +5432,50 @@ document.addEventListener('keydown',e=>{
  if(dest!==undefined){e.preventDefault();e.stopPropagation();list[dest].focus()}
 },true);
 window.addEventListener('click',e=>{
- if(!e.target.matches?.('#nav button,#bar button[data-w29^="page/"]')||e.detail!==0)return;
- const parent=e.target.closest('#nav')?'#nav .on':'#bar [data-w29].active';
+ if(e.detail!==0)return;
+ if(e.target.matches?.('#nav button[data-act]')){setTimeout(BDViews.focusCurrent);return}
+ if(!e.target.matches?.('#bar button[data-w29^="page/"]'))return;
+ const parent='#bar [data-w29].active';
  setTimeout(()=>document.querySelector(parent)?.focus({preventScroll:true}))
 },true);
 window.addEventListener('resize',()=>requestAnimationFrame(showActive291));
-function ot(){if(ge('status5'))ge('status5').hidden=true;if(tag4)tag4.hidden=true;if(scale30)scale30.hidden=true;state4();Je=Math.min(Je,Vt());Se=live73(Je),Nu(),!xe&&Ot()&&!Fe&&(lt="actual"),Zy(),We("nav",[0,11,12,17,13,14,1,2,3,10,4,5,6,16,15,8,9].map(e=>se("m"+e,My[e],xe===e)).join("")),ge("tip").hidden=ge("layers").hidden=!0;for(let e of["world","legend","hint","tools","labels"])ge(e).hidden=xe!==0||e==="labels"&&!wa;ge("doc").hidden=!(xe>0&&xe<4),ge("flat").hidden=xe<4;let n="";xe===17?n=OTS.bar():xe===16?n=tools29():xe?xe<4?n=(xe===2?'<select id="pfd">'+["Feed and TE 1","TE 2 and recycle","Recovery and polishing","Equipment connections","Dry oil buffer"].map((e,t)=>Un(t+1,"0"+(t+1)+" \xB7 "+e,Aa)).join("")+"</select>":xe===3?'<select id="pid">'+y0.map(e=>Un(e,e+" \xB7 "+Lo.titles[e],sn)).join("")+"</select>":"<b>Process overview</b>")+D281.toolbar()+'<div class="grow"></div>'+se("save","Save SVG")+(mn?"<small>Reference annotations \xB7 see Streams for predictions</small>":""):xe===4?n='<b id="tableTime"></b><select id="filter">'+[["all","All 30 streams"],["io","Plant boundary"],["rx","Wash and reaction"],["finish","Recovery and fuel"],["qa","Product QA"]].map(([e,t])=>Un(e,t,jn)).join("")+'</select><select id="units">'+["kg / batch","Mass %","kg / h equivalent","kmol / batch","Mole %"].map((e,t)=>Un(t,e,kn)).join("")+'</select><div class="grow"></div>'+(mn?se("follow25","Find R-300"):"")+se("m12","Reactor")+se("m13","Inventory")+se("m14","Vessels")+se("csv","Current CSV")+se("xlsx","Excel · V2.2 reference"):xe===14?n=E5():xe===13?n=wy()+se("m14","Vessels"):xe===12?n=x5():xe===11?n=du(I.z.a)+se("dPID","PID-203")+se("dPFD","PFD-05")+'<div class="grow"></div>'+se("drycsv","Profile CSV")+se("m0","3D model"):xe===10?n='<select id="category">'+["Routes","Source lines","Nozzles","Pumps","Valves","Hydraulics","Clearances"].map(e=>Un(e,e,_0)).join("")+'</select><input id="findPipe" placeholder="Find tag, service or size\u2026" value="'+Zn(Ho)+'"><div class="grow"></div>'+se("exportPipe","Current CSV")+se("m0","3D model"):n='<span class="muted" >'+["Estimated profiles \xB7 common timeline","Workbook reconciliation","Calculation basis","Screening scenarios","Sensitivity inputs"][xe-5]+'</span><div class="grow"></div>'+se("m12","Reactor trends")+se("m0","Back to plant"):(n='<span class="duo">'+se('ops64','Control room')+se('valves70','Valves')+se('experiments75','Experiments')+se('hyd74','Hydraulics')+se('clash62','Clash review')+'<select id="style70" aria-label="3D display">'+[['actual','True scale'],['enhance','Enhanced'],['xray','X-ray flow']].map(([k,t])=>'<option value="'+k+'"'+(lt===k?' selected':'')+'>'+t+'</option>').join('')+'</select><span hidden>'+se('actual','True scale')+se('enhance','Enhanced')+se('xray','X-ray flow')+'</span>'+
-se("tracing","Flow tracing",Ot())+HAC.modeButton()+'</span><select id="area"  aria-label="Plant area">'+Ip.slice(0,9).map((e,t)=>Un(t,t?t+"00 \xB7 "+e:"Entire plant",rn)).join("")+"</select>"+se("fit","Fit")+se("top","Top")+se("front","Front")+se("orbit","Orbit",Ea)+se("labels","Tags",wa)+(Dt()?"":se("arrows","Flow",Hs||!!Fe)+se("cut","Section",Si))+( opt29.access?btn29("Clear access","removeAccess"):"")+se("layers","Layers")+AC61.button()+'<div class="grow"></div>'+se("png","Save PNG")+se("reset","Reset"),We("tools",se("plus","+")+se("minus","\u2212")),We("hint",Fe?Ei(Fe)+" \xB7 "+je[Fe].name+"   /   Related assets highlighted":be?be+"  /  "+(Ws(be).name||Ws(be).eq||Ws(be).kind):"Drag to rotate   \xB7   Scroll to zoom   \xB7   Right-drag to pan"),We("legend",Object.entries(Dp).map(([e,t])=>'<span><i style="background:#'+(Dt()?Ui[e].toString(16).padStart(6,"0"):v0[e].color.getHexString())+'"></i>'+t+"</span>").join("")+(Dt()?"<b>Illustrative widths</b>":"")),Up()),We("bar",n),Uy(),We("foot","<span>"+(mode4()+" · chemistry")+"</span><span><b>"+V(je[1].kg)+"</b> kg UCO</span><span><b>"+V(je[51].kg)+"</b> kg blend</span><span>Reactor <b>"+V(I.cycle)+' h</b></span><span class="grow"></span><span>Concept review &nbsp; / &nbsp; Not for construction</span>'),xe>0&&xe<4&&Hy(),xe===4&&zp(),xe===5&&Gy(),xe===6&&zy(),xe===8&&Ky(),xe===9&&Gp(),xe===10&&kp(),xe===14&&L5(),xe===13&&Np(),xe===12&&b5(),xe===11&&We("flat",bp(I,{btn:se,card:Sn,kv:$,fmt:V,plot:Hp,note:Ai,campaign:Jn})),Pu(),di(),!xe&&Dt()&&jp(Yp().on);HAC.render();if(xe===16)render29();else if(xe===6)link29();OTS.mount();AC61.render();showActive291();if(xe!==15)D281.bind(xe>0&&xe<4?['','block','pfd-'+Aa,'pid-'+sn][xe]:'')}function Ru(n,e){if(n.startsWith("data:")&&n.includes(";base64,")){let split=n.indexOf(";base64,");return Cr(Uint8Array.from(atob(n.slice(split+8)),c=>c.charCodeAt(0)),e,n.slice(5,split))}let t=document.createElement("a");t.href=n,t.download=e,t.click()}function Cr(n,e,t){let i=URL.createObjectURL(new Blob([n],{type:t}));Ru(i,e),setTimeout(()=>URL.revokeObjectURL(i),1500)}function fn(n){V63service("");if(n===17||xe===17){Lt=0;OTS.leave()}if(n===7){page29=8;n=16;basisOpen291=true}Ut=!1,wi=null,!n&&Fe&&(lt="tracing"),n===3&&dt[be]&&(sn=x0(be)),n===4&&Fe&&(jn="all"),n===10&&(Ho="",be="",Fe=0,Rt=!1),n!==3&&(Ct=null),xe=n,fs=1,At=(n<4||n===11||n===12||n===13||n===14)&&innerWidth>700,ot(),ge("flat").scrollTop=0,ge("flat").scrollLeft=0,n===0&&Mn(be||Fe?"focus":rn?"area":"fit"),n===4&&Fe?Cu(Fe):n===4&&mn&&Se.i>=5&&Se.i<=14&&Ou()}document.addEventListener("click",n=>{let e=n.target.closest("[data-part]");if(e){let s=e.dataset.part;if(xe===3&&e.closest("#side")&&dt[s])return Ta(s);Ta(s),xe||Mn("focus");return}let t=n.target.closest("[data-act],[data-s],[data-eq],[data-step],[data-obj],[data-jump]");if(!t)return;if(t.dataset.jump)return sn=t.dataset.jump,be="",Fe=0,Ct=null,fs=1,ot();if(t.dataset.obj&&qs[t.dataset.obj])return Ta(t.dataset.obj);if(t.dataset.obj){Ct=Lo.records.find(s=>s[0]===sn&&s[1]===t.dataset.obj),Ct&&(be=Ct[4],Fe=0,At=!0,ot());return}if(t.dataset.eq)return Ta(t.dataset.eq);if(t.dataset.s)return Cu(t.dataset.s);if(t.dataset.step)return yu(+t.dataset.step);let i=t.dataset.act;if(!A5(i)&&!Ay(i)&&!S5(i)&&!l5(i)){if(/^m[0-9]+$/.test(i))return fn(+i.slice(1));if(i.startsWith("config"))return Bo({config:+i.at(-1)});if(i==="baseDry")return Bo($c);if(i==="dPID"||i==="dPFD")return be="",Ct=null,Fe=0,sn="PID-203",Aa=5,fn(i==="dPID"?3:2);if(i==="drycsv")return Cy();if(i==="dry3D")return lt="actual",Tn=!0,be=I.z.a.buffer?"TK-200":"VE-200",Fe=0,Si=Rt=!0,rn=0,on.pipe=on.plant=!0,fn(0);if(i.startsWith("jumpDry")||["dryStart","dryReady","dryEnd"].includes(i))return Lt=0,Je=i.startsWith("jumpDry")?+i.slice(7):i==="dryStart"?0:Math.min(i==="dryReady"?I.z.a.buffer?I.schedule[0].start:I.schedule[0].ready:I.schedule[0].charged,Vt()),di();if(["actual","enhance","xray","tracing"].includes(i))return jy(i);if(i==="motion")return Ks=!Ks,ot();if(i==="routefit")return Mn("focus");if(i==="jumpLive")return qy();if(i==="dryerZoom")return Xi(2);if(i==="plantZoom")return lt==="xray"?Xi(0):(Tn=!1,be="",Fe=0,rn=0,Rt=!1,ot(),Mn());if(i==="linepid"){let s=qe[be]?be:Xs(be).line;return sn=y0.find(r=>PID[r].includes('data-part="'+s+'"'))||"PID-000",fn(3)}if(i==="restoreLoss")return delete Ki[qe[be]?be:Xs(be).line],ot();if(i==="exportPipe")return Cr("\uFEFF"+Fo.map(s=>s.map(r=>'"'+String(r??"").replaceAll('"','""')+'"').join(",")).join(`\r
+function ot(){if(ge('status5'))ge('status5').hidden=true;if(tag4)tag4.hidden=true;if(scale30)scale30.hidden=true;state4();Je=Math.min(Je,Vt());Se=live73(Je),Nu(),!xe&&Ot()&&!Fe&&(lt="actual"),Zy(),We("nav",BDViews.render(xe,e=>se("m"+e,e===0?"3D plant":My[e],xe===e))),ge("tip").hidden=ge("layers").hidden=!0;for(let e of["world","legend","hint","tools","labels"])ge(e).hidden=xe!==0||e==="labels"&&!wa;ge("doc").hidden=!(xe>0&&xe<4),ge("flat").hidden=xe<4;let n="";xe===17?n=OTS.bar():xe===16?n=tools29():xe?xe<4?n=(xe===2?'<select id="pfd">'+["Feed and TE 1","TE 2 and recycle","Recovery and polishing","Equipment connections","Dry oil buffer"].map((e,t)=>Un(t+1,"0"+(t+1)+" \xB7 "+e,Aa)).join("")+"</select>":xe===3?'<select id="pid">'+y0.map(e=>Un(e,e+" \xB7 "+Lo.titles[e],sn)).join("")+"</select>":"<b>Process overview</b>")+D281.toolbar()+'<div class="grow"></div>'+se("save","Save SVG")+(mn?"<small>Reference annotations \xB7 see Streams for predictions</small>":""):xe===4?n='<b id="tableTime"></b><select id="filter">'+[["all","All 30 streams"],["io","Plant boundary"],["rx","Wash and reaction"],["finish","Recovery and fuel"],["qa","Product QA"]].map(([e,t])=>Un(e,t,jn)).join("")+'</select><select id="units">'+["kg / batch","Mass %","kg / h equivalent","kmol / batch","Mole %"].map((e,t)=>Un(t,e,kn)).join("")+'</select><div class="grow"></div>'+(mn?se("follow25","Find R-300"):"")+se("m12","Reactor")+se("m13","Inventory")+se("m14","Vessels")+se("csv","Current CSV")+se("xlsx","Excel · V2.2 reference"):xe===14?n=E5():xe===13?n=wy()+se("m14","Vessels"):xe===12?n=x5():xe===11?n=du(I.z.a)+se("dPID","PID-203")+se("dPFD","PFD-05")+'<div class="grow"></div>'+se("drycsv","Profile CSV")+se("m0","3D model"):xe===10?n='<select id="category">'+["Routes","Source lines","Nozzles","Pumps","Valves","Hydraulics","Clearances"].map(e=>Un(e,e,_0)).join("")+'</select><input id="findPipe" placeholder="Find tag, service or size\u2026" value="'+Zn(Ho)+'"><div class="grow"></div>'+se("exportPipe","Current CSV")+se("m0","3D model"):n='<span class="muted" >'+["Estimated profiles \xB7 common timeline","Workbook reconciliation","Calculation basis","Screening scenarios","Sensitivity inputs"][xe-5]+'</span><div class="grow"></div>'+se("m12","Reactor trends")+se("m0","Back to plant"):(n='<span class="duo">'+se('ops64','Control room')+se('valves70','Valves')+se('experiments75','Experiments')+se('hyd74','Hydraulics')+se('clash62','Clash review')+'<select id="style70" aria-label="3D display">'+[['actual','True scale'],['enhance','Enhanced'],['xray','X-ray flow']].map(([k,t])=>'<option value="'+k+'"'+(lt===k?' selected':'')+'>'+t+'</option>').join('')+'</select><span hidden>'+se('actual','True scale')+se('enhance','Enhanced')+se('xray','X-ray flow')+'</span>'+
+se("tracing","Flow tracing",Ot())+HAC.modeButton()+'</span><select id="area"  aria-label="Plant area">'+Ip.slice(0,9).map((e,t)=>Un(t,t?t+"00 \xB7 "+e:"Entire plant",rn)).join("")+"</select>"+se("fit","Fit")+se("top","Top")+se("front","Front")+se("orbit","Orbit",Ea)+se("labels","Tags",wa)+(Dt()?"":se("arrows","Flow",Hs||!!Fe)+se("cut","Section",Si))+( opt29.access?btn29("Clear access","removeAccess"):"")+se("layers","Layers")+AC61.button()+'<div class="grow"></div>'+se("png","Save PNG")+se("reset","Reset"),We("tools",se("plus","+")+se("minus","\u2212")),We("hint",Fe?Ei(Fe)+" \xB7 "+je[Fe].name+"   /   Related assets highlighted":be?be+"  /  "+(Ws(be).name||Ws(be).eq||Ws(be).kind):"Drag to rotate   \xB7   Scroll to zoom   \xB7   Right-drag to pan"),We("legend",Object.entries(Dp).map(([e,t])=>'<span><i style="background:#'+(Dt()?Ui[e].toString(16).padStart(6,"0"):v0[e].color.getHexString())+'"></i>'+t+"</span>").join("")+(Dt()?"<b>Illustrative widths</b>":"")),Up()),We("bar",n),Uy(),We("foot","<span>"+(mode4()+" · chemistry")+"</span><span><b>"+V(je[1].kg)+"</b> kg UCO</span><span><b>"+V(je[51].kg)+"</b> kg blend</span><span>Reactor <b>"+V(I.cycle)+' h</b></span><span class="grow"></span><span>Concept review &nbsp; / &nbsp; Not for construction</span>'),xe>0&&xe<4&&Hy(),xe===4&&zp(),xe===5&&Gy(),xe===6&&zy(),xe===8&&Ky(),xe===9&&Gp(),xe===10&&kp(),xe===14&&L5(),xe===13&&Np(),xe===12&&b5(),xe===11&&We("flat",bp(I,{btn:se,card:Sn,kv:$,fmt:V,plot:Hp,note:Ai,campaign:Jn})),Pu(),di(),!xe&&Dt()&&jp(Yp().on);HAC.render();if(xe===16)render29();else if(xe===6)link29();OTS.mount();AC61.render();showActive291();if(xe!==15)D281.bind(xe>0&&xe<4?['','block','pfd-'+Aa,'pid-'+sn][xe]:'')}function Ru(n,e){if(n.startsWith("data:")&&n.includes(";base64,")){let split=n.indexOf(";base64,");return Cr(Uint8Array.from(atob(n.slice(split+8)),c=>c.charCodeAt(0)),e,n.slice(5,split))}let t=document.createElement("a");t.href=n,t.download=e,t.click()}function Cr(n,e,t){let i=URL.createObjectURL(new Blob([n],{type:t}));Ru(i,e),setTimeout(()=>URL.revokeObjectURL(i),1500)};document.addEventListener('DOMContentLoaded',()=>{
+ const cards=[
+  [100,'Feed storage','TK-100',1,'TK-100 TK-101 TK-102 TK-103 P-100',
+   'Used cooking oil arrives in storage tanks. The tank branches share a suction header. Follow one open branch to P-100 and see how the pump delivers wet oil to the dryer.'],
+  [200,'Oil drying','VE-200',5,'E-200 HX-200 VE-200 HX-201 P-200 P-201',
+   'Incoming oil picks up heat in E-200. Under vacuum in VE-200, water leaves as vapour and condenses in HX-201. Follow the dry oil to the buffer tank or directly to the reactor, depending on the case.'],
+  [300,'Reaction and settling','R-300',2,'R-300 P-300 HX-300 TK-300',
+   'R-300 converts oil and methanol to methyl esters and glycerin. P-300 circulates the batch through HX-300. Between reaction stages, mixing stops so the denser glycerin phase can settle and drain to TK-300.'],
+  [400,'Methanol supply and recovery','HX-400',3,'HX-400 VE-400 VE-401 P-401 TK-401',
+   'Fresh methanol and catalyst solution enter through the charge header at different times. Later, HX-400 condenses stripped methanol. Trace the liquid through the receivers and P-401 to TK-401.'],
+  [500,'Glycerin treatment','TK-501',3,'TK-500 TK-501 P-500 HX-500 TK-502',
+   'Follow the glycerin wash from TK-500 to the reactor. After separation, P-301 transfers spent wash from TK-300 to TK-501 for acid treatment. Trace the heating loop through HX-500 and the residue to TK-502.'],
+  [600,'Ester purification','F-600',3,'F-600 F-601 TK-600',
+   'In the upgraded case, resin beds polish the ester before it reaches the final filters. Compare the two filter branches and follow the filtered ester to TK-600 for blending and quality checks.'],
+  [700,'Finished product','TK-700',3,'TK-700',
+   'After the quality hold, P-600 transfers the finished biodiesel to TK-700. Compare the tank inventory before and after transfer. Product collection between lots is represented as a transfer out of the model.'],
+  [800,'Heating and cooling','HT-800',4,'P-800 P-801 HT-800 CH-800',
+   'Trace the thermal oil from HT-800 to the heating duties and the cooling circuit from CH-800 to the condensers. Compare the utility connections with the process lines to see where heat crosses without mixing the fluids.']
+ ].map(([area,title,tag,sheet,ids,text])=>({area,title,tag,sheet,pid:area===800?810:null,ids:ids.split(' '),text}));
+ AreaGuide.install({nav:ge('nav'),id:'BD-01',cards,group:id=>Nt[id],
+  intro:'Follow used cooking oil from storage through drying, reaction and purification. Then trace the methanol and glycerin streams that leave the reactor and the utilities that support each batch.',
+  basis:'Case E uses the upgraded 10 t batch layout. Other cases can bypass the dry oil buffer or the polishing equipment.',
+  note:'Select a preview to locate the equipment in 3D. Open the process flow diagram to follow the streams on the corresponding sheet. Your selected case stays in effect.',
+  links:[['block','Block diagram'],['streams','Streams'],['sim','Simulation']],
+  go(key,item){
+   if(key==='unit'){
+    lt='actual';Xe=0;Tn=false;Si=false;vt=-1;rn=0;Fe=0;be=item;Rt=false;fn(0);
+   }else if(key==='pid'){
+    be='';Fe=0;Rt=false;Ct=null;sn='PID-'+item.pid;fn(3);ge('doc').scrollTo(0,0);
+   }else if(key==='pfd'){
+    Aa=item.sheet;be='';Fe=0;Rt=false;Ct=null;fn(2);ge('doc').scrollTo(0,0);
+   }else fn({block:1,streams:4,sim:5}[key]);
+  }
+ });
+});
+function fn(n){V63service("");if(n===17||xe===17){Lt=0;OTS.leave()}if(n===7){page29=8;n=16;basisOpen291=true}Ut=!1,wi=null,!n&&Fe&&(lt="tracing"),n===3&&dt[be]&&(sn=x0(be)),n===4&&Fe&&(jn="all"),n===10&&(Ho="",be="",Fe=0,Rt=!1),n!==3&&(Ct=null),xe=n,fs=1,At=(n<4||n===11||n===12||n===13||n===14)&&innerWidth>700,ot(),ge("flat").scrollTop=0,ge("flat").scrollLeft=0,n===0&&Mn(be||Fe?"focus":rn?"area":"fit"),n===4&&Fe?Cu(Fe):n===4&&mn&&Se.i>=5&&Se.i<=14&&Ou()}document.addEventListener("click",n=>{let e=n.target.closest("[data-part]");if(e){let s=e.dataset.part;if(xe===3&&e.closest("#side")&&dt[s])return Ta(s);Ta(s),xe||Mn("focus");return}let t=n.target.closest("[data-act],[data-s],[data-eq],[data-step],[data-obj],[data-jump]");if(!t)return;if(t.dataset.jump)return sn=t.dataset.jump,be="",Fe=0,Ct=null,fs=1,ot();if(t.dataset.obj&&qs[t.dataset.obj])return Ta(t.dataset.obj);if(t.dataset.obj){Ct=Lo.records.find(s=>s[0]===sn&&s[1]===t.dataset.obj),Ct&&(be=Ct[4],Fe=0,At=!0,ot());return}if(t.dataset.eq)return Ta(t.dataset.eq);if(t.dataset.s)return Cu(t.dataset.s);if(t.dataset.step)return yu(+t.dataset.step);let i=t.dataset.act;if(!A5(i)&&!Ay(i)&&!S5(i)&&!l5(i)){if(/^m[0-9]+$/.test(i))return fn(+i.slice(1));if(i.startsWith("config"))return Bo({config:+i.at(-1)});if(i==="baseDry")return Bo($c);if(i==="dPID"||i==="dPFD")return be="",Ct=null,Fe=0,sn="PID-203",Aa=5,fn(i==="dPID"?3:2);if(i==="drycsv")return Cy();if(i==="dry3D")return lt="actual",Tn=!0,be=I.z.a.buffer?"TK-200":"VE-200",Fe=0,Si=Rt=!0,rn=0,on.pipe=on.plant=!0,fn(0);if(i.startsWith("jumpDry")||["dryStart","dryReady","dryEnd"].includes(i))return Lt=0,Je=i.startsWith("jumpDry")?+i.slice(7):i==="dryStart"?0:Math.min(i==="dryReady"?I.z.a.buffer?I.schedule[0].start:I.schedule[0].ready:I.schedule[0].charged,Vt()),di();if(["actual","enhance","xray","tracing"].includes(i))return jy(i);if(i==="motion")return Ks=!Ks,ot();if(i==="routefit")return Mn("focus");if(i==="jumpLive")return qy();if(i==="dryerZoom")return Xi(2);if(i==="plantZoom")return lt==="xray"?Xi(0):(Tn=!1,be="",Fe=0,rn=0,Rt=!1,ot(),Mn());if(i==="linepid"){let s=qe[be]?be:Xs(be).line;return sn=y0.find(r=>PID[r].includes('data-part="'+s+'"'))||"PID-000",fn(3)}if(i==="restoreLoss")return delete Ki[qe[be]?be:Xs(be).line],ot();if(i==="exportPipe")return Cr("\uFEFF"+Fo.map(s=>s.map(r=>'"'+String(r??"").replaceAll('"','""')+'"').join(",")).join(`\r
 `),"BD01-"+_0+".csv","text/csv");if(i==="sizes")return ky();if(i==="play"&&I.z.blocked){pageGo29(0);return}if(i==="play"){vt>=0&&(Ut=!1,vt=-1,ot()),ko()&&(Zt=!1,Nu(),Vo=!0),Ut=!1,Je>=Vt()&&(Je=Ft??0),Lt=!Lt,di();return}if(i==="restart"){reset721();dyn74=null;delay73=0;last73=null;log73=[];Ut=!1,vt=-1,Je=Ft??0,Lt=0,ot();return}if(i==="cut"){Si=!Si,ot();return}if(i==="section")return lt="actual",Rt=!1,Si=!0,be="R-300",Fe=0,fn(0);if(i==="defaults")return qi={...Qc},Gp();if(i==="xlsx")return Cr(Uint8Array.from(atob(BOOK),c=>c.charCodeAt(0)),"BD01_Engineering_V2_2.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");if(/^case[0-5]/.test(i))return b0(+i.at(-1));if(["fit","front","top"].includes(i)){xe?(fs=1,No()):(rn=0,ot(),Mn(i));return}if(i==="plus"||i==="minus"){let s=i==="plus"?1.25:.8;xe?(fs=Math.min(6,Math.max(.55,fs*s)),No()):It&&(ln.position.sub(It.target).divideScalar(s).add(It.target),It.update());return}if(i==="layers"){We("layers",Object.keys(on).map((s,r)=>'<label><input type="checkbox" data-layer="'+s+'" '+(on[s]?"checked":"")+"> "+["Equipment","Piping","Access steel","Building frame","Foundation"][r]+"</label>").join("")),ge("layers").hidden=!ge("layers").hidden;return}if(i==="focus"||i==="trace"||i==="traceStep"||i==="iso"){on.plant=!0,on.pipe=!0,i==="traceStep"&&(Fe=I.steps[Ly][2],be=""),(i==="trace"||i==="traceStep")&&je[Fe]&&(lt="tracing",Si=!1,Tn=!1),Rt=i==="iso"&&!Rt,rn=0,fn(0),Mn("focus");return}if(i==="pid")return sn=x0(be),fn(3);if(i==="table")return jn="all",fn(4);if(i==="next")return yu((Se.i+1)%I.steps.length);if(i==="orbit"&&(Ea=!Ea),i==="labels"&&(wa=!wa),i==="arrows"&&(Fe?(Fe=0,Hs=!1,Rt=!1):Hs=!Hs),i==="close"&&(At=!1),(i==="clear"||i==="reset")&&(Tn=!1,be="",Fe=0,Ct=null,Rt=!1,xe||Mn(rn?"area":"fit")),i==="reset"){mapMode30=0;opt29.access=0;Go();for(let s in Gi)Gi[s]=!1;Xe=0,Zt=!0,lt="actual",Ca=25,Pa=155,Ks=!0,Si=!1,Je=Lt=0,Ea=Hs=!1,rn=0,wa=!0,Object.assign(on,{plant:!0,pipe:!0,steel:!0,frame:!1,site:!0}),ot(),Mn();return}if(i==="save"){let s=ge("paper").firstElementChild.cloneNode(!0);return s.querySelectorAll(".picked,.live").forEach(r=>r.removeAttribute("class")),Cr(s.outerHTML,"BD01-"+(xe===3?sn:xe===2?"PFD-0"+Aa:"BFD-01")+"-"+bi[Wt][0]+".svg","image/svg+xml")}if(i==="csv"&&zp(),i==="csv")return Cr("\uFEFF"+Fo.map(s=>s.map(r=>'"'+String(r??"").replaceAll('"','""')+'"').join(",")).join(`\r
 `),"BD01-Streams-"+bi[Wt][0]+".csv","text/csv");if(i==="png"&&lt==="hac"&&xt)return HAC.png();if(i==="png"&&xt){Pn=!0,requestAnimationFrame(()=>requestAnimationFrame(t5));return}ot()}});ge("inspect").onclick=()=>{At=!At,ot()};ge("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();document.addEventListener("change",n=>{let{id:e,value:t,dataset:i,checked:s}=n.target;if(n.target.closest("[data-scope30]")||n.target.matches("[data-in29],[data-query29],#vpage29,#vessel29,#path29"))return;if(e==="streamPick")return Cu(+t);if(!["alpha","boost"].includes(e)){if(i.layer){on[i.layer]=s,Up();return}if(n.target.hasAttribute("data-plot")){Au[+n.target.dataset.plot]=+t,zu();return}if(e==="choose27"){zs=t,E0();return}if(e==="lot26"){Yn=+t,Ro(zi);return}if(e==="category"){_0=t,Ho="",be="",Ct=null,At=!1,ot(),ge("flat").scrollTop=0;return}if(e!=="findPipe"){if(e==="sel")return Ta(t);if(e==="config")return Bo({config:+t});if(e==="transfer")return Bo({buffer:+t});if(e==="case")return b0(+t);if(e==="process"){Xi(+t);return}if(e==="scope"){delay73=0;Go(),Zt=!1,Jn=+t==1,Je=Lt=0,ot();return}if(e==="speed"){La=+t;return}if(!(n.target.closest("form")||e==="time")){if(e==="filter"&&(jn=t,Fe=0,be="",At=!1,ge("flat").scrollLeft=0),e==="units"&&(kn=+t),e==="area"){Ut=!1,vt=-1,Xe=0,Tn=!1,rn=+t,be="",Fe=0,Rt=!1,ot(),Mn(rn?"area":"fit");return}if((e==="pfd"||e==="pid")&&(e==="pfd"?Aa=+t:sn=t,Ct=null,be="",Fe=0,fs=1,Rt=!1,ge("doc").scrollTop=0,ge("doc").scrollLeft=0),e==="scrub")return yu(+t);ot(),e==="filter"&&mn&&t==="rx"&&Ou()}}}});ge("time").oninput=n=>{(Ut||vt>=0)&&(Ut=!1,vt=-1,ot()),Je=+n.target.value,delay73=0,Vt()-Je<.011&&(Je=Vt()),Lt=0,di()};document.addEventListener("input",n=>{if(n.target.id==="boost"){Pa=+n.target.value,ge("peak").textContent=V(1+Pa/100)+"\xD7",Pn=!0;return}if(n.target.id==="alpha"){Ca=+n.target.value,ge("pct").textContent=Ca+"%",Vo=Pn=!0;return}n.target.id==="findPipe"&&(Ho=n.target.value,kp(),ge("flat").scrollTop=0)});document.addEventListener("submit",n=>{if(n.preventDefault(),n.target.id==="hydro"){Ki[n.target.dataset.key]=[...new FormData(n.target).values()].map(Number),ot();return}let e=Object.fromEntries([...new FormData(n.target)].map(([t,i])=>[t,+i]));if(n.target.id==="form27")return a1(e);if(n.target.id==="form26")return vu(e);if(n.target.id==="recipe25")return p0(e);if(n.target.id==="dryform")return Bo(e);if(e.maxDP<=e.initialDP||e.chill<=zo(5,e).aux){We("invalid","Terminal pressure drop must exceed clean pressure drop. Cooling capacity must exceed the auxiliary load.");return}qi=e,xe=8,b0(5)});var lt="actual",Pa=155,Ca=25,Ks=!0,Cn=0,Pp=0,Vi=1,Cp="",Vo=!0,Ot=()=>lt==="tracing",Dt=()=>lt==="xray"||Ot(),Ui={oil:16757305,meoh:6602239,gly:16744531,bd:3729071,water:5367551,heat:16732255,gas:14065919},ms=new Map,S0=()=>Object.keys(qe).filter(n=>s0(I,n,qe[n],Fe));function Ma(n,e=1,t=.24,i=.38,s=0){let r=[n,e,t,i,s].join(".");return ms.has(r)||ms.set(r,new sa({color:n,specular:3493472,shininess:50,transparent:e<1,opacity:e,depthWrite:e>=1,emissive:n,emissiveIntensity:s,side:gi})),ms.get(r)}function Kp(n){let e="ink"+n;return ms.has(e)||ms.set(e,new Qt({color:n,toneMapped:!1})),ms.get(e)}function mu(n,e){let t="glass"+n+"-"+e;return ms.has(t)||ms.set(t,new Fn({transparent:!0,depthWrite:!1,uniforms:{opacity:{value:e},rgb:{value:new $e(n?10411253:8563142)}},vertexShader:"varying vec3 N,V;void main(){N=normalMatrix*normal;vec4 p=modelViewMatrix*vec4(position,1.);V=-p.xyz;gl_Position=projectionMatrix*p;}",fragmentShader:`uniform float opacity;uniform vec3 rgb;varying vec3 N,V;
    void main(){vec3 n=normalize(N);float f=pow(1.-abs(dot(n,normalize(V))),2.2);
@@ -9522,18 +9902,5 @@ if(document.body.classList.contains('software')&&world.querySelector('canvas')){
 function labelScreen(){full.setAttribute('aria-label',full.title)}
 labelScreen();document.addEventListener('fullscreenchange',labelScreen);
 document.querySelector('[data-act="restart"]').setAttribute('aria-label','Restart simulation');
-// Keep the complete view list reachable on touchscreens without horizontal hunting.
-const views=document.querySelector('#nav'), allViews=document.createElement('select');
-allViews.setAttribute('aria-label','All plant views');allViews.className='view-picker';
-function syncViews(){
- const buttons=[...views.querySelectorAll('button')];
- if(!buttons.length)return;
- if(allViews.options.length!==buttons.length)
-   allViews.replaceChildren(...buttons.map((b,i)=>new Option(b.textContent,String(i))));
- allViews.selectedIndex=buttons.findIndex(b=>b.classList.contains('on'));
-}
-syncViews();new MutationObserver(syncViews).observe(views,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
-allViews.onchange=()=>views.querySelectorAll('button')[allViews.selectedIndex]?.click();
-const row=document.createElement('div');row.className='vpt-views';
-views.before(row);row.append(allViews,views);
+BDViews.mount();
 </script></body></html>

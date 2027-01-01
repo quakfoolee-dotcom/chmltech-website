@@ -434,7 +434,188 @@ body[data-page="description"] #stage>:not(#doc){visibility:hidden!important;poin
 #lessonPane .pace143{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 9px;font-size:14px;color:#365567}
 #lessonPane .pace143 select{min-width:110px;font-size:14px;min-height:36px}
 </style>
-<header><a class="back" href="../tracks/virtual-plant-tour.html">ChemEverse<strong>Virtual Plant Tour</strong></a><svg viewBox="0 0 36 36" width="44" height="44" fill="none" stroke="white" stroke-width="1.6"><path d="M18 3 32 11 32 26 18 33 4 26 4 11Z M4 11 18 19 32 11 M18 19V33 M18 3V19 L4 26 M18 19 32 26"/><circle cx="18" cy="19" r="3" fill="white"/></svg><div><h1>MOF-01 &nbsp;/&nbsp; Mg-MOF-74 synthesis</h1></div><div class=grow></div><button id="lessons">Experiments</button><a class="dl" href="../downloads/MOF01.zip" download>Offline study pack (.zip)</a><select id=route aria-label="Synthesis route"><option value="0">Solvothermal</option><option value="1">Liquid-assisted grinding</option><option value="2">Aqueous reflux</option></select><select id=scale aria-label="Annual production target"><option value=".2">50 t/y · 1 cell</option><option value=".4">100 t/y · 1 cell</option><option value=".8">200 t/y · 1 cell</option><option value="1">250 t/y · 1 cell</option><option value="2">500 t/y · 2 cells</option><option value="4">1,000 t/y · 4 cells</option><option value="10">2,500 t/y · 10 cells</option></select><button id=full title="Full screen">⛶</button></header>
+<style>
+#areaGuide{position:fixed;inset:var(--guide-top) 0 0 0;background:#fff;overflow:auto;overscroll-behavior:contain;z-index:2000;color:#123348;text-align:left}
+#areaGuide[hidden]{display:none!important}
+body[data-area-guide] > :is(main,#bar,#vizBar,#ops,#strip,footer){visibility:hidden!important}
+body[data-area-guide] #workbar>:not(#buttons){display:none}
+body[data-area-guide] :is(#nav,#buttons) button.on:not(#areaTab){color:#15354a!important;background:white!important;border-bottom-color:transparent!important}
+body[data-area-guide] :is(#nav,#buttons) #areaTab{background:white!important;color:#006c65!important;box-shadow:inset 0 -3px #00766d;border-radius:0}
+#areaGuide .agPage,#doc.description14 .pdPage{max-width:1440px;margin:0 auto;padding:clamp(16px,2.6vw,38px);font:16px/1.52 "Segoe UI",Arial,sans-serif}
+#doc.description14{background:white}
+.agPage .agKicker{font-weight:700;letter-spacing:.075em;text-transform:uppercase;color:#006960;font-size:13px}
+.agPage h2{margin:6px 0 12px;font-size:clamp(25px,2.2vw,32px);line-height:1.22;color:#123348}
+.agPage>p{max-width:80ch;margin:12px 0;color:#354f5f}
+.agPage .agNote,.pdPage .agNote{background:#e8f5f1;border-radius:5px;color:#173f48;padding:11px 14px;max-width:none;margin:12px 0}
+.agGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(18px,2vw,32px);margin:16px 0 30px}
+.agGrid article{margin:0;align-self:stretch;border-top:2px solid #d4e1e1;padding:20px 0 0;display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.agGrid article h3{font-weight:700;font-size:18px;letter-spacing:normal;line-height:1.3;margin:0 0 13px;color:#123348}
+.agGrid article p{color:#354f5f;line-height:1.5;margin:11px 0 13px;font-size:16px;flex:auto}
+.agGrid article .agModel{width:100%;padding:0;display:block;border:0;min-height:0;height:auto;aspect-ratio:2.1;background:linear-gradient(172deg,#e7eff3,#f5fafc);overflow:hidden;border-radius:2px;cursor:zoom-in}
+.agModel canvas{display:block;width:100%;height:auto;position:static;pointer-events:none;filter:drop-shadow(0 6px 4px #14304421);transition:transform .2s}
+.agGrid article .agModel:hover canvas{transform:scale(1.04)}
+.agActions{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.agActions button,.pdPage .agActions button{font:600 14px/1.3 "Segoe UI",Arial,sans-serif;white-space:normal;min-height:38px;height:auto;padding:8px 10px;color:#17394d;background:white;border-radius:6px;border:1px solid #cbdadc;cursor:pointer}
+.agActions button:hover,.pdPage .agActions button:hover{color:#005e57;background:#e6f5f2;border-color:#7bbab4}
+.agActions button:focus-visible,.agGrid button:focus-visible{outline:3px solid #00746b;outline-offset:2px}
+.pdPage .agGrid .agStudy{align-self:flex-start;background:none;border:none;padding:0;color:#006860;font-weight:600;min-height:30px;margin-top:6px}
+@media(max-width:1080px){.agGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:710px){.agGrid{grid-template-columns:minmax(0,1fr);gap:20px}.agGrid article{padding-top:16px}.agActions button,.pdPage .agActions button{min-height:42px}.agPage>p,.pdPage .agGrid article p{font-size:16px}}
+
+#areaGuide{margin:0;padding:0;border:none;max-width:none}
+#areaGuide h2:focus{outline:none}
+#areaGuide .agPage>p,#areaGuide .agGrid article p{font-size:16px;line-height:1.5}
+</style><script>// Orthographic illustrations from the plant's own meshes. Read geometry only,
+// leaving camera, layers, animation and WebGL context untouched.
+window.AreaGuide=(()=>{
+ const cache=new Map();
+ function draw(canvas,roots,azimuth=.36){
+  const ctx=canvas.getContext('2d'), W=canvas.width,H=canvas.height;
+  const c=Math.cos(azimuth),s=Math.sin(azimuth),u=Math.sin(.32),v=Math.cos(.32);
+  const parts=[];
+  let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
+  function add(o,matrix,mat){
+   const p=o.geometry.attributes.position, xyz=new Float32Array(p.count*3);
+   const e=matrix.elements;
+   for(let i=0,j=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    const X=e[0]*x+e[4]*y+e[8]*z+e[12],Y=e[1]*x+e[5]*y+e[9]*z+e[13],Z=e[2]*x+e[6]*y+e[10]*z+e[14];
+    const h=s*X+c*Z,a=c*X-s*Z,b=u*h-v*Y;
+    xmin=Math.min(a,xmin);xmax=Math.max(a,xmax);ymin=Math.min(b,ymin);ymax=Math.max(b,ymax);
+    xyz[j++]=a;xyz[j++]=b;xyz[j++]=v*h+u*Y;
+   }
+   parts.push([xyz,o.geometry.index?.array,mat.color.getHex()]);
+  }
+  for(const root of new Set(roots.filter(Boolean))){
+   root.updateWorldMatrix(true,true);
+   root.traverse(o=>{
+    const mat=Array.isArray(o.material)?o.material[0]:o.material;
+    if(!o.isMesh||!o.geometry?.attributes?.position||!mat?.color||mat.map&&mat.transparent||mat.opacity<.16)return;
+    if(o.isInstancedMesh){
+     const local=o.matrixWorld.clone();
+     for(let i=0;i<o.count;i++){o.getMatrixAt(i,local);add(o,o.matrixWorld.clone().multiply(local),mat)}
+    }else add(o,o.matrixWorld,mat);
+   });
+  }
+  if(!parts.length)return false;
+  const scale=Math.min(.91*W/(xmax-xmin),.86*H/(ymax-ymin)),ox=(W-(xmin+xmax)*scale)/2,oy=(H-(ymin+ymax)*scale)/2;
+  const frame=ctx.createImageData(W,H),pixels=frame.data,depth=new Float32Array(W*H).fill(-Infinity);
+  for(const [p,ix,color] of parts){
+   for(let i=0;i<p.length;i+=3){p[i]=ox+p[i]*scale;p[i+1]=oy+p[i+1]*scale;p[i+2]*=scale}
+   const R=color>>16,G=color>>8&255,B=color&255;
+   const steel=Math.max(R,G,B)-Math.min(R,G,B)<44&&R>100;
+   const count=ix?ix.length:p.length/3;
+   for(let i=0;i<count;i+=3){
+    const a=ix?3*ix[i]:i*3,b=ix?3*ix[i+1]:a+3,d=ix?3*ix[i+2]:a+6;
+    const x=p[a],y=p[a+1],z=p[a+2],x1=p[b]-x,y1=p[b+1]-y,z1=p[b+2]-z,x2=p[d]-x,y2=p[d+1]-y,z2=p[d+2]-z;
+    const det=x1*y2-y1*x2;
+    if(Math.abs(det)<.0001)continue;
+    const dx=(z1*y2-z2*y1)/det,dy=(x1*z2-x2*z1)/det;
+    const inv=1/Math.sqrt(1+dx*dx+dy*dy);
+    const light=(dx*.53+dy*.78+.33)*inv;
+    const glint=steel?60*Math.pow(Math.max(0,(dx*.41+dy*.21+.88)*inv),18):0;
+    const bright=.68+.34*light+.1*inv;
+    const r=R*bright+glint,g=G*bright+glint+3,bl=B*bright+glint+6;
+    const left=Math.ceil(x+Math.min(0,x1,x2)),right=x+Math.max(0,x1,x2),last=y+Math.max(0,y1,y2);
+    for(let Y=Math.ceil(y+Math.min(0,y1,y2));Y<=last;Y++){
+     for(let X=left;X<=right;X++){
+      const A=((X-x)*y2-(Y-y)*x2)/det;
+      if(A<0||A>1)continue;
+      const B1=((Y-y)*x1-(X-x)*y1)/det;
+      if(B1<0||A+B1>1)continue;
+      const k=Y*W+X,Z=z+A*z1+B1*z2;
+      if(Z<=depth[k])continue;
+      depth[k]=Z;
+      const q=k*4;
+      pixels[q]=r;pixels[q+1]=g;pixels[q+2]=bl;pixels[q+3]=255;
+     }
+    }
+   }
+  }
+  for(let j=W;j<depth.length;j++)if(Number.isFinite(depth[j])&&(depth[j-1]-depth[j]>4||depth[j-W]-depth[j]>4)){
+   for(let i=4*j;i<4*j+3;i++)pixels[i]*=.76;
+  }
+  ctx.putImageData(frame,0,0);
+  return true;
+ }
+ function grid(cards){
+  return '<div class="agGrid">'+cards.map(({area,title,tag,text,study,pid},i)=>`<article>
+   <h3>${area} · ${title}</h3>
+   <button type="button" class="agModel" data-unit="${tag}" aria-label="Locate ${tag} in 3D · ${title}" title="Locate ${tag} in 3D"><canvas width="882" height="420" aria-hidden="true"></canvas></button>
+   <p>${text}</p>
+   <div class="agActions"><button type="button" data-unit="${tag}">Locate ${tag}</button><button type="button" data-pg="2" data-sheet="${i}" aria-label="Process flow diagram · ${title}">Process flow diagram</button>${pid?'<button type="button" data-pid="'+i+'">P&amp;ID '+pid+'</button>':''}</div>
+   ${study?'<button class="agStudy" data-step="'+i+'">Study this step →</button>':''}
+  </article>`).join('')+'</div>';
+ }
+ function images(page,cards,group){
+  let i=0;
+  const canvases=page.querySelectorAll('.agModel canvas');
+  function render(){
+   const canvas=canvases[i];
+   if(!canvas?.isConnected||page.hidden)return;
+   const card=cards[i++],key=card.ids.join('|');
+   if(cache.has(key))canvas.getContext('2d').drawImage(cache.get(key),0,0);
+   else if(draw(canvas,card.ids.map(group),card.angle)){
+    const copy=canvas.cloneNode(false);
+    copy.getContext('2d').drawImage(canvas,0,0);
+    cache.set(key,copy);
+   }
+   if(i<cards.length)requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+ }
+ const button='<button type="button" id="areaTab" aria-controls="areaGuide">Process description</button>';
+ function install({nav,id,intro,basis,note,links,cards,group,go}){
+  const page=document.createElement('section');
+  page.id='areaGuide';page.hidden=true;page.setAttribute('aria-labelledby','agTitle');
+  document.body.append(page);
+  const bar=nav.closest('.vpt-views,#workbar')||nav;
+  const resize=()=>page.style.setProperty('--guide-top',Math.max(bar.getBoundingClientRect().bottom,nav.getBoundingClientRect().bottom)+'px');
+  const ro=new ResizeObserver(resize);ro.observe(bar);ro.observe(nav);ro.observe(document.querySelector('header'));
+  const tab=()=>nav.querySelector('#areaTab');
+  function sync(){
+   const active=!page.hidden;
+   if(!tab())return;
+   tab().setAttribute('aria-current',active?'page':'false');
+   const picker=bar.querySelector('.view-picker');
+   if(picker)picker.selectedIndex=active?1:[...nav.querySelectorAll('button')].findIndex(b=>b.classList.contains('on'));
+  }
+  new MutationObserver(sync).observe(nav,{childList:true});
+  function show(){
+   if(!page.firstChild){
+    page.innerHTML=`<div class="agPage"><div class="agKicker">${id} · Reference case</div>
+      <h2 id="agTitle" tabindex="-1">Process description</h2><p>${intro}</p>
+      <p><strong>Reference basis</strong> · ${basis}</p><p class="agNote">${note}</p>
+      <div class="agActions">${links.map(([key,label])=>'<button type="button" data-link="'+key+'">'+label+'</button>').join('')}</div>
+      ${grid(cards)}</div>`;
+   }
+   page.hidden=false;document.body.dataset.areaGuide='open';sync();resize();page.scrollTop=0;
+   if(location.hash!=='#process')history.replaceState(history.state,'',location.pathname+location.search+'#process');
+   images(page,cards,group);
+   page.querySelector('h2').focus({preventScroll:true});
+  }
+  function hide(){
+   if(page.hidden)return;
+   page.hidden=true;delete document.body.dataset.areaGuide;sync();
+   if(location.hash==='#process')history.replaceState(history.state,'',location.pathname+location.search);
+  }
+  nav.addEventListener('click',e=>{
+   const b=e.target.closest('button');
+   if(!b)return;
+   if(b===tab()){e.stopImmediatePropagation();show()}else hide();
+  },true);
+  document.querySelector('header')?.addEventListener('click',e=>{if(e.target.closest('button:not(#full,#dots,#arrows,#run)'))hide()},true);
+  page.addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b)return;
+   const {unit,sheet,link}=b.dataset;
+   hide();if(b.dataset.pid!=null)return go("pid",cards[b.dataset.pid]);go(unit?'unit':sheet!=null?'pfd':link,unit||cards[+sheet]);
+  });
+  window.addEventListener('hashchange',()=>location.hash==='#process'?show():hide());
+  if(location.hash==='#process')show();
+ }
+ return {grid,images,install,button};
+})();
+</script><header><a class="back" href="../tracks/virtual-plant-tour.html">ChemEverse<strong>Virtual Plant Tour</strong></a><svg viewBox="0 0 36 36" width="44" height="44" fill="none" stroke="white" stroke-width="1.6"><path d="M18 3 32 11 32 26 18 33 4 26 4 11Z M4 11 18 19 32 11 M18 19V33 M18 3V19 L4 26 M18 19 32 26"/><circle cx="18" cy="19" r="3" fill="white"/></svg><div><h1>MOF-01 &nbsp;/&nbsp; Mg-MOF-74 synthesis</h1></div><div class=grow></div><button id="lessons">Experiments</button><a class="dl" href="../downloads/MOF01.zip" download>Offline study pack (.zip)</a><select id=route aria-label="Synthesis route"><option value="0">Solvothermal</option><option value="1">Liquid-assisted grinding</option><option value="2">Aqueous reflux</option></select><select id=scale aria-label="Annual production target"><option value=".2">50 t/y · 1 cell</option><option value=".4">100 t/y · 1 cell</option><option value=".8">200 t/y · 1 cell</option><option value="1">250 t/y · 1 cell</option><option value="2">500 t/y · 2 cells</option><option value="4">1,000 t/y · 4 cells</option><option value="10">2,500 t/y · 10 cells</option></select><button id=full title="Full screen">⛶</button></header>
 <nav id=nav aria-label="Plant views"><button id=inspect>Inspect</button></nav><div id=kpis></div><div id=moneyStrip></div><div id=econNav hidden></div><div id=tools class=bar></div>
 <div id=conversion hidden></div><main><div id=stage><div id=world></div><div class=float id=hint>Drag to orbit &nbsp; · &nbsp; Wheel to zoom &nbsp; · &nbsp; Right-drag to pan &nbsp; · &nbsp; Double-click to focus</div><div id=alarm hidden></div><div id=labels></div><div id=siteTags hidden></div><div id=key class=float></div><div id=legend hidden></div><div id=zoom><button id=plus>+</button><button id=minus>−</button><button id=home title="Fit plant">⌂</button></div><div id=tip hidden></div><div id=doc hidden></div></div><aside id=info></aside></main>
 <div id=schedule></div><div class=row id=runbar><select id=lot></select><select id=fault><option value=0>Normal</option><option value=1>Cooling failure</option><option value=2>Drive trip</option><option value=3>High T/P</option><option value=4>ESD</option></select><button class=primary id=play>▶ Run batch</button><button id=reset>↺</button><select id=speed><option value=".25">15 min/s</option><option selected value="1">1 h/s</option><option value="3">3 h/s</option></select><b id=clock></b><input type=range min=0 max=44 step=.01 value=0 id=time><b id=accrue></b><b id=phase></b></div>
@@ -5421,6 +5602,11 @@ function showDescription(){
    'If liquid arrives faster than SR-501 can process it, inventory rises in V-501. The scheduler may delay a new lot to preserve receiver capacity. Experiment 8 tests a recovery outage.']
  ];
  const current=steps[descriptionStep],letters=['Feed preparation','Synthesis','Filtration and washing','Drying and activation','Pellet production','Recovery and recycle'];
+ const cards=steps.map((step,j)=>({
+  area:[100,200,300,400,400,500][j],title:letters[j],tag:step[2][j===1&&!l.lg&&!l.aq?2:0],
+  ids:step[2],text:step[1],study:true
+ }));
+
  const index=j=>String(j+1).padStart(2,'0');
  const shortcuts=[1,l.aq?5:l.lg?4:1,11,7,9,8],lesson=shortcuts[descriptionStep];
  const rate=re.possible*l.Q/1000,lots=re.requested*re.cells,wanted=lots*l.Q/1000;
@@ -5435,6 +5621,9 @@ function showDescription(){
  <div class="pdHeading"><div><div class="pdKicker">MOF-01 &nbsp; / &nbsp; ${heading}</div><h2>Process Description</h2>
  <p>Follow one ${num(l.Q,0)} kg lot of dry Mg-MOF-74 from feed to pellets. At ${num(cfg.load,0)}% demand, the campaign schedules ${num(re.possible,0)} of ${num(lots,0)} requested lots across ${re.cells===1?'one cell':re.cells+' cells'}.${wanted>rate&&!re.blocked?' The shortfall against demand is '+num(wanted-rate,2)+' t/y.':''}</p></div>
  ${readings(stats)}</div>${note}
+ <p class="agNote">Select an area preview to locate its equipment in 3D. Choose <strong>Study this step</strong> for the lot balance, a question and a related experiment.</p>
+ <div class="agActions"><button data-pg="1">Block diagram</button><button data-pg="4">Streams</button><button data-pg="10">Campaign</button></div>
+ ${AreaGuide.grid(cards)}
  <div class="pdGrid"><div class="pdSteps" role="group" aria-label="Process steps">
  ${letters.map((name,j)=>`<button data-step="${j}" aria-current="${j===descriptionStep?'step':'false'}"><span>${index(j)}</span>${name}</button>`).join('')}
  </div>
@@ -5450,7 +5639,7 @@ function showDescription(){
  <div class="pdActions"><button data-pg="2">View PFD</button><button data-pg="4">Streams</button><button data-pg="10">Campaign</button>${held?'<button id="pdValves">Return to valves</button>':'<button data-trial="'+lesson+'" aria-describedby="pdPreset">Open experiment '+index(lesson-1)+'</button>'}
  <button class="pdNext" data-step="${(descriptionStep+1)%6}">${descriptionStep===5?'Back to feed':'Next step'} →</button></div>
  </div></div></div>`;
- const change=j=>{descriptionStep=j;showDescription();se.scrollTop=0;const title=se.querySelector('h3');title.focus({preventScroll:true});if(title.getBoundingClientRect().bottom+48>se.getBoundingClientRect().bottom)title.scrollIntoView({block:'start'})};
+ AreaGuide.images(se,cards,id=>Ke[id]);const change=j=>{descriptionStep=j;showDescription();se.querySelector('.pdGrid').scrollIntoView({block:'start'});const title=se.querySelector('.pdBody h3');title.focus({preventScroll:true});if(title.getBoundingClientRect().bottom+48>se.getBoundingClientRect().bottom)title.scrollIntoView({block:'start'})};
  se.querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>change(+btn.dataset.step));
  F('pdStep').onchange=ev=>change(+ev.target.value);
  se.querySelectorAll('[data-unit]').forEach(btn=>btn.onclick=()=>{
@@ -5458,7 +5647,13 @@ function showDescription(){
   if(St){os=1;ls(false)}Zt=0;$t=false;Rn=false;Ce=false;bn=true;jn=false;tn=false;Be=id;
   bt(0);An(id);Ds(id)
  });
- se.querySelectorAll('[data-pg]').forEach(btn=>btn.onclick=()=>bt(+btn.dataset.pg));
+ se.querySelectorAll('[data-pg]').forEach(btn=>btn.onclick=()=>{
+   if(btn.dataset.sheet!=null){
+    const prefix='PFD-'+cards[+btn.dataset.sheet].area;
+    e.draw=Math.max(0,S.filter(t=>t[0].startsWith('PFD')).findIndex(t=>t[0].startsWith(prefix)));
+   }
+   bt(+btn.dataset.pg);
+  });
  if(held)F('pdValves').onclick=()=>currentPlant141.valves();else se.querySelector('[data-trial]').onclick=()=>selectLab(lesson)
 }
 
