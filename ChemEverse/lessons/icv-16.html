@@ -1,0 +1,2285 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ICV16 · Segment objects with deep learning · ChemEverse</title><link rel="stylesheet" href="../icv/assets/style.css"><link rel="stylesheet" href="../icv/assets/vision.css"><link rel="stylesheet" href="../icv/assets/equations.css"></head><body data-n="16"><header class="top" data-astro-cid-hkbrpulz=""><div class="wrap" data-astro-cid-hkbrpulz=""><a class="brand" href="../index.html" data-astro-cid-hkbrpulz=""><svg viewBox="0 0 34 34" aria-hidden="true" data-astro-cid-hkbrpulz=""><rect x="1" y="1" width="32" height="32" rx="8" fill="var(--line)" data-astro-cid-hkbrpulz=""></rect><path d="M8 24V12m0 6h7a5 5 0 0 0 0-10M15 24h11M26 24V10" stroke="var(--paper)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-hkbrpulz=""></path><circle cx="26" cy="10" r="2.6" fill="var(--hot)" data-astro-cid-hkbrpulz=""></circle></svg><span data-astro-cid-hkbrpulz=""><b data-astro-cid-hkbrpulz="">ChemEverse</b><small data-astro-cid-hkbrpulz="">by Chmltech Academy</small></span></a><nav class="nav" aria-label="Main" data-astro-cid-hkbrpulz=""><a href="../index.html#tracks" data-astro-cid-hkbrpulz="">Tracks</a><a href="../index.html#paths" data-astro-cid-hkbrpulz="">Learning paths</a><a href="../patterns.html" data-astro-cid-hkbrpulz="">Problem patterns</a><a href="#search" aria-haspopup="dialog" aria-controls="search" data-astro-cid-hkbrpulz="">My learning</a></nav><button class="search-btn ghost" type="button" id="open-search" aria-haspopup="dialog" data-astro-cid-hkbrpulz="">Search <kbd data-astro-cid-hkbrpulz="">Ctrl K</kbd></button><button class="theme-btn ghost" type="button" id="theme" aria-label="Switch light or dark theme" data-astro-cid-hkbrpulz=""><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" data-astro-cid-hkbrpulz=""><path d="M14.5 11.2A6.5 6.5 0 0 1 6.8 3.5a6.5 6.5 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" data-astro-cid-hkbrpulz=""></path></svg></button></div></header><dialog class="search" id="search" aria-label="Search lessons" data-astro-cid-hkbrpulz=""><form method="dialog" id="search-form" data-astro-cid-hkbrpulz=""><input id="q" type="search" placeholder="Search ICV lessons…" autocomplete="off" aria-label="Search" data-astro-cid-hkbrpulz=""><button class="ghost" type="submit" value="close" data-astro-cid-hkbrpulz="">Close</button></form><ol id="results" aria-live="polite" data-astro-cid-hkbrpulz=""></ol></dialog><main data-astro-cid-hkbrpulz="" id="reader"><div class="lgrid" data-astro-cid-ivjjushy=""><aside class="side" aria-label="ICV lessons" data-track="icv" data-noindex="" data-astro-cid-ivjjushy=""><a class="back" href="../index.html#tracks" data-astro-cid-ivjjushy="">‹ All tracks</a><a class="tname" href="../tracks/icv.html" data-astro-cid-ivjjushy=""><span class="ticon" aria-hidden="true" data-astro-cid-ivjjushy=""><svg width="18" height="18" viewBox="0 0 18 18" data-astro-cid-ivjjushy=""><path d="M3 15V7l4 3V7l4 3V3h3v12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" data-astro-cid-ivjjushy=""></path></svg></span><b data-astro-cid-ivjjushy="">Industrial Computer Vision for Chemical Engineers</b></a><div class="tprog" data-astro-cid-ivjjushy=""><span class="bar" data-astro-cid-ivjjushy=""><i id="tbar" data-astro-cid-ivjjushy=""></i></span><span id="tcount" data-astro-cid-ivjjushy="">0/20</span></div><button type="button" class="side-toggle ghost" aria-expanded="false" aria-controls="lesson-list">Lessons in this track</button><div class="side-list" id="lesson-list"><details open><summary>Image formation and calibration</summary><ul><li data-code="ICV01"><a href="../lessons/icv-01.html"><i class="dot"></i>How a camera measures a process</a></li><li data-code="ICV02"><a href="../lessons/icv-02.html"><i class="dot"></i>Pixels, resolution and field of view</a></li><li data-code="ICV03"><a href="../lessons/icv-03.html"><i class="dot"></i>Optics, focus and illumination</a></li><li data-code="ICV04"><a href="../lessons/icv-04.html"><i class="dot"></i>Calibration and measurement uncertainty</a></li></ul></details><details open><summary>From pixels to objects</summary><ul><li data-code="ICV05"><a href="../lessons/icv-05.html"><i class="dot"></i>Image intensity, colour and histograms</a></li><li data-code="ICV06"><a href="../lessons/icv-06.html"><i class="dot"></i>Convolution, filtering and noise reduction</a></li><li data-code="ICV07"><a href="../lessons/icv-07.html"><i class="dot"></i>Thresholding and image segmentation</a></li><li data-code="ICV08"><a href="../lessons/icv-08.html"><i class="dot"></i>Edges, morphology and connected objects</a></li></ul></details><details open><summary>Process measurements</summary><ul><li data-code="ICV09"><a href="../lessons/icv-09.html"><i class="dot"></i>Measure particle size and shape</a></li><li data-code="ICV10"><a href="../lessons/icv-10.html"><i class="dot"></i>Build particle size distributions</a></li><li data-code="ICV11"><a href="../lessons/icv-11.html"><i class="dot"></i>Track bubbles, droplets and particles</a></li><li data-code="ICV12"><a href="../lessons/icv-12.html"><i class="dot"></i>Measure liquid levels, foam and settling</a></li></ul></details><details open class="here"><summary>Learning from images</summary><ul><li data-code="ICV13"><a href="../lessons/icv-13.html"><i class="dot"></i>Build an industrial image dataset</a></li><li data-code="ICV14"><a href="../lessons/icv-14.html"><i class="dot"></i>Understand convolutional neural networks</a></li><li data-code="ICV15"><a href="../lessons/icv-15.html"><i class="dot"></i>Detect and classify objects</a></li><li data-code="ICV16"><a href="../lessons/icv-16.html" aria-current="page"><i class="dot"></i>Segment objects with deep learning</a></li></ul></details><details open><summary>Validation and deployment</summary><ul><li data-code="ICV17"><a href="../lessons/icv-17.html"><i class="dot"></i>Evaluate accuracy and measurement uncertainty</a></li><li data-code="ICV18"><a href="../lessons/icv-18.html"><i class="dot"></i>Detect defects and abnormal conditions</a></li><li data-code="ICV19"><a href="../lessons/icv-19.html"><i class="dot"></i>Integrate vision with industrial data systems</a></li><li data-code="ICV20"><a href="../lessons/icv-20.html"><i class="dot"></i>Defend an image-based measurement system</a></li></ul></details></div></aside><div class="lmain" data-astro-cid-ivjjushy=""><div class="crumb"><a href="../tracks/icv.html">Industrial Computer Vision for Chemical Engineers</a><span>/</span><span id="modName">Learning from images</span></div><h1 id="heading">Segment objects with deep learning</h1><p class="lede" id="lede">A segmentation model colours almost every crystal pixel correctly, yet the reported median diameter jumps when the slurry becomes crowded. How could an excellent pixel score hide a particle-count error?</p><div class="meta"><span class="lvl Advanced" id="level">Advanced</span><span>120 min</span><span id="position">Lesson 16 of 20</span><a id="jump" href="#check">Quick check</a><button class="ghost" id="save-lesson">Bookmark</button></div><article class="lesson" data-track="icv" data-slug="icv-16" id="sample"><section class="lpart" id="concept"><div class="phead"><span class="tag" aria-hidden="true">1</span><h2>Concept · Choose the output representation</h2></div><div class="pbody"><details class="goals" open><summary>Learning objectives</summary><ul><li>Distinguish a class mask from a map of individual objects.</li><li>Trace a feature through an encoder, decoder and skip connection.</li><li>Derive Dice overlap from pixel counts.</li><li>Quantify diameter bias when two particles are merged.</li><li>Estimate the diameter error created by one false bridge.</li></ul></details><p>A semantic segmentation model labels each pixel by class, such as crystal or liquid. An instance model also gives each crystal its own identity within the image. Adjacent crystals can share one connected foreground region. </p><p>o train an instance model, supply separate contours or suitable instance supervision. Define how a reader should mark contacts, occluded edges and uncertain pixels. Never infer a hidden surface from a visible outline without stating the shape model.</p><figure class="plant-schem"><h3>One bridge changes the object count</h3><button class="art" aria-label="Enlarge illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 192" role="img" aria-label="One bridge changes the object count"><rect width="450" height="192" fill="#fafcff" rx="10"/><rect x="24" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="44" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="64" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="84" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="104" y="44" width="19" height="19" rx="1" fill="#e7efff" stroke="none"/><rect x="124" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="144" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="164" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="184" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="24" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="44" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="64" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="84" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="104" y="64" width="19" height="19" rx="1" fill="#e7efff" stroke="none"/><rect x="124" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="144" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="164" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="184" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="24" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="44" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="64" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="84" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="104" y="84" width="19" height="19" rx="1" fill="#e7efff" stroke="none"/><rect x="124" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="144" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="164" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="184" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="24" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="44" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="64" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="84" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="104" y="104" width="19" height="19" rx="1" fill="#e7efff" stroke="none"/><rect x="124" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="144" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="164" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="184" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><text x="114" y="151" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">Two reference objects</text><rect x="248" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="268" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="288" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="308" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="328" y="44" width="19" height="19" rx="1" fill="#e7efff" stroke="none"/><rect x="348" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="368" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="388" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="408" y="44" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="248" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="268" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="288" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="308" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="328" y="64" width="19" height="19" rx="1" fill="#b3440c" stroke="none"/><rect x="348" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="368" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="388" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="408" y="64" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="248" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="268" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="288" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="308" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="328" y="84" width="19" height="19" rx="1" fill="#e7efff" stroke="none"/><rect x="348" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="368" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="388" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="408" y="84" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="248" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="268" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="288" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="308" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="328" y="104" width="19" height="19" rx="1" fill="#e7efff" stroke="none"/><rect x="348" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="368" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="388" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><rect x="408" y="104" width="19" height="19" rx="1" fill="#2342bd" stroke="none"/><text x="338" y="151" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">One predicted region</text></svg></button><figcaption>Each square holds 16 foreground pixels. Adding just one connecting pixel merges two components into one under four-connectivity, while Dice remains 64/65 or 98.5%.</figcaption></figure><h3>Combine context with position</h3><p>In an encoder–decoder network the encoder extracts features while progressively reducing spatial resolution. A deep feature can use a large neighbourhood to distinguish a crystal face from an isolated reflection. The decoder upsamples coarse features to a finer grid. A skip connection transfers high-resolution features from an earlier layer to the matching decoder scale. </p><p>he decoder can use these features to restore boundary detail, but the camera still limits the available information. For example, two successive halvings of a 64 × 64 field give 32 × 32 and then 16 × 16 feature maps. Upsampling back to 32 × 32 allows the decoder to combine the enlarged map with the earlier 32 × 32 features at aligned coordinates. A second upsampling stage can return a score for each original pixel.</p><h3>Turn scores into regions</h3><p>A binary model can predict a foreground score for each pixel. During training, pixelwise cross-entropy penalises individual errors and a soft overlap term can emphasise the relatively scarce foreground. A soft Dice term uses continuous scores in place of binary predictions. Choose the score cutoff using validation images. Freeze it before evaluating the resulting binary masks on independent test batches. </p><p> separate boundary predictor or a seeded splitting method can propose instances. Record any edits, smoothing and minimum-area rule. For one soft Dice convention, add predicted scores at true foreground locations and double that sum. Divide by the sum of all predicted scores plus the number of true foreground pixels. A hard decision replaces each score by zero or one. Document the formula because different loss implementations handle empty masks differently.</p><h3>Score the intended quantity</h3><p>For projected solids coverage, compare foreground area over the same valid field. For size distributions, match predicted instances to independent annotations. Count splits, merges and missed crystals. Compare sizes of the matched objects and separately report how often small objects disappear. A low error among easy matches can coexist with strong selection bias.</p><aside class="note2"><strong>Counterexample</strong><p>Two labelled crystals touch along an edge. A single combined mask covers exactly the same foreground pixels. Semantic overlap is perfect, yet the count falls from two to one and the reported size increases.</p></aside><section class="case83" id="decision"><h3>Which segmentation score hides the missing fine?</h3><p>One field contains a 1,000-pixel crystal and another contains a 10-pixel fine. A segmenter recovers every pixel of the large crystal, misses the fine and adds no false pixels. Should the team accept a pooled Dice score above 0.99?</p><details><summary>Check the calculation</summary><p>Pool the pixels first and the Dice score is 2,000 / (2,000 + 10) = 0.995. Give each field equal weight and the mean of the two scores is (1 + 0) / 2 = 0.50. Only one of two objects was found, so object recall is 50%.</p><div class="take83"><strong>Engineering decision</strong><p>If fine crystals indicate new nucleation, the pooled score hides precisely the failure the process team needs to see. Report recall by size class alongside pixel overlap. Define a separate convention for fields where both masks are empty.</p></div></details></section><section class="case81" id="field"><span class="eyebrow">Instance segmentation</span><h3>How much can one false bridge change the inferred size?</h3><p>A semantic network assigns each pixel to a class. A U-Net-style decoder can restore fine spatial information from earlier feature maps through skip connections. A detector with a mask head can predict a separate mask for each candidate object. The resulting masks can still miss contacts in crowded fields. The learning objective and the final measurement need separate tests.</p><p>Let two true objects contain N foreground pixels in total. Suppose all N are recovered and a thin false bridge adds b extra pixels. The Dice numerator is twice N and the denominator adds b. Now compute the equivalent diameter of the single connected prediction relative to one original object. The square root appears because diameter scales with the square root of area.</p><div class="mathline math831" role="img" aria-label="D = 2N/(2N + b). dₘ/d₁ = √[2(N + b)/N]"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:4.5000em" viewBox="0 0 108 42" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m16-0-0-figure_1">
+  <g id="m16-0-0-patch_1">
+   <path d="M 0 42 
+L 108 42 
+L 108 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m16-0-0-text_1">
+   <!-- $D=\dfrac{2N}{2N+b}$ -->
+   <g transform="translate(0 26) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m16-0-0-STIXGeneral-Italic-44" d="M 838 4179 
+L 2611 4179 
+Q 3469 4179 3974 3731 
+Q 4480 3283 4480 2458 
+Q 4480 1325 3456 531 
+Q 2778 0 1594 0 
+L -51 0 
+L -51 102 
+Q 224 154 310 230 
+Q 397 307 474 589 
+L 1254 3437 
+Q 1325 3686 1325 3814 
+Q 1325 3949 1222 4009 
+Q 1120 4070 838 4077 
+L 838 4179 
+z
+M 1984 3738 
+L 1229 1037 
+Q 1088 525 1088 429 
+Q 1088 192 1523 192 
+Q 2470 192 3066 768 
+Q 3398 1088 3584 1597 
+Q 3770 2106 3770 2611 
+Q 3770 3386 3270 3763 
+Q 2970 3987 2432 3987 
+Q 2227 3987 2128 3939 
+Q 2029 3891 1984 3738 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-0-STIXGeneral-Regular-32" d="M 3034 877 
+L 2688 0 
+L 186 0 
+L 186 77 
+L 1325 1286 
+Q 1773 1754 1965 2144 
+Q 2157 2534 2157 2950 
+Q 2157 3379 1920 3616 
+Q 1683 3853 1267 3853 
+Q 922 3853 720 3673 
+Q 518 3494 326 3021 
+L 192 3053 
+Q 301 3648 630 3987 
+Q 960 4326 1523 4326 
+Q 2054 4326 2380 4006 
+Q 2707 3686 2707 3200 
+Q 2707 2477 1888 1613 
+L 832 486 
+L 2330 486 
+Q 2541 486 2665 569 
+Q 2790 653 2944 915 
+L 3034 877 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-0-STIXGeneral-Italic-4e" d="M 4653 4179 
+L 4653 4077 
+Q 4480 4038 4413 4016 
+Q 4346 3994 4266 3882 
+Q 4186 3770 4144 3635 
+Q 4102 3501 4000 3149 
+L 3066 -96 
+L 2950 -96 
+L 1478 3424 
+L 749 723 
+Q 691 525 691 378 
+Q 691 243 790 182 
+Q 890 122 1139 102 
+L 1139 0 
+L -128 0 
+L -128 102 
+Q 147 141 262 304 
+Q 378 467 550 1075 
+L 1299 3731 
+Q 1152 4077 749 4077 
+L 749 4179 
+L 1773 4179 
+L 3098 986 
+L 3776 3469 
+Q 3827 3648 3827 3750 
+Q 3827 3923 3740 3987 
+Q 3654 4051 3386 4077 
+L 3386 4179 
+L 4653 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-0-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-0-STIXGeneral-Italic-62" d="M 1043 1856 
+L 1050 1856 
+Q 1370 2387 1654 2604 
+Q 1939 2822 2285 2822 
+Q 2618 2822 2822 2617 
+Q 3027 2413 3027 2054 
+Q 3027 1562 2726 1062 
+Q 2426 563 1942 246 
+Q 1459 -70 979 -70 
+Q 685 -70 416 32 
+Q 147 134 147 269 
+L 147 307 
+L 1056 3654 
+Q 1114 3885 1114 3955 
+Q 1114 4058 1053 4080 
+Q 992 4102 704 4115 
+L 704 4224 
+Q 1184 4282 1683 4371 
+L 1715 4339 
+L 1581 3814 
+L 1043 1856 
+z
+M 2483 1958 
+Q 2483 2509 2035 2509 
+Q 1594 2509 1158 1773 
+Q 954 1427 826 1008 
+Q 698 589 698 294 
+Q 698 77 992 77 
+Q 1414 77 1779 454 
+Q 2074 762 2278 1187 
+Q 2483 1613 2483 1958 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m16-0-0-STIXGeneral-Italic-44" transform="translate(0 0.109375)"/>
+    <use xlink:href="#m16-0-0-STIXGeneral-Regular-3d" transform="translate(86.639978 0.109375)"/>
+    <use xlink:href="#m16-0-0-STIXGeneral-Regular-32" transform="translate(243.579959 39.40625)"/>
+    <use xlink:href="#m16-0-0-STIXGeneral-Italic-4e" transform="translate(293.579944 39.40625)"/>
+    <use xlink:href="#m16-0-0-STIXGeneral-Regular-32" transform="translate(169.579959 -61.640625)"/>
+    <use xlink:href="#m16-0-0-STIXGeneral-Italic-4e" transform="translate(219.579944 -61.640625)"/>
+    <use xlink:href="#m16-0-0-STIXGeneral-Regular-2b" transform="translate(300.719937 -61.640625)"/>
+    <use xlink:href="#m16-0-0-STIXGeneral-Italic-62" transform="translate(383.659918 -61.640625)"/>
+    <path fill="currentColor" d="M 169.579959 12.90625 
+L 169.579959 19.15625 
+L 433.659903 19.15625 
+L 433.659903 12.90625 
+L 169.579959 12.90625 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:6.8333em" viewBox="0 0 164 57" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m16-0-1-figure_1">
+  <g id="m16-0-1-patch_1">
+   <path d="M 0 57 
+L 164 57 
+L 164 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m16-0-1-text_1">
+   <!-- $\dfrac{d_m}{d_1}=\sqrt{\dfrac{2(N+b)}{N}}$ -->
+   <g transform="translate(0 39) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m16-0-1-STIXGeneral-Italic-64" d="M 3334 4371 
+L 3373 4333 
+L 3123 3360 
+L 2739 1958 
+Q 2323 429 2323 384 
+Q 2323 256 2438 256 
+Q 2522 256 2614 336 
+Q 2707 416 2963 710 
+L 3040 646 
+Q 2547 -83 2099 -83 
+Q 1978 -83 1907 -6 
+Q 1837 70 1837 205 
+Q 1837 397 1920 774 
+Q 1645 307 1379 118 
+Q 1114 -70 781 -70 
+Q 461 -70 278 125 
+Q 96 320 96 678 
+Q 96 1440 713 2131 
+Q 1331 2822 1965 2822 
+Q 2163 2822 2256 2732 
+Q 2349 2643 2381 2451 
+L 2387 2451 
+L 2675 3494 
+Q 2765 3808 2765 3949 
+Q 2765 4051 2694 4076 
+Q 2624 4102 2355 4115 
+L 2355 4224 
+Q 2848 4269 3334 4371 
+z
+M 2278 2310 
+Q 2278 2477 2185 2576 
+Q 2093 2675 1978 2675 
+Q 1677 2675 1395 2381 
+Q 1075 2042 864 1571 
+Q 653 1101 653 704 
+Q 653 486 752 361 
+Q 851 237 1024 237 
+Q 1312 237 1606 550 
+Q 1901 864 2089 1350 
+Q 2278 1837 2278 2310 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-1-STIXGeneral-Italic-6d" d="M 4506 672 
+L 4474 627 
+Q 3981 -58 3552 -58 
+Q 3296 -58 3296 237 
+Q 3296 333 3379 659 
+L 3750 2112 
+Q 3795 2291 3795 2355 
+Q 3795 2413 3756 2451 
+Q 3718 2490 3667 2490 
+Q 3366 2490 2829 1741 
+Q 2592 1408 2457 1072 
+Q 2323 736 2138 0 
+L 1658 0 
+L 1830 595 
+Q 2266 2099 2266 2330 
+Q 2266 2490 2125 2490 
+Q 1965 2490 1702 2237 
+Q 1440 1984 1171 1574 
+Q 1011 1325 899 1043 
+Q 787 762 557 0 
+L 77 0 
+L 352 922 
+Q 704 2093 704 2381 
+Q 704 2522 442 2522 
+L 282 2522 
+L 282 2624 
+L 1318 2822 
+L 1338 2810 
+L 966 1472 
+Q 1798 2822 2374 2822 
+Q 2560 2822 2659 2720 
+Q 2758 2618 2758 2438 
+Q 2758 2195 2502 1466 
+Q 2842 2003 3069 2275 
+Q 3296 2547 3526 2694 
+Q 3731 2822 3930 2822 
+Q 4102 2822 4201 2710 
+Q 4301 2598 4301 2419 
+Q 4301 2336 4282 2240 
+L 3846 634 
+Q 3782 390 3782 346 
+Q 3782 243 3859 243 
+Q 4000 243 4275 582 
+L 4410 749 
+L 4506 672 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-1-STIXGeneral-Regular-31" d="M 2522 0 
+L 755 0 
+L 755 96 
+Q 1107 115 1235 227 
+Q 1363 339 1363 608 
+L 1363 3482 
+Q 1363 3795 1171 3795 
+Q 1082 3795 883 3718 
+L 710 3654 
+L 710 3744 
+L 1856 4326 
+L 1914 4307 
+L 1914 486 
+Q 1914 275 2042 185 
+Q 2170 96 2522 96 
+L 2522 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-1-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-1-STIXSizeTwoSym-Regular-221a" d="M 7405 13158 
+L 3629 -2586 
+L 3251 -2586 
+L 1651 4019 
+Q 1587 4275 1497 4409 
+Q 1408 4544 1242 4544 
+Q 1030 4544 800 4365 
+L 704 4538 
+L 1875 5350 
+L 2054 5350 
+L 3584 -979 
+L 3629 -979 
+L 7014 13158 
+L 7405 13158 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-1-STIXGeneral-Regular-32" d="M 3034 877 
+L 2688 0 
+L 186 0 
+L 186 77 
+L 1325 1286 
+Q 1773 1754 1965 2144 
+Q 2157 2534 2157 2950 
+Q 2157 3379 1920 3616 
+Q 1683 3853 1267 3853 
+Q 922 3853 720 3673 
+Q 518 3494 326 3021 
+L 192 3053 
+Q 301 3648 630 3987 
+Q 960 4326 1523 4326 
+Q 2054 4326 2380 4006 
+Q 2707 3686 2707 3200 
+Q 2707 2477 1888 1613 
+L 832 486 
+L 2330 486 
+Q 2541 486 2665 569 
+Q 2790 653 2944 915 
+L 3034 877 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-1-STIXGeneral-Regular-28" d="M 1946 -1030 
+L 1869 -1133 
+Q 1126 -710 716 32 
+Q 307 774 307 1613 
+Q 307 3386 1888 4326 
+L 1946 4224 
+Q 1293 3667 1075 3126 
+Q 858 2586 858 1632 
+Q 858 685 1082 96 
+Q 1306 -493 1946 -1030 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-1-STIXGeneral-Italic-4e" d="M 4653 4179 
+L 4653 4077 
+Q 4480 4038 4413 4016 
+Q 4346 3994 4266 3882 
+Q 4186 3770 4144 3635 
+Q 4102 3501 4000 3149 
+L 3066 -96 
+L 2950 -96 
+L 1478 3424 
+L 749 723 
+Q 691 525 691 378 
+Q 691 243 790 182 
+Q 890 122 1139 102 
+L 1139 0 
+L -128 0 
+L -128 102 
+Q 147 141 262 304 
+Q 378 467 550 1075 
+L 1299 3731 
+Q 1152 4077 749 4077 
+L 749 4179 
+L 1773 4179 
+L 3098 986 
+L 3776 3469 
+Q 3827 3648 3827 3750 
+Q 3827 3923 3740 3987 
+Q 3654 4051 3386 4077 
+L 3386 4179 
+L 4653 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-1-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-1-STIXGeneral-Italic-62" d="M 1043 1856 
+L 1050 1856 
+Q 1370 2387 1654 2604 
+Q 1939 2822 2285 2822 
+Q 2618 2822 2822 2617 
+Q 3027 2413 3027 2054 
+Q 3027 1562 2726 1062 
+Q 2426 563 1942 246 
+Q 1459 -70 979 -70 
+Q 685 -70 416 32 
+Q 147 134 147 269 
+L 147 307 
+L 1056 3654 
+Q 1114 3885 1114 3955 
+Q 1114 4058 1053 4080 
+Q 992 4102 704 4115 
+L 704 4224 
+Q 1184 4282 1683 4371 
+L 1715 4339 
+L 1581 3814 
+L 1043 1856 
+z
+M 2483 1958 
+Q 2483 2509 2035 2509 
+Q 1594 2509 1158 1773 
+Q 954 1427 826 1008 
+Q 698 589 698 294 
+Q 698 77 992 77 
+Q 1414 77 1779 454 
+Q 2074 762 2278 1187 
+Q 2483 1613 2483 1958 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-0-1-STIXGeneral-Regular-29" d="M 186 4224 
+L 262 4326 
+Q 992 3891 1408 3148 
+Q 1824 2406 1824 1581 
+Q 1824 -166 243 -1133 
+L 186 -1030 
+Q 845 -486 1059 54 
+Q 1274 595 1274 1562 
+Q 1274 2534 1059 3120 
+Q 845 3706 186 4224 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m16-0-1-STIXGeneral-Italic-64" transform="translate(0 52.440625)"/>
+    <use xlink:href="#m16-0-1-STIXGeneral-Italic-6d" transform="translate(49.999985 39.2125) scale(0.7)"/>
+    <use xlink:href="#m16-0-1-STIXGeneral-Italic-64" transform="translate(8 -60.96875)"/>
+    <use xlink:href="#m16-0-1-STIXGeneral-Regular-31" transform="translate(57.999985 -74.196875) scale(0.7)"/>
+    <use xlink:href="#m16-0-1-STIXGeneral-Regular-3d" transform="translate(131.889343 0.78125)"/>
+    <use xlink:href="#m16-0-1-STIXSizeTwoSym-Regular-221a" transform="translate(214.829324 -23.921875) scale(0.875191)"/>
+    <use xlink:href="#m16-0-1-STIXGeneral-Regular-32" transform="translate(325.67933 56.453125)"/>
+    <use xlink:href="#m16-0-1-STIXGeneral-Regular-28" transform="translate(375.679315 56.453125)"/>
+    <use xlink:href="#m16-0-1-STIXGeneral-Italic-4e" transform="translate(408.979303 56.453125)"/>
+    <use xlink:href="#m16-0-1-STIXGeneral-Regular-2b" transform="translate(490.119296 56.453125)"/>
+    <use xlink:href="#m16-0-1-STIXGeneral-Italic-62" transform="translate(573.059277 56.453125)"/>
+    <use xlink:href="#m16-0-1-STIXGeneral-Regular-29" transform="translate(623.059262 56.453125)"/>
+    <use xlink:href="#m16-0-1-STIXGeneral-Italic-4e" transform="translate(457.67933 -57.796875)"/>
+    <path fill="currentColor" d="M 0 13.578125 
+L 0 19.828125 
+L 104.949347 19.828125 
+L 104.949347 13.578125 
+L 0 13.578125 
+z
+"/>
+    <path fill="currentColor" d="M 313.17933 150.5 
+L 313.17933 156.75 
+L 681.35925 156.75 
+L 681.35925 150.5 
+L 313.17933 150.5 
+z
+"/>
+    <path fill="currentColor" d="M 325.67933 13.75 
+L 325.67933 20 
+L 656.35925 20 
+L 656.35925 13.75 
+L 325.67933 13.75 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><table class="symbols"><thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead><tbody><tr><td>D</td><td>Foreground Dice coefficient</td><td>1</td></tr><tr><td>N</td><td>Combined true foreground area of two equal objects</td><td>px²</td></tr><tr><td>b</td><td>Extra connecting area</td><td>px²</td></tr><tr><td>dₘ, d₁</td><td>Merged and original area-equivalent diameters</td><td>µm</td></tr></tbody></table><details class="deeper fieldproof"><summary>Derive the plant model</summary><ol><li>Assume the prediction keeps both equal foreground regions and adds only a bridge of nonnegative area b. Their intersection with the prediction has area N. The sum of mask areas is N + (N + b).</li><li>Dice divides twice the intersection by that sum. Equivalent diameter scales as the positive square root of area. Divide merged area N + b by one original area N/2 before taking the root.</li><li>With N = 32 px² and b = 1 px², Dice is 64/65 = 98.46%. The diameter ratio is √(66/32) = 1.436. One bridge can turn two objects into one.</li></ol></details><p>The landing-page example has N = 32 and b = 1. Dice is 64/65, or 98.46%. With four-connectivity the count falls from two to one. The inferred diameter rises by about 43.6%. At b = 0 the objects are separate, so the merged-object formula does not apply.</p><figure class="inspect conceptlab"><figcaption>Choose a case to highlight its curve. Select a diagram to enlarge it.</figcaption><div class="casebuttons"><button class="datum" aria-pressed="true" style="--tone:#2549be"><i></i>32 px²</button><button class="datum" aria-pressed="false" style="--tone:#b24b12"><i></i>64 px²</button><button class="datum" aria-pressed="false" style="--tone:#07785f"><i></i>128 px²</button></div><div aria-live="polite"><div class="visstate" ><div class="duo"><button class="visimage" aria-label="Enlarge Mask connectivity"><strong>Mask connectivity</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Mask connectivity • 32 px²"><defs><linearGradient id="p16u0s" x2="0" y2="1"><stop offset="0.0" stop-color="#7a8fa8"/><stop offset="0.25" stop-color="#e3edf7"/><stop offset="0.5" stop-color="#fff"/><stop offset="0.75" stop-color="#c5d3e2"/><stop offset="1.0" stop-color="#8599b0"/></linearGradient></defs><defs><linearGradient id="p16u0g" x2="1" y2="0"><stop offset="0.0" stop-color="#aadcef"/><stop offset="0.3333333333333333" stop-color="#f4feff"/><stop offset="0.6666666666666666" stop-color="#c5e7fe"/><stop offset="1.0" stop-color="#8cc4e8"/></linearGradient></defs><defs><linearGradient id="p16u0h" x2="0" y2="1"><stop offset="0.0" stop-color="#3c2454"/><stop offset="0.25" stop-color="#9b2947"/><stop offset="0.5" stop-color="#f34719"/><stop offset="0.75" stop-color="#ffbd36"/><stop offset="1.0" stop-color="#fff2ac"/></linearGradient></defs><rect x="0" y="0" width="340" height="206" rx="9" fill="#f4f8fc" stroke="none" stroke-width="1"/><text x="170" y="194" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#526781">Orange pixel connects both objects</text><rect x="22.0" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="22.0" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="22.0" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="22.0" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="36.666666666666664" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="36.666666666666664" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="36.666666666666664" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="36.666666666666664" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="51.33333333333333" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="51.33333333333333" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="51.33333333333333" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="51.33333333333333" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="66.0" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="66.0" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="66.0" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="66.0" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="80.66666666666666" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="80.66666666666666" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="80.66666666666666" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="80.66666666666666" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="95.33333333333333" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="95.33333333333333" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="95.33333333333333" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="95.33333333333333" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="110.0" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="110.0" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="110.0" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="110.0" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="124.66666666666666" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="124.66666666666666" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="124.66666666666666" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="124.66666666666666" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="139.33333333333331" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="139.33333333333331" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="139.33333333333331" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="139.33333333333331" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><text x="88" y="159" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">Two objects</text><rect x="186.0" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="186.0" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="186.0" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="186.0" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="200.66666666666666" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="200.66666666666666" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="200.66666666666666" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="200.66666666666666" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="215.33333333333334" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="215.33333333333334" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="215.33333333333334" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="215.33333333333334" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="230.0" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="230.0" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="230.0" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="230.0" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="244.66666666666666" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="244.66666666666666" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="244.66666666666666" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#b24b12" stroke="none" stroke-width="1"/><rect x="244.66666666666666" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="259.3333333333333" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="259.3333333333333" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="259.3333333333333" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="259.3333333333333" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="274.0" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="274.0" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="274.0" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="274.0" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="288.66666666666663" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="288.66666666666663" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="288.66666666666663" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="288.66666666666663" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="303.3333333333333" y="58.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="303.3333333333333" y="73.33333333333334" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="303.3333333333333" y="88.0" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="303.3333333333333" y="102.66666666666667" width="13.966666666666667" height="13.966666666666667" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><text x="252" y="159" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">One region</text><text x="170" y="22" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">Reference and predicted masks</text></svg></button><button class="visimage" aria-label="Enlarge selected curve"><strong>Diameter increase (%)</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Diameter increase (%) against Added bridge area (px²) for 32 px²"><rect width="340" height="206" rx="9" fill="white"/><g style="font:500 15px Barlow,sans-serif;text-anchor:middle;fill:#2c3f59"><path d="M51.0 16V159" stroke="#e5ebf2"/><text x="51.0" y="181">1</text><path d="M116.5 16V159" stroke="#e5ebf2"/><text x="116.5" y="181">3</text><path d="M182.0 16V159" stroke="#e5ebf2"/><text x="182.0" y="181">5</text><path d="M247.5 16V159" stroke="#e5ebf2"/><text x="247.5" y="181">7</text><path d="M313.0 16V159" stroke="#e5ebf2"/><text x="313.0" y="181">9</text><path d="M51 159.0H313" stroke="#dde4ef"/><text x="42" y="164.0" style="text-anchor:end">40</text><path d="M51 130.4H313" stroke="#dde4ef"/><text x="42" y="135.4" style="text-anchor:end">45</text><path d="M51 101.8H313" stroke="#dde4ef"/><text x="42" y="106.8" style="text-anchor:end">50</text><path d="M51 73.2H313" stroke="#dde4ef"/><text x="42" y="78.2" style="text-anchor:end">55</text><path d="M51 44.599999999999994H313" stroke="#dde4ef"/><text x="42" y="49.599999999999994" style="text-anchor:end">60</text><path d="M51 16.0H313" stroke="#dde4ef"/><text x="42" y="21.0" style="text-anchor:end">65</text><g opacity="0.34"><polyline fill="none" stroke="#b24b12" stroke-width="2" stroke-dasharray="5 4" points="51.00,144.57 83.75,138.33 116.50,132.13 149.25,125.97 182.00,119.87 214.75,113.80 247.50,107.78 280.25,101.80 313.00,95.86"/><circle cx="51.0" cy="144.5745710541164" r="3" fill="#b24b12"/><circle cx="83.75" cy="138.3275415450619" r="3" fill="#b24b12"/><circle cx="116.5" cy="132.12766145049886" r="3" fill="#b24b12"/><circle cx="149.25" cy="125.973879037122" r="3" fill="#b24b12"/><circle cx="182.0" cy="119.86518110034282" r="3" fill="#b24b12"/><circle cx="214.75" cy="113.80059101675488" r="3" fill="#b24b12"/><circle cx="247.5" cy="107.77916692137163" r="3" fill="#b24b12"/><circle cx="280.25" cy="101.8" r="3" fill="#b24b12"/><circle cx="313.0" cy="95.86221288798806" r="3" fill="#b24b12"/></g><g opacity="0.34"><polyline fill="none" stroke="#07785f" stroke-width="2" stroke-dasharray="5 4" points="51.00,147.72 83.75,144.57 116.50,141.45 149.25,138.33 182.00,135.22 214.75,132.13 247.50,129.05 280.25,125.97 313.00,122.91"/><circle cx="51.0" cy="147.71610655056088" r="3" fill="#07785f"/><circle cx="83.75" cy="144.5745710541164" r="3" fill="#07785f"/><circle cx="116.5" cy="141.44509532843875" r="3" fill="#07785f"/><circle cx="149.25" cy="138.3275415450619" r="3" fill="#07785f"/><circle cx="182.0" cy="135.22177448103804" r="3" fill="#07785f"/><circle cx="214.75" cy="132.12766145049886" r="3" fill="#07785f"/><circle cx="247.5" cy="129.04507223850914" r="3" fill="#07785f"/><circle cx="280.25" cy="125.973879037122" r="3" fill="#07785f"/><circle cx="313.0" cy="122.91395638354678" r="3" fill="#07785f"/></g><g opacity="1"><polyline fill="none" stroke="#2549be" stroke-width="3" stroke-dasharray="none" points="51.00,138.33 83.75,125.97 116.50,113.80 149.25,101.80 182.00,89.96 214.75,78.29 247.50,66.77 280.25,55.39 313.00,44.15"/><circle cx="51.0" cy="138.3275415450619" r="3" fill="#2549be"/><circle cx="83.75" cy="125.973879037122" r="3" fill="#2549be"/><circle cx="116.5" cy="113.80059101675488" r="3" fill="#2549be"/><circle cx="149.25" cy="101.8" r="3" fill="#2549be"/><circle cx="182.0" cy="89.96495816735464" r="3" fill="#2549be"/><circle cx="214.75" cy="78.28879757543643" r="3" fill="#2549be"/><circle cx="247.5" cy="66.76528622902904" r="3" fill="#2549be"/><circle cx="280.25" cy="55.38858919184348" r="3" fill="#2549be"/><circle cx="313.0" cy="44.15323404710267" r="3" fill="#2549be"/></g><path d="M51.0 159V138.3275415450619" stroke="#33435a" stroke-dasharray="3 4"/><circle cx="51.0" cy="138.3275415450619" r="5.5" stroke="white" stroke-width="2" fill="#2549be"/><text x="181" y="201">Added bridge area (px²)</text></g></svg></button></div><div class="reading81"><span>Added bridge area (px²)<b>1</b></span><span>Diameter increase (%)<b>43.61</b></span></div><p class="explain">The prediction joins two 16-pixel objects. A single connecting pixel is sufficient.</p></div><div class="visstate" hidden><div class="duo"><button class="visimage" aria-label="Enlarge Mask connectivity"><strong>Mask connectivity</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Mask connectivity • 64 px²"><defs><linearGradient id="p16u1s" x2="0" y2="1"><stop offset="0.0" stop-color="#7a8fa8"/><stop offset="0.25" stop-color="#e3edf7"/><stop offset="0.5" stop-color="#fff"/><stop offset="0.75" stop-color="#c5d3e2"/><stop offset="1.0" stop-color="#8599b0"/></linearGradient></defs><defs><linearGradient id="p16u1g" x2="1" y2="0"><stop offset="0.0" stop-color="#aadcef"/><stop offset="0.3333333333333333" stop-color="#f4feff"/><stop offset="0.6666666666666666" stop-color="#c5e7fe"/><stop offset="1.0" stop-color="#8cc4e8"/></linearGradient></defs><defs><linearGradient id="p16u1h" x2="0" y2="1"><stop offset="0.0" stop-color="#3c2454"/><stop offset="0.25" stop-color="#9b2947"/><stop offset="0.5" stop-color="#f34719"/><stop offset="0.75" stop-color="#ffbd36"/><stop offset="1.0" stop-color="#fff2ac"/></linearGradient></defs><rect x="0" y="0" width="340" height="206" rx="9" fill="#f4f8fc" stroke="none" stroke-width="1"/><text x="170" y="194" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#526781">Orange pixel connects both objects</text><rect x="22.0" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="22.0" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="22.0" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="22.0" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="29.764705882352942" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="29.764705882352942" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="29.764705882352942" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="29.764705882352942" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="37.529411764705884" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="37.529411764705884" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="37.529411764705884" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="37.529411764705884" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="45.294117647058826" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="45.294117647058826" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="45.294117647058826" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="45.294117647058826" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="53.05882352941177" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="53.05882352941177" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="53.05882352941177" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="53.05882352941177" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="60.8235294117647" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="60.8235294117647" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="60.8235294117647" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="60.8235294117647" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="68.58823529411765" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="68.58823529411765" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="68.58823529411765" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="68.58823529411765" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="76.35294117647058" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="76.35294117647058" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="76.35294117647058" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="76.35294117647058" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="84.11764705882354" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="84.11764705882354" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="84.11764705882354" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="84.11764705882354" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="91.88235294117646" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="91.88235294117646" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="91.88235294117646" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="91.88235294117646" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="99.6470588235294" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="99.6470588235294" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="99.6470588235294" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="99.6470588235294" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="107.41176470588235" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="107.41176470588235" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="107.41176470588235" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="107.41176470588235" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="115.17647058823529" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="115.17647058823529" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="115.17647058823529" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="115.17647058823529" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="122.94117647058823" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="122.94117647058823" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="122.94117647058823" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="122.94117647058823" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="130.70588235294116" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="130.70588235294116" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="130.70588235294116" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="130.70588235294116" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="138.47058823529412" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="138.47058823529412" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="138.47058823529412" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="138.47058823529412" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="146.23529411764707" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="146.23529411764707" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="146.23529411764707" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="146.23529411764707" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><text x="88" y="159" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">Two objects</text><rect x="186.0" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="186.0" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="186.0" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="186.0" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="193.76470588235293" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="193.76470588235293" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="193.76470588235293" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="193.76470588235293" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="201.52941176470588" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="201.52941176470588" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="201.52941176470588" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="201.52941176470588" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="209.2941176470588" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="209.2941176470588" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="209.2941176470588" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="209.2941176470588" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="217.05882352941177" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="217.05882352941177" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="217.05882352941177" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="217.05882352941177" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="224.8235294117647" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="224.8235294117647" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="224.8235294117647" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="224.8235294117647" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="232.58823529411765" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="232.58823529411765" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="232.58823529411765" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="232.58823529411765" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="240.35294117647058" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="240.35294117647058" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="240.35294117647058" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="240.35294117647058" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="248.11764705882354" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="248.11764705882354" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="248.11764705882354" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#b24b12" stroke="none" stroke-width="1"/><rect x="248.11764705882354" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="255.88235294117646" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="255.88235294117646" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="255.88235294117646" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="255.88235294117646" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="263.6470588235294" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="263.6470588235294" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="263.6470588235294" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="263.6470588235294" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="271.4117647058823" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="271.4117647058823" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="271.4117647058823" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="271.4117647058823" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="279.1764705882353" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="279.1764705882353" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="279.1764705882353" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="279.1764705882353" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="286.94117647058823" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="286.94117647058823" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="286.94117647058823" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="286.94117647058823" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="294.70588235294116" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="294.70588235294116" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="294.70588235294116" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="294.70588235294116" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="302.47058823529414" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="302.47058823529414" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="302.47058823529414" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="302.47058823529414" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="310.2352941176471" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="310.2352941176471" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="310.2352941176471" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="310.2352941176471" y="95.76470588235294" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><text x="252" y="159" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">One region</text><text x="170" y="22" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">Reference and predicted masks</text></svg></button><button class="visimage" aria-label="Enlarge selected curve"><strong>Diameter increase (%)</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Diameter increase (%) against Added bridge area (px²) for 64 px²"><rect width="340" height="206" rx="9" fill="white"/><g style="font:500 15px Barlow,sans-serif;text-anchor:middle;fill:#2c3f59"><path d="M51.0 16V159" stroke="#e5ebf2"/><text x="51.0" y="181">1</text><path d="M116.5 16V159" stroke="#e5ebf2"/><text x="116.5" y="181">3</text><path d="M182.0 16V159" stroke="#e5ebf2"/><text x="182.0" y="181">5</text><path d="M247.5 16V159" stroke="#e5ebf2"/><text x="247.5" y="181">7</text><path d="M313.0 16V159" stroke="#e5ebf2"/><text x="313.0" y="181">9</text><path d="M51 159.0H313" stroke="#dde4ef"/><text x="42" y="164.0" style="text-anchor:end">40</text><path d="M51 130.4H313" stroke="#dde4ef"/><text x="42" y="135.4" style="text-anchor:end">45</text><path d="M51 101.8H313" stroke="#dde4ef"/><text x="42" y="106.8" style="text-anchor:end">50</text><path d="M51 73.2H313" stroke="#dde4ef"/><text x="42" y="78.2" style="text-anchor:end">55</text><path d="M51 44.599999999999994H313" stroke="#dde4ef"/><text x="42" y="49.599999999999994" style="text-anchor:end">60</text><path d="M51 16.0H313" stroke="#dde4ef"/><text x="42" y="21.0" style="text-anchor:end">65</text><g opacity="0.34"><polyline fill="none" stroke="#2549be" stroke-width="2" stroke-dasharray="5 4" points="51.00,138.33 83.75,125.97 116.50,113.80 149.25,101.80 182.00,89.96 214.75,78.29 247.50,66.77 280.25,55.39 313.00,44.15"/><circle cx="51.0" cy="138.3275415450619" r="3" fill="#2549be"/><circle cx="83.75" cy="125.973879037122" r="3" fill="#2549be"/><circle cx="116.5" cy="113.80059101675488" r="3" fill="#2549be"/><circle cx="149.25" cy="101.8" r="3" fill="#2549be"/><circle cx="182.0" cy="89.96495816735464" r="3" fill="#2549be"/><circle cx="214.75" cy="78.28879757543643" r="3" fill="#2549be"/><circle cx="247.5" cy="66.76528622902904" r="3" fill="#2549be"/><circle cx="280.25" cy="55.38858919184348" r="3" fill="#2549be"/><circle cx="313.0" cy="44.15323404710267" r="3" fill="#2549be"/></g><g opacity="0.34"><polyline fill="none" stroke="#07785f" stroke-width="2" stroke-dasharray="5 4" points="51.00,147.72 83.75,144.57 116.50,141.45 149.25,138.33 182.00,135.22 214.75,132.13 247.50,129.05 280.25,125.97 313.00,122.91"/><circle cx="51.0" cy="147.71610655056088" r="3" fill="#07785f"/><circle cx="83.75" cy="144.5745710541164" r="3" fill="#07785f"/><circle cx="116.5" cy="141.44509532843875" r="3" fill="#07785f"/><circle cx="149.25" cy="138.3275415450619" r="3" fill="#07785f"/><circle cx="182.0" cy="135.22177448103804" r="3" fill="#07785f"/><circle cx="214.75" cy="132.12766145049886" r="3" fill="#07785f"/><circle cx="247.5" cy="129.04507223850914" r="3" fill="#07785f"/><circle cx="280.25" cy="125.973879037122" r="3" fill="#07785f"/><circle cx="313.0" cy="122.91395638354678" r="3" fill="#07785f"/></g><g opacity="1"><polyline fill="none" stroke="#b24b12" stroke-width="3" stroke-dasharray="none" points="51.00,144.57 83.75,138.33 116.50,132.13 149.25,125.97 182.00,119.87 214.75,113.80 247.50,107.78 280.25,101.80 313.00,95.86"/><circle cx="51.0" cy="144.5745710541164" r="3" fill="#b24b12"/><circle cx="83.75" cy="138.3275415450619" r="3" fill="#b24b12"/><circle cx="116.5" cy="132.12766145049886" r="3" fill="#b24b12"/><circle cx="149.25" cy="125.973879037122" r="3" fill="#b24b12"/><circle cx="182.0" cy="119.86518110034282" r="3" fill="#b24b12"/><circle cx="214.75" cy="113.80059101675488" r="3" fill="#b24b12"/><circle cx="247.5" cy="107.77916692137163" r="3" fill="#b24b12"/><circle cx="280.25" cy="101.8" r="3" fill="#b24b12"/><circle cx="313.0" cy="95.86221288798806" r="3" fill="#b24b12"/></g><path d="M51.0 159V144.5745710541164" stroke="#33435a" stroke-dasharray="3 4"/><circle cx="51.0" cy="144.5745710541164" r="5.5" stroke="white" stroke-width="2" fill="#b24b12"/><text x="181" y="201">Added bridge area (px²)</text></g></svg></button></div><div class="reading81"><span>Added bridge area (px²)<b>1</b></span><span>Diameter increase (%)<b>42.52</b></span></div><p class="explain">The bridge is smaller relative to total foreground, but the merger remains.</p></div><div class="visstate" hidden><div class="duo"><button class="visimage" aria-label="Enlarge Mask connectivity"><strong>Mask connectivity</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Mask connectivity • 128 px²"><defs><linearGradient id="p16u2s" x2="0" y2="1"><stop offset="0.0" stop-color="#7a8fa8"/><stop offset="0.25" stop-color="#e3edf7"/><stop offset="0.5" stop-color="#fff"/><stop offset="0.75" stop-color="#c5d3e2"/><stop offset="1.0" stop-color="#8599b0"/></linearGradient></defs><defs><linearGradient id="p16u2g" x2="1" y2="0"><stop offset="0.0" stop-color="#aadcef"/><stop offset="0.3333333333333333" stop-color="#f4feff"/><stop offset="0.6666666666666666" stop-color="#c5e7fe"/><stop offset="1.0" stop-color="#8cc4e8"/></linearGradient></defs><defs><linearGradient id="p16u2h" x2="0" y2="1"><stop offset="0.0" stop-color="#3c2454"/><stop offset="0.25" stop-color="#9b2947"/><stop offset="0.5" stop-color="#f34719"/><stop offset="0.75" stop-color="#ffbd36"/><stop offset="1.0" stop-color="#fff2ac"/></linearGradient></defs><rect x="0" y="0" width="340" height="206" rx="9" fill="#f4f8fc" stroke="none" stroke-width="1"/><text x="170" y="194" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#526781">Orange pixel connects both objects</text><rect x="22.0" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="22.0" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="22.0" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="22.0" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="22.0" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="22.0" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="22.0" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="22.0" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="29.764705882352942" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="29.764705882352942" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="29.764705882352942" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="29.764705882352942" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="29.764705882352942" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="29.764705882352942" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="29.764705882352942" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="29.764705882352942" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="37.529411764705884" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="37.529411764705884" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="37.529411764705884" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="37.529411764705884" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="37.529411764705884" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="37.529411764705884" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="37.529411764705884" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="37.529411764705884" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="45.294117647058826" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="45.294117647058826" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="45.294117647058826" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="45.294117647058826" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="45.294117647058826" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="45.294117647058826" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="45.294117647058826" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="45.294117647058826" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="53.05882352941177" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="53.05882352941177" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="53.05882352941177" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="53.05882352941177" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="53.05882352941177" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="53.05882352941177" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="53.05882352941177" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="53.05882352941177" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="60.8235294117647" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="60.8235294117647" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="60.8235294117647" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="60.8235294117647" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="60.8235294117647" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="60.8235294117647" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="60.8235294117647" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="60.8235294117647" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="68.58823529411765" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="68.58823529411765" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="68.58823529411765" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="68.58823529411765" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="68.58823529411765" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="68.58823529411765" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="68.58823529411765" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="68.58823529411765" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="76.35294117647058" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="76.35294117647058" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="76.35294117647058" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="76.35294117647058" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="76.35294117647058" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="76.35294117647058" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="76.35294117647058" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="76.35294117647058" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="84.11764705882354" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="84.11764705882354" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="84.11764705882354" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="84.11764705882354" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="84.11764705882354" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="84.11764705882354" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="84.11764705882354" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="84.11764705882354" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="91.88235294117646" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="91.88235294117646" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="91.88235294117646" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="91.88235294117646" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="91.88235294117646" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="91.88235294117646" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="91.88235294117646" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="91.88235294117646" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="99.6470588235294" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="99.6470588235294" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="99.6470588235294" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="99.6470588235294" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="99.6470588235294" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="99.6470588235294" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="99.6470588235294" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="99.6470588235294" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="107.41176470588235" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="107.41176470588235" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="107.41176470588235" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="107.41176470588235" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="107.41176470588235" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="107.41176470588235" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="107.41176470588235" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="107.41176470588235" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="115.17647058823529" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="115.17647058823529" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="115.17647058823529" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="115.17647058823529" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="115.17647058823529" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="115.17647058823529" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="115.17647058823529" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="115.17647058823529" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="122.94117647058823" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="122.94117647058823" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="122.94117647058823" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="122.94117647058823" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="122.94117647058823" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="122.94117647058823" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="122.94117647058823" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="122.94117647058823" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="130.70588235294116" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="130.70588235294116" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="130.70588235294116" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="130.70588235294116" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="130.70588235294116" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="130.70588235294116" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="130.70588235294116" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="130.70588235294116" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="138.47058823529412" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="138.47058823529412" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="138.47058823529412" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="138.47058823529412" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="138.47058823529412" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="138.47058823529412" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="138.47058823529412" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="138.47058823529412" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="146.23529411764707" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="146.23529411764707" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="146.23529411764707" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="146.23529411764707" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="146.23529411764707" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="146.23529411764707" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="146.23529411764707" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="146.23529411764707" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><text x="88" y="159" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">Two objects</text><rect x="186.0" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="186.0" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="186.0" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="186.0" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="186.0" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="186.0" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="186.0" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="186.0" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="193.76470588235293" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="193.76470588235293" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="193.76470588235293" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="193.76470588235293" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="193.76470588235293" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="193.76470588235293" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="193.76470588235293" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="193.76470588235293" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="201.52941176470588" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="201.52941176470588" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="201.52941176470588" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="201.52941176470588" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="201.52941176470588" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="201.52941176470588" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="201.52941176470588" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="201.52941176470588" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="209.2941176470588" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="209.2941176470588" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="209.2941176470588" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="209.2941176470588" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="209.2941176470588" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="209.2941176470588" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="209.2941176470588" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="209.2941176470588" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="217.05882352941177" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="217.05882352941177" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="217.05882352941177" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="217.05882352941177" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="217.05882352941177" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="217.05882352941177" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="217.05882352941177" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="217.05882352941177" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="224.8235294117647" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="224.8235294117647" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="224.8235294117647" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="224.8235294117647" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="224.8235294117647" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="224.8235294117647" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="224.8235294117647" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="224.8235294117647" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="232.58823529411765" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="232.58823529411765" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="232.58823529411765" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="232.58823529411765" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="232.58823529411765" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="232.58823529411765" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="232.58823529411765" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="232.58823529411765" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="240.35294117647058" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="240.35294117647058" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="240.35294117647058" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="240.35294117647058" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="240.35294117647058" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="240.35294117647058" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="240.35294117647058" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="240.35294117647058" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="248.11764705882354" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="248.11764705882354" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="248.11764705882354" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="248.11764705882354" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="248.11764705882354" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#b24b12" stroke="none" stroke-width="1"/><rect x="248.11764705882354" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="248.11764705882354" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="248.11764705882354" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#e3ebf3" stroke="none" stroke-width="1"/><rect x="255.88235294117646" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="255.88235294117646" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="255.88235294117646" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="255.88235294117646" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="255.88235294117646" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="255.88235294117646" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="255.88235294117646" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="255.88235294117646" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="263.6470588235294" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="263.6470588235294" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="263.6470588235294" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="263.6470588235294" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="263.6470588235294" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="263.6470588235294" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="263.6470588235294" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="263.6470588235294" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="271.4117647058823" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="271.4117647058823" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="271.4117647058823" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="271.4117647058823" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="271.4117647058823" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="271.4117647058823" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="271.4117647058823" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="271.4117647058823" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="279.1764705882353" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="279.1764705882353" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="279.1764705882353" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="279.1764705882353" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="279.1764705882353" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="279.1764705882353" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="279.1764705882353" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="279.1764705882353" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="286.94117647058823" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="286.94117647058823" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="286.94117647058823" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="286.94117647058823" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="286.94117647058823" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="286.94117647058823" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="286.94117647058823" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="286.94117647058823" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="294.70588235294116" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="294.70588235294116" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="294.70588235294116" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="294.70588235294116" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="294.70588235294116" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="294.70588235294116" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="294.70588235294116" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="294.70588235294116" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="302.47058823529414" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="302.47058823529414" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="302.47058823529414" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="302.47058823529414" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="302.47058823529414" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="302.47058823529414" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="302.47058823529414" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="302.47058823529414" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="310.2352941176471" y="56.94117647058823" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="310.2352941176471" y="64.70588235294117" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="310.2352941176471" y="72.47058823529412" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="310.2352941176471" y="80.23529411764706" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="310.2352941176471" y="88.0" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="310.2352941176471" y="95.76470588235293" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="310.2352941176471" y="103.52941176470588" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><rect x="310.2352941176471" y="111.29411764705881" width="7.064705882352941" height="7.064705882352941" rx="0.5" fill="#2549be" stroke="none" stroke-width="1"/><text x="252" y="159" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">One region</text><text x="170" y="22" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">Reference and predicted masks</text></svg></button><button class="visimage" aria-label="Enlarge selected curve"><strong>Diameter increase (%)</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Diameter increase (%) against Added bridge area (px²) for 128 px²"><rect width="340" height="206" rx="9" fill="white"/><g style="font:500 15px Barlow,sans-serif;text-anchor:middle;fill:#2c3f59"><path d="M51.0 16V159" stroke="#e5ebf2"/><text x="51.0" y="181">1</text><path d="M116.5 16V159" stroke="#e5ebf2"/><text x="116.5" y="181">3</text><path d="M182.0 16V159" stroke="#e5ebf2"/><text x="182.0" y="181">5</text><path d="M247.5 16V159" stroke="#e5ebf2"/><text x="247.5" y="181">7</text><path d="M313.0 16V159" stroke="#e5ebf2"/><text x="313.0" y="181">9</text><path d="M51 159.0H313" stroke="#dde4ef"/><text x="42" y="164.0" style="text-anchor:end">40</text><path d="M51 130.4H313" stroke="#dde4ef"/><text x="42" y="135.4" style="text-anchor:end">45</text><path d="M51 101.8H313" stroke="#dde4ef"/><text x="42" y="106.8" style="text-anchor:end">50</text><path d="M51 73.2H313" stroke="#dde4ef"/><text x="42" y="78.2" style="text-anchor:end">55</text><path d="M51 44.599999999999994H313" stroke="#dde4ef"/><text x="42" y="49.599999999999994" style="text-anchor:end">60</text><path d="M51 16.0H313" stroke="#dde4ef"/><text x="42" y="21.0" style="text-anchor:end">65</text><g opacity="0.34"><polyline fill="none" stroke="#2549be" stroke-width="2" stroke-dasharray="5 4" points="51.00,138.33 83.75,125.97 116.50,113.80 149.25,101.80 182.00,89.96 214.75,78.29 247.50,66.77 280.25,55.39 313.00,44.15"/><circle cx="51.0" cy="138.3275415450619" r="3" fill="#2549be"/><circle cx="83.75" cy="125.973879037122" r="3" fill="#2549be"/><circle cx="116.5" cy="113.80059101675488" r="3" fill="#2549be"/><circle cx="149.25" cy="101.8" r="3" fill="#2549be"/><circle cx="182.0" cy="89.96495816735464" r="3" fill="#2549be"/><circle cx="214.75" cy="78.28879757543643" r="3" fill="#2549be"/><circle cx="247.5" cy="66.76528622902904" r="3" fill="#2549be"/><circle cx="280.25" cy="55.38858919184348" r="3" fill="#2549be"/><circle cx="313.0" cy="44.15323404710267" r="3" fill="#2549be"/></g><g opacity="0.34"><polyline fill="none" stroke="#b24b12" stroke-width="2" stroke-dasharray="5 4" points="51.00,144.57 83.75,138.33 116.50,132.13 149.25,125.97 182.00,119.87 214.75,113.80 247.50,107.78 280.25,101.80 313.00,95.86"/><circle cx="51.0" cy="144.5745710541164" r="3" fill="#b24b12"/><circle cx="83.75" cy="138.3275415450619" r="3" fill="#b24b12"/><circle cx="116.5" cy="132.12766145049886" r="3" fill="#b24b12"/><circle cx="149.25" cy="125.973879037122" r="3" fill="#b24b12"/><circle cx="182.0" cy="119.86518110034282" r="3" fill="#b24b12"/><circle cx="214.75" cy="113.80059101675488" r="3" fill="#b24b12"/><circle cx="247.5" cy="107.77916692137163" r="3" fill="#b24b12"/><circle cx="280.25" cy="101.8" r="3" fill="#b24b12"/><circle cx="313.0" cy="95.86221288798806" r="3" fill="#b24b12"/></g><g opacity="1"><polyline fill="none" stroke="#07785f" stroke-width="3" stroke-dasharray="none" points="51.00,147.72 83.75,144.57 116.50,141.45 149.25,138.33 182.00,135.22 214.75,132.13 247.50,129.05 280.25,125.97 313.00,122.91"/><circle cx="51.0" cy="147.71610655056088" r="3" fill="#07785f"/><circle cx="83.75" cy="144.5745710541164" r="3" fill="#07785f"/><circle cx="116.5" cy="141.44509532843875" r="3" fill="#07785f"/><circle cx="149.25" cy="138.3275415450619" r="3" fill="#07785f"/><circle cx="182.0" cy="135.22177448103804" r="3" fill="#07785f"/><circle cx="214.75" cy="132.12766145049886" r="3" fill="#07785f"/><circle cx="247.5" cy="129.04507223850914" r="3" fill="#07785f"/><circle cx="280.25" cy="125.973879037122" r="3" fill="#07785f"/><circle cx="313.0" cy="122.91395638354678" r="3" fill="#07785f"/></g><path d="M51.0 159V147.71610655056088" stroke="#33435a" stroke-dasharray="3 4"/><circle cx="51.0" cy="147.71610655056088" r="5.5" stroke="white" stroke-width="2" fill="#07785f"/><text x="181" y="201">Added bridge area (px²)</text></g></svg></button></div><div class="reading81"><span>Added bridge area (px²)<b>1</b></span><span>Diameter increase (%)<b>41.97</b></span></div><p class="explain">As total foreground grows the diameter penalty still approaches 41.4%.</p></div></div><div class="data81"><span>Illustrative model · solid line selected</span><a href="../icv/downloads/plots/ICV16.csv" download>Plot data (CSV)</a></div></figure><h3>What would you add to a validation report that already gives Dice?</h3><details class="deeper"><summary>Review the engineering evidence</summary><p>Match instances and report splits, merges, missed fines and size bias by crowding. Compare complete batch distributions with an independent reference using the same size basis. Include empty fields and specify how undefined ratios are handled.</p></details></section></div></section><section class="lpart" id="equations"><div class="phead"><span class="tag" aria-hidden="true">2</span><h2>Core equations</h2></div><div class="pbody"><h3 class="eqquestion">Can two masks agree while the particle count is wrong?</h3><p>Dice measures agreement on which pixels belong to the foreground. Two touching crystals can share the same foreground mask even when the model has assigned them just one identity.</p><figure class="map82"><button class="visimage newdiagram" aria-label="Enlarge diagram · Can two masks agree while the particle count is wrong?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 176" role="img" aria-label="Green pixels appear in both masks. Orange pixels occur only in the reference, blue only in the prediction. Dice counts the shared part twice."><rect x="0" y="0" width="500" height="176" rx="4" fill="#fff" stroke="none"/><text x="250" y="28" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">Union of both masks · 1,000 pixels</text><rect x="40" y="52" width="42.0" height="42" rx="1" fill="#b3440c" stroke="none"/><path d="M61.0 94L79 113" stroke="#b3440c" stroke-width="1.6" stroke-dasharray="none"/><text x="79" y="130" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#b3440c">Missed</text><text x="79" y="152" text-anchor="middle" style="font:600 17px Barlow,sans-serif;fill:#b3440c">100</text><rect x="82" y="52" width="352.8" height="42" rx="1" fill="#08755e" stroke="none"/><path d="M258.4 94L250 113" stroke="#08755e" stroke-width="1.6" stroke-dasharray="none"/><text x="250" y="130" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#08755e">Shared foreground</text><text x="250" y="152" text-anchor="middle" style="font:600 17px Barlow,sans-serif;fill:#08755e">840</text><rect x="434.8" y="52" width="25.2" height="42" rx="1" fill="#2342bd" stroke="none"/><path d="M447.40000000000003 94L418 113" stroke="#2342bd" stroke-width="1.6" stroke-dasharray="none"/><text x="418" y="130" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#2342bd">Extra</text><text x="418" y="152" text-anchor="middle" style="font:600 17px Barlow,sans-serif;fill:#2342bd">60</text></svg></button><figcaption>Green pixels appear in both masks. Orange pixels occur only in the reference, blue only in the prediction. Dice counts the shared part twice. <small>Select the diagram to enlarge it.</small></figcaption></figure><p><strong>Sign and interpretation.</strong> Treat the reference as the comparison basis. Extra predicted pixels are false positives. Missing reference pixels are false negatives. Neither error is subtracted from the other.</p><div class="keyeq"><svg role="img" aria-label="Dice equals twice the true positives divided by the sum of twice the true positives, the false positives and the false negatives." xmlns:xlink="http://www.w3.org/1999/xlink" width="135pt" height="29pt" viewBox="0 0 135 29" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 29 
+L 135 29 
+L 135 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="text_1">
+   <!-- $D=\frac{2\,\mathrm{TP}}{2\,\mathrm{TP}+\mathrm{FP}+\mathrm{FN}}$ -->
+   <g transform="translate(0 19) scale(0.22 -0.22)">
+    <defs>
+     <path fill="currentColor" id="STIXGeneral-Italic-44" d="M 838 4179 
+L 2611 4179 
+Q 3469 4179 3974 3731 
+Q 4480 3283 4480 2458 
+Q 4480 1325 3456 531 
+Q 2778 0 1594 0 
+L -51 0 
+L -51 102 
+Q 224 154 310 230 
+Q 397 307 474 589 
+L 1254 3437 
+Q 1325 3686 1325 3814 
+Q 1325 3949 1222 4009 
+Q 1120 4070 838 4077 
+L 838 4179 
+z
+M 1984 3738 
+L 1229 1037 
+Q 1088 525 1088 429 
+Q 1088 192 1523 192 
+Q 2470 192 3066 768 
+Q 3398 1088 3584 1597 
+Q 3770 2106 3770 2611 
+Q 3770 3386 3270 3763 
+Q 2970 3987 2432 3987 
+Q 2227 3987 2128 3939 
+Q 2029 3891 1984 3738 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-32" d="M 3034 877 
+L 2688 0 
+L 186 0 
+L 186 77 
+L 1325 1286 
+Q 1773 1754 1965 2144 
+Q 2157 2534 2157 2950 
+Q 2157 3379 1920 3616 
+Q 1683 3853 1267 3853 
+Q 922 3853 720 3673 
+Q 518 3494 326 3021 
+L 192 3053 
+Q 301 3648 630 3987 
+Q 960 4326 1523 4326 
+Q 2054 4326 2380 4006 
+Q 2707 3686 2707 3200 
+Q 2707 2477 1888 1613 
+L 832 486 
+L 2330 486 
+Q 2541 486 2665 569 
+Q 2790 653 2944 915 
+L 3034 877 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-54" d="M 3795 3149 
+L 3642 3149 
+Q 3539 3674 3353 3821 
+Q 3168 3968 2656 3968 
+L 2278 3968 
+L 2278 710 
+Q 2278 346 2387 243 
+Q 2496 141 2893 122 
+L 2893 0 
+L 1024 0 
+L 1024 122 
+Q 1427 147 1526 256 
+Q 1626 365 1626 787 
+L 1626 3968 
+L 1242 3968 
+Q 723 3968 540 3817 
+Q 358 3667 262 3149 
+L 109 3149 
+L 154 4237 
+L 3750 4237 
+L 3795 3149 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-50" d="M 102 4237 
+L 1760 4237 
+Q 2669 4237 3149 3834 
+Q 3469 3565 3469 3072 
+Q 3469 2560 3104 2234 
+Q 2835 1990 2553 1916 
+Q 2272 1843 1734 1843 
+Q 1549 1843 1293 1862 
+L 1293 717 
+Q 1293 352 1398 246 
+Q 1504 141 1894 122 
+L 1894 0 
+L 102 0 
+L 102 122 
+Q 474 147 557 256 
+Q 640 365 640 781 
+L 640 3526 
+Q 640 3885 547 3987 
+Q 454 4090 102 4115 
+L 102 4237 
+z
+M 1293 3770 
+L 1293 2118 
+Q 1510 2099 1683 2099 
+Q 2202 2099 2486 2352 
+Q 2771 2605 2771 3040 
+Q 2771 3558 2476 3779 
+Q 2182 4000 1517 4000 
+Q 1382 4000 1337 3952 
+Q 1293 3904 1293 3770 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-46" d="M 3494 3322 
+L 3334 3322 
+Q 3264 3757 3094 3875 
+Q 2925 3994 2349 3994 
+L 1504 3994 
+Q 1370 3994 1328 3946 
+Q 1286 3898 1286 3744 
+L 1286 2355 
+L 2195 2355 
+Q 2598 2355 2736 2470 
+Q 2874 2586 2918 2963 
+L 3066 2963 
+L 3066 1472 
+L 2918 1472 
+Q 2880 1862 2745 1977 
+Q 2611 2093 2195 2093 
+L 1286 2093 
+L 1286 717 
+Q 1286 352 1392 246 
+Q 1498 141 1869 122 
+L 1869 0 
+L 70 0 
+L 70 122 
+Q 435 147 534 259 
+Q 634 371 634 787 
+L 634 3526 
+Q 634 3878 538 3984 
+Q 442 4090 77 4115 
+L 77 4237 
+L 3462 4237 
+L 3494 3322 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-4e" d="M 4525 4237 
+L 4525 4115 
+Q 4198 4083 4102 4000 
+Q 4000 3910 3958 3756 
+Q 3917 3603 3917 3245 
+L 3917 -70 
+L 3802 -70 
+L 979 3443 
+L 979 960 
+Q 979 474 1088 323 
+Q 1197 173 1574 122 
+L 1574 0 
+L 77 0 
+L 77 122 
+Q 474 166 586 310 
+Q 698 454 698 960 
+L 698 3776 
+Q 531 3981 416 4048 
+Q 301 4115 77 4115 
+L 77 4237 
+L 1165 4237 
+L 3635 1146 
+L 3635 3322 
+Q 3635 3808 3514 3949 
+Q 3437 4032 3344 4061 
+Q 3251 4090 3008 4115 
+L 3008 4237 
+L 4525 4237 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#STIXGeneral-Italic-44" transform="translate(0 0.8875)"/>
+    <use xlink:href="#STIXGeneral-Regular-3d" transform="translate(86.639978 0.8875)"/>
+    <use xlink:href="#STIXGeneral-Regular-32" transform="translate(321.579959 38.684375) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-54" transform="translate(365.003448 38.684375) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-50" transform="translate(407.773442 38.684375) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-32" transform="translate(169.579959 -39.88125) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-54" transform="translate(213.003448 -39.88125) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-50" transform="translate(255.773442 -39.88125) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-2b" transform="translate(304.871437 -39.88125) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-46" transform="translate(362.929424 -39.88125) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-50" transform="translate(401.849417 -39.88125) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-2b" transform="translate(450.947413 -39.88125) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-46" transform="translate(509.005399 -39.88125) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-4e" transform="translate(547.925393 -39.88125) scale(0.7)"/>
+    <path fill="currentColor" d="M 169.579959 13.684375 
+L 169.579959 19.934375 
+L 598.46538 19.934375 
+L 598.46538 13.684375 
+L 169.579959 13.684375 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div><table class="symbols"><thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead><tbody><tr><td>P, R</td><td>Predicted and reference foreground counts</td><td>pixels</td></tr><tr><td>TP, FP, FN</td><td>Shared foreground, extra foreground and missed foreground</td><td>pixels</td></tr><tr><td>D, J</td><td>Dice coefficient and intersection over union</td><td>1</td></tr><tr><td>k</td><td>Equal-area particles merged into one</td><td>particles</td></tr><tr><td>A</td><td>Projected area of one particle</td><td>µm²</td></tr><tr><td>d, d<sub>merged</sub></td><td>Area-equivalent diameter before and after merging</td><td>µm</td></tr></tbody></table><div class="bounds82"><strong>Assumptions</strong><p>Register the images and use a common valid region. At least one mask must have foreground. The separate merger example assumes equal projected areas and no change to their combined area.</p></div><details class="deeper derivation" id="derivation" open><summary><span><b>Derivation</b> · How do pixel errors enter the Dice score, and what can the score miss?</span></summary><div class="dcontent"><div class="given82"><strong>Given</strong><p>A predicted mask shares 840 foreground pixels with the reference. It adds 60 and misses 100. Compare this overlap with a separate case of two equal 80 µm particles merged without changing area.</p></div><section class="dstep"><h3><span class="s-n">1</span> Define the two masks</h3><p>Count foreground pixels in the prediction and the reference over the same valid domain. True positives occur in both. False positives occur only in the prediction and false negatives only in the reference.</p><div class="mathline math831" role="img" aria-label="P = TP + FP ,  R = TP + FN"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:4.8750em" viewBox="0 0 117 17" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m16-1-0-figure_1">
+  <g id="m16-1-0-patch_1">
+   <path d="M 0 17 
+L 117 17 
+L 117 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m16-1-0-text_1">
+   <!-- $P=\mathrm{TP}+\mathrm{FP}$ -->
+   <g transform="translate(0 16) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m16-1-0-STIXGeneral-Italic-50" d="M 934 4179 
+L 2477 4179 
+Q 3872 4179 3872 3232 
+Q 3872 2976 3753 2729 
+Q 3635 2483 3437 2317 
+Q 2995 1952 2125 1952 
+Q 1773 1952 1549 2003 
+L 1210 768 
+Q 1120 422 1120 365 
+Q 1120 250 1216 189 
+Q 1312 128 1562 102 
+L 1562 0 
+L 0 0 
+L 0 102 
+Q 275 141 361 227 
+Q 448 314 538 627 
+L 1280 3277 
+Q 1389 3667 1389 3808 
+Q 1389 3936 1299 3990 
+Q 1210 4045 934 4077 
+L 934 4179 
+z
+M 2048 3789 
+L 1606 2221 
+Q 1792 2189 1939 2189 
+Q 2496 2189 2758 2342 
+Q 3213 2598 3213 3200 
+Q 3213 3987 2381 3987 
+Q 2099 3987 2048 3789 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-1-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-1-0-STIXGeneral-Regular-54" d="M 3795 3149 
+L 3642 3149 
+Q 3539 3674 3353 3821 
+Q 3168 3968 2656 3968 
+L 2278 3968 
+L 2278 710 
+Q 2278 346 2387 243 
+Q 2496 141 2893 122 
+L 2893 0 
+L 1024 0 
+L 1024 122 
+Q 1427 147 1526 256 
+Q 1626 365 1626 787 
+L 1626 3968 
+L 1242 3968 
+Q 723 3968 540 3817 
+Q 358 3667 262 3149 
+L 109 3149 
+L 154 4237 
+L 3750 4237 
+L 3795 3149 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-1-0-STIXGeneral-Regular-50" d="M 102 4237 
+L 1760 4237 
+Q 2669 4237 3149 3834 
+Q 3469 3565 3469 3072 
+Q 3469 2560 3104 2234 
+Q 2835 1990 2553 1916 
+Q 2272 1843 1734 1843 
+Q 1549 1843 1293 1862 
+L 1293 717 
+Q 1293 352 1398 246 
+Q 1504 141 1894 122 
+L 1894 0 
+L 102 0 
+L 102 122 
+Q 474 147 557 256 
+Q 640 365 640 781 
+L 640 3526 
+Q 640 3885 547 3987 
+Q 454 4090 102 4115 
+L 102 4237 
+z
+M 1293 3770 
+L 1293 2118 
+Q 1510 2099 1683 2099 
+Q 2202 2099 2486 2352 
+Q 2771 2605 2771 3040 
+Q 2771 3558 2476 3779 
+Q 2182 4000 1517 4000 
+Q 1382 4000 1337 3952 
+Q 1293 3904 1293 3770 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-1-0-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-1-0-STIXGeneral-Regular-46" d="M 3494 3322 
+L 3334 3322 
+Q 3264 3757 3094 3875 
+Q 2925 3994 2349 3994 
+L 1504 3994 
+Q 1370 3994 1328 3946 
+Q 1286 3898 1286 3744 
+L 1286 2355 
+L 2195 2355 
+Q 2598 2355 2736 2470 
+Q 2874 2586 2918 2963 
+L 3066 2963 
+L 3066 1472 
+L 2918 1472 
+Q 2880 1862 2745 1977 
+Q 2611 2093 2195 2093 
+L 1286 2093 
+L 1286 717 
+Q 1286 352 1392 246 
+Q 1498 141 1869 122 
+L 1869 0 
+L 70 0 
+L 70 122 
+Q 435 147 534 259 
+Q 634 371 634 787 
+L 634 3526 
+Q 634 3878 538 3984 
+Q 442 4090 77 4115 
+L 77 4237 
+L 3462 4237 
+L 3494 3322 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m16-1-0-STIXGeneral-Italic-50" transform="translate(0 0.796875)"/>
+    <use xlink:href="#m16-1-0-STIXGeneral-Regular-3d" transform="translate(75.539987 0.796875)"/>
+    <use xlink:href="#m16-1-0-STIXGeneral-Regular-54" transform="translate(158.479968 0.796875)"/>
+    <use xlink:href="#m16-1-0-STIXGeneral-Regular-50" transform="translate(219.579959 0.796875)"/>
+    <use xlink:href="#m16-1-0-STIXGeneral-Regular-2b" transform="translate(289.719952 0.796875)"/>
+    <use xlink:href="#m16-1-0-STIXGeneral-Regular-46" transform="translate(372.659933 0.796875)"/>
+    <use xlink:href="#m16-1-0-STIXGeneral-Regular-50" transform="translate(428.259924 0.796875)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:5.0417em" viewBox="0 0 121 17" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m16-1-1-figure_1">
+  <g id="m16-1-1-patch_1">
+   <path d="M 0 17 
+L 121 17 
+L 121 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m16-1-1-text_1">
+   <!-- $R=\mathrm{TP}+\mathrm{FN}$ -->
+   <g transform="translate(0 16) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m16-1-1-STIXGeneral-Italic-52" d="M 845 4179 
+L 2458 4179 
+Q 3078 4179 3420 3936 
+Q 3763 3693 3763 3277 
+Q 3763 2778 3341 2458 
+Q 3091 2266 2502 2131 
+L 3072 627 
+Q 3181 333 3299 217 
+Q 3418 102 3629 102 
+L 3629 0 
+L 2688 0 
+L 1901 2074 
+L 1478 2106 
+L 1126 806 
+Q 1043 512 1043 403 
+Q 1043 256 1126 192 
+Q 1210 128 1472 102 
+L 1472 0 
+L -83 0 
+L -83 102 
+Q 173 134 278 243 
+Q 384 352 461 646 
+L 1222 3405 
+Q 1299 3699 1299 3808 
+Q 1299 3923 1210 3987 
+Q 1133 4038 845 4077 
+L 845 4179 
+z
+M 1958 3795 
+L 1555 2342 
+Q 1754 2310 1882 2310 
+Q 2451 2310 2771 2566 
+Q 3091 2822 3091 3270 
+Q 3091 3603 2892 3795 
+Q 2694 3987 2323 3987 
+Q 2010 3987 1958 3795 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-1-1-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-1-1-STIXGeneral-Regular-54" d="M 3795 3149 
+L 3642 3149 
+Q 3539 3674 3353 3821 
+Q 3168 3968 2656 3968 
+L 2278 3968 
+L 2278 710 
+Q 2278 346 2387 243 
+Q 2496 141 2893 122 
+L 2893 0 
+L 1024 0 
+L 1024 122 
+Q 1427 147 1526 256 
+Q 1626 365 1626 787 
+L 1626 3968 
+L 1242 3968 
+Q 723 3968 540 3817 
+Q 358 3667 262 3149 
+L 109 3149 
+L 154 4237 
+L 3750 4237 
+L 3795 3149 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-1-1-STIXGeneral-Regular-50" d="M 102 4237 
+L 1760 4237 
+Q 2669 4237 3149 3834 
+Q 3469 3565 3469 3072 
+Q 3469 2560 3104 2234 
+Q 2835 1990 2553 1916 
+Q 2272 1843 1734 1843 
+Q 1549 1843 1293 1862 
+L 1293 717 
+Q 1293 352 1398 246 
+Q 1504 141 1894 122 
+L 1894 0 
+L 102 0 
+L 102 122 
+Q 474 147 557 256 
+Q 640 365 640 781 
+L 640 3526 
+Q 640 3885 547 3987 
+Q 454 4090 102 4115 
+L 102 4237 
+z
+M 1293 3770 
+L 1293 2118 
+Q 1510 2099 1683 2099 
+Q 2202 2099 2486 2352 
+Q 2771 2605 2771 3040 
+Q 2771 3558 2476 3779 
+Q 2182 4000 1517 4000 
+Q 1382 4000 1337 3952 
+Q 1293 3904 1293 3770 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-1-1-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-1-1-STIXGeneral-Regular-46" d="M 3494 3322 
+L 3334 3322 
+Q 3264 3757 3094 3875 
+Q 2925 3994 2349 3994 
+L 1504 3994 
+Q 1370 3994 1328 3946 
+Q 1286 3898 1286 3744 
+L 1286 2355 
+L 2195 2355 
+Q 2598 2355 2736 2470 
+Q 2874 2586 2918 2963 
+L 3066 2963 
+L 3066 1472 
+L 2918 1472 
+Q 2880 1862 2745 1977 
+Q 2611 2093 2195 2093 
+L 1286 2093 
+L 1286 717 
+Q 1286 352 1392 246 
+Q 1498 141 1869 122 
+L 1869 0 
+L 70 0 
+L 70 122 
+Q 435 147 534 259 
+Q 634 371 634 787 
+L 634 3526 
+Q 634 3878 538 3984 
+Q 442 4090 77 4115 
+L 77 4237 
+L 3462 4237 
+L 3494 3322 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-1-1-STIXGeneral-Regular-4e" d="M 4525 4237 
+L 4525 4115 
+Q 4198 4083 4102 4000 
+Q 4000 3910 3958 3756 
+Q 3917 3603 3917 3245 
+L 3917 -70 
+L 3802 -70 
+L 979 3443 
+L 979 960 
+Q 979 474 1088 323 
+Q 1197 173 1574 122 
+L 1574 0 
+L 77 0 
+L 77 122 
+Q 474 166 586 310 
+Q 698 454 698 960 
+L 698 3776 
+Q 531 3981 416 4048 
+Q 301 4115 77 4115 
+L 77 4237 
+L 1165 4237 
+L 3635 1146 
+L 3635 3322 
+Q 3635 3808 3514 3949 
+Q 3437 4032 3344 4061 
+Q 3251 4090 3008 4115 
+L 3008 4237 
+L 4525 4237 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m16-1-1-STIXGeneral-Italic-52" transform="translate(0 0.796875)"/>
+    <use xlink:href="#m16-1-1-STIXGeneral-Regular-3d" transform="translate(75.539987 0.796875)"/>
+    <use xlink:href="#m16-1-1-STIXGeneral-Regular-54" transform="translate(158.479968 0.796875)"/>
+    <use xlink:href="#m16-1-1-STIXGeneral-Regular-50" transform="translate(219.579959 0.796875)"/>
+    <use xlink:href="#m16-1-1-STIXGeneral-Regular-2b" transform="translate(289.719952 0.796875)"/>
+    <use xlink:href="#m16-1-1-STIXGeneral-Regular-46" transform="translate(372.659933 0.796875)"/>
+    <use xlink:href="#m16-1-1-STIXGeneral-Regular-4e" transform="translate(428.259924 0.796875)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>Predicted foreground = 840 + 60 = 900 pixels. Reference foreground = 840 + 100 = 940 pixels.</p></div></section><section class="dstep"><h3><span class="s-n">2</span> Normalise the common region</h3><p>Count common pixels twice because they contribute once to each mask total. Substitute the counts to expose the two distinct error terms.</p><div class="mathline math831" role="img" aria-label="D = 2TP/(P + R) = 2TP/(2TP + FP + FN)"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:8.6667em" viewBox="0 0 208 32" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m16-2-0-figure_1">
+  <g id="m16-2-0-patch_1">
+   <path d="M 0 32 
+L 208 32 
+L 208 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m16-2-0-text_1">
+   <!-- $D=\frac{2\mathrm{TP}}{P+R}=\frac{2\mathrm{TP}}{2\mathrm{TP}+\mathrm{FP}+\mathrm{FN}}$ -->
+   <g transform="translate(0 21) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m16-2-0-STIXGeneral-Italic-44" d="M 838 4179 
+L 2611 4179 
+Q 3469 4179 3974 3731 
+Q 4480 3283 4480 2458 
+Q 4480 1325 3456 531 
+Q 2778 0 1594 0 
+L -51 0 
+L -51 102 
+Q 224 154 310 230 
+Q 397 307 474 589 
+L 1254 3437 
+Q 1325 3686 1325 3814 
+Q 1325 3949 1222 4009 
+Q 1120 4070 838 4077 
+L 838 4179 
+z
+M 1984 3738 
+L 1229 1037 
+Q 1088 525 1088 429 
+Q 1088 192 1523 192 
+Q 2470 192 3066 768 
+Q 3398 1088 3584 1597 
+Q 3770 2106 3770 2611 
+Q 3770 3386 3270 3763 
+Q 2970 3987 2432 3987 
+Q 2227 3987 2128 3939 
+Q 2029 3891 1984 3738 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-2-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-2-0-STIXGeneral-Regular-32" d="M 3034 877 
+L 2688 0 
+L 186 0 
+L 186 77 
+L 1325 1286 
+Q 1773 1754 1965 2144 
+Q 2157 2534 2157 2950 
+Q 2157 3379 1920 3616 
+Q 1683 3853 1267 3853 
+Q 922 3853 720 3673 
+Q 518 3494 326 3021 
+L 192 3053 
+Q 301 3648 630 3987 
+Q 960 4326 1523 4326 
+Q 2054 4326 2380 4006 
+Q 2707 3686 2707 3200 
+Q 2707 2477 1888 1613 
+L 832 486 
+L 2330 486 
+Q 2541 486 2665 569 
+Q 2790 653 2944 915 
+L 3034 877 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-2-0-STIXGeneral-Regular-54" d="M 3795 3149 
+L 3642 3149 
+Q 3539 3674 3353 3821 
+Q 3168 3968 2656 3968 
+L 2278 3968 
+L 2278 710 
+Q 2278 346 2387 243 
+Q 2496 141 2893 122 
+L 2893 0 
+L 1024 0 
+L 1024 122 
+Q 1427 147 1526 256 
+Q 1626 365 1626 787 
+L 1626 3968 
+L 1242 3968 
+Q 723 3968 540 3817 
+Q 358 3667 262 3149 
+L 109 3149 
+L 154 4237 
+L 3750 4237 
+L 3795 3149 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-2-0-STIXGeneral-Regular-50" d="M 102 4237 
+L 1760 4237 
+Q 2669 4237 3149 3834 
+Q 3469 3565 3469 3072 
+Q 3469 2560 3104 2234 
+Q 2835 1990 2553 1916 
+Q 2272 1843 1734 1843 
+Q 1549 1843 1293 1862 
+L 1293 717 
+Q 1293 352 1398 246 
+Q 1504 141 1894 122 
+L 1894 0 
+L 102 0 
+L 102 122 
+Q 474 147 557 256 
+Q 640 365 640 781 
+L 640 3526 
+Q 640 3885 547 3987 
+Q 454 4090 102 4115 
+L 102 4237 
+z
+M 1293 3770 
+L 1293 2118 
+Q 1510 2099 1683 2099 
+Q 2202 2099 2486 2352 
+Q 2771 2605 2771 3040 
+Q 2771 3558 2476 3779 
+Q 2182 4000 1517 4000 
+Q 1382 4000 1337 3952 
+Q 1293 3904 1293 3770 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-2-0-STIXGeneral-Italic-50" d="M 934 4179 
+L 2477 4179 
+Q 3872 4179 3872 3232 
+Q 3872 2976 3753 2729 
+Q 3635 2483 3437 2317 
+Q 2995 1952 2125 1952 
+Q 1773 1952 1549 2003 
+L 1210 768 
+Q 1120 422 1120 365 
+Q 1120 250 1216 189 
+Q 1312 128 1562 102 
+L 1562 0 
+L 0 0 
+L 0 102 
+Q 275 141 361 227 
+Q 448 314 538 627 
+L 1280 3277 
+Q 1389 3667 1389 3808 
+Q 1389 3936 1299 3990 
+Q 1210 4045 934 4077 
+L 934 4179 
+z
+M 2048 3789 
+L 1606 2221 
+Q 1792 2189 1939 2189 
+Q 2496 2189 2758 2342 
+Q 3213 2598 3213 3200 
+Q 3213 3987 2381 3987 
+Q 2099 3987 2048 3789 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-2-0-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-2-0-STIXGeneral-Italic-52" d="M 845 4179 
+L 2458 4179 
+Q 3078 4179 3420 3936 
+Q 3763 3693 3763 3277 
+Q 3763 2778 3341 2458 
+Q 3091 2266 2502 2131 
+L 3072 627 
+Q 3181 333 3299 217 
+Q 3418 102 3629 102 
+L 3629 0 
+L 2688 0 
+L 1901 2074 
+L 1478 2106 
+L 1126 806 
+Q 1043 512 1043 403 
+Q 1043 256 1126 192 
+Q 1210 128 1472 102 
+L 1472 0 
+L -83 0 
+L -83 102 
+Q 173 134 278 243 
+Q 384 352 461 646 
+L 1222 3405 
+Q 1299 3699 1299 3808 
+Q 1299 3923 1210 3987 
+Q 1133 4038 845 4077 
+L 845 4179 
+z
+M 1958 3795 
+L 1555 2342 
+Q 1754 2310 1882 2310 
+Q 2451 2310 2771 2566 
+Q 3091 2822 3091 3270 
+Q 3091 3603 2892 3795 
+Q 2694 3987 2323 3987 
+Q 2010 3987 1958 3795 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-2-0-STIXGeneral-Regular-46" d="M 3494 3322 
+L 3334 3322 
+Q 3264 3757 3094 3875 
+Q 2925 3994 2349 3994 
+L 1504 3994 
+Q 1370 3994 1328 3946 
+Q 1286 3898 1286 3744 
+L 1286 2355 
+L 2195 2355 
+Q 2598 2355 2736 2470 
+Q 2874 2586 2918 2963 
+L 3066 2963 
+L 3066 1472 
+L 2918 1472 
+Q 2880 1862 2745 1977 
+Q 2611 2093 2195 2093 
+L 1286 2093 
+L 1286 717 
+Q 1286 352 1392 246 
+Q 1498 141 1869 122 
+L 1869 0 
+L 70 0 
+L 70 122 
+Q 435 147 534 259 
+Q 634 371 634 787 
+L 634 3526 
+Q 634 3878 538 3984 
+Q 442 4090 77 4115 
+L 77 4237 
+L 3462 4237 
+L 3494 3322 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-2-0-STIXGeneral-Regular-4e" d="M 4525 4237 
+L 4525 4115 
+Q 4198 4083 4102 4000 
+Q 4000 3910 3958 3756 
+Q 3917 3603 3917 3245 
+L 3917 -70 
+L 3802 -70 
+L 979 3443 
+L 979 960 
+Q 979 474 1088 323 
+Q 1197 173 1574 122 
+L 1574 0 
+L 77 0 
+L 77 122 
+Q 474 166 586 310 
+Q 698 454 698 960 
+L 698 3776 
+Q 531 3981 416 4048 
+Q 301 4115 77 4115 
+L 77 4237 
+L 1165 4237 
+L 3635 1146 
+L 3635 3322 
+Q 3635 3808 3514 3949 
+Q 3437 4032 3344 4061 
+Q 3251 4090 3008 4115 
+L 3008 4237 
+L 4525 4237 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m16-2-0-STIXGeneral-Italic-44" transform="translate(0 0.8875)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-3d" transform="translate(86.639978 0.8875)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-32" transform="translate(187.579959 38.684375) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-54" transform="translate(222.579948 38.684375) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-50" transform="translate(265.349942 38.684375) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Italic-50" transform="translate(169.579959 -38.273438) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-2b" transform="translate(222.45795 -38.273438) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Italic-52" transform="translate(280.515937 -38.273438) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-3d" transform="translate(350.225927 0.8875)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-32" transform="translate(585.165908 38.684375) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-54" transform="translate(620.165897 38.684375) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-50" transform="translate(662.935891 38.684375) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-32" transform="translate(433.165908 -39.88125) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-54" transform="translate(468.165897 -39.88125) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-50" transform="translate(510.935891 -39.88125) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-2b" transform="translate(560.033886 -39.88125) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-46" transform="translate(618.091873 -39.88125) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-50" transform="translate(657.011866 -39.88125) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-2b" transform="translate(706.109862 -39.88125) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-46" transform="translate(764.167849 -39.88125) scale(0.7)"/>
+    <use xlink:href="#m16-2-0-STIXGeneral-Regular-4e" transform="translate(803.087842 -39.88125) scale(0.7)"/>
+    <path fill="currentColor" d="M 169.579959 13.684375 
+L 169.579959 19.934375 
+L 323.28593 19.934375 
+L 323.28593 13.684375 
+L 169.579959 13.684375 
+z
+"/>
+    <path fill="currentColor" d="M 433.165908 13.684375 
+L 433.165908 19.934375 
+L 853.627829 19.934375 
+L 853.627829 13.684375 
+L 433.165908 13.684375 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>Dice = 2 × 840 / (900 + 940) = 0.913. Both errors increase the denominator.</p></div></section><section class="dstep"><h3><span class="s-n">3</span> Connect overlap measures</h3><p>The union contains each common pixel once. Divide numerator and denominator of Dice by this union to express Dice through intersection over union.</p><div class="mathline math831" role="img" aria-label="J = TP/(TP + FP + FN) ,  D = 2J/(1 + J)"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:5.4167em" viewBox="0 0 130 32" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m16-3-0-figure_1">
+  <g id="m16-3-0-patch_1">
+   <path d="M 0 32 
+L 130 32 
+L 130 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m16-3-0-text_1">
+   <!-- $J=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}+\mathrm{FN}}$ -->
+   <g transform="translate(0 21) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m16-3-0-STIXGeneral-Italic-4a" d="M 3142 4179 
+L 3142 4077 
+Q 2867 4038 2784 3964 
+Q 2701 3891 2618 3603 
+L 1958 1254 
+Q 1773 589 1504 237 
+Q 1235 -115 710 -115 
+Q 371 -115 166 38 
+Q -38 192 -38 448 
+Q -38 602 42 704 
+Q 122 806 250 806 
+Q 378 806 477 720 
+Q 576 634 576 512 
+Q 576 474 566 419 
+Q 557 365 557 339 
+Q 557 90 781 90 
+Q 1005 90 1120 499 
+L 1933 3405 
+Q 2010 3686 2010 3814 
+Q 2010 3942 1914 3996 
+Q 1818 4051 1517 4077 
+L 1517 4179 
+L 3142 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-3-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-3-0-STIXGeneral-Regular-54" d="M 3795 3149 
+L 3642 3149 
+Q 3539 3674 3353 3821 
+Q 3168 3968 2656 3968 
+L 2278 3968 
+L 2278 710 
+Q 2278 346 2387 243 
+Q 2496 141 2893 122 
+L 2893 0 
+L 1024 0 
+L 1024 122 
+Q 1427 147 1526 256 
+Q 1626 365 1626 787 
+L 1626 3968 
+L 1242 3968 
+Q 723 3968 540 3817 
+Q 358 3667 262 3149 
+L 109 3149 
+L 154 4237 
+L 3750 4237 
+L 3795 3149 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-3-0-STIXGeneral-Regular-50" d="M 102 4237 
+L 1760 4237 
+Q 2669 4237 3149 3834 
+Q 3469 3565 3469 3072 
+Q 3469 2560 3104 2234 
+Q 2835 1990 2553 1916 
+Q 2272 1843 1734 1843 
+Q 1549 1843 1293 1862 
+L 1293 717 
+Q 1293 352 1398 246 
+Q 1504 141 1894 122 
+L 1894 0 
+L 102 0 
+L 102 122 
+Q 474 147 557 256 
+Q 640 365 640 781 
+L 640 3526 
+Q 640 3885 547 3987 
+Q 454 4090 102 4115 
+L 102 4237 
+z
+M 1293 3770 
+L 1293 2118 
+Q 1510 2099 1683 2099 
+Q 2202 2099 2486 2352 
+Q 2771 2605 2771 3040 
+Q 2771 3558 2476 3779 
+Q 2182 4000 1517 4000 
+Q 1382 4000 1337 3952 
+Q 1293 3904 1293 3770 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-3-0-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-3-0-STIXGeneral-Regular-46" d="M 3494 3322 
+L 3334 3322 
+Q 3264 3757 3094 3875 
+Q 2925 3994 2349 3994 
+L 1504 3994 
+Q 1370 3994 1328 3946 
+Q 1286 3898 1286 3744 
+L 1286 2355 
+L 2195 2355 
+Q 2598 2355 2736 2470 
+Q 2874 2586 2918 2963 
+L 3066 2963 
+L 3066 1472 
+L 2918 1472 
+Q 2880 1862 2745 1977 
+Q 2611 2093 2195 2093 
+L 1286 2093 
+L 1286 717 
+Q 1286 352 1392 246 
+Q 1498 141 1869 122 
+L 1869 0 
+L 70 0 
+L 70 122 
+Q 435 147 534 259 
+Q 634 371 634 787 
+L 634 3526 
+Q 634 3878 538 3984 
+Q 442 4090 77 4115 
+L 77 4237 
+L 3462 4237 
+L 3494 3322 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-3-0-STIXGeneral-Regular-4e" d="M 4525 4237 
+L 4525 4115 
+Q 4198 4083 4102 4000 
+Q 4000 3910 3958 3756 
+Q 3917 3603 3917 3245 
+L 3917 -70 
+L 3802 -70 
+L 979 3443 
+L 979 960 
+Q 979 474 1088 323 
+Q 1197 173 1574 122 
+L 1574 0 
+L 77 0 
+L 77 122 
+Q 474 166 586 310 
+Q 698 454 698 960 
+L 698 3776 
+Q 531 3981 416 4048 
+Q 301 4115 77 4115 
+L 77 4237 
+L 1165 4237 
+L 3635 1146 
+L 3635 3322 
+Q 3635 3808 3514 3949 
+Q 3437 4032 3344 4061 
+Q 3251 4090 3008 4115 
+L 3008 4237 
+L 4525 4237 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m16-3-0-STIXGeneral-Italic-4a" transform="translate(0 0.860938)"/>
+    <use xlink:href="#m16-3-0-STIXGeneral-Regular-3d" transform="translate(58.83999 0.860938)"/>
+    <use xlink:href="#m16-3-0-STIXGeneral-Regular-54" transform="translate(293.779971 38.657813) scale(0.7)"/>
+    <use xlink:href="#m16-3-0-STIXGeneral-Regular-50" transform="translate(336.549965 38.657813) scale(0.7)"/>
+    <use xlink:href="#m16-3-0-STIXGeneral-Regular-54" transform="translate(141.779971 -38.934375) scale(0.7)"/>
+    <use xlink:href="#m16-3-0-STIXGeneral-Regular-50" transform="translate(184.549965 -38.934375) scale(0.7)"/>
+    <use xlink:href="#m16-3-0-STIXGeneral-Regular-2b" transform="translate(233.64796 -38.934375) scale(0.7)"/>
+    <use xlink:href="#m16-3-0-STIXGeneral-Regular-46" transform="translate(291.705947 -38.934375) scale(0.7)"/>
+    <use xlink:href="#m16-3-0-STIXGeneral-Regular-50" transform="translate(330.625941 -38.934375) scale(0.7)"/>
+    <use xlink:href="#m16-3-0-STIXGeneral-Regular-2b" transform="translate(379.723936 -38.934375) scale(0.7)"/>
+    <use xlink:href="#m16-3-0-STIXGeneral-Regular-46" transform="translate(437.781923 -38.934375) scale(0.7)"/>
+    <use xlink:href="#m16-3-0-STIXGeneral-Regular-4e" transform="translate(476.701916 -38.934375) scale(0.7)"/>
+    <path fill="currentColor" d="M 141.779971 13.657813 
+L 141.779971 19.907813 
+L 527.241903 19.907813 
+L 527.241903 13.657813 
+L 141.779971 13.657813 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:3.1667em" viewBox="0 0 76 32" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m16-3-1-figure_1">
+  <g id="m16-3-1-patch_1">
+   <path d="M 0 32 
+L 76 32 
+L 76 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m16-3-1-text_1">
+   <!-- $D=\frac{2J}{1+J}$ -->
+   <g transform="translate(0 21) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m16-3-1-STIXGeneral-Italic-44" d="M 838 4179 
+L 2611 4179 
+Q 3469 4179 3974 3731 
+Q 4480 3283 4480 2458 
+Q 4480 1325 3456 531 
+Q 2778 0 1594 0 
+L -51 0 
+L -51 102 
+Q 224 154 310 230 
+Q 397 307 474 589 
+L 1254 3437 
+Q 1325 3686 1325 3814 
+Q 1325 3949 1222 4009 
+Q 1120 4070 838 4077 
+L 838 4179 
+z
+M 1984 3738 
+L 1229 1037 
+Q 1088 525 1088 429 
+Q 1088 192 1523 192 
+Q 2470 192 3066 768 
+Q 3398 1088 3584 1597 
+Q 3770 2106 3770 2611 
+Q 3770 3386 3270 3763 
+Q 2970 3987 2432 3987 
+Q 2227 3987 2128 3939 
+Q 2029 3891 1984 3738 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-3-1-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-3-1-STIXGeneral-Regular-32" d="M 3034 877 
+L 2688 0 
+L 186 0 
+L 186 77 
+L 1325 1286 
+Q 1773 1754 1965 2144 
+Q 2157 2534 2157 2950 
+Q 2157 3379 1920 3616 
+Q 1683 3853 1267 3853 
+Q 922 3853 720 3673 
+Q 518 3494 326 3021 
+L 192 3053 
+Q 301 3648 630 3987 
+Q 960 4326 1523 4326 
+Q 2054 4326 2380 4006 
+Q 2707 3686 2707 3200 
+Q 2707 2477 1888 1613 
+L 832 486 
+L 2330 486 
+Q 2541 486 2665 569 
+Q 2790 653 2944 915 
+L 3034 877 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-3-1-STIXGeneral-Italic-4a" d="M 3142 4179 
+L 3142 4077 
+Q 2867 4038 2784 3964 
+Q 2701 3891 2618 3603 
+L 1958 1254 
+Q 1773 589 1504 237 
+Q 1235 -115 710 -115 
+Q 371 -115 166 38 
+Q -38 192 -38 448 
+Q -38 602 42 704 
+Q 122 806 250 806 
+Q 378 806 477 720 
+Q 576 634 576 512 
+Q 576 474 566 419 
+Q 557 365 557 339 
+Q 557 90 781 90 
+Q 1005 90 1120 499 
+L 1933 3405 
+Q 2010 3686 2010 3814 
+Q 2010 3942 1914 3996 
+Q 1818 4051 1517 4077 
+L 1517 4179 
+L 3142 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-3-1-STIXGeneral-Regular-31" d="M 2522 0 
+L 755 0 
+L 755 96 
+Q 1107 115 1235 227 
+Q 1363 339 1363 608 
+L 1363 3482 
+Q 1363 3795 1171 3795 
+Q 1082 3795 883 3718 
+L 710 3654 
+L 710 3744 
+L 1856 4326 
+L 1914 4307 
+L 1914 486 
+Q 1914 275 2042 185 
+Q 2170 96 2522 96 
+L 2522 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-3-1-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m16-3-1-STIXGeneral-Italic-44" transform="translate(0 0.629688)"/>
+    <use xlink:href="#m16-3-1-STIXGeneral-Regular-3d" transform="translate(86.639978 0.629688)"/>
+    <use xlink:href="#m16-3-1-STIXGeneral-Regular-32" transform="translate(203.579959 39.684375) scale(0.7)"/>
+    <use xlink:href="#m16-3-1-STIXGeneral-Italic-4a" transform="translate(238.579948 39.684375) scale(0.7)"/>
+    <use xlink:href="#m16-3-1-STIXGeneral-Regular-31" transform="translate(169.579959 -40.139062) scale(0.7)"/>
+    <use xlink:href="#m16-3-1-STIXGeneral-Regular-2b" transform="translate(214.687946 -40.139062) scale(0.7)"/>
+    <use xlink:href="#m16-3-1-STIXGeneral-Italic-4a" transform="translate(272.745933 -40.139062) scale(0.7)"/>
+    <path fill="currentColor" d="M 169.579959 13.426563 
+L 169.579959 19.676563 
+L 303.825928 19.676563 
+L 303.825928 13.426563 
+L 169.579959 13.426563 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>The union contains 840 + 60 + 100 = 1,000 pixels. J = 0.840 and 2 × 0.840 / 1.840 = 0.913.</p></div></section><section class="dstep"><h3><span class="s-n">4</span> Consider an undetected merge</h3><p>For equally sized particles with no projected overlap, the equivalent diameter scales with the square root of area. Combining k particles into one preserves their union and changes the diameter.</p><div class="mathline math831" role="img" aria-label="dmerged/d = √(kA/A) = √k"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:7.5833em" viewBox="0 0 182 42" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m16-4-0-figure_1">
+  <g id="m16-4-0-patch_1">
+   <path d="M 0 42 
+L 182 42 
+L 182 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m16-4-0-text_1">
+   <!-- $\frac{d_{\mathrm{merged}}}{d}=\sqrt{\frac{kA}{A}}=\sqrt{k}$ -->
+   <g transform="translate(0 31) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m16-4-0-STIXGeneral-Italic-64" d="M 3334 4371 
+L 3373 4333 
+L 3123 3360 
+L 2739 1958 
+Q 2323 429 2323 384 
+Q 2323 256 2438 256 
+Q 2522 256 2614 336 
+Q 2707 416 2963 710 
+L 3040 646 
+Q 2547 -83 2099 -83 
+Q 1978 -83 1907 -6 
+Q 1837 70 1837 205 
+Q 1837 397 1920 774 
+Q 1645 307 1379 118 
+Q 1114 -70 781 -70 
+Q 461 -70 278 125 
+Q 96 320 96 678 
+Q 96 1440 713 2131 
+Q 1331 2822 1965 2822 
+Q 2163 2822 2256 2732 
+Q 2349 2643 2381 2451 
+L 2387 2451 
+L 2675 3494 
+Q 2765 3808 2765 3949 
+Q 2765 4051 2694 4076 
+Q 2624 4102 2355 4115 
+L 2355 4224 
+Q 2848 4269 3334 4371 
+z
+M 2278 2310 
+Q 2278 2477 2185 2576 
+Q 2093 2675 1978 2675 
+Q 1677 2675 1395 2381 
+Q 1075 2042 864 1571 
+Q 653 1101 653 704 
+Q 653 486 752 361 
+Q 851 237 1024 237 
+Q 1312 237 1606 550 
+Q 1901 864 2089 1350 
+Q 2278 1837 2278 2310 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-4-0-STIXGeneral-Regular-6d" d="M 4960 0 
+L 3565 0 
+L 3565 96 
+Q 3834 122 3907 208 
+Q 3981 294 3981 576 
+L 3981 1894 
+Q 3981 2278 3869 2444 
+Q 3757 2611 3488 2611 
+Q 3264 2611 3107 2521 
+Q 2950 2432 2803 2221 
+L 2803 608 
+Q 2803 301 2896 201 
+Q 2989 102 3264 96 
+L 3264 0 
+L 1830 0 
+L 1830 96 
+Q 2112 115 2189 188 
+Q 2266 262 2266 550 
+L 2266 1901 
+Q 2266 2611 1850 2611 
+Q 1670 2611 1468 2531 
+Q 1267 2451 1171 2336 
+Q 1088 2240 1088 2227 
+L 1088 448 
+Q 1088 243 1177 176 
+Q 1267 109 1523 96 
+L 1523 0 
+L 102 0 
+L 102 96 
+Q 371 102 460 195 
+Q 550 288 550 563 
+L 550 2150 
+Q 550 2387 499 2480 
+Q 448 2573 326 2573 
+Q 230 2573 122 2547 
+L 122 2656 
+Q 557 2778 1011 2944 
+L 1062 2925 
+L 1062 2451 
+L 1075 2451 
+Q 1363 2752 1584 2848 
+Q 1805 2944 2054 2944 
+Q 2560 2944 2733 2406 
+Q 3232 2944 3776 2944 
+Q 4518 2944 4518 1792 
+L 4518 493 
+Q 4518 282 4582 202 
+Q 4646 122 4794 109 
+L 4960 96 
+L 4960 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-4-0-STIXGeneral-Regular-65" d="M 2611 1050 
+L 2714 1005 
+Q 2330 -64 1376 -64 
+Q 813 -64 486 329 
+Q 160 723 160 1389 
+Q 160 2074 525 2509 
+Q 890 2944 1485 2944 
+Q 2061 2944 2374 2502 
+Q 2560 2246 2592 1773 
+L 621 1773 
+Q 646 1370 700 1158 
+Q 755 947 915 730 
+Q 1184 378 1626 378 
+Q 1939 378 2153 531 
+Q 2368 685 2611 1050 
+z
+M 634 1978 
+L 1939 1978 
+Q 1882 2381 1750 2547 
+Q 1619 2714 1312 2714 
+Q 1043 2714 864 2525 
+Q 685 2336 634 1978 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-4-0-STIXGeneral-Regular-72" d="M 1024 2931 
+L 1024 2342 
+Q 1267 2688 1430 2816 
+Q 1594 2944 1792 2944 
+Q 1958 2944 2051 2854 
+Q 2144 2765 2144 2605 
+Q 2144 2470 2077 2393 
+Q 2010 2317 1894 2317 
+Q 1773 2317 1638 2445 
+Q 1536 2541 1472 2541 
+Q 1338 2541 1181 2355 
+Q 1024 2170 1024 2016 
+L 1024 576 
+Q 1024 301 1133 205 
+Q 1242 109 1568 96 
+L 1568 0 
+L 32 0 
+L 32 96 
+Q 339 154 412 224 
+Q 486 294 486 538 
+L 486 2138 
+Q 486 2349 438 2435 
+Q 390 2522 269 2522 
+Q 166 2522 45 2496 
+L 45 2598 
+Q 448 2726 992 2944 
+L 1024 2931 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-4-0-STIXGeneral-Regular-67" d="M 3008 2483 
+L 2477 2483 
+Q 2598 2208 2598 1946 
+Q 2598 1453 2265 1203 
+Q 1933 954 1600 954 
+Q 1530 954 1357 973 
+L 1235 986 
+Q 1107 947 979 812 
+Q 851 678 851 582 
+Q 851 435 1350 410 
+L 2176 371 
+Q 2528 358 2739 172 
+Q 2950 -13 2950 -314 
+Q 2950 -685 2566 -986 
+Q 2035 -1395 1286 -1395 
+Q 826 -1395 502 -1212 
+Q 179 -1030 179 -774 
+Q 179 -595 320 -419 
+Q 461 -243 806 6 
+Q 602 102 534 172 
+Q 467 243 467 346 
+Q 467 531 762 787 
+Q 909 915 1037 1043 
+Q 717 1203 579 1401 
+Q 442 1600 442 1901 
+Q 442 2336 752 2640 
+Q 1062 2944 1510 2944 
+Q 1766 2944 2022 2848 
+L 2163 2797 
+Q 2349 2733 2515 2733 
+L 3008 2733 
+L 3008 2483 
+z
+M 973 2163 
+L 973 2144 
+Q 973 1683 1155 1398 
+Q 1338 1114 1632 1114 
+Q 1850 1114 1978 1270 
+Q 2106 1427 2106 1690 
+Q 2106 2112 1914 2464 
+Q 1754 2765 1446 2765 
+Q 1222 2765 1097 2605 
+Q 973 2445 973 2163 
+z
+M 2771 -410 
+Q 2771 -230 2595 -163 
+Q 2419 -96 1978 -96 
+Q 1344 -96 941 -13 
+Q 749 -243 688 -348 
+Q 627 -454 627 -563 
+Q 627 -774 880 -902 
+Q 1133 -1030 1555 -1030 
+Q 2099 -1030 2435 -860 
+Q 2771 -691 2771 -410 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-4-0-STIXGeneral-Regular-64" d="M 3142 269 
+L 2202 -64 
+L 2176 -45 
+L 2176 365 
+Q 1869 -64 1357 -64 
+Q 826 -64 499 317 
+Q 173 698 173 1312 
+Q 173 1990 563 2467 
+Q 954 2944 1504 2944 
+Q 1850 2944 2176 2669 
+L 2176 3667 
+Q 2176 3866 2118 3930 
+Q 2061 3994 1882 3994 
+Q 1792 3994 1741 3987 
+L 1741 4090 
+Q 2323 4243 2682 4371 
+L 2714 4358 
+L 2714 730 
+Q 2714 506 2768 435 
+Q 2822 365 2995 365 
+Q 3034 365 3142 371 
+L 3142 269 
+z
+M 2176 653 
+L 2176 2125 
+Q 2176 2381 1981 2573 
+Q 1786 2765 1523 2765 
+Q 1158 2765 940 2438 
+Q 723 2112 723 1568 
+Q 723 979 963 624 
+Q 1203 269 1606 269 
+Q 1907 269 2080 474 
+Q 2176 582 2176 653 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-4-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-4-0-STIXSizeOneSym-Regular-221a" d="M 6970 9933 
+L 3373 -1888 
+L 3104 -1888 
+L 1626 2918 
+Q 1555 3149 1465 3251 
+Q 1376 3354 1229 3354 
+Q 1011 3354 794 3181 
+L 717 3309 
+L 1766 4115 
+L 1926 4115 
+L 3379 -602 
+L 3405 -602 
+L 6605 9933 
+L 6970 9933 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-4-0-STIXGeneral-Italic-6b" d="M 2950 2739 
+L 2950 2637 
+Q 2720 2624 2464 2448 
+Q 2208 2272 1510 1651 
+L 1747 1088 
+Q 2099 262 2266 262 
+Q 2400 262 2554 531 
+Q 2586 582 2650 698 
+L 2746 627 
+Q 2522 224 2374 77 
+Q 2227 -70 2035 -70 
+Q 1894 -70 1782 42 
+Q 1670 154 1517 454 
+Q 1325 826 1133 1357 
+L 877 1152 
+L 570 0 
+L 90 0 
+L 992 3379 
+Q 1082 3699 1107 3942 
+Q 1088 4096 781 4096 
+L 666 4096 
+L 666 4198 
+Q 1146 4256 1670 4371 
+L 1709 4333 
+L 941 1414 
+L 1216 1626 
+Q 2131 2330 2131 2522 
+Q 2131 2637 1894 2637 
+L 1805 2637 
+L 1805 2739 
+L 2950 2739 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-4-0-STIXGeneral-Italic-41" d="M 3610 0 
+L 2042 0 
+L 2042 102 
+Q 2330 115 2432 192 
+Q 2534 269 2534 442 
+Q 2534 493 2522 608 
+L 2394 1446 
+L 986 1446 
+L 608 736 
+Q 467 474 467 314 
+Q 467 122 864 102 
+L 864 0 
+L -326 0 
+L -326 102 
+Q -109 147 28 307 
+Q 166 467 531 1101 
+L 2355 4275 
+L 2522 4275 
+L 3110 736 
+Q 3174 339 3264 230 
+Q 3354 122 3610 102 
+L 3610 0 
+z
+M 2362 1677 
+L 2074 3360 
+L 1120 1677 
+L 2362 1677 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m16-4-0-STIXGeneral-Regular-221a" d="M 6163 6227 
+L 3104 -1658 
+L 2899 -1658 
+L 1606 1734 
+Q 1466 2112 1210 2112 
+Q 1011 2112 794 1914 
+L 717 2042 
+L 1715 2835 
+L 1837 2835 
+L 3142 -595 
+L 3168 -595 
+L 5818 6227 
+L 6163 6227 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m16-4-0-STIXGeneral-Italic-64" transform="translate(0 57.947969) scale(0.7)"/>
+    <use xlink:href="#m16-4-0-STIXGeneral-Regular-6d" transform="translate(34.999989 48.688281) scale(0.49)"/>
+    <use xlink:href="#m16-4-0-STIXGeneral-Regular-65" transform="translate(73.121983 48.688281) scale(0.49)"/>
+    <use xlink:href="#m16-4-0-STIXGeneral-Regular-72" transform="translate(94.87798 48.688281) scale(0.49)"/>
+    <use xlink:href="#m16-4-0-STIXGeneral-Regular-67" transform="translate(111.194974 48.688281) scale(0.49)"/>
+    <use xlink:href="#m16-4-0-STIXGeneral-Regular-65" transform="translate(135.694967 48.688281) scale(0.49)"/>
+    <use xlink:href="#m16-4-0-STIXGeneral-Regular-64" transform="translate(157.450964 48.688281) scale(0.49)"/>
+    <use xlink:href="#m16-4-0-STIXGeneral-Italic-64" transform="translate(75 -41.05) scale(0.7)"/>
+    <use xlink:href="#m16-4-0-STIXGeneral-Regular-3d" transform="translate(211.977515 0.210938)"/>
+    <use xlink:href="#m16-4-0-STIXSizeOneSym-Regular-221a" transform="translate(294.917496 -14.921875) scale(0.854513)"/>
+    <use xlink:href="#m16-4-0-STIXGeneral-Italic-6b" transform="translate(397.790986 38.942188) scale(0.7)"/>
+    <use xlink:href="#m16-4-0-STIXGeneral-Italic-41" transform="translate(428.870981 38.942188) scale(0.7)"/>
+    <use xlink:href="#m16-4-0-STIXGeneral-Italic-41" transform="translate(413.790986 -39.83125) scale(0.7)"/>
+    <use xlink:href="#m16-4-0-STIXGeneral-Regular-3d" transform="translate(511.080971 0.210938)"/>
+    <use xlink:href="#m16-4-0-STIXGeneral-Regular-221a" transform="translate(594.020952 0.210938)"/>
+    <use xlink:href="#m16-4-0-STIXGeneral-Italic-6b" transform="translate(699.32094 -0.039062)"/>
+    <path fill="currentColor" d="M 0 13.007812 
+L 0 19.257812 
+L 185.037519 19.257812 
+L 185.037519 13.007812 
+L 0 13.007812 
+z
+"/>
+    <path fill="currentColor" d="M 385.290986 110.5 
+L 385.290986 116.75 
+L 496.640975 116.75 
+L 496.640975 110.5 
+L 385.290986 110.5 
+z
+"/>
+    <path fill="currentColor" d="M 397.790986 13.176563 
+L 397.790986 19.426563 
+L 471.640975 19.426563 
+L 471.640975 13.176563 
+L 397.790986 13.176563 
+z
+"/>
+    <path fill="currentColor" d="M 686.82094 91.007812 
+L 686.82094 97.257812 
+L 756.220934 97.257812 
+L 756.220934 91.007812 
+L 686.82094 91.007812 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>In the separate merger, the diameter of one region becomes 80√2 = 113.1 µm. Foreground Dice is one if only the identities changed.</p></div></section><div class="answer"><b>Check the result</b><p>Report the two reference objects and one predicted object alongside the perfect pixel score. The count error is −50% even with no false pixels.</p></div></div></details><h3>Where the model applies</h3><p>Compute overlap on registered images, with corresponding locations aligned. If both masks are empty, explicitly report an empty pair and summarise empty-field false alarms separately. The diameter ratio assumes equal projected areas, common calibration and no overlap of particle interiors, loss or addition of foreground.</p></div></section><section class="lpart wide" id="simulation"><div class="phead"><span class="tag" aria-hidden="true">3</span><h2>Simulation · Compare mask and object agreement</h2></div><div class="pbody"><p>A synthetic confidence proxy is 1 − grey level / 255. Threshold it to produce a semantic mask. Count four-connected regions as predicted instances. No trained network is used. For the lower pair, subtract two horizontal half-widths of 11 px from the centre spacing. Each faceted crystal includes its edge pixels, so a nominal clearance of 4 px leaves three empty columns on the centre row before filtering. Negative clearance means overlap.</p><div id="lab" class="vision"><div class="tools"><button class="ghost" id="standard">Reference</button><button class="ghost" id="stress">Challenge</button><button class="ghost" id="keep">Save comparison</button><button class="ghost" id="reset">Reset</button></div><div class="vgrid"><div><div id="sliders"></div><div class="picks"><label>Vary<select id="vary"></select></label><label>Observe<select id="observe"></select></label></div><div class="tools"><button class="ghost" id="step">Step</button><button class="ghost" id="play">Replay</button></div></div><div class="trace"><b id="ycap"></b><div id="plot"></div><b id="xcap"></b><p id="which"></p></div></div><h3>Inspect the image</h3><p>Eight synthetic crystals in a 120 × 80 field. Select a view to enlarge it. Labels join pixels across shared sides. Filtering averages the available neighbours.</p><details class="labkey"><summary>How to read the image scores</summary><p>Compare the predicted foreground with the known crystal mask. Count correctly selected pixels (TP), extra pixels (FP) and missed pixels (FN).</p><p><b>Dice (%)</b> = 100 × 2TP / (2TP + FP + FN). The score reaches 100% for exact agreement on a nonempty mask. A bridge can merge two crystals even when the score is high.</p><p>Each run reuses the same synthetic noise pattern. A noise amplitude of 30 DN means a uniform perturbation from −30 to +30 digital numbers, with standard deviation 30 / √3 ≈ 17.3 DN before clipping and rounding.</p></details><div id="pixels"></div><p id="errors"></p><details><summary>Intensity histogram and pixel data</summary><div id="hist"></div><p id="histcap"></p><button class="ghost" id="frameCSV">Export pixel CSV</button></details><p id="saved"></p><div id="metrics"></div><p id="explain" aria-live="polite"></p><details><summary>Inspect plot values</summary><p>Step changes the selected input by one increment. Replay cycles through the available range. The CSV contains all four outputs.</p><button class="ghost" id="csv">Export sweep CSV</button><table class="symbols" id="swept"></table></details></div></div></section><section class="lpart" id="example"><div class="phead"><span class="tag" aria-hidden="true">4</span><h2>Worked examples</h2></div><div class="pbody"><h3>Example 1 · Calculate binary Dice</h3><p>One crop includes a missed edge and a bright liquid reflection.</p><div class="given"><div><div class="g-h">Given</div><table class="inputdata"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Common foreground</td><td>840 pixels</td></tr><tr><td>Extra foreground</td><td>60 pixels</td></tr><tr><td>Missed foreground</td><td>100 pixels</td></tr></tbody></table></div><div><div class="g-h">Find</div>Dice overlap on this crop.</div></div><div class="step"><div class="s-n">1</div><div class="s-b"><div class="s-t">Reconstruct the areas</div><p>Prediction contains 900 pixels and the reference 940.</p></div></div><div class="step"><div class="s-n">2</div><div class="s-b"><div class="s-t">Count shared pixels twice</div><p>2 × 840/(900 + 940) = 1,680/1,840.</p></div></div><div class="step"><div class="s-n">3</div><div class="s-b"><div class="s-t">Independent check</div><p>IoU is 840/1,000 = 0.840. Substituting it into 2J/(1 + J) gives the same Dice score.</p></div></div><div class="answer"><div class="a-h">Answer</div>Dice is 0.913. The signed area difference of −40 pixels conceals 160 mislabelled pixels.</div><div class="codebox"><div class="tools"><button class="lang" aria-pressed="true">Python</button><button class="lang" aria-pressed="false">Excel</button><button class="execute">Run</button><button class="ghost resetCode">Reset</button><button class="ghost copy">Copy</button></div><textarea class="py" rows="15" spellcheck="false" aria-label="Python example 1"># Calculate binary Dice
+from math import sqrt, pi, exp, log
+A = 840  # Common foreground (pixels)
+B = 60  # Extra foreground (pixels)
+C = 100  # Missed foreground (pixels)
+from math import isfinite
+if not all(isfinite(x) for x in (A, B, C)) or not (A&gt;=0 and B&gt;=0 and C&gt;=0 and A==int(A) and B==int(B) and C==int(C)):
+    raise ValueError(&quot;Check input ranges, denominators and count units.&quot;)
+if A+B+C==0:
+    result = None
+    print(&quot;Undefined&quot;)
+else:
+    result = 2*A/(2*A+B+C)
+    print(f&quot;{result:,.3f} &quot;)</textarea><div class="xl" hidden><p>Copy the tab-separated rows into cell A1 in a blank sheet. The last row calculates the result.</p><pre>Common foreground (pixels)	840
+Extra foreground (pixels)	60
+Missed foreground (pixels)	100
+Result	=IFERROR(IF(AND(COUNT(B1:B3)=3,B1&gt;=0,B2&gt;=0,B3&gt;=0,B1=INT(B1),B2=INT(B2),B3=INT(B3)),IF(B1+B2+B3=0,&quot;Undefined&quot;,2*B1/(2*B1+B2+B3)),&quot;Invalid input&quot;),&quot;Invalid input&quot;)</pre></div><output>Expected · 0.913 </output></div><h3>Example 2 · Quantify an unresolved pair</h3><p>Two equal projected crystals touch at their edges without sharing area. Their union is identified perfectly as one object.</p><div class="given"><div><div class="g-h">Given</div><table class="inputdata"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Diameter of each</td><td>80 µm</td></tr><tr><td>Original particles in the merged label</td><td>2 particles</td></tr></tbody></table></div><div><div class="g-h">Find</div>Apparent diameter of the combined object.</div></div><div class="step"><div class="s-n">1</div><div class="s-b"><div class="s-t">Add areas</div><p>Each object covers π × 80²/4 µm². The union has twice this area.</p></div></div><div class="step"><div class="s-n">2</div><div class="s-b"><div class="s-t">Invert the area</div><p>The diameter is multiplied by √2.</p></div></div><div class="step"><div class="s-n">3</div><div class="s-b"><div class="s-t">Independent check</div><p>Squaring the ratio of unrounded diameters returns two. Doubling diameter would instead imply four times the area.</p></div></div><div class="answer"><div class="a-h">Answer</div>The combined object measures about 113.1 µm. Its apparent size exceeds a 100 µm image-based flag threshold even though neither individual crystal does.</div><div class="codebox"><div class="tools"><button class="lang" aria-pressed="true">Python</button><button class="lang" aria-pressed="false">Excel</button><button class="execute">Run</button><button class="ghost resetCode">Reset</button><button class="ghost copy">Copy</button></div><textarea class="py" rows="10" spellcheck="false" aria-label="Python example 2"># Quantify an unresolved pair
+from math import sqrt, pi, exp, log
+A = 80  # Diameter of each (µm)
+B = 2  # Original particles in the merged label (particles)
+from math import isfinite
+if not all(isfinite(x) for x in (A, B)) or not (A&gt;0 and B&gt;0 and B==int(B)):
+    raise ValueError(&quot;Check input ranges, denominators and count units.&quot;)
+result = A*sqrt(B)
+print(f&quot;{result:,.1f} µm&quot;)</textarea><div class="xl" hidden><p>Copy the tab-separated rows into cell A1 in a blank sheet. The last row calculates the result.</p><pre>Diameter of each (µm)	80
+Original particles in the merged label (particles)	2
+Result	=IFERROR(IF(AND(COUNT(B1:B2)=2,B1&gt;0,B2&gt;0,B2=INT(B2)),B1*SQRT(B2),&quot;Invalid input&quot;),&quot;Invalid input&quot;)</pre></div><output>Expected · 113.1 µm</output></div><h3>Example 3 · Diagnose a biased contour</h3><p>A threshold shift expands a segmented crystal by 21% in area. The reference contour has 1,000 pixels.</p><div class="given"><div><div class="g-h">Given</div><table class="inputdata"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Predicted area</td><td>1,210 pixels</td></tr><tr><td>Reference area</td><td>1,000 pixels</td></tr></tbody></table></div><div><div class="g-h">Find</div>Relative bias in equivalent diameter.</div></div><div class="step"><div class="s-n">1</div><div class="s-b"><div class="s-t">Cancel the common scale</div><p>Both diameters use the same area conversion. Their ratio is √(1,210/1,000).</p></div></div><div class="step"><div class="s-n">2</div><div class="s-b"><div class="s-t">Compare to unity</div><p>√1.21 = 1.10. Subtract one and express the difference as a percentage.</p></div></div><div class="step"><div class="s-n">3</div><div class="s-b"><div class="s-t">Independent check</div><p>A 10% increase in diameter multiplies area by 1.10² = 1.21.</p></div></div><div class="answer"><div class="a-h">Answer</div>The diameter bias is +10.0%. Applying the full 21% area change directly to diameter would overstate the error.</div><div class="codebox"><div class="tools"><button class="lang" aria-pressed="true">Python</button><button class="lang" aria-pressed="false">Excel</button><button class="execute">Run</button><button class="ghost resetCode">Reset</button><button class="ghost copy">Copy</button></div><textarea class="py" rows="10" spellcheck="false" aria-label="Python example 3"># Diagnose a biased contour
+from math import sqrt, pi, exp, log
+A = 1210  # Predicted area (pixels)
+B = 1000  # Reference area (pixels)
+from math import isfinite
+if not all(isfinite(x) for x in (A, B)) or not (A&gt;=0 and B&gt;0):
+    raise ValueError(&quot;Check input ranges, denominators and count units.&quot;)
+result = 100*(sqrt(A/B)-1)
+print(f&quot;{result:,.1f} %&quot;)</textarea><div class="xl" hidden><p>Copy the tab-separated rows into cell A1 in a blank sheet. The last row calculates the result.</p><pre>Predicted area (pixels)	1210
+Reference area (pixels)	1000
+Result	=IFERROR(IF(AND(COUNT(B1:B2)=2,B1&gt;=0,B2&gt;0),100*(SQRT(B1/B2)-1),&quot;Invalid input&quot;),&quot;Invalid input&quot;)</pre></div><output>Expected · 10.0 %</output></div></div></section><section class="lpart" id="plant"><div class="phead"><span class="tag" aria-hidden="true">5</span><h2>Plant reality</h2></div><div class="pbody"><aside class="plant"><h3>Consequence</h3><p>An unresolved cluster can look like growth inside the crystallizer and lead a reviewer to investigate a chemistry change that never occurred.</p><h3>Evidence to request</h3><p>Request paired overlays at low and high solids loading, an independent count and the split and merge rates by size.</p><h3>Who reviews the decision?</h3><p>The microscopy lead adjudicates contacts. The process analyst suspends particle-size conclusions outside the validated crowding range.</p></aside><div class="reasonbox"><h3>Check your reasoning</h3><b>Engineering question</b><p>Is 99% pixel accuracy enough to approve the crystal counter?</p><b>Proposed response</b><blockquote>Only one pixel in a hundred is wrong, so the diameter distribution is reliable.</blockquote><p>Which part of this claim can you defend with the available evidence?</p><details><summary>Work through the evidence</summary><p>Suppose crystals occupy 1% of the field. Calling every pixel liquid achieves 99% accuracy, zero crystal recall and zero Dice. Even high Dice can hide merged neighbours. Compare per-object counts, sizes and false merges against labelled fields.</p><div class="answer"><b>Reviewed answer</b><p>Reject accuracy alone as a release criterion. Require both foreground and instance-level tests on representative fields.</p></div></details></div></div></section><section class="lpart" id="check"><div class="phead"><span class="tag" aria-hidden="true">6</span><h2>Common mistakes and quick check</h2></div><div class="pbody"><h3>Common mistakes</h3><ul><li>Treating a coloured overlay as a distinct ID map hides contacts. Inspect individual labels.</li><li>Averaging per-frame Dice and pooling pixels answer different questions. Specify the weighting.</li></ul><h3>Graded quiz</h3><p>Choose one answer per question. Grade your answers to see the reasoning.</p><form id="graded" class="quiz"><fieldset class="qq" data-key="3" id="question-1"><legend><span class="qn">1</span> What extra information distinguishes touching crystals in an instance mask?</legend><div class="opts"><label class="opt"><input type="radio" name="q0" value="0"><span>A single average brightness</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>The image resolution</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>A global class score</span></label><label class="opt"><input type="radio" name="q0" value="3"><span>A separate identity for each object</span></label></div><p class="response" hidden>Class membership alone cannot assign shared regions to individual objects.</p></fieldset><fieldset class="qq" data-key="0" id="question-2"><legend><span class="qn">2</span> What does a skip connection commonly give the decoder?</legend><div class="opts"><label class="opt"><input type="radio" name="q1" value="0"><span>Fine spatial features from an earlier layer</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>The final decision threshold from validation</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Only the image-wide mean score</span></label><label class="opt"><input type="radio" name="q1" value="3"><span>A separate ground-truth outline for every object</span></label></div><p class="response" hidden>Earlier high-resolution features can improve localisation. They cannot supply unobserved details.</p></fieldset><fieldset class="qq" data-key="2" id="question-3"><legend><span class="qn">3</span> A predicted region has 60 shared, 20 extra and 20 missed pixels. What is Dice?</legend><div class="opts"><label class="opt"><input type="radio" name="q2" value="0"><span>0.60</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>0.80</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>0.75</span></label><label class="opt"><input type="radio" name="q2" value="3"><span>1.00</span></label></div><p class="response" hidden>Twice the shared count divided by 120 + 20 + 20 gives 0.75. IoU would be 0.60.</p></fieldset><fieldset class="qq" data-key="1" id="question-4"><legend><span class="qn">4</span> A cluster consists of four equal, non-overlapping projected areas. How large is its equivalent diameter relative to a single particle?</legend><div class="opts"><label class="opt"><input type="radio" name="q3" value="0"><span>Four times</span></label><label class="opt"><input type="radio" name="q3" value="1"><span>Twice</span></label><label class="opt"><input type="radio" name="q3" value="2"><span>Half</span></label><label class="opt"><input type="radio" name="q3" value="3"><span>Unchanged</span></label></div><p class="response" hidden>Area quadruples, so equivalent diameter doubles.</p></fieldset><fieldset class="qq" data-key="3" id="question-5"><legend><span class="qn">5</span> Which result most directly tests a model used to count individual particles?</legend><div class="opts"><label class="opt"><input type="radio" name="q4" value="0"><span>Background pixel accuracy</span></label><label class="opt"><input type="radio" name="q4" value="1"><span>Mean foreground intensity</span></label><label class="opt"><input type="radio" name="q4" value="2"><span>Agreement of overall coverage</span></label><label class="opt"><input type="radio" name="q4" value="3"><span>Matched object counts with split and merge errors</span></label></div><p class="response" hidden>The unit of decision is an individual object. Pixel coverage cannot determine how many objects contributed.</p></fieldset><div class="tools"><button type="submit">Grade quiz</button><button type="reset" class="ghost">Reset quiz</button><output id="score" aria-live="polite"></output></div></form><div class="practice"><h3>Practice problems</h3><div class="prob"><b>Problem 1</b><p>A foreground union contains 200 pixels and the intersection contains 150. Convert IoU to Dice.</p><details><summary>Worked solution</summary><p>IoU is 0.75, so Dice is 1.50/1.75 = 0.857.</p></details></div><div class="prob"><b>Problem 2</b><p>A single 90 µm crystal is split into four equal-area segments. Find the apparent diameter of each piece.</p><details><summary>Worked solution</summary><p>Area is divided by four. The diameter scales by √(1/4), giving 45 µm per segment. Count increases fourfold.</p></details></div><div class="prob"><b>Problem 3</b><p>The model predicts 100 foreground pixels and the reference also contains 100. Only 70 coincide. What does this imply?</p><details><summary>Worked solution</summary><p>The area bias is zero, while 30 pixels are extra and 30 are missed. Dice is 140/200 = 0.700. Verify image registration and inspect the boundaries.</p></details></div></div><div class="reading"><h3>Further reading</h3><ul><li><a href="https://arxiv.org/abs/1505.04597">Ronneberger et al. · U-Net</a> · Trace how an encoder and a decoder preserve spatial information.</li><li><a href="https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_watershed.html">scikit-image · Watershed</a> · Compare marker-controlled splitting with counting connected regions.</li></ul></div></div></section></article><section class="lpart" id="next"><div class="phead"><span class="tag" aria-hidden="true">7</span><h2>Next</h2></div><div class="pbody"><div class="resources"><a class="btn ghost" href="../icv/downloads/ICV_V8_3_1_Student.zip" download>Download student ZIP</a><a href="../icv/downloads/ICV_V8_3_1_Field_Guide.pdf" download>Field guide (PDF)</a><a href="../icv/downloads/notebooks/ICV16.ipynb" download>Python notebook</a><a href="../icv/downloads/workbooks/ICV_Module_4.xlsx" download>Excel workbook</a><span class="kitnote">For the data exercise, extract the student ZIP and open the notebook from <code>Course/icv/downloads/notebooks</code>.</span></div><div class="done-bar"><button id="mark-done">Mark lesson complete</button><span id="done-state" class="state"></span></div><div class="pn"><a class="" href="../lessons/icv-15.html"><small>Previous</small>Detect and classify objects</a><a class="r" href="../lessons/icv-17.html"><small>Next</small>Evaluate accuracy and measurement uncertainty</a></div></div></section></div><nav class="toc" aria-label="On this page" data-noindex="" data-astro-cid-ivjjushy=""><h2 data-astro-cid-ivjjushy="">On this page</h2><ol id="toc" data-astro-cid-ivjjushy=""><li><a href="#concept">Concept</a></li><li><a href="#decision">Engineering decision</a></li><li><a href="#field">Plant application</a></li><li><a href="#equations">Core equations</a></li><li><a href="#simulation">Simulation</a></li><li><a href="#example">Worked examples</a></li><li><a href="#plant">Plant reality</a></li><li><a href="#check">Common mistakes and quick check</a></li><li><a href="#next">Next</a></li></ol><a class="top" href="#reader" data-astro-cid-ivjjushy="">↑ Back to top</a></nav></div></main><footer class="foot" data-astro-cid-hkbrpulz=""><div class="wrap" data-astro-cid-hkbrpulz=""><p data-astro-cid-hkbrpulz="">ChemEverse is an educational resource from Chmltech Academy (Chmltech Ltd.), Vancouver. Calculations are simplified for teaching and screening: they are not stamped engineering design. Check codes, standards and vendor data before using any number on a real project.</p><p data-astro-cid-hkbrpulz="">ICV V8.3.1 · Synthetic images and teaching data. Progress stays in this browser.</p></div></footer><dialog id="zoom"><button class="ghost" onclick="this.closest('dialog').close()">Close</button><div></div></dialog><script src="../icv/assets/catalog.js"></script><script src="../icv/assets/models.js"></script><script src="../icv/assets/app.js"></script><script src="../assets/site-search.js" data-course="icv"></script></body></html>

@@ -17,7 +17,7 @@
     if (!words.length || personal()) return;
     const summary = await load('search-summary.json');
     let docs = summary;
-    if (full || !docs.some((d) => words.every((w) => d.title.toLowerCase().includes(w)))) { full = true; docs = await load('search-index.json'); }
+    if (full || !docs.some((d) => words.every((w) => d.title.toLowerCase().includes(w)))) { full = true; docs = (await Promise.all([load('search-index.json'), load('icv/search.json')])).flat(); }
     if (term !== q.value.trim().toLowerCase() || personal()) return;
     const seen = new Set(), hits = [];
     for (const d of docs) {

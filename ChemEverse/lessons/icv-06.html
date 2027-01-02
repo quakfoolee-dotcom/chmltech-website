@@ -1,0 +1,1823 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ICV06 · Convolution, filtering and noise reduction · ChemEverse</title><link rel="stylesheet" href="../icv/assets/style.css"><link rel="stylesheet" href="../icv/assets/vision.css"><link rel="stylesheet" href="../icv/assets/equations.css"></head><body data-n="6"><header class="top" data-astro-cid-hkbrpulz=""><div class="wrap" data-astro-cid-hkbrpulz=""><a class="brand" href="../index.html" data-astro-cid-hkbrpulz=""><svg viewBox="0 0 34 34" aria-hidden="true" data-astro-cid-hkbrpulz=""><rect x="1" y="1" width="32" height="32" rx="8" fill="var(--line)" data-astro-cid-hkbrpulz=""></rect><path d="M8 24V12m0 6h7a5 5 0 0 0 0-10M15 24h11M26 24V10" stroke="var(--paper)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-hkbrpulz=""></path><circle cx="26" cy="10" r="2.6" fill="var(--hot)" data-astro-cid-hkbrpulz=""></circle></svg><span data-astro-cid-hkbrpulz=""><b data-astro-cid-hkbrpulz="">ChemEverse</b><small data-astro-cid-hkbrpulz="">by Chmltech Academy</small></span></a><nav class="nav" aria-label="Main" data-astro-cid-hkbrpulz=""><a href="../index.html#tracks" data-astro-cid-hkbrpulz="">Tracks</a><a href="../index.html#paths" data-astro-cid-hkbrpulz="">Learning paths</a><a href="../patterns.html" data-astro-cid-hkbrpulz="">Problem patterns</a><a href="#search" aria-haspopup="dialog" aria-controls="search" data-astro-cid-hkbrpulz="">My learning</a></nav><button class="search-btn ghost" type="button" id="open-search" aria-haspopup="dialog" data-astro-cid-hkbrpulz="">Search <kbd data-astro-cid-hkbrpulz="">Ctrl K</kbd></button><button class="theme-btn ghost" type="button" id="theme" aria-label="Switch light or dark theme" data-astro-cid-hkbrpulz=""><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" data-astro-cid-hkbrpulz=""><path d="M14.5 11.2A6.5 6.5 0 0 1 6.8 3.5a6.5 6.5 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" data-astro-cid-hkbrpulz=""></path></svg></button></div></header><dialog class="search" id="search" aria-label="Search lessons" data-astro-cid-hkbrpulz=""><form method="dialog" id="search-form" data-astro-cid-hkbrpulz=""><input id="q" type="search" placeholder="Search ICV lessons…" autocomplete="off" aria-label="Search" data-astro-cid-hkbrpulz=""><button class="ghost" type="submit" value="close" data-astro-cid-hkbrpulz="">Close</button></form><ol id="results" aria-live="polite" data-astro-cid-hkbrpulz=""></ol></dialog><main data-astro-cid-hkbrpulz="" id="reader"><div class="lgrid" data-astro-cid-ivjjushy=""><aside class="side" aria-label="ICV lessons" data-track="icv" data-noindex="" data-astro-cid-ivjjushy=""><a class="back" href="../index.html#tracks" data-astro-cid-ivjjushy="">‹ All tracks</a><a class="tname" href="../tracks/icv.html" data-astro-cid-ivjjushy=""><span class="ticon" aria-hidden="true" data-astro-cid-ivjjushy=""><svg width="18" height="18" viewBox="0 0 18 18" data-astro-cid-ivjjushy=""><path d="M3 15V7l4 3V7l4 3V3h3v12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" data-astro-cid-ivjjushy=""></path></svg></span><b data-astro-cid-ivjjushy="">Industrial Computer Vision for Chemical Engineers</b></a><div class="tprog" data-astro-cid-ivjjushy=""><span class="bar" data-astro-cid-ivjjushy=""><i id="tbar" data-astro-cid-ivjjushy=""></i></span><span id="tcount" data-astro-cid-ivjjushy="">0/20</span></div><button type="button" class="side-toggle ghost" aria-expanded="false" aria-controls="lesson-list">Lessons in this track</button><div class="side-list" id="lesson-list"><details open><summary>Image formation and calibration</summary><ul><li data-code="ICV01"><a href="../lessons/icv-01.html"><i class="dot"></i>How a camera measures a process</a></li><li data-code="ICV02"><a href="../lessons/icv-02.html"><i class="dot"></i>Pixels, resolution and field of view</a></li><li data-code="ICV03"><a href="../lessons/icv-03.html"><i class="dot"></i>Optics, focus and illumination</a></li><li data-code="ICV04"><a href="../lessons/icv-04.html"><i class="dot"></i>Calibration and measurement uncertainty</a></li></ul></details><details open class="here"><summary>From pixels to objects</summary><ul><li data-code="ICV05"><a href="../lessons/icv-05.html"><i class="dot"></i>Image intensity, colour and histograms</a></li><li data-code="ICV06"><a href="../lessons/icv-06.html" aria-current="page"><i class="dot"></i>Convolution, filtering and noise reduction</a></li><li data-code="ICV07"><a href="../lessons/icv-07.html"><i class="dot"></i>Thresholding and image segmentation</a></li><li data-code="ICV08"><a href="../lessons/icv-08.html"><i class="dot"></i>Edges, morphology and connected objects</a></li></ul></details><details open><summary>Process measurements</summary><ul><li data-code="ICV09"><a href="../lessons/icv-09.html"><i class="dot"></i>Measure particle size and shape</a></li><li data-code="ICV10"><a href="../lessons/icv-10.html"><i class="dot"></i>Build particle size distributions</a></li><li data-code="ICV11"><a href="../lessons/icv-11.html"><i class="dot"></i>Track bubbles, droplets and particles</a></li><li data-code="ICV12"><a href="../lessons/icv-12.html"><i class="dot"></i>Measure liquid levels, foam and settling</a></li></ul></details><details open><summary>Learning from images</summary><ul><li data-code="ICV13"><a href="../lessons/icv-13.html"><i class="dot"></i>Build an industrial image dataset</a></li><li data-code="ICV14"><a href="../lessons/icv-14.html"><i class="dot"></i>Understand convolutional neural networks</a></li><li data-code="ICV15"><a href="../lessons/icv-15.html"><i class="dot"></i>Detect and classify objects</a></li><li data-code="ICV16"><a href="../lessons/icv-16.html"><i class="dot"></i>Segment objects with deep learning</a></li></ul></details><details open><summary>Validation and deployment</summary><ul><li data-code="ICV17"><a href="../lessons/icv-17.html"><i class="dot"></i>Evaluate accuracy and measurement uncertainty</a></li><li data-code="ICV18"><a href="../lessons/icv-18.html"><i class="dot"></i>Detect defects and abnormal conditions</a></li><li data-code="ICV19"><a href="../lessons/icv-19.html"><i class="dot"></i>Integrate vision with industrial data systems</a></li><li data-code="ICV20"><a href="../lessons/icv-20.html"><i class="dot"></i>Defend an image-based measurement system</a></li></ul></details></div></aside><div class="lmain" data-astro-cid-ivjjushy=""><div class="crumb"><a href="../tracks/icv.html">Industrial Computer Vision for Chemical Engineers</a><span>/</span><span id="modName">From pixels to objects</span></div><h1 id="heading">Convolution, filtering and noise reduction</h1><p class="lede" id="lede">The camera feed looks grainy when the slurry moves fast. A smoothing filter makes the image easier to read, but the reported count of fines falls. How much noise reduction is worth losing a narrow crystal?</p><div class="meta"><span class="lvl Advanced" id="level">Intermediate</span><span>120 min</span><span id="position">Lesson 6 of 20</span><a id="jump" href="#check">Quick check</a><button class="ghost" id="save-lesson">Bookmark</button></div><article class="lesson" data-track="icv" data-slug="icv-06" id="sample"><section class="lpart" id="concept"><div class="phead"><span class="tag" aria-hidden="true">1</span><h2>Concept · Slide a set of weights across the image</h2></div><div class="pbody"><details class="goals" open><summary>Learning objectives</summary><ul><li>Calculate one output pixel using a specified kernel.</li><li>Predict noise reduction for independent errors.</li><li>Compare mean, Gaussian, median and sharpening operations.</li><li>Test a filter against the narrowest feature and the boundary rule.</li><li>Quantify the effect of spectral smoothing on an absorption feature.</li></ul></details><p>A kernel is a small array of weights. Place its origin at the pixel being processed. Multiply neighbouring intensities by the corresponding weights and sum. Repeat on the original input for each output position. Updating the input as you go would make later pixels depend on earlier outputs and on scan direction. </p><p>onvolution reverses the kernel relative to the sampled neighbourhood. Direct alignment is called cross-correlation. For a kernel unchanged by a 180° rotation the two operations agree. A directional difference kernel can instead reverse sign.</p><figure class="plant-schem"><h3>A moving average crosses an edge</h3><button class="art" aria-label="Enlarge illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 192" role="img" aria-label="A moving average crosses an edge"><rect width="450" height="192" fill="#fafcff" rx="10"/><rect x="45" y="38" width="59" height="42" rx="4" fill="#18263c" stroke="none"/><text x="75" y="64" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:white">40</text><rect x="106" y="38" width="59" height="42" rx="4" fill="#18263c" stroke="none"/><text x="136" y="64" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:white">40</text><path d="M136 86L197 126" stroke="#b3440c" stroke-width="1.6" stroke-dasharray="none"/><rect x="167" y="38" width="59" height="42" rx="4" fill="#18263c" stroke="none"/><text x="197" y="64" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:white">40</text><path d="M197 86L197 126" stroke="#b3440c" stroke-width="1.6" stroke-dasharray="none"/><rect x="228" y="38" width="59" height="42" rx="4" fill="#ced5df" stroke="none"/><text x="258" y="64" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">190</text><path d="M258 86L197 126" stroke="#b3440c" stroke-width="1.6" stroke-dasharray="none"/><rect x="289" y="38" width="59" height="42" rx="4" fill="#ced5df" stroke="none"/><text x="319" y="64" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">190</text><rect x="350" y="38" width="59" height="42" rx="4" fill="#ced5df" stroke="none"/><text x="380" y="64" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">190</text><rect x="102" y="34" width="189" height="51" rx="5" fill="none" stroke="#b3440c"/><rect x="160" y="123" width="74" height="38" rx="4" fill="#ceede1" stroke="none"/><text x="197" y="147" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#08755e">90 DN</text><text x="309" y="146" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">Filtered</text></svg></button><figcaption>Average the highlighted samples with equal weights. At the edge, (40 + 40 + 190) / 3 gives 90 DN. The output is a mixed intensity.</figcaption></figure><h3>Choose how far to average</h3><p>A box filter gives all positions in a window equal weight. A Gaussian filter gives greater weight to nearby samples, with weights falling in a bell-shaped profile set by a standard deviation in pixels. </p><p>ormalize either kernel to sum to one. A larger window tends to reduce independent random noise, but the same averaging mixes crystal and liquid intensities near an edge. Check the physical window width using the image scale.</p><h3>Match the filter to the error</h3><p>A median filter sorts neighbouring values and takes the middle one. An isolated bright impulse has little influence on that middle rank in a uniform region. This nonlinear operation can also erase isolated real features. </p><p> sharpening filter instead adds a fraction of the difference between the original and a smoothed image back to the original. It enhances rapid changes, including noise. Check for artificial bright and dark bands near edges before clipping to the display range.</p><h3>Decide what happens outside the image</h3><p>A kernel at a boundary needs values beyond the acquired field. Zero padding supplies black pixels and may create a false dark edge. Replication extends the edge value. Reflection mirrors the image. A valid-only calculation reports positions whose entire neighbourhood was observed. State the choice and keep the same valid region when comparing counts.</p><aside class="note2"><strong>Counterexample</strong><p>An isolated dark pixel at 20 digital numbers (DN) lies between two pixels at 200 DN. A three-point mean returns 140 DN. With a dark cutoff of 100 DN the feature disappears. Substituting a median returns 200 DN, erasing it completely. A cleaner image can give a worse count.</p></aside><section class="case83" id="decision"><h3>Why do smooth neighbours carry less independent evidence?</h3><p>Start with independent noise of standard deviation 9 DN per pixel. Average a 3 × 3 window, keeping only available pixels at edges. Compare one corner with two adjacent interior outputs before rounding.</p><details><summary>Check the calculation</summary><p>An interior mean has standard deviation 9 / √9 = 3 DN. A corner uses four values, giving 9 / √4 = 4.5 DN. Two horizontally adjacent interior means share six pixels. Each shared input contributes variance 81 DN² times two weights of 1/9, so the covariance is 6 × 81 / 81 = 6 DN².</p><div class="take83"><strong>Engineering decision</strong><p>The correlation is 6 / (3 × 3) = 0.667. Counting every smoothed pixel as independent understates uncertainty. In the simulation, hold noise amplitude at 70 DN and increase radius from 1 to 5. Compare the quieter patch with the lost object.</p></div></details></section><section class="case81" id="field"><span class="eyebrow">Hyperspectral inspection</span><h3>Which wavelengths carry the chemical contrast?</h3><p>A hyperspectral image stores a short spectrum at every spatial sample. A line scanner records one line across a moving web at a time. Conveyor motion provides the other spatial dimension. A speed change can stretch a defect along the travel direction while its spectral signature remains intact. Register position and exposure time before comparing features.</p><p>Subtract a dark reference from the sample and from a diffuse white reference at each wavelength. Divide the two differences to remove common multiplicative lamp and detector response. Multiply by the known reflectance of the reference. This derivation assumes linear counts, matched geometry, stable illumination and a sufficiently large reference signal.</p><div class="mathline math831" role="img" aria-label="R(λ) = Rw(λ) [S(λ) − D(λ)] / [W(λ) − D(λ)]"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:10.0000em" viewBox="0 0 240 49" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m6-0-0-figure_1">
+  <g id="m6-0-0-patch_1">
+   <path d="M 0 49 
+L 240 49 
+L 240 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m6-0-0-text_1">
+   <!-- $R(\lambda)=R_w(\lambda)\,\dfrac{S(\lambda)-D(\lambda)}{W(\lambda)-D(\lambda)}$ -->
+   <g transform="translate(0 30) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m6-0-0-STIXGeneral-Italic-52" d="M 845 4179 
+L 2458 4179 
+Q 3078 4179 3420 3936 
+Q 3763 3693 3763 3277 
+Q 3763 2778 3341 2458 
+Q 3091 2266 2502 2131 
+L 3072 627 
+Q 3181 333 3299 217 
+Q 3418 102 3629 102 
+L 3629 0 
+L 2688 0 
+L 1901 2074 
+L 1478 2106 
+L 1126 806 
+Q 1043 512 1043 403 
+Q 1043 256 1126 192 
+Q 1210 128 1472 102 
+L 1472 0 
+L -83 0 
+L -83 102 
+Q 173 134 278 243 
+Q 384 352 461 646 
+L 1222 3405 
+Q 1299 3699 1299 3808 
+Q 1299 3923 1210 3987 
+Q 1133 4038 845 4077 
+L 845 4179 
+z
+M 1958 3795 
+L 1555 2342 
+Q 1754 2310 1882 2310 
+Q 2451 2310 2771 2566 
+Q 3091 2822 3091 3270 
+Q 3091 3603 2892 3795 
+Q 2694 3987 2323 3987 
+Q 2010 3987 1958 3795 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-0-0-STIXGeneral-Regular-28" d="M 1946 -1030 
+L 1869 -1133 
+Q 1126 -710 716 32 
+Q 307 774 307 1613 
+Q 307 3386 1888 4326 
+L 1946 4224 
+Q 1293 3667 1075 3126 
+Q 858 2586 858 1632 
+Q 858 685 1082 96 
+Q 1306 -493 1946 -1030 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-0-0-STIXGeneral-Italic-3bb" d="M 2656 787 
+L 2758 787 
+Q 2560 -102 2112 -102 
+Q 1965 -102 1869 48 
+Q 1773 198 1773 499 
+Q 1773 672 1789 889 
+Q 1805 1107 1833 1446 
+Q 1862 1786 1875 2016 
+L 538 0 
+L -77 0 
+L 1907 2739 
+Q 1933 2970 1933 3245 
+Q 1933 3936 1619 3936 
+Q 1530 3936 1408 3821 
+Q 1286 3706 1203 3462 
+L 1101 3462 
+Q 1312 4339 1747 4339 
+Q 1926 4339 2041 4115 
+Q 2157 3891 2157 3475 
+Q 2157 3040 2093 2192 
+Q 2029 1344 2029 941 
+Q 2029 602 2089 451 
+Q 2150 301 2291 301 
+Q 2483 301 2656 787 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-0-0-STIXGeneral-Regular-29" d="M 186 4224 
+L 262 4326 
+Q 992 3891 1408 3148 
+Q 1824 2406 1824 1581 
+Q 1824 -166 243 -1133 
+L 186 -1030 
+Q 845 -486 1059 54 
+Q 1274 595 1274 1562 
+Q 1274 2534 1059 3120 
+Q 845 3706 186 4224 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-0-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-0-0-STIXGeneral-Italic-77" d="M 2579 2726 
+L 2784 474 
+Q 3418 1261 3629 1597 
+Q 3840 1933 3840 2138 
+Q 3840 2227 3699 2362 
+Q 3565 2490 3565 2624 
+Q 3565 2701 3638 2761 
+Q 3712 2822 3814 2822 
+Q 3955 2822 4051 2720 
+Q 4147 2618 4147 2464 
+Q 4147 1882 2790 230 
+L 2733 160 
+Q 2509 -115 2445 -115 
+Q 2394 -115 2374 109 
+L 2189 2093 
+L 1619 1120 
+Q 1472 877 1267 486 
+Q 954 -115 858 -115 
+Q 813 -115 800 -57 
+Q 787 0 774 186 
+L 749 768 
+Q 698 1818 576 2317 
+Q 531 2490 476 2538 
+Q 422 2586 275 2586 
+L 96 2586 
+L 96 2669 
+Q 602 2752 704 2778 
+Q 736 2784 777 2797 
+Q 819 2810 844 2816 
+Q 870 2822 890 2822 
+Q 941 2822 960 2790 
+Q 979 2758 1011 2605 
+Q 1171 1837 1216 806 
+L 2445 2752 
+Q 2483 2816 2528 2816 
+Q 2579 2816 2579 2726 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-0-0-STIXGeneral-Italic-53" d="M 3251 4269 
+L 2995 2989 
+L 2880 3008 
+Q 2880 3539 2720 3795 
+Q 2560 4051 2118 4051 
+Q 1786 4051 1594 3881 
+Q 1402 3712 1402 3411 
+Q 1402 3168 1504 3005 
+Q 1606 2842 2035 2413 
+Q 2464 1978 2611 1715 
+Q 2758 1453 2758 1133 
+Q 2758 589 2390 237 
+Q 2022 -115 1466 -115 
+Q 1222 -115 800 32 
+Q 595 109 499 109 
+Q 288 109 224 -96 
+L 109 -96 
+L 326 1338 
+L 454 1325 
+Q 442 1267 442 1178 
+Q 442 710 701 409 
+Q 960 109 1363 109 
+Q 1734 109 1968 336 
+Q 2202 563 2202 928 
+Q 2202 1139 2118 1308 
+Q 2035 1478 1818 1715 
+L 1568 1984 
+Q 1549 2003 1459 2102 
+Q 1370 2202 1318 2253 
+Q 1030 2560 934 2755 
+Q 838 2950 838 3213 
+Q 838 3699 1168 3980 
+Q 1498 4262 1978 4262 
+Q 2310 4262 2522 4173 
+Q 2707 4102 2816 4102 
+Q 2925 4102 2982 4134 
+Q 3040 4166 3104 4269 
+L 3251 4269 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-0-0-STIXGeneral-Regular-2212" d="M 3974 1408 
+L 410 1408 
+L 410 1830 
+L 3974 1830 
+L 3974 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-0-0-STIXGeneral-Italic-44" d="M 838 4179 
+L 2611 4179 
+Q 3469 4179 3974 3731 
+Q 4480 3283 4480 2458 
+Q 4480 1325 3456 531 
+Q 2778 0 1594 0 
+L -51 0 
+L -51 102 
+Q 224 154 310 230 
+Q 397 307 474 589 
+L 1254 3437 
+Q 1325 3686 1325 3814 
+Q 1325 3949 1222 4009 
+Q 1120 4070 838 4077 
+L 838 4179 
+z
+M 1984 3738 
+L 1229 1037 
+Q 1088 525 1088 429 
+Q 1088 192 1523 192 
+Q 2470 192 3066 768 
+Q 3398 1088 3584 1597 
+Q 3770 2106 3770 2611 
+Q 3770 3386 3270 3763 
+Q 2970 3987 2432 3987 
+Q 2227 3987 2128 3939 
+Q 2029 3891 1984 3738 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-0-0-STIXGeneral-Italic-57" d="M 5798 4179 
+L 5798 4077 
+Q 5613 4019 5526 3936 
+Q 5440 3853 5306 3597 
+L 3379 -115 
+L 3251 -115 
+L 2931 2784 
+L 2899 2784 
+L 1478 -115 
+L 1357 -115 
+L 966 3174 
+Q 915 3622 883 3766 
+Q 851 3910 781 3981 
+Q 717 4045 454 4077 
+L 454 4179 
+L 1958 4179 
+L 1958 4077 
+Q 1696 4051 1597 3987 
+Q 1498 3923 1498 3750 
+Q 1498 3667 1504 3622 
+L 1786 1037 
+L 2886 3264 
+L 2835 3680 
+Q 2810 3923 2723 3993 
+Q 2637 4064 2355 4077 
+L 2355 4179 
+L 3866 4179 
+L 3866 4077 
+Q 3616 4051 3523 3987 
+Q 3430 3923 3430 3770 
+Q 3430 3750 3436 3715 
+Q 3443 3680 3443 3674 
+L 3699 1037 
+L 4902 3373 
+Q 5050 3654 5050 3808 
+Q 5050 4070 4621 4077 
+L 4621 4179 
+L 5798 4179 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m6-0-0-STIXGeneral-Italic-52" transform="translate(0 0.703125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-28" transform="translate(61.099991 0.703125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Italic-3bb" transform="translate(94.399979 0.703125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-29" transform="translate(140.199966 0.703125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-3d" transform="translate(187.939951 0.703125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Italic-52" transform="translate(270.879932 0.703125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Italic-77" transform="translate(331.979922 -12.525) scale(0.7)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-28" transform="translate(383.079295 0.703125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Italic-3bb" transform="translate(416.379283 0.703125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-29" transform="translate(462.179271 0.703125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Italic-53" transform="translate(524.51283 56.203125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-28" transform="translate(574.512814 56.203125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Italic-3bb" transform="translate(607.812802 56.203125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-29" transform="translate(653.61279 56.203125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-2212" transform="translate(701.352774 56.203125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Italic-44" transform="translate(784.292755 56.203125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-28" transform="translate(856.492737 56.203125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Italic-3bb" transform="translate(889.792725 56.203125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-29" transform="translate(935.592712 56.203125)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Italic-57" transform="translate(507.51283 -60.546875)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-28" transform="translate(590.812817 -60.546875)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Italic-3bb" transform="translate(624.112805 -60.546875)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-29" transform="translate(669.912793 -60.546875)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-2212" transform="translate(717.652777 -60.546875)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Italic-44" transform="translate(800.592758 -60.546875)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-28" transform="translate(872.79274 -60.546875)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Italic-3bb" transform="translate(906.092728 -60.546875)"/>
+    <use xlink:href="#m6-0-0-STIXGeneral-Regular-29" transform="translate(951.892716 -60.546875)"/>
+    <path fill="currentColor" d="M 507.51283 13.5 
+L 507.51283 19.75 
+L 985.192703 19.75 
+L 985.192703 13.5 
+L 507.51283 13.5 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><table class="symbols"><thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead><tbody><tr><td>λ</td><td>Wavelength</td><td>nm</td></tr><tr><td>S, W, D</td><td>Sample, white and dark readings</td><td>DN</td></tr><tr><td>Rw, R</td><td>Reference and estimated sample reflectance</td><td>1</td></tr><tr><td>DN</td><td>Digitized camera count</td><td>digital number</td></tr></tbody></table><details class="deeper fieldproof"><summary>Derive the plant model</summary><ol><li>At a single wavelength, assume unchanged illumination and a linear response. Subtract the additive dark count from each reading. The white signal W − D must be reliably positive.</li><li>The net sample and white counts equal their reflectances times the same response factor. Divide the counts to cancel that factor, then multiply by the known reference reflectance.</li><li>The corrected ratio is (420 − 20)/(820 − 20) = 0.500. A reference of 0.98 gives R = 0.490. A negative net count calls for a noise and offset check.</li></ol></details><p>For a 0.98 reference, a sample of 420 DN, white of 820 DN and dark of 20 DN give 0.49 reflectance. If a narrow absorption feature spans just a few bands, smoothing across too many wavelengths reduces its depth. The synthetic reflectance curve starts at 0.70. Its Gaussian dip is 0.40 deep at 960 nm with a standard deviation of 5 nm. Under a normalized Gaussian response, add the two variances and preserve the integrated dip area. Doubling the resulting width halves the depth.</p><figure class="inspect conceptlab"><figcaption>Choose a case to highlight its curve. Select a diagram to enlarge it.</figcaption><div class="casebuttons"><button class="datum" aria-pressed="true" style="--tone:#2549be"><i></i>Ideal</button><button class="datum" aria-pressed="false" style="--tone:#b24b12"><i></i>5 nm blur</button><button class="datum" aria-pressed="false" style="--tone:#07785f"><i></i>15 nm blur</button></div><div aria-live="polite"><div class="visstate" ><div class="duo"><button class="visimage" aria-label="Enlarge Spectral image stack"><strong>Spectral image stack</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Spectral image stack • Ideal"><defs><linearGradient id="p6u0s" x2="0" y2="1"><stop offset="0.0" stop-color="#7a8fa8"/><stop offset="0.25" stop-color="#e3edf7"/><stop offset="0.5" stop-color="#fff"/><stop offset="0.75" stop-color="#c5d3e2"/><stop offset="1.0" stop-color="#8599b0"/></linearGradient></defs><defs><linearGradient id="p6u0g" x2="1" y2="0"><stop offset="0.0" stop-color="#aadcef"/><stop offset="0.3333333333333333" stop-color="#f4feff"/><stop offset="0.6666666666666666" stop-color="#c5e7fe"/><stop offset="1.0" stop-color="#8cc4e8"/></linearGradient></defs><defs><linearGradient id="p6u0h" x2="0" y2="1"><stop offset="0.0" stop-color="#3c2454"/><stop offset="0.25" stop-color="#9b2947"/><stop offset="0.5" stop-color="#f34719"/><stop offset="0.75" stop-color="#ffbd36"/><stop offset="1.0" stop-color="#fff2ac"/></linearGradient></defs><rect x="0" y="0" width="340" height="206" rx="9" fill="#f4f8fc" stroke="none" stroke-width="1"/><text x="170" y="194" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#526781">Each location has a spectrum</text><path d="M17 112l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#654da9" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="86.00" cy="117.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M26 105l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#4456bb" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="95.00" cy="110.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M35 98l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#3578c7" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="104.00" cy="103.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M44 91l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#138bae" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="113.00" cy="96.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M53 84l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#028877" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="122.00" cy="89.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M62 77l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#70a245" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="131.00" cy="82.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M71 70l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#e7ac45" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="140.00" cy="75.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M80 63l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#df7140" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="149.00" cy="68.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M89 56l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#bf3d32" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="158.00" cy="61.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M98 49l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#831941" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="167.00" cy="54.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M169 41L207 24H319M85 117L217 150H319" stroke="#526781" stroke-width="1.3" fill="none" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/><text x="273" y="45" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">960 nm</text><rect x="225" y="124.0" width="7" height="7.061465663530034e-33" rx="1" fill="#2549be" stroke="none" stroke-width="1"/><rect x="234" y="124.0" width="7" height="1.1572499087783507e-20" rx="1" fill="#2549be" stroke="none" stroke-width="1"/><rect x="243" y="123.99999999996339" width="7" height="3.661162006563194e-11" rx="1" fill="#2549be" stroke="none" stroke-width="1"/><rect x="252" y="123.99977640080968" width="7" height="0.00022359919032472026" rx="1" fill="#2549be" stroke="none" stroke-width="1"/><rect x="261" y="121.36378398259555" width="7" height="2.636216017404445" rx="1" fill="#2549be" stroke="none" stroke-width="1"/><rect x="270" y="64.0" width="7" height="60.0" rx="1" fill="#2549be" stroke="none" stroke-width="1"/><rect x="279" y="121.36378398259555" width="7" height="2.636216017404445" rx="1" fill="#2549be" stroke="none" stroke-width="1"/><rect x="288" y="123.99977640080968" width="7" height="0.00022359919032472026" rx="1" fill="#2549be" stroke="none" stroke-width="1"/><rect x="297" y="123.99999999996339" width="7" height="3.661162006563194e-11" rx="1" fill="#2549be" stroke="none" stroke-width="1"/><rect x="306" y="124.0" width="7" height="1.1572499087783507e-20" rx="1" fill="#2549be" stroke="none" stroke-width="1"/><rect x="315" y="124.0" width="7" height="7.061465663530034e-33" rx="1" fill="#2549be" stroke="none" stroke-width="1"/><path d="M220 124L325 124" stroke="#526781" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><text x="270" y="144" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#1a2c45">Peak = 1</text></svg></button><button class="visimage" aria-label="Enlarge selected curve"><strong>Reflectance (1)</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Reflectance (1) against Wavelength (nm) for Ideal"><rect width="340" height="206" rx="9" fill="white"/><g style="font:500 15px Barlow,sans-serif;text-anchor:middle;fill:#2c3f59"><path d="M51.0 16V159" stroke="#e5ebf2"/><text x="51.0" y="181">920</text><path d="M116.5 16V159" stroke="#e5ebf2"/><text x="116.5" y="181">940</text><path d="M182.0 16V159" stroke="#e5ebf2"/><text x="182.0" y="181">960</text><path d="M247.5 16V159" stroke="#e5ebf2"/><text x="247.5" y="181">980</text><path d="M313.0 16V159" stroke="#e5ebf2"/><text x="313.0" y="181">1000</text><path d="M51 159.0H313" stroke="#dde4ef"/><text x="42" y="164.0" style="text-anchor:end">0.2</text><path d="M51 111.33333333333334H313" stroke="#dde4ef"/><text x="42" y="116.33333333333334" style="text-anchor:end">0.4</text><path d="M51 63.666666666666686H313" stroke="#dde4ef"/><text x="42" y="68.66666666666669" style="text-anchor:end">0.6</text><path d="M51 16.0H313" stroke="#dde4ef"/><text x="42" y="21.0" style="text-anchor:end">0.8</text><g opacity="0.34"><polyline fill="none" stroke="#b24b12" stroke-width="2" stroke-dasharray="5 4" points="51.00,39.83 53.18,39.83 55.37,39.83 57.55,39.83 59.73,39.83 61.92,39.83 64.10,39.83 66.28,39.83 68.47,39.83 70.65,39.83 72.83,39.83 75.02,39.83 77.20,39.84 79.38,39.84 81.57,39.84 83.75,39.84 85.93,39.85 88.12,39.85 90.30,39.86 92.48,39.87 94.67,39.89 96.85,39.91 99.03,39.94 101.22,39.99 103.40,40.05 105.58,40.12 107.77,40.23 109.95,40.37 112.13,40.54 114.32,40.77 116.50,41.07 118.68,41.44 120.87,41.90 123.05,42.47 125.23,43.17 127.42,44.02 129.60,45.04 131.78,46.26 133.97,47.68 136.15,49.33 138.33,51.23 140.52,53.38 142.70,55.80 144.88,58.49 147.07,61.44 149.25,64.63 151.43,68.04 153.62,71.64 155.80,75.38 157.98,79.20 160.17,83.06 162.35,86.86 164.53,90.56 166.72,94.05 168.90,97.28 171.08,100.16 173.27,102.62 175.45,104.60 177.63,106.06 179.82,106.95 182.00,107.24 184.18,106.95 186.37,106.06 188.55,104.60 190.73,102.62 192.92,100.16 195.10,97.28 197.28,94.05 199.47,90.56 201.65,86.86 203.83,83.06 206.02,79.20 208.20,75.38 210.38,71.64 212.57,68.04 214.75,64.63 216.93,61.44 219.12,58.49 221.30,55.80 223.48,53.38 225.67,51.23 227.85,49.33 230.03,47.68 232.22,46.26 234.40,45.04 236.58,44.02 238.77,43.17 240.95,42.47 243.13,41.90 245.32,41.44 247.50,41.07 249.68,40.77 251.87,40.54 254.05,40.37 256.23,40.23 258.42,40.12 260.60,40.05 262.78,39.99 264.97,39.94 267.15,39.91 269.33,39.89 271.52,39.87 273.70,39.86 275.88,39.85 278.07,39.85 280.25,39.84 282.43,39.84 284.62,39.84 286.80,39.84 288.98,39.83 291.17,39.83 293.35,39.83 295.53,39.83 297.72,39.83 299.90,39.83 302.08,39.83 304.27,39.83 306.45,39.83 308.63,39.83 310.82,39.83 313.00,39.83"/></g><g opacity="0.34"><polyline fill="none" stroke="#07785f" stroke-width="2" stroke-dasharray="5 4" points="51.00,41.06 53.18,41.20 55.37,41.35 57.55,41.51 59.73,41.69 61.92,41.88 64.10,42.09 66.28,42.32 68.47,42.56 70.65,42.82 72.83,43.10 75.02,43.40 77.20,43.72 79.38,44.06 81.57,44.43 83.75,44.82 85.93,45.23 88.12,45.66 90.30,46.12 92.48,46.60 94.67,47.10 96.85,47.63 99.03,48.19 101.22,48.76 103.40,49.36 105.58,49.98 107.77,50.62 109.95,51.28 112.13,51.97 114.32,52.66 116.50,53.38 118.68,54.11 120.87,54.85 123.05,55.60 125.23,56.36 127.42,57.13 129.60,57.90 131.78,58.67 133.97,59.44 136.15,60.20 138.33,60.96 140.52,61.71 142.70,62.44 144.88,63.15 147.07,63.84 149.25,64.52 151.43,65.16 153.62,65.78 155.80,66.36 157.98,66.91 160.17,67.42 162.35,67.89 164.53,68.31 166.72,68.70 168.90,69.03 171.08,69.32 173.27,69.55 175.45,69.74 177.63,69.87 179.82,69.95 182.00,69.98 184.18,69.95 186.37,69.87 188.55,69.74 190.73,69.55 192.92,69.32 195.10,69.03 197.28,68.70 199.47,68.31 201.65,67.89 203.83,67.42 206.02,66.91 208.20,66.36 210.38,65.78 212.57,65.16 214.75,64.52 216.93,63.84 219.12,63.15 221.30,62.44 223.48,61.71 225.67,60.96 227.85,60.20 230.03,59.44 232.22,58.67 234.40,57.90 236.58,57.13 238.77,56.36 240.95,55.60 243.13,54.85 245.32,54.11 247.50,53.38 249.68,52.66 251.87,51.97 254.05,51.28 256.23,50.62 258.42,49.98 260.60,49.36 262.78,48.76 264.97,48.19 267.15,47.63 269.33,47.10 271.52,46.60 273.70,46.12 275.88,45.66 278.07,45.23 280.25,44.82 282.43,44.43 284.62,44.06 286.80,43.72 288.98,43.40 291.17,43.10 293.35,42.82 295.53,42.56 297.72,42.32 299.90,42.09 302.08,41.88 304.27,41.69 306.45,41.51 308.63,41.35 310.82,41.20 313.00,41.06"/></g><g opacity="1"><polyline fill="none" stroke="#2549be" stroke-width="3" stroke-dasharray="none" points="51.00,39.83 53.18,39.83 55.37,39.83 57.55,39.83 59.73,39.83 61.92,39.83 64.10,39.83 66.28,39.83 68.47,39.83 70.65,39.83 72.83,39.83 75.02,39.83 77.20,39.83 79.38,39.83 81.57,39.83 83.75,39.83 85.93,39.83 88.12,39.83 90.30,39.83 92.48,39.83 94.67,39.83 96.85,39.83 99.03,39.83 101.22,39.83 103.40,39.83 105.58,39.84 107.77,39.84 109.95,39.84 112.13,39.84 114.32,39.85 116.50,39.87 118.68,39.89 120.87,39.92 123.05,39.98 125.23,40.07 127.42,40.20 129.60,40.40 131.78,40.70 133.97,41.12 136.15,41.72 138.33,42.56 140.52,43.68 142.70,45.18 144.88,47.14 147.07,49.63 149.25,52.74 151.43,56.53 153.62,61.06 155.80,66.34 157.98,72.35 160.17,79.03 162.35,86.24 164.53,93.81 166.72,101.50 168.90,109.06 171.08,116.17 173.27,122.53 175.45,127.84 177.63,131.84 179.82,134.32 182.00,135.17 184.18,134.32 186.37,131.84 188.55,127.84 190.73,122.53 192.92,116.17 195.10,109.06 197.28,101.50 199.47,93.81 201.65,86.24 203.83,79.03 206.02,72.35 208.20,66.34 210.38,61.06 212.57,56.53 214.75,52.74 216.93,49.63 219.12,47.14 221.30,45.18 223.48,43.68 225.67,42.56 227.85,41.72 230.03,41.12 232.22,40.70 234.40,40.40 236.58,40.20 238.77,40.07 240.95,39.98 243.13,39.92 245.32,39.89 247.50,39.87 249.68,39.85 251.87,39.84 254.05,39.84 256.23,39.84 258.42,39.84 260.60,39.83 262.78,39.83 264.97,39.83 267.15,39.83 269.33,39.83 271.52,39.83 273.70,39.83 275.88,39.83 278.07,39.83 280.25,39.83 282.43,39.83 284.62,39.83 286.80,39.83 288.98,39.83 291.17,39.83 293.35,39.83 295.53,39.83 297.72,39.83 299.90,39.83 302.08,39.83 304.27,39.83 306.45,39.83 308.63,39.83 310.82,39.83 313.00,39.83"/></g><path d="M182.0 159V135.16666666666669" stroke="#33435a" stroke-dasharray="3 4"/><circle cx="182.0" cy="135.16666666666669" r="5.5" stroke="white" stroke-width="2" fill="#2549be"/><text x="181" y="201">Wavelength (nm)</text></g></svg></button></div><div class="reading81"><span>Wavelength (nm)<b>960</b></span><span>Reflectance (1)<b>0.3</b></span></div><p class="explain">The synthetic absorption dip has a Gaussian width of 5 nm (standard deviation).</p></div><div class="visstate" hidden><div class="duo"><button class="visimage" aria-label="Enlarge Spectral image stack"><strong>Spectral image stack</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Spectral image stack • 5 nm blur"><defs><linearGradient id="p6u1s" x2="0" y2="1"><stop offset="0.0" stop-color="#7a8fa8"/><stop offset="0.25" stop-color="#e3edf7"/><stop offset="0.5" stop-color="#fff"/><stop offset="0.75" stop-color="#c5d3e2"/><stop offset="1.0" stop-color="#8599b0"/></linearGradient></defs><defs><linearGradient id="p6u1g" x2="1" y2="0"><stop offset="0.0" stop-color="#aadcef"/><stop offset="0.3333333333333333" stop-color="#f4feff"/><stop offset="0.6666666666666666" stop-color="#c5e7fe"/><stop offset="1.0" stop-color="#8cc4e8"/></linearGradient></defs><defs><linearGradient id="p6u1h" x2="0" y2="1"><stop offset="0.0" stop-color="#3c2454"/><stop offset="0.25" stop-color="#9b2947"/><stop offset="0.5" stop-color="#f34719"/><stop offset="0.75" stop-color="#ffbd36"/><stop offset="1.0" stop-color="#fff2ac"/></linearGradient></defs><rect x="0" y="0" width="340" height="206" rx="9" fill="#f4f8fc" stroke="none" stroke-width="1"/><text x="170" y="194" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#526781">Each location has a spectrum</text><path d="M17 112l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#654da9" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="86.00" cy="117.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M26 105l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#4456bb" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="95.00" cy="110.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M35 98l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#3578c7" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="104.00" cy="103.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M44 91l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#138bae" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="113.00" cy="96.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M53 84l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#028877" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="122.00" cy="89.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M62 77l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#70a245" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="131.00" cy="82.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M71 70l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#e7ac45" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="140.00" cy="75.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M80 63l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#df7140" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="149.00" cy="68.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M89 56l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#bf3d32" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="158.00" cy="61.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M98 49l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#831941" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="167.00" cy="54.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M169 41L207 24H319M85 117L217 150H319" stroke="#526781" stroke-width="1.3" fill="none" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/><text x="273" y="45" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">960 nm</text><rect x="225" y="123.97987224232585" width="7" height="0.02012775767415071" rx="1" fill="#b24b12" stroke="none" stroke-width="1"/><rect x="234" y="123.64143862629965" width="7" height="0.35856137370035623" rx="1" fill="#b24b12" stroke="none" stroke-width="1"/><rect x="243" y="120.63191422995197" width="7" height="3.3680857700480233" rx="1" fill="#b24b12" stroke="none" stroke-width="1"/><rect x="252" y="107.31776197280836" width="7" height="16.682238027191644" rx="1" fill="#b24b12" stroke="none" stroke-width="1"/><rect x="261" y="80.43105777557855" width="7" height="43.56894222442145" rx="1" fill="#b24b12" stroke="none" stroke-width="1"/><rect x="270" y="64.0" width="7" height="60.0" rx="1" fill="#b24b12" stroke="none" stroke-width="1"/><rect x="279" y="80.43105777557855" width="7" height="43.56894222442145" rx="1" fill="#b24b12" stroke="none" stroke-width="1"/><rect x="288" y="107.31776197280836" width="7" height="16.682238027191644" rx="1" fill="#b24b12" stroke="none" stroke-width="1"/><rect x="297" y="120.63191422995197" width="7" height="3.3680857700480233" rx="1" fill="#b24b12" stroke="none" stroke-width="1"/><rect x="306" y="123.64143862629965" width="7" height="0.35856137370035623" rx="1" fill="#b24b12" stroke="none" stroke-width="1"/><rect x="315" y="123.97987224232585" width="7" height="0.02012775767415071" rx="1" fill="#b24b12" stroke="none" stroke-width="1"/><path d="M220 124L325 124" stroke="#526781" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><text x="270" y="144" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#1a2c45">Peak = 1</text></svg></button><button class="visimage" aria-label="Enlarge selected curve"><strong>Reflectance (1)</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Reflectance (1) against Wavelength (nm) for 5 nm blur"><rect width="340" height="206" rx="9" fill="white"/><g style="font:500 15px Barlow,sans-serif;text-anchor:middle;fill:#2c3f59"><path d="M51.0 16V159" stroke="#e5ebf2"/><text x="51.0" y="181">920</text><path d="M116.5 16V159" stroke="#e5ebf2"/><text x="116.5" y="181">940</text><path d="M182.0 16V159" stroke="#e5ebf2"/><text x="182.0" y="181">960</text><path d="M247.5 16V159" stroke="#e5ebf2"/><text x="247.5" y="181">980</text><path d="M313.0 16V159" stroke="#e5ebf2"/><text x="313.0" y="181">1000</text><path d="M51 159.0H313" stroke="#dde4ef"/><text x="42" y="164.0" style="text-anchor:end">0.2</text><path d="M51 111.33333333333334H313" stroke="#dde4ef"/><text x="42" y="116.33333333333334" style="text-anchor:end">0.4</text><path d="M51 63.666666666666686H313" stroke="#dde4ef"/><text x="42" y="68.66666666666669" style="text-anchor:end">0.6</text><path d="M51 16.0H313" stroke="#dde4ef"/><text x="42" y="21.0" style="text-anchor:end">0.8</text><g opacity="0.34"><polyline fill="none" stroke="#2549be" stroke-width="2" stroke-dasharray="5 4" points="51.00,39.83 53.18,39.83 55.37,39.83 57.55,39.83 59.73,39.83 61.92,39.83 64.10,39.83 66.28,39.83 68.47,39.83 70.65,39.83 72.83,39.83 75.02,39.83 77.20,39.83 79.38,39.83 81.57,39.83 83.75,39.83 85.93,39.83 88.12,39.83 90.30,39.83 92.48,39.83 94.67,39.83 96.85,39.83 99.03,39.83 101.22,39.83 103.40,39.83 105.58,39.84 107.77,39.84 109.95,39.84 112.13,39.84 114.32,39.85 116.50,39.87 118.68,39.89 120.87,39.92 123.05,39.98 125.23,40.07 127.42,40.20 129.60,40.40 131.78,40.70 133.97,41.12 136.15,41.72 138.33,42.56 140.52,43.68 142.70,45.18 144.88,47.14 147.07,49.63 149.25,52.74 151.43,56.53 153.62,61.06 155.80,66.34 157.98,72.35 160.17,79.03 162.35,86.24 164.53,93.81 166.72,101.50 168.90,109.06 171.08,116.17 173.27,122.53 175.45,127.84 177.63,131.84 179.82,134.32 182.00,135.17 184.18,134.32 186.37,131.84 188.55,127.84 190.73,122.53 192.92,116.17 195.10,109.06 197.28,101.50 199.47,93.81 201.65,86.24 203.83,79.03 206.02,72.35 208.20,66.34 210.38,61.06 212.57,56.53 214.75,52.74 216.93,49.63 219.12,47.14 221.30,45.18 223.48,43.68 225.67,42.56 227.85,41.72 230.03,41.12 232.22,40.70 234.40,40.40 236.58,40.20 238.77,40.07 240.95,39.98 243.13,39.92 245.32,39.89 247.50,39.87 249.68,39.85 251.87,39.84 254.05,39.84 256.23,39.84 258.42,39.84 260.60,39.83 262.78,39.83 264.97,39.83 267.15,39.83 269.33,39.83 271.52,39.83 273.70,39.83 275.88,39.83 278.07,39.83 280.25,39.83 282.43,39.83 284.62,39.83 286.80,39.83 288.98,39.83 291.17,39.83 293.35,39.83 295.53,39.83 297.72,39.83 299.90,39.83 302.08,39.83 304.27,39.83 306.45,39.83 308.63,39.83 310.82,39.83 313.00,39.83"/></g><g opacity="0.34"><polyline fill="none" stroke="#07785f" stroke-width="2" stroke-dasharray="5 4" points="51.00,41.06 53.18,41.20 55.37,41.35 57.55,41.51 59.73,41.69 61.92,41.88 64.10,42.09 66.28,42.32 68.47,42.56 70.65,42.82 72.83,43.10 75.02,43.40 77.20,43.72 79.38,44.06 81.57,44.43 83.75,44.82 85.93,45.23 88.12,45.66 90.30,46.12 92.48,46.60 94.67,47.10 96.85,47.63 99.03,48.19 101.22,48.76 103.40,49.36 105.58,49.98 107.77,50.62 109.95,51.28 112.13,51.97 114.32,52.66 116.50,53.38 118.68,54.11 120.87,54.85 123.05,55.60 125.23,56.36 127.42,57.13 129.60,57.90 131.78,58.67 133.97,59.44 136.15,60.20 138.33,60.96 140.52,61.71 142.70,62.44 144.88,63.15 147.07,63.84 149.25,64.52 151.43,65.16 153.62,65.78 155.80,66.36 157.98,66.91 160.17,67.42 162.35,67.89 164.53,68.31 166.72,68.70 168.90,69.03 171.08,69.32 173.27,69.55 175.45,69.74 177.63,69.87 179.82,69.95 182.00,69.98 184.18,69.95 186.37,69.87 188.55,69.74 190.73,69.55 192.92,69.32 195.10,69.03 197.28,68.70 199.47,68.31 201.65,67.89 203.83,67.42 206.02,66.91 208.20,66.36 210.38,65.78 212.57,65.16 214.75,64.52 216.93,63.84 219.12,63.15 221.30,62.44 223.48,61.71 225.67,60.96 227.85,60.20 230.03,59.44 232.22,58.67 234.40,57.90 236.58,57.13 238.77,56.36 240.95,55.60 243.13,54.85 245.32,54.11 247.50,53.38 249.68,52.66 251.87,51.97 254.05,51.28 256.23,50.62 258.42,49.98 260.60,49.36 262.78,48.76 264.97,48.19 267.15,47.63 269.33,47.10 271.52,46.60 273.70,46.12 275.88,45.66 278.07,45.23 280.25,44.82 282.43,44.43 284.62,44.06 286.80,43.72 288.98,43.40 291.17,43.10 293.35,42.82 295.53,42.56 297.72,42.32 299.90,42.09 302.08,41.88 304.27,41.69 306.45,41.51 308.63,41.35 310.82,41.20 313.00,41.06"/></g><g opacity="1"><polyline fill="none" stroke="#b24b12" stroke-width="3" stroke-dasharray="none" points="51.00,39.83 53.18,39.83 55.37,39.83 57.55,39.83 59.73,39.83 61.92,39.83 64.10,39.83 66.28,39.83 68.47,39.83 70.65,39.83 72.83,39.83 75.02,39.83 77.20,39.84 79.38,39.84 81.57,39.84 83.75,39.84 85.93,39.85 88.12,39.85 90.30,39.86 92.48,39.87 94.67,39.89 96.85,39.91 99.03,39.94 101.22,39.99 103.40,40.05 105.58,40.12 107.77,40.23 109.95,40.37 112.13,40.54 114.32,40.77 116.50,41.07 118.68,41.44 120.87,41.90 123.05,42.47 125.23,43.17 127.42,44.02 129.60,45.04 131.78,46.26 133.97,47.68 136.15,49.33 138.33,51.23 140.52,53.38 142.70,55.80 144.88,58.49 147.07,61.44 149.25,64.63 151.43,68.04 153.62,71.64 155.80,75.38 157.98,79.20 160.17,83.06 162.35,86.86 164.53,90.56 166.72,94.05 168.90,97.28 171.08,100.16 173.27,102.62 175.45,104.60 177.63,106.06 179.82,106.95 182.00,107.24 184.18,106.95 186.37,106.06 188.55,104.60 190.73,102.62 192.92,100.16 195.10,97.28 197.28,94.05 199.47,90.56 201.65,86.86 203.83,83.06 206.02,79.20 208.20,75.38 210.38,71.64 212.57,68.04 214.75,64.63 216.93,61.44 219.12,58.49 221.30,55.80 223.48,53.38 225.67,51.23 227.85,49.33 230.03,47.68 232.22,46.26 234.40,45.04 236.58,44.02 238.77,43.17 240.95,42.47 243.13,41.90 245.32,41.44 247.50,41.07 249.68,40.77 251.87,40.54 254.05,40.37 256.23,40.23 258.42,40.12 260.60,40.05 262.78,39.99 264.97,39.94 267.15,39.91 269.33,39.89 271.52,39.87 273.70,39.86 275.88,39.85 278.07,39.85 280.25,39.84 282.43,39.84 284.62,39.84 286.80,39.84 288.98,39.83 291.17,39.83 293.35,39.83 295.53,39.83 297.72,39.83 299.90,39.83 302.08,39.83 304.27,39.83 306.45,39.83 308.63,39.83 310.82,39.83 313.00,39.83"/></g><path d="M182.0 159V107.24417980645089" stroke="#33435a" stroke-dasharray="3 4"/><circle cx="182.0" cy="107.24417980645089" r="5.5" stroke="white" stroke-width="2" fill="#b24b12"/><text x="181" y="201">Wavelength (nm)</text></g></svg></button></div><div class="reading81"><span>Wavelength (nm)<b>960</b></span><span>Reflectance (1)<b>0.4172</b></span></div><p class="explain">Gaussian blur with standard deviation 5 nm broadens the feature while preserving its integrated area on an unbounded wavelength axis.</p></div><div class="visstate" hidden><div class="duo"><button class="visimage" aria-label="Enlarge Spectral image stack"><strong>Spectral image stack</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Spectral image stack • 15 nm blur"><defs><linearGradient id="p6u2s" x2="0" y2="1"><stop offset="0.0" stop-color="#7a8fa8"/><stop offset="0.25" stop-color="#e3edf7"/><stop offset="0.5" stop-color="#fff"/><stop offset="0.75" stop-color="#c5d3e2"/><stop offset="1.0" stop-color="#8599b0"/></linearGradient></defs><defs><linearGradient id="p6u2g" x2="1" y2="0"><stop offset="0.0" stop-color="#aadcef"/><stop offset="0.3333333333333333" stop-color="#f4feff"/><stop offset="0.6666666666666666" stop-color="#c5e7fe"/><stop offset="1.0" stop-color="#8cc4e8"/></linearGradient></defs><defs><linearGradient id="p6u2h" x2="0" y2="1"><stop offset="0.0" stop-color="#3c2454"/><stop offset="0.25" stop-color="#9b2947"/><stop offset="0.5" stop-color="#f34719"/><stop offset="0.75" stop-color="#ffbd36"/><stop offset="1.0" stop-color="#fff2ac"/></linearGradient></defs><rect x="0" y="0" width="340" height="206" rx="9" fill="#f4f8fc" stroke="none" stroke-width="1"/><text x="170" y="194" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#526781">Each location has a spectrum</text><path d="M17 112l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#654da9" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="86.00" cy="117.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M26 105l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#4456bb" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="95.00" cy="110.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M35 98l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#3578c7" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="104.00" cy="103.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M44 91l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#138bae" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="113.00" cy="96.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M53 84l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#028877" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="122.00" cy="89.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M62 77l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#70a245" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="131.00" cy="82.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M71 70l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#e7ac45" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="140.00" cy="75.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M80 63l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#df7140" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="149.00" cy="68.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M89 56l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#bf3d32" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="158.00" cy="61.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M98 49l95 -20 39 42 -95 23Z" stroke="#1a2c45" stroke-width="1" fill="#831941" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="167.00" cy="54.00" r="4" fill="#fff" stroke="#1a2c45" stroke-width="1"/><path d="M169 41L207 24H319M85 117L217 150H319" stroke="#526781" stroke-width="1.3" fill="none" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/><text x="273" y="45" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">960 nm</text><rect x="225" y="99.33326256956875" width="7" height="24.666737430431247" rx="1" fill="#07785f" stroke="none" stroke-width="1"/><rect x="234" y="90.03075102896815" width="7" height="33.96924897103185" rx="1" fill="#07785f" stroke="none" stroke-width="1"/><rect x="243" y="80.43105777557855" width="7" height="43.56894222442145" rx="1" fill="#07785f" stroke="none" stroke-width="1"/><rect x="252" y="71.95429160899536" width="7" height="52.045708391004645" rx="1" fill="#07785f" stroke="none" stroke-width="1"/><rect x="261" y="66.09585293261918" width="7" height="57.904147067380826" rx="1" fill="#07785f" stroke="none" stroke-width="1"/><rect x="270" y="64.0" width="7" height="60.0" rx="1" fill="#07785f" stroke="none" stroke-width="1"/><rect x="279" y="66.09585293261918" width="7" height="57.904147067380826" rx="1" fill="#07785f" stroke="none" stroke-width="1"/><rect x="288" y="71.95429160899536" width="7" height="52.045708391004645" rx="1" fill="#07785f" stroke="none" stroke-width="1"/><rect x="297" y="80.43105777557855" width="7" height="43.56894222442145" rx="1" fill="#07785f" stroke="none" stroke-width="1"/><rect x="306" y="90.03075102896815" width="7" height="33.96924897103185" rx="1" fill="#07785f" stroke="none" stroke-width="1"/><rect x="315" y="99.33326256956875" width="7" height="24.666737430431247" rx="1" fill="#07785f" stroke="none" stroke-width="1"/><path d="M220 124L325 124" stroke="#526781" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><text x="270" y="144" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#1a2c45">Peak = 1</text></svg></button><button class="visimage" aria-label="Enlarge selected curve"><strong>Reflectance (1)</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Reflectance (1) against Wavelength (nm) for 15 nm blur"><rect width="340" height="206" rx="9" fill="white"/><g style="font:500 15px Barlow,sans-serif;text-anchor:middle;fill:#2c3f59"><path d="M51.0 16V159" stroke="#e5ebf2"/><text x="51.0" y="181">920</text><path d="M116.5 16V159" stroke="#e5ebf2"/><text x="116.5" y="181">940</text><path d="M182.0 16V159" stroke="#e5ebf2"/><text x="182.0" y="181">960</text><path d="M247.5 16V159" stroke="#e5ebf2"/><text x="247.5" y="181">980</text><path d="M313.0 16V159" stroke="#e5ebf2"/><text x="313.0" y="181">1000</text><path d="M51 159.0H313" stroke="#dde4ef"/><text x="42" y="164.0" style="text-anchor:end">0.2</text><path d="M51 111.33333333333334H313" stroke="#dde4ef"/><text x="42" y="116.33333333333334" style="text-anchor:end">0.4</text><path d="M51 63.666666666666686H313" stroke="#dde4ef"/><text x="42" y="68.66666666666669" style="text-anchor:end">0.6</text><path d="M51 16.0H313" stroke="#dde4ef"/><text x="42" y="21.0" style="text-anchor:end">0.8</text><g opacity="0.34"><polyline fill="none" stroke="#2549be" stroke-width="2" stroke-dasharray="5 4" points="51.00,39.83 53.18,39.83 55.37,39.83 57.55,39.83 59.73,39.83 61.92,39.83 64.10,39.83 66.28,39.83 68.47,39.83 70.65,39.83 72.83,39.83 75.02,39.83 77.20,39.83 79.38,39.83 81.57,39.83 83.75,39.83 85.93,39.83 88.12,39.83 90.30,39.83 92.48,39.83 94.67,39.83 96.85,39.83 99.03,39.83 101.22,39.83 103.40,39.83 105.58,39.84 107.77,39.84 109.95,39.84 112.13,39.84 114.32,39.85 116.50,39.87 118.68,39.89 120.87,39.92 123.05,39.98 125.23,40.07 127.42,40.20 129.60,40.40 131.78,40.70 133.97,41.12 136.15,41.72 138.33,42.56 140.52,43.68 142.70,45.18 144.88,47.14 147.07,49.63 149.25,52.74 151.43,56.53 153.62,61.06 155.80,66.34 157.98,72.35 160.17,79.03 162.35,86.24 164.53,93.81 166.72,101.50 168.90,109.06 171.08,116.17 173.27,122.53 175.45,127.84 177.63,131.84 179.82,134.32 182.00,135.17 184.18,134.32 186.37,131.84 188.55,127.84 190.73,122.53 192.92,116.17 195.10,109.06 197.28,101.50 199.47,93.81 201.65,86.24 203.83,79.03 206.02,72.35 208.20,66.34 210.38,61.06 212.57,56.53 214.75,52.74 216.93,49.63 219.12,47.14 221.30,45.18 223.48,43.68 225.67,42.56 227.85,41.72 230.03,41.12 232.22,40.70 234.40,40.40 236.58,40.20 238.77,40.07 240.95,39.98 243.13,39.92 245.32,39.89 247.50,39.87 249.68,39.85 251.87,39.84 254.05,39.84 256.23,39.84 258.42,39.84 260.60,39.83 262.78,39.83 264.97,39.83 267.15,39.83 269.33,39.83 271.52,39.83 273.70,39.83 275.88,39.83 278.07,39.83 280.25,39.83 282.43,39.83 284.62,39.83 286.80,39.83 288.98,39.83 291.17,39.83 293.35,39.83 295.53,39.83 297.72,39.83 299.90,39.83 302.08,39.83 304.27,39.83 306.45,39.83 308.63,39.83 310.82,39.83 313.00,39.83"/></g><g opacity="0.34"><polyline fill="none" stroke="#b24b12" stroke-width="2" stroke-dasharray="5 4" points="51.00,39.83 53.18,39.83 55.37,39.83 57.55,39.83 59.73,39.83 61.92,39.83 64.10,39.83 66.28,39.83 68.47,39.83 70.65,39.83 72.83,39.83 75.02,39.83 77.20,39.84 79.38,39.84 81.57,39.84 83.75,39.84 85.93,39.85 88.12,39.85 90.30,39.86 92.48,39.87 94.67,39.89 96.85,39.91 99.03,39.94 101.22,39.99 103.40,40.05 105.58,40.12 107.77,40.23 109.95,40.37 112.13,40.54 114.32,40.77 116.50,41.07 118.68,41.44 120.87,41.90 123.05,42.47 125.23,43.17 127.42,44.02 129.60,45.04 131.78,46.26 133.97,47.68 136.15,49.33 138.33,51.23 140.52,53.38 142.70,55.80 144.88,58.49 147.07,61.44 149.25,64.63 151.43,68.04 153.62,71.64 155.80,75.38 157.98,79.20 160.17,83.06 162.35,86.86 164.53,90.56 166.72,94.05 168.90,97.28 171.08,100.16 173.27,102.62 175.45,104.60 177.63,106.06 179.82,106.95 182.00,107.24 184.18,106.95 186.37,106.06 188.55,104.60 190.73,102.62 192.92,100.16 195.10,97.28 197.28,94.05 199.47,90.56 201.65,86.86 203.83,83.06 206.02,79.20 208.20,75.38 210.38,71.64 212.57,68.04 214.75,64.63 216.93,61.44 219.12,58.49 221.30,55.80 223.48,53.38 225.67,51.23 227.85,49.33 230.03,47.68 232.22,46.26 234.40,45.04 236.58,44.02 238.77,43.17 240.95,42.47 243.13,41.90 245.32,41.44 247.50,41.07 249.68,40.77 251.87,40.54 254.05,40.37 256.23,40.23 258.42,40.12 260.60,40.05 262.78,39.99 264.97,39.94 267.15,39.91 269.33,39.89 271.52,39.87 273.70,39.86 275.88,39.85 278.07,39.85 280.25,39.84 282.43,39.84 284.62,39.84 286.80,39.84 288.98,39.83 291.17,39.83 293.35,39.83 295.53,39.83 297.72,39.83 299.90,39.83 302.08,39.83 304.27,39.83 306.45,39.83 308.63,39.83 310.82,39.83 313.00,39.83"/></g><g opacity="1"><polyline fill="none" stroke="#07785f" stroke-width="3" stroke-dasharray="none" points="51.00,41.06 53.18,41.20 55.37,41.35 57.55,41.51 59.73,41.69 61.92,41.88 64.10,42.09 66.28,42.32 68.47,42.56 70.65,42.82 72.83,43.10 75.02,43.40 77.20,43.72 79.38,44.06 81.57,44.43 83.75,44.82 85.93,45.23 88.12,45.66 90.30,46.12 92.48,46.60 94.67,47.10 96.85,47.63 99.03,48.19 101.22,48.76 103.40,49.36 105.58,49.98 107.77,50.62 109.95,51.28 112.13,51.97 114.32,52.66 116.50,53.38 118.68,54.11 120.87,54.85 123.05,55.60 125.23,56.36 127.42,57.13 129.60,57.90 131.78,58.67 133.97,59.44 136.15,60.20 138.33,60.96 140.52,61.71 142.70,62.44 144.88,63.15 147.07,63.84 149.25,64.52 151.43,65.16 153.62,65.78 155.80,66.36 157.98,66.91 160.17,67.42 162.35,67.89 164.53,68.31 166.72,68.70 168.90,69.03 171.08,69.32 173.27,69.55 175.45,69.74 177.63,69.87 179.82,69.95 182.00,69.98 184.18,69.95 186.37,69.87 188.55,69.74 190.73,69.55 192.92,69.32 195.10,69.03 197.28,68.70 199.47,68.31 201.65,67.89 203.83,67.42 206.02,66.91 208.20,66.36 210.38,65.78 212.57,65.16 214.75,64.52 216.93,63.84 219.12,63.15 221.30,62.44 223.48,61.71 225.67,60.96 227.85,60.20 230.03,59.44 232.22,58.67 234.40,57.90 236.58,57.13 238.77,56.36 240.95,55.60 243.13,54.85 245.32,54.11 247.50,53.38 249.68,52.66 251.87,51.97 254.05,51.28 256.23,50.62 258.42,49.98 260.60,49.36 262.78,48.76 264.97,48.19 267.15,47.63 269.33,47.10 271.52,46.60 273.70,46.12 275.88,45.66 278.07,45.23 280.25,44.82 282.43,44.43 284.62,44.06 286.80,43.72 288.98,43.40 291.17,43.10 293.35,42.82 295.53,42.56 297.72,42.32 299.90,42.09 302.08,41.88 304.27,41.69 306.45,41.51 308.63,41.35 310.82,41.20 313.00,41.06"/></g><path d="M182.0 159V69.9803803602719" stroke="#33435a" stroke-dasharray="3 4"/><circle cx="182.0" cy="69.9803803602719" r="5.5" stroke="white" stroke-width="2" fill="#07785f"/><text x="181" y="201">Wavelength (nm)</text></g></svg></button></div><div class="reading81"><span>Wavelength (nm)<b>960</b></span><span>Reflectance (1)<b>0.5735</b></span></div><p class="explain">A 15 nm response obscures much of the depth. Calibration must reflect the actual spectral resolution.</p></div></div><div class="data81"><span>Illustrative model · solid line selected</span><a href="../icv/downloads/plots/ICV06.csv" download>Plot data (CSV)</a></div></figure><h3>Would one dark spectral band establish moisture content in a moving powder bed?</h3><details class="deeper"><summary>Review the engineering evidence</summary><p>A change in bed depth, scattering or particle size can alter the same band. Obtain matched reference assays, fit a multiband calibration on independent lots and report prediction error on later lots. Exclude poorly illuminated bands using a rule set before testing.</p></details><p class="read81"><a href="https://www.sciencedirect.com/science/chapter/edited-volume/pii/B9780443214936000046">Hyperspectral imaging combined with chemometrics</a> · Background on chemical interpretation of spatial spectra.</p></section></div></section><section class="lpart" id="equations"><div class="phead"><span class="tag" aria-hidden="true">2</span><h2>Core equations</h2></div><div class="pbody"><h3 class="eqquestion">What does averaging remove from an image?</h3><p>A kernel combines neighbouring readings to estimate a new pixel value. Squared weights determine the variance of independent noise. The sum of the weights determines what happens to uniform brightness.</p><figure class="map82"><button class="visimage newdiagram" aria-label="Enlarge diagram · What does averaging remove from an image?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 176" role="img" aria-label="The filter gives the centre pixel twice the weight of either neighbour. Add the three contributions in the lower row to find the new centre value."><rect x="0" y="0" width="500" height="176" rx="4" fill="#fff" stroke="none"/><rect x="24" y="19" width="82" height="41" rx="4" fill="#62728b" stroke="none"/><text x="65" y="45" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#fff">180 DN</text><text x="65" y="84" text-anchor="middle" style="font:600 18px Barlow,sans-serif;fill:#18263c">× ¼</text><rect x="24" y="103" width="82" height="41" rx="4" fill="#ceede1" stroke="none"/><text x="65" y="130" text-anchor="middle" style="font:600 18px Barlow,sans-serif;fill:#08755e">45</text><rect x="127" y="19" width="82" height="41" rx="4" fill="#2342bd" stroke="none"/><text x="168" y="45" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#fff">100 DN</text><text x="168" y="84" text-anchor="middle" style="font:600 18px Barlow,sans-serif;fill:#18263c">× ½</text><rect x="127" y="103" width="82" height="41" rx="4" fill="#ceede1" stroke="none"/><text x="168" y="130" text-anchor="middle" style="font:600 18px Barlow,sans-serif;fill:#08755e">50</text><rect x="230" y="19" width="82" height="41" rx="4" fill="#18263c" stroke="none"/><text x="271" y="45" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#fff">60 DN</text><text x="271" y="84" text-anchor="middle" style="font:600 18px Barlow,sans-serif;fill:#18263c">× ¼</text><rect x="230" y="103" width="82" height="41" rx="4" fill="#ceede1" stroke="none"/><text x="271" y="130" text-anchor="middle" style="font:600 18px Barlow,sans-serif;fill:#08755e">15</text><path d="M322 121L360 121" stroke="#08755e" stroke-width="2" stroke-dasharray="none"/><path d="M360 121L353.0574465625788 124.9750411027499" stroke="#08755e" stroke-width="2" stroke-dasharray="none"/><path d="M360 121L353.0574465625788 117.0249588972501" stroke="#08755e" stroke-width="2" stroke-dasharray="none"/><text x="417" y="90" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">Sum</text><text x="420" y="128" text-anchor="middle" style="font:600 19px Barlow,sans-serif;fill:#08755e">110 DN</text></svg></button><figcaption>The filter gives the centre pixel twice the weight of either neighbour. Add the three contributions in the lower row to find the new centre value. <small>Select the diagram to enlarge it.</small></figcaption></figure><p><strong>Sign and interpretation.</strong> For convolution a positive kernel offset j reads the sample at i − j. The symmetric kernel here gives the same result in either orientation. A negative weight would subtract signal while still adding independent variance.</p><div class="keyeq"><svg role="img" aria-label="For output pixel i, sum each filter weight times the intensity at i minus the corresponding offset." xmlns:xlink="http://www.w3.org/1999/xlink" width="127pt" height="52pt" viewBox="0 0 127 52" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 52 
+L 127 52 
+L 127 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="text_1">
+   <!-- $y_i=\sum_{j=-r}^{r} w_j x_{i-j}$ -->
+   <g transform="translate(0 28) scale(0.22 -0.22)">
+    <defs>
+     <path fill="currentColor" id="STIXGeneral-Italic-79" d="M 1555 1190 
+L 1690 486 
+Q 2118 1190 2294 1558 
+Q 2470 1926 2470 2131 
+Q 2470 2234 2304 2336 
+Q 2138 2445 2138 2586 
+Q 2138 2688 2211 2755 
+Q 2285 2822 2394 2822 
+Q 2534 2822 2630 2720 
+Q 2726 2618 2726 2470 
+Q 2726 1914 1888 518 
+Q 1389 -307 918 -812 
+Q 448 -1318 173 -1318 
+Q 26 -1318 -64 -1241 
+Q -154 -1165 -154 -1043 
+Q -154 -934 -80 -860 
+Q -6 -787 96 -787 
+Q 218 -787 314 -876 
+Q 410 -966 486 -966 
+Q 602 -966 794 -755 
+Q 877 -672 1040 -457 
+Q 1203 -243 1248 -173 
+Q 1312 -45 1312 51 
+Q 1312 243 1113 1046 
+Q 915 1850 787 2176 
+Q 698 2413 592 2499 
+Q 486 2586 294 2586 
+Q 192 2586 96 2560 
+L 96 2669 
+Q 237 2694 301 2707 
+Q 563 2758 986 2822 
+L 1011 2822 
+Q 1082 2822 1277 2227 
+Q 1472 1632 1555 1190 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Italic-69" d="M 1690 3834 
+Q 1690 3699 1597 3603 
+Q 1504 3507 1376 3507 
+Q 1235 3507 1152 3600 
+Q 1069 3693 1069 3846 
+Q 1069 3994 1155 4090 
+Q 1242 4186 1370 4186 
+Q 1498 4186 1594 4080 
+Q 1690 3974 1690 3834 
+z
+M 1421 730 
+L 1504 659 
+Q 1235 243 1049 86 
+Q 864 -70 627 -70 
+Q 314 -70 314 282 
+Q 314 467 454 992 
+L 762 2125 
+Q 819 2330 819 2406 
+Q 819 2502 745 2528 
+Q 672 2554 410 2560 
+L 410 2662 
+Q 704 2688 1434 2822 
+L 1459 2803 
+L 858 608 
+Q 794 390 794 326 
+Q 794 230 883 230 
+Q 1043 230 1421 730 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Italic-72" d="M 1126 1427 
+L 1229 1651 
+Q 1446 2131 1830 2534 
+Q 2106 2822 2336 2822 
+Q 2470 2822 2553 2732 
+Q 2637 2643 2637 2496 
+Q 2637 2349 2557 2249 
+Q 2477 2150 2336 2150 
+Q 2214 2150 2112 2317 
+Q 2061 2406 2010 2406 
+Q 1837 2406 1485 1805 
+Q 1267 1434 1136 1104 
+Q 1005 774 774 0 
+L 288 0 
+L 806 1869 
+Q 909 2246 909 2394 
+Q 909 2560 666 2560 
+Q 614 2560 467 2541 
+L 467 2650 
+L 1459 2822 
+L 1478 2810 
+L 1126 1427 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-2211" d="M 5478 256 
+L 5139 -1658 
+L 371 -1658 
+L 2880 1606 
+L 531 4883 
+L 5312 4883 
+L 5312 3277 
+L 5120 3277 
+Q 5018 3949 4765 4205 
+Q 4512 4461 3891 4461 
+L 1843 4461 
+L 3699 1958 
+L 1549 -819 
+L 4198 -819 
+Q 4698 -819 4934 -550 
+Q 5171 -282 5286 256 
+L 5478 256 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Italic-6a" d="M 1786 3827 
+Q 1786 3699 1690 3603 
+Q 1594 3507 1466 3507 
+Q 1318 3507 1219 3600 
+Q 1120 3693 1120 3840 
+Q 1120 3981 1222 4077 
+Q 1325 4173 1459 4173 
+Q 1587 4173 1686 4067 
+Q 1786 3962 1786 3827 
+z
+M 1574 2803 
+L 909 179 
+Q 710 -595 419 -960 
+Q 128 -1325 -288 -1325 
+Q -512 -1325 -653 -1216 
+Q -794 -1107 -794 -934 
+Q -794 -819 -717 -736 
+Q -640 -653 -531 -653 
+Q -282 -653 -282 -890 
+Q -282 -966 -320 -1014 
+Q -358 -1062 -358 -1107 
+Q -358 -1184 -243 -1184 
+Q -51 -1184 80 -934 
+Q 211 -685 378 -19 
+L 838 1850 
+Q 941 2266 941 2362 
+Q 941 2470 873 2515 
+Q 806 2560 634 2560 
+L 467 2560 
+L 467 2662 
+Q 755 2682 1549 2822 
+L 1574 2803 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-2212" d="M 3974 1408 
+L 410 1408 
+L 410 1830 
+L 3974 1830 
+L 3974 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Italic-77" d="M 2579 2726 
+L 2784 474 
+Q 3418 1261 3629 1597 
+Q 3840 1933 3840 2138 
+Q 3840 2227 3699 2362 
+Q 3565 2490 3565 2624 
+Q 3565 2701 3638 2761 
+Q 3712 2822 3814 2822 
+Q 3955 2822 4051 2720 
+Q 4147 2618 4147 2464 
+Q 4147 1882 2790 230 
+L 2733 160 
+Q 2509 -115 2445 -115 
+Q 2394 -115 2374 109 
+L 2189 2093 
+L 1619 1120 
+Q 1472 877 1267 486 
+Q 954 -115 858 -115 
+Q 813 -115 800 -57 
+Q 787 0 774 186 
+L 749 768 
+Q 698 1818 576 2317 
+Q 531 2490 476 2538 
+Q 422 2586 275 2586 
+L 96 2586 
+L 96 2669 
+Q 602 2752 704 2778 
+Q 736 2784 777 2797 
+Q 819 2810 844 2816 
+Q 870 2822 890 2822 
+Q 941 2822 960 2790 
+Q 979 2758 1011 2605 
+Q 1171 1837 1216 806 
+L 2445 2752 
+Q 2483 2816 2528 2816 
+Q 2579 2816 2579 2726 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Italic-78" d="M 1555 2272 
+L 1632 1907 
+Q 1971 2426 2179 2624 
+Q 2387 2822 2598 2822 
+Q 2714 2822 2787 2755 
+Q 2861 2688 2861 2585 
+Q 2861 2483 2800 2419 
+Q 2739 2355 2643 2355 
+Q 2586 2355 2490 2409 
+Q 2394 2464 2310 2464 
+Q 2125 2464 1683 1690 
+Q 1683 1606 1734 1402 
+L 1939 544 
+Q 2003 282 2131 282 
+Q 2234 282 2432 538 
+Q 2451 563 2476 598 
+Q 2502 634 2521 662 
+Q 2541 691 2566 717 
+L 2662 659 
+Q 2387 230 2227 80 
+Q 2067 -70 1882 -70 
+Q 1728 -70 1645 26 
+Q 1562 122 1504 365 
+L 1318 1126 
+L 755 365 
+Q 557 96 432 13 
+Q 307 -70 147 -70 
+Q 0 -70 -86 0 
+Q -173 70 -173 198 
+Q -173 294 -112 361 
+Q -51 429 45 429 
+Q 122 429 250 358 
+Q 346 301 416 301 
+Q 525 301 742 614 
+L 1267 1357 
+L 1088 2150 
+Q 1024 2432 969 2509 
+Q 915 2586 794 2586 
+Q 717 2586 544 2541 
+L 429 2509 
+L 410 2611 
+L 480 2637 
+Q 992 2822 1229 2822 
+Q 1350 2822 1420 2707 
+Q 1491 2592 1555 2272 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#STIXGeneral-Italic-79" transform="translate(0 0.0875)"/>
+    <use xlink:href="#STIXGeneral-Italic-69" transform="translate(44.399994 -13.140625) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-3d" transform="translate(82.709357 0.0875)"/>
+    <use xlink:href="#STIXGeneral-Italic-72" transform="translate(233.649338 95.134375) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-2211" transform="translate(207.649338 0.0875)"/>
+    <use xlink:href="#STIXGeneral-Italic-6a" transform="translate(165.649338 -90.210938) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-3d" transform="translate(195.217327 -90.210938) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-2212" transform="translate(253.275313 -90.210938) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Italic-72" transform="translate(301.225303 -90.210938) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Italic-77" transform="translate(328.455298 0.0875)"/>
+    <use xlink:href="#STIXGeneral-Italic-6a" transform="translate(395.155295 -13.140625) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Italic-78" transform="translate(419.024662 0.0875)"/>
+    <use xlink:href="#STIXGeneral-Italic-69" transform="translate(463.424656 -13.140625) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-2212" transform="translate(492.992645 -13.140625) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Italic-6a" transform="translate(551.050631 -13.140625) scale(0.7)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div><table class="symbols"><thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead><tbody><tr><td>xᵢ, yᵢ</td><td>Raw and filtered intensities at position i</td><td>DN</td></tr><tr><td>i, j, r</td><td>Pixel position, kernel offset and radius</td><td>px</td></tr><tr><td>wⱼ</td><td>Weight for offset j</td><td>1</td></tr><tr><td>c</td><td>Constant field intensity</td><td>DN</td></tr><tr><td>σ<sub>in</sub>, σ<sub>out</sub></td><td>Input and output noise standard deviations</td><td>DN</td></tr><tr><td>m</td><td>Number of samples in the window</td><td>pixels</td></tr><tr><td>Σⱼ</td><td>Sum over offsets from −r to r</td><td>operation</td></tr></tbody></table><div class="bounds82"><strong>Assumptions</strong><p>Use interior pixels, fixed linear weights and equal independent input noise. The exact value at an edge depends on how the image is extended.</p></div><details class="deeper derivation" id="derivation" open><summary><span><b>Derivation</b> · How does the kernel control brightness and noise?</span></summary><div class="dcontent"><div class="given82"><strong>Given</strong><p>Use three pixels of 180, 100 and 60 digital numbers (DN) with weights ¼, ½ and ¼. Each input has an 8 DN noise standard deviation.</p></div><section class="dstep"><h3><span class="s-n">1</span> Define a linear filter</h3><p>Consider one row and an odd window extending r positions either side of its centre. The minus sign in the position index implements convolution. A two-dimensional image uses a sum over both directions.</p><div class="mathline math831" role="img" aria-label="yᵢ = Σj=−rr wⱼ xi−j"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:5.8750em" viewBox="0 0 141 57" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m6-1-0-figure_1">
+  <g id="m6-1-0-patch_1">
+   <path d="M 0 57 
+L 141 57 
+L 141 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m6-1-0-text_1">
+   <!-- $y_i=\sum_{j=-r}^{r}w_j\,x_{i-j}$ -->
+   <g transform="translate(0 31) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m6-1-0-STIXGeneral-Italic-79" d="M 1555 1190 
+L 1690 486 
+Q 2118 1190 2294 1558 
+Q 2470 1926 2470 2131 
+Q 2470 2234 2304 2336 
+Q 2138 2445 2138 2586 
+Q 2138 2688 2211 2755 
+Q 2285 2822 2394 2822 
+Q 2534 2822 2630 2720 
+Q 2726 2618 2726 2470 
+Q 2726 1914 1888 518 
+Q 1389 -307 918 -812 
+Q 448 -1318 173 -1318 
+Q 26 -1318 -64 -1241 
+Q -154 -1165 -154 -1043 
+Q -154 -934 -80 -860 
+Q -6 -787 96 -787 
+Q 218 -787 314 -876 
+Q 410 -966 486 -966 
+Q 602 -966 794 -755 
+Q 877 -672 1040 -457 
+Q 1203 -243 1248 -173 
+Q 1312 -45 1312 51 
+Q 1312 243 1113 1046 
+Q 915 1850 787 2176 
+Q 698 2413 592 2499 
+Q 486 2586 294 2586 
+Q 192 2586 96 2560 
+L 96 2669 
+Q 237 2694 301 2707 
+Q 563 2758 986 2822 
+L 1011 2822 
+Q 1082 2822 1277 2227 
+Q 1472 1632 1555 1190 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-1-0-STIXGeneral-Italic-69" d="M 1690 3834 
+Q 1690 3699 1597 3603 
+Q 1504 3507 1376 3507 
+Q 1235 3507 1152 3600 
+Q 1069 3693 1069 3846 
+Q 1069 3994 1155 4090 
+Q 1242 4186 1370 4186 
+Q 1498 4186 1594 4080 
+Q 1690 3974 1690 3834 
+z
+M 1421 730 
+L 1504 659 
+Q 1235 243 1049 86 
+Q 864 -70 627 -70 
+Q 314 -70 314 282 
+Q 314 467 454 992 
+L 762 2125 
+Q 819 2330 819 2406 
+Q 819 2502 745 2528 
+Q 672 2554 410 2560 
+L 410 2662 
+Q 704 2688 1434 2822 
+L 1459 2803 
+L 858 608 
+Q 794 390 794 326 
+Q 794 230 883 230 
+Q 1043 230 1421 730 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-1-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-1-0-STIXGeneral-Italic-72" d="M 1126 1427 
+L 1229 1651 
+Q 1446 2131 1830 2534 
+Q 2106 2822 2336 2822 
+Q 2470 2822 2553 2732 
+Q 2637 2643 2637 2496 
+Q 2637 2349 2557 2249 
+Q 2477 2150 2336 2150 
+Q 2214 2150 2112 2317 
+Q 2061 2406 2010 2406 
+Q 1837 2406 1485 1805 
+Q 1267 1434 1136 1104 
+Q 1005 774 774 0 
+L 288 0 
+L 806 1869 
+Q 909 2246 909 2394 
+Q 909 2560 666 2560 
+Q 614 2560 467 2541 
+L 467 2650 
+L 1459 2822 
+L 1478 2810 
+L 1126 1427 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-1-0-STIXGeneral-Regular-2211" d="M 5478 256 
+L 5139 -1658 
+L 371 -1658 
+L 2880 1606 
+L 531 4883 
+L 5312 4883 
+L 5312 3277 
+L 5120 3277 
+Q 5018 3949 4765 4205 
+Q 4512 4461 3891 4461 
+L 1843 4461 
+L 3699 1958 
+L 1549 -819 
+L 4198 -819 
+Q 4698 -819 4934 -550 
+Q 5171 -282 5286 256 
+L 5478 256 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-1-0-STIXGeneral-Italic-6a" d="M 1786 3827 
+Q 1786 3699 1690 3603 
+Q 1594 3507 1466 3507 
+Q 1318 3507 1219 3600 
+Q 1120 3693 1120 3840 
+Q 1120 3981 1222 4077 
+Q 1325 4173 1459 4173 
+Q 1587 4173 1686 4067 
+Q 1786 3962 1786 3827 
+z
+M 1574 2803 
+L 909 179 
+Q 710 -595 419 -960 
+Q 128 -1325 -288 -1325 
+Q -512 -1325 -653 -1216 
+Q -794 -1107 -794 -934 
+Q -794 -819 -717 -736 
+Q -640 -653 -531 -653 
+Q -282 -653 -282 -890 
+Q -282 -966 -320 -1014 
+Q -358 -1062 -358 -1107 
+Q -358 -1184 -243 -1184 
+Q -51 -1184 80 -934 
+Q 211 -685 378 -19 
+L 838 1850 
+Q 941 2266 941 2362 
+Q 941 2470 873 2515 
+Q 806 2560 634 2560 
+L 467 2560 
+L 467 2662 
+Q 755 2682 1549 2822 
+L 1574 2803 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-1-0-STIXGeneral-Regular-2212" d="M 3974 1408 
+L 410 1408 
+L 410 1830 
+L 3974 1830 
+L 3974 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-1-0-STIXGeneral-Italic-77" d="M 2579 2726 
+L 2784 474 
+Q 3418 1261 3629 1597 
+Q 3840 1933 3840 2138 
+Q 3840 2227 3699 2362 
+Q 3565 2490 3565 2624 
+Q 3565 2701 3638 2761 
+Q 3712 2822 3814 2822 
+Q 3955 2822 4051 2720 
+Q 4147 2618 4147 2464 
+Q 4147 1882 2790 230 
+L 2733 160 
+Q 2509 -115 2445 -115 
+Q 2394 -115 2374 109 
+L 2189 2093 
+L 1619 1120 
+Q 1472 877 1267 486 
+Q 954 -115 858 -115 
+Q 813 -115 800 -57 
+Q 787 0 774 186 
+L 749 768 
+Q 698 1818 576 2317 
+Q 531 2490 476 2538 
+Q 422 2586 275 2586 
+L 96 2586 
+L 96 2669 
+Q 602 2752 704 2778 
+Q 736 2784 777 2797 
+Q 819 2810 844 2816 
+Q 870 2822 890 2822 
+Q 941 2822 960 2790 
+Q 979 2758 1011 2605 
+Q 1171 1837 1216 806 
+L 2445 2752 
+Q 2483 2816 2528 2816 
+Q 2579 2816 2579 2726 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-1-0-STIXGeneral-Italic-78" d="M 1555 2272 
+L 1632 1907 
+Q 1971 2426 2179 2624 
+Q 2387 2822 2598 2822 
+Q 2714 2822 2787 2755 
+Q 2861 2688 2861 2585 
+Q 2861 2483 2800 2419 
+Q 2739 2355 2643 2355 
+Q 2586 2355 2490 2409 
+Q 2394 2464 2310 2464 
+Q 2125 2464 1683 1690 
+Q 1683 1606 1734 1402 
+L 1939 544 
+Q 2003 282 2131 282 
+Q 2234 282 2432 538 
+Q 2451 563 2476 598 
+Q 2502 634 2521 662 
+Q 2541 691 2566 717 
+L 2662 659 
+Q 2387 230 2227 80 
+Q 2067 -70 1882 -70 
+Q 1728 -70 1645 26 
+Q 1562 122 1504 365 
+L 1318 1126 
+L 755 365 
+Q 557 96 432 13 
+Q 307 -70 147 -70 
+Q 0 -70 -86 0 
+Q -173 70 -173 198 
+Q -173 294 -112 361 
+Q -51 429 45 429 
+Q 122 429 250 358 
+Q 346 301 416 301 
+Q 525 301 742 614 
+L 1267 1357 
+L 1088 2150 
+Q 1024 2432 969 2509 
+Q 915 2586 794 2586 
+Q 717 2586 544 2541 
+L 429 2509 
+L 410 2611 
+L 480 2637 
+Q 992 2822 1229 2822 
+Q 1350 2822 1420 2707 
+Q 1491 2592 1555 2272 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m6-1-0-STIXGeneral-Italic-79" transform="translate(0 0.0875)"/>
+    <use xlink:href="#m6-1-0-STIXGeneral-Italic-69" transform="translate(44.399994 -13.140625) scale(0.7)"/>
+    <use xlink:href="#m6-1-0-STIXGeneral-Regular-3d" transform="translate(82.709357 0.0875)"/>
+    <use xlink:href="#m6-1-0-STIXGeneral-Italic-72" transform="translate(233.649338 95.134375) scale(0.7)"/>
+    <use xlink:href="#m6-1-0-STIXGeneral-Regular-2211" transform="translate(207.649338 0.0875)"/>
+    <use xlink:href="#m6-1-0-STIXGeneral-Italic-6a" transform="translate(165.649338 -90.210938) scale(0.7)"/>
+    <use xlink:href="#m6-1-0-STIXGeneral-Regular-3d" transform="translate(195.217327 -90.210938) scale(0.7)"/>
+    <use xlink:href="#m6-1-0-STIXGeneral-Regular-2212" transform="translate(253.275313 -90.210938) scale(0.7)"/>
+    <use xlink:href="#m6-1-0-STIXGeneral-Italic-72" transform="translate(301.225303 -90.210938) scale(0.7)"/>
+    <use xlink:href="#m6-1-0-STIXGeneral-Italic-77" transform="translate(328.455298 0.0875)"/>
+    <use xlink:href="#m6-1-0-STIXGeneral-Italic-6a" transform="translate(395.155295 -13.140625) scale(0.7)"/>
+    <use xlink:href="#m6-1-0-STIXGeneral-Italic-78" transform="translate(431.058233 0.0875)"/>
+    <use xlink:href="#m6-1-0-STIXGeneral-Italic-69" transform="translate(475.458227 -13.140625) scale(0.7)"/>
+    <use xlink:href="#m6-1-0-STIXGeneral-Regular-2212" transform="translate(505.026216 -13.140625) scale(0.7)"/>
+    <use xlink:href="#m6-1-0-STIXGeneral-Italic-6a" transform="translate(563.084202 -13.140625) scale(0.7)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>¼ × 180 + ½ × 100 + ¼ × 60 = 45 + 50 + 15 = 110 DN.</p></div></section><section class="dstep"><h3><span class="s-n">2</span> Preserve a flat field</h3><p>For a constant input, pull that value outside the sum. A smoothing kernel with unit sum reproduces flat brightness wherever the complete neighbourhood is present.</p><div class="mathline math831" role="img" aria-label="yᵢ = c Σⱼ wⱼ = c    if    Σⱼ wⱼ = 1"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:11.0833em" viewBox="0 0 266 45" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m6-2-0-figure_1">
+  <g id="m6-2-0-patch_1">
+   <path d="M 0 45 
+L 266 45 
+L 266 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m6-2-0-text_1">
+   <!-- $\sum_j w_j=1\quad\Rightarrow\quad y_i=c\sum_j w_j=c$ -->
+   <g transform="translate(0 19) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m6-2-0-STIXGeneral-Regular-2211" d="M 5478 256 
+L 5139 -1658 
+L 371 -1658 
+L 2880 1606 
+L 531 4883 
+L 5312 4883 
+L 5312 3277 
+L 5120 3277 
+Q 5018 3949 4765 4205 
+Q 4512 4461 3891 4461 
+L 1843 4461 
+L 3699 1958 
+L 1549 -819 
+L 4198 -819 
+Q 4698 -819 4934 -550 
+Q 5171 -282 5286 256 
+L 5478 256 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-2-0-STIXGeneral-Italic-6a" d="M 1786 3827 
+Q 1786 3699 1690 3603 
+Q 1594 3507 1466 3507 
+Q 1318 3507 1219 3600 
+Q 1120 3693 1120 3840 
+Q 1120 3981 1222 4077 
+Q 1325 4173 1459 4173 
+Q 1587 4173 1686 4067 
+Q 1786 3962 1786 3827 
+z
+M 1574 2803 
+L 909 179 
+Q 710 -595 419 -960 
+Q 128 -1325 -288 -1325 
+Q -512 -1325 -653 -1216 
+Q -794 -1107 -794 -934 
+Q -794 -819 -717 -736 
+Q -640 -653 -531 -653 
+Q -282 -653 -282 -890 
+Q -282 -966 -320 -1014 
+Q -358 -1062 -358 -1107 
+Q -358 -1184 -243 -1184 
+Q -51 -1184 80 -934 
+Q 211 -685 378 -19 
+L 838 1850 
+Q 941 2266 941 2362 
+Q 941 2470 873 2515 
+Q 806 2560 634 2560 
+L 467 2560 
+L 467 2662 
+Q 755 2682 1549 2822 
+L 1574 2803 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-2-0-STIXGeneral-Italic-77" d="M 2579 2726 
+L 2784 474 
+Q 3418 1261 3629 1597 
+Q 3840 1933 3840 2138 
+Q 3840 2227 3699 2362 
+Q 3565 2490 3565 2624 
+Q 3565 2701 3638 2761 
+Q 3712 2822 3814 2822 
+Q 3955 2822 4051 2720 
+Q 4147 2618 4147 2464 
+Q 4147 1882 2790 230 
+L 2733 160 
+Q 2509 -115 2445 -115 
+Q 2394 -115 2374 109 
+L 2189 2093 
+L 1619 1120 
+Q 1472 877 1267 486 
+Q 954 -115 858 -115 
+Q 813 -115 800 -57 
+Q 787 0 774 186 
+L 749 768 
+Q 698 1818 576 2317 
+Q 531 2490 476 2538 
+Q 422 2586 275 2586 
+L 96 2586 
+L 96 2669 
+Q 602 2752 704 2778 
+Q 736 2784 777 2797 
+Q 819 2810 844 2816 
+Q 870 2822 890 2822 
+Q 941 2822 960 2790 
+Q 979 2758 1011 2605 
+Q 1171 1837 1216 806 
+L 2445 2752 
+Q 2483 2816 2528 2816 
+Q 2579 2816 2579 2726 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-2-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-2-0-STIXGeneral-Regular-31" d="M 2522 0 
+L 755 0 
+L 755 96 
+Q 1107 115 1235 227 
+Q 1363 339 1363 608 
+L 1363 3482 
+Q 1363 3795 1171 3795 
+Q 1082 3795 883 3718 
+L 710 3654 
+L 710 3744 
+L 1856 4326 
+L 1914 4307 
+L 1914 486 
+Q 1914 275 2042 185 
+Q 2170 96 2522 96 
+L 2522 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-2-0-STIXGeneral-Regular-21d2" d="M 5542 1651 
+L 5542 1587 
+Q 5421 1498 4976 1171 
+Q 4531 845 4329 691 
+Q 4128 538 3795 256 
+Q 3462 -26 3200 -288 
+L 3066 -160 
+Q 3334 154 3539 358 
+Q 3686 506 3686 627 
+Q 3686 672 3641 720 
+Q 3597 768 3520 768 
+L 384 768 
+L 384 1190 
+L 4448 1190 
+Q 4819 1446 4819 1619 
+Q 4819 1830 4442 2048 
+L 384 2048 
+L 384 2470 
+L 3520 2470 
+Q 3597 2470 3641 2518 
+Q 3686 2566 3686 2611 
+Q 3686 2669 3664 2720 
+Q 3642 2771 3629 2784 
+Q 3616 2797 3546 2874 
+Q 3270 3162 3066 3398 
+L 3200 3526 
+Q 3462 3264 3788 2992 
+Q 4115 2720 4348 2544 
+Q 4582 2368 4969 2080 
+Q 5357 1792 5542 1651 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-2-0-STIXGeneral-Italic-79" d="M 1555 1190 
+L 1690 486 
+Q 2118 1190 2294 1558 
+Q 2470 1926 2470 2131 
+Q 2470 2234 2304 2336 
+Q 2138 2445 2138 2586 
+Q 2138 2688 2211 2755 
+Q 2285 2822 2394 2822 
+Q 2534 2822 2630 2720 
+Q 2726 2618 2726 2470 
+Q 2726 1914 1888 518 
+Q 1389 -307 918 -812 
+Q 448 -1318 173 -1318 
+Q 26 -1318 -64 -1241 
+Q -154 -1165 -154 -1043 
+Q -154 -934 -80 -860 
+Q -6 -787 96 -787 
+Q 218 -787 314 -876 
+Q 410 -966 486 -966 
+Q 602 -966 794 -755 
+Q 877 -672 1040 -457 
+Q 1203 -243 1248 -173 
+Q 1312 -45 1312 51 
+Q 1312 243 1113 1046 
+Q 915 1850 787 2176 
+Q 698 2413 592 2499 
+Q 486 2586 294 2586 
+Q 192 2586 96 2560 
+L 96 2669 
+Q 237 2694 301 2707 
+Q 563 2758 986 2822 
+L 1011 2822 
+Q 1082 2822 1277 2227 
+Q 1472 1632 1555 1190 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-2-0-STIXGeneral-Italic-69" d="M 1690 3834 
+Q 1690 3699 1597 3603 
+Q 1504 3507 1376 3507 
+Q 1235 3507 1152 3600 
+Q 1069 3693 1069 3846 
+Q 1069 3994 1155 4090 
+Q 1242 4186 1370 4186 
+Q 1498 4186 1594 4080 
+Q 1690 3974 1690 3834 
+z
+M 1421 730 
+L 1504 659 
+Q 1235 243 1049 86 
+Q 864 -70 627 -70 
+Q 314 -70 314 282 
+Q 314 467 454 992 
+L 762 2125 
+Q 819 2330 819 2406 
+Q 819 2502 745 2528 
+Q 672 2554 410 2560 
+L 410 2662 
+Q 704 2688 1434 2822 
+L 1459 2803 
+L 858 608 
+Q 794 390 794 326 
+Q 794 230 883 230 
+Q 1043 230 1421 730 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-2-0-STIXGeneral-Italic-63" d="M 2240 685 
+L 2342 621 
+Q 2048 250 1769 90 
+Q 1491 -70 1133 -70 
+Q 678 -70 435 179 
+Q 192 429 192 915 
+Q 192 1344 409 1744 
+Q 627 2144 979 2432 
+Q 1472 2822 2048 2822 
+Q 2342 2822 2531 2675 
+Q 2720 2528 2720 2304 
+Q 2720 2176 2630 2086 
+Q 2541 1997 2413 1997 
+Q 2285 1997 2224 2070 
+Q 2163 2144 2163 2253 
+Q 2163 2310 2211 2403 
+Q 2259 2496 2259 2560 
+Q 2259 2688 2022 2688 
+Q 1619 2688 1325 2381 
+Q 742 1766 742 890 
+Q 742 544 889 352 
+Q 1037 160 1312 160 
+Q 1562 160 1766 281 
+Q 1971 403 2240 685 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m6-2-0-STIXGeneral-Regular-2211" transform="translate(0 0.703125)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Italic-6a" transform="translate(26 -89.595313) scale(0.7)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Italic-77" transform="translate(79.796875 0.703125)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Italic-6a" transform="translate(146.496872 -12.525) scale(0.7)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Regular-3d" transform="translate(184.806235 0.703125)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Regular-31" transform="translate(267.746216 0.703125)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Regular-21d2" transform="translate(404.386179 0.703125)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Italic-79" transform="translate(583.626147 0.703125)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Italic-69" transform="translate(628.026141 -12.525) scale(0.7)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Regular-3d" transform="translate(666.335504 0.703125)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Italic-63" transform="translate(749.275485 0.703125)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Regular-2211" transform="translate(793.675479 0.703125)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Italic-6a" transform="translate(819.675479 -89.595313) scale(0.7)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Italic-77" transform="translate(873.472354 0.703125)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Italic-6a" transform="translate(940.172351 -12.525) scale(0.7)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Regular-3d" transform="translate(978.481714 0.703125)"/>
+    <use xlink:href="#m6-2-0-STIXGeneral-Italic-63" transform="translate(1061.421695 0.703125)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>For three identical 100 DN inputs, 100 × (¼ + ½ + ¼) = 100 DN.</p></div></section><section class="dstep"><h3><span class="s-n">3</span> Propagate independent noise</h3><p>Take each input error to have zero mean and the same variance. When errors at distinct positions are independent, their cross terms average to zero. Each variance contributes in proportion to the square of its weight.</p><div class="mathline math831" role="img" aria-label="σ²out = σ²in Σⱼ wⱼ²"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:5.4583em" viewBox="0 0 131 46" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m6-3-0-figure_1">
+  <g id="m6-3-0-patch_1">
+   <path d="M 0 46 
+L 131 46 
+L 131 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m6-3-0-text_1">
+   <!-- $\sigma_{\mathrm{out}}^2=\sigma_{\mathrm{in}}^2\sum_j w_j^2$ -->
+   <g transform="translate(0 20) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m6-3-0-STIXGeneral-Italic-3c3" d="M 3398 2739 
+L 3283 2266 
+L 2195 2266 
+Q 2291 2112 2457 1981 
+Q 2624 1850 2717 1725 
+Q 2810 1600 2810 1389 
+Q 2810 851 2288 390 
+Q 1766 -70 1107 -70 
+Q 659 -70 416 170 
+Q 173 410 173 832 
+Q 173 1274 409 1706 
+Q 646 2138 1113 2438 
+Q 1581 2739 2157 2739 
+L 3398 2739 
+z
+M 2272 1414 
+Q 2272 1709 2166 1939 
+Q 2061 2170 1901 2266 
+Q 1530 2266 1120 1770 
+Q 710 1274 710 640 
+Q 710 358 844 211 
+Q 979 64 1210 64 
+Q 1638 64 1955 525 
+Q 2272 986 2272 1414 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-3-0-STIXGeneral-Regular-32" d="M 3034 877 
+L 2688 0 
+L 186 0 
+L 186 77 
+L 1325 1286 
+Q 1773 1754 1965 2144 
+Q 2157 2534 2157 2950 
+Q 2157 3379 1920 3616 
+Q 1683 3853 1267 3853 
+Q 922 3853 720 3673 
+Q 518 3494 326 3021 
+L 192 3053 
+Q 301 3648 630 3987 
+Q 960 4326 1523 4326 
+Q 2054 4326 2380 4006 
+Q 2707 3686 2707 3200 
+Q 2707 2477 1888 1613 
+L 832 486 
+L 2330 486 
+Q 2541 486 2665 569 
+Q 2790 653 2944 915 
+L 3034 877 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-3-0-STIXGeneral-Regular-6f" d="M 3008 1478 
+Q 3008 806 2608 371 
+Q 2208 -64 1568 -64 
+Q 979 -64 582 368 
+Q 186 800 186 1459 
+Q 186 2125 582 2534 
+Q 979 2944 1626 2944 
+Q 2221 2944 2614 2537 
+Q 3008 2131 3008 1478 
+z
+M 2432 1306 
+Q 2432 2035 2112 2445 
+Q 1856 2765 1504 2765 
+Q 1171 2765 966 2493 
+Q 762 2221 762 1747 
+Q 762 928 1101 435 
+Q 1318 115 1677 115 
+Q 2029 115 2230 432 
+Q 2432 749 2432 1306 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-3-0-STIXGeneral-Regular-75" d="M 3072 320 
+L 3072 230 
+Q 2573 96 2195 -58 
+L 2163 -38 
+L 2163 486 
+L 2150 486 
+Q 1747 -64 1235 -64 
+Q 870 -64 662 160 
+Q 454 384 454 755 
+L 454 2362 
+Q 454 2598 371 2688 
+Q 288 2778 58 2790 
+L 58 2880 
+L 992 2880 
+L 992 813 
+Q 992 595 1123 451 
+Q 1254 307 1446 307 
+Q 1760 307 1984 506 
+Q 2067 582 2099 649 
+Q 2131 717 2131 877 
+L 2131 2355 
+Q 2131 2605 2041 2678 
+Q 1952 2752 1658 2771 
+L 1658 2880 
+L 2669 2880 
+L 2669 685 
+Q 2669 461 2742 390 
+Q 2816 320 3034 320 
+L 3072 320 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-3-0-STIXGeneral-Regular-74" d="M 1702 493 
+L 1786 422 
+Q 1478 -64 1011 -64 
+Q 448 -64 448 749 
+L 448 2675 
+L 109 2675 
+Q 83 2694 83 2720 
+Q 83 2771 192 2842 
+Q 435 2982 813 3526 
+Q 826 3546 874 3606 
+Q 922 3667 941 3706 
+Q 986 3706 986 3622 
+L 986 2880 
+L 1632 2880 
+L 1632 2675 
+L 986 2675 
+L 986 845 
+Q 986 538 1062 403 
+Q 1139 269 1318 269 
+Q 1510 269 1702 493 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-3-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-3-0-STIXGeneral-Regular-69" d="M 1152 4045 
+Q 1152 3904 1056 3811 
+Q 960 3718 819 3718 
+Q 685 3718 592 3811 
+Q 499 3904 499 4045 
+Q 499 4179 595 4275 
+Q 691 4371 826 4371 
+Q 966 4371 1059 4275 
+Q 1152 4179 1152 4045 
+z
+M 1619 0 
+L 102 0 
+L 102 96 
+Q 435 115 521 211 
+Q 608 307 608 666 
+L 608 2118 
+Q 608 2342 563 2432 
+Q 518 2522 397 2522 
+Q 243 2522 128 2490 
+L 128 2592 
+L 1120 2944 
+L 1146 2918 
+L 1146 672 
+Q 1146 314 1226 218 
+Q 1306 122 1619 96 
+L 1619 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-3-0-STIXGeneral-Regular-6e" d="M 3104 0 
+L 1773 0 
+L 1779 96 
+Q 2016 115 2096 233 
+Q 2176 352 2176 672 
+L 2176 1946 
+Q 2176 2592 1709 2592 
+Q 1549 2592 1408 2515 
+Q 1267 2438 1050 2227 
+L 1050 461 
+Q 1050 269 1136 192 
+Q 1222 115 1466 96 
+L 1466 0 
+L 115 0 
+L 115 96 
+Q 358 115 435 214 
+Q 512 314 512 602 
+L 512 2157 
+Q 512 2394 467 2483 
+Q 422 2573 288 2573 
+Q 160 2573 102 2547 
+L 102 2656 
+Q 550 2784 979 2944 
+L 1030 2925 
+L 1030 2426 
+L 1037 2426 
+Q 1491 2944 1958 2944 
+Q 2323 2944 2518 2688 
+Q 2714 2432 2714 1958 
+L 2714 544 
+Q 2714 288 2790 205 
+Q 2867 122 3104 96 
+L 3104 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-3-0-STIXGeneral-Regular-2211" d="M 5478 256 
+L 5139 -1658 
+L 371 -1658 
+L 2880 1606 
+L 531 4883 
+L 5312 4883 
+L 5312 3277 
+L 5120 3277 
+Q 5018 3949 4765 4205 
+Q 4512 4461 3891 4461 
+L 1843 4461 
+L 3699 1958 
+L 1549 -819 
+L 4198 -819 
+Q 4698 -819 4934 -550 
+Q 5171 -282 5286 256 
+L 5478 256 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-3-0-STIXGeneral-Italic-6a" d="M 1786 3827 
+Q 1786 3699 1690 3603 
+Q 1594 3507 1466 3507 
+Q 1318 3507 1219 3600 
+Q 1120 3693 1120 3840 
+Q 1120 3981 1222 4077 
+Q 1325 4173 1459 4173 
+Q 1587 4173 1686 4067 
+Q 1786 3962 1786 3827 
+z
+M 1574 2803 
+L 909 179 
+Q 710 -595 419 -960 
+Q 128 -1325 -288 -1325 
+Q -512 -1325 -653 -1216 
+Q -794 -1107 -794 -934 
+Q -794 -819 -717 -736 
+Q -640 -653 -531 -653 
+Q -282 -653 -282 -890 
+Q -282 -966 -320 -1014 
+Q -358 -1062 -358 -1107 
+Q -358 -1184 -243 -1184 
+Q -51 -1184 80 -934 
+Q 211 -685 378 -19 
+L 838 1850 
+Q 941 2266 941 2362 
+Q 941 2470 873 2515 
+Q 806 2560 634 2560 
+L 467 2560 
+L 467 2662 
+Q 755 2682 1549 2822 
+L 1574 2803 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-3-0-STIXGeneral-Italic-77" d="M 2579 2726 
+L 2784 474 
+Q 3418 1261 3629 1597 
+Q 3840 1933 3840 2138 
+Q 3840 2227 3699 2362 
+Q 3565 2490 3565 2624 
+Q 3565 2701 3638 2761 
+Q 3712 2822 3814 2822 
+Q 3955 2822 4051 2720 
+Q 4147 2618 4147 2464 
+Q 4147 1882 2790 230 
+L 2733 160 
+Q 2509 -115 2445 -115 
+Q 2394 -115 2374 109 
+L 2189 2093 
+L 1619 1120 
+Q 1472 877 1267 486 
+Q 954 -115 858 -115 
+Q 813 -115 800 -57 
+Q 787 0 774 186 
+L 749 768 
+Q 698 1818 576 2317 
+Q 531 2490 476 2538 
+Q 422 2586 275 2586 
+L 96 2586 
+L 96 2669 
+Q 602 2752 704 2778 
+Q 736 2784 777 2797 
+Q 819 2810 844 2816 
+Q 870 2822 890 2822 
+Q 941 2822 960 2790 
+Q 979 2758 1011 2605 
+Q 1171 1837 1216 806 
+L 2445 2752 
+Q 2483 2816 2528 2816 
+Q 2579 2816 2579 2726 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m6-3-0-STIXGeneral-Italic-3c3" transform="translate(0 0.409375)"/>
+    <use xlink:href="#m6-3-0-STIXGeneral-Regular-32" transform="translate(55.700769 35.684375) scale(0.7)"/>
+    <use xlink:href="#m6-3-0-STIXGeneral-Regular-6f" transform="translate(49.799988 -26.046875) scale(0.7)"/>
+    <use xlink:href="#m6-3-0-STIXGeneral-Regular-75" transform="translate(84.799977 -26.046875) scale(0.7)"/>
+    <use xlink:href="#m6-3-0-STIXGeneral-Regular-74" transform="translate(119.799966 -26.046875) scale(0.7)"/>
+    <use xlink:href="#m6-3-0-STIXGeneral-Regular-3d" transform="translate(158.109329 0.409375)"/>
+    <use xlink:href="#m6-3-0-STIXGeneral-Italic-3c3" transform="translate(241.04931 0.409375)"/>
+    <use xlink:href="#m6-3-0-STIXGeneral-Regular-32" transform="translate(296.750079 35.684375) scale(0.7)"/>
+    <use xlink:href="#m6-3-0-STIXGeneral-Regular-69" transform="translate(290.849298 -26.046875) scale(0.7)"/>
+    <use xlink:href="#m6-3-0-STIXGeneral-Regular-6e" transform="translate(310.30929 -26.046875) scale(0.7)"/>
+    <use xlink:href="#m6-3-0-STIXGeneral-Regular-2211" transform="translate(349.718654 0.409375)"/>
+    <use xlink:href="#m6-3-0-STIXGeneral-Italic-6a" transform="translate(375.718654 -89.889063) scale(0.7)"/>
+    <use xlink:href="#m6-3-0-STIXGeneral-Italic-77" transform="translate(429.515529 0.409375)"/>
+    <use xlink:href="#m6-3-0-STIXGeneral-Regular-32" transform="translate(502.388651 35.684375) scale(0.7)"/>
+    <use xlink:href="#m6-3-0-STIXGeneral-Italic-6a" transform="translate(496.215526 -26.046875) scale(0.7)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>8² × (¼² + ½² + ¼²) = 24 DN². The output standard deviation is √24 = 4.90 DN.</p></div></section><section class="dstep"><h3><span class="s-n">4</span> Specialize to equal weights</h3><p>For m independent pixels each weight is 1/m. The sum of squared weights is m/m². Take the positive square root to obtain the standard deviation.</p><div class="mathline math831" role="img" aria-label="σout = σin / √m"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:3.8750em" viewBox="0 0 93 40" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m6-4-0-figure_1">
+  <g id="m6-4-0-patch_1">
+   <path d="M 0 40 
+L 93 40 
+L 93 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m6-4-0-text_1">
+   <!-- $\sigma_{\mathrm{out}}=\frac{\sigma_{\mathrm{in}}}{\sqrt{m}}$ -->
+   <g transform="translate(0 19) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m6-4-0-STIXGeneral-Italic-3c3" d="M 3398 2739 
+L 3283 2266 
+L 2195 2266 
+Q 2291 2112 2457 1981 
+Q 2624 1850 2717 1725 
+Q 2810 1600 2810 1389 
+Q 2810 851 2288 390 
+Q 1766 -70 1107 -70 
+Q 659 -70 416 170 
+Q 173 410 173 832 
+Q 173 1274 409 1706 
+Q 646 2138 1113 2438 
+Q 1581 2739 2157 2739 
+L 3398 2739 
+z
+M 2272 1414 
+Q 2272 1709 2166 1939 
+Q 2061 2170 1901 2266 
+Q 1530 2266 1120 1770 
+Q 710 1274 710 640 
+Q 710 358 844 211 
+Q 979 64 1210 64 
+Q 1638 64 1955 525 
+Q 2272 986 2272 1414 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-4-0-STIXGeneral-Regular-6f" d="M 3008 1478 
+Q 3008 806 2608 371 
+Q 2208 -64 1568 -64 
+Q 979 -64 582 368 
+Q 186 800 186 1459 
+Q 186 2125 582 2534 
+Q 979 2944 1626 2944 
+Q 2221 2944 2614 2537 
+Q 3008 2131 3008 1478 
+z
+M 2432 1306 
+Q 2432 2035 2112 2445 
+Q 1856 2765 1504 2765 
+Q 1171 2765 966 2493 
+Q 762 2221 762 1747 
+Q 762 928 1101 435 
+Q 1318 115 1677 115 
+Q 2029 115 2230 432 
+Q 2432 749 2432 1306 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-4-0-STIXGeneral-Regular-75" d="M 3072 320 
+L 3072 230 
+Q 2573 96 2195 -58 
+L 2163 -38 
+L 2163 486 
+L 2150 486 
+Q 1747 -64 1235 -64 
+Q 870 -64 662 160 
+Q 454 384 454 755 
+L 454 2362 
+Q 454 2598 371 2688 
+Q 288 2778 58 2790 
+L 58 2880 
+L 992 2880 
+L 992 813 
+Q 992 595 1123 451 
+Q 1254 307 1446 307 
+Q 1760 307 1984 506 
+Q 2067 582 2099 649 
+Q 2131 717 2131 877 
+L 2131 2355 
+Q 2131 2605 2041 2678 
+Q 1952 2752 1658 2771 
+L 1658 2880 
+L 2669 2880 
+L 2669 685 
+Q 2669 461 2742 390 
+Q 2816 320 3034 320 
+L 3072 320 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-4-0-STIXGeneral-Regular-74" d="M 1702 493 
+L 1786 422 
+Q 1478 -64 1011 -64 
+Q 448 -64 448 749 
+L 448 2675 
+L 109 2675 
+Q 83 2694 83 2720 
+Q 83 2771 192 2842 
+Q 435 2982 813 3526 
+Q 826 3546 874 3606 
+Q 922 3667 941 3706 
+Q 986 3706 986 3622 
+L 986 2880 
+L 1632 2880 
+L 1632 2675 
+L 986 2675 
+L 986 845 
+Q 986 538 1062 403 
+Q 1139 269 1318 269 
+Q 1510 269 1702 493 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-4-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-4-0-STIXGeneral-Regular-69" d="M 1152 4045 
+Q 1152 3904 1056 3811 
+Q 960 3718 819 3718 
+Q 685 3718 592 3811 
+Q 499 3904 499 4045 
+Q 499 4179 595 4275 
+Q 691 4371 826 4371 
+Q 966 4371 1059 4275 
+Q 1152 4179 1152 4045 
+z
+M 1619 0 
+L 102 0 
+L 102 96 
+Q 435 115 521 211 
+Q 608 307 608 666 
+L 608 2118 
+Q 608 2342 563 2432 
+Q 518 2522 397 2522 
+Q 243 2522 128 2490 
+L 128 2592 
+L 1120 2944 
+L 1146 2918 
+L 1146 672 
+Q 1146 314 1226 218 
+Q 1306 122 1619 96 
+L 1619 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-4-0-STIXGeneral-Regular-6e" d="M 3104 0 
+L 1773 0 
+L 1779 96 
+Q 2016 115 2096 233 
+Q 2176 352 2176 672 
+L 2176 1946 
+Q 2176 2592 1709 2592 
+Q 1549 2592 1408 2515 
+Q 1267 2438 1050 2227 
+L 1050 461 
+Q 1050 269 1136 192 
+Q 1222 115 1466 96 
+L 1466 0 
+L 115 0 
+L 115 96 
+Q 358 115 435 214 
+Q 512 314 512 602 
+L 512 2157 
+Q 512 2394 467 2483 
+Q 422 2573 288 2573 
+Q 160 2573 102 2547 
+L 102 2656 
+Q 550 2784 979 2944 
+L 1030 2925 
+L 1030 2426 
+L 1037 2426 
+Q 1491 2944 1958 2944 
+Q 2323 2944 2518 2688 
+Q 2714 2432 2714 1958 
+L 2714 544 
+Q 2714 288 2790 205 
+Q 2867 122 3104 96 
+L 3104 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-4-0-STIXGeneral-Regular-221a" d="M 6163 6227 
+L 3104 -1658 
+L 2899 -1658 
+L 1606 1734 
+Q 1466 2112 1210 2112 
+Q 1011 2112 794 1914 
+L 717 2042 
+L 1715 2835 
+L 1837 2835 
+L 3142 -595 
+L 3168 -595 
+L 5818 6227 
+L 6163 6227 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m6-4-0-STIXGeneral-Italic-6d" d="M 4506 672 
+L 4474 627 
+Q 3981 -58 3552 -58 
+Q 3296 -58 3296 237 
+Q 3296 333 3379 659 
+L 3750 2112 
+Q 3795 2291 3795 2355 
+Q 3795 2413 3756 2451 
+Q 3718 2490 3667 2490 
+Q 3366 2490 2829 1741 
+Q 2592 1408 2457 1072 
+Q 2323 736 2138 0 
+L 1658 0 
+L 1830 595 
+Q 2266 2099 2266 2330 
+Q 2266 2490 2125 2490 
+Q 1965 2490 1702 2237 
+Q 1440 1984 1171 1574 
+Q 1011 1325 899 1043 
+Q 787 762 557 0 
+L 77 0 
+L 352 922 
+Q 704 2093 704 2381 
+Q 704 2522 442 2522 
+L 282 2522 
+L 282 2624 
+L 1318 2822 
+L 1338 2810 
+L 966 1472 
+Q 1798 2822 2374 2822 
+Q 2560 2822 2659 2720 
+Q 2758 2618 2758 2438 
+Q 2758 2195 2502 1466 
+Q 2842 2003 3069 2275 
+Q 3296 2547 3526 2694 
+Q 3731 2822 3930 2822 
+Q 4102 2822 4201 2710 
+Q 4301 2598 4301 2419 
+Q 4301 2336 4282 2240 
+L 3846 634 
+Q 3782 390 3782 346 
+Q 3782 243 3859 243 
+Q 4000 243 4275 582 
+L 4410 749 
+L 4506 672 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m6-4-0-STIXGeneral-Italic-3c3" transform="translate(0 0.985625)"/>
+    <use xlink:href="#m6-4-0-STIXGeneral-Regular-6f" transform="translate(49.799988 -12.2425) scale(0.7)"/>
+    <use xlink:href="#m6-4-0-STIXGeneral-Regular-75" transform="translate(84.799977 -12.2425) scale(0.7)"/>
+    <use xlink:href="#m6-4-0-STIXGeneral-Regular-74" transform="translate(119.799966 -12.2425) scale(0.7)"/>
+    <use xlink:href="#m6-4-0-STIXGeneral-Regular-3d" transform="translate(158.109329 0.985625)"/>
+    <use xlink:href="#m6-4-0-STIXGeneral-Italic-3c3" transform="translate(269.04931 48.042187) scale(0.7)"/>
+    <use xlink:href="#m6-4-0-STIXGeneral-Regular-69" transform="translate(303.909302 38.7825) scale(0.49)"/>
+    <use xlink:href="#m6-4-0-STIXGeneral-Regular-6e" transform="translate(317.531296 38.7825) scale(0.49)"/>
+    <use xlink:href="#m6-4-0-STIXGeneral-Regular-221a" transform="translate(241.04931 -64.775312) scale(0.7)"/>
+    <use xlink:href="#m6-4-0-STIXGeneral-Italic-6d" transform="translate(314.759302 -64.708125) scale(0.7)"/>
+    <path fill="currentColor" d="M 241.04931 13.7825 
+L 241.04931 20.0325 
+L 374.049289 20.0325 
+L 374.049289 13.7825 
+L 241.04931 13.7825 
+z
+"/>
+    <path fill="currentColor" d="M 306.009302 -1.2175 
+L 306.009302 3.1575 
+L 374.049289 3.1575 
+L 374.049289 -1.2175 
+L 306.009302 -1.2175 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>Changing to three equal weights gives 8/√3 = 4.62 DN. The filtered edge now reads 340/3 = 113.3 DN before quantization.</p></div></section><div class="answer"><b>Check the result</b><p>The equal average has less independent noise here but shifts the edge intensity more. Test a narrow particle as well as a uniform patch.</p></div></div></details><h3>Where the model applies</h3><p>The noise estimate describes one output at an interior location. Adjacent filtered pixels often share input pixels and become correlated. Common fluctuations in lamp output persist through a unit-sum filter. The linear variance formula does not apply to a median. For a weighted average of independent but unequal noise sources, multiply each squared weight by its own pixel variance before summing.</p></div></section><section class="lpart wide" id="simulation"><div class="phead"><span class="tag" aria-hidden="true">3</span><h2>Simulation · Trade noise reduction for edge detail</h2></div><div class="pbody"><p>The normalized square mean filter uses the pixels inside the image at borders. The cut is 120 DN. Compare a 10 × 10 patch that is clear before filtering at the upper left with the whole field. Even at zero noise, uneven illumination and nearby edges can produce spatial scatter. Compare repeated frames at a fixed pixel to measure temporal noise.</p><div id="lab" class="vision"><div class="tools"><button class="ghost" id="standard">Reference</button><button class="ghost" id="stress">Challenge</button><button class="ghost" id="keep">Save comparison</button><button class="ghost" id="reset">Reset</button></div><div class="vgrid"><div><div id="sliders"></div><div class="picks"><label>Vary<select id="vary"></select></label><label>Observe<select id="observe"></select></label></div><div class="tools"><button class="ghost" id="step">Step</button><button class="ghost" id="play">Replay</button></div></div><div class="trace"><b id="ycap"></b><div id="plot"></div><b id="xcap"></b><p id="which"></p></div></div><h3>Inspect the image</h3><p>Eight synthetic crystals in a 120 × 80 field. Select a view to enlarge it. Labels join pixels across shared sides. Filtering averages the available neighbours.</p><details class="labkey"><summary>How to read the image scores</summary><p>Compare the predicted foreground with the known crystal mask. Count correctly selected pixels (TP), extra pixels (FP) and missed pixels (FN).</p><p><b>Dice (%)</b> = 100 × 2TP / (2TP + FP + FN). The score reaches 100% for exact agreement on a nonempty mask. A bridge can merge two crystals even when the score is high.</p><p>Each run reuses the same synthetic noise pattern. A noise amplitude of 30 DN means a uniform perturbation from −30 to +30 digital numbers, with standard deviation 30 / √3 ≈ 17.3 DN before clipping and rounding.</p></details><div id="pixels"></div><p id="errors"></p><details><summary>Intensity histogram and pixel data</summary><div id="hist"></div><p id="histcap"></p><button class="ghost" id="frameCSV">Export pixel CSV</button></details><p id="saved"></p><div id="metrics"></div><p id="explain" aria-live="polite"></p><details><summary>Inspect plot values</summary><p>Step changes the selected input by one increment. Replay cycles through the available range. The CSV contains all four outputs.</p><button class="ghost" id="csv">Export sweep CSV</button><table class="symbols" id="swept"></table></details></div></div></section><section class="lpart" id="example"><div class="phead"><span class="tag" aria-hidden="true">4</span><h2>Worked examples</h2></div><div class="pbody"><h3>Example 1 · Filter a crystal edge</h3><p>A row crosses from a bright background into a dark crystal. Apply symmetric weights of one quarter, one half and one quarter.</p><div class="given"><div><div class="g-h">Given</div><table class="inputdata"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Left pixel</td><td>180 DN</td></tr><tr><td>Centre pixel</td><td>100 DN</td></tr><tr><td>Right pixel</td><td>60 DN</td></tr></tbody></table></div><div><div class="g-h">Find</div>Filtered centre intensity.</div></div><div class="step"><div class="s-n">1</div><div class="s-b"><div class="s-t">Form the contributions</div><p>The three weighted values are 45, 50 and 15 DN.</p></div></div><div class="step"><div class="s-n">2</div><div class="s-b"><div class="s-t">Add the terms</div><p>45 + 50 + 15 = 110 DN.</p></div></div><div class="step"><div class="s-n">3</div><div class="s-b"><div class="s-t">Independent check</div><p>Positive weights sum to one. The result lies between 60 and 180 DN and shifts towards the brighter neighbour.</p></div></div><div class="answer"><div class="a-h">Answer</div>The output is 110 DN. An inclusive 100 DN dark cutoff would change the centre label.</div><div class="codebox"><div class="tools"><button class="lang" aria-pressed="true">Python</button><button class="lang" aria-pressed="false">Excel</button><button class="execute">Run</button><button class="ghost resetCode">Reset</button><button class="ghost copy">Copy</button></div><textarea class="py" rows="11" spellcheck="false" aria-label="Python example 1"># Filter a crystal edge
+from math import sqrt, pi, exp, log
+A = 180  # Left pixel (DN)
+B = 100  # Centre pixel (DN)
+C = 60  # Right pixel (DN)
+from math import isfinite
+if not all(isfinite(x) for x in (A, B, C)):
+    raise ValueError(&quot;Check input ranges, denominators and count units.&quot;)
+result = (A+2*B+C)/4
+print(f&quot;{result:,.0f} DN&quot;)</textarea><div class="xl" hidden><p>Copy the tab-separated rows into cell A1 in a blank sheet. The last row calculates the result.</p><pre>Left pixel (DN)	180
+Centre pixel (DN)	100
+Right pixel (DN)	60
+Result	=IFERROR(IF(AND(COUNT(B1:B3)=3),(B1+2*B2+B3)/4,&quot;Invalid input&quot;),&quot;Invalid input&quot;)</pre></div><output>Expected · 110 DN</output></div><h3>Example 2 · Estimate residual noise</h3><p>Measure a flat field with independent, equal-variance noise. Use a symmetric three-point kernel with the weights below.</p><div class="given"><div><div class="g-h">Given</div><table class="inputdata"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Input noise</td><td>8.0 DN</td></tr><tr><td>Left weight</td><td>0.25 </td></tr><tr><td>Centre weight</td><td>0.5 </td></tr><tr><td>Right weight</td><td>0.25 </td></tr></tbody></table></div><div><div class="g-h">Find</div>Output noise standard deviation.</div></div><div class="step"><div class="s-n">1</div><div class="s-b"><div class="s-t">Sum squared weights</div><p>0.25² + 0.50² + 0.25² = 0.375.</p></div></div><div class="step"><div class="s-n">2</div><div class="s-b"><div class="s-t">Scale variance first</div><p>The output variance is 8.0² × 0.375 = 24 DN². Take the square root.</p></div></div><div class="step"><div class="s-n">3</div><div class="s-b"><div class="s-t">Independent check</div><p>A uniform three-point mean would give about 4.62 DN. The more concentrated weights should leave slightly more noise.</p></div></div><div class="answer"><div class="a-h">Answer</div>Expect approximately 4.90 DN of noise. Check repeated flat frames at the same exposure.</div><div class="codebox"><div class="tools"><button class="lang" aria-pressed="true">Python</button><button class="lang" aria-pressed="false">Excel</button><button class="execute">Run</button><button class="ghost resetCode">Reset</button><button class="ghost copy">Copy</button></div><textarea class="py" rows="12" spellcheck="false" aria-label="Python example 2"># Estimate residual noise
+from math import sqrt, pi, exp, log
+A = 8.0  # Input noise (DN)
+B = 0.25  # Left weight (1)
+C = 0.5  # Centre weight (1)
+D = 0.25  # Right weight (1)
+from math import isfinite
+if not all(isfinite(x) for x in (A, B, C, D)) or not (A&gt;=0):
+    raise ValueError(&quot;Check input ranges, denominators and count units.&quot;)
+result = A*sqrt(B**2+C**2+D**2)
+print(f&quot;{result:,.2f} DN&quot;)</textarea><div class="xl" hidden><p>Copy the tab-separated rows into cell A1 in a blank sheet. The last row calculates the result.</p><pre>Input noise (DN)	8.0
+Left weight (1)	0.25
+Centre weight (1)	0.5
+Right weight (1)	0.25
+Result	=IFERROR(IF(AND(COUNT(B1:B4)=4,B1&gt;=0),B1*SQRT(B2^2+B3^2+B4^2),&quot;Invalid input&quot;),&quot;Invalid input&quot;)</pre></div><output>Expected · 4.90 DN</output></div><h3>Example 3 · Find the minimum dark coverage</h3><p>A five-pixel mean straddles a narrow crystal. Treat each pixel as entirely crystal or entirely clear liquid. Use an inclusive dark cutoff.</p><div class="given"><div><div class="g-h">Given</div><table class="inputdata"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Liquid intensity</td><td>210 DN</td></tr><tr><td>Crystal intensity</td><td>30 DN</td></tr><tr><td>Dark cutoff</td><td>96 DN</td></tr><tr><td>Window size</td><td>5 px</td></tr></tbody></table></div><div><div class="g-h">Find</div>Continuous lower bound on the number of dark pixels, then the required whole count.</div></div><div class="step"><div class="s-n">1</div><div class="s-b"><div class="s-t">Write the mixture</div><p>Replacing one bright pixel by a dark pixel lowers the mean by (210 − 30)/5 = 36 DN.</p></div></div><div class="step"><div class="s-n">2</div><div class="s-b"><div class="s-t">Solve the inequality</div><p>The decrease must be at least 210 − 96 = 114 DN. Divide 114 by 36 to obtain the lower bound.</p></div></div><div class="step"><div class="s-n">3</div><div class="s-b"><div class="s-t">Independent check</div><p>Three dark pixels give 102 DN and four give 66 DN. Only the latter satisfies the cutoff.</p></div></div><div class="answer"><div class="a-h">Answer</div>The bound is 3.17 px, requiring at least four fully dark pixels. A three-pixel feature disappears under this rule.</div><div class="codebox"><div class="tools"><button class="lang" aria-pressed="true">Python</button><button class="lang" aria-pressed="false">Excel</button><button class="execute">Run</button><button class="ghost resetCode">Reset</button><button class="ghost copy">Copy</button></div><textarea class="py" rows="12" spellcheck="false" aria-label="Python example 3"># Find the minimum dark coverage
+from math import sqrt, pi, exp, log
+A = 210  # Liquid intensity (DN)
+B = 30  # Crystal intensity (DN)
+C = 96  # Dark cutoff (DN)
+D = 5  # Window size (px)
+from math import isfinite
+if not all(isfinite(x) for x in (A, B, C, D)) or not (A&gt;B and A&gt;=C and C&gt;=B and D&gt;0 and D==int(D)):
+    raise ValueError(&quot;Check input ranges, denominators and count units.&quot;)
+result = D*(A-C)/(A-B)
+print(f&quot;{result:,.2f} px&quot;)</textarea><div class="xl" hidden><p>Copy the tab-separated rows into cell A1 in a blank sheet. The last row calculates the result.</p><pre>Liquid intensity (DN)	210
+Crystal intensity (DN)	30
+Dark cutoff (DN)	96
+Window size (px)	5
+Result	=IFERROR(IF(AND(COUNT(B1:B4)=4,B1&gt;B2,B1&gt;=B3,B3&gt;=B2,B4&gt;0,B4=INT(B4)),B4*(B1-B3)/(B1-B2),&quot;Invalid input&quot;),&quot;Invalid input&quot;)</pre></div><output>Expected · 3.17 px</output></div></div></section><section class="lpart" id="plant"><div class="phead"><span class="tag" aria-hidden="true">5</span><h2>Plant reality</h2></div><div class="pbody"><aside class="plant"><h3>Consequence</h3><p>Smoothing can selectively erase fine crystals and shift a reported distribution towards larger sizes.</p><h3>Evidence to request</h3><p>Compare matched raw and filtered frames with labelled fines. Measure recovery by size class alongside flat-field noise and edge displacement.</p><h3>Who reviews the decision?</h3><p>The image analyst documents weights and boundary handling. The quality engineer approves the filter only for validated feature sizes.</p></aside><div class="reasonbox"><h3>Check your reasoning</h3><b>Engineering question</b><p>Does a three-by-three mean always cut noise standard deviation by a factor of three?</p><b>Proposed response</b><blockquote>Nine pixels always give three times better precision.</blockquote><p>Which part of this claim can you defend with the available evidence?</p><details><summary>Work through the evidence</summary><p>Independent equal-variance errors would give that result. A lamp shift of 6 DN affecting every pixel passes through a normalized mean as the same 6 DN shift. Compare spatial variation within frames with temporal variation across repeated frames.</p><div class="answer"><b>Reviewed answer</b><p>Use the square-root rule only for independent noise. Estimate the common contribution separately.</p></div></details></div></div></section><section class="lpart" id="check"><div class="phead"><span class="tag" aria-hidden="true">6</span><h2>Common mistakes and quick check</h2></div><div class="pbody"><h3>Common mistakes</h3><ul><li>Reading from previously filtered neighbours changes the kernel operation. Write to a separate output array.</li><li>Estimating noise from a region containing an edge confounds signal with noise. Use matched uniform patches.</li></ul><h3>Graded quiz</h3><p>Choose one answer per question. Grade your answers to see the reasoning.</p><form id="graded" class="quiz"><fieldset class="qq" data-key="2" id="question-1"><legend><span class="qn">1</span> Which sum of smoothing weights preserves a constant interior field?</legend><div class="opts"><label class="opt"><input type="radio" name="q0" value="0"><span>Zero</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>One half</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>One</span></label><label class="opt"><input type="radio" name="q0" value="3"><span>The number of pixels</span></label></div><p class="response" hidden>The output is the constant multiplied by the weight sum.</p></fieldset><fieldset class="qq" data-key="0" id="question-2"><legend><span class="qn">2</span> Which operation is nonlinear?</legend><div class="opts"><label class="opt"><input type="radio" name="q1" value="0"><span>Median of a neighbourhood</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>Fixed weighted mean</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>Convolution with a fixed derivative kernel</span></label><label class="opt"><input type="radio" name="q1" value="3"><span>A sum of two fixed linear filters</span></label></div><p class="response" hidden>The median depends on the ordering of the input values. Fixed linear combinations obey superposition.</p></fieldset><fieldset class="qq" data-key="3" id="question-3"><legend><span class="qn">3</span> A uniform mean averages 16 independent pixels with 8 DN noise standard deviation each. What is the output standard deviation?</legend><div class="opts"><label class="opt"><input type="radio" name="q2" value="0"><span>0.5 DN</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>4 DN</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>8 DN</span></label><label class="opt"><input type="radio" name="q2" value="3"><span>2 DN</span></label></div><p class="response" hidden>Divide 8 by the square root of 16.</p></fieldset><fieldset class="qq" data-key="1" id="question-4"><legend><span class="qn">4</span> A horizontal three-point mean is applied at the first pixel of a uniform 180 DN field using zero padding. Why would a dark cutoff of 130 DN flag that pixel?</legend><div class="opts"><label class="opt"><input type="radio" name="q3" value="0"><span>The filtered value is 90 DN because only two real samples are present</span></label><label class="opt"><input type="radio" name="q3" value="1"><span>The missing neighbour contributes 0 DN, giving 120 DN</span></label><label class="opt"><input type="radio" name="q3" value="2"><span>The weights are renormalized over the two valid pixels, giving 180 DN</span></label><label class="opt"><input type="radio" name="q3" value="3"><span>Padding replaces the entire window with zeros, giving 0 DN</span></label></div><p class="response" hidden>The output is (0 + 180 + 180)/3 = 120 DN. A mean restricted to the real samples would instead give 180 DN.</p></fieldset><fieldset class="qq" data-key="2" id="question-5"><legend><span class="qn">5</span> Which result most directly tests whether smoothing harms detection of fines?</legend><div class="opts"><label class="opt"><input type="radio" name="q4" value="0"><span>A higher image-wide average contrast</span></label><label class="opt"><input type="radio" name="q4" value="1"><span>A lower variance on a blank</span></label><label class="opt"><input type="radio" name="q4" value="2"><span>Recovery of independently labelled small crystals</span></label><label class="opt"><input type="radio" name="q4" value="3"><span>A more uniform display background</span></label></div><p class="response" hidden>Only labelled fine objects directly test whether the intended measurement survived smoothing.</p></fieldset><div class="tools"><button type="submit">Grade quiz</button><button type="reset" class="ghost">Reset quiz</button><output id="score" aria-live="polite"></output></div></form><div class="practice"><h3>Practice problems</h3><div class="prob"><b>Problem 1</b><p>Apply a three-point mean to 90, 120 and 150 DN. Compare it with the median.</p><details><summary>Worked solution</summary><p>The sum is 360 DN and the mean is 120 DN. The middle sorted value is also 120 DN. Equality here follows from the symmetric input values.</p></details></div><div class="prob"><b>Problem 2</b><p>Nine independent pixels have noise standard deviation 12 DN. What remains after a three-by-three mean if a separate common fluctuation has standard deviation 3 DN and is independent of the pixel noise?</p><details><summary>Worked solution</summary><p>Independent noise falls to 12/√9 = 4 DN. Common noise remains at 3 DN. Combine variances to obtain √(4² + 3²) = 5 DN.</p></details></div><div class="prob"><b>Problem 3</b><p>At the left edge a constant field reads 150 DN. Compare a three-point horizontal mean using zero padding, replication and valid-only output. What happens at a dark cutoff of 110 DN?</p><details><summary>Worked solution</summary><p>Zero padding gives (0 + 150 + 150)/3 = 100 DN and falsely selects the edge. Replication gives 150 DN. Valid-only output excludes the endpoint, so it contributes neither a label nor a pixel to the denominator.</p></details></div></div><div class="reading"><h3>Further reading</h3><ul><li><a href="https://docs.scipy.org/doc/scipy-1.14.1/reference/generated/scipy.ndimage.convolve.html">SciPy · Convolution</a> · Check kernel orientation and image boundary conventions.</li><li><a href="https://scikit-image.org/docs/stable/auto_examples/applications/plot_thresholding_guide.html">scikit-image · Thresholding guide</a> · Compare global and local intensity cuts.</li></ul></div></div></section></article><section class="lpart" id="next"><div class="phead"><span class="tag" aria-hidden="true">7</span><h2>Next</h2></div><div class="pbody"><div class="resources"><a class="btn ghost" href="../icv/downloads/ICV_V8_3_1_Student.zip" download>Download student ZIP</a><a href="../icv/downloads/ICV_V8_3_1_Field_Guide.pdf" download>Field guide (PDF)</a><a href="../icv/downloads/notebooks/ICV06.ipynb" download>Python notebook</a><a href="../icv/downloads/workbooks/ICV_Module_2.xlsx" download>Excel workbook</a><span class="kitnote">For the data exercise, extract the student ZIP and open the notebook from <code>Course/icv/downloads/notebooks</code>.</span></div><div class="done-bar"><button id="mark-done">Mark lesson complete</button><span id="done-state" class="state"></span></div><div class="pn"><a class="" href="../lessons/icv-05.html"><small>Previous</small>Image intensity, colour and histograms</a><a class="r" href="../lessons/icv-07.html"><small>Next</small>Thresholding and image segmentation</a></div></div></section></div><nav class="toc" aria-label="On this page" data-noindex="" data-astro-cid-ivjjushy=""><h2 data-astro-cid-ivjjushy="">On this page</h2><ol id="toc" data-astro-cid-ivjjushy=""><li><a href="#concept">Concept</a></li><li><a href="#decision">Engineering decision</a></li><li><a href="#field">Plant application</a></li><li><a href="#equations">Core equations</a></li><li><a href="#simulation">Simulation</a></li><li><a href="#example">Worked examples</a></li><li><a href="#plant">Plant reality</a></li><li><a href="#check">Common mistakes and quick check</a></li><li><a href="#next">Next</a></li></ol><a class="top" href="#reader" data-astro-cid-ivjjushy="">↑ Back to top</a></nav></div></main><footer class="foot" data-astro-cid-hkbrpulz=""><div class="wrap" data-astro-cid-hkbrpulz=""><p data-astro-cid-hkbrpulz="">ChemEverse is an educational resource from Chmltech Academy (Chmltech Ltd.), Vancouver. Calculations are simplified for teaching and screening: they are not stamped engineering design. Check codes, standards and vendor data before using any number on a real project.</p><p data-astro-cid-hkbrpulz="">ICV V8.3.1 · Synthetic images and teaching data. Progress stays in this browser.</p></div></footer><dialog id="zoom"><button class="ghost" onclick="this.closest('dialog').close()">Close</button><div></div></dialog><script src="../icv/assets/catalog.js"></script><script src="../icv/assets/models.js"></script><script src="../icv/assets/app.js"></script><script src="../assets/site-search.js" data-course="icv"></script></body></html>

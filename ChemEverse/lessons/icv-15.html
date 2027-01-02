@@ -1,0 +1,2381 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ICV15 · Detect and classify objects · ChemEverse</title><link rel="stylesheet" href="../icv/assets/style.css"><link rel="stylesheet" href="../icv/assets/vision.css"><link rel="stylesheet" href="../icv/assets/equations.css"></head><body data-n="15"><header class="top" data-astro-cid-hkbrpulz=""><div class="wrap" data-astro-cid-hkbrpulz=""><a class="brand" href="../index.html" data-astro-cid-hkbrpulz=""><svg viewBox="0 0 34 34" aria-hidden="true" data-astro-cid-hkbrpulz=""><rect x="1" y="1" width="32" height="32" rx="8" fill="var(--line)" data-astro-cid-hkbrpulz=""></rect><path d="M8 24V12m0 6h7a5 5 0 0 0 0-10M15 24h11M26 24V10" stroke="var(--paper)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-hkbrpulz=""></path><circle cx="26" cy="10" r="2.6" fill="var(--hot)" data-astro-cid-hkbrpulz=""></circle></svg><span data-astro-cid-hkbrpulz=""><b data-astro-cid-hkbrpulz="">ChemEverse</b><small data-astro-cid-hkbrpulz="">by Chmltech Academy</small></span></a><nav class="nav" aria-label="Main" data-astro-cid-hkbrpulz=""><a href="../index.html#tracks" data-astro-cid-hkbrpulz="">Tracks</a><a href="../index.html#paths" data-astro-cid-hkbrpulz="">Learning paths</a><a href="../patterns.html" data-astro-cid-hkbrpulz="">Problem patterns</a><a href="#search" aria-haspopup="dialog" aria-controls="search" data-astro-cid-hkbrpulz="">My learning</a></nav><button class="search-btn ghost" type="button" id="open-search" aria-haspopup="dialog" data-astro-cid-hkbrpulz="">Search <kbd data-astro-cid-hkbrpulz="">Ctrl K</kbd></button><button class="theme-btn ghost" type="button" id="theme" aria-label="Switch light or dark theme" data-astro-cid-hkbrpulz=""><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" data-astro-cid-hkbrpulz=""><path d="M14.5 11.2A6.5 6.5 0 0 1 6.8 3.5a6.5 6.5 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" data-astro-cid-hkbrpulz=""></path></svg></button></div></header><dialog class="search" id="search" aria-label="Search lessons" data-astro-cid-hkbrpulz=""><form method="dialog" id="search-form" data-astro-cid-hkbrpulz=""><input id="q" type="search" placeholder="Search ICV lessons…" autocomplete="off" aria-label="Search" data-astro-cid-hkbrpulz=""><button class="ghost" type="submit" value="close" data-astro-cid-hkbrpulz="">Close</button></form><ol id="results" aria-live="polite" data-astro-cid-hkbrpulz=""></ol></dialog><main data-astro-cid-hkbrpulz="" id="reader"><div class="lgrid" data-astro-cid-ivjjushy=""><aside class="side" aria-label="ICV lessons" data-track="icv" data-noindex="" data-astro-cid-ivjjushy=""><a class="back" href="../index.html#tracks" data-astro-cid-ivjjushy="">‹ All tracks</a><a class="tname" href="../tracks/icv.html" data-astro-cid-ivjjushy=""><span class="ticon" aria-hidden="true" data-astro-cid-ivjjushy=""><svg width="18" height="18" viewBox="0 0 18 18" data-astro-cid-ivjjushy=""><path d="M3 15V7l4 3V7l4 3V3h3v12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" data-astro-cid-ivjjushy=""></path></svg></span><b data-astro-cid-ivjjushy="">Industrial Computer Vision for Chemical Engineers</b></a><div class="tprog" data-astro-cid-ivjjushy=""><span class="bar" data-astro-cid-ivjjushy=""><i id="tbar" data-astro-cid-ivjjushy=""></i></span><span id="tcount" data-astro-cid-ivjjushy="">0/20</span></div><button type="button" class="side-toggle ghost" aria-expanded="false" aria-controls="lesson-list">Lessons in this track</button><div class="side-list" id="lesson-list"><details open><summary>Image formation and calibration</summary><ul><li data-code="ICV01"><a href="../lessons/icv-01.html"><i class="dot"></i>How a camera measures a process</a></li><li data-code="ICV02"><a href="../lessons/icv-02.html"><i class="dot"></i>Pixels, resolution and field of view</a></li><li data-code="ICV03"><a href="../lessons/icv-03.html"><i class="dot"></i>Optics, focus and illumination</a></li><li data-code="ICV04"><a href="../lessons/icv-04.html"><i class="dot"></i>Calibration and measurement uncertainty</a></li></ul></details><details open><summary>From pixels to objects</summary><ul><li data-code="ICV05"><a href="../lessons/icv-05.html"><i class="dot"></i>Image intensity, colour and histograms</a></li><li data-code="ICV06"><a href="../lessons/icv-06.html"><i class="dot"></i>Convolution, filtering and noise reduction</a></li><li data-code="ICV07"><a href="../lessons/icv-07.html"><i class="dot"></i>Thresholding and image segmentation</a></li><li data-code="ICV08"><a href="../lessons/icv-08.html"><i class="dot"></i>Edges, morphology and connected objects</a></li></ul></details><details open><summary>Process measurements</summary><ul><li data-code="ICV09"><a href="../lessons/icv-09.html"><i class="dot"></i>Measure particle size and shape</a></li><li data-code="ICV10"><a href="../lessons/icv-10.html"><i class="dot"></i>Build particle size distributions</a></li><li data-code="ICV11"><a href="../lessons/icv-11.html"><i class="dot"></i>Track bubbles, droplets and particles</a></li><li data-code="ICV12"><a href="../lessons/icv-12.html"><i class="dot"></i>Measure liquid levels, foam and settling</a></li></ul></details><details open class="here"><summary>Learning from images</summary><ul><li data-code="ICV13"><a href="../lessons/icv-13.html"><i class="dot"></i>Build an industrial image dataset</a></li><li data-code="ICV14"><a href="../lessons/icv-14.html"><i class="dot"></i>Understand convolutional neural networks</a></li><li data-code="ICV15"><a href="../lessons/icv-15.html" aria-current="page"><i class="dot"></i>Detect and classify objects</a></li><li data-code="ICV16"><a href="../lessons/icv-16.html"><i class="dot"></i>Segment objects with deep learning</a></li></ul></details><details open><summary>Validation and deployment</summary><ul><li data-code="ICV17"><a href="../lessons/icv-17.html"><i class="dot"></i>Evaluate accuracy and measurement uncertainty</a></li><li data-code="ICV18"><a href="../lessons/icv-18.html"><i class="dot"></i>Detect defects and abnormal conditions</a></li><li data-code="ICV19"><a href="../lessons/icv-19.html"><i class="dot"></i>Integrate vision with industrial data systems</a></li><li data-code="ICV20"><a href="../lessons/icv-20.html"><i class="dot"></i>Defend an image-based measurement system</a></li></ul></details></div></aside><div class="lmain" data-astro-cid-ivjjushy=""><div class="crumb"><a href="../tracks/icv.html">Industrial Computer Vision for Chemical Engineers</a><span>/</span><span id="modName">Learning from images</span></div><h1 id="heading">Detect and classify objects</h1><p class="lede" id="lede">The camera shows two nearby agglomerates. The detector draws three rectangles, one almost on top of another. How many findings can a reviewer defend, and how much did the detector miss?</p><div class="meta"><span class="lvl Advanced" id="level">Advanced</span><span>120 min</span><span id="position">Lesson 15 of 20</span><a id="jump" href="#check">Quick check</a><button class="ghost" id="save-lesson">Bookmark</button></div><article class="lesson" data-track="icv" data-slug="icv-15" id="sample"><section class="lpart" id="concept"><div class="phead"><span class="tag" aria-hidden="true">1</span><h2>Concept · Ask for an object list</h2></div><div class="pbody"><details class="goals" open><summary>Learning objectives</summary><ul><li>Separate image classification from object detection.</li><li>Calculate box overlap from coordinates.</li><li>Apply score filtering and duplicate suppression in order.</li><li>Evaluate matches with precision and recall.</li><li>Predict when suppression will discard a nearby detection.</li></ul></details><p>Classification gives a label for an image or a supplied crop. Detection must also locate each relevant object. A typical detector extracts image features, predicts candidate rectangles and assigns class scores. </p><p>abel a rectangle with its coordinate convention, class and score. A score is a ranking signal unless calibration has been demonstrated. A rectangle includes background and can cover another crystal, so measuring its width as particle diameter requires separate justification.</p><figure class="plant-schem"><h3>Count the intersection only once</h3><button class="art" aria-label="Enlarge illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 192" role="img" aria-label="Count the intersection only once"><rect width="450" height="192" fill="#fafcff" rx="10"/><rect x="105" y="39" width="200" height="120" rx="0" fill="#e7efff" stroke="#2342bd"/><rect x="145" y="39" width="200" height="120" rx="0" fill="#ffdbc8" stroke="#b3440c"/><rect x="145" y="39" width="160" height="120" rx="0" fill="#ceede1" stroke="#08755e"/><text x="225" y="95" text-anchor="middle" style="font:600 17px Barlow,sans-serif;fill:#08755e">Overlap</text><text x="225" y="116" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#08755e">40 × 30</text><text x="119" y="25" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#2342bd">Reference</text><text x="329" y="25" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#b3440c">Prediction</text><text x="125" y="178" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">10</text><text x="325" y="178" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">10</text></svg></button><figcaption>Both boxes have width 50 and height 30 pixels. A shift of 10 pixels leaves 1,200 square pixels in common. Union area is 1,800 and IoU is 0.667.</figcaption></figure><h3>Separate three decisions</h3><p>First discard candidates below the score threshold. Next, if the detector uses greedy non-maximum suppression, keep the highest score, remove lower-scoring same-class boxes whose intersection over union (IoU) with it exceeds the suppression threshold and repeat. Finally, evaluate the retained boxes against independent labels using a matching threshold. Suppression compares predictions with predictions. </p><p>atching compares predictions with references. Keep the three settings separate in the test record. For example, discard scores below 0.60. If three same-class boxes score 0.90, 0.78 and 0.50, only the first two remain. If their IoU equals the suppression limit of 0.65, both survive a strictly greater-than suppression rule. At a matching limit of 0.50, each still needs its own qualifying reference.</p><h3>Match each reference at most once</h3><p>For this exercise process retained predictions in descending score order. Within the same image and class, match the highest-overlap unmatched reference if the overlap meets the matching threshold. Resolve ties by fixed identifier. </p><p>ount successful pairs as true positives, unpaired predictions as false positives and unpaired references as false negatives. Precision divides matches by retained predictions. Recall divides matches by reference objects. If a denominator is zero, report the affected metric as undefined for this group.</p><h3>Choose the engineering trade-off</h3><p>Sweep the score threshold on validation batches and plot precision against recall. A missed oversize crystal and a needless operator review can have very different costs. Check small crystals and crowded fields separately. Lock the choice before measuring test results.</p><aside class="note2"><strong>Counterexample</strong><p>A perfect box around each of two adjacent needles can overlap enough for a low suppression threshold to erase one. A clean display may hide a real missed crystal.</p></aside><section class="case83" id="decision"><h3>Can the matching policy change reported recall?</h3><p>Two equal-height reference boxes run from x = 0 to 20 and 10 to 30 px. Two predictions run from 4 to 24 and 0 to 20 px, with scores 0.90 and 0.80. All boxes share their vertical extent. Use right edges as exclusive. Retain both predictions and require intersection over union of at least 0.50 for a match.</p><details><summary>Check the calculation</summary><p>In score order the first prediction overlaps the references by 16/24 = 0.667 and 14/26 = 0.538. Greedy matching takes the first reference. The second prediction now has only 10/30 = 0.333 against the remaining reference. One of two objects matches.</p><div class="take83"><strong>Engineering decision</strong><p>An assignment that maximizes the number of matches can pair the first prediction with the second reference and the second prediction with the first. Recall changes from 50% to 100% with identical boxes. Freeze the assignment, score and suppression rules before comparing detectors.</p></div></details></section><section class="case81" id="field"><span class="eyebrow">Inspection boxes</span><h3>When does duplicate removal erase a real defect?</h3><p>Consider two coating defects near a weld. A detector proposes several rectangular regions. First reject low scores. Then, for ordinary class-wise non-maximum suppression, retain the highest score and suppress lower-scoring boxes of the same class whose overlap exceeds the chosen threshold. The procedure uses geometry to approximate identity.</p><p>Take two equal boxes of width w and height h on the same horizontal centreline. Their centres differ by d. For d below w the overlap width is w − d. Multiply by height to get intersection area and subtract that area from twice the box area for the union. The common height cancels. Rearranging gives the separation below which the weaker box is suppressed.</p><div class="mathline math831" role="img" aria-label="J = (w − d)/(w + d). d &lt; w(1 − q)/(1 + q)"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:3.7083em" viewBox="0 0 89 42" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m15-0-0-figure_1">
+  <g id="m15-0-0-patch_1">
+   <path d="M 0 42 
+L 89 42 
+L 89 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m15-0-0-text_1">
+   <!-- $J=\dfrac{w-d}{w+d}$ -->
+   <g transform="translate(0 26) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m15-0-0-STIXGeneral-Italic-4a" d="M 3142 4179 
+L 3142 4077 
+Q 2867 4038 2784 3964 
+Q 2701 3891 2618 3603 
+L 1958 1254 
+Q 1773 589 1504 237 
+Q 1235 -115 710 -115 
+Q 371 -115 166 38 
+Q -38 192 -38 448 
+Q -38 602 42 704 
+Q 122 806 250 806 
+Q 378 806 477 720 
+Q 576 634 576 512 
+Q 576 474 566 419 
+Q 557 365 557 339 
+Q 557 90 781 90 
+Q 1005 90 1120 499 
+L 1933 3405 
+Q 2010 3686 2010 3814 
+Q 2010 3942 1914 3996 
+Q 1818 4051 1517 4077 
+L 1517 4179 
+L 3142 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-0-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-0-0-STIXGeneral-Italic-77" d="M 2579 2726 
+L 2784 474 
+Q 3418 1261 3629 1597 
+Q 3840 1933 3840 2138 
+Q 3840 2227 3699 2362 
+Q 3565 2490 3565 2624 
+Q 3565 2701 3638 2761 
+Q 3712 2822 3814 2822 
+Q 3955 2822 4051 2720 
+Q 4147 2618 4147 2464 
+Q 4147 1882 2790 230 
+L 2733 160 
+Q 2509 -115 2445 -115 
+Q 2394 -115 2374 109 
+L 2189 2093 
+L 1619 1120 
+Q 1472 877 1267 486 
+Q 954 -115 858 -115 
+Q 813 -115 800 -57 
+Q 787 0 774 186 
+L 749 768 
+Q 698 1818 576 2317 
+Q 531 2490 476 2538 
+Q 422 2586 275 2586 
+L 96 2586 
+L 96 2669 
+Q 602 2752 704 2778 
+Q 736 2784 777 2797 
+Q 819 2810 844 2816 
+Q 870 2822 890 2822 
+Q 941 2822 960 2790 
+Q 979 2758 1011 2605 
+Q 1171 1837 1216 806 
+L 2445 2752 
+Q 2483 2816 2528 2816 
+Q 2579 2816 2579 2726 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-0-0-STIXGeneral-Regular-2212" d="M 3974 1408 
+L 410 1408 
+L 410 1830 
+L 3974 1830 
+L 3974 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-0-0-STIXGeneral-Italic-64" d="M 3334 4371 
+L 3373 4333 
+L 3123 3360 
+L 2739 1958 
+Q 2323 429 2323 384 
+Q 2323 256 2438 256 
+Q 2522 256 2614 336 
+Q 2707 416 2963 710 
+L 3040 646 
+Q 2547 -83 2099 -83 
+Q 1978 -83 1907 -6 
+Q 1837 70 1837 205 
+Q 1837 397 1920 774 
+Q 1645 307 1379 118 
+Q 1114 -70 781 -70 
+Q 461 -70 278 125 
+Q 96 320 96 678 
+Q 96 1440 713 2131 
+Q 1331 2822 1965 2822 
+Q 2163 2822 2256 2732 
+Q 2349 2643 2381 2451 
+L 2387 2451 
+L 2675 3494 
+Q 2765 3808 2765 3949 
+Q 2765 4051 2694 4076 
+Q 2624 4102 2355 4115 
+L 2355 4224 
+Q 2848 4269 3334 4371 
+z
+M 2278 2310 
+Q 2278 2477 2185 2576 
+Q 2093 2675 1978 2675 
+Q 1677 2675 1395 2381 
+Q 1075 2042 864 1571 
+Q 653 1101 653 704 
+Q 653 486 752 361 
+Q 851 237 1024 237 
+Q 1312 237 1606 550 
+Q 1901 864 2089 1350 
+Q 2278 1837 2278 2310 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-0-0-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m15-0-0-STIXGeneral-Italic-4a" transform="translate(0 0.109375)"/>
+    <use xlink:href="#m15-0-0-STIXGeneral-Regular-3d" transform="translate(58.83999 0.109375)"/>
+    <use xlink:href="#m15-0-0-STIXGeneral-Italic-77" transform="translate(141.779971 39.703125)"/>
+    <use xlink:href="#m15-0-0-STIXGeneral-Regular-2212" transform="translate(222.919965 39.703125)"/>
+    <use xlink:href="#m15-0-0-STIXGeneral-Italic-64" transform="translate(305.859946 39.703125)"/>
+    <use xlink:href="#m15-0-0-STIXGeneral-Italic-77" transform="translate(141.779971 -61.640625)"/>
+    <use xlink:href="#m15-0-0-STIXGeneral-Regular-2b" transform="translate(222.919965 -61.640625)"/>
+    <use xlink:href="#m15-0-0-STIXGeneral-Italic-64" transform="translate(305.859946 -61.640625)"/>
+    <path fill="currentColor" d="M 141.779971 12.90625 
+L 141.779971 19.15625 
+L 355.85993 19.15625 
+L 355.85993 12.90625 
+L 141.779971 12.90625 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:4.3750em" viewBox="0 0 105 51" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m15-0-1-figure_1">
+  <g id="m15-0-1-patch_1">
+   <path d="M 0 51 
+L 105 51 
+L 105 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m15-0-1-text_1">
+   <!-- $d&lt;w\,\dfrac{1-q}{1+q}$ -->
+   <g transform="translate(0 31) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m15-0-1-STIXGeneral-Italic-64" d="M 3334 4371 
+L 3373 4333 
+L 3123 3360 
+L 2739 1958 
+Q 2323 429 2323 384 
+Q 2323 256 2438 256 
+Q 2522 256 2614 336 
+Q 2707 416 2963 710 
+L 3040 646 
+Q 2547 -83 2099 -83 
+Q 1978 -83 1907 -6 
+Q 1837 70 1837 205 
+Q 1837 397 1920 774 
+Q 1645 307 1379 118 
+Q 1114 -70 781 -70 
+Q 461 -70 278 125 
+Q 96 320 96 678 
+Q 96 1440 713 2131 
+Q 1331 2822 1965 2822 
+Q 2163 2822 2256 2732 
+Q 2349 2643 2381 2451 
+L 2387 2451 
+L 2675 3494 
+Q 2765 3808 2765 3949 
+Q 2765 4051 2694 4076 
+Q 2624 4102 2355 4115 
+L 2355 4224 
+Q 2848 4269 3334 4371 
+z
+M 2278 2310 
+Q 2278 2477 2185 2576 
+Q 2093 2675 1978 2675 
+Q 1677 2675 1395 2381 
+Q 1075 2042 864 1571 
+Q 653 1101 653 704 
+Q 653 486 752 361 
+Q 851 237 1024 237 
+Q 1312 237 1606 550 
+Q 1901 864 2089 1350 
+Q 2278 1837 2278 2310 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-0-1-STIXGeneral-Regular-3c" d="M 3974 -154 
+L 358 1594 
+L 358 1658 
+L 3974 3418 
+L 3974 3002 
+L 1210 1626 
+L 3974 250 
+L 3974 -154 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-0-1-STIXGeneral-Italic-77" d="M 2579 2726 
+L 2784 474 
+Q 3418 1261 3629 1597 
+Q 3840 1933 3840 2138 
+Q 3840 2227 3699 2362 
+Q 3565 2490 3565 2624 
+Q 3565 2701 3638 2761 
+Q 3712 2822 3814 2822 
+Q 3955 2822 4051 2720 
+Q 4147 2618 4147 2464 
+Q 4147 1882 2790 230 
+L 2733 160 
+Q 2509 -115 2445 -115 
+Q 2394 -115 2374 109 
+L 2189 2093 
+L 1619 1120 
+Q 1472 877 1267 486 
+Q 954 -115 858 -115 
+Q 813 -115 800 -57 
+Q 787 0 774 186 
+L 749 768 
+Q 698 1818 576 2317 
+Q 531 2490 476 2538 
+Q 422 2586 275 2586 
+L 96 2586 
+L 96 2669 
+Q 602 2752 704 2778 
+Q 736 2784 777 2797 
+Q 819 2810 844 2816 
+Q 870 2822 890 2822 
+Q 941 2822 960 2790 
+Q 979 2758 1011 2605 
+Q 1171 1837 1216 806 
+L 2445 2752 
+Q 2483 2816 2528 2816 
+Q 2579 2816 2579 2726 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-0-1-STIXGeneral-Regular-31" d="M 2522 0 
+L 755 0 
+L 755 96 
+Q 1107 115 1235 227 
+Q 1363 339 1363 608 
+L 1363 3482 
+Q 1363 3795 1171 3795 
+Q 1082 3795 883 3718 
+L 710 3654 
+L 710 3744 
+L 1856 4326 
+L 1914 4307 
+L 1914 486 
+Q 1914 275 2042 185 
+Q 2170 96 2522 96 
+L 2522 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-0-1-STIXGeneral-Regular-2212" d="M 3974 1408 
+L 410 1408 
+L 410 1830 
+L 3974 1830 
+L 3974 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-0-1-STIXGeneral-Italic-71" d="M 3098 2739 
+L 2042 -966 
+Q 2029 -1018 2029 -1037 
+Q 2029 -1235 2394 -1235 
+L 2490 -1235 
+L 2490 -1338 
+L 973 -1338 
+L 973 -1235 
+Q 1267 -1216 1382 -1139 
+Q 1498 -1062 1555 -877 
+L 2131 979 
+Q 1754 378 1466 154 
+Q 1178 -70 800 -70 
+Q 499 -70 329 128 
+Q 160 326 160 672 
+Q 160 1165 445 1670 
+Q 730 2176 1168 2499 
+Q 1606 2822 2035 2822 
+Q 2438 2822 2528 2426 
+L 2630 2739 
+L 3098 2739 
+z
+M 2432 2298 
+Q 2432 2458 2323 2570 
+Q 2214 2682 2054 2682 
+Q 1792 2682 1459 2368 
+Q 1133 2054 921 1606 
+Q 710 1158 710 762 
+Q 710 269 1050 269 
+Q 1312 269 1574 499 
+Q 1901 781 2166 1341 
+Q 2432 1901 2432 2298 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-0-1-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m15-0-1-STIXGeneral-Italic-64" transform="translate(0 0.703125)"/>
+    <use xlink:href="#m15-0-1-STIXGeneral-Regular-3c" transform="translate(64.439981 0.703125)"/>
+    <use xlink:href="#m15-0-1-STIXGeneral-Italic-77" transform="translate(147.379962 0.703125)"/>
+    <use xlink:href="#m15-0-1-STIXGeneral-Regular-31" transform="translate(226.11353 59.40625)"/>
+    <use xlink:href="#m15-0-1-STIXGeneral-Regular-2212" transform="translate(290.553511 59.40625)"/>
+    <use xlink:href="#m15-0-1-STIXGeneral-Italic-71" transform="translate(373.493492 59.40625)"/>
+    <use xlink:href="#m15-0-1-STIXGeneral-Regular-31" transform="translate(226.11353 -60.34375)"/>
+    <use xlink:href="#m15-0-1-STIXGeneral-Regular-2b" transform="translate(290.553511 -60.34375)"/>
+    <use xlink:href="#m15-0-1-STIXGeneral-Italic-71" transform="translate(373.493492 -60.34375)"/>
+    <path fill="currentColor" d="M 226.11353 13.5 
+L 226.11353 19.75 
+L 423.493477 19.75 
+L 423.493477 13.5 
+L 226.11353 13.5 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><table class="symbols"><thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead><tbody><tr><td>J</td><td>Intersection over union for 0 ≤ d ≤ w</td><td>1</td></tr><tr><td>w, h</td><td>Box width and height</td><td>px</td></tr><tr><td>d</td><td>Horizontal centre separation</td><td>px</td></tr><tr><td>q</td><td>Suppression threshold, strict J > q</td><td>1</td></tr></tbody></table><details class="deeper fieldproof"><summary>Derive the plant model</summary><ol><li>Slide identical axis-aligned boxes horizontally. Use nonnegative separation d. Until contact is lost the intersection is (w − d)h and the union is 2wh − (w − d)h.</li><li>Cancel positive height. Multiply the strict inequality J &gt; q by w + d and collect the d terms to get d(1 + q) &lt; w(1 − q). Assume 0 ≤ q ≤ 1.</li><li>For w = 60 px and q = 0.50, the boundary is 60 × 0.50/1.50 = 20 px. At 20 px the score is 40/80 = 0.50, so strict suppression does not apply.</li></ol></details><p>For 60 px boxes and q = 0.50, the critical separation is 20 px. At exactly 20 px the weaker box remains under the strict rule. At 15 px the overlap is 0.60 and only one survives. The two defects might still be physically separate.</p><figure class="inspect conceptlab"><figcaption>Choose a case to highlight its curve. Select a diagram to enlarge it.</figcaption><div class="casebuttons"><button class="datum" aria-pressed="true" style="--tone:#2549be"><i></i>Cut 0.30</button><button class="datum" aria-pressed="false" style="--tone:#b24b12"><i></i>Cut 0.50</button><button class="datum" aria-pressed="false" style="--tone:#07785f"><i></i>Cut 0.70</button></div><div aria-live="polite"><div class="visstate" ><div class="duo"><button class="visimage" aria-label="Enlarge Neighbouring detections"><strong>Neighbouring detections</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Neighbouring detections • Cut 0.30"><defs><linearGradient id="p15u0s" x2="0" y2="1"><stop offset="0.0" stop-color="#7a8fa8"/><stop offset="0.25" stop-color="#e3edf7"/><stop offset="0.5" stop-color="#fff"/><stop offset="0.75" stop-color="#c5d3e2"/><stop offset="1.0" stop-color="#8599b0"/></linearGradient></defs><defs><linearGradient id="p15u0g" x2="1" y2="0"><stop offset="0.0" stop-color="#aadcef"/><stop offset="0.3333333333333333" stop-color="#f4feff"/><stop offset="0.6666666666666666" stop-color="#c5e7fe"/><stop offset="1.0" stop-color="#8cc4e8"/></linearGradient></defs><defs><linearGradient id="p15u0h" x2="0" y2="1"><stop offset="0.0" stop-color="#3c2454"/><stop offset="0.25" stop-color="#9b2947"/><stop offset="0.5" stop-color="#f34719"/><stop offset="0.75" stop-color="#ffbd36"/><stop offset="1.0" stop-color="#fff2ac"/></linearGradient></defs><rect x="0" y="0" width="340" height="206" rx="9" fill="#f4f8fc" stroke="none" stroke-width="1"/><text x="170" y="194" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#526781">60 px boxes • 20 px centre distance</text><rect x="10" y="15" width="320" height="143" rx="8" fill="url(#p15u0s)" stroke="#526781" stroke-width="1"/><path d="M14 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M69 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M80 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M91 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M102 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M113 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M124 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M135 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M146 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M157 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M168 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M179 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M190 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M201 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M212 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M223 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M234 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M245 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M256 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M267 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M278 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M289 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M300 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M311 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M322 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M128 98l9 -9 -5 -4 11 -6 4 -10 5 8" stroke="#1a2c45" stroke-width="3" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M182 98l9 -9 -5 -4 11 -6 4 -10 5 8" stroke="#1a2c45" stroke-width="3" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="60" y="39" width="165" height="98" rx="0" fill="#2342bd" fill-opacity="0.094" stroke="#2549be" stroke-width="3"/><rect x="115" y="39" width="165" height="98" rx="0" fill="#ab4d14" fill-opacity="0.133" stroke="#b24b12" stroke-width="3"/><text x="87" y="62" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#2549be">A</text><text x="253" y="62" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#b24b12">B</text><text x="170" y="126" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">Drop B</text></svg></button><button class="visimage" aria-label="Enlarge selected curve"><strong>Overlap minus threshold (1)</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Overlap minus threshold (1) against Separation (px) for Cut 0.30"><rect width="340" height="206" rx="9" fill="white"/><g style="font:500 15px Barlow,sans-serif;text-anchor:middle;fill:#2c3f59"><path d="M51.0 16V159" stroke="#e5ebf2"/><text x="51.0" y="181">0</text><path d="M116.5 16V159" stroke="#e5ebf2"/><text x="116.5" y="181">15</text><path d="M182.0 16V159" stroke="#e5ebf2"/><text x="182.0" y="181">30</text><path d="M247.5 16V159" stroke="#e5ebf2"/><text x="247.5" y="181">45</text><path d="M313.0 16V159" stroke="#e5ebf2"/><text x="313.0" y="181">60</text><path d="M51 159.0H313" stroke="#dde4ef"/><text x="42" y="164.0" style="text-anchor:end">-0.8</text><path d="M51 123.25H313" stroke="#dde4ef"/><text x="42" y="128.25" style="text-anchor:end">-0.4</text><path d="M51 87.5H313" stroke="#98a5ba"/><text x="42" y="92.5" style="text-anchor:end">0</text><path d="M51 51.749999999999986H313" stroke="#dde4ef"/><text x="42" y="56.749999999999986" style="text-anchor:end">0.4</text><path d="M51 16.0H313" stroke="#dde4ef"/><text x="42" y="21.0" style="text-anchor:end">0.8</text><g opacity="0.34"><polyline fill="none" stroke="#b24b12" stroke-width="2" stroke-dasharray="5 4" points="51.00,42.81 53.18,44.29 55.37,45.74 57.55,47.17 59.73,48.58 61.92,49.96 64.10,51.32 66.28,52.66 68.47,53.98 70.65,55.28 72.83,56.56 75.02,57.82 77.20,59.06 79.38,60.28 81.57,61.49 83.75,62.67 85.93,63.84 88.12,64.99 90.30,66.13 92.48,67.25 94.67,68.35 96.85,69.43 99.03,70.51 101.22,71.56 103.40,72.60 105.58,73.63 107.77,74.64 109.95,75.64 112.13,76.63 114.32,77.60 116.50,78.56 118.68,79.51 120.87,80.44 123.05,81.37 125.23,82.28 127.42,83.18 129.60,84.06 131.78,84.94 133.97,85.80 136.15,86.66 138.33,87.50 140.52,88.33 142.70,89.16 144.88,89.97 147.07,90.77 149.25,91.56 151.43,92.35 153.62,93.12 155.80,93.88 157.98,94.64 160.17,95.39 162.35,96.12 164.53,96.85 166.72,97.57 168.90,98.29 171.08,98.99 173.27,99.69 175.45,100.38 177.63,101.06 179.82,101.73 182.00,102.40 184.18,103.05 186.37,103.71 188.55,104.35 190.73,104.99 192.92,105.62 195.10,106.24 197.28,106.86 199.47,107.47 201.65,108.07 203.83,108.67 206.02,109.26 208.20,109.84 210.38,110.42 212.57,111.00 214.75,111.56 216.93,112.12 219.12,112.68 221.30,113.23 223.48,113.77 225.67,114.31 227.85,114.85 230.03,115.37 232.22,115.90 234.40,116.42 236.58,116.93 238.77,117.44 240.95,117.94 243.13,118.44 245.32,118.93 247.50,119.42 249.68,119.90 251.87,120.38 254.05,120.86 256.23,121.33 258.42,121.80 260.60,122.26 262.78,122.71 264.97,123.17 267.15,123.62 269.33,124.06 271.52,124.50 273.70,124.94 275.88,125.37 278.07,125.80 280.25,126.23 282.43,126.65 284.62,127.07 286.80,127.48 288.98,127.89 291.17,128.30 293.35,128.71 295.53,129.11 297.72,129.50 299.90,129.90 302.08,130.29 304.27,130.67 306.45,131.06 308.63,131.44 310.82,131.81 313.00,132.19"/></g><g opacity="0.34"><polyline fill="none" stroke="#07785f" stroke-width="2" stroke-dasharray="5 4" points="51.00,60.69 53.18,62.16 55.37,63.62 57.55,65.05 59.73,66.45 61.92,67.84 64.10,69.20 66.28,70.54 68.47,71.86 70.65,73.16 72.83,74.44 75.02,75.70 77.20,76.94 79.38,78.16 81.57,79.36 83.75,80.55 85.93,81.72 88.12,82.87 90.30,84.00 92.48,85.12 94.67,86.22 96.85,87.31 99.03,88.38 101.22,89.44 103.40,90.48 105.58,91.51 107.77,92.52 109.95,93.52 112.13,94.51 114.32,95.48 116.50,96.44 118.68,97.38 120.87,98.32 123.05,99.24 125.23,100.15 127.42,101.05 129.60,101.94 131.78,102.81 133.97,103.68 136.15,104.53 138.33,105.38 140.52,106.21 142.70,107.03 144.88,107.84 147.07,108.64 149.25,109.44 151.43,110.22 153.62,110.99 155.80,111.76 157.98,112.51 160.17,113.26 162.35,114.00 164.53,114.73 166.72,115.45 168.90,116.16 171.08,116.87 173.27,117.56 175.45,118.25 177.63,118.93 179.82,119.61 182.00,120.27 184.18,120.93 186.37,121.58 188.55,122.22 190.73,122.86 192.92,123.49 195.10,124.11 197.28,124.73 199.47,125.34 201.65,125.95 203.83,126.54 206.02,127.13 208.20,127.72 210.38,128.30 212.57,128.87 214.75,129.44 216.93,130.00 219.12,130.55 221.30,131.10 223.48,131.65 225.67,132.19 227.85,132.72 230.03,133.25 232.22,133.77 234.40,134.29 236.58,134.80 238.77,135.31 240.95,135.81 243.13,136.31 245.32,136.81 247.50,137.29 249.68,137.78 251.87,138.26 254.05,138.73 256.23,139.20 258.42,139.67 260.60,140.13 262.78,140.59 264.97,141.04 267.15,141.49 269.33,141.94 271.52,142.38 273.70,142.82 275.88,143.25 278.07,143.68 280.25,144.10 282.43,144.53 284.62,144.94 286.80,145.36 288.98,145.77 291.17,146.18 293.35,146.58 295.53,146.98 297.72,147.38 299.90,147.77 302.08,148.16 304.27,148.55 306.45,148.93 308.63,149.31 310.82,149.69 313.00,150.06"/></g><g opacity="1"><polyline fill="none" stroke="#2549be" stroke-width="3" stroke-dasharray="none" points="51.00,24.94 53.18,26.41 55.37,27.87 57.55,29.30 59.73,30.70 61.92,32.09 64.10,33.45 66.28,34.79 68.47,36.11 70.65,37.41 72.83,38.69 75.02,39.95 77.20,41.19 79.38,42.41 81.57,43.61 83.75,44.80 85.93,45.97 88.12,47.12 90.30,48.25 92.48,49.37 94.67,50.47 96.85,51.56 99.03,52.63 101.22,53.69 103.40,54.73 105.58,55.76 107.77,56.77 109.95,57.77 112.13,58.76 114.32,59.73 116.50,60.69 118.68,61.63 120.87,62.57 123.05,63.49 125.23,64.40 127.42,65.30 129.60,66.19 131.78,67.06 133.97,67.93 136.15,68.78 138.33,69.62 140.52,70.46 142.70,71.28 144.88,72.09 147.07,72.89 149.25,73.69 151.43,74.47 153.62,75.24 155.80,76.01 157.98,76.76 160.17,77.51 162.35,78.25 164.53,78.98 166.72,79.70 168.90,80.41 171.08,81.12 173.27,81.81 175.45,82.50 177.63,83.18 179.82,83.86 182.00,84.52 184.18,85.18 186.37,85.83 188.55,86.47 190.73,87.11 192.92,87.74 195.10,88.36 197.28,88.98 199.47,89.59 201.65,90.20 203.83,90.79 206.02,91.38 208.20,91.97 210.38,92.55 212.57,93.12 214.75,93.69 216.93,94.25 219.12,94.80 221.30,95.35 223.48,95.90 225.67,96.44 227.85,96.97 230.03,97.50 232.22,98.02 234.40,98.54 236.58,99.05 238.77,99.56 240.95,100.06 243.13,100.56 245.32,101.06 247.50,101.54 249.68,102.03 251.87,102.51 254.05,102.98 256.23,103.45 258.42,103.92 260.60,104.38 262.78,104.84 264.97,105.29 267.15,105.74 269.33,106.19 271.52,106.63 273.70,107.07 275.88,107.50 278.07,107.93 280.25,108.35 282.43,108.78 284.62,109.19 286.80,109.61 288.98,110.02 291.17,110.43 293.35,110.83 295.53,111.23 297.72,111.63 299.90,112.02 302.08,112.41 304.27,112.80 306.45,113.18 308.63,113.56 310.82,113.94 313.00,114.31"/></g><path d="M138.33333333333331 159V69.625" stroke="#33435a" stroke-dasharray="3 4"/><circle cx="138.33333333333331" cy="69.625" r="5.5" stroke="white" stroke-width="2" fill="#2549be"/><text x="181" y="201">Separation (px)</text></g></svg></button></div><div class="reading81"><span>Separation (px)<b>20</b></span><span>Overlap minus threshold (1)<b>0.2</b></span></div><p class="explain">A positive margin causes suppression of the weaker box.</p></div><div class="visstate" hidden><div class="duo"><button class="visimage" aria-label="Enlarge Neighbouring detections"><strong>Neighbouring detections</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Neighbouring detections • Cut 0.50"><defs><linearGradient id="p15u1s" x2="0" y2="1"><stop offset="0.0" stop-color="#7a8fa8"/><stop offset="0.25" stop-color="#e3edf7"/><stop offset="0.5" stop-color="#fff"/><stop offset="0.75" stop-color="#c5d3e2"/><stop offset="1.0" stop-color="#8599b0"/></linearGradient></defs><defs><linearGradient id="p15u1g" x2="1" y2="0"><stop offset="0.0" stop-color="#aadcef"/><stop offset="0.3333333333333333" stop-color="#f4feff"/><stop offset="0.6666666666666666" stop-color="#c5e7fe"/><stop offset="1.0" stop-color="#8cc4e8"/></linearGradient></defs><defs><linearGradient id="p15u1h" x2="0" y2="1"><stop offset="0.0" stop-color="#3c2454"/><stop offset="0.25" stop-color="#9b2947"/><stop offset="0.5" stop-color="#f34719"/><stop offset="0.75" stop-color="#ffbd36"/><stop offset="1.0" stop-color="#fff2ac"/></linearGradient></defs><rect x="0" y="0" width="340" height="206" rx="9" fill="#f4f8fc" stroke="none" stroke-width="1"/><text x="170" y="194" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#526781">60 px boxes • 20 px centre distance</text><rect x="10" y="15" width="320" height="143" rx="8" fill="url(#p15u1s)" stroke="#526781" stroke-width="1"/><path d="M14 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M69 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M80 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M91 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M102 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M113 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M124 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M135 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M146 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M157 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M168 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M179 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M190 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M201 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M212 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M223 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M234 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M245 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M256 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M267 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M278 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M289 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M300 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M311 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M322 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M128 98l9 -9 -5 -4 11 -6 4 -10 5 8" stroke="#1a2c45" stroke-width="3" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M182 98l9 -9 -5 -4 11 -6 4 -10 5 8" stroke="#1a2c45" stroke-width="3" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="60" y="39" width="165" height="98" rx="0" fill="#2342bd" fill-opacity="0.094" stroke="#2549be" stroke-width="3"/><rect x="115" y="39" width="165" height="98" rx="0" fill="#ab4d14" fill-opacity="0.133" stroke="#b24b12" stroke-width="3"/><text x="87" y="62" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#2549be">A</text><text x="253" y="62" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#b24b12">B</text><text x="170" y="126" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">Keep B</text></svg></button><button class="visimage" aria-label="Enlarge selected curve"><strong>Overlap minus threshold (1)</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Overlap minus threshold (1) against Separation (px) for Cut 0.50"><rect width="340" height="206" rx="9" fill="white"/><g style="font:500 15px Barlow,sans-serif;text-anchor:middle;fill:#2c3f59"><path d="M51.0 16V159" stroke="#e5ebf2"/><text x="51.0" y="181">0</text><path d="M116.5 16V159" stroke="#e5ebf2"/><text x="116.5" y="181">15</text><path d="M182.0 16V159" stroke="#e5ebf2"/><text x="182.0" y="181">30</text><path d="M247.5 16V159" stroke="#e5ebf2"/><text x="247.5" y="181">45</text><path d="M313.0 16V159" stroke="#e5ebf2"/><text x="313.0" y="181">60</text><path d="M51 159.0H313" stroke="#dde4ef"/><text x="42" y="164.0" style="text-anchor:end">-0.8</text><path d="M51 123.25H313" stroke="#dde4ef"/><text x="42" y="128.25" style="text-anchor:end">-0.4</text><path d="M51 87.5H313" stroke="#98a5ba"/><text x="42" y="92.5" style="text-anchor:end">0</text><path d="M51 51.749999999999986H313" stroke="#dde4ef"/><text x="42" y="56.749999999999986" style="text-anchor:end">0.4</text><path d="M51 16.0H313" stroke="#dde4ef"/><text x="42" y="21.0" style="text-anchor:end">0.8</text><g opacity="0.34"><polyline fill="none" stroke="#2549be" stroke-width="2" stroke-dasharray="5 4" points="51.00,24.94 53.18,26.41 55.37,27.87 57.55,29.30 59.73,30.70 61.92,32.09 64.10,33.45 66.28,34.79 68.47,36.11 70.65,37.41 72.83,38.69 75.02,39.95 77.20,41.19 79.38,42.41 81.57,43.61 83.75,44.80 85.93,45.97 88.12,47.12 90.30,48.25 92.48,49.37 94.67,50.47 96.85,51.56 99.03,52.63 101.22,53.69 103.40,54.73 105.58,55.76 107.77,56.77 109.95,57.77 112.13,58.76 114.32,59.73 116.50,60.69 118.68,61.63 120.87,62.57 123.05,63.49 125.23,64.40 127.42,65.30 129.60,66.19 131.78,67.06 133.97,67.93 136.15,68.78 138.33,69.62 140.52,70.46 142.70,71.28 144.88,72.09 147.07,72.89 149.25,73.69 151.43,74.47 153.62,75.24 155.80,76.01 157.98,76.76 160.17,77.51 162.35,78.25 164.53,78.98 166.72,79.70 168.90,80.41 171.08,81.12 173.27,81.81 175.45,82.50 177.63,83.18 179.82,83.86 182.00,84.52 184.18,85.18 186.37,85.83 188.55,86.47 190.73,87.11 192.92,87.74 195.10,88.36 197.28,88.98 199.47,89.59 201.65,90.20 203.83,90.79 206.02,91.38 208.20,91.97 210.38,92.55 212.57,93.12 214.75,93.69 216.93,94.25 219.12,94.80 221.30,95.35 223.48,95.90 225.67,96.44 227.85,96.97 230.03,97.50 232.22,98.02 234.40,98.54 236.58,99.05 238.77,99.56 240.95,100.06 243.13,100.56 245.32,101.06 247.50,101.54 249.68,102.03 251.87,102.51 254.05,102.98 256.23,103.45 258.42,103.92 260.60,104.38 262.78,104.84 264.97,105.29 267.15,105.74 269.33,106.19 271.52,106.63 273.70,107.07 275.88,107.50 278.07,107.93 280.25,108.35 282.43,108.78 284.62,109.19 286.80,109.61 288.98,110.02 291.17,110.43 293.35,110.83 295.53,111.23 297.72,111.63 299.90,112.02 302.08,112.41 304.27,112.80 306.45,113.18 308.63,113.56 310.82,113.94 313.00,114.31"/></g><g opacity="0.34"><polyline fill="none" stroke="#07785f" stroke-width="2" stroke-dasharray="5 4" points="51.00,60.69 53.18,62.16 55.37,63.62 57.55,65.05 59.73,66.45 61.92,67.84 64.10,69.20 66.28,70.54 68.47,71.86 70.65,73.16 72.83,74.44 75.02,75.70 77.20,76.94 79.38,78.16 81.57,79.36 83.75,80.55 85.93,81.72 88.12,82.87 90.30,84.00 92.48,85.12 94.67,86.22 96.85,87.31 99.03,88.38 101.22,89.44 103.40,90.48 105.58,91.51 107.77,92.52 109.95,93.52 112.13,94.51 114.32,95.48 116.50,96.44 118.68,97.38 120.87,98.32 123.05,99.24 125.23,100.15 127.42,101.05 129.60,101.94 131.78,102.81 133.97,103.68 136.15,104.53 138.33,105.38 140.52,106.21 142.70,107.03 144.88,107.84 147.07,108.64 149.25,109.44 151.43,110.22 153.62,110.99 155.80,111.76 157.98,112.51 160.17,113.26 162.35,114.00 164.53,114.73 166.72,115.45 168.90,116.16 171.08,116.87 173.27,117.56 175.45,118.25 177.63,118.93 179.82,119.61 182.00,120.27 184.18,120.93 186.37,121.58 188.55,122.22 190.73,122.86 192.92,123.49 195.10,124.11 197.28,124.73 199.47,125.34 201.65,125.95 203.83,126.54 206.02,127.13 208.20,127.72 210.38,128.30 212.57,128.87 214.75,129.44 216.93,130.00 219.12,130.55 221.30,131.10 223.48,131.65 225.67,132.19 227.85,132.72 230.03,133.25 232.22,133.77 234.40,134.29 236.58,134.80 238.77,135.31 240.95,135.81 243.13,136.31 245.32,136.81 247.50,137.29 249.68,137.78 251.87,138.26 254.05,138.73 256.23,139.20 258.42,139.67 260.60,140.13 262.78,140.59 264.97,141.04 267.15,141.49 269.33,141.94 271.52,142.38 273.70,142.82 275.88,143.25 278.07,143.68 280.25,144.10 282.43,144.53 284.62,144.94 286.80,145.36 288.98,145.77 291.17,146.18 293.35,146.58 295.53,146.98 297.72,147.38 299.90,147.77 302.08,148.16 304.27,148.55 306.45,148.93 308.63,149.31 310.82,149.69 313.00,150.06"/></g><g opacity="1"><polyline fill="none" stroke="#b24b12" stroke-width="3" stroke-dasharray="none" points="51.00,42.81 53.18,44.29 55.37,45.74 57.55,47.17 59.73,48.58 61.92,49.96 64.10,51.32 66.28,52.66 68.47,53.98 70.65,55.28 72.83,56.56 75.02,57.82 77.20,59.06 79.38,60.28 81.57,61.49 83.75,62.67 85.93,63.84 88.12,64.99 90.30,66.13 92.48,67.25 94.67,68.35 96.85,69.43 99.03,70.51 101.22,71.56 103.40,72.60 105.58,73.63 107.77,74.64 109.95,75.64 112.13,76.63 114.32,77.60 116.50,78.56 118.68,79.51 120.87,80.44 123.05,81.37 125.23,82.28 127.42,83.18 129.60,84.06 131.78,84.94 133.97,85.80 136.15,86.66 138.33,87.50 140.52,88.33 142.70,89.16 144.88,89.97 147.07,90.77 149.25,91.56 151.43,92.35 153.62,93.12 155.80,93.88 157.98,94.64 160.17,95.39 162.35,96.12 164.53,96.85 166.72,97.57 168.90,98.29 171.08,98.99 173.27,99.69 175.45,100.38 177.63,101.06 179.82,101.73 182.00,102.40 184.18,103.05 186.37,103.71 188.55,104.35 190.73,104.99 192.92,105.62 195.10,106.24 197.28,106.86 199.47,107.47 201.65,108.07 203.83,108.67 206.02,109.26 208.20,109.84 210.38,110.42 212.57,111.00 214.75,111.56 216.93,112.12 219.12,112.68 221.30,113.23 223.48,113.77 225.67,114.31 227.85,114.85 230.03,115.37 232.22,115.90 234.40,116.42 236.58,116.93 238.77,117.44 240.95,117.94 243.13,118.44 245.32,118.93 247.50,119.42 249.68,119.90 251.87,120.38 254.05,120.86 256.23,121.33 258.42,121.80 260.60,122.26 262.78,122.71 264.97,123.17 267.15,123.62 269.33,124.06 271.52,124.50 273.70,124.94 275.88,125.37 278.07,125.80 280.25,126.23 282.43,126.65 284.62,127.07 286.80,127.48 288.98,127.89 291.17,128.30 293.35,128.71 295.53,129.11 297.72,129.50 299.90,129.90 302.08,130.29 304.27,130.67 306.45,131.06 308.63,131.44 310.82,131.81 313.00,132.19"/></g><path d="M138.33333333333331 159V87.5" stroke="#33435a" stroke-dasharray="3 4"/><circle cx="138.33333333333331" cy="87.5" r="5.5" stroke="white" stroke-width="2" fill="#b24b12"/><text x="181" y="201">Separation (px)</text></g></svg></button></div><div class="reading81"><span>Separation (px)<b>20</b></span><span>Overlap minus threshold (1)<b>0</b></span></div><p class="explain">Equality retains both boxes under the strict rule.</p></div><div class="visstate" hidden><div class="duo"><button class="visimage" aria-label="Enlarge Neighbouring detections"><strong>Neighbouring detections</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Neighbouring detections • Cut 0.70"><defs><linearGradient id="p15u2s" x2="0" y2="1"><stop offset="0.0" stop-color="#7a8fa8"/><stop offset="0.25" stop-color="#e3edf7"/><stop offset="0.5" stop-color="#fff"/><stop offset="0.75" stop-color="#c5d3e2"/><stop offset="1.0" stop-color="#8599b0"/></linearGradient></defs><defs><linearGradient id="p15u2g" x2="1" y2="0"><stop offset="0.0" stop-color="#aadcef"/><stop offset="0.3333333333333333" stop-color="#f4feff"/><stop offset="0.6666666666666666" stop-color="#c5e7fe"/><stop offset="1.0" stop-color="#8cc4e8"/></linearGradient></defs><defs><linearGradient id="p15u2h" x2="0" y2="1"><stop offset="0.0" stop-color="#3c2454"/><stop offset="0.25" stop-color="#9b2947"/><stop offset="0.5" stop-color="#f34719"/><stop offset="0.75" stop-color="#ffbd36"/><stop offset="1.0" stop-color="#fff2ac"/></linearGradient></defs><rect x="0" y="0" width="340" height="206" rx="9" fill="#f4f8fc" stroke="none" stroke-width="1"/><text x="170" y="194" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#526781">60 px boxes • 20 px centre distance</text><rect x="10" y="15" width="320" height="143" rx="8" fill="url(#p15u2s)" stroke="#526781" stroke-width="1"/><path d="M14 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M69 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M80 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M91 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M102 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M113 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M124 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M135 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M146 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M157 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M168 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M179 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M190 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M201 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M212 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M223 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M234 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M245 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M256 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M267 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M278 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M289 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M300 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M311 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M322 78q-6 11 1 18" stroke="#526781" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M128 98l9 -9 -5 -4 11 -6 4 -10 5 8" stroke="#1a2c45" stroke-width="3" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M182 98l9 -9 -5 -4 11 -6 4 -10 5 8" stroke="#1a2c45" stroke-width="3" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="60" y="39" width="165" height="98" rx="0" fill="#2342bd" fill-opacity="0.094" stroke="#2549be" stroke-width="3"/><rect x="115" y="39" width="165" height="98" rx="0" fill="#ab4d14" fill-opacity="0.133" stroke="#b24b12" stroke-width="3"/><text x="87" y="62" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#2549be">A</text><text x="253" y="62" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#b24b12">B</text><text x="170" y="126" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#1a2c45">Keep B</text></svg></button><button class="visimage" aria-label="Enlarge selected curve"><strong>Overlap minus threshold (1)</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Overlap minus threshold (1) against Separation (px) for Cut 0.70"><rect width="340" height="206" rx="9" fill="white"/><g style="font:500 15px Barlow,sans-serif;text-anchor:middle;fill:#2c3f59"><path d="M51.0 16V159" stroke="#e5ebf2"/><text x="51.0" y="181">0</text><path d="M116.5 16V159" stroke="#e5ebf2"/><text x="116.5" y="181">15</text><path d="M182.0 16V159" stroke="#e5ebf2"/><text x="182.0" y="181">30</text><path d="M247.5 16V159" stroke="#e5ebf2"/><text x="247.5" y="181">45</text><path d="M313.0 16V159" stroke="#e5ebf2"/><text x="313.0" y="181">60</text><path d="M51 159.0H313" stroke="#dde4ef"/><text x="42" y="164.0" style="text-anchor:end">-0.8</text><path d="M51 123.25H313" stroke="#dde4ef"/><text x="42" y="128.25" style="text-anchor:end">-0.4</text><path d="M51 87.5H313" stroke="#98a5ba"/><text x="42" y="92.5" style="text-anchor:end">0</text><path d="M51 51.749999999999986H313" stroke="#dde4ef"/><text x="42" y="56.749999999999986" style="text-anchor:end">0.4</text><path d="M51 16.0H313" stroke="#dde4ef"/><text x="42" y="21.0" style="text-anchor:end">0.8</text><g opacity="0.34"><polyline fill="none" stroke="#2549be" stroke-width="2" stroke-dasharray="5 4" points="51.00,24.94 53.18,26.41 55.37,27.87 57.55,29.30 59.73,30.70 61.92,32.09 64.10,33.45 66.28,34.79 68.47,36.11 70.65,37.41 72.83,38.69 75.02,39.95 77.20,41.19 79.38,42.41 81.57,43.61 83.75,44.80 85.93,45.97 88.12,47.12 90.30,48.25 92.48,49.37 94.67,50.47 96.85,51.56 99.03,52.63 101.22,53.69 103.40,54.73 105.58,55.76 107.77,56.77 109.95,57.77 112.13,58.76 114.32,59.73 116.50,60.69 118.68,61.63 120.87,62.57 123.05,63.49 125.23,64.40 127.42,65.30 129.60,66.19 131.78,67.06 133.97,67.93 136.15,68.78 138.33,69.62 140.52,70.46 142.70,71.28 144.88,72.09 147.07,72.89 149.25,73.69 151.43,74.47 153.62,75.24 155.80,76.01 157.98,76.76 160.17,77.51 162.35,78.25 164.53,78.98 166.72,79.70 168.90,80.41 171.08,81.12 173.27,81.81 175.45,82.50 177.63,83.18 179.82,83.86 182.00,84.52 184.18,85.18 186.37,85.83 188.55,86.47 190.73,87.11 192.92,87.74 195.10,88.36 197.28,88.98 199.47,89.59 201.65,90.20 203.83,90.79 206.02,91.38 208.20,91.97 210.38,92.55 212.57,93.12 214.75,93.69 216.93,94.25 219.12,94.80 221.30,95.35 223.48,95.90 225.67,96.44 227.85,96.97 230.03,97.50 232.22,98.02 234.40,98.54 236.58,99.05 238.77,99.56 240.95,100.06 243.13,100.56 245.32,101.06 247.50,101.54 249.68,102.03 251.87,102.51 254.05,102.98 256.23,103.45 258.42,103.92 260.60,104.38 262.78,104.84 264.97,105.29 267.15,105.74 269.33,106.19 271.52,106.63 273.70,107.07 275.88,107.50 278.07,107.93 280.25,108.35 282.43,108.78 284.62,109.19 286.80,109.61 288.98,110.02 291.17,110.43 293.35,110.83 295.53,111.23 297.72,111.63 299.90,112.02 302.08,112.41 304.27,112.80 306.45,113.18 308.63,113.56 310.82,113.94 313.00,114.31"/></g><g opacity="0.34"><polyline fill="none" stroke="#b24b12" stroke-width="2" stroke-dasharray="5 4" points="51.00,42.81 53.18,44.29 55.37,45.74 57.55,47.17 59.73,48.58 61.92,49.96 64.10,51.32 66.28,52.66 68.47,53.98 70.65,55.28 72.83,56.56 75.02,57.82 77.20,59.06 79.38,60.28 81.57,61.49 83.75,62.67 85.93,63.84 88.12,64.99 90.30,66.13 92.48,67.25 94.67,68.35 96.85,69.43 99.03,70.51 101.22,71.56 103.40,72.60 105.58,73.63 107.77,74.64 109.95,75.64 112.13,76.63 114.32,77.60 116.50,78.56 118.68,79.51 120.87,80.44 123.05,81.37 125.23,82.28 127.42,83.18 129.60,84.06 131.78,84.94 133.97,85.80 136.15,86.66 138.33,87.50 140.52,88.33 142.70,89.16 144.88,89.97 147.07,90.77 149.25,91.56 151.43,92.35 153.62,93.12 155.80,93.88 157.98,94.64 160.17,95.39 162.35,96.12 164.53,96.85 166.72,97.57 168.90,98.29 171.08,98.99 173.27,99.69 175.45,100.38 177.63,101.06 179.82,101.73 182.00,102.40 184.18,103.05 186.37,103.71 188.55,104.35 190.73,104.99 192.92,105.62 195.10,106.24 197.28,106.86 199.47,107.47 201.65,108.07 203.83,108.67 206.02,109.26 208.20,109.84 210.38,110.42 212.57,111.00 214.75,111.56 216.93,112.12 219.12,112.68 221.30,113.23 223.48,113.77 225.67,114.31 227.85,114.85 230.03,115.37 232.22,115.90 234.40,116.42 236.58,116.93 238.77,117.44 240.95,117.94 243.13,118.44 245.32,118.93 247.50,119.42 249.68,119.90 251.87,120.38 254.05,120.86 256.23,121.33 258.42,121.80 260.60,122.26 262.78,122.71 264.97,123.17 267.15,123.62 269.33,124.06 271.52,124.50 273.70,124.94 275.88,125.37 278.07,125.80 280.25,126.23 282.43,126.65 284.62,127.07 286.80,127.48 288.98,127.89 291.17,128.30 293.35,128.71 295.53,129.11 297.72,129.50 299.90,129.90 302.08,130.29 304.27,130.67 306.45,131.06 308.63,131.44 310.82,131.81 313.00,132.19"/></g><g opacity="1"><polyline fill="none" stroke="#07785f" stroke-width="3" stroke-dasharray="none" points="51.00,60.69 53.18,62.16 55.37,63.62 57.55,65.05 59.73,66.45 61.92,67.84 64.10,69.20 66.28,70.54 68.47,71.86 70.65,73.16 72.83,74.44 75.02,75.70 77.20,76.94 79.38,78.16 81.57,79.36 83.75,80.55 85.93,81.72 88.12,82.87 90.30,84.00 92.48,85.12 94.67,86.22 96.85,87.31 99.03,88.38 101.22,89.44 103.40,90.48 105.58,91.51 107.77,92.52 109.95,93.52 112.13,94.51 114.32,95.48 116.50,96.44 118.68,97.38 120.87,98.32 123.05,99.24 125.23,100.15 127.42,101.05 129.60,101.94 131.78,102.81 133.97,103.68 136.15,104.53 138.33,105.38 140.52,106.21 142.70,107.03 144.88,107.84 147.07,108.64 149.25,109.44 151.43,110.22 153.62,110.99 155.80,111.76 157.98,112.51 160.17,113.26 162.35,114.00 164.53,114.73 166.72,115.45 168.90,116.16 171.08,116.87 173.27,117.56 175.45,118.25 177.63,118.93 179.82,119.61 182.00,120.27 184.18,120.93 186.37,121.58 188.55,122.22 190.73,122.86 192.92,123.49 195.10,124.11 197.28,124.73 199.47,125.34 201.65,125.95 203.83,126.54 206.02,127.13 208.20,127.72 210.38,128.30 212.57,128.87 214.75,129.44 216.93,130.00 219.12,130.55 221.30,131.10 223.48,131.65 225.67,132.19 227.85,132.72 230.03,133.25 232.22,133.77 234.40,134.29 236.58,134.80 238.77,135.31 240.95,135.81 243.13,136.31 245.32,136.81 247.50,137.29 249.68,137.78 251.87,138.26 254.05,138.73 256.23,139.20 258.42,139.67 260.60,140.13 262.78,140.59 264.97,141.04 267.15,141.49 269.33,141.94 271.52,142.38 273.70,142.82 275.88,143.25 278.07,143.68 280.25,144.10 282.43,144.53 284.62,144.94 286.80,145.36 288.98,145.77 291.17,146.18 293.35,146.58 295.53,146.98 297.72,147.38 299.90,147.77 302.08,148.16 304.27,148.55 306.45,148.93 308.63,149.31 310.82,149.69 313.00,150.06"/></g><path d="M138.33333333333331 159V105.375" stroke="#33435a" stroke-dasharray="3 4"/><circle cx="138.33333333333331" cy="105.375" r="5.5" stroke="white" stroke-width="2" fill="#07785f"/><text x="181" y="201">Separation (px)</text></g></svg></button></div><div class="reading81"><span>Separation (px)<b>20</b></span><span>Overlap minus threshold (1)<b>-0.2</b></span></div><p class="explain">A high cutoff retains nearby objects but may also retain duplicate predictions.</p></div></div><div class="data81"><span>Illustrative model · solid line selected</span><a href="../icv/downloads/plots/ICV15.csv" download>Plot data (CSV)</a></div></figure><h3>Can the same overlap threshold be reused to grade the detector?</h3><details class="deeper"><summary>Review the engineering evidence</summary><p>Suppression compares predictions with one another. Evaluation compares predictions to independent labels using a declared matching and one-to-one assignment rule. Test crowded welds separately and keep the original image for a qualified inspector.</p></details></section></div></section><section class="lpart" id="equations"><div class="phead"><span class="tag" aria-hidden="true">2</span><h2>Core equations</h2></div><div class="pbody"><h3 class="eqquestion">How much image area do the boxes share?</h3><p>Intersection over union compares the common area with the area covered by at least one box. Counting a shared point twice in the denominator would penalize even an exact match.</p><figure class="map82"><button class="visimage newdiagram" aria-label="Enlarge diagram · How much image area do the boxes share?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 176" role="img" aria-label="The green square belongs to both 30 × 20 px boxes. Count it once in the union and once in the intersection. Half the combined footprint is shared."><rect x="0" y="0" width="500" height="176" rx="4" fill="#fff" stroke="none"/><rect x="126" y="35" width="62" height="124" rx="0" fill="#e7efff" stroke="none"/><rect x="188" y="35" width="124" height="124" rx="0" fill="#ceede1" stroke="none"/><rect x="312" y="35" width="62" height="124" rx="0" fill="#ffe7d2" stroke="none"/><rect x="126" y="35" width="186" height="124" rx="0" fill="none" stroke="#2342bd"/><rect x="188" y="35" width="186" height="124" rx="0" fill="none" stroke="#b3440c"/><text x="157" y="102" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#2342bd">A only</text><text x="343" y="102" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#b3440c">B only</text><text x="250" y="89" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#08755e">Shared</text><text x="250" y="110" text-anchor="middle" style="font:600 17px Barlow,sans-serif;fill:#08755e">400 px²</text><text x="75" y="100" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">20 px</text><text x="432" y="100" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">20 px</text><text x="126" y="25" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">0 px</text><text x="188" y="25" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">10 px</text><text x="312" y="25" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">30 px</text><text x="374" y="25" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">40 px</text></svg></button><figcaption>The green square belongs to both 30 × 20 px boxes. Count it once in the union and once in the intersection. Half the combined footprint is shared. <small>Select the diagram to enlarge it.</small></figcaption></figure><p><strong>Sign and interpretation.</strong> Use x increasing rightwards and y increasing downwards. On each axis, subtract the larger starting coordinate from the smaller ending coordinate. A negative overlap becomes zero.</p><div class="keyeq"><svg role="img" aria-label="Intersection over union equals shared area divided by the sum of the two areas minus the shared area." xmlns:xlink="http://www.w3.org/1999/xlink" width="113pt" height="29pt" viewBox="0 0 113 29" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 29 
+L 113 29 
+L 113 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="text_1">
+   <!-- $\mathrm{IoU}=\frac{I}{A+B-I}$ -->
+   <g transform="translate(0 19) scale(0.22 -0.22)">
+    <defs>
+     <path fill="currentColor" id="STIXGeneral-Regular-49" d="M 2016 0 
+L 115 0 
+L 115 122 
+Q 518 134 627 240 
+Q 736 346 736 717 
+L 736 3526 
+Q 736 3898 633 3994 
+Q 531 4090 115 4115 
+L 115 4237 
+L 2016 4237 
+L 2016 4115 
+Q 1613 4096 1501 3993 
+Q 1389 3891 1389 3526 
+L 1389 717 
+Q 1389 358 1504 246 
+Q 1619 134 2016 122 
+L 2016 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-6f" d="M 3008 1478 
+Q 3008 806 2608 371 
+Q 2208 -64 1568 -64 
+Q 979 -64 582 368 
+Q 186 800 186 1459 
+Q 186 2125 582 2534 
+Q 979 2944 1626 2944 
+Q 2221 2944 2614 2537 
+Q 3008 2131 3008 1478 
+z
+M 2432 1306 
+Q 2432 2035 2112 2445 
+Q 1856 2765 1504 2765 
+Q 1171 2765 966 2493 
+Q 762 2221 762 1747 
+Q 762 928 1101 435 
+Q 1318 115 1677 115 
+Q 2029 115 2230 432 
+Q 2432 749 2432 1306 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-55" d="M 4512 4237 
+L 4512 4115 
+Q 4122 4077 4016 3926 
+Q 3910 3776 3910 3302 
+L 3910 1670 
+Q 3910 1178 3840 896 
+Q 3770 614 3565 378 
+Q 3155 -90 2272 -90 
+Q 1574 -90 1184 205 
+Q 666 589 666 1594 
+L 666 3578 
+Q 666 3898 566 3994 
+Q 467 4090 90 4115 
+L 90 4237 
+L 1901 4237 
+L 1901 4115 
+Q 1517 4083 1417 3977 
+Q 1318 3872 1318 3514 
+L 1318 1517 
+Q 1318 1101 1369 877 
+Q 1421 653 1600 480 
+Q 1901 192 2419 192 
+Q 3066 192 3392 570 
+Q 3539 749 3584 963 
+Q 3629 1178 3629 1600 
+L 3629 3283 
+Q 3629 3782 3520 3936 
+Q 3411 4090 3027 4115 
+L 3027 4237 
+L 4512 4237 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Italic-49" d="M 2458 4179 
+L 2458 4077 
+Q 2189 4045 2102 3961 
+Q 2016 3878 1933 3584 
+L 1165 838 
+Q 1069 499 1069 352 
+Q 1069 224 1149 179 
+Q 1229 134 1510 102 
+L 1510 0 
+L -51 0 
+L -51 102 
+Q 218 154 317 237 
+Q 416 320 486 582 
+L 1254 3405 
+Q 1338 3699 1338 3802 
+Q 1338 3930 1235 3997 
+Q 1133 4064 877 4077 
+L 877 4179 
+L 2458 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Italic-41" d="M 3610 0 
+L 2042 0 
+L 2042 102 
+Q 2330 115 2432 192 
+Q 2534 269 2534 442 
+Q 2534 493 2522 608 
+L 2394 1446 
+L 986 1446 
+L 608 736 
+Q 467 474 467 314 
+Q 467 122 864 102 
+L 864 0 
+L -326 0 
+L -326 102 
+Q -109 147 28 307 
+Q 166 467 531 1101 
+L 2355 4275 
+L 2522 4275 
+L 3110 736 
+Q 3174 339 3264 230 
+Q 3354 122 3610 102 
+L 3610 0 
+z
+M 2362 1677 
+L 2074 3360 
+L 1120 1677 
+L 2362 1677 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Italic-42" d="M 832 4179 
+L 2432 4179 
+Q 3763 4179 3763 3219 
+Q 3763 2771 3354 2496 
+Q 3136 2349 2643 2246 
+L 2643 2240 
+Q 3450 1997 3450 1280 
+Q 3450 653 2973 326 
+Q 2496 0 1690 0 
+L -51 0 
+L -51 102 
+Q 211 141 304 230 
+Q 397 320 480 614 
+L 1254 3405 
+Q 1325 3654 1325 3814 
+Q 1325 3955 1229 4003 
+Q 1133 4051 832 4077 
+L 832 4179 
+z
+M 1587 2323 
+L 1830 2323 
+Q 2458 2323 2787 2572 
+Q 3117 2822 3117 3296 
+Q 3117 3654 2937 3820 
+Q 2758 3987 2368 3987 
+Q 2221 3987 2166 3977 
+Q 2112 3968 2067 3920 
+Q 2022 3872 1990 3757 
+L 1587 2323 
+z
+M 1523 2118 
+L 1318 1357 
+Q 1094 506 1094 461 
+Q 1094 192 1523 192 
+Q 2086 192 2422 473 
+Q 2758 755 2758 1280 
+Q 2758 1568 2636 1773 
+Q 2515 1978 2330 2042 
+Q 2112 2118 1523 2118 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-2212" d="M 3974 1408 
+L 410 1408 
+L 410 1830 
+L 3974 1830 
+L 3974 1408 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#STIXGeneral-Regular-49" transform="translate(0 0.495313)"/>
+    <use xlink:href="#STIXGeneral-Regular-6f" transform="translate(33.299988 0.495313)"/>
+    <use xlink:href="#STIXGeneral-Regular-55" transform="translate(83.299973 0.495313)"/>
+    <use xlink:href="#STIXGeneral-Regular-3d" transform="translate(169.939951 0.495313)"/>
+    <use xlink:href="#STIXGeneral-Italic-49" transform="translate(363.879932 38.292188) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Italic-41" transform="translate(252.879932 -39.715625) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-2b" transform="translate(305.757923 -39.715625) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Italic-42" transform="translate(363.815909 -39.715625) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-2212" transform="translate(416.6939 -39.715625) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Italic-49" transform="translate(474.751887 -39.715625) scale(0.7)"/>
+    <path fill="currentColor" d="M 252.879932 13.292188 
+L 252.879932 19.542188 
+L 498.061879 19.542188 
+L 498.061879 13.292188 
+L 252.879932 13.292188 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div><table class="symbols"><thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead><tbody><tr><td>x₁, x₂, y₁, y₂</td><td>Low and high edges of the first box on both axes</td><td>px</td></tr><tr><td>X₁, X₂, Y₁, Y₂</td><td>Corresponding edges of the second box</td><td>px</td></tr><tr><td>w, h</td><td>Overlap width and height</td><td>px</td></tr><tr><td>A, B</td><td>Areas of first and second boxes</td><td>px²</td></tr><tr><td>I, U</td><td>Intersection and union area</td><td>px²</td></tr><tr><td>IoU</td><td>Fraction of union covered by both boxes</td><td>1</td></tr><tr><td>W, δ</td><td>Equal box width and absolute horizontal shift</td><td>px</td></tr><tr><td>min, max</td><td>Select the smaller or larger numerical argument, retaining the unit of the inputs</td><td>operators</td></tr></tbody></table><div class="bounds82"><strong>Assumptions</strong><p>Treat coordinates as continuous pixel edges. Both boxes have positive area in the same registered image. The shift shortcut also requires equal sizes and vertical alignment.</p></div><details class="deeper derivation" id="derivation" open><summary><span><b>Derivation</b> · How can two displaced boxes be compared without counting their shared area twice?</span></summary><div class="dcontent"><div class="given82"><strong>Given</strong><p>Box A extends from (0, 0) to (30, 20) px. Box B extends from (10, 0) to (40, 20) px. Both have area 600 px².</p></div><section class="dstep"><h3><span class="s-n">1</span> Measure the intersection</h3><p>Use continuous edge coordinates. For each axis take the smaller high edge minus the larger low edge. Clamp negative lengths to zero so separated rectangles share no area.</p><div class="mathline math831" role="img" aria-label="w = max(0, min(x₂, X₂) − max(x₁, X₁))"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:14.8750em" viewBox="0 0 357 22" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m15-1-0-figure_1">
+  <g id="m15-1-0-patch_1">
+   <path d="M 0 22 
+L 357 22 
+L 357 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m15-1-0-text_1">
+   <!-- $w=\max\!\left(0,\min(x_2,X_2)-\max(x_1,X_1)\right)$ -->
+   <g transform="translate(0 17) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Italic-77" d="M 2579 2726 
+L 2784 474 
+Q 3418 1261 3629 1597 
+Q 3840 1933 3840 2138 
+Q 3840 2227 3699 2362 
+Q 3565 2490 3565 2624 
+Q 3565 2701 3638 2761 
+Q 3712 2822 3814 2822 
+Q 3955 2822 4051 2720 
+Q 4147 2618 4147 2464 
+Q 4147 1882 2790 230 
+L 2733 160 
+Q 2509 -115 2445 -115 
+Q 2394 -115 2374 109 
+L 2189 2093 
+L 1619 1120 
+Q 1472 877 1267 486 
+Q 954 -115 858 -115 
+Q 813 -115 800 -57 
+Q 787 0 774 186 
+L 749 768 
+Q 698 1818 576 2317 
+Q 531 2490 476 2538 
+Q 422 2586 275 2586 
+L 96 2586 
+L 96 2669 
+Q 602 2752 704 2778 
+Q 736 2784 777 2797 
+Q 819 2810 844 2816 
+Q 870 2822 890 2822 
+Q 941 2822 960 2790 
+Q 979 2758 1011 2605 
+Q 1171 1837 1216 806 
+L 2445 2752 
+Q 2483 2816 2528 2816 
+Q 2579 2816 2579 2726 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Regular-6d" d="M 4960 0 
+L 3565 0 
+L 3565 96 
+Q 3834 122 3907 208 
+Q 3981 294 3981 576 
+L 3981 1894 
+Q 3981 2278 3869 2444 
+Q 3757 2611 3488 2611 
+Q 3264 2611 3107 2521 
+Q 2950 2432 2803 2221 
+L 2803 608 
+Q 2803 301 2896 201 
+Q 2989 102 3264 96 
+L 3264 0 
+L 1830 0 
+L 1830 96 
+Q 2112 115 2189 188 
+Q 2266 262 2266 550 
+L 2266 1901 
+Q 2266 2611 1850 2611 
+Q 1670 2611 1468 2531 
+Q 1267 2451 1171 2336 
+Q 1088 2240 1088 2227 
+L 1088 448 
+Q 1088 243 1177 176 
+Q 1267 109 1523 96 
+L 1523 0 
+L 102 0 
+L 102 96 
+Q 371 102 460 195 
+Q 550 288 550 563 
+L 550 2150 
+Q 550 2387 499 2480 
+Q 448 2573 326 2573 
+Q 230 2573 122 2547 
+L 122 2656 
+Q 557 2778 1011 2944 
+L 1062 2925 
+L 1062 2451 
+L 1075 2451 
+Q 1363 2752 1584 2848 
+Q 1805 2944 2054 2944 
+Q 2560 2944 2733 2406 
+Q 3232 2944 3776 2944 
+Q 4518 2944 4518 1792 
+L 4518 493 
+Q 4518 282 4582 202 
+Q 4646 122 4794 109 
+L 4960 96 
+L 4960 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Regular-61" d="M 2829 422 
+L 2829 243 
+Q 2586 -64 2253 -64 
+Q 1888 -64 1843 403 
+L 1837 403 
+Q 1427 -64 909 -64 
+Q 608 -64 422 112 
+Q 237 288 237 602 
+Q 237 1050 685 1350 
+Q 992 1555 1837 1869 
+L 1837 2214 
+Q 1837 2502 1699 2646 
+Q 1562 2790 1338 2790 
+Q 1146 2790 1018 2697 
+Q 890 2605 890 2477 
+Q 890 2419 909 2348 
+Q 928 2278 928 2208 
+Q 928 2112 841 2029 
+Q 755 1946 634 1946 
+Q 525 1946 441 2029 
+Q 358 2112 358 2240 
+Q 358 2547 685 2752 
+Q 986 2944 1421 2944 
+Q 1939 2944 2176 2656 
+Q 2291 2522 2323 2384 
+Q 2355 2246 2355 1946 
+L 2355 723 
+Q 2355 301 2554 301 
+Q 2682 301 2829 422 
+z
+M 1837 813 
+L 1837 1715 
+Q 1248 1510 1018 1293 
+Q 800 1094 800 800 
+Q 800 557 921 432 
+Q 1043 307 1242 307 
+Q 1453 307 1613 410 
+Q 1747 506 1792 589 
+Q 1837 672 1837 813 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Regular-78" d="M 3066 0 
+L 1779 0 
+L 1779 96 
+Q 1939 109 1987 137 
+Q 2035 166 2035 250 
+Q 2035 307 1997 365 
+L 1414 1261 
+L 909 474 
+Q 781 275 781 211 
+Q 781 96 1037 96 
+L 1037 0 
+L 109 0 
+L 109 96 
+Q 269 109 355 169 
+Q 442 230 576 422 
+L 1306 1478 
+L 704 2400 
+Q 557 2624 454 2704 
+Q 352 2784 211 2784 
+L 154 2784 
+L 154 2880 
+L 1478 2880 
+L 1478 2784 
+Q 1203 2778 1203 2643 
+Q 1203 2509 1498 2074 
+Q 1581 1958 1587 1946 
+Q 1619 1990 1779 2227 
+Q 1811 2285 1856 2349 
+Q 1901 2413 1923 2451 
+Q 1946 2490 1971 2528 
+Q 1997 2566 2006 2595 
+Q 2016 2624 2016 2643 
+Q 2016 2765 1760 2784 
+L 1760 2880 
+L 2771 2880 
+L 2771 2784 
+Q 2445 2771 2253 2502 
+L 1722 1734 
+L 2541 480 
+Q 2790 96 3066 96 
+L 3066 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Regular-28" d="M 1946 -1030 
+L 1869 -1133 
+Q 1126 -710 716 32 
+Q 307 774 307 1613 
+Q 307 3386 1888 4326 
+L 1946 4224 
+Q 1293 3667 1075 3126 
+Q 858 2586 858 1632 
+Q 858 685 1082 96 
+Q 1306 -493 1946 -1030 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Regular-30" d="M 3046 2112 
+Q 3046 1683 2963 1302 
+Q 2880 922 2717 602 
+Q 2554 282 2266 96 
+Q 1978 -90 1600 -90 
+Q 1210 -90 915 108 
+Q 621 307 461 640 
+Q 301 973 227 1350 
+Q 154 1728 154 2150 
+Q 154 2746 301 3222 
+Q 448 3699 790 4012 
+Q 1133 4326 1626 4326 
+Q 2253 4326 2649 3712 
+Q 3046 3098 3046 2112 
+z
+M 2432 2080 
+Q 2432 3091 2217 3625 
+Q 2003 4160 1587 4160 
+Q 1190 4160 979 3622 
+Q 768 3085 768 2106 
+Q 768 1120 979 598 
+Q 1190 77 1600 77 
+Q 2003 77 2217 598 
+Q 2432 1120 2432 2080 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Regular-2c" d="M 531 -902 
+L 467 -781 
+Q 998 -422 998 -96 
+Q 998 -13 909 -13 
+Q 883 -13 822 -25 
+Q 762 -38 723 -38 
+Q 352 -38 352 288 
+Q 352 454 457 553 
+Q 563 653 736 653 
+Q 954 653 1101 496 
+Q 1248 339 1248 96 
+Q 1248 -198 1053 -473 
+Q 858 -749 531 -902 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Regular-69" d="M 1152 4045 
+Q 1152 3904 1056 3811 
+Q 960 3718 819 3718 
+Q 685 3718 592 3811 
+Q 499 3904 499 4045 
+Q 499 4179 595 4275 
+Q 691 4371 826 4371 
+Q 966 4371 1059 4275 
+Q 1152 4179 1152 4045 
+z
+M 1619 0 
+L 102 0 
+L 102 96 
+Q 435 115 521 211 
+Q 608 307 608 666 
+L 608 2118 
+Q 608 2342 563 2432 
+Q 518 2522 397 2522 
+Q 243 2522 128 2490 
+L 128 2592 
+L 1120 2944 
+L 1146 2918 
+L 1146 672 
+Q 1146 314 1226 218 
+Q 1306 122 1619 96 
+L 1619 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Regular-6e" d="M 3104 0 
+L 1773 0 
+L 1779 96 
+Q 2016 115 2096 233 
+Q 2176 352 2176 672 
+L 2176 1946 
+Q 2176 2592 1709 2592 
+Q 1549 2592 1408 2515 
+Q 1267 2438 1050 2227 
+L 1050 461 
+Q 1050 269 1136 192 
+Q 1222 115 1466 96 
+L 1466 0 
+L 115 0 
+L 115 96 
+Q 358 115 435 214 
+Q 512 314 512 602 
+L 512 2157 
+Q 512 2394 467 2483 
+Q 422 2573 288 2573 
+Q 160 2573 102 2547 
+L 102 2656 
+Q 550 2784 979 2944 
+L 1030 2925 
+L 1030 2426 
+L 1037 2426 
+Q 1491 2944 1958 2944 
+Q 2323 2944 2518 2688 
+Q 2714 2432 2714 1958 
+L 2714 544 
+Q 2714 288 2790 205 
+Q 2867 122 3104 96 
+L 3104 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Italic-78" d="M 1555 2272 
+L 1632 1907 
+Q 1971 2426 2179 2624 
+Q 2387 2822 2598 2822 
+Q 2714 2822 2787 2755 
+Q 2861 2688 2861 2585 
+Q 2861 2483 2800 2419 
+Q 2739 2355 2643 2355 
+Q 2586 2355 2490 2409 
+Q 2394 2464 2310 2464 
+Q 2125 2464 1683 1690 
+Q 1683 1606 1734 1402 
+L 1939 544 
+Q 2003 282 2131 282 
+Q 2234 282 2432 538 
+Q 2451 563 2476 598 
+Q 2502 634 2521 662 
+Q 2541 691 2566 717 
+L 2662 659 
+Q 2387 230 2227 80 
+Q 2067 -70 1882 -70 
+Q 1728 -70 1645 26 
+Q 1562 122 1504 365 
+L 1318 1126 
+L 755 365 
+Q 557 96 432 13 
+Q 307 -70 147 -70 
+Q 0 -70 -86 0 
+Q -173 70 -173 198 
+Q -173 294 -112 361 
+Q -51 429 45 429 
+Q 122 429 250 358 
+Q 346 301 416 301 
+Q 525 301 742 614 
+L 1267 1357 
+L 1088 2150 
+Q 1024 2432 969 2509 
+Q 915 2586 794 2586 
+Q 717 2586 544 2541 
+L 429 2509 
+L 410 2611 
+L 480 2637 
+Q 992 2822 1229 2822 
+Q 1350 2822 1420 2707 
+Q 1491 2592 1555 2272 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Regular-32" d="M 3034 877 
+L 2688 0 
+L 186 0 
+L 186 77 
+L 1325 1286 
+Q 1773 1754 1965 2144 
+Q 2157 2534 2157 2950 
+Q 2157 3379 1920 3616 
+Q 1683 3853 1267 3853 
+Q 922 3853 720 3673 
+Q 518 3494 326 3021 
+L 192 3053 
+Q 301 3648 630 3987 
+Q 960 4326 1523 4326 
+Q 2054 4326 2380 4006 
+Q 2707 3686 2707 3200 
+Q 2707 2477 1888 1613 
+L 832 486 
+L 2330 486 
+Q 2541 486 2665 569 
+Q 2790 653 2944 915 
+L 3034 877 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Italic-58" d="M 4192 4179 
+L 4192 4077 
+Q 3981 4006 3805 3875 
+Q 3629 3744 3392 3469 
+L 2310 2227 
+L 2957 595 
+Q 3072 307 3187 224 
+Q 3302 141 3629 102 
+L 3629 0 
+L 1894 0 
+L 1894 102 
+Q 2170 109 2278 163 
+Q 2387 218 2387 339 
+Q 2387 442 2298 666 
+L 1869 1722 
+L 902 621 
+Q 755 454 755 314 
+Q 755 102 1178 102 
+L 1178 0 
+L -186 0 
+L -186 102 
+Q 70 147 300 361 
+Q 531 576 1222 1382 
+L 1754 2003 
+L 1094 3635 
+Q 998 3872 880 3961 
+Q 762 4051 486 4077 
+L 486 4179 
+L 2170 4179 
+L 2170 4077 
+Q 1907 4045 1811 3990 
+Q 1715 3936 1715 3814 
+Q 1715 3706 1818 3456 
+L 2195 2515 
+L 3123 3584 
+Q 3258 3738 3258 3859 
+Q 3258 4058 2867 4077 
+L 2867 4179 
+L 4192 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Regular-29" d="M 186 4224 
+L 262 4326 
+Q 992 3891 1408 3148 
+Q 1824 2406 1824 1581 
+Q 1824 -166 243 -1133 
+L 186 -1030 
+Q 845 -486 1059 54 
+Q 1274 595 1274 1562 
+Q 1274 2534 1059 3120 
+Q 845 3706 186 4224 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Regular-2212" d="M 3974 1408 
+L 410 1408 
+L 410 1830 
+L 3974 1830 
+L 3974 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-1-0-STIXGeneral-Regular-31" d="M 2522 0 
+L 755 0 
+L 755 96 
+Q 1107 115 1235 227 
+Q 1363 339 1363 608 
+L 1363 3482 
+Q 1363 3795 1171 3795 
+Q 1082 3795 883 3718 
+L 710 3654 
+L 710 3744 
+L 1856 4326 
+L 1914 4307 
+L 1914 486 
+Q 1914 275 2042 185 
+Q 2170 96 2522 96 
+L 2522 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m15-1-0-STIXGeneral-Italic-77" transform="translate(0 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-3d" transform="translate(81.139993 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-6d" transform="translate(164.079974 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-61" transform="translate(241.879962 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-78" transform="translate(286.279956 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-28" transform="translate(324.24637 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-30" transform="translate(357.546358 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-2c" transform="translate(407.546342 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-6d" transform="translate(446.986323 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-69" transform="translate(524.786311 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-6e" transform="translate(552.586299 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-28" transform="translate(602.586284 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Italic-78" transform="translate(635.886272 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-32" transform="translate(680.286265 -12.525) scale(0.7)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-2c" transform="translate(719.69563 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Italic-58" transform="translate(759.135611 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-32" transform="translate(820.235602 -12.525) scale(0.7)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-29" transform="translate(859.644966 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-2212" transform="translate(907.38495 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-6d" transform="translate(990.324931 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-61" transform="translate(1068.124919 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-78" transform="translate(1112.524913 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-28" transform="translate(1162.524898 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Italic-78" transform="translate(1195.824885 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-31" transform="translate(1240.224879 -12.525) scale(0.7)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-2c" transform="translate(1279.634244 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Italic-58" transform="translate(1319.074225 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-31" transform="translate(1380.174216 -12.525) scale(0.7)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-29" transform="translate(1419.58358 0.703125)"/>
+    <use xlink:href="#m15-1-0-STIXGeneral-Regular-29" transform="translate(1452.883568 0.703125)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>The shared interval is x = 10 to 30 px. Its width is min(30, 40) − max(0, 10) = 20 px.</p></div></section><section class="dstep"><h3><span class="s-n">2</span> Combine both axes</h3><p>Repeat for height. Multiply to get common area. A shared edge has zero area in this convention.</p><div class="mathline math831" role="img" aria-label="h = max(0, min(y₂, Y₂) − max(y₁, Y₁)) ,  I = wh"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:14.6250em" viewBox="0 0 351 22" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m15-2-0-figure_1">
+  <g id="m15-2-0-patch_1">
+   <path d="M 0 22 
+L 351 22 
+L 351 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m15-2-0-text_1">
+   <!-- $h=\max\!\left(0,\min(y_2,Y_2)-\max(y_1,Y_1)\right)$ -->
+   <g transform="translate(0 17) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Italic-68" d="M 2976 755 
+L 3059 672 
+Q 2765 256 2566 99 
+Q 2368 -58 2125 -58 
+Q 1997 -58 1920 16 
+Q 1843 90 1843 211 
+Q 1843 320 1971 800 
+L 2323 2125 
+Q 2368 2304 2368 2336 
+Q 2368 2496 2189 2496 
+Q 2016 2496 1744 2240 
+Q 1472 1984 1216 1600 
+Q 1018 1293 902 1001 
+Q 787 710 602 0 
+L 122 0 
+L 1056 3546 
+Q 1139 3866 1139 3942 
+Q 1139 4019 1056 4060 
+Q 973 4102 877 4102 
+L 704 4102 
+L 704 4198 
+Q 1190 4256 1709 4371 
+L 1754 4333 
+L 979 1472 
+Q 1811 2822 2451 2822 
+Q 2662 2822 2764 2704 
+Q 2867 2586 2867 2394 
+Q 2867 2118 2560 1158 
+Q 2349 512 2349 358 
+Q 2349 243 2451 243 
+Q 2528 243 2621 336 
+Q 2714 429 2976 755 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Regular-6d" d="M 4960 0 
+L 3565 0 
+L 3565 96 
+Q 3834 122 3907 208 
+Q 3981 294 3981 576 
+L 3981 1894 
+Q 3981 2278 3869 2444 
+Q 3757 2611 3488 2611 
+Q 3264 2611 3107 2521 
+Q 2950 2432 2803 2221 
+L 2803 608 
+Q 2803 301 2896 201 
+Q 2989 102 3264 96 
+L 3264 0 
+L 1830 0 
+L 1830 96 
+Q 2112 115 2189 188 
+Q 2266 262 2266 550 
+L 2266 1901 
+Q 2266 2611 1850 2611 
+Q 1670 2611 1468 2531 
+Q 1267 2451 1171 2336 
+Q 1088 2240 1088 2227 
+L 1088 448 
+Q 1088 243 1177 176 
+Q 1267 109 1523 96 
+L 1523 0 
+L 102 0 
+L 102 96 
+Q 371 102 460 195 
+Q 550 288 550 563 
+L 550 2150 
+Q 550 2387 499 2480 
+Q 448 2573 326 2573 
+Q 230 2573 122 2547 
+L 122 2656 
+Q 557 2778 1011 2944 
+L 1062 2925 
+L 1062 2451 
+L 1075 2451 
+Q 1363 2752 1584 2848 
+Q 1805 2944 2054 2944 
+Q 2560 2944 2733 2406 
+Q 3232 2944 3776 2944 
+Q 4518 2944 4518 1792 
+L 4518 493 
+Q 4518 282 4582 202 
+Q 4646 122 4794 109 
+L 4960 96 
+L 4960 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Regular-61" d="M 2829 422 
+L 2829 243 
+Q 2586 -64 2253 -64 
+Q 1888 -64 1843 403 
+L 1837 403 
+Q 1427 -64 909 -64 
+Q 608 -64 422 112 
+Q 237 288 237 602 
+Q 237 1050 685 1350 
+Q 992 1555 1837 1869 
+L 1837 2214 
+Q 1837 2502 1699 2646 
+Q 1562 2790 1338 2790 
+Q 1146 2790 1018 2697 
+Q 890 2605 890 2477 
+Q 890 2419 909 2348 
+Q 928 2278 928 2208 
+Q 928 2112 841 2029 
+Q 755 1946 634 1946 
+Q 525 1946 441 2029 
+Q 358 2112 358 2240 
+Q 358 2547 685 2752 
+Q 986 2944 1421 2944 
+Q 1939 2944 2176 2656 
+Q 2291 2522 2323 2384 
+Q 2355 2246 2355 1946 
+L 2355 723 
+Q 2355 301 2554 301 
+Q 2682 301 2829 422 
+z
+M 1837 813 
+L 1837 1715 
+Q 1248 1510 1018 1293 
+Q 800 1094 800 800 
+Q 800 557 921 432 
+Q 1043 307 1242 307 
+Q 1453 307 1613 410 
+Q 1747 506 1792 589 
+Q 1837 672 1837 813 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Regular-78" d="M 3066 0 
+L 1779 0 
+L 1779 96 
+Q 1939 109 1987 137 
+Q 2035 166 2035 250 
+Q 2035 307 1997 365 
+L 1414 1261 
+L 909 474 
+Q 781 275 781 211 
+Q 781 96 1037 96 
+L 1037 0 
+L 109 0 
+L 109 96 
+Q 269 109 355 169 
+Q 442 230 576 422 
+L 1306 1478 
+L 704 2400 
+Q 557 2624 454 2704 
+Q 352 2784 211 2784 
+L 154 2784 
+L 154 2880 
+L 1478 2880 
+L 1478 2784 
+Q 1203 2778 1203 2643 
+Q 1203 2509 1498 2074 
+Q 1581 1958 1587 1946 
+Q 1619 1990 1779 2227 
+Q 1811 2285 1856 2349 
+Q 1901 2413 1923 2451 
+Q 1946 2490 1971 2528 
+Q 1997 2566 2006 2595 
+Q 2016 2624 2016 2643 
+Q 2016 2765 1760 2784 
+L 1760 2880 
+L 2771 2880 
+L 2771 2784 
+Q 2445 2771 2253 2502 
+L 1722 1734 
+L 2541 480 
+Q 2790 96 3066 96 
+L 3066 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Regular-28" d="M 1946 -1030 
+L 1869 -1133 
+Q 1126 -710 716 32 
+Q 307 774 307 1613 
+Q 307 3386 1888 4326 
+L 1946 4224 
+Q 1293 3667 1075 3126 
+Q 858 2586 858 1632 
+Q 858 685 1082 96 
+Q 1306 -493 1946 -1030 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Regular-30" d="M 3046 2112 
+Q 3046 1683 2963 1302 
+Q 2880 922 2717 602 
+Q 2554 282 2266 96 
+Q 1978 -90 1600 -90 
+Q 1210 -90 915 108 
+Q 621 307 461 640 
+Q 301 973 227 1350 
+Q 154 1728 154 2150 
+Q 154 2746 301 3222 
+Q 448 3699 790 4012 
+Q 1133 4326 1626 4326 
+Q 2253 4326 2649 3712 
+Q 3046 3098 3046 2112 
+z
+M 2432 2080 
+Q 2432 3091 2217 3625 
+Q 2003 4160 1587 4160 
+Q 1190 4160 979 3622 
+Q 768 3085 768 2106 
+Q 768 1120 979 598 
+Q 1190 77 1600 77 
+Q 2003 77 2217 598 
+Q 2432 1120 2432 2080 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Regular-2c" d="M 531 -902 
+L 467 -781 
+Q 998 -422 998 -96 
+Q 998 -13 909 -13 
+Q 883 -13 822 -25 
+Q 762 -38 723 -38 
+Q 352 -38 352 288 
+Q 352 454 457 553 
+Q 563 653 736 653 
+Q 954 653 1101 496 
+Q 1248 339 1248 96 
+Q 1248 -198 1053 -473 
+Q 858 -749 531 -902 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Regular-69" d="M 1152 4045 
+Q 1152 3904 1056 3811 
+Q 960 3718 819 3718 
+Q 685 3718 592 3811 
+Q 499 3904 499 4045 
+Q 499 4179 595 4275 
+Q 691 4371 826 4371 
+Q 966 4371 1059 4275 
+Q 1152 4179 1152 4045 
+z
+M 1619 0 
+L 102 0 
+L 102 96 
+Q 435 115 521 211 
+Q 608 307 608 666 
+L 608 2118 
+Q 608 2342 563 2432 
+Q 518 2522 397 2522 
+Q 243 2522 128 2490 
+L 128 2592 
+L 1120 2944 
+L 1146 2918 
+L 1146 672 
+Q 1146 314 1226 218 
+Q 1306 122 1619 96 
+L 1619 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Regular-6e" d="M 3104 0 
+L 1773 0 
+L 1779 96 
+Q 2016 115 2096 233 
+Q 2176 352 2176 672 
+L 2176 1946 
+Q 2176 2592 1709 2592 
+Q 1549 2592 1408 2515 
+Q 1267 2438 1050 2227 
+L 1050 461 
+Q 1050 269 1136 192 
+Q 1222 115 1466 96 
+L 1466 0 
+L 115 0 
+L 115 96 
+Q 358 115 435 214 
+Q 512 314 512 602 
+L 512 2157 
+Q 512 2394 467 2483 
+Q 422 2573 288 2573 
+Q 160 2573 102 2547 
+L 102 2656 
+Q 550 2784 979 2944 
+L 1030 2925 
+L 1030 2426 
+L 1037 2426 
+Q 1491 2944 1958 2944 
+Q 2323 2944 2518 2688 
+Q 2714 2432 2714 1958 
+L 2714 544 
+Q 2714 288 2790 205 
+Q 2867 122 3104 96 
+L 3104 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Italic-79" d="M 1555 1190 
+L 1690 486 
+Q 2118 1190 2294 1558 
+Q 2470 1926 2470 2131 
+Q 2470 2234 2304 2336 
+Q 2138 2445 2138 2586 
+Q 2138 2688 2211 2755 
+Q 2285 2822 2394 2822 
+Q 2534 2822 2630 2720 
+Q 2726 2618 2726 2470 
+Q 2726 1914 1888 518 
+Q 1389 -307 918 -812 
+Q 448 -1318 173 -1318 
+Q 26 -1318 -64 -1241 
+Q -154 -1165 -154 -1043 
+Q -154 -934 -80 -860 
+Q -6 -787 96 -787 
+Q 218 -787 314 -876 
+Q 410 -966 486 -966 
+Q 602 -966 794 -755 
+Q 877 -672 1040 -457 
+Q 1203 -243 1248 -173 
+Q 1312 -45 1312 51 
+Q 1312 243 1113 1046 
+Q 915 1850 787 2176 
+Q 698 2413 592 2499 
+Q 486 2586 294 2586 
+Q 192 2586 96 2560 
+L 96 2669 
+Q 237 2694 301 2707 
+Q 563 2758 986 2822 
+L 1011 2822 
+Q 1082 2822 1277 2227 
+Q 1472 1632 1555 1190 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Regular-32" d="M 3034 877 
+L 2688 0 
+L 186 0 
+L 186 77 
+L 1325 1286 
+Q 1773 1754 1965 2144 
+Q 2157 2534 2157 2950 
+Q 2157 3379 1920 3616 
+Q 1683 3853 1267 3853 
+Q 922 3853 720 3673 
+Q 518 3494 326 3021 
+L 192 3053 
+Q 301 3648 630 3987 
+Q 960 4326 1523 4326 
+Q 2054 4326 2380 4006 
+Q 2707 3686 2707 3200 
+Q 2707 2477 1888 1613 
+L 832 486 
+L 2330 486 
+Q 2541 486 2665 569 
+Q 2790 653 2944 915 
+L 3034 877 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Italic-59" d="M 4051 4179 
+L 4051 4077 
+Q 3917 4032 3846 3965 
+Q 3776 3898 3603 3686 
+L 2202 1958 
+L 1971 1171 
+Q 1779 512 1779 358 
+Q 1779 237 1852 185 
+Q 1926 134 2118 122 
+L 2349 102 
+L 2349 0 
+L 499 0 
+L 499 102 
+Q 826 122 963 221 
+Q 1101 320 1184 621 
+L 1562 1933 
+L 1075 3642 
+Q 1005 3898 925 3968 
+Q 845 4038 582 4077 
+L 582 4179 
+L 2112 4179 
+L 2112 4077 
+Q 1830 4051 1740 4003 
+Q 1651 3955 1651 3846 
+Q 1651 3738 1882 2925 
+L 2080 2221 
+L 2330 2515 
+Q 3283 3642 3283 3878 
+Q 3283 4032 3027 4058 
+L 2842 4077 
+L 2842 4179 
+L 4051 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Regular-29" d="M 186 4224 
+L 262 4326 
+Q 992 3891 1408 3148 
+Q 1824 2406 1824 1581 
+Q 1824 -166 243 -1133 
+L 186 -1030 
+Q 845 -486 1059 54 
+Q 1274 595 1274 1562 
+Q 1274 2534 1059 3120 
+Q 845 3706 186 4224 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Regular-2212" d="M 3974 1408 
+L 410 1408 
+L 410 1830 
+L 3974 1830 
+L 3974 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-0-STIXGeneral-Regular-31" d="M 2522 0 
+L 755 0 
+L 755 96 
+Q 1107 115 1235 227 
+Q 1363 339 1363 608 
+L 1363 3482 
+Q 1363 3795 1171 3795 
+Q 1082 3795 883 3718 
+L 710 3654 
+L 710 3744 
+L 1856 4326 
+L 1914 4307 
+L 1914 486 
+Q 1914 275 2042 185 
+Q 2170 96 2522 96 
+L 2522 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m15-2-0-STIXGeneral-Italic-68" transform="translate(0 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-3d" transform="translate(64.439981 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-6d" transform="translate(147.379962 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-61" transform="translate(225.17995 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-78" transform="translate(269.579944 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-28" transform="translate(307.546358 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-30" transform="translate(340.846345 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-2c" transform="translate(390.84633 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-6d" transform="translate(430.286311 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-69" transform="translate(508.086299 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-6e" transform="translate(535.886287 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-28" transform="translate(585.886272 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Italic-79" transform="translate(619.186259 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-32" transform="translate(663.586253 -12.525) scale(0.7)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-2c" transform="translate(702.995618 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Italic-59" transform="translate(742.435599 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-32" transform="translate(798.03559 -12.525) scale(0.7)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-29" transform="translate(837.444954 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-2212" transform="translate(885.184938 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-6d" transform="translate(968.124919 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-61" transform="translate(1045.924907 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-78" transform="translate(1090.324901 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-28" transform="translate(1140.324885 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Italic-79" transform="translate(1173.624873 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-31" transform="translate(1218.024867 -12.525) scale(0.7)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-2c" transform="translate(1257.434231 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Italic-59" transform="translate(1296.874213 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-31" transform="translate(1352.474203 -12.525) scale(0.7)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-29" transform="translate(1391.883568 0.703125)"/>
+    <use xlink:href="#m15-2-0-STIXGeneral-Regular-29" transform="translate(1425.183556 0.703125)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:2.5000em" viewBox="0 0 60 18" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m15-2-1-figure_1">
+  <g id="m15-2-1-patch_1">
+   <path d="M 0 18 
+L 60 18 
+L 60 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m15-2-1-text_1">
+   <!-- $I=wh$ -->
+   <g transform="translate(0 17) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m15-2-1-STIXGeneral-Italic-49" d="M 2458 4179 
+L 2458 4077 
+Q 2189 4045 2102 3961 
+Q 2016 3878 1933 3584 
+L 1165 838 
+Q 1069 499 1069 352 
+Q 1069 224 1149 179 
+Q 1229 134 1510 102 
+L 1510 0 
+L -51 0 
+L -51 102 
+Q 218 154 317 237 
+Q 416 320 486 582 
+L 1254 3405 
+Q 1338 3699 1338 3802 
+Q 1338 3930 1235 3997 
+Q 1133 4064 877 4077 
+L 877 4179 
+L 2458 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-1-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-1-STIXGeneral-Italic-77" d="M 2579 2726 
+L 2784 474 
+Q 3418 1261 3629 1597 
+Q 3840 1933 3840 2138 
+Q 3840 2227 3699 2362 
+Q 3565 2490 3565 2624 
+Q 3565 2701 3638 2761 
+Q 3712 2822 3814 2822 
+Q 3955 2822 4051 2720 
+Q 4147 2618 4147 2464 
+Q 4147 1882 2790 230 
+L 2733 160 
+Q 2509 -115 2445 -115 
+Q 2394 -115 2374 109 
+L 2189 2093 
+L 1619 1120 
+Q 1472 877 1267 486 
+Q 954 -115 858 -115 
+Q 813 -115 800 -57 
+Q 787 0 774 186 
+L 749 768 
+Q 698 1818 576 2317 
+Q 531 2490 476 2538 
+Q 422 2586 275 2586 
+L 96 2586 
+L 96 2669 
+Q 602 2752 704 2778 
+Q 736 2784 777 2797 
+Q 819 2810 844 2816 
+Q 870 2822 890 2822 
+Q 941 2822 960 2790 
+Q 979 2758 1011 2605 
+Q 1171 1837 1216 806 
+L 2445 2752 
+Q 2483 2816 2528 2816 
+Q 2579 2816 2579 2726 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-2-1-STIXGeneral-Italic-68" d="M 2976 755 
+L 3059 672 
+Q 2765 256 2566 99 
+Q 2368 -58 2125 -58 
+Q 1997 -58 1920 16 
+Q 1843 90 1843 211 
+Q 1843 320 1971 800 
+L 2323 2125 
+Q 2368 2304 2368 2336 
+Q 2368 2496 2189 2496 
+Q 2016 2496 1744 2240 
+Q 1472 1984 1216 1600 
+Q 1018 1293 902 1001 
+Q 787 710 602 0 
+L 122 0 
+L 1056 3546 
+Q 1139 3866 1139 3942 
+Q 1139 4019 1056 4060 
+Q 973 4102 877 4102 
+L 704 4102 
+L 704 4198 
+Q 1190 4256 1709 4371 
+L 1754 4333 
+L 979 1472 
+Q 1811 2822 2451 2822 
+Q 2662 2822 2764 2704 
+Q 2867 2586 2867 2394 
+Q 2867 2118 2560 1158 
+Q 2349 512 2349 358 
+Q 2349 243 2451 243 
+Q 2528 243 2621 336 
+Q 2714 429 2976 755 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m15-2-1-STIXGeneral-Italic-49" transform="translate(0 0.703125)"/>
+    <use xlink:href="#m15-2-1-STIXGeneral-Regular-3d" transform="translate(47.739984 0.703125)"/>
+    <use xlink:href="#m15-2-1-STIXGeneral-Italic-77" transform="translate(130.679965 0.703125)"/>
+    <use xlink:href="#m15-2-1-STIXGeneral-Italic-68" transform="translate(197.379962 0.703125)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>Both boxes span y = 0 to 20 px. Intersection area is 20 × 20 = 400 px².</p></div></section><section class="dstep"><h3><span class="s-n">3</span> Count each covered point once</h3><p>Adding the two areas counts the intersection twice. Subtract it once. Divide the intersection by this union to obtain intersection over union.</p><div class="mathline math831" role="img" aria-label="U = A + B − I ,  IoU = I / U"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:5.2083em" viewBox="0 0 125 18" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m15-3-0-figure_1">
+  <g id="m15-3-0-patch_1">
+   <path d="M 0 18 
+L 125 18 
+L 125 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m15-3-0-text_1">
+   <!-- $U=A+B-I$ -->
+   <g transform="translate(0 17) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m15-3-0-STIXGeneral-Italic-55" d="M 4896 4179 
+L 4896 4077 
+Q 4762 4045 4694 4016 
+Q 4627 3987 4563 3945 
+Q 4499 3904 4451 3789 
+Q 4403 3674 4358 3539 
+Q 4314 3405 4230 3123 
+L 3699 1299 
+Q 3482 557 3078 218 
+Q 2694 -115 2067 -115 
+Q 1440 -115 1046 179 
+Q 653 474 653 934 
+Q 653 1286 934 2317 
+L 1267 3526 
+Q 1325 3731 1325 3814 
+Q 1325 3942 1213 4006 
+Q 1101 4070 813 4077 
+L 813 4179 
+L 2554 4179 
+L 2554 4077 
+Q 2227 4045 2102 3936 
+Q 1978 3827 1888 3494 
+L 1485 2048 
+Q 1229 1146 1229 902 
+Q 1229 563 1481 355 
+Q 1734 147 2112 147 
+Q 2650 147 2976 492 
+Q 3302 838 3520 1632 
+L 3930 3123 
+Q 4077 3667 4077 3782 
+Q 4077 3923 3981 3987 
+Q 3885 4051 3629 4077 
+L 3629 4179 
+L 4896 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-3-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-3-0-STIXGeneral-Italic-41" d="M 3610 0 
+L 2042 0 
+L 2042 102 
+Q 2330 115 2432 192 
+Q 2534 269 2534 442 
+Q 2534 493 2522 608 
+L 2394 1446 
+L 986 1446 
+L 608 736 
+Q 467 474 467 314 
+Q 467 122 864 102 
+L 864 0 
+L -326 0 
+L -326 102 
+Q -109 147 28 307 
+Q 166 467 531 1101 
+L 2355 4275 
+L 2522 4275 
+L 3110 736 
+Q 3174 339 3264 230 
+Q 3354 122 3610 102 
+L 3610 0 
+z
+M 2362 1677 
+L 2074 3360 
+L 1120 1677 
+L 2362 1677 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-3-0-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-3-0-STIXGeneral-Italic-42" d="M 832 4179 
+L 2432 4179 
+Q 3763 4179 3763 3219 
+Q 3763 2771 3354 2496 
+Q 3136 2349 2643 2246 
+L 2643 2240 
+Q 3450 1997 3450 1280 
+Q 3450 653 2973 326 
+Q 2496 0 1690 0 
+L -51 0 
+L -51 102 
+Q 211 141 304 230 
+Q 397 320 480 614 
+L 1254 3405 
+Q 1325 3654 1325 3814 
+Q 1325 3955 1229 4003 
+Q 1133 4051 832 4077 
+L 832 4179 
+z
+M 1587 2323 
+L 1830 2323 
+Q 2458 2323 2787 2572 
+Q 3117 2822 3117 3296 
+Q 3117 3654 2937 3820 
+Q 2758 3987 2368 3987 
+Q 2221 3987 2166 3977 
+Q 2112 3968 2067 3920 
+Q 2022 3872 1990 3757 
+L 1587 2323 
+z
+M 1523 2118 
+L 1318 1357 
+Q 1094 506 1094 461 
+Q 1094 192 1523 192 
+Q 2086 192 2422 473 
+Q 2758 755 2758 1280 
+Q 2758 1568 2636 1773 
+Q 2515 1978 2330 2042 
+Q 2112 2118 1523 2118 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-3-0-STIXGeneral-Regular-2212" d="M 3974 1408 
+L 410 1408 
+L 410 1830 
+L 3974 1830 
+L 3974 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-3-0-STIXGeneral-Italic-49" d="M 2458 4179 
+L 2458 4077 
+Q 2189 4045 2102 3961 
+Q 2016 3878 1933 3584 
+L 1165 838 
+Q 1069 499 1069 352 
+Q 1069 224 1149 179 
+Q 1229 134 1510 102 
+L 1510 0 
+L -51 0 
+L -51 102 
+Q 218 154 317 237 
+Q 416 320 486 582 
+L 1254 3405 
+Q 1338 3699 1338 3802 
+Q 1338 3930 1235 3997 
+Q 1133 4064 877 4077 
+L 877 4179 
+L 2458 4179 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m15-3-0-STIXGeneral-Italic-55" transform="translate(0 0.203125)"/>
+    <use xlink:href="#m15-3-0-STIXGeneral-Regular-3d" transform="translate(86.639978 0.203125)"/>
+    <use xlink:href="#m15-3-0-STIXGeneral-Italic-41" transform="translate(169.579959 0.203125)"/>
+    <use xlink:href="#m15-3-0-STIXGeneral-Regular-2b" transform="translate(245.119946 0.203125)"/>
+    <use xlink:href="#m15-3-0-STIXGeneral-Italic-42" transform="translate(328.059927 0.203125)"/>
+    <use xlink:href="#m15-3-0-STIXGeneral-Regular-2212" transform="translate(403.599915 0.203125)"/>
+    <use xlink:href="#m15-3-0-STIXGeneral-Italic-49" transform="translate(486.539896 0.203125)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:3.1667em" viewBox="0 0 76 31" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m15-3-1-figure_1">
+  <g id="m15-3-1-patch_1">
+   <path d="M 0 31 
+L 76 31 
+L 76 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m15-3-1-text_1">
+   <!-- $\mathrm{IoU}=\frac{I}{U}$ -->
+   <g transform="translate(0 21) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m15-3-1-STIXGeneral-Regular-49" d="M 2016 0 
+L 115 0 
+L 115 122 
+Q 518 134 627 240 
+Q 736 346 736 717 
+L 736 3526 
+Q 736 3898 633 3994 
+Q 531 4090 115 4115 
+L 115 4237 
+L 2016 4237 
+L 2016 4115 
+Q 1613 4096 1501 3993 
+Q 1389 3891 1389 3526 
+L 1389 717 
+Q 1389 358 1504 246 
+Q 1619 134 2016 122 
+L 2016 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-3-1-STIXGeneral-Regular-6f" d="M 3008 1478 
+Q 3008 806 2608 371 
+Q 2208 -64 1568 -64 
+Q 979 -64 582 368 
+Q 186 800 186 1459 
+Q 186 2125 582 2534 
+Q 979 2944 1626 2944 
+Q 2221 2944 2614 2537 
+Q 3008 2131 3008 1478 
+z
+M 2432 1306 
+Q 2432 2035 2112 2445 
+Q 1856 2765 1504 2765 
+Q 1171 2765 966 2493 
+Q 762 2221 762 1747 
+Q 762 928 1101 435 
+Q 1318 115 1677 115 
+Q 2029 115 2230 432 
+Q 2432 749 2432 1306 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-3-1-STIXGeneral-Regular-55" d="M 4512 4237 
+L 4512 4115 
+Q 4122 4077 4016 3926 
+Q 3910 3776 3910 3302 
+L 3910 1670 
+Q 3910 1178 3840 896 
+Q 3770 614 3565 378 
+Q 3155 -90 2272 -90 
+Q 1574 -90 1184 205 
+Q 666 589 666 1594 
+L 666 3578 
+Q 666 3898 566 3994 
+Q 467 4090 90 4115 
+L 90 4237 
+L 1901 4237 
+L 1901 4115 
+Q 1517 4083 1417 3977 
+Q 1318 3872 1318 3514 
+L 1318 1517 
+Q 1318 1101 1369 877 
+Q 1421 653 1600 480 
+Q 1901 192 2419 192 
+Q 3066 192 3392 570 
+Q 3539 749 3584 963 
+Q 3629 1178 3629 1600 
+L 3629 3283 
+Q 3629 3782 3520 3936 
+Q 3411 4090 3027 4115 
+L 3027 4237 
+L 4512 4237 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-3-1-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-3-1-STIXGeneral-Italic-49" d="M 2458 4179 
+L 2458 4077 
+Q 2189 4045 2102 3961 
+Q 2016 3878 1933 3584 
+L 1165 838 
+Q 1069 499 1069 352 
+Q 1069 224 1149 179 
+Q 1229 134 1510 102 
+L 1510 0 
+L -51 0 
+L -51 102 
+Q 218 154 317 237 
+Q 416 320 486 582 
+L 1254 3405 
+Q 1338 3699 1338 3802 
+Q 1338 3930 1235 3997 
+Q 1133 4064 877 4077 
+L 877 4179 
+L 2458 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-3-1-STIXGeneral-Italic-55" d="M 4896 4179 
+L 4896 4077 
+Q 4762 4045 4694 4016 
+Q 4627 3987 4563 3945 
+Q 4499 3904 4451 3789 
+Q 4403 3674 4358 3539 
+Q 4314 3405 4230 3123 
+L 3699 1299 
+Q 3482 557 3078 218 
+Q 2694 -115 2067 -115 
+Q 1440 -115 1046 179 
+Q 653 474 653 934 
+Q 653 1286 934 2317 
+L 1267 3526 
+Q 1325 3731 1325 3814 
+Q 1325 3942 1213 4006 
+Q 1101 4070 813 4077 
+L 813 4179 
+L 2554 4179 
+L 2554 4077 
+Q 2227 4045 2102 3936 
+Q 1978 3827 1888 3494 
+L 1485 2048 
+Q 1229 1146 1229 902 
+Q 1229 563 1481 355 
+Q 1734 147 2112 147 
+Q 2650 147 2976 492 
+Q 3302 838 3520 1632 
+L 3930 3123 
+Q 4077 3667 4077 3782 
+Q 4077 3923 3981 3987 
+Q 3885 4051 3629 4077 
+L 3629 4179 
+L 4896 4179 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m15-3-1-STIXGeneral-Regular-49" transform="translate(0 0.495313)"/>
+    <use xlink:href="#m15-3-1-STIXGeneral-Regular-6f" transform="translate(33.299988 0.495313)"/>
+    <use xlink:href="#m15-3-1-STIXGeneral-Regular-55" transform="translate(83.299973 0.495313)"/>
+    <use xlink:href="#m15-3-1-STIXGeneral-Regular-3d" transform="translate(169.939951 0.495313)"/>
+    <use xlink:href="#m15-3-1-STIXGeneral-Italic-49" transform="translate(266.879932 38.292188) scale(0.7)"/>
+    <use xlink:href="#m15-3-1-STIXGeneral-Italic-55" transform="translate(252.879932 -38.665625) scale(0.7)"/>
+    <path fill="currentColor" d="M 252.879932 13.292188 
+L 252.879932 19.542188 
+L 303.419919 19.542188 
+L 303.419919 13.292188 
+L 252.879932 13.292188 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>The union is 600 + 600 − 400 = 800 px². The overlap score is 400/800 = 0.500.</p></div></section><section class="dstep"><h3><span class="s-n">4</span> Interpret a shift</h3><p>For two equal rectangles shifted horizontally by less than their width, the common height cancels. A fixed displacement has more impact on a small box.</p><div class="mathline math831" role="img" aria-label="IoU = (W − δ) / (W + δ)"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:4.2500em" viewBox="0 0 102 32" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m15-4-0-figure_1">
+  <g id="m15-4-0-patch_1">
+   <path d="M 0 32 
+L 102 32 
+L 102 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m15-4-0-text_1">
+   <!-- $\mathrm{IoU}=\frac{W-\delta}{W+\delta}$ -->
+   <g transform="translate(0 21) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m15-4-0-STIXGeneral-Regular-49" d="M 2016 0 
+L 115 0 
+L 115 122 
+Q 518 134 627 240 
+Q 736 346 736 717 
+L 736 3526 
+Q 736 3898 633 3994 
+Q 531 4090 115 4115 
+L 115 4237 
+L 2016 4237 
+L 2016 4115 
+Q 1613 4096 1501 3993 
+Q 1389 3891 1389 3526 
+L 1389 717 
+Q 1389 358 1504 246 
+Q 1619 134 2016 122 
+L 2016 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-4-0-STIXGeneral-Regular-6f" d="M 3008 1478 
+Q 3008 806 2608 371 
+Q 2208 -64 1568 -64 
+Q 979 -64 582 368 
+Q 186 800 186 1459 
+Q 186 2125 582 2534 
+Q 979 2944 1626 2944 
+Q 2221 2944 2614 2537 
+Q 3008 2131 3008 1478 
+z
+M 2432 1306 
+Q 2432 2035 2112 2445 
+Q 1856 2765 1504 2765 
+Q 1171 2765 966 2493 
+Q 762 2221 762 1747 
+Q 762 928 1101 435 
+Q 1318 115 1677 115 
+Q 2029 115 2230 432 
+Q 2432 749 2432 1306 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-4-0-STIXGeneral-Regular-55" d="M 4512 4237 
+L 4512 4115 
+Q 4122 4077 4016 3926 
+Q 3910 3776 3910 3302 
+L 3910 1670 
+Q 3910 1178 3840 896 
+Q 3770 614 3565 378 
+Q 3155 -90 2272 -90 
+Q 1574 -90 1184 205 
+Q 666 589 666 1594 
+L 666 3578 
+Q 666 3898 566 3994 
+Q 467 4090 90 4115 
+L 90 4237 
+L 1901 4237 
+L 1901 4115 
+Q 1517 4083 1417 3977 
+Q 1318 3872 1318 3514 
+L 1318 1517 
+Q 1318 1101 1369 877 
+Q 1421 653 1600 480 
+Q 1901 192 2419 192 
+Q 3066 192 3392 570 
+Q 3539 749 3584 963 
+Q 3629 1178 3629 1600 
+L 3629 3283 
+Q 3629 3782 3520 3936 
+Q 3411 4090 3027 4115 
+L 3027 4237 
+L 4512 4237 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-4-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-4-0-STIXGeneral-Italic-57" d="M 5798 4179 
+L 5798 4077 
+Q 5613 4019 5526 3936 
+Q 5440 3853 5306 3597 
+L 3379 -115 
+L 3251 -115 
+L 2931 2784 
+L 2899 2784 
+L 1478 -115 
+L 1357 -115 
+L 966 3174 
+Q 915 3622 883 3766 
+Q 851 3910 781 3981 
+Q 717 4045 454 4077 
+L 454 4179 
+L 1958 4179 
+L 1958 4077 
+Q 1696 4051 1597 3987 
+Q 1498 3923 1498 3750 
+Q 1498 3667 1504 3622 
+L 1786 1037 
+L 2886 3264 
+L 2835 3680 
+Q 2810 3923 2723 3993 
+Q 2637 4064 2355 4077 
+L 2355 4179 
+L 3866 4179 
+L 3866 4077 
+Q 3616 4051 3523 3987 
+Q 3430 3923 3430 3770 
+Q 3430 3750 3436 3715 
+Q 3443 3680 3443 3674 
+L 3699 1037 
+L 4902 3373 
+Q 5050 3654 5050 3808 
+Q 5050 4070 4621 4077 
+L 4621 4179 
+L 5798 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-4-0-STIXGeneral-Regular-2212" d="M 3974 1408 
+L 410 1408 
+L 410 1830 
+L 3974 1830 
+L 3974 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-4-0-STIXGeneral-Italic-3b4" d="M 2944 3866 
+Q 2944 3744 2883 3651 
+Q 2822 3558 2694 3558 
+Q 2579 3558 2508 3606 
+Q 2438 3654 2403 3721 
+Q 2368 3789 2323 3856 
+Q 2278 3923 2179 3971 
+Q 2080 4019 1920 4019 
+Q 1715 4019 1516 3916 
+Q 1318 3814 1318 3648 
+Q 1318 3482 1484 3328 
+Q 1651 3174 1942 2985 
+Q 2234 2797 2381 2656 
+Q 2605 2445 2701 2249 
+Q 2797 2054 2797 1709 
+Q 2797 1037 2313 483 
+Q 1830 -70 1101 -70 
+Q 646 -70 400 166 
+Q 154 403 154 838 
+Q 154 1453 640 1981 
+Q 1126 2509 1741 2566 
+Q 1690 2618 1526 2771 
+Q 1363 2925 1299 2998 
+Q 1235 3072 1164 3203 
+Q 1094 3334 1094 3456 
+Q 1094 3744 1286 3939 
+Q 1478 4134 1712 4204 
+Q 1946 4275 2176 4275 
+Q 2458 4275 2701 4169 
+Q 2944 4064 2944 3866 
+z
+M 2278 1702 
+Q 2278 2086 2156 2259 
+Q 2035 2432 1850 2432 
+Q 1427 2432 1059 1869 
+Q 691 1306 691 646 
+Q 691 384 828 224 
+Q 966 64 1190 64 
+Q 1466 64 1728 371 
+Q 1990 678 2134 1056 
+Q 2278 1434 2278 1702 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m15-4-0-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m15-4-0-STIXGeneral-Regular-49" transform="translate(0 0.1875)"/>
+    <use xlink:href="#m15-4-0-STIXGeneral-Regular-6f" transform="translate(33.299988 0.1875)"/>
+    <use xlink:href="#m15-4-0-STIXGeneral-Regular-55" transform="translate(83.299973 0.1875)"/>
+    <use xlink:href="#m15-4-0-STIXGeneral-Regular-3d" transform="translate(169.939951 0.1875)"/>
+    <use xlink:href="#m15-4-0-STIXGeneral-Italic-57" transform="translate(252.879932 39.242188) scale(0.7)"/>
+    <use xlink:href="#m15-4-0-STIXGeneral-Regular-2212" transform="translate(321.297921 39.242188) scale(0.7)"/>
+    <use xlink:href="#m15-4-0-STIXGeneral-Italic-3b4" transform="translate(379.355907 39.242188) scale(0.7)"/>
+    <use xlink:href="#m15-4-0-STIXGeneral-Italic-57" transform="translate(252.879932 -40.023438) scale(0.7)"/>
+    <use xlink:href="#m15-4-0-STIXGeneral-Regular-2b" transform="translate(321.297921 -40.023438) scale(0.7)"/>
+    <use xlink:href="#m15-4-0-STIXGeneral-Italic-3b4" transform="translate(379.355907 -40.023438) scale(0.7)"/>
+    <path fill="currentColor" d="M 252.879932 12.984375 
+L 252.879932 19.234375 
+L 411.555897 19.234375 
+L 411.555897 12.984375 
+L 252.879932 12.984375 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>A 10 px shift of a 30 px wide box gives (30 − 10)/(30 + 10) = 0.500.</p></div></section><div class="answer"><b>Check the result</b><p>A shift of 30 px leaves only a shared boundary of zero area. A shift of zero gives a score of one.</p></div></div></details><h3>Where the model applies</h3><p>Use valid positive-area boxes in one coordinate frame. An inclusive integer pixel convention requires converting endpoints to edges first. The final shift formula requires equal heights, vertical alignment and a shift smaller than the width.</p></div></section><section class="lpart wide" id="simulation"><div class="phead"><span class="tag" aria-hidden="true">3</span><h2>Simulation · Match a predicted box</h2></div><div class="pbody"><p>Two equal rectangles are 30 pixels high. Shift the prediction horizontally. Accept equality with the minimum intersection over union (IoU).</p><div id="lab" class="vision"><div class="tools"><button class="ghost" id="standard">Reference</button><button class="ghost" id="stress">Challenge</button><button class="ghost" id="keep">Save comparison</button><button class="ghost" id="reset">Reset</button></div><div class="vgrid"><div><div id="sliders"></div><div class="picks"><label>Vary<select id="vary"></select></label><label>Observe<select id="observe"></select></label></div><div class="tools"><button class="ghost" id="step">Step</button><button class="ghost" id="play">Replay</button></div></div><div class="trace"><b id="ycap"></b><div id="plot"></div><b id="xcap"></b><p id="which"></p></div></div><p id="saved"></p><div id="metrics"></div><p id="explain" aria-live="polite"></p><details><summary>Inspect plot values</summary><p>Step changes the selected input by one increment. Replay cycles through the available range. The CSV contains all four outputs.</p><button class="ghost" id="csv">Export sweep CSV</button><table class="symbols" id="swept"></table></details></div></div></section><section class="lpart" id="example"><div class="phead"><span class="tag" aria-hidden="true">4</span><h2>Worked examples</h2></div><div class="pbody"><h3>Example 1 · Check a proposed match</h3><p>The predicted rectangle extends from x = 0 to 16 px and the reference from x = 4 to 24 px. Both extend from y = 0 to 15 px. Assume a single prediction and one reference of the same class. A match requires IoU of at least 0.50.</p><div class="given"><div><div class="g-h">Given</div><table class="inputdata"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Predicted area</td><td>240 px²</td></tr><tr><td>Reference area</td><td>300 px²</td></tr><tr><td>Shared width</td><td>12 px</td></tr><tr><td>Shared height</td><td>15 px</td></tr></tbody></table></div><div><div class="g-h">Find</div>Intersection over union.</div></div><div class="step"><div class="s-n">1</div><div class="s-b"><div class="s-t">Read continuous edges</div><p>Widths are 16 and 20 px. Both heights are 15 px. Their shared interval starts at 4 and ends at 16, so the common width is 12 px. Width times height gives the two given areas and there is no extra endpoint pixel.</p></div></div><div class="step"><div class="s-n">2</div><div class="s-b"><div class="s-t">Measure the intersection</div><p>12 × 15 = 180 px².</p></div></div><div class="step"><div class="s-n">3</div><div class="s-b"><div class="s-t">Remove the double count</div><p>240 + 300 − 180 = 360 px². Divide 180 by 360.</p></div></div><div class="step"><div class="s-n">4</div><div class="s-b"><div class="s-t">Independent check</div><p>The exclusive pieces are 60 and 120 px². Together they equal the shared area.</p></div></div><div class="answer"><div class="a-h">Answer</div>IoU is 0.500. This pair just qualifies if the class matches and the reference is still free.</div><div class="codebox"><div class="tools"><button class="lang" aria-pressed="true">Python</button><button class="lang" aria-pressed="false">Excel</button><button class="execute">Run</button><button class="ghost resetCode">Reset</button><button class="ghost copy">Copy</button></div><textarea class="py" rows="12" spellcheck="false" aria-label="Python example 1"># Check a proposed match
+from math import sqrt, pi, exp, log
+A = 240  # Predicted area (px²)
+B = 300  # Reference area (px²)
+C = 12  # Shared width (px)
+D = 15  # Shared height (px)
+from math import isfinite
+if not all(isfinite(x) for x in (A, B, C, D)) or not (A&gt;0 and B&gt;0 and C&gt;=0 and D&gt;=0 and C*D&lt;=A and C*D&lt;=B):
+    raise ValueError(&quot;Check input ranges, denominators and count units.&quot;)
+result = C*D/(A+B-C*D)
+print(f&quot;{result:,.3f} &quot;)</textarea><div class="xl" hidden><p>Copy the tab-separated rows into cell A1 in a blank sheet. The last row calculates the result.</p><pre>Predicted area (px²)	240
+Reference area (px²)	300
+Shared width (px)	12
+Shared height (px)	15
+Result	=IFERROR(IF(AND(COUNT(B1:B4)=4,B1&gt;0,B2&gt;0,B3&gt;=0,B4&gt;=0,B3*B4&lt;=B1,B3*B4&lt;=B2),B3*B4/(B1+B2-B3*B4),&quot;Invalid input&quot;),&quot;Invalid input&quot;)</pre></div><output>Expected · 0.500 </output></div><h3>Example 2 · Set a displacement budget</h3><p>Two equal boxes surround an isolated needle. Only a horizontal shift occurs.</p><div class="given"><div><div class="g-h">Given</div><table class="inputdata"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Box width</td><td>30 px</td></tr><tr><td>Minimum IoU</td><td>0.6 </td></tr></tbody></table></div><div><div class="g-h">Find</div>Largest permitted offset in continuous coordinates.</div></div><div class="step"><div class="s-n">1</div><div class="s-b"><div class="s-t">Set the boundary</div><p>(30 − δ)/(30 + δ) = 0.60.</p></div></div><div class="step"><div class="s-n">2</div><div class="s-b"><div class="s-t">Collect terms</div><p>30 × (1 − 0.60) = δ × (1 + 0.60). Divide 12 by 1.60.</p></div></div><div class="step"><div class="s-n">3</div><div class="s-b"><div class="s-t">Independent check</div><p>A 7.5 px shift gives 22.5/37.5 = 0.60. For whole-pixel shifts only, 7 px is the largest allowed.</p></div></div><div class="answer"><div class="a-h">Answer</div>The continuous limit is 7.5 px. Evaluate smaller boxes separately.</div><div class="codebox"><div class="tools"><button class="lang" aria-pressed="true">Python</button><button class="lang" aria-pressed="false">Excel</button><button class="execute">Run</button><button class="ghost resetCode">Reset</button><button class="ghost copy">Copy</button></div><textarea class="py" rows="10" spellcheck="false" aria-label="Python example 2"># Set a displacement budget
+from math import sqrt, pi, exp, log
+A = 30  # Box width (px)
+B = 0.6  # Minimum IoU (1)
+from math import isfinite
+if not all(isfinite(x) for x in (A, B)) or not (A&gt;0 and B&gt;0 and B&lt;=1):
+    raise ValueError(&quot;Check input ranges, denominators and count units.&quot;)
+result = A*(1-B)/(1+B)
+print(f&quot;{result:,.1f} px&quot;)</textarea><div class="xl" hidden><p>Copy the tab-separated rows into cell A1 in a blank sheet. The last row calculates the result.</p><pre>Box width (px)	30
+Minimum IoU (1)	0.6
+Result	=IFERROR(IF(AND(COUNT(B1:B2)=2,B1&gt;0,B2&gt;0,B2&lt;=1),B1*(1-B2)/(1+B2),&quot;Invalid input&quot;),&quot;Invalid input&quot;)</pre></div><output>Expected · 7.5 px</output></div><h3>Example 3 · Score crowded fields</h3><p>Independent reviewers marked 40 agglomerates. Of 44 predictions, eight remain unmatched after one-to-one matching.</p><div class="given"><div><div class="g-h">Given</div><table class="inputdata"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Reference objects</td><td>40 objects</td></tr><tr><td>Retained predictions</td><td>44 boxes</td></tr><tr><td>Unmatched predictions</td><td>8 boxes</td></tr></tbody></table></div><div><div class="g-h">Find</div>Recall of agglomerates.</div></div><div class="step"><div class="s-n">1</div><div class="s-b"><div class="s-t">Find successful matches</div><p>44 − 8 = 36 true positives.</p></div></div><div class="step"><div class="s-n">2</div><div class="s-b"><div class="s-t">Use the reference denominator</div><p>36/40 = 0.90. Four references were missed.</p></div></div><div class="step"><div class="s-n">3</div><div class="s-b"><div class="s-t">Independent check</div><p>The missed fraction is 4/40 = 10%. Precision uses a different denominator and is 36/44 = 81.8%.</p></div></div><div class="answer"><div class="a-h">Answer</div>Recall is 90.0%. Review missed objects by size before approving the detector.</div><div class="codebox"><div class="tools"><button class="lang" aria-pressed="true">Python</button><button class="lang" aria-pressed="false">Excel</button><button class="execute">Run</button><button class="ghost resetCode">Reset</button><button class="ghost copy">Copy</button></div><textarea class="py" rows="15" spellcheck="false" aria-label="Python example 3"># Score crowded fields
+from math import sqrt, pi, exp, log
+A = 40  # Reference objects (objects)
+B = 44  # Retained predictions (boxes)
+C = 8  # Unmatched predictions (boxes)
+from math import isfinite
+if not all(isfinite(x) for x in (A, B, C)) or not (A&gt;=0 and B&gt;=0 and C&gt;=0 and C&lt;=B and B-C&lt;=A and A==int(A) and B==int(B) and C==int(C)):
+    raise ValueError(&quot;Use whole counts. Matches cannot exceed references or predictions.&quot;)
+if A==0:
+    result = None
+    print(&quot;Undefined&quot;)
+else:
+    result = 100*(B-C)/A
+    print(f&quot;{result:,.1f} %&quot;)</textarea><div class="xl" hidden><p>Copy the tab-separated rows into cell A1 in a blank sheet. The last row calculates the result.</p><pre>Reference objects (objects)	40
+Retained predictions (boxes)	44
+Unmatched predictions (boxes)	8
+Result	=IFERROR(IF(AND(COUNT(B1:B3)=3,B1&gt;=0,B2&gt;=0,B3&gt;=0,B3&lt;=B2,B2-B3&lt;=B1,B1=INT(B1),B2=INT(B2),B3=INT(B3)),IF(B1=0,&quot;Undefined&quot;,100*(B2-B3)/B1),&quot;Invalid input&quot;),&quot;Invalid input&quot;)</pre></div><output>Expected · 90.0 %</output></div></div></section><section class="lpart" id="plant"><div class="phead"><span class="tag" aria-hidden="true">5</span><h2>Plant reality</h2></div><div class="pbody"><aside class="plant"><h3>Consequence</h3><p>A duplicate box can count a single cluster twice. Over-aggressive suppression can hide a second real cluster. Either error distorts a concentration estimate.</p><h3>Evidence to request</h3><p>Retain candidate and final overlays, the settings for all three thresholds and reference counts in crowded fields.</p><h3>Who reviews the decision?</h3><p>A particle analyst reviews disputed matches. The model owner documents the locked rules and the tested range of crowding.</p></aside><div class="reasonbox"><h3>Check your reasoning</h3><b>Engineering question</b><p>One labelled agglomerate and three same-class boxes remain after suppression. Can all three be true positives if matching requires IoU of at least 0.50?</p><b>Proposed response</b><blockquote>Each box has IoU of at least 0.70 with the reference, so all three are correct.</blockquote><p>Which part of this claim can you defend with the available evidence?</p><details><summary>Work through the evidence</summary><p>Only one prediction can consume that reference. If all three survive and no other object is present, there is one true positive and two false positives. Inspect whether overlaps arise from repeated boxes or missing reference labels.</p><div class="answer"><b>Reviewed answer</b><p>Under the stated labels precision is 33.3% and recall is 100%. Review duplicates without erasing close neighbours.</p></div></details></div></div></section><section class="lpart" id="check"><div class="phead"><span class="tag" aria-hidden="true">6</span><h2>Common mistakes and quick check</h2></div><div class="pbody"><h3>Common mistakes</h3><ul><li>Using the score as an overlap measurement confuses confidence with localisation. Compute overlap from geometry.</li><li>Adding one to continuous edge differences enlarges every box. Record the coordinate convention.</li></ul><h3>Graded quiz</h3><p>Choose one answer per question. Grade your answers to see the reasoning.</p><form id="graded" class="quiz"><fieldset class="qq" data-key="0" id="question-1"><legend><span class="qn">1</span> Which comparison is made during greedy duplicate suppression?</legend><div class="opts"><label class="opt"><input type="radio" name="q0" value="0"><span>Prediction against prediction</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Prediction against manual label</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Label against laboratory result</span></label><label class="opt"><input type="radio" name="q0" value="3"><span>Score against calibration scale</span></label></div><p class="response" hidden>Suppression acts on candidates before reference matching.</p></fieldset><fieldset class="qq" data-key="2" id="question-2"><legend><span class="qn">2</span> Two identical boxes cover 300 px² each. What is their IoU?</legend><div class="opts"><label class="opt"><input type="radio" name="q1" value="0"><span>0</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>0.5</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>1</span></label><label class="opt"><input type="radio" name="q1" value="3"><span>2</span></label></div><p class="response" hidden>Their union and intersection both equal 300 px².</p></fieldset><fieldset class="qq" data-key="1" id="question-3"><legend><span class="qn">3</span> Which count belongs in the denominator of object recall?</legend><div class="opts"><label class="opt"><input type="radio" name="q2" value="0"><span>All retained predictions</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>All relevant reference objects</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>All image pixels</span></label><label class="opt"><input type="radio" name="q2" value="3"><span>All correctly matched objects</span></label></div><p class="response" hidden>Recall asks which fraction of the true objects were recovered.</p></fieldset><fieldset class="qq" data-key="3" id="question-4"><legend><span class="qn">4</span> Only two same-class candidates with different scores pass the score filter. Their IoU is 0.70. What happens when the suppression threshold is raised from 0.40 to 0.80?</legend><div class="opts"><label class="opt"><input type="radio" name="q3" value="0"><span>Both candidates are removed</span></label><label class="opt"><input type="radio" name="q3" value="1"><span>Only the higher score survives at both settings</span></label><label class="opt"><input type="radio" name="q3" value="2"><span>Only the lower score survives</span></label><label class="opt"><input type="radio" name="q3" value="3"><span>Both now survive suppression</span></label></div><p class="response" hidden>With just these two, the lower score is removed at 0.40 but survives at 0.80.</p></fieldset><fieldset class="qq" data-key="1" id="question-5"><legend><span class="qn">5</span> A detector reports six boxes in an empty, fully annotated field. How should the results be described?</legend><div class="opts"><label class="opt"><input type="radio" name="q4" value="0"><span>Perfect recall and precision</span></label><label class="opt"><input type="radio" name="q4" value="1"><span>Six false positives and undefined recall</span></label><label class="opt"><input type="radio" name="q4" value="2"><span>Six missed objects</span></label><label class="opt"><input type="radio" name="q4" value="3"><span>Undefined precision and zero recall</span></label></div><p class="response" hidden>There are six predictions and zero references. Precision is zero and recall has a zero denominator.</p></fieldset><div class="tools"><button type="submit">Grade quiz</button><button type="reset" class="ghost">Reset quiz</button><output id="score" aria-live="polite"></output></div></form><div class="practice"><h3>Practice problems</h3><div class="prob"><b>Problem 1</b><p>Two boxes have areas 90 and 110 px² and share 50 px². Find IoU.</p><details><summary>Worked solution</summary><p>The union is 90 + 110 − 50 = 150 px². IoU is 50/150 = 0.333.</p></details></div><div class="prob"><b>Problem 2</b><p>Two same-class boxes pass the score cutoff with scores of 0.90 and 0.75. Their IoU is 0.65. Greedy suppression removes overlaps above 0.60. What remains?</p><details><summary>Worked solution</summary><p>Keep the 0.90 box and suppress the 0.75 box. This decision says nothing about how many true objects are present.</p></details></div><div class="prob"><b>Problem 3</b><p>One predicted box has exactly the right location but the wrong class. How does class-specific evaluation treat it?</p><details><summary>Worked solution</summary><p>It is a false positive for the predicted class. With no other matching prediction the reference is a false negative for the true class. Perfect geometry alone cannot supply a correct class match.</p></details></div></div><div class="reading"><h3>Further reading</h3><ul><li><a href="https://docs.pytorch.org/vision/stable/generated/torchvision.ops.box_iou.html">Torchvision · Box IoU</a> · Check coordinate formats before evaluating overlaps.</li><li><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en">Google · Classification metrics</a> · Reconstruct the denominator for each performance metric.</li></ul></div></div></section></article><section class="lpart" id="next"><div class="phead"><span class="tag" aria-hidden="true">7</span><h2>Next</h2></div><div class="pbody"><div class="resources"><a class="btn ghost" href="../icv/downloads/ICV_V8_3_1_Student.zip" download>Download student ZIP</a><a href="../icv/downloads/ICV_V8_3_1_Field_Guide.pdf" download>Field guide (PDF)</a><a href="../icv/downloads/notebooks/ICV15.ipynb" download>Python notebook</a><a href="../icv/downloads/workbooks/ICV_Module_4.xlsx" download>Excel workbook</a></div><div class="done-bar"><button id="mark-done">Mark lesson complete</button><span id="done-state" class="state"></span></div><div class="pn"><a class="" href="../lessons/icv-14.html"><small>Previous</small>Understand convolutional neural networks</a><a class="r" href="../lessons/icv-16.html"><small>Next</small>Segment objects with deep learning</a></div></div></section></div><nav class="toc" aria-label="On this page" data-noindex="" data-astro-cid-ivjjushy=""><h2 data-astro-cid-ivjjushy="">On this page</h2><ol id="toc" data-astro-cid-ivjjushy=""><li><a href="#concept">Concept</a></li><li><a href="#decision">Engineering decision</a></li><li><a href="#field">Plant application</a></li><li><a href="#equations">Core equations</a></li><li><a href="#simulation">Simulation</a></li><li><a href="#example">Worked examples</a></li><li><a href="#plant">Plant reality</a></li><li><a href="#check">Common mistakes and quick check</a></li><li><a href="#next">Next</a></li></ol><a class="top" href="#reader" data-astro-cid-ivjjushy="">↑ Back to top</a></nav></div></main><footer class="foot" data-astro-cid-hkbrpulz=""><div class="wrap" data-astro-cid-hkbrpulz=""><p data-astro-cid-hkbrpulz="">ChemEverse is an educational resource from Chmltech Academy (Chmltech Ltd.), Vancouver. Calculations are simplified for teaching and screening: they are not stamped engineering design. Check codes, standards and vendor data before using any number on a real project.</p><p data-astro-cid-hkbrpulz="">ICV V8.3.1 · Synthetic images and teaching data. Progress stays in this browser.</p></div></footer><dialog id="zoom"><button class="ghost" onclick="this.closest('dialog').close()">Close</button><div></div></dialog><script src="../icv/assets/catalog.js"></script><script src="../icv/assets/models.js"></script><script src="../icv/assets/app.js"></script><script src="../assets/site-search.js" data-course="icv"></script></body></html>

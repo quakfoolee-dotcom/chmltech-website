@@ -1,0 +1,1926 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ICV07 · Thresholding and image segmentation · ChemEverse</title><link rel="stylesheet" href="../icv/assets/style.css"><link rel="stylesheet" href="../icv/assets/vision.css"><link rel="stylesheet" href="../icv/assets/equations.css"></head><body data-n="7"><header class="top" data-astro-cid-hkbrpulz=""><div class="wrap" data-astro-cid-hkbrpulz=""><a class="brand" href="../index.html" data-astro-cid-hkbrpulz=""><svg viewBox="0 0 34 34" aria-hidden="true" data-astro-cid-hkbrpulz=""><rect x="1" y="1" width="32" height="32" rx="8" fill="var(--line)" data-astro-cid-hkbrpulz=""></rect><path d="M8 24V12m0 6h7a5 5 0 0 0 0-10M15 24h11M26 24V10" stroke="var(--paper)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-hkbrpulz=""></path><circle cx="26" cy="10" r="2.6" fill="var(--hot)" data-astro-cid-hkbrpulz=""></circle></svg><span data-astro-cid-hkbrpulz=""><b data-astro-cid-hkbrpulz="">ChemEverse</b><small data-astro-cid-hkbrpulz="">by Chmltech Academy</small></span></a><nav class="nav" aria-label="Main" data-astro-cid-hkbrpulz=""><a href="../index.html#tracks" data-astro-cid-hkbrpulz="">Tracks</a><a href="../index.html#paths" data-astro-cid-hkbrpulz="">Learning paths</a><a href="../patterns.html" data-astro-cid-hkbrpulz="">Problem patterns</a><a href="#search" aria-haspopup="dialog" aria-controls="search" data-astro-cid-hkbrpulz="">My learning</a></nav><button class="search-btn ghost" type="button" id="open-search" aria-haspopup="dialog" data-astro-cid-hkbrpulz="">Search <kbd data-astro-cid-hkbrpulz="">Ctrl K</kbd></button><button class="theme-btn ghost" type="button" id="theme" aria-label="Switch light or dark theme" data-astro-cid-hkbrpulz=""><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" data-astro-cid-hkbrpulz=""><path d="M14.5 11.2A6.5 6.5 0 0 1 6.8 3.5a6.5 6.5 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" data-astro-cid-hkbrpulz=""></path></svg></button></div></header><dialog class="search" id="search" aria-label="Search lessons" data-astro-cid-hkbrpulz=""><form method="dialog" id="search-form" data-astro-cid-hkbrpulz=""><input id="q" type="search" placeholder="Search ICV lessons…" autocomplete="off" aria-label="Search" data-astro-cid-hkbrpulz=""><button class="ghost" type="submit" value="close" data-astro-cid-hkbrpulz="">Close</button></form><ol id="results" aria-live="polite" data-astro-cid-hkbrpulz=""></ol></dialog><main data-astro-cid-hkbrpulz="" id="reader"><div class="lgrid" data-astro-cid-ivjjushy=""><aside class="side" aria-label="ICV lessons" data-track="icv" data-noindex="" data-astro-cid-ivjjushy=""><a class="back" href="../index.html#tracks" data-astro-cid-ivjjushy="">‹ All tracks</a><a class="tname" href="../tracks/icv.html" data-astro-cid-ivjjushy=""><span class="ticon" aria-hidden="true" data-astro-cid-ivjjushy=""><svg width="18" height="18" viewBox="0 0 18 18" data-astro-cid-ivjjushy=""><path d="M3 15V7l4 3V7l4 3V3h3v12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" data-astro-cid-ivjjushy=""></path></svg></span><b data-astro-cid-ivjjushy="">Industrial Computer Vision for Chemical Engineers</b></a><div class="tprog" data-astro-cid-ivjjushy=""><span class="bar" data-astro-cid-ivjjushy=""><i id="tbar" data-astro-cid-ivjjushy=""></i></span><span id="tcount" data-astro-cid-ivjjushy="">0/20</span></div><button type="button" class="side-toggle ghost" aria-expanded="false" aria-controls="lesson-list">Lessons in this track</button><div class="side-list" id="lesson-list"><details open><summary>Image formation and calibration</summary><ul><li data-code="ICV01"><a href="../lessons/icv-01.html"><i class="dot"></i>How a camera measures a process</a></li><li data-code="ICV02"><a href="../lessons/icv-02.html"><i class="dot"></i>Pixels, resolution and field of view</a></li><li data-code="ICV03"><a href="../lessons/icv-03.html"><i class="dot"></i>Optics, focus and illumination</a></li><li data-code="ICV04"><a href="../lessons/icv-04.html"><i class="dot"></i>Calibration and measurement uncertainty</a></li></ul></details><details open class="here"><summary>From pixels to objects</summary><ul><li data-code="ICV05"><a href="../lessons/icv-05.html"><i class="dot"></i>Image intensity, colour and histograms</a></li><li data-code="ICV06"><a href="../lessons/icv-06.html"><i class="dot"></i>Convolution, filtering and noise reduction</a></li><li data-code="ICV07"><a href="../lessons/icv-07.html" aria-current="page"><i class="dot"></i>Thresholding and image segmentation</a></li><li data-code="ICV08"><a href="../lessons/icv-08.html"><i class="dot"></i>Edges, morphology and connected objects</a></li></ul></details><details open><summary>Process measurements</summary><ul><li data-code="ICV09"><a href="../lessons/icv-09.html"><i class="dot"></i>Measure particle size and shape</a></li><li data-code="ICV10"><a href="../lessons/icv-10.html"><i class="dot"></i>Build particle size distributions</a></li><li data-code="ICV11"><a href="../lessons/icv-11.html"><i class="dot"></i>Track bubbles, droplets and particles</a></li><li data-code="ICV12"><a href="../lessons/icv-12.html"><i class="dot"></i>Measure liquid levels, foam and settling</a></li></ul></details><details open><summary>Learning from images</summary><ul><li data-code="ICV13"><a href="../lessons/icv-13.html"><i class="dot"></i>Build an industrial image dataset</a></li><li data-code="ICV14"><a href="../lessons/icv-14.html"><i class="dot"></i>Understand convolutional neural networks</a></li><li data-code="ICV15"><a href="../lessons/icv-15.html"><i class="dot"></i>Detect and classify objects</a></li><li data-code="ICV16"><a href="../lessons/icv-16.html"><i class="dot"></i>Segment objects with deep learning</a></li></ul></details><details open><summary>Validation and deployment</summary><ul><li data-code="ICV17"><a href="../lessons/icv-17.html"><i class="dot"></i>Evaluate accuracy and measurement uncertainty</a></li><li data-code="ICV18"><a href="../lessons/icv-18.html"><i class="dot"></i>Detect defects and abnormal conditions</a></li><li data-code="ICV19"><a href="../lessons/icv-19.html"><i class="dot"></i>Integrate vision with industrial data systems</a></li><li data-code="ICV20"><a href="../lessons/icv-20.html"><i class="dot"></i>Defend an image-based measurement system</a></li></ul></details></div></aside><div class="lmain" data-astro-cid-ivjjushy=""><div class="crumb"><a href="../tracks/icv.html">Industrial Computer Vision for Chemical Engineers</a><span>/</span><span id="modName">From pixels to objects</span></div><h1 id="heading">Thresholding and image segmentation</h1><p class="lede" id="lede">An operator dims the backlight behind a crystal slurry. Within seconds the measured crystal area doubles. How can you tell whether the process changed or the image analysis moved the boundary?</p><div class="meta"><span class="lvl Advanced" id="level">Intermediate</span><span>120 min</span><span id="position">Lesson 7 of 20</span><a id="jump" href="#check">Quick check</a><button class="ghost" id="save-lesson">Bookmark</button></div><article class="lesson" data-track="icv" data-slug="icv-07" id="sample"><section class="lpart" id="concept"><div class="phead"><span class="tag" aria-hidden="true">1</span><h2>Concept · Make a claim about every pixel</h2></div><div class="pbody"><details class="goals" open><summary>Learning objectives</summary><ul><li>Write a binary rule that includes pixels exactly on the threshold.</li><li>Use a histogram to compare candidate thresholds.</li><li>Quantify how a threshold change affects the area fraction.</li><li>Choose a test that distinguishes a lighting shift from more crystals.</li><li>Explain when gas can be present without visible plume contrast.</li></ul></details><p>Segmentation assigns a class to each pixel. In a backlit sampling cell, crystals can appear dark against clear liquid. Choose a fixed measurement region inside the window. Exclude the gasket and mark invalid pixels before counting. </p><p> binary mask stores one for a pixel called crystal and zero for background. Write down whether a pixel exactly at the cut belongs to the crystal. Integer camera values make ties common. Here a valid pixel enters the dark class when its grey level is less than or equal to the threshold.</p><figure class="plant-schem"><h3>What changes when the cut moves?</h3><button class="art" aria-label="Enlarge illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 192" role="img" aria-label="What changes when the cut moves?"><rect width="450" height="192" fill="#fafcff" rx="10"/><rect x="36" y="144" width="13" height="1" rx="2" fill="#2342bd" stroke="none"/><rect x="51" y="141" width="13" height="4" rx="2" fill="#2342bd" stroke="none"/><rect x="66" y="135" width="13" height="10" rx="2" fill="#2342bd" stroke="none"/><rect x="81" y="124" width="13" height="21" rx="2" fill="#2342bd" stroke="none"/><rect x="96" y="106" width="13" height="39" rx="2" fill="#2342bd" stroke="none"/><rect x="111" y="85" width="13" height="60" rx="2" fill="#2342bd" stroke="none"/><rect x="126" y="67" width="13" height="78" rx="2" fill="#2342bd" stroke="none"/><rect x="141" y="60" width="13" height="85" rx="2" fill="#2342bd" stroke="none"/><rect x="156" y="66" width="13" height="79" rx="2" fill="#2342bd" stroke="none"/><rect x="171" y="82" width="13" height="63" rx="2" fill="#2342bd" stroke="none"/><rect x="186" y="100" width="13" height="45" rx="2" fill="#b3440c" stroke="none"/><rect x="201" y="112" width="13" height="33" rx="2" fill="#b3440c" stroke="none"/><rect x="216" y="115" width="13" height="30" rx="2" fill="#b3440c" stroke="none"/><rect x="231" y="107" width="13" height="38" rx="2" fill="#b3440c" stroke="none"/><rect x="246" y="93" width="13" height="52" rx="2" fill="#08755e" stroke="none"/><rect x="261" y="75" width="13" height="70" rx="2" fill="#08755e" stroke="none"/><rect x="276" y="57" width="13" height="88" rx="2" fill="#08755e" stroke="none"/><rect x="291" y="45" width="13" height="100" rx="2" fill="#08755e" stroke="none"/><rect x="306" y="40" width="13" height="105" rx="2" fill="#08755e" stroke="none"/><rect x="321" y="45" width="13" height="100" rx="2" fill="#08755e" stroke="none"/><rect x="336" y="57" width="13" height="88" rx="2" fill="#08755e" stroke="none"/><rect x="351" y="75" width="13" height="70" rx="2" fill="#08755e" stroke="none"/><rect x="366" y="94" width="13" height="51" rx="2" fill="#08755e" stroke="none"/><rect x="381" y="111" width="13" height="34" rx="2" fill="#08755e" stroke="none"/><rect x="396" y="124" width="13" height="21" rx="2" fill="#08755e" stroke="none"/><path d="M33 145L416 145" stroke="#18263c" stroke-width="1.6" stroke-dasharray="none"/><text x="46" y="166" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">0</text><text x="394" y="166" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">240 DN</text><path d="M185 39L185 146" stroke="#2342bd" stroke-width="2" stroke-dasharray="3 2"/><text x="185" y="28" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#2342bd">90</text><path d="M245 39L245 146" stroke="#b3440c" stroke-width="2" stroke-dasharray="3 2"/><text x="245" y="28" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#b3440c">130</text></svg></button><figcaption>Both thresholds include equality. Only the orange bins enter the mask when the cut rises from 90 to 130 DN. The crystals have not grown.</figcaption></figure><h3>Decide which variations matter</h3><p>One global threshold can work when illumination is uniform and the two intensity populations barely overlap. If the centre is bright and the corners dark, a single cut may miss crystals in the centre and classify empty corners as solids. Compare a clean liquid image against its original baseline. A local cut uses a neighbourhood around each pixel. </p><p> window smaller than a large crystal can treat the crystal interior as its own background. For example, if a dark pixel must be at least 10 digital counts below the local mean, a uniform interior at 60 counts with a local mean of 60 fails the test. The same pixel passes if a larger neighbourhood includes enough bright liquid to raise the mean to 90.</p><h3>Use separation as a starting point</h3><p>Otsu’s method scans cuts that leave both classes nonempty and maximizes the variation explained by the two groups. A candidate cut splits a histogram into a dark class and a bright class. Multiply the two fractions by the squared difference between their mean intensities. </p><p>arge separation helps, but a class containing almost no pixels carries little weight. The rule can separate two lighting zones just as readily as two materials. Compare with independently traced outlines from several lighting conditions.</p><aside class="note2"><strong>Counterexample</strong><p>A clean cell has equal halves at intensity 70 and 170. A cut at 100 separates them perfectly by intensity and reports 50% apparent coverage. Knowing that the cell is empty makes this blank a direct test of false selections.</p></aside><section class="case83" id="decision"><h3>Did the threshold or the lamp change the apparent solids coverage?</h3><p>The reference and challenge change two inputs together. Keep the synthetic scene fixed and test both cuts, 125 and 150 DN, at both lamp settings, 100% and 65%. Compare the change caused by raising the cut at each setting.</p><details><summary>Check the calculation</summary><p>At full light the selected area rises from 25.40% to 27.88%, about 2.5 percentage points. At 65% light it rises from 47.76% to 98.72%, about 51.0 points. The same change in cut includes many more background pixels when the lamp is dim.</p><div class="take83"><strong>Engineering decision</strong><p>The effect of the cut depends on illumination. Check the clear reference and repeat the four combinations before interpreting the apparent change as new solids. Even a correct projected area fraction needs a separate model to estimate solids volume.</p></div></details></section><section class="case81" id="field"><span class="eyebrow">Optical gas imaging</span><h3>Why can a plume disappear against a different background?</h3><p>An optical gas imaging camera selects a band that overlaps absorption by the target gas. A plume absorbs background radiance and emits radiation of its own. An ordinary thermal camera may have little sensitivity in the required band. Check the gas, filter, optics and the instrument’s validated range together. One hydrocarbon band cannot be assumed suitable for ammonia.</p><p>In a narrow-band, homogeneous, non-scattering layer, the transmitted fraction is exp(−τ). Let the gas source radiance be B. The camera sees L₀ exp(−τ) from the background plus B[1 − exp(−τ)] from the gas. Subtract the unobstructed background to obtain the contrast. For small optical depth, contrast is approximately proportional to τ.</p><div class="mathline math831" role="img" aria-label="ΔL = (B − L₀) [1 − exp(−τ)]. τ = κ c ℓ"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:8.9167em" viewBox="0 0 214 22" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m7-0-0-figure_1">
+  <g id="m7-0-0-patch_1">
+   <path d="M 0 22 
+L 214 22 
+L 214 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m7-0-0-text_1">
+   <!-- $\Delta L=(B-L_0)\left(1-e^{-\tau}\right)$ -->
+   <g transform="translate(0 17) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m7-0-0-STIXGeneral-Regular-394" d="M 4320 0 
+L 307 0 
+L 2221 4314 
+L 2349 4314 
+L 4320 0 
+z
+M 3354 589 
+L 2118 3405 
+L 870 589 
+L 3354 589 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-0-0-STIXGeneral-Italic-4c" d="M 3578 1152 
+L 3206 0 
+L -51 0 
+L -51 102 
+Q 218 128 301 211 
+Q 384 294 474 602 
+L 1254 3405 
+Q 1325 3642 1325 3802 
+Q 1325 3942 1225 4000 
+Q 1126 4058 832 4077 
+L 832 4179 
+L 2579 4179 
+L 2579 4077 
+Q 2285 4058 2147 3955 
+Q 2010 3853 1933 3584 
+L 1165 838 
+Q 1101 595 1101 493 
+Q 1101 346 1241 288 
+Q 1382 230 1773 230 
+Q 2266 230 2480 275 
+Q 2694 320 2925 474 
+Q 3187 646 3450 1190 
+L 3578 1152 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-0-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-0-0-STIXGeneral-Regular-28" d="M 1946 -1030 
+L 1869 -1133 
+Q 1126 -710 716 32 
+Q 307 774 307 1613 
+Q 307 3386 1888 4326 
+L 1946 4224 
+Q 1293 3667 1075 3126 
+Q 858 2586 858 1632 
+Q 858 685 1082 96 
+Q 1306 -493 1946 -1030 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-0-0-STIXGeneral-Italic-42" d="M 832 4179 
+L 2432 4179 
+Q 3763 4179 3763 3219 
+Q 3763 2771 3354 2496 
+Q 3136 2349 2643 2246 
+L 2643 2240 
+Q 3450 1997 3450 1280 
+Q 3450 653 2973 326 
+Q 2496 0 1690 0 
+L -51 0 
+L -51 102 
+Q 211 141 304 230 
+Q 397 320 480 614 
+L 1254 3405 
+Q 1325 3654 1325 3814 
+Q 1325 3955 1229 4003 
+Q 1133 4051 832 4077 
+L 832 4179 
+z
+M 1587 2323 
+L 1830 2323 
+Q 2458 2323 2787 2572 
+Q 3117 2822 3117 3296 
+Q 3117 3654 2937 3820 
+Q 2758 3987 2368 3987 
+Q 2221 3987 2166 3977 
+Q 2112 3968 2067 3920 
+Q 2022 3872 1990 3757 
+L 1587 2323 
+z
+M 1523 2118 
+L 1318 1357 
+Q 1094 506 1094 461 
+Q 1094 192 1523 192 
+Q 2086 192 2422 473 
+Q 2758 755 2758 1280 
+Q 2758 1568 2636 1773 
+Q 2515 1978 2330 2042 
+Q 2112 2118 1523 2118 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-0-0-STIXGeneral-Regular-2212" d="M 3974 1408 
+L 410 1408 
+L 410 1830 
+L 3974 1830 
+L 3974 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-0-0-STIXGeneral-Regular-30" d="M 3046 2112 
+Q 3046 1683 2963 1302 
+Q 2880 922 2717 602 
+Q 2554 282 2266 96 
+Q 1978 -90 1600 -90 
+Q 1210 -90 915 108 
+Q 621 307 461 640 
+Q 301 973 227 1350 
+Q 154 1728 154 2150 
+Q 154 2746 301 3222 
+Q 448 3699 790 4012 
+Q 1133 4326 1626 4326 
+Q 2253 4326 2649 3712 
+Q 3046 3098 3046 2112 
+z
+M 2432 2080 
+Q 2432 3091 2217 3625 
+Q 2003 4160 1587 4160 
+Q 1190 4160 979 3622 
+Q 768 3085 768 2106 
+Q 768 1120 979 598 
+Q 1190 77 1600 77 
+Q 2003 77 2217 598 
+Q 2432 1120 2432 2080 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-0-0-STIXGeneral-Regular-29" d="M 186 4224 
+L 262 4326 
+Q 992 3891 1408 3148 
+Q 1824 2406 1824 1581 
+Q 1824 -166 243 -1133 
+L 186 -1030 
+Q 845 -486 1059 54 
+Q 1274 595 1274 1562 
+Q 1274 2534 1059 3120 
+Q 845 3706 186 4224 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-0-0-STIXGeneral-Regular-31" d="M 2522 0 
+L 755 0 
+L 755 96 
+Q 1107 115 1235 227 
+Q 1363 339 1363 608 
+L 1363 3482 
+Q 1363 3795 1171 3795 
+Q 1082 3795 883 3718 
+L 710 3654 
+L 710 3744 
+L 1856 4326 
+L 1914 4307 
+L 1914 486 
+Q 1914 275 2042 185 
+Q 2170 96 2522 96 
+L 2522 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-0-0-STIXGeneral-Italic-65" d="M 2291 698 
+L 2368 621 
+Q 1805 -70 1062 -70 
+Q 672 -70 435 170 
+Q 198 410 198 806 
+Q 198 1555 796 2188 
+Q 1395 2822 2112 2822 
+Q 2362 2822 2499 2707 
+Q 2637 2592 2637 2387 
+Q 2637 1965 2147 1632 
+Q 1658 1299 819 1190 
+Q 755 1062 755 800 
+Q 755 538 918 378 
+Q 1082 218 1350 218 
+Q 1562 218 1754 317 
+Q 1946 416 2291 698 
+z
+M 973 1613 
+L 864 1331 
+Q 1581 1504 1894 1805 
+Q 2214 2112 2214 2426 
+Q 2214 2675 1990 2675 
+Q 1722 2675 1430 2364 
+Q 1139 2054 973 1613 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-0-0-STIXGeneral-Italic-3c4" d="M 2726 2739 
+L 2592 2266 
+L 1741 2266 
+Q 1293 1248 1293 742 
+Q 1293 416 1523 416 
+Q 1638 416 1779 547 
+Q 1920 678 2003 858 
+L 2106 858 
+Q 1990 467 1731 198 
+Q 1472 -70 1178 -70 
+Q 768 -70 768 384 
+Q 768 890 1395 2266 
+L 1005 2266 
+Q 493 2266 179 1702 
+L 77 1702 
+Q 237 2093 569 2416 
+Q 902 2739 1331 2739 
+L 2726 2739 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m7-0-0-STIXGeneral-Regular-394" transform="translate(0 0.40625)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Italic-4c" transform="translate(72.199982 0.40625)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Regular-3d" transform="translate(142.239969 0.40625)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Regular-28" transform="translate(225.17995 0.40625)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Italic-42" transform="translate(258.479938 0.40625)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Regular-2212" transform="translate(334.019925 0.40625)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Italic-4c" transform="translate(416.959906 0.40625)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Regular-30" transform="translate(472.559897 -12.821875) scale(0.7)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Regular-29" transform="translate(511.969261 0.40625)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Regular-28" transform="translate(545.269249 0.40625)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Regular-31" transform="translate(578.569237 0.40625)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Regular-2212" transform="translate(643.009218 0.40625)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Italic-65" transform="translate(725.949199 0.40625)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Regular-2212" transform="translate(776.522318 35.68125) scale(0.7)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Italic-3c4" transform="translate(824.472307 35.68125) scale(0.7)"/>
+    <use xlink:href="#m7-0-0-STIXGeneral-Regular-29" transform="translate(857.581671 0.40625)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:2.8750em" viewBox="0 0 69 18" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m7-0-1-figure_1">
+  <g id="m7-0-1-patch_1">
+   <path d="M 0 18 
+L 69 18 
+L 69 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m7-0-1-text_1">
+   <!-- $\tau=\kappa c\ell$ -->
+   <g transform="translate(0 17) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m7-0-1-STIXGeneral-Italic-3c4" d="M 2726 2739 
+L 2592 2266 
+L 1741 2266 
+Q 1293 1248 1293 742 
+Q 1293 416 1523 416 
+Q 1638 416 1779 547 
+Q 1920 678 2003 858 
+L 2106 858 
+Q 1990 467 1731 198 
+Q 1472 -70 1178 -70 
+Q 768 -70 768 384 
+Q 768 890 1395 2266 
+L 1005 2266 
+Q 493 2266 179 1702 
+L 77 1702 
+Q 237 2093 569 2416 
+Q 902 2739 1331 2739 
+L 2726 2739 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-0-1-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-0-1-STIXGeneral-Italic-3ba" d="M 979 1440 
+L 998 1446 
+Q 1850 2541 2464 2790 
+Q 2547 2822 2630 2822 
+Q 2797 2822 2886 2736 
+Q 2976 2650 2976 2522 
+Q 2976 2387 2893 2307 
+Q 2810 2227 2682 2227 
+Q 2605 2227 2502 2288 
+Q 2400 2349 2336 2349 
+Q 2170 2349 1990 2205 
+Q 1811 2061 1414 1645 
+L 2042 544 
+Q 2202 262 2310 182 
+Q 2419 102 2624 102 
+L 2624 0 
+Q 2374 -83 2182 -83 
+Q 1786 -83 1555 326 
+L 960 1350 
+L 576 0 
+L 90 0 
+L 640 1978 
+Q 730 2317 730 2406 
+Q 730 2560 518 2560 
+L 339 2560 
+L 339 2650 
+Q 678 2694 1306 2822 
+L 1325 2803 
+L 979 1440 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-0-1-STIXGeneral-Italic-63" d="M 2240 685 
+L 2342 621 
+Q 2048 250 1769 90 
+Q 1491 -70 1133 -70 
+Q 678 -70 435 179 
+Q 192 429 192 915 
+Q 192 1344 409 1744 
+Q 627 2144 979 2432 
+Q 1472 2822 2048 2822 
+Q 2342 2822 2531 2675 
+Q 2720 2528 2720 2304 
+Q 2720 2176 2630 2086 
+Q 2541 1997 2413 1997 
+Q 2285 1997 2224 2070 
+Q 2163 2144 2163 2253 
+Q 2163 2310 2211 2403 
+Q 2259 2496 2259 2560 
+Q 2259 2688 2022 2688 
+Q 1619 2688 1325 2381 
+Q 742 1766 742 890 
+Q 742 544 889 352 
+Q 1037 160 1312 160 
+Q 1562 160 1766 281 
+Q 1971 403 2240 685 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-0-1-STIXGeneral-Italic-2113" d="M 493 2490 
+L 582 2656 
+Q 813 2496 1184 2496 
+Q 1728 3296 2301 3846 
+Q 2874 4397 3245 4397 
+Q 3654 4397 3654 3968 
+Q 3654 3450 3036 2938 
+Q 2419 2426 1594 2304 
+Q 678 826 678 397 
+Q 678 122 909 122 
+Q 1120 122 1398 365 
+Q 1677 608 2182 1190 
+L 2317 1082 
+Q 1773 448 1462 189 
+Q 1152 -70 864 -70 
+Q 627 -70 467 74 
+Q 307 218 307 486 
+Q 307 1024 800 1882 
+Q 877 2022 1056 2304 
+Q 742 2317 493 2490 
+z
+M 1715 2534 
+L 1722 2528 
+Q 2470 2694 2966 3113 
+Q 3462 3533 3462 3994 
+Q 3462 4192 3238 4192 
+Q 3002 4192 2714 3891 
+Q 2342 3514 1715 2534 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m7-0-1-STIXGeneral-Italic-3c4" transform="translate(0 0.296875)"/>
+    <use xlink:href="#m7-0-1-STIXGeneral-Regular-3d" transform="translate(55.439981 0.296875)"/>
+    <use xlink:href="#m7-0-1-STIXGeneral-Italic-3ba" transform="translate(138.379962 0.296875)"/>
+    <use xlink:href="#m7-0-1-STIXGeneral-Italic-63" transform="translate(182.779956 0.296875)"/>
+    <use xlink:href="#m7-0-1-STIXGeneral-Italic-2113" transform="translate(227.17995 0.296875)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><table class="symbols"><thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead><tbody><tr><td>ΔL</td><td>Plume minus background radiance</td><td>W m⁻² sr⁻¹</td></tr><tr><td>B, L₀</td><td>Band-integrated gas source and background radiances</td><td>W m⁻² sr⁻¹</td></tr><tr><td>τ</td><td>Effective optical depth</td><td>1</td></tr><tr><td>κ</td><td>Effective absorption coefficient</td><td>m²/mol</td></tr><tr><td>c</td><td>Uniform molar concentration</td><td>mol/m³</td></tr><tr><td>ℓ</td><td>Optical path through gas</td><td>m</td></tr></tbody></table><details class="deeper fieldproof"><summary>Derive the plant model</summary><ol><li>In a uniform non-scattering layer the excess radiance above the gas source decays by exp(−τ). Optical depth is dimensionless because (m²/mol)(mol/m³)(m) = 1.</li><li>The exit radiance is L₀ exp(−τ) + B[1 − exp(−τ)]. Subtract the background to obtain the signed plume contrast. A cooler source gives negative contrast.</li><li>If B − L₀ = −10 W m⁻² sr⁻¹ and τ = 1, the change is −10 × 0.632 = −6.32 W m⁻² sr⁻¹. An equal source and background give zero contrast at any depth.</li></ol></details><p>At τ = 1, the layer replaces about 63% of the background contribution. When B equals L₀, the difference is zero at every optical depth. Changing the sign of the contrast reverses the apparent plume polarity. A threshold trained for dark plumes alone misses bright ones.</p><figure class="inspect conceptlab"><figcaption>Choose a case to highlight its curve. Select a diagram to enlarge it.</figcaption><div class="casebuttons"><button class="datum" aria-pressed="true" style="--tone:#2549be"><i></i>Cool gas</button><button class="datum" aria-pressed="false" style="--tone:#b24b12"><i></i>Matched</button><button class="datum" aria-pressed="false" style="--tone:#07785f"><i></i>Warm gas</button></div><div aria-live="polite"><div class="visstate" ><div class="duo"><button class="visimage" aria-label="Enlarge Gas-sensitive camera view"><strong>Gas-sensitive camera view</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Gas-sensitive camera view • Cool gas"><defs><linearGradient id="p7u0s" x2="0" y2="1"><stop offset="0.0" stop-color="#7a8fa8"/><stop offset="0.25" stop-color="#e3edf7"/><stop offset="0.5" stop-color="#fff"/><stop offset="0.75" stop-color="#c5d3e2"/><stop offset="1.0" stop-color="#8599b0"/></linearGradient></defs><defs><linearGradient id="p7u0g" x2="1" y2="0"><stop offset="0.0" stop-color="#aadcef"/><stop offset="0.3333333333333333" stop-color="#f4feff"/><stop offset="0.6666666666666666" stop-color="#c5e7fe"/><stop offset="1.0" stop-color="#8cc4e8"/></linearGradient></defs><defs><linearGradient id="p7u0h" x2="0" y2="1"><stop offset="0.0" stop-color="#3c2454"/><stop offset="0.25" stop-color="#9b2947"/><stop offset="0.5" stop-color="#f34719"/><stop offset="0.75" stop-color="#ffbd36"/><stop offset="1.0" stop-color="#fff2ac"/></linearGradient></defs><rect x="0" y="0" width="340" height="206" rx="9" fill="#f4f8fc" stroke="none" stroke-width="1"/><text x="170" y="194" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#526781">Same plume • changing contrast</text><rect x="8" y="9" width="324" height="160" rx="8" fill="#70798f" stroke="none" stroke-width="1"/><rect x="35" y="11" width="14" height="156" rx="3" fill="#626e83" stroke="none" stroke-width="1"/><rect x="85" y="11" width="14" height="156" rx="3" fill="#626e83" stroke="none" stroke-width="1"/><rect x="261" y="11" width="14" height="156" rx="3" fill="#626e83" stroke="none" stroke-width="1"/><rect x="283" y="11" width="14" height="156" rx="3" fill="#626e83" stroke="none" stroke-width="1"/><rect x="8" y="122" width="324" height="32" rx="2" fill="url(#p7u0s)" stroke="#526781" stroke-width="1"/><rect x="90" y="117" width="11" height="42" rx="2" fill="#1a2c45" stroke="none" stroke-width="1"/><rect x="106" y="117" width="11" height="42" rx="2" fill="#1a2c45" stroke="none" stroke-width="1"/><rect x="97" y="98" width="14" height="25" rx="2" fill="url(#p7u0s)" stroke="#526781" stroke-width="1"/><rect x="80" y="92" width="48" height="7" rx="3" fill="#1a2c45" stroke="none" stroke-width="1"/><circle cx="119.53" cy="93.53" r="4.994908378167942" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="184.12" cy="66.43" r="11.737593509737568" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="274.02" cy="43.30" r="21.1227786810822" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="207.59" cy="59.78" r="14.187838760644611" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="265.08" cy="49.99" r="20.189645759658003" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="171.37" cy="76.88" r="10.407116485076234" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="154.62" cy="83.15" r="8.658103697834612" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="189.40" cy="63.14" r="12.289240074889149" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="218.76" cy="52.46" r="15.35438982527182" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="167.41" cy="80.41" r="9.993720500981404" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="274.78" cy="44.65" r="21.202574393405477" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="135.88" cy="94.47" r="6.701326224198521" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="113.86" cy="94.44" r="4.403483521522796" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="214.36" cy="57.07" r="14.894753627937616" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="262.49" cy="67.99" r="19.91891523970755" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="172.51" cy="81.68" r="10.525781004963328" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="147.65" cy="90.79" r="7.930386942656117" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="205.93" cy="68.77" r="14.014424091066916" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="167.38" cy="79.89" r="9.989999892103775" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="250.01" cy="61.76" r="18.61630270836455" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="234.64" cy="64.32" r="17.011907154559115" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="231.33" cy="69.83" r="16.66649499039044" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="198.48" cy="68.27" r="13.236592932727715" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="178.16" cy="69.07" r="11.115911004627183" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="247.26" cy="53.29" r="18.32929026531857" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="259.27" cy="72.33" r="19.583613504242788" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="229.77" cy="53.57" r="16.503408990620507" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="171.32" cy="77.57" r="10.401406903042417" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="123.34" cy="94.12" r="5.392524784350044" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="214.32" cy="58.45" r="14.890201775700097" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="144.41" cy="88.42" r="7.592175521983453" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="224.35" cy="50.53" r="15.938032931885061" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="174.05" cy="74.07" r="10.686359978865822" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="206.82" cy="67.06" r="14.107952322953528" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="275.47" cy="61.24" r="21.27391223709881" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="290.51" cy="65.90" r="22.844068895286398" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="224.66" cy="55.23" r="15.969823484760667" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="198.05" cy="60.34" r="13.192418170219787" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="290.54" cy="48.37" r="22.847197683090123" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="246.80" cy="49.80" r="18.281353002523073" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="134.52" cy="91.88" r="6.559824412096038" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="156.66" cy="85.11" r="8.870884598634309" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="159.49" cy="84.45" r="9.16666719420828" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="186.51" cy="65.06" r="11.986789017966027" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="121.39" cy="93.95" r="5.18956672173802" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="126.16" cy="93.93" r="5.686989192479882" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="111.56" cy="94.07" r="4.162663080684517" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="123.37" cy="94.72" r="5.396195861585997" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="183.57" cy="78.82" r="11.679938074600699" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="157.78" cy="85.63" r="8.988260374661948" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="246.65" cy="57.23" r="18.265483883546114" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="173.40" cy="79.31" r="10.618973392635978" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="286.48" cy="64.94" r="22.42403546805168" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="186.26" cy="73.87" r="11.961718568359936" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="233.59" cy="58.11" r="16.90198708128705" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="152.76" cy="84.72" r="8.464305312470838" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="269.96" cy="45.45" r="20.699269800803968" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="204.40" cy="64.29" r="13.855226370371604" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="136.60" cy="93.71" r="6.776645439570547" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="276.68" cy="65.11" r="21.400640677904356" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="180.85" cy="68.64" r="11.395926065752473" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="287.44" cy="52.38" r="22.523661758130505" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="224.59" cy="67.41" r="15.962734879324081" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="180.30" cy="68.12" r="11.33867709496217" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><circle cx="134.75" cy="94.03" r="6.584300031066468" fill="#091330" fill-opacity="0.267" stroke="none" stroke-width="1"/><path d="M29 44L102 82" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M102 82L95.0000000085716 82.00034641376358" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M102 82L97.98507632317452 76.26585770413166" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><text x="52" y="29" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#fff">Source</text><text x="234" y="110" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#fff">Darker</text></svg></button><button class="visimage" aria-label="Enlarge selected curve"><strong>Contrast (W m⁻² sr⁻¹)</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Contrast (W m⁻² sr⁻¹) against Optical depth (1) for Cool gas"><rect width="340" height="206" rx="9" fill="white"/><g style="font:500 15px Barlow,sans-serif;text-anchor:middle;fill:#2c3f59"><path d="M51.0 16V159" stroke="#e5ebf2"/><text x="51.0" y="181">0</text><path d="M116.5 16V159" stroke="#e5ebf2"/><text x="116.5" y="181">1</text><path d="M182.0 16V159" stroke="#e5ebf2"/><text x="182.0" y="181">2</text><path d="M247.5 16V159" stroke="#e5ebf2"/><text x="247.5" y="181">3</text><path d="M313.0 16V159" stroke="#e5ebf2"/><text x="313.0" y="181">4</text><path d="M51 159.0H313" stroke="#dde4ef"/><text x="42" y="164.0" style="text-anchor:end">-10</text><path d="M51 123.25H313" stroke="#dde4ef"/><text x="42" y="128.25" style="text-anchor:end">-5</text><path d="M51 87.5H313" stroke="#98a5ba"/><text x="42" y="92.5" style="text-anchor:end">0</text><path d="M51 51.75H313" stroke="#dde4ef"/><text x="42" y="56.75" style="text-anchor:end">5</text><path d="M51 16.0H313" stroke="#dde4ef"/><text x="42" y="21.0" style="text-anchor:end">10</text><g opacity="0.34"><polyline fill="none" stroke="#b24b12" stroke-width="2" stroke-dasharray="5 4" points="51.00,87.50 53.18,87.50 55.37,87.50 57.55,87.50 59.73,87.50 61.92,87.50 64.10,87.50 66.28,87.50 68.47,87.50 70.65,87.50 72.83,87.50 75.02,87.50 77.20,87.50 79.38,87.50 81.57,87.50 83.75,87.50 85.93,87.50 88.12,87.50 90.30,87.50 92.48,87.50 94.67,87.50 96.85,87.50 99.03,87.50 101.22,87.50 103.40,87.50 105.58,87.50 107.77,87.50 109.95,87.50 112.13,87.50 114.32,87.50 116.50,87.50 118.68,87.50 120.87,87.50 123.05,87.50 125.23,87.50 127.42,87.50 129.60,87.50 131.78,87.50 133.97,87.50 136.15,87.50 138.33,87.50 140.52,87.50 142.70,87.50 144.88,87.50 147.07,87.50 149.25,87.50 151.43,87.50 153.62,87.50 155.80,87.50 157.98,87.50 160.17,87.50 162.35,87.50 164.53,87.50 166.72,87.50 168.90,87.50 171.08,87.50 173.27,87.50 175.45,87.50 177.63,87.50 179.82,87.50 182.00,87.50 184.18,87.50 186.37,87.50 188.55,87.50 190.73,87.50 192.92,87.50 195.10,87.50 197.28,87.50 199.47,87.50 201.65,87.50 203.83,87.50 206.02,87.50 208.20,87.50 210.38,87.50 212.57,87.50 214.75,87.50 216.93,87.50 219.12,87.50 221.30,87.50 223.48,87.50 225.67,87.50 227.85,87.50 230.03,87.50 232.22,87.50 234.40,87.50 236.58,87.50 238.77,87.50 240.95,87.50 243.13,87.50 245.32,87.50 247.50,87.50 249.68,87.50 251.87,87.50 254.05,87.50 256.23,87.50 258.42,87.50 260.60,87.50 262.78,87.50 264.97,87.50 267.15,87.50 269.33,87.50 271.52,87.50 273.70,87.50 275.88,87.50 278.07,87.50 280.25,87.50 282.43,87.50 284.62,87.50 286.80,87.50 288.98,87.50 291.17,87.50 293.35,87.50 295.53,87.50 297.72,87.50 299.90,87.50 302.08,87.50 304.27,87.50 306.45,87.50 308.63,87.50 310.82,87.50 313.00,87.50"/></g><g opacity="0.34"><polyline fill="none" stroke="#07785f" stroke-width="2" stroke-dasharray="5 4" points="51.00,87.50 53.18,85.16 55.37,82.89 57.55,80.70 59.73,78.57 61.92,76.52 64.10,74.54 66.28,72.62 68.47,70.76 70.65,68.97 72.83,67.23 75.02,65.55 77.20,63.93 79.38,62.36 81.57,60.84 83.75,59.37 85.93,57.95 88.12,56.57 90.30,55.24 92.48,53.95 94.67,52.71 96.85,51.51 99.03,50.34 101.22,49.22 103.40,48.13 105.58,47.07 107.77,46.06 109.95,45.07 112.13,44.12 114.32,43.19 116.50,42.30 118.68,41.44 120.87,40.61 123.05,39.80 125.23,39.02 127.42,38.27 129.60,37.54 131.78,36.83 133.97,36.15 136.15,35.49 138.33,34.85 140.52,34.23 142.70,33.63 144.88,33.05 147.07,32.49 149.25,31.95 151.43,31.43 153.62,30.92 155.80,30.44 157.98,29.96 160.17,29.50 162.35,29.06 164.53,28.63 166.72,28.22 168.90,27.82 171.08,27.43 173.27,27.06 175.45,26.69 177.63,26.34 179.82,26.00 182.00,25.68 184.18,25.36 186.37,25.05 188.55,24.76 190.73,24.47 192.92,24.19 195.10,23.92 197.28,23.66 199.47,23.41 201.65,23.17 203.83,22.93 206.02,22.71 208.20,22.49 210.38,22.27 212.57,22.07 214.75,21.87 216.93,21.68 219.12,21.49 221.30,21.31 223.48,21.14 225.67,20.97 227.85,20.81 230.03,20.65 232.22,20.50 234.40,20.35 236.58,20.21 238.77,20.07 240.95,19.93 243.13,19.81 245.32,19.68 247.50,19.56 249.68,19.44 251.87,19.33 254.05,19.22 256.23,19.12 258.42,19.01 260.60,18.91 262.78,18.82 264.97,18.73 267.15,18.64 269.33,18.55 271.52,18.47 273.70,18.39 275.88,18.31 278.07,18.23 280.25,18.16 282.43,18.09 284.62,18.02 286.80,17.95 288.98,17.89 291.17,17.83 293.35,17.77 295.53,17.71 297.72,17.65 299.90,17.60 302.08,17.55 304.27,17.50 306.45,17.45 308.63,17.40 310.82,17.35 313.00,17.31"/></g><g opacity="1"><polyline fill="none" stroke="#2549be" stroke-width="3" stroke-dasharray="none" points="51.00,87.50 53.18,89.84 55.37,92.11 57.55,94.30 59.73,96.43 61.92,98.48 64.10,100.46 66.28,102.38 68.47,104.24 70.65,106.03 72.83,107.77 75.02,109.45 77.20,111.07 79.38,112.64 81.57,114.16 83.75,115.63 85.93,117.05 88.12,118.43 90.30,119.76 92.48,121.05 94.67,122.29 96.85,123.49 99.03,124.66 101.22,125.78 103.40,126.87 105.58,127.93 107.77,128.94 109.95,129.93 112.13,130.88 114.32,131.81 116.50,132.70 118.68,133.56 120.87,134.39 123.05,135.20 125.23,135.98 127.42,136.73 129.60,137.46 131.78,138.17 133.97,138.85 136.15,139.51 138.33,140.15 140.52,140.77 142.70,141.37 144.88,141.95 147.07,142.51 149.25,143.05 151.43,143.57 153.62,144.08 155.80,144.56 157.98,145.04 160.17,145.50 162.35,145.94 164.53,146.37 166.72,146.78 168.90,147.18 171.08,147.57 173.27,147.94 175.45,148.31 177.63,148.66 179.82,149.00 182.00,149.32 184.18,149.64 186.37,149.95 188.55,150.24 190.73,150.53 192.92,150.81 195.10,151.08 197.28,151.34 199.47,151.59 201.65,151.83 203.83,152.07 206.02,152.29 208.20,152.51 210.38,152.73 212.57,152.93 214.75,153.13 216.93,153.32 219.12,153.51 221.30,153.69 223.48,153.86 225.67,154.03 227.85,154.19 230.03,154.35 232.22,154.50 234.40,154.65 236.58,154.79 238.77,154.93 240.95,155.07 243.13,155.19 245.32,155.32 247.50,155.44 249.68,155.56 251.87,155.67 254.05,155.78 256.23,155.88 258.42,155.99 260.60,156.09 262.78,156.18 264.97,156.27 267.15,156.36 269.33,156.45 271.52,156.53 273.70,156.61 275.88,156.69 278.07,156.77 280.25,156.84 282.43,156.91 284.62,156.98 286.80,157.05 288.98,157.11 291.17,157.17 293.35,157.23 295.53,157.29 297.72,157.35 299.90,157.40 302.08,157.45 304.27,157.50 306.45,157.55 308.63,157.60 310.82,157.65 313.00,157.69"/></g><path d="M116.5 159V132.69661995624188" stroke="#33435a" stroke-dasharray="3 4"/><circle cx="116.5" cy="132.69661995624188" r="5.5" stroke="white" stroke-width="2" fill="#2549be"/><text x="181" y="201">Optical depth (1)</text></g></svg></button></div><div class="reading81"><span>Optical depth (1)<b>1</b></span><span>Contrast (W m⁻² sr⁻¹)<b>-6.321</b></span></div><p class="explain">Gas radiance is 10 units below the background. The plume appears dark.</p></div><div class="visstate" hidden><div class="duo"><button class="visimage" aria-label="Enlarge Gas-sensitive camera view"><strong>Gas-sensitive camera view</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Gas-sensitive camera view • Matched"><defs><linearGradient id="p7u1s" x2="0" y2="1"><stop offset="0.0" stop-color="#7a8fa8"/><stop offset="0.25" stop-color="#e3edf7"/><stop offset="0.5" stop-color="#fff"/><stop offset="0.75" stop-color="#c5d3e2"/><stop offset="1.0" stop-color="#8599b0"/></linearGradient></defs><defs><linearGradient id="p7u1g" x2="1" y2="0"><stop offset="0.0" stop-color="#aadcef"/><stop offset="0.3333333333333333" stop-color="#f4feff"/><stop offset="0.6666666666666666" stop-color="#c5e7fe"/><stop offset="1.0" stop-color="#8cc4e8"/></linearGradient></defs><defs><linearGradient id="p7u1h" x2="0" y2="1"><stop offset="0.0" stop-color="#3c2454"/><stop offset="0.25" stop-color="#9b2947"/><stop offset="0.5" stop-color="#f34719"/><stop offset="0.75" stop-color="#ffbd36"/><stop offset="1.0" stop-color="#fff2ac"/></linearGradient></defs><rect x="0" y="0" width="340" height="206" rx="9" fill="#f4f8fc" stroke="none" stroke-width="1"/><text x="170" y="194" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#526781">Same plume • changing contrast</text><rect x="8" y="9" width="324" height="160" rx="8" fill="#70798f" stroke="none" stroke-width="1"/><rect x="35" y="11" width="14" height="156" rx="3" fill="#626e83" stroke="none" stroke-width="1"/><rect x="85" y="11" width="14" height="156" rx="3" fill="#626e83" stroke="none" stroke-width="1"/><rect x="261" y="11" width="14" height="156" rx="3" fill="#626e83" stroke="none" stroke-width="1"/><rect x="283" y="11" width="14" height="156" rx="3" fill="#626e83" stroke="none" stroke-width="1"/><rect x="8" y="122" width="324" height="32" rx="2" fill="url(#p7u1s)" stroke="#526781" stroke-width="1"/><rect x="90" y="117" width="11" height="42" rx="2" fill="#1a2c45" stroke="none" stroke-width="1"/><rect x="106" y="117" width="11" height="42" rx="2" fill="#1a2c45" stroke="none" stroke-width="1"/><rect x="97" y="98" width="14" height="25" rx="2" fill="url(#p7u1s)" stroke="#526781" stroke-width="1"/><rect x="80" y="92" width="48" height="7" rx="3" fill="#1a2c45" stroke="none" stroke-width="1"/><circle cx="119.53" cy="93.53" r="4.994908378167942" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="184.12" cy="66.43" r="11.737593509737568" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="274.02" cy="43.30" r="21.1227786810822" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="207.59" cy="59.78" r="14.187838760644611" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="265.08" cy="49.99" r="20.189645759658003" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="171.37" cy="76.88" r="10.407116485076234" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="154.62" cy="83.15" r="8.658103697834612" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="189.40" cy="63.14" r="12.289240074889149" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="218.76" cy="52.46" r="15.35438982527182" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="167.41" cy="80.41" r="9.993720500981404" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="274.78" cy="44.65" r="21.202574393405477" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="135.88" cy="94.47" r="6.701326224198521" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="113.86" cy="94.44" r="4.403483521522796" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="214.36" cy="57.07" r="14.894753627937616" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="262.49" cy="67.99" r="19.91891523970755" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="172.51" cy="81.68" r="10.525781004963328" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="147.65" cy="90.79" r="7.930386942656117" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="205.93" cy="68.77" r="14.014424091066916" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="167.38" cy="79.89" r="9.989999892103775" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="250.01" cy="61.76" r="18.61630270836455" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="234.64" cy="64.32" r="17.011907154559115" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="231.33" cy="69.83" r="16.66649499039044" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="198.48" cy="68.27" r="13.236592932727715" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="178.16" cy="69.07" r="11.115911004627183" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="247.26" cy="53.29" r="18.32929026531857" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="259.27" cy="72.33" r="19.583613504242788" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="229.77" cy="53.57" r="16.503408990620507" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="171.32" cy="77.57" r="10.401406903042417" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="123.34" cy="94.12" r="5.392524784350044" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="214.32" cy="58.45" r="14.890201775700097" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="144.41" cy="88.42" r="7.592175521983453" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="224.35" cy="50.53" r="15.938032931885061" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="174.05" cy="74.07" r="10.686359978865822" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="206.82" cy="67.06" r="14.107952322953528" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="275.47" cy="61.24" r="21.27391223709881" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="290.51" cy="65.90" r="22.844068895286398" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="224.66" cy="55.23" r="15.969823484760667" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="198.05" cy="60.34" r="13.192418170219787" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="290.54" cy="48.37" r="22.847197683090123" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="246.80" cy="49.80" r="18.281353002523073" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="134.52" cy="91.88" r="6.559824412096038" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="156.66" cy="85.11" r="8.870884598634309" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="159.49" cy="84.45" r="9.16666719420828" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="186.51" cy="65.06" r="11.986789017966027" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="121.39" cy="93.95" r="5.18956672173802" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="126.16" cy="93.93" r="5.686989192479882" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="111.56" cy="94.07" r="4.162663080684517" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="123.37" cy="94.72" r="5.396195861585997" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="183.57" cy="78.82" r="11.679938074600699" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="157.78" cy="85.63" r="8.988260374661948" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="246.65" cy="57.23" r="18.265483883546114" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="173.40" cy="79.31" r="10.618973392635978" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="286.48" cy="64.94" r="22.42403546805168" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="186.26" cy="73.87" r="11.961718568359936" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="233.59" cy="58.11" r="16.90198708128705" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="152.76" cy="84.72" r="8.464305312470838" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="269.96" cy="45.45" r="20.699269800803968" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="204.40" cy="64.29" r="13.855226370371604" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="136.60" cy="93.71" r="6.776645439570547" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="276.68" cy="65.11" r="21.400640677904356" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="180.85" cy="68.64" r="11.395926065752473" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="287.44" cy="52.38" r="22.523661758130505" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="224.59" cy="67.41" r="15.962734879324081" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="180.30" cy="68.12" r="11.33867709496217" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><circle cx="134.75" cy="94.03" r="6.584300031066468" fill="#70798f" fill-opacity="0.000" stroke="none" stroke-width="1"/><path d="M29 44L102 82" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M102 82L95.0000000085716 82.00034641376358" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M102 82L97.98507632317452 76.26585770413166" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><text x="52" y="29" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#fff">Source</text><text x="234" y="110" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#fff">No contrast</text></svg></button><button class="visimage" aria-label="Enlarge selected curve"><strong>Contrast (W m⁻² sr⁻¹)</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Contrast (W m⁻² sr⁻¹) against Optical depth (1) for Matched"><rect width="340" height="206" rx="9" fill="white"/><g style="font:500 15px Barlow,sans-serif;text-anchor:middle;fill:#2c3f59"><path d="M51.0 16V159" stroke="#e5ebf2"/><text x="51.0" y="181">0</text><path d="M116.5 16V159" stroke="#e5ebf2"/><text x="116.5" y="181">1</text><path d="M182.0 16V159" stroke="#e5ebf2"/><text x="182.0" y="181">2</text><path d="M247.5 16V159" stroke="#e5ebf2"/><text x="247.5" y="181">3</text><path d="M313.0 16V159" stroke="#e5ebf2"/><text x="313.0" y="181">4</text><path d="M51 159.0H313" stroke="#dde4ef"/><text x="42" y="164.0" style="text-anchor:end">-10</text><path d="M51 123.25H313" stroke="#dde4ef"/><text x="42" y="128.25" style="text-anchor:end">-5</text><path d="M51 87.5H313" stroke="#98a5ba"/><text x="42" y="92.5" style="text-anchor:end">0</text><path d="M51 51.75H313" stroke="#dde4ef"/><text x="42" y="56.75" style="text-anchor:end">5</text><path d="M51 16.0H313" stroke="#dde4ef"/><text x="42" y="21.0" style="text-anchor:end">10</text><g opacity="0.34"><polyline fill="none" stroke="#2549be" stroke-width="2" stroke-dasharray="5 4" points="51.00,87.50 53.18,89.84 55.37,92.11 57.55,94.30 59.73,96.43 61.92,98.48 64.10,100.46 66.28,102.38 68.47,104.24 70.65,106.03 72.83,107.77 75.02,109.45 77.20,111.07 79.38,112.64 81.57,114.16 83.75,115.63 85.93,117.05 88.12,118.43 90.30,119.76 92.48,121.05 94.67,122.29 96.85,123.49 99.03,124.66 101.22,125.78 103.40,126.87 105.58,127.93 107.77,128.94 109.95,129.93 112.13,130.88 114.32,131.81 116.50,132.70 118.68,133.56 120.87,134.39 123.05,135.20 125.23,135.98 127.42,136.73 129.60,137.46 131.78,138.17 133.97,138.85 136.15,139.51 138.33,140.15 140.52,140.77 142.70,141.37 144.88,141.95 147.07,142.51 149.25,143.05 151.43,143.57 153.62,144.08 155.80,144.56 157.98,145.04 160.17,145.50 162.35,145.94 164.53,146.37 166.72,146.78 168.90,147.18 171.08,147.57 173.27,147.94 175.45,148.31 177.63,148.66 179.82,149.00 182.00,149.32 184.18,149.64 186.37,149.95 188.55,150.24 190.73,150.53 192.92,150.81 195.10,151.08 197.28,151.34 199.47,151.59 201.65,151.83 203.83,152.07 206.02,152.29 208.20,152.51 210.38,152.73 212.57,152.93 214.75,153.13 216.93,153.32 219.12,153.51 221.30,153.69 223.48,153.86 225.67,154.03 227.85,154.19 230.03,154.35 232.22,154.50 234.40,154.65 236.58,154.79 238.77,154.93 240.95,155.07 243.13,155.19 245.32,155.32 247.50,155.44 249.68,155.56 251.87,155.67 254.05,155.78 256.23,155.88 258.42,155.99 260.60,156.09 262.78,156.18 264.97,156.27 267.15,156.36 269.33,156.45 271.52,156.53 273.70,156.61 275.88,156.69 278.07,156.77 280.25,156.84 282.43,156.91 284.62,156.98 286.80,157.05 288.98,157.11 291.17,157.17 293.35,157.23 295.53,157.29 297.72,157.35 299.90,157.40 302.08,157.45 304.27,157.50 306.45,157.55 308.63,157.60 310.82,157.65 313.00,157.69"/></g><g opacity="0.34"><polyline fill="none" stroke="#07785f" stroke-width="2" stroke-dasharray="5 4" points="51.00,87.50 53.18,85.16 55.37,82.89 57.55,80.70 59.73,78.57 61.92,76.52 64.10,74.54 66.28,72.62 68.47,70.76 70.65,68.97 72.83,67.23 75.02,65.55 77.20,63.93 79.38,62.36 81.57,60.84 83.75,59.37 85.93,57.95 88.12,56.57 90.30,55.24 92.48,53.95 94.67,52.71 96.85,51.51 99.03,50.34 101.22,49.22 103.40,48.13 105.58,47.07 107.77,46.06 109.95,45.07 112.13,44.12 114.32,43.19 116.50,42.30 118.68,41.44 120.87,40.61 123.05,39.80 125.23,39.02 127.42,38.27 129.60,37.54 131.78,36.83 133.97,36.15 136.15,35.49 138.33,34.85 140.52,34.23 142.70,33.63 144.88,33.05 147.07,32.49 149.25,31.95 151.43,31.43 153.62,30.92 155.80,30.44 157.98,29.96 160.17,29.50 162.35,29.06 164.53,28.63 166.72,28.22 168.90,27.82 171.08,27.43 173.27,27.06 175.45,26.69 177.63,26.34 179.82,26.00 182.00,25.68 184.18,25.36 186.37,25.05 188.55,24.76 190.73,24.47 192.92,24.19 195.10,23.92 197.28,23.66 199.47,23.41 201.65,23.17 203.83,22.93 206.02,22.71 208.20,22.49 210.38,22.27 212.57,22.07 214.75,21.87 216.93,21.68 219.12,21.49 221.30,21.31 223.48,21.14 225.67,20.97 227.85,20.81 230.03,20.65 232.22,20.50 234.40,20.35 236.58,20.21 238.77,20.07 240.95,19.93 243.13,19.81 245.32,19.68 247.50,19.56 249.68,19.44 251.87,19.33 254.05,19.22 256.23,19.12 258.42,19.01 260.60,18.91 262.78,18.82 264.97,18.73 267.15,18.64 269.33,18.55 271.52,18.47 273.70,18.39 275.88,18.31 278.07,18.23 280.25,18.16 282.43,18.09 284.62,18.02 286.80,17.95 288.98,17.89 291.17,17.83 293.35,17.77 295.53,17.71 297.72,17.65 299.90,17.60 302.08,17.55 304.27,17.50 306.45,17.45 308.63,17.40 310.82,17.35 313.00,17.31"/></g><g opacity="1"><polyline fill="none" stroke="#b24b12" stroke-width="3" stroke-dasharray="none" points="51.00,87.50 53.18,87.50 55.37,87.50 57.55,87.50 59.73,87.50 61.92,87.50 64.10,87.50 66.28,87.50 68.47,87.50 70.65,87.50 72.83,87.50 75.02,87.50 77.20,87.50 79.38,87.50 81.57,87.50 83.75,87.50 85.93,87.50 88.12,87.50 90.30,87.50 92.48,87.50 94.67,87.50 96.85,87.50 99.03,87.50 101.22,87.50 103.40,87.50 105.58,87.50 107.77,87.50 109.95,87.50 112.13,87.50 114.32,87.50 116.50,87.50 118.68,87.50 120.87,87.50 123.05,87.50 125.23,87.50 127.42,87.50 129.60,87.50 131.78,87.50 133.97,87.50 136.15,87.50 138.33,87.50 140.52,87.50 142.70,87.50 144.88,87.50 147.07,87.50 149.25,87.50 151.43,87.50 153.62,87.50 155.80,87.50 157.98,87.50 160.17,87.50 162.35,87.50 164.53,87.50 166.72,87.50 168.90,87.50 171.08,87.50 173.27,87.50 175.45,87.50 177.63,87.50 179.82,87.50 182.00,87.50 184.18,87.50 186.37,87.50 188.55,87.50 190.73,87.50 192.92,87.50 195.10,87.50 197.28,87.50 199.47,87.50 201.65,87.50 203.83,87.50 206.02,87.50 208.20,87.50 210.38,87.50 212.57,87.50 214.75,87.50 216.93,87.50 219.12,87.50 221.30,87.50 223.48,87.50 225.67,87.50 227.85,87.50 230.03,87.50 232.22,87.50 234.40,87.50 236.58,87.50 238.77,87.50 240.95,87.50 243.13,87.50 245.32,87.50 247.50,87.50 249.68,87.50 251.87,87.50 254.05,87.50 256.23,87.50 258.42,87.50 260.60,87.50 262.78,87.50 264.97,87.50 267.15,87.50 269.33,87.50 271.52,87.50 273.70,87.50 275.88,87.50 278.07,87.50 280.25,87.50 282.43,87.50 284.62,87.50 286.80,87.50 288.98,87.50 291.17,87.50 293.35,87.50 295.53,87.50 297.72,87.50 299.90,87.50 302.08,87.50 304.27,87.50 306.45,87.50 308.63,87.50 310.82,87.50 313.00,87.50"/></g><path d="M116.5 159V87.5" stroke="#33435a" stroke-dasharray="3 4"/><circle cx="116.5" cy="87.5" r="5.5" stroke="white" stroke-width="2" fill="#b24b12"/><text x="181" y="201">Optical depth (1)</text></g></svg></button></div><div class="reading81"><span>Optical depth (1)<b>1</b></span><span>Contrast (W m⁻² sr⁻¹)<b>0</b></span></div><p class="explain">Even a thick plume produces zero contrast in this ideal matched scene.</p></div><div class="visstate" hidden><div class="duo"><button class="visimage" aria-label="Enlarge Gas-sensitive camera view"><strong>Gas-sensitive camera view</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Gas-sensitive camera view • Warm gas"><defs><linearGradient id="p7u2s" x2="0" y2="1"><stop offset="0.0" stop-color="#7a8fa8"/><stop offset="0.25" stop-color="#e3edf7"/><stop offset="0.5" stop-color="#fff"/><stop offset="0.75" stop-color="#c5d3e2"/><stop offset="1.0" stop-color="#8599b0"/></linearGradient></defs><defs><linearGradient id="p7u2g" x2="1" y2="0"><stop offset="0.0" stop-color="#aadcef"/><stop offset="0.3333333333333333" stop-color="#f4feff"/><stop offset="0.6666666666666666" stop-color="#c5e7fe"/><stop offset="1.0" stop-color="#8cc4e8"/></linearGradient></defs><defs><linearGradient id="p7u2h" x2="0" y2="1"><stop offset="0.0" stop-color="#3c2454"/><stop offset="0.25" stop-color="#9b2947"/><stop offset="0.5" stop-color="#f34719"/><stop offset="0.75" stop-color="#ffbd36"/><stop offset="1.0" stop-color="#fff2ac"/></linearGradient></defs><rect x="0" y="0" width="340" height="206" rx="9" fill="#f4f8fc" stroke="none" stroke-width="1"/><text x="170" y="194" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#526781">Same plume • changing contrast</text><rect x="8" y="9" width="324" height="160" rx="8" fill="#70798f" stroke="none" stroke-width="1"/><rect x="35" y="11" width="14" height="156" rx="3" fill="#626e83" stroke="none" stroke-width="1"/><rect x="85" y="11" width="14" height="156" rx="3" fill="#626e83" stroke="none" stroke-width="1"/><rect x="261" y="11" width="14" height="156" rx="3" fill="#626e83" stroke="none" stroke-width="1"/><rect x="283" y="11" width="14" height="156" rx="3" fill="#626e83" stroke="none" stroke-width="1"/><rect x="8" y="122" width="324" height="32" rx="2" fill="url(#p7u2s)" stroke="#526781" stroke-width="1"/><rect x="90" y="117" width="11" height="42" rx="2" fill="#1a2c45" stroke="none" stroke-width="1"/><rect x="106" y="117" width="11" height="42" rx="2" fill="#1a2c45" stroke="none" stroke-width="1"/><rect x="97" y="98" width="14" height="25" rx="2" fill="url(#p7u2s)" stroke="#526781" stroke-width="1"/><rect x="80" y="92" width="48" height="7" rx="3" fill="#1a2c45" stroke="none" stroke-width="1"/><circle cx="119.53" cy="93.53" r="4.994908378167942" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="184.12" cy="66.43" r="11.737593509737568" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="274.02" cy="43.30" r="21.1227786810822" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="207.59" cy="59.78" r="14.187838760644611" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="265.08" cy="49.99" r="20.189645759658003" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="171.37" cy="76.88" r="10.407116485076234" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="154.62" cy="83.15" r="8.658103697834612" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="189.40" cy="63.14" r="12.289240074889149" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="218.76" cy="52.46" r="15.35438982527182" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="167.41" cy="80.41" r="9.993720500981404" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="274.78" cy="44.65" r="21.202574393405477" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="135.88" cy="94.47" r="6.701326224198521" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="113.86" cy="94.44" r="4.403483521522796" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="214.36" cy="57.07" r="14.894753627937616" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="262.49" cy="67.99" r="19.91891523970755" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="172.51" cy="81.68" r="10.525781004963328" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="147.65" cy="90.79" r="7.930386942656117" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="205.93" cy="68.77" r="14.014424091066916" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="167.38" cy="79.89" r="9.989999892103775" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="250.01" cy="61.76" r="18.61630270836455" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="234.64" cy="64.32" r="17.011907154559115" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="231.33" cy="69.83" r="16.66649499039044" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="198.48" cy="68.27" r="13.236592932727715" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="178.16" cy="69.07" r="11.115911004627183" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="247.26" cy="53.29" r="18.32929026531857" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="259.27" cy="72.33" r="19.583613504242788" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="229.77" cy="53.57" r="16.503408990620507" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="171.32" cy="77.57" r="10.401406903042417" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="123.34" cy="94.12" r="5.392524784350044" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="214.32" cy="58.45" r="14.890201775700097" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="144.41" cy="88.42" r="7.592175521983453" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="224.35" cy="50.53" r="15.938032931885061" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="174.05" cy="74.07" r="10.686359978865822" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="206.82" cy="67.06" r="14.107952322953528" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="275.47" cy="61.24" r="21.27391223709881" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="290.51" cy="65.90" r="22.844068895286398" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="224.66" cy="55.23" r="15.969823484760667" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="198.05" cy="60.34" r="13.192418170219787" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="290.54" cy="48.37" r="22.847197683090123" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="246.80" cy="49.80" r="18.281353002523073" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="134.52" cy="91.88" r="6.559824412096038" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="156.66" cy="85.11" r="8.870884598634309" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="159.49" cy="84.45" r="9.16666719420828" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="186.51" cy="65.06" r="11.986789017966027" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="121.39" cy="93.95" r="5.18956672173802" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="126.16" cy="93.93" r="5.686989192479882" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="111.56" cy="94.07" r="4.162663080684517" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="123.37" cy="94.72" r="5.396195861585997" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="183.57" cy="78.82" r="11.679938074600699" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="157.78" cy="85.63" r="8.988260374661948" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="246.65" cy="57.23" r="18.265483883546114" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="173.40" cy="79.31" r="10.618973392635978" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="286.48" cy="64.94" r="22.42403546805168" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="186.26" cy="73.87" r="11.961718568359936" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="233.59" cy="58.11" r="16.90198708128705" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="152.76" cy="84.72" r="8.464305312470838" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="269.96" cy="45.45" r="20.699269800803968" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="204.40" cy="64.29" r="13.855226370371604" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="136.60" cy="93.71" r="6.776645439570547" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="276.68" cy="65.11" r="21.400640677904356" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="180.85" cy="68.64" r="11.395926065752473" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="287.44" cy="52.38" r="22.523661758130505" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="224.59" cy="67.41" r="15.962734879324081" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="180.30" cy="68.12" r="11.33867709496217" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><circle cx="134.75" cy="94.03" r="6.584300031066468" fill="#faffff" fill-opacity="0.333" stroke="none" stroke-width="1"/><path d="M29 44L102 82" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M102 82L95.0000000085716 82.00034641376358" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M102 82L97.98507632317452 76.26585770413166" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/><text x="52" y="29" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#fff">Source</text><text x="234" y="110" text-anchor="middle" style="font:600 15px Barlow,sans-serif;fill:#fff">Brighter</text></svg></button><button class="visimage" aria-label="Enlarge selected curve"><strong>Contrast (W m⁻² sr⁻¹)</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" role="img" aria-label="Contrast (W m⁻² sr⁻¹) against Optical depth (1) for Warm gas"><rect width="340" height="206" rx="9" fill="white"/><g style="font:500 15px Barlow,sans-serif;text-anchor:middle;fill:#2c3f59"><path d="M51.0 16V159" stroke="#e5ebf2"/><text x="51.0" y="181">0</text><path d="M116.5 16V159" stroke="#e5ebf2"/><text x="116.5" y="181">1</text><path d="M182.0 16V159" stroke="#e5ebf2"/><text x="182.0" y="181">2</text><path d="M247.5 16V159" stroke="#e5ebf2"/><text x="247.5" y="181">3</text><path d="M313.0 16V159" stroke="#e5ebf2"/><text x="313.0" y="181">4</text><path d="M51 159.0H313" stroke="#dde4ef"/><text x="42" y="164.0" style="text-anchor:end">-10</text><path d="M51 123.25H313" stroke="#dde4ef"/><text x="42" y="128.25" style="text-anchor:end">-5</text><path d="M51 87.5H313" stroke="#98a5ba"/><text x="42" y="92.5" style="text-anchor:end">0</text><path d="M51 51.75H313" stroke="#dde4ef"/><text x="42" y="56.75" style="text-anchor:end">5</text><path d="M51 16.0H313" stroke="#dde4ef"/><text x="42" y="21.0" style="text-anchor:end">10</text><g opacity="0.34"><polyline fill="none" stroke="#2549be" stroke-width="2" stroke-dasharray="5 4" points="51.00,87.50 53.18,89.84 55.37,92.11 57.55,94.30 59.73,96.43 61.92,98.48 64.10,100.46 66.28,102.38 68.47,104.24 70.65,106.03 72.83,107.77 75.02,109.45 77.20,111.07 79.38,112.64 81.57,114.16 83.75,115.63 85.93,117.05 88.12,118.43 90.30,119.76 92.48,121.05 94.67,122.29 96.85,123.49 99.03,124.66 101.22,125.78 103.40,126.87 105.58,127.93 107.77,128.94 109.95,129.93 112.13,130.88 114.32,131.81 116.50,132.70 118.68,133.56 120.87,134.39 123.05,135.20 125.23,135.98 127.42,136.73 129.60,137.46 131.78,138.17 133.97,138.85 136.15,139.51 138.33,140.15 140.52,140.77 142.70,141.37 144.88,141.95 147.07,142.51 149.25,143.05 151.43,143.57 153.62,144.08 155.80,144.56 157.98,145.04 160.17,145.50 162.35,145.94 164.53,146.37 166.72,146.78 168.90,147.18 171.08,147.57 173.27,147.94 175.45,148.31 177.63,148.66 179.82,149.00 182.00,149.32 184.18,149.64 186.37,149.95 188.55,150.24 190.73,150.53 192.92,150.81 195.10,151.08 197.28,151.34 199.47,151.59 201.65,151.83 203.83,152.07 206.02,152.29 208.20,152.51 210.38,152.73 212.57,152.93 214.75,153.13 216.93,153.32 219.12,153.51 221.30,153.69 223.48,153.86 225.67,154.03 227.85,154.19 230.03,154.35 232.22,154.50 234.40,154.65 236.58,154.79 238.77,154.93 240.95,155.07 243.13,155.19 245.32,155.32 247.50,155.44 249.68,155.56 251.87,155.67 254.05,155.78 256.23,155.88 258.42,155.99 260.60,156.09 262.78,156.18 264.97,156.27 267.15,156.36 269.33,156.45 271.52,156.53 273.70,156.61 275.88,156.69 278.07,156.77 280.25,156.84 282.43,156.91 284.62,156.98 286.80,157.05 288.98,157.11 291.17,157.17 293.35,157.23 295.53,157.29 297.72,157.35 299.90,157.40 302.08,157.45 304.27,157.50 306.45,157.55 308.63,157.60 310.82,157.65 313.00,157.69"/></g><g opacity="0.34"><polyline fill="none" stroke="#b24b12" stroke-width="2" stroke-dasharray="5 4" points="51.00,87.50 53.18,87.50 55.37,87.50 57.55,87.50 59.73,87.50 61.92,87.50 64.10,87.50 66.28,87.50 68.47,87.50 70.65,87.50 72.83,87.50 75.02,87.50 77.20,87.50 79.38,87.50 81.57,87.50 83.75,87.50 85.93,87.50 88.12,87.50 90.30,87.50 92.48,87.50 94.67,87.50 96.85,87.50 99.03,87.50 101.22,87.50 103.40,87.50 105.58,87.50 107.77,87.50 109.95,87.50 112.13,87.50 114.32,87.50 116.50,87.50 118.68,87.50 120.87,87.50 123.05,87.50 125.23,87.50 127.42,87.50 129.60,87.50 131.78,87.50 133.97,87.50 136.15,87.50 138.33,87.50 140.52,87.50 142.70,87.50 144.88,87.50 147.07,87.50 149.25,87.50 151.43,87.50 153.62,87.50 155.80,87.50 157.98,87.50 160.17,87.50 162.35,87.50 164.53,87.50 166.72,87.50 168.90,87.50 171.08,87.50 173.27,87.50 175.45,87.50 177.63,87.50 179.82,87.50 182.00,87.50 184.18,87.50 186.37,87.50 188.55,87.50 190.73,87.50 192.92,87.50 195.10,87.50 197.28,87.50 199.47,87.50 201.65,87.50 203.83,87.50 206.02,87.50 208.20,87.50 210.38,87.50 212.57,87.50 214.75,87.50 216.93,87.50 219.12,87.50 221.30,87.50 223.48,87.50 225.67,87.50 227.85,87.50 230.03,87.50 232.22,87.50 234.40,87.50 236.58,87.50 238.77,87.50 240.95,87.50 243.13,87.50 245.32,87.50 247.50,87.50 249.68,87.50 251.87,87.50 254.05,87.50 256.23,87.50 258.42,87.50 260.60,87.50 262.78,87.50 264.97,87.50 267.15,87.50 269.33,87.50 271.52,87.50 273.70,87.50 275.88,87.50 278.07,87.50 280.25,87.50 282.43,87.50 284.62,87.50 286.80,87.50 288.98,87.50 291.17,87.50 293.35,87.50 295.53,87.50 297.72,87.50 299.90,87.50 302.08,87.50 304.27,87.50 306.45,87.50 308.63,87.50 310.82,87.50 313.00,87.50"/></g><g opacity="1"><polyline fill="none" stroke="#07785f" stroke-width="3" stroke-dasharray="none" points="51.00,87.50 53.18,85.16 55.37,82.89 57.55,80.70 59.73,78.57 61.92,76.52 64.10,74.54 66.28,72.62 68.47,70.76 70.65,68.97 72.83,67.23 75.02,65.55 77.20,63.93 79.38,62.36 81.57,60.84 83.75,59.37 85.93,57.95 88.12,56.57 90.30,55.24 92.48,53.95 94.67,52.71 96.85,51.51 99.03,50.34 101.22,49.22 103.40,48.13 105.58,47.07 107.77,46.06 109.95,45.07 112.13,44.12 114.32,43.19 116.50,42.30 118.68,41.44 120.87,40.61 123.05,39.80 125.23,39.02 127.42,38.27 129.60,37.54 131.78,36.83 133.97,36.15 136.15,35.49 138.33,34.85 140.52,34.23 142.70,33.63 144.88,33.05 147.07,32.49 149.25,31.95 151.43,31.43 153.62,30.92 155.80,30.44 157.98,29.96 160.17,29.50 162.35,29.06 164.53,28.63 166.72,28.22 168.90,27.82 171.08,27.43 173.27,27.06 175.45,26.69 177.63,26.34 179.82,26.00 182.00,25.68 184.18,25.36 186.37,25.05 188.55,24.76 190.73,24.47 192.92,24.19 195.10,23.92 197.28,23.66 199.47,23.41 201.65,23.17 203.83,22.93 206.02,22.71 208.20,22.49 210.38,22.27 212.57,22.07 214.75,21.87 216.93,21.68 219.12,21.49 221.30,21.31 223.48,21.14 225.67,20.97 227.85,20.81 230.03,20.65 232.22,20.50 234.40,20.35 236.58,20.21 238.77,20.07 240.95,19.93 243.13,19.81 245.32,19.68 247.50,19.56 249.68,19.44 251.87,19.33 254.05,19.22 256.23,19.12 258.42,19.01 260.60,18.91 262.78,18.82 264.97,18.73 267.15,18.64 269.33,18.55 271.52,18.47 273.70,18.39 275.88,18.31 278.07,18.23 280.25,18.16 282.43,18.09 284.62,18.02 286.80,17.95 288.98,17.89 291.17,17.83 293.35,17.77 295.53,17.71 297.72,17.65 299.90,17.60 302.08,17.55 304.27,17.50 306.45,17.45 308.63,17.40 310.82,17.35 313.00,17.31"/></g><path d="M116.5 159V42.303380043758125" stroke="#33435a" stroke-dasharray="3 4"/><circle cx="116.5" cy="42.303380043758125" r="5.5" stroke="white" stroke-width="2" fill="#07785f"/><text x="181" y="201">Optical depth (1)</text></g></svg></button></div><div class="reading81"><span>Optical depth (1)<b>1</b></span><span>Contrast (W m⁻² sr⁻¹)<b>6.321</b></span></div><p class="explain">Gas radiance is 10 units above the background. The plume appears bright.</p></div></div><div class="data81"><span>Illustrative model · solid line selected</span><a href="../icv/downloads/plots/ICV07.csv" download>Plot data (CSV)</a></div></figure><h3>What would mass-rate estimation require?</h3><p>Imagine a plane cutting across the entire plume. For each small area, multiply the excess mass concentration in kg/m³ by the wind component normal to the plane in m/s and the area in m². Sum the contributions to obtain kg/s. A two-dimensional plume mask supplies neither a calibrated concentration field nor that velocity field. Even a calibrated column estimate requires an appropriate transport model, background correction and uncertainty analysis.</p><h3>Can a blank image clear a leak alarm or prove that a location is below a flammability limit?</h3><details class="deeper"><summary>Review the engineering evidence</summary><p>No. Record wind, range, background, viewing geometry and sensitivity checks. A column measurement confounds concentration and path length. Mass rate also requires transport and plume geometry. Retain independent gas detection and the site response procedure. A vision alert has no guaranteed lead time.</p></details><p class="read81"><a href="https://www.epa.gov/sites/default/files/2020-12/documents/detection_limits_of_ogi.pdf">Zeng and Morris · EPA optical gas imaging workshop</a> · Read the effects of wind, viewing distance and temperature contrast before interpreting a plume mask.</p></section></div></section><section class="lpart" id="equations"><div class="phead"><span class="tag" aria-hidden="true">2</span><h2>Core equations</h2></div><div class="pbody"><h3 class="eqquestion">Which pixels change class when the threshold moves?</h3><p>A cutoff moves a boundary through a histogram. Only the bins crossed by that move can change the reported projected coverage.</p><figure class="map82"><button class="visimage newdiagram" aria-label="Enlarge diagram · Which pixels change class when the threshold moves?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 176" role="img" aria-label="Of 16,000 valid pixels, the blue group stays selected. Green adds 180 pixels and orange adds another 220. The mask gains 2.50 percentage points."><rect x="0" y="0" width="500" height="176" rx="4" fill="#fff" stroke="none"/><text x="62" y="42" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#2342bd">≤ 100 DN</text><rect x="122" y="26" width="256" height="22" rx="1" fill="#2342bd" stroke="none"/><rect x="378" y="26" width="0.0" height="22" rx="1" fill="#08755e" stroke="none"/><rect x="392.4" y="26" width="0.0" height="22" rx="1" fill="#b3440c" stroke="none"/><text x="452" y="42" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">3,200</text><text x="62" y="89" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#08755e">≤ 101 DN</text><rect x="122" y="73" width="256" height="22" rx="1" fill="#2342bd" stroke="none"/><rect x="378" y="73" width="14.4" height="22" rx="1" fill="#08755e" stroke="none"/><rect x="392.4" y="73" width="0.0" height="22" rx="1" fill="#b3440c" stroke="none"/><text x="452" y="89" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">3,380</text><text x="62" y="136" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#b3440c">≤ 102 DN</text><rect x="122" y="120" width="256" height="22" rx="1" fill="#2342bd" stroke="none"/><rect x="378" y="120" width="14.4" height="22" rx="1" fill="#08755e" stroke="none"/><rect x="392.4" y="120" width="17.6" height="22" rx="1" fill="#b3440c" stroke="none"/><text x="452" y="136" text-anchor="middle" style="font:600 14px Barlow,sans-serif;fill:#18263c">3,600</text></svg></button><figcaption>Of 16,000 valid pixels, the blue group stays selected. Green adds 180 pixels and orange adds another 220. The mask gains 2.50 percentage points. <small>Select the diagram to enlarge it.</small></figcaption></figure><p><strong>Sign and interpretation.</strong> Define dark foreground by g ≤ T, with both values in digital numbers (DN). Increasing T can only add pixels to this class. The change is the new fraction minus the old fraction.</p><div class="keyeq"><svg role="img" aria-label="Dark fraction equals the count of pixels at or below the threshold divided by the valid pixel count." xmlns:xlink="http://www.w3.org/1999/xlink" width="135pt" height="55pt" viewBox="0 0 135 55" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 55 
+L 135 55 
+L 135 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="text_1">
+   <!-- $f(T)=\frac{1}{N}\sum_{g=0}^{T}h(g)$ -->
+   <g transform="translate(0 31) scale(0.22 -0.22)">
+    <defs>
+     <path fill="currentColor" id="STIXGeneral-Italic-66" d="M 262 2739 
+L 858 2739 
+Q 1107 3546 1318 3846 
+Q 1664 4339 2163 4339 
+Q 2400 4339 2557 4227 
+Q 2714 4115 2714 3942 
+Q 2714 3834 2634 3750 
+Q 2554 3667 2445 3667 
+Q 2355 3667 2281 3737 
+Q 2208 3808 2208 3917 
+Q 2208 3981 2240 4038 
+Q 2272 4096 2272 4115 
+Q 2272 4198 2131 4198 
+Q 1862 4198 1676 3849 
+Q 1491 3501 1350 2739 
+L 2035 2739 
+L 1997 2534 
+L 1306 2534 
+L 845 486 
+Q 435 -1325 -435 -1325 
+Q -653 -1325 -797 -1213 
+Q -941 -1101 -941 -934 
+Q -941 -826 -870 -746 
+Q -800 -666 -698 -666 
+Q -589 -666 -521 -733 
+Q -454 -800 -454 -902 
+Q -454 -947 -483 -1001 
+Q -512 -1056 -512 -1088 
+Q -512 -1190 -384 -1190 
+Q 13 -1190 237 -154 
+L 800 2534 
+L 218 2534 
+L 262 2739 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-28" d="M 1946 -1030 
+L 1869 -1133 
+Q 1126 -710 716 32 
+Q 307 774 307 1613 
+Q 307 3386 1888 4326 
+L 1946 4224 
+Q 1293 3667 1075 3126 
+Q 858 2586 858 1632 
+Q 858 685 1082 96 
+Q 1306 -493 1946 -1030 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Italic-54" d="M 4051 4179 
+L 3770 3130 
+L 3661 3142 
+Q 3680 3302 3680 3437 
+Q 3680 3955 3034 3955 
+L 2662 3955 
+L 1786 819 
+Q 1696 506 1696 397 
+Q 1696 250 1766 195 
+Q 1837 141 2035 122 
+L 2259 102 
+L 2259 0 
+L 416 0 
+L 416 102 
+Q 749 134 889 230 
+Q 1030 326 1101 582 
+L 2016 3955 
+Q 1254 3955 988 3817 
+Q 723 3680 493 3162 
+L 378 3187 
+L 646 4179 
+L 4051 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-29" d="M 186 4224 
+L 262 4326 
+Q 992 3891 1408 3148 
+Q 1824 2406 1824 1581 
+Q 1824 -166 243 -1133 
+L 186 -1030 
+Q 845 -486 1059 54 
+Q 1274 595 1274 1562 
+Q 1274 2534 1059 3120 
+Q 845 3706 186 4224 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-31" d="M 2522 0 
+L 755 0 
+L 755 96 
+Q 1107 115 1235 227 
+Q 1363 339 1363 608 
+L 1363 3482 
+Q 1363 3795 1171 3795 
+Q 1082 3795 883 3718 
+L 710 3654 
+L 710 3744 
+L 1856 4326 
+L 1914 4307 
+L 1914 486 
+Q 1914 275 2042 185 
+Q 2170 96 2522 96 
+L 2522 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Italic-4e" d="M 4653 4179 
+L 4653 4077 
+Q 4480 4038 4413 4016 
+Q 4346 3994 4266 3882 
+Q 4186 3770 4144 3635 
+Q 4102 3501 4000 3149 
+L 3066 -96 
+L 2950 -96 
+L 1478 3424 
+L 749 723 
+Q 691 525 691 378 
+Q 691 243 790 182 
+Q 890 122 1139 102 
+L 1139 0 
+L -128 0 
+L -128 102 
+Q 147 141 262 304 
+Q 378 467 550 1075 
+L 1299 3731 
+Q 1152 4077 749 4077 
+L 749 4179 
+L 1773 4179 
+L 3098 986 
+L 3776 3469 
+Q 3827 3648 3827 3750 
+Q 3827 3923 3740 3987 
+Q 3654 4051 3386 4077 
+L 3386 4179 
+L 4653 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-2211" d="M 5478 256 
+L 5139 -1658 
+L 371 -1658 
+L 2880 1606 
+L 531 4883 
+L 5312 4883 
+L 5312 3277 
+L 5120 3277 
+Q 5018 3949 4765 4205 
+Q 4512 4461 3891 4461 
+L 1843 4461 
+L 3699 1958 
+L 1549 -819 
+L 4198 -819 
+Q 4698 -819 4934 -550 
+Q 5171 -282 5286 256 
+L 5478 256 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Italic-67" d="M 3014 2342 
+L 2701 2342 
+Q 2758 2227 2758 2016 
+Q 2758 1613 2390 1289 
+Q 2022 966 1574 966 
+Q 1459 966 1376 986 
+Q 1357 992 1331 992 
+Q 1248 992 1174 909 
+Q 1101 826 1101 730 
+Q 1101 576 1555 461 
+Q 2464 243 2464 -352 
+Q 2464 -781 2105 -1049 
+Q 1747 -1318 1120 -1318 
+Q 621 -1318 336 -1142 
+Q 51 -966 51 -627 
+Q 51 -378 195 -202 
+Q 339 -26 800 250 
+Q 627 352 627 499 
+Q 627 806 1120 1037 
+Q 614 1216 614 1728 
+Q 614 2202 1004 2512 
+Q 1395 2822 1901 2822 
+Q 2272 2822 2528 2643 
+Q 2598 2592 2630 2592 
+L 3014 2592 
+L 3014 2342 
+z
+M 2253 2227 
+Q 2253 2477 2166 2579 
+Q 2080 2682 1894 2682 
+Q 1587 2682 1350 2362 
+Q 1114 2042 1114 1581 
+Q 1114 1357 1216 1229 
+Q 1318 1101 1498 1101 
+Q 1818 1101 2042 1478 
+Q 2253 1837 2253 2227 
+z
+M 2080 -576 
+Q 2080 -352 1878 -201 
+Q 1677 -51 1165 109 
+Q 1011 154 947 179 
+Q 902 179 752 57 
+Q 602 -64 531 -154 
+Q 403 -314 403 -525 
+Q 403 -1178 1216 -1178 
+Q 1594 -1178 1837 -1002 
+Q 2080 -826 2080 -576 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Regular-30" d="M 3046 2112 
+Q 3046 1683 2963 1302 
+Q 2880 922 2717 602 
+Q 2554 282 2266 96 
+Q 1978 -90 1600 -90 
+Q 1210 -90 915 108 
+Q 621 307 461 640 
+Q 301 973 227 1350 
+Q 154 1728 154 2150 
+Q 154 2746 301 3222 
+Q 448 3699 790 4012 
+Q 1133 4326 1626 4326 
+Q 2253 4326 2649 3712 
+Q 3046 3098 3046 2112 
+z
+M 2432 2080 
+Q 2432 3091 2217 3625 
+Q 2003 4160 1587 4160 
+Q 1190 4160 979 3622 
+Q 768 3085 768 2106 
+Q 768 1120 979 598 
+Q 1190 77 1600 77 
+Q 2003 77 2217 598 
+Q 2432 1120 2432 2080 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="STIXGeneral-Italic-68" d="M 2976 755 
+L 3059 672 
+Q 2765 256 2566 99 
+Q 2368 -58 2125 -58 
+Q 1997 -58 1920 16 
+Q 1843 90 1843 211 
+Q 1843 320 1971 800 
+L 2323 2125 
+Q 2368 2304 2368 2336 
+Q 2368 2496 2189 2496 
+Q 2016 2496 1744 2240 
+Q 1472 1984 1216 1600 
+Q 1018 1293 902 1001 
+Q 787 710 602 0 
+L 122 0 
+L 1056 3546 
+Q 1139 3866 1139 3942 
+Q 1139 4019 1056 4060 
+Q 973 4102 877 4102 
+L 704 4102 
+L 704 4198 
+Q 1190 4256 1709 4371 
+L 1754 4333 
+L 979 1472 
+Q 1811 2822 2451 2822 
+Q 2662 2822 2764 2704 
+Q 2867 2586 2867 2394 
+Q 2867 2118 2560 1158 
+Q 2349 512 2349 358 
+Q 2349 243 2451 243 
+Q 2528 243 2621 336 
+Q 2714 429 2976 755 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#STIXGeneral-Italic-66" transform="translate(0 0.245313)"/>
+    <use xlink:href="#STIXGeneral-Regular-28" transform="translate(27.799988 0.245313)"/>
+    <use xlink:href="#STIXGeneral-Italic-54" transform="translate(61.099976 0.245313)"/>
+    <use xlink:href="#STIXGeneral-Regular-29" transform="translate(116.699966 0.245313)"/>
+    <use xlink:href="#STIXGeneral-Regular-3d" transform="translate(164.439951 0.245313)"/>
+    <use xlink:href="#STIXGeneral-Regular-31" transform="translate(253.379932 38.042188) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Italic-4e" transform="translate(247.379932 -38.915625) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Italic-54" transform="translate(356.56993 95.292188) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-2211" transform="translate(335.56993 0.245313)"/>
+    <use xlink:href="#STIXGeneral-Italic-67" transform="translate(306.56993 -91.726562) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-3d" transform="translate(351.677916 -91.726562) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-30" transform="translate(409.735903 -91.726562) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Italic-68" transform="translate(444.735892 0.245313)"/>
+    <use xlink:href="#STIXGeneral-Regular-28" transform="translate(494.735877 0.245313)"/>
+    <use xlink:href="#STIXGeneral-Italic-67" transform="translate(528.035865 0.245313)"/>
+    <use xlink:href="#STIXGeneral-Regular-29" transform="translate(578.03585 0.245313)"/>
+    <path fill="currentColor" d="M 247.379932 13.042188 
+L 247.379932 19.292188 
+L 294.06993 19.292188 
+L 294.06993 13.042188 
+L 247.379932 13.042188 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div><table class="symbols"><thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead><tbody><tr><td>g</td><td>Recorded grey level</td><td>digital count</td></tr><tr><td>T</td><td>Original inclusive threshold</td><td>digital count</td></tr><tr><td>k</td><td>Positive integer increase in threshold</td><td>digital counts</td></tr><tr><td>h(g)</td><td>Valid pixels having level g</td><td>pixels</td></tr><tr><td>C(T)</td><td>Pixels classified as crystal</td><td>pixels</td></tr><tr><td>N</td><td>Total valid pixels, greater than zero</td><td>pixels</td></tr><tr><td>f(T)</td><td>Projected area fraction classified as crystal</td><td>1</td></tr><tr><td>Δf</td><td>Absolute change in area fraction</td><td>1</td></tr><tr><td>Δp</td><td>Absolute change in percentage coverage</td><td>percentage points</td></tr><tr><td>∑</td><td>Sum over all indicated integer bins</td><td>operator</td></tr></tbody></table><div class="bounds82"><strong>Assumptions</strong><p>Use one fixed frame, equal physical pixel areas, a positive count of valid pixels and the same exclusion mask at both cutoffs.</p></div><details class="deeper derivation" id="derivation" open><summary><span><b>Derivation</b> · How much can a threshold change move the measured area?</span></summary><div class="dcontent"><div class="given82"><strong>Given</strong><p>Of 16,000 valid pixels, 3,200 read at most 100 DN. A further 180 read 101 DN and 220 read 102 DN. Raise the cutoff from 100 to 102 DN.</p></div><section class="dstep"><h3><span class="s-n">1</span> Count the selected pixels</h3><p>Accumulate the histogram from the darkest bin through the inclusive cut. The sum is the number of selected pixels in the valid region.</p><div class="mathline math831" role="img" aria-label="C(T) = ∑g=0T h(g)"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:5.9167em" viewBox="0 0 142 60" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m7-1-0-figure_1">
+  <g id="m7-1-0-patch_1">
+   <path d="M 0 60 
+L 142 60 
+L 142 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m7-1-0-text_1">
+   <!-- $C(T)=\sum_{g=0}^{T}h(g)$ -->
+   <g transform="translate(0 34) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m7-1-0-STIXGeneral-Italic-43" d="M 4410 4250 
+L 4173 2970 
+L 4058 2989 
+Q 3942 4032 3104 4032 
+Q 2406 4032 1830 3411 
+Q 1491 3053 1315 2541 
+Q 1139 2029 1139 1485 
+Q 1139 173 2259 173 
+Q 2656 173 2985 339 
+Q 3315 506 3725 934 
+L 3840 838 
+Q 3411 333 2998 109 
+Q 2586 -115 2093 -115 
+Q 1344 -115 883 329 
+Q 422 774 422 1555 
+Q 422 2214 748 2812 
+Q 1075 3411 1619 3795 
+Q 2272 4262 3021 4262 
+Q 3462 4262 3770 4154 
+Q 3898 4109 4032 4109 
+Q 4205 4109 4275 4250 
+L 4410 4250 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-1-0-STIXGeneral-Regular-28" d="M 1946 -1030 
+L 1869 -1133 
+Q 1126 -710 716 32 
+Q 307 774 307 1613 
+Q 307 3386 1888 4326 
+L 1946 4224 
+Q 1293 3667 1075 3126 
+Q 858 2586 858 1632 
+Q 858 685 1082 96 
+Q 1306 -493 1946 -1030 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-1-0-STIXGeneral-Italic-54" d="M 4051 4179 
+L 3770 3130 
+L 3661 3142 
+Q 3680 3302 3680 3437 
+Q 3680 3955 3034 3955 
+L 2662 3955 
+L 1786 819 
+Q 1696 506 1696 397 
+Q 1696 250 1766 195 
+Q 1837 141 2035 122 
+L 2259 102 
+L 2259 0 
+L 416 0 
+L 416 102 
+Q 749 134 889 230 
+Q 1030 326 1101 582 
+L 2016 3955 
+Q 1254 3955 988 3817 
+Q 723 3680 493 3162 
+L 378 3187 
+L 646 4179 
+L 4051 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-1-0-STIXGeneral-Regular-29" d="M 186 4224 
+L 262 4326 
+Q 992 3891 1408 3148 
+Q 1824 2406 1824 1581 
+Q 1824 -166 243 -1133 
+L 186 -1030 
+Q 845 -486 1059 54 
+Q 1274 595 1274 1562 
+Q 1274 2534 1059 3120 
+Q 845 3706 186 4224 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-1-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-1-0-STIXGeneral-Regular-2211" d="M 5478 256 
+L 5139 -1658 
+L 371 -1658 
+L 2880 1606 
+L 531 4883 
+L 5312 4883 
+L 5312 3277 
+L 5120 3277 
+Q 5018 3949 4765 4205 
+Q 4512 4461 3891 4461 
+L 1843 4461 
+L 3699 1958 
+L 1549 -819 
+L 4198 -819 
+Q 4698 -819 4934 -550 
+Q 5171 -282 5286 256 
+L 5478 256 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-1-0-STIXGeneral-Italic-67" d="M 3014 2342 
+L 2701 2342 
+Q 2758 2227 2758 2016 
+Q 2758 1613 2390 1289 
+Q 2022 966 1574 966 
+Q 1459 966 1376 986 
+Q 1357 992 1331 992 
+Q 1248 992 1174 909 
+Q 1101 826 1101 730 
+Q 1101 576 1555 461 
+Q 2464 243 2464 -352 
+Q 2464 -781 2105 -1049 
+Q 1747 -1318 1120 -1318 
+Q 621 -1318 336 -1142 
+Q 51 -966 51 -627 
+Q 51 -378 195 -202 
+Q 339 -26 800 250 
+Q 627 352 627 499 
+Q 627 806 1120 1037 
+Q 614 1216 614 1728 
+Q 614 2202 1004 2512 
+Q 1395 2822 1901 2822 
+Q 2272 2822 2528 2643 
+Q 2598 2592 2630 2592 
+L 3014 2592 
+L 3014 2342 
+z
+M 2253 2227 
+Q 2253 2477 2166 2579 
+Q 2080 2682 1894 2682 
+Q 1587 2682 1350 2362 
+Q 1114 2042 1114 1581 
+Q 1114 1357 1216 1229 
+Q 1318 1101 1498 1101 
+Q 1818 1101 2042 1478 
+Q 2253 1837 2253 2227 
+z
+M 2080 -576 
+Q 2080 -352 1878 -201 
+Q 1677 -51 1165 109 
+Q 1011 154 947 179 
+Q 902 179 752 57 
+Q 602 -64 531 -154 
+Q 403 -314 403 -525 
+Q 403 -1178 1216 -1178 
+Q 1594 -1178 1837 -1002 
+Q 2080 -826 2080 -576 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-1-0-STIXGeneral-Regular-30" d="M 3046 2112 
+Q 3046 1683 2963 1302 
+Q 2880 922 2717 602 
+Q 2554 282 2266 96 
+Q 1978 -90 1600 -90 
+Q 1210 -90 915 108 
+Q 621 307 461 640 
+Q 301 973 227 1350 
+Q 154 1728 154 2150 
+Q 154 2746 301 3222 
+Q 448 3699 790 4012 
+Q 1133 4326 1626 4326 
+Q 2253 4326 2649 3712 
+Q 3046 3098 3046 2112 
+z
+M 2432 2080 
+Q 2432 3091 2217 3625 
+Q 2003 4160 1587 4160 
+Q 1190 4160 979 3622 
+Q 768 3085 768 2106 
+Q 768 1120 979 598 
+Q 1190 77 1600 77 
+Q 2003 77 2217 598 
+Q 2432 1120 2432 2080 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-1-0-STIXGeneral-Italic-68" d="M 2976 755 
+L 3059 672 
+Q 2765 256 2566 99 
+Q 2368 -58 2125 -58 
+Q 1997 -58 1920 16 
+Q 1843 90 1843 211 
+Q 1843 320 1971 800 
+L 2323 2125 
+Q 2368 2304 2368 2336 
+Q 2368 2496 2189 2496 
+Q 2016 2496 1744 2240 
+Q 1472 1984 1216 1600 
+Q 1018 1293 902 1001 
+Q 787 710 602 0 
+L 122 0 
+L 1056 3546 
+Q 1139 3866 1139 3942 
+Q 1139 4019 1056 4060 
+Q 973 4102 877 4102 
+L 704 4102 
+L 704 4198 
+Q 1190 4256 1709 4371 
+L 1754 4333 
+L 979 1472 
+Q 1811 2822 2451 2822 
+Q 2662 2822 2764 2704 
+Q 2867 2586 2867 2394 
+Q 2867 2118 2560 1158 
+Q 2349 512 2349 358 
+Q 2349 243 2451 243 
+Q 2528 243 2621 336 
+Q 2714 429 2976 755 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m7-1-0-STIXGeneral-Italic-43" transform="translate(0 0.245313)"/>
+    <use xlink:href="#m7-1-0-STIXGeneral-Regular-28" transform="translate(66.699997 0.245313)"/>
+    <use xlink:href="#m7-1-0-STIXGeneral-Italic-54" transform="translate(99.999985 0.245313)"/>
+    <use xlink:href="#m7-1-0-STIXGeneral-Regular-29" transform="translate(155.599976 0.245313)"/>
+    <use xlink:href="#m7-1-0-STIXGeneral-Regular-3d" transform="translate(203.33996 0.245313)"/>
+    <use xlink:href="#m7-1-0-STIXGeneral-Italic-54" transform="translate(336.279941 95.292188) scale(0.7)"/>
+    <use xlink:href="#m7-1-0-STIXGeneral-Regular-2211" transform="translate(315.279941 0.245313)"/>
+    <use xlink:href="#m7-1-0-STIXGeneral-Italic-67" transform="translate(286.279941 -91.726562) scale(0.7)"/>
+    <use xlink:href="#m7-1-0-STIXGeneral-Regular-3d" transform="translate(331.387928 -91.726562) scale(0.7)"/>
+    <use xlink:href="#m7-1-0-STIXGeneral-Regular-30" transform="translate(389.445914 -91.726562) scale(0.7)"/>
+    <use xlink:href="#m7-1-0-STIXGeneral-Italic-68" transform="translate(424.445904 0.245313)"/>
+    <use xlink:href="#m7-1-0-STIXGeneral-Regular-28" transform="translate(474.445888 0.245313)"/>
+    <use xlink:href="#m7-1-0-STIXGeneral-Italic-67" transform="translate(507.745876 0.245313)"/>
+    <use xlink:href="#m7-1-0-STIXGeneral-Regular-29" transform="translate(557.745861 0.245313)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>At 100 DN the cumulative count is 3,200. At 102 DN it is 3,200 + 180 + 220 = 3,600.</p></div></section><section class="dstep"><h3><span class="s-n">2</span> Convert count to coverage</h3><p>With equal pixel areas, the common area per pixel cancels in the ratio. Keep the valid region fixed for all comparisons.</p><div class="mathline math831" role="img" aria-label="f(T) = C(T) / N"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:3.9583em" viewBox="0 0 95 34" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m7-2-0-figure_1">
+  <g id="m7-2-0-patch_1">
+   <path d="M 0 34 
+L 95 34 
+L 95 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m7-2-0-text_1">
+   <!-- $f(T)=\frac{C(T)}{N}$ -->
+   <g transform="translate(0 24) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m7-2-0-STIXGeneral-Italic-66" d="M 262 2739 
+L 858 2739 
+Q 1107 3546 1318 3846 
+Q 1664 4339 2163 4339 
+Q 2400 4339 2557 4227 
+Q 2714 4115 2714 3942 
+Q 2714 3834 2634 3750 
+Q 2554 3667 2445 3667 
+Q 2355 3667 2281 3737 
+Q 2208 3808 2208 3917 
+Q 2208 3981 2240 4038 
+Q 2272 4096 2272 4115 
+Q 2272 4198 2131 4198 
+Q 1862 4198 1676 3849 
+Q 1491 3501 1350 2739 
+L 2035 2739 
+L 1997 2534 
+L 1306 2534 
+L 845 486 
+Q 435 -1325 -435 -1325 
+Q -653 -1325 -797 -1213 
+Q -941 -1101 -941 -934 
+Q -941 -826 -870 -746 
+Q -800 -666 -698 -666 
+Q -589 -666 -521 -733 
+Q -454 -800 -454 -902 
+Q -454 -947 -483 -1001 
+Q -512 -1056 -512 -1088 
+Q -512 -1190 -384 -1190 
+Q 13 -1190 237 -154 
+L 800 2534 
+L 218 2534 
+L 262 2739 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-2-0-STIXGeneral-Regular-28" d="M 1946 -1030 
+L 1869 -1133 
+Q 1126 -710 716 32 
+Q 307 774 307 1613 
+Q 307 3386 1888 4326 
+L 1946 4224 
+Q 1293 3667 1075 3126 
+Q 858 2586 858 1632 
+Q 858 685 1082 96 
+Q 1306 -493 1946 -1030 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-2-0-STIXGeneral-Italic-54" d="M 4051 4179 
+L 3770 3130 
+L 3661 3142 
+Q 3680 3302 3680 3437 
+Q 3680 3955 3034 3955 
+L 2662 3955 
+L 1786 819 
+Q 1696 506 1696 397 
+Q 1696 250 1766 195 
+Q 1837 141 2035 122 
+L 2259 102 
+L 2259 0 
+L 416 0 
+L 416 102 
+Q 749 134 889 230 
+Q 1030 326 1101 582 
+L 2016 3955 
+Q 1254 3955 988 3817 
+Q 723 3680 493 3162 
+L 378 3187 
+L 646 4179 
+L 4051 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-2-0-STIXGeneral-Regular-29" d="M 186 4224 
+L 262 4326 
+Q 992 3891 1408 3148 
+Q 1824 2406 1824 1581 
+Q 1824 -166 243 -1133 
+L 186 -1030 
+Q 845 -486 1059 54 
+Q 1274 595 1274 1562 
+Q 1274 2534 1059 3120 
+Q 845 3706 186 4224 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-2-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-2-0-STIXGeneral-Italic-43" d="M 4410 4250 
+L 4173 2970 
+L 4058 2989 
+Q 3942 4032 3104 4032 
+Q 2406 4032 1830 3411 
+Q 1491 3053 1315 2541 
+Q 1139 2029 1139 1485 
+Q 1139 173 2259 173 
+Q 2656 173 2985 339 
+Q 3315 506 3725 934 
+L 3840 838 
+Q 3411 333 2998 109 
+Q 2586 -115 2093 -115 
+Q 1344 -115 883 329 
+Q 422 774 422 1555 
+Q 422 2214 748 2812 
+Q 1075 3411 1619 3795 
+Q 2272 4262 3021 4262 
+Q 3462 4262 3770 4154 
+Q 3898 4109 4032 4109 
+Q 4205 4109 4275 4250 
+L 4410 4250 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-2-0-STIXGeneral-Italic-4e" d="M 4653 4179 
+L 4653 4077 
+Q 4480 4038 4413 4016 
+Q 4346 3994 4266 3882 
+Q 4186 3770 4144 3635 
+Q 4102 3501 4000 3149 
+L 3066 -96 
+L 2950 -96 
+L 1478 3424 
+L 749 723 
+Q 691 525 691 378 
+Q 691 243 790 182 
+Q 890 122 1139 102 
+L 1139 0 
+L -128 0 
+L -128 102 
+Q 147 141 262 304 
+Q 378 467 550 1075 
+L 1299 3731 
+Q 1152 4077 749 4077 
+L 749 4179 
+L 1773 4179 
+L 3098 986 
+L 3776 3469 
+Q 3827 3648 3827 3750 
+Q 3827 3923 3740 3987 
+Q 3654 4051 3386 4077 
+L 3386 4179 
+L 4653 4179 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m7-2-0-STIXGeneral-Italic-66" transform="translate(0 0.495313)"/>
+    <use xlink:href="#m7-2-0-STIXGeneral-Regular-28" transform="translate(27.799988 0.495313)"/>
+    <use xlink:href="#m7-2-0-STIXGeneral-Italic-54" transform="translate(61.099976 0.495313)"/>
+    <use xlink:href="#m7-2-0-STIXGeneral-Regular-29" transform="translate(116.699966 0.495313)"/>
+    <use xlink:href="#m7-2-0-STIXGeneral-Regular-3d" transform="translate(164.439951 0.495313)"/>
+    <use xlink:href="#m7-2-0-STIXGeneral-Italic-43" transform="translate(247.379932 50.684375) scale(0.7)"/>
+    <use xlink:href="#m7-2-0-STIXGeneral-Regular-28" transform="translate(294.06993 50.684375) scale(0.7)"/>
+    <use xlink:href="#m7-2-0-STIXGeneral-Italic-54" transform="translate(317.379921 50.684375) scale(0.7)"/>
+    <use xlink:href="#m7-2-0-STIXGeneral-Regular-29" transform="translate(356.299915 50.684375) scale(0.7)"/>
+    <use xlink:href="#m7-2-0-STIXGeneral-Italic-4e" transform="translate(290.379932 -38.665625) scale(0.7)"/>
+    <path fill="currentColor" d="M 247.379932 13.292188 
+L 247.379932 19.542188 
+L 379.609906 19.542188 
+L 379.609906 13.292188 
+L 247.379932 13.292188 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>The starting fraction is 3,200/16,000 = 0.200. The final fraction is 3,600/16,000 = 0.225.</p></div></section><section class="dstep"><h3><span class="s-n">3</span> Subtract the two masks</h3><p>For a higher threshold, all previously selected pixels remain selected. Only bins above the old cut and up to the new cut contribute to the difference.</p><div class="mathline math831" role="img" aria-label="Δf = f(T + k) − f(T) = ∑g=T+1T+k h(g) / N"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:7.3750em" viewBox="0 0 177 22" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m7-3-0-figure_1">
+  <g id="m7-3-0-patch_1">
+   <path d="M 0 22 
+L 177 22 
+L 177 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m7-3-0-text_1">
+   <!-- $\Delta f=f(T+k)-f(T)$ -->
+   <g transform="translate(0 17) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m7-3-0-STIXGeneral-Regular-394" d="M 4320 0 
+L 307 0 
+L 2221 4314 
+L 2349 4314 
+L 4320 0 
+z
+M 3354 589 
+L 2118 3405 
+L 870 589 
+L 3354 589 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-0-STIXGeneral-Italic-66" d="M 262 2739 
+L 858 2739 
+Q 1107 3546 1318 3846 
+Q 1664 4339 2163 4339 
+Q 2400 4339 2557 4227 
+Q 2714 4115 2714 3942 
+Q 2714 3834 2634 3750 
+Q 2554 3667 2445 3667 
+Q 2355 3667 2281 3737 
+Q 2208 3808 2208 3917 
+Q 2208 3981 2240 4038 
+Q 2272 4096 2272 4115 
+Q 2272 4198 2131 4198 
+Q 1862 4198 1676 3849 
+Q 1491 3501 1350 2739 
+L 2035 2739 
+L 1997 2534 
+L 1306 2534 
+L 845 486 
+Q 435 -1325 -435 -1325 
+Q -653 -1325 -797 -1213 
+Q -941 -1101 -941 -934 
+Q -941 -826 -870 -746 
+Q -800 -666 -698 -666 
+Q -589 -666 -521 -733 
+Q -454 -800 -454 -902 
+Q -454 -947 -483 -1001 
+Q -512 -1056 -512 -1088 
+Q -512 -1190 -384 -1190 
+Q 13 -1190 237 -154 
+L 800 2534 
+L 218 2534 
+L 262 2739 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-0-STIXGeneral-Regular-28" d="M 1946 -1030 
+L 1869 -1133 
+Q 1126 -710 716 32 
+Q 307 774 307 1613 
+Q 307 3386 1888 4326 
+L 1946 4224 
+Q 1293 3667 1075 3126 
+Q 858 2586 858 1632 
+Q 858 685 1082 96 
+Q 1306 -493 1946 -1030 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-0-STIXGeneral-Italic-54" d="M 4051 4179 
+L 3770 3130 
+L 3661 3142 
+Q 3680 3302 3680 3437 
+Q 3680 3955 3034 3955 
+L 2662 3955 
+L 1786 819 
+Q 1696 506 1696 397 
+Q 1696 250 1766 195 
+Q 1837 141 2035 122 
+L 2259 102 
+L 2259 0 
+L 416 0 
+L 416 102 
+Q 749 134 889 230 
+Q 1030 326 1101 582 
+L 2016 3955 
+Q 1254 3955 988 3817 
+Q 723 3680 493 3162 
+L 378 3187 
+L 646 4179 
+L 4051 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-0-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-0-STIXGeneral-Italic-6b" d="M 2950 2739 
+L 2950 2637 
+Q 2720 2624 2464 2448 
+Q 2208 2272 1510 1651 
+L 1747 1088 
+Q 2099 262 2266 262 
+Q 2400 262 2554 531 
+Q 2586 582 2650 698 
+L 2746 627 
+Q 2522 224 2374 77 
+Q 2227 -70 2035 -70 
+Q 1894 -70 1782 42 
+Q 1670 154 1517 454 
+Q 1325 826 1133 1357 
+L 877 1152 
+L 570 0 
+L 90 0 
+L 992 3379 
+Q 1082 3699 1107 3942 
+Q 1088 4096 781 4096 
+L 666 4096 
+L 666 4198 
+Q 1146 4256 1670 4371 
+L 1709 4333 
+L 941 1414 
+L 1216 1626 
+Q 2131 2330 2131 2522 
+Q 2131 2637 1894 2637 
+L 1805 2637 
+L 1805 2739 
+L 2950 2739 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-0-STIXGeneral-Regular-29" d="M 186 4224 
+L 262 4326 
+Q 992 3891 1408 3148 
+Q 1824 2406 1824 1581 
+Q 1824 -166 243 -1133 
+L 186 -1030 
+Q 845 -486 1059 54 
+Q 1274 595 1274 1562 
+Q 1274 2534 1059 3120 
+Q 845 3706 186 4224 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-0-STIXGeneral-Regular-2212" d="M 3974 1408 
+L 410 1408 
+L 410 1830 
+L 3974 1830 
+L 3974 1408 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m7-3-0-STIXGeneral-Regular-394" transform="translate(0 0.703125)"/>
+    <use xlink:href="#m7-3-0-STIXGeneral-Italic-66" transform="translate(72.199982 0.703125)"/>
+    <use xlink:href="#m7-3-0-STIXGeneral-Regular-3d" transform="translate(114.439966 0.703125)"/>
+    <use xlink:href="#m7-3-0-STIXGeneral-Italic-66" transform="translate(197.379947 0.703125)"/>
+    <use xlink:href="#m7-3-0-STIXGeneral-Regular-28" transform="translate(225.179935 0.703125)"/>
+    <use xlink:href="#m7-3-0-STIXGeneral-Italic-54" transform="translate(258.479922 0.703125)"/>
+    <use xlink:href="#m7-3-0-STIXGeneral-Regular-2b" transform="translate(328.51991 0.703125)"/>
+    <use xlink:href="#m7-3-0-STIXGeneral-Italic-6b" transform="translate(411.459891 0.703125)"/>
+    <use xlink:href="#m7-3-0-STIXGeneral-Regular-29" transform="translate(455.859885 0.703125)"/>
+    <use xlink:href="#m7-3-0-STIXGeneral-Regular-2212" transform="translate(503.599869 0.703125)"/>
+    <use xlink:href="#m7-3-0-STIXGeneral-Italic-66" transform="translate(586.53985 0.703125)"/>
+    <use xlink:href="#m7-3-0-STIXGeneral-Regular-28" transform="translate(614.339838 0.703125)"/>
+    <use xlink:href="#m7-3-0-STIXGeneral-Italic-54" transform="translate(647.639825 0.703125)"/>
+    <use xlink:href="#m7-3-0-STIXGeneral-Regular-29" transform="translate(703.239816 0.703125)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:6.7083em" viewBox="0 0 161 61" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m7-3-1-figure_1">
+  <g id="m7-3-1-patch_1">
+   <path d="M 0 61 
+L 161 61 
+L 161 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m7-3-1-text_1">
+   <!-- $\Delta f=\frac{1}{N}\sum_{g=T+1}^{T+k} h(g)$ -->
+   <g transform="translate(0 35) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m7-3-1-STIXGeneral-Regular-394" d="M 4320 0 
+L 307 0 
+L 2221 4314 
+L 2349 4314 
+L 4320 0 
+z
+M 3354 589 
+L 2118 3405 
+L 870 589 
+L 3354 589 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-1-STIXGeneral-Italic-66" d="M 262 2739 
+L 858 2739 
+Q 1107 3546 1318 3846 
+Q 1664 4339 2163 4339 
+Q 2400 4339 2557 4227 
+Q 2714 4115 2714 3942 
+Q 2714 3834 2634 3750 
+Q 2554 3667 2445 3667 
+Q 2355 3667 2281 3737 
+Q 2208 3808 2208 3917 
+Q 2208 3981 2240 4038 
+Q 2272 4096 2272 4115 
+Q 2272 4198 2131 4198 
+Q 1862 4198 1676 3849 
+Q 1491 3501 1350 2739 
+L 2035 2739 
+L 1997 2534 
+L 1306 2534 
+L 845 486 
+Q 435 -1325 -435 -1325 
+Q -653 -1325 -797 -1213 
+Q -941 -1101 -941 -934 
+Q -941 -826 -870 -746 
+Q -800 -666 -698 -666 
+Q -589 -666 -521 -733 
+Q -454 -800 -454 -902 
+Q -454 -947 -483 -1001 
+Q -512 -1056 -512 -1088 
+Q -512 -1190 -384 -1190 
+Q 13 -1190 237 -154 
+L 800 2534 
+L 218 2534 
+L 262 2739 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-1-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-1-STIXGeneral-Regular-31" d="M 2522 0 
+L 755 0 
+L 755 96 
+Q 1107 115 1235 227 
+Q 1363 339 1363 608 
+L 1363 3482 
+Q 1363 3795 1171 3795 
+Q 1082 3795 883 3718 
+L 710 3654 
+L 710 3744 
+L 1856 4326 
+L 1914 4307 
+L 1914 486 
+Q 1914 275 2042 185 
+Q 2170 96 2522 96 
+L 2522 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-1-STIXGeneral-Italic-4e" d="M 4653 4179 
+L 4653 4077 
+Q 4480 4038 4413 4016 
+Q 4346 3994 4266 3882 
+Q 4186 3770 4144 3635 
+Q 4102 3501 4000 3149 
+L 3066 -96 
+L 2950 -96 
+L 1478 3424 
+L 749 723 
+Q 691 525 691 378 
+Q 691 243 790 182 
+Q 890 122 1139 102 
+L 1139 0 
+L -128 0 
+L -128 102 
+Q 147 141 262 304 
+Q 378 467 550 1075 
+L 1299 3731 
+Q 1152 4077 749 4077 
+L 749 4179 
+L 1773 4179 
+L 3098 986 
+L 3776 3469 
+Q 3827 3648 3827 3750 
+Q 3827 3923 3740 3987 
+Q 3654 4051 3386 4077 
+L 3386 4179 
+L 4653 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-1-STIXGeneral-Italic-54" d="M 4051 4179 
+L 3770 3130 
+L 3661 3142 
+Q 3680 3302 3680 3437 
+Q 3680 3955 3034 3955 
+L 2662 3955 
+L 1786 819 
+Q 1696 506 1696 397 
+Q 1696 250 1766 195 
+Q 1837 141 2035 122 
+L 2259 102 
+L 2259 0 
+L 416 0 
+L 416 102 
+Q 749 134 889 230 
+Q 1030 326 1101 582 
+L 2016 3955 
+Q 1254 3955 988 3817 
+Q 723 3680 493 3162 
+L 378 3187 
+L 646 4179 
+L 4051 4179 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-1-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-1-STIXGeneral-Italic-6b" d="M 2950 2739 
+L 2950 2637 
+Q 2720 2624 2464 2448 
+Q 2208 2272 1510 1651 
+L 1747 1088 
+Q 2099 262 2266 262 
+Q 2400 262 2554 531 
+Q 2586 582 2650 698 
+L 2746 627 
+Q 2522 224 2374 77 
+Q 2227 -70 2035 -70 
+Q 1894 -70 1782 42 
+Q 1670 154 1517 454 
+Q 1325 826 1133 1357 
+L 877 1152 
+L 570 0 
+L 90 0 
+L 992 3379 
+Q 1082 3699 1107 3942 
+Q 1088 4096 781 4096 
+L 666 4096 
+L 666 4198 
+Q 1146 4256 1670 4371 
+L 1709 4333 
+L 941 1414 
+L 1216 1626 
+Q 2131 2330 2131 2522 
+Q 2131 2637 1894 2637 
+L 1805 2637 
+L 1805 2739 
+L 2950 2739 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-1-STIXGeneral-Regular-2211" d="M 5478 256 
+L 5139 -1658 
+L 371 -1658 
+L 2880 1606 
+L 531 4883 
+L 5312 4883 
+L 5312 3277 
+L 5120 3277 
+Q 5018 3949 4765 4205 
+Q 4512 4461 3891 4461 
+L 1843 4461 
+L 3699 1958 
+L 1549 -819 
+L 4198 -819 
+Q 4698 -819 4934 -550 
+Q 5171 -282 5286 256 
+L 5478 256 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-1-STIXGeneral-Italic-67" d="M 3014 2342 
+L 2701 2342 
+Q 2758 2227 2758 2016 
+Q 2758 1613 2390 1289 
+Q 2022 966 1574 966 
+Q 1459 966 1376 986 
+Q 1357 992 1331 992 
+Q 1248 992 1174 909 
+Q 1101 826 1101 730 
+Q 1101 576 1555 461 
+Q 2464 243 2464 -352 
+Q 2464 -781 2105 -1049 
+Q 1747 -1318 1120 -1318 
+Q 621 -1318 336 -1142 
+Q 51 -966 51 -627 
+Q 51 -378 195 -202 
+Q 339 -26 800 250 
+Q 627 352 627 499 
+Q 627 806 1120 1037 
+Q 614 1216 614 1728 
+Q 614 2202 1004 2512 
+Q 1395 2822 1901 2822 
+Q 2272 2822 2528 2643 
+Q 2598 2592 2630 2592 
+L 3014 2592 
+L 3014 2342 
+z
+M 2253 2227 
+Q 2253 2477 2166 2579 
+Q 2080 2682 1894 2682 
+Q 1587 2682 1350 2362 
+Q 1114 2042 1114 1581 
+Q 1114 1357 1216 1229 
+Q 1318 1101 1498 1101 
+Q 1818 1101 2042 1478 
+Q 2253 1837 2253 2227 
+z
+M 2080 -576 
+Q 2080 -352 1878 -201 
+Q 1677 -51 1165 109 
+Q 1011 154 947 179 
+Q 902 179 752 57 
+Q 602 -64 531 -154 
+Q 403 -314 403 -525 
+Q 403 -1178 1216 -1178 
+Q 1594 -1178 1837 -1002 
+Q 2080 -826 2080 -576 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-1-STIXGeneral-Italic-68" d="M 2976 755 
+L 3059 672 
+Q 2765 256 2566 99 
+Q 2368 -58 2125 -58 
+Q 1997 -58 1920 16 
+Q 1843 90 1843 211 
+Q 1843 320 1971 800 
+L 2323 2125 
+Q 2368 2304 2368 2336 
+Q 2368 2496 2189 2496 
+Q 2016 2496 1744 2240 
+Q 1472 1984 1216 1600 
+Q 1018 1293 902 1001 
+Q 787 710 602 0 
+L 122 0 
+L 1056 3546 
+Q 1139 3866 1139 3942 
+Q 1139 4019 1056 4060 
+Q 973 4102 877 4102 
+L 704 4102 
+L 704 4198 
+Q 1190 4256 1709 4371 
+L 1754 4333 
+L 979 1472 
+Q 1811 2822 2451 2822 
+Q 2662 2822 2764 2704 
+Q 2867 2586 2867 2394 
+Q 2867 2118 2560 1158 
+Q 2349 512 2349 358 
+Q 2349 243 2451 243 
+Q 2528 243 2621 336 
+Q 2714 429 2976 755 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-1-STIXGeneral-Regular-28" d="M 1946 -1030 
+L 1869 -1133 
+Q 1126 -710 716 32 
+Q 307 774 307 1613 
+Q 307 3386 1888 4326 
+L 1946 4224 
+Q 1293 3667 1075 3126 
+Q 858 2586 858 1632 
+Q 858 685 1082 96 
+Q 1306 -493 1946 -1030 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-3-1-STIXGeneral-Regular-29" d="M 186 4224 
+L 262 4326 
+Q 992 3891 1408 3148 
+Q 1824 2406 1824 1581 
+Q 1824 -166 243 -1133 
+L 186 -1030 
+Q 845 -486 1059 54 
+Q 1274 595 1274 1562 
+Q 1274 2534 1059 3120 
+Q 845 3706 186 4224 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m7-3-1-STIXGeneral-Regular-394" transform="translate(0 0.279688)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Italic-66" transform="translate(72.199982 0.279688)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Regular-3d" transform="translate(114.439966 0.279688)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Regular-31" transform="translate(203.379947 38.076563) scale(0.7)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Italic-4e" transform="translate(197.379947 -38.88125) scale(0.7)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Italic-54" transform="translate(310.569945 98.192188) scale(0.7)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Regular-2b" transform="translate(359.597936 98.192188) scale(0.7)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Italic-6b" transform="translate(417.655923 98.192188) scale(0.7)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Regular-2211" transform="translate(339.569945 0.279688)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Italic-67" transform="translate(256.569945 -91.692187) scale(0.7)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Regular-3d" transform="translate(301.677932 -91.692187) scale(0.7)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Italic-54" transform="translate(359.735918 -91.692187) scale(0.7)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Regular-2b" transform="translate(408.763909 -91.692187) scale(0.7)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Regular-31" transform="translate(466.821896 -91.692187) scale(0.7)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Italic-68" transform="translate(501.821885 0.279688)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Regular-28" transform="translate(551.82187 0.279688)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Italic-67" transform="translate(585.121858 0.279688)"/>
+    <use xlink:href="#m7-3-1-STIXGeneral-Regular-29" transform="translate(635.121843 0.279688)"/>
+    <path fill="currentColor" d="M 197.379947 13.076563 
+L 197.379947 19.326563 
+L 244.069945 19.326563 
+L 244.069945 13.076563 
+L 197.379947 13.076563 
+z
+"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>Only the two newly admitted bins contribute. The difference is 400/16,000 = 0.025.</p></div></section><section class="dstep"><h3><span class="s-n">4</span> Interpret the change</h3><p>Multiply by 100 to express the absolute change in percentage points. Dividing by the original fraction instead measures a relative change and fails if that fraction is zero.</p><div class="mathline math831" role="img" aria-label="Δp = 100 Δf"><div class="eqpart"><svg aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:4.8333em" viewBox="0 0 116 22" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  
+ </defs>
+ <g id="m7-4-0-figure_1">
+  <g id="m7-4-0-patch_1">
+   <path d="M 0 22 
+L 116 22 
+L 116 0 
+L 0 0 
+z
+" style="fill: none"/>
+  </g>
+  <g id="m7-4-0-text_1">
+   <!-- $\Delta p=100\,\Delta f$ -->
+   <g transform="translate(0 17) scale(0.24 -0.24)">
+    <defs>
+     <path fill="currentColor" id="m7-4-0-STIXGeneral-Regular-394" d="M 4320 0 
+L 307 0 
+L 2221 4314 
+L 2349 4314 
+L 4320 0 
+z
+M 3354 589 
+L 2118 3405 
+L 870 589 
+L 3354 589 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-4-0-STIXGeneral-Italic-70" d="M 1376 2739 
+L 1190 2099 
+Q 1670 2822 2285 2822 
+Q 2637 2822 2829 2611 
+Q 3021 2400 3021 2022 
+Q 3021 1235 2422 582 
+Q 1824 -70 1120 -70 
+Q 890 -70 678 38 
+Q 422 -1018 422 -1024 
+Q 422 -1126 508 -1168 
+Q 595 -1210 819 -1210 
+L 819 -1312 
+L -480 -1312 
+L -480 -1210 
+Q -275 -1203 -188 -1120 
+Q -102 -1037 -45 -806 
+L 691 1958 
+Q 794 2330 794 2413 
+Q 794 2586 512 2586 
+L 371 2586 
+L 358 2682 
+L 1357 2822 
+Q 1389 2822 1389 2797 
+Q 1382 2765 1376 2739 
+z
+M 2445 2003 
+Q 2445 2285 2352 2416 
+Q 2259 2547 2048 2547 
+Q 1798 2547 1548 2329 
+Q 1299 2112 1184 1818 
+Q 1043 1453 905 953 
+Q 768 454 768 294 
+Q 768 186 854 118 
+Q 941 51 1075 51 
+Q 1574 51 2003 659 
+Q 2445 1274 2445 2003 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-4-0-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-4-0-STIXGeneral-Regular-31" d="M 2522 0 
+L 755 0 
+L 755 96 
+Q 1107 115 1235 227 
+Q 1363 339 1363 608 
+L 1363 3482 
+Q 1363 3795 1171 3795 
+Q 1082 3795 883 3718 
+L 710 3654 
+L 710 3744 
+L 1856 4326 
+L 1914 4307 
+L 1914 486 
+Q 1914 275 2042 185 
+Q 2170 96 2522 96 
+L 2522 0 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-4-0-STIXGeneral-Regular-30" d="M 3046 2112 
+Q 3046 1683 2963 1302 
+Q 2880 922 2717 602 
+Q 2554 282 2266 96 
+Q 1978 -90 1600 -90 
+Q 1210 -90 915 108 
+Q 621 307 461 640 
+Q 301 973 227 1350 
+Q 154 1728 154 2150 
+Q 154 2746 301 3222 
+Q 448 3699 790 4012 
+Q 1133 4326 1626 4326 
+Q 2253 4326 2649 3712 
+Q 3046 3098 3046 2112 
+z
+M 2432 2080 
+Q 2432 3091 2217 3625 
+Q 2003 4160 1587 4160 
+Q 1190 4160 979 3622 
+Q 768 3085 768 2106 
+Q 768 1120 979 598 
+Q 1190 77 1600 77 
+Q 2003 77 2217 598 
+Q 2432 1120 2432 2080 
+z
+" transform="scale(0.015625)"/>
+     <path fill="currentColor" id="m7-4-0-STIXGeneral-Italic-66" d="M 262 2739 
+L 858 2739 
+Q 1107 3546 1318 3846 
+Q 1664 4339 2163 4339 
+Q 2400 4339 2557 4227 
+Q 2714 4115 2714 3942 
+Q 2714 3834 2634 3750 
+Q 2554 3667 2445 3667 
+Q 2355 3667 2281 3737 
+Q 2208 3808 2208 3917 
+Q 2208 3981 2240 4038 
+Q 2272 4096 2272 4115 
+Q 2272 4198 2131 4198 
+Q 1862 4198 1676 3849 
+Q 1491 3501 1350 2739 
+L 2035 2739 
+L 1997 2534 
+L 1306 2534 
+L 845 486 
+Q 435 -1325 -435 -1325 
+Q -653 -1325 -797 -1213 
+Q -941 -1101 -941 -934 
+Q -941 -826 -870 -746 
+Q -800 -666 -698 -666 
+Q -589 -666 -521 -733 
+Q -454 -800 -454 -902 
+Q -454 -947 -483 -1001 
+Q -512 -1056 -512 -1088 
+Q -512 -1190 -384 -1190 
+Q 13 -1190 237 -154 
+L 800 2534 
+L 218 2534 
+L 262 2739 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#m7-4-0-STIXGeneral-Regular-394" transform="translate(0 0.203125)"/>
+    <use xlink:href="#m7-4-0-STIXGeneral-Italic-70" transform="translate(72.199982 0.203125)"/>
+    <use xlink:href="#m7-4-0-STIXGeneral-Regular-3d" transform="translate(137.039972 0.203125)"/>
+    <use xlink:href="#m7-4-0-STIXGeneral-Regular-31" transform="translate(219.979953 0.203125)"/>
+    <use xlink:href="#m7-4-0-STIXGeneral-Regular-30" transform="translate(269.979938 0.203125)"/>
+    <use xlink:href="#m7-4-0-STIXGeneral-Regular-30" transform="translate(319.979922 0.203125)"/>
+    <use xlink:href="#m7-4-0-STIXGeneral-Regular-394" transform="translate(382.013478 0.203125)"/>
+    <use xlink:href="#m7-4-0-STIXGeneral-Italic-66" transform="translate(454.21346 0.203125)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div></div><div class="numbered82"><p>100 × 0.025 = 2.50 percentage points. Relative to the original 20.0%, this is a 12.5% increase.</p></div></section><div class="answer"><b>Check the result</b><p>If both crossed bins were empty, the measured area would stay fixed. The threshold itself is not a measure of sensitivity.</p></div></div></details><h3>Where the model applies</h3><p>This argument assumes a fixed image, equal-area pixels and the same valid mask. Reversing contrast reverses the inequality. A projected fraction cannot by itself establish the slurry solids volume fraction.</p></div></section><section class="lpart wide" id="simulation"><div class="phead"><span class="tag" aria-hidden="true">3</span><h2>Simulation · Move a dark-pixel threshold</h2></div><div class="pbody"><p>Pixels equal to or below the cut count as foreground. Each comparison uses identical synthetic crystals with fixed noise amplitude of 25 DN and a 3 × 3 mean filter.</p><div id="lab" class="vision"><div class="tools"><button class="ghost" id="standard">Reference</button><button class="ghost" id="stress">Challenge</button><button class="ghost" id="keep">Save comparison</button><button class="ghost" id="reset">Reset</button></div><div class="vgrid"><div><div id="sliders"></div><div class="picks"><label>Vary<select id="vary"></select></label><label>Observe<select id="observe"></select></label></div><div class="tools"><button class="ghost" id="step">Step</button><button class="ghost" id="play">Replay</button></div></div><div class="trace"><b id="ycap"></b><div id="plot"></div><b id="xcap"></b><p id="which"></p></div></div><h3>Inspect the image</h3><p>Eight synthetic crystals in a 120 × 80 field. Select a view to enlarge it. Labels join pixels across shared sides. Filtering averages the available neighbours.</p><details class="labkey"><summary>How to read the image scores</summary><p>Compare the predicted foreground with the known crystal mask. Count correctly selected pixels (TP), extra pixels (FP) and missed pixels (FN).</p><p><b>Dice (%)</b> = 100 × 2TP / (2TP + FP + FN). The score reaches 100% for exact agreement on a nonempty mask. A bridge can merge two crystals even when the score is high.</p><p>Each run reuses the same synthetic noise pattern. A noise amplitude of 30 DN means a uniform perturbation from −30 to +30 digital numbers, with standard deviation 30 / √3 ≈ 17.3 DN before clipping and rounding.</p></details><div id="pixels"></div><p id="errors"></p><details><summary>Intensity histogram and pixel data</summary><div id="hist"></div><p id="histcap"></p><button class="ghost" id="frameCSV">Export pixel CSV</button></details><p id="saved"></p><div id="metrics"></div><p id="explain" aria-live="polite"></p><details><summary>Inspect plot values</summary><p>Step changes the selected input by one increment. Replay cycles through the available range. The CSV contains all four outputs.</p><button class="ghost" id="csv">Export sweep CSV</button><table class="symbols" id="swept"></table></details></div></div></section><section class="lpart" id="example"><div class="phead"><span class="tag" aria-hidden="true">4</span><h2>Worked examples</h2></div><div class="pbody"><h3>Example 1 · Choose the denominator</h3><p>The image includes a dark gasket. The analyst has excluded it from the foreground count. Set the denominator to match.</p><div class="given"><div><div class="g-h">Given</div><table class="inputdata"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Frame size</td><td>25,000 pixels</td></tr><tr><td>Excluded gasket</td><td>5,000 pixels</td></tr><tr><td>Selected inside window</td><td>3,400 pixels</td></tr></tbody></table></div><div><div class="g-h">Find</div>Percentage coverage inside the window.</div></div><div class="step"><div class="s-n">1</div><div class="s-b"><div class="s-t">Remove invalid pixels</div><p>25,000 − 5,000 = 20,000 usable pixels.</p></div></div><div class="step"><div class="s-n">2</div><div class="s-b"><div class="s-t">Normalize the count</div><p>100 × 3,400 / 20,000 = 17.0%.</p></div></div><div class="step"><div class="s-n">3</div><div class="s-b"><div class="s-t">Independent check</div><p>The remaining 16,600 background pixels occupy 83.0%. Together the classes fill the window.</p></div></div><div class="answer"><div class="a-h">Answer</div>The crystal mask covers 17.0% of the valid image. Including the gasket in the denominator would give 13.6%.</div><div class="codebox"><div class="tools"><button class="lang" aria-pressed="true">Python</button><button class="lang" aria-pressed="false">Excel</button><button class="execute">Run</button><button class="ghost resetCode">Reset</button><button class="ghost copy">Copy</button></div><textarea class="py" rows="11" spellcheck="false" aria-label="Python example 1"># Choose the denominator
+from math import sqrt, pi, exp, log
+A = 25000  # Frame size (pixels)
+B = 5000  # Excluded gasket (pixels)
+C = 3400  # Selected inside window (pixels)
+from math import isfinite
+if not all(isfinite(x) for x in (A, B, C)) or not (A&gt;B and B&gt;=0 and C&gt;=0 and C&lt;=A-B and A==int(A) and B==int(B) and C==int(C)):
+    raise ValueError(&quot;Check input ranges, denominators and count units.&quot;)
+result = 100*C/(A-B)
+print(f&quot;{result:,.1f} %&quot;)</textarea><div class="xl" hidden><p>Copy the tab-separated rows into cell A1 in a blank sheet. The last row calculates the result.</p><pre>Frame size (pixels)	25000
+Excluded gasket (pixels)	5000
+Selected inside window (pixels)	3400
+Result	=IFERROR(IF(AND(COUNT(B1:B3)=3,B1&gt;B2,B2&gt;=0,B3&gt;=0,B3&lt;=B1-B2,B1=INT(B1),B2=INT(B2),B3=INT(B3)),100*B3/(B1-B2),&quot;Invalid input&quot;),&quot;Invalid input&quot;)</pre></div><output>Expected · 17.0 %</output></div><h3>Example 2 · Move the cut by two levels</h3><p>The analyst raises the cut from 90 to 92 without changing the image.</p><div class="given"><div><div class="g-h">Given</div><table class="inputdata"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Valid region</td><td>16,000 pixels</td></tr><tr><td>Level 91</td><td>180 pixels</td></tr><tr><td>Level 92</td><td>220 pixels</td></tr></tbody></table></div><div><div class="g-h">Find</div>Absolute increase in percentage coverage.</div></div><div class="step"><div class="s-n">1</div><div class="s-b"><div class="s-t">Identify newly admitted levels</div><p>Level 90 was already included. The new group contains 180 + 220 = 400 pixels.</p></div></div><div class="step"><div class="s-n">2</div><div class="s-b"><div class="s-t">Convert to percentage points</div><p>100 × 400 / 16,000 = 2.50 percentage points.</p></div></div><div class="step"><div class="s-n">3</div><div class="s-b"><div class="s-t">Independent check</div><p>Each percentage point represents 160 pixels. Multiplying 2.50 by 160 returns 400.</p></div></div><div class="answer"><div class="a-h">Answer</div>Coverage rises by 2.50 percentage points. Check the outlines of those extra pixels before accepting the new cut.</div><div class="codebox"><div class="tools"><button class="lang" aria-pressed="true">Python</button><button class="lang" aria-pressed="false">Excel</button><button class="execute">Run</button><button class="ghost resetCode">Reset</button><button class="ghost copy">Copy</button></div><textarea class="py" rows="11" spellcheck="false" aria-label="Python example 2"># Move the cut by two levels
+from math import sqrt, pi, exp, log
+A = 16000  # Valid region (pixels)
+B = 180  # Level 91 (pixels)
+C = 220  # Level 92 (pixels)
+from math import isfinite
+if not all(isfinite(x) for x in (A, B, C)) or not (A&gt;0 and B&gt;=0 and C&gt;=0 and B+C&lt;=A and A==int(A) and B==int(B) and C==int(C)):
+    raise ValueError(&quot;Check input ranges, denominators and count units.&quot;)
+result = 100*(B+C)/A
+print(f&quot;{result:,.2f} percentage points&quot;)</textarea><div class="xl" hidden><p>Copy the tab-separated rows into cell A1 in a blank sheet. The last row calculates the result.</p><pre>Valid region (pixels)	16000
+Level 91 (pixels)	180
+Level 92 (pixels)	220
+Result	=IFERROR(IF(AND(COUNT(B1:B3)=3,B1&gt;0,B2&gt;=0,B3&gt;=0,B2+B3&lt;=B1,B1=INT(B1),B2=INT(B2),B3=INT(B3)),100*(B2+B3)/B1,&quot;Invalid input&quot;),&quot;Invalid input&quot;)</pre></div><output>Expected · 2.50 percentage points</output></div><h3>Example 3 · Compare two intensity splits</h3><p>Four equally frequent grey levels are 20, 40, 140 and 160. Evaluate the Otsu score for the split immediately after 40 and check that it maximizes the score.</p><div class="given"><div><div class="g-h">Given</div><table class="inputdata"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Dark level one</td><td>20 counts</td></tr><tr><td>Dark level two</td><td>40 counts</td></tr><tr><td>Bright level one</td><td>140 counts</td></tr><tr><td>Bright level two</td><td>160 counts</td></tr></tbody></table></div><div><div class="g-h">Find</div>Between-class variance for this split.</div></div><div class="step"><div class="s-n">1</div><div class="s-b"><div class="s-t">Compute class means</div><p>The dark mean is 30 and the bright mean is 150. Each class has half the pixels.</p></div></div><div class="step"><div class="s-n">2</div><div class="s-b"><div class="s-t">Weight the squared contrast</div><p>0.5 × 0.5 × (150 − 30)² = 3,600 counts².</p></div></div><div class="step"><div class="s-n">3</div><div class="s-b"><div class="s-t">Test the competing splits</div><p>Cut after 20 and the upper mean is (40 + 140 + 160)/3 ≈ 113.33. The score is 0.25 × 0.75 × (113.33 − 20)² ≈ 1,633 counts². By symmetry a cut after 140 scores the same. Both fall below 3,600 counts².</p></div></div><div class="step"><div class="s-n">4</div><div class="s-b"><div class="s-t">Independent check</div><p>The overall mean is 90. The weighted squared deviations of the two means about 90 are 1,800 + 1,800 counts².</p></div></div><div class="answer"><div class="a-h">Answer</div>The score is 3,600 counts². Any inclusive cut from 40 through 139 gives the same mask for this histogram.</div><div class="codebox"><div class="tools"><button class="lang" aria-pressed="true">Python</button><button class="lang" aria-pressed="false">Excel</button><button class="execute">Run</button><button class="ghost resetCode">Reset</button><button class="ghost copy">Copy</button></div><textarea class="py" rows="12" spellcheck="false" aria-label="Python example 3"># Compare two intensity splits
+from math import sqrt, pi, exp, log
+A = 20  # Dark level one (counts)
+B = 40  # Dark level two (counts)
+C = 140  # Bright level one (counts)
+D = 160  # Bright level two (counts)
+from math import isfinite
+if not all(isfinite(x) for x in (A, B, C, D)) or not (A&lt;=B and B&lt;C and C&lt;=D):
+    raise ValueError(&quot;Check input ranges, denominators and count units.&quot;)
+result = 0.25*((C+D)/2-(A+B)/2)**2
+print(f&quot;{result:,.0f} counts²&quot;)</textarea><div class="xl" hidden><p>Copy the tab-separated rows into cell A1 in a blank sheet. The last row calculates the result.</p><pre>Dark level one (counts)	20
+Dark level two (counts)	40
+Bright level one (counts)	140
+Bright level two (counts)	160
+Result	=IFERROR(IF(AND(COUNT(B1:B4)=4,B1&lt;=B2,B2&lt;B3,B3&lt;=B4),0.25*((B3+B4)/2-(B1+B2)/2)^2,&quot;Invalid input&quot;),&quot;Invalid input&quot;)</pre></div><output>Expected · 3,600 counts²</output></div></div></section><section class="lpart" id="plant"><div class="phead"><span class="tag" aria-hidden="true">5</span><h2>Plant reality</h2></div><div class="pbody"><aside class="plant"><h3>Consequence</h3><p>A drifting lamp can create a false excursion in apparent crystal coverage and trigger unnecessary sampling.</p><h3>Evidence to request</h3><p>Capture a blank and a stable particle reference. Overlay the old and new masks on the same raw frame and quantify the changed regions.</p><h3>Who reviews the decision?</h3><p>The measurement engineer checks optical stability. The quality lead reviews the revised segmentation rule against held-out images before accepting the trend.</p></aside><div class="reasonbox"><h3>Check your reasoning</h3><b>Engineering question</b><p>Can we call a rise from 10% to 12% coverage a 20% increase in solids concentration?</p><b>Proposed response</b><blockquote>Yes. The mask grew by one fifth, so concentration rose by one fifth.</blockquote><p>Which part of this claim can you defend with the available evidence?</p><details><summary>Work through the evidence</summary><p>The arithmetic compares two projected areas. Different thicknesses of slurry, particle overlap or a shifted threshold can change that ratio. Reprocess a fixed image and compare paired solids samples taken at the imaging location.</p><div class="answer"><b>Reviewed answer</b><p>Apparent coverage rose by 2 percentage points, or 20% relative to its initial value. A concentration change needs an independent calibration and sample check.</p></div></details></div></div></section><section class="lpart" id="check"><div class="phead"><span class="tag" aria-hidden="true">6</span><h2>Common mistakes and quick check</h2></div><div class="pbody"><h3>Common mistakes</h3><ul><li>Counting all black pixels includes shadows. Mask fixed hardware before choosing a threshold.</li><li>Tuning the threshold on the final test set makes that set part of development. Reserve independent batches for verification.</li></ul><h3>Graded quiz</h3><p>Choose one answer per question. Grade your answers to see the reasoning.</p><form id="graded" class="quiz"><fieldset class="qq" data-key="1" id="question-1"><legend><span class="qn">1</span> What rule selects all and only the integer grey levels on the dark side of 86, including 86 itself?</legend><div class="opts"><label class="opt"><input type="radio" name="q0" value="0"><span>Grey level below 86</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>Grey level at most 86</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>Grey level above 86</span></label><label class="opt"><input type="radio" name="q0" value="3"><span>Grey level at least 86</span></label></div><p class="response" hidden>At most includes equality. Below excludes the whole 86 bin.</p></fieldset><fieldset class="qq" data-key="2" id="question-2"><legend><span class="qn">2</span> Which observation best isolates lamp drift from a change in crystal load?</legend><div class="opts"><label class="opt"><input type="radio" name="q1" value="0"><span>More foreground pixels</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>A larger estimated crystal diameter</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>A repeat exposure of a fixed reference under both settings</span></label><label class="opt"><input type="radio" name="q1" value="3"><span>A different automatic threshold</span></label></div><p class="response" hidden>The fixed reference holds particle geometry constant while the lighting changes.</p></fieldset><fieldset class="qq" data-key="0" id="question-3"><legend><span class="qn">3</span> What does the Otsu score reward?</legend><div class="opts"><label class="opt"><input type="radio" name="q2" value="0"><span>Separation of group means weighted by class fractions</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Agreement with the chemical identity of each pixel</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Maximum selected area</span></label><label class="opt"><input type="radio" name="q2" value="3"><span>Largest connected component</span></label></div><p class="response" hidden>Class fractions and intensities enter the score. Material labels do not.</p></fieldset><fieldset class="qq" data-key="3" id="question-4"><legend><span class="qn">4</span> A fixed cut selects 800 of 4,000 valid pixels. A higher cut adds 80. How much does coverage increase?</legend><div class="opts"><label class="opt"><input type="radio" name="q3" value="0"><span>10 percentage points</span></label><label class="opt"><input type="radio" name="q3" value="1"><span>0.2 percentage points</span></label><label class="opt"><input type="radio" name="q3" value="2"><span>20 percentage points</span></label><label class="opt"><input type="radio" name="q3" value="3"><span>2 percentage points</span></label></div><p class="response" hidden>80 / 4,000 = 0.02. The relative increase in selected count is 10%.</p></fieldset><fieldset class="qq" data-key="1" id="question-5"><legend><span class="qn">5</span> A dark pixel must fall 10 counts or more below the neighbourhood mean. Which choice can make this rule miss the centre of a large, uniformly dark crystal?</legend><div class="opts"><label class="opt"><input type="radio" name="q4" value="0"><span>Increasing the field of view at fixed scale</span></label><label class="opt"><input type="radio" name="q4" value="1"><span>Using a neighbourhood contained inside the crystal</span></label><label class="opt"><input type="radio" name="q4" value="2"><span>Excluding an opaque gasket</span></label><label class="opt"><input type="radio" name="q4" value="3"><span>Keeping the exposure fixed</span></label></div><p class="response" hidden>A neighbourhood inside the particle cannot estimate the surrounding liquid brightness.</p></fieldset><div class="tools"><button type="submit">Grade quiz</button><button type="reset" class="ghost">Reset quiz</button><output id="score" aria-live="polite"></output></div></form><div class="practice"><h3>Practice problems</h3><div class="prob"><b>Problem 1</b><p>At a cut of 80, which of 79, 80 and 81 enter a dark mask with an inclusive cut?</p><details><summary>Worked solution</summary><p>79 and 80 enter. A strict inequality would lose every pixel in the 80 bin.</p></details></div><div class="prob"><b>Problem 2</b><p>Coverage starts at 15%. A higher cut admits 600 new pixels out of 30,000. Calculate both changes.</p><details><summary>Worked solution</summary><p>600 / 30,000 = 0.02. Coverage reaches 17%, a gain of 2 percentage points or 2 / 15 × 100 ≈ 13.3% relative.</p></details></div><div class="prob"><b>Problem 3</b><p>A mask selects 250 pixels. An independent trace contains 220 pixels. They share 200 pixels. Can a count correction alone recover the trace?</p><details><summary>Worked solution</summary><p>There are 50 false selections and 20 missed pixels. Subtracting 30 fixes the net count but leaves the spatial errors unresolved. Examine both disagreement regions.</p></details></div></div><div class="reading"><h3>Further reading</h3><ul><li><a href="https://scikit-image.org/docs/stable/auto_examples/applications/plot_thresholding_guide.html">scikit-image · Thresholding guide</a> · Compare global and local intensity cuts.</li><li><a href="https://scikit-image.org/docs/stable/auto_examples/applications/plot_morphology.html">scikit-image · Morphology</a> · Compare erosion, dilation and opening on simple objects.</li></ul></div></div></section></article><section class="lpart" id="next"><div class="phead"><span class="tag" aria-hidden="true">7</span><h2>Next</h2></div><div class="pbody"><div class="resources"><a class="btn ghost" href="../icv/downloads/ICV_V8_3_1_Student.zip" download>Download student ZIP</a><a href="../icv/downloads/ICV_V8_3_1_Field_Guide.pdf" download>Field guide (PDF)</a><a href="../icv/downloads/notebooks/ICV07.ipynb" download>Python notebook</a><a href="../icv/downloads/workbooks/ICV_Module_2.xlsx" download>Excel workbook</a><span class="kitnote">For the data exercise, extract the student ZIP and open the notebook from <code>Course/icv/downloads/notebooks</code>.</span></div><div class="done-bar"><button id="mark-done">Mark lesson complete</button><span id="done-state" class="state"></span></div><div class="pn"><a class="" href="../lessons/icv-06.html"><small>Previous</small>Convolution, filtering and noise reduction</a><a class="r" href="../lessons/icv-08.html"><small>Next</small>Edges, morphology and connected objects</a></div></div></section></div><nav class="toc" aria-label="On this page" data-noindex="" data-astro-cid-ivjjushy=""><h2 data-astro-cid-ivjjushy="">On this page</h2><ol id="toc" data-astro-cid-ivjjushy=""><li><a href="#concept">Concept</a></li><li><a href="#decision">Engineering decision</a></li><li><a href="#field">Plant application</a></li><li><a href="#equations">Core equations</a></li><li><a href="#simulation">Simulation</a></li><li><a href="#example">Worked examples</a></li><li><a href="#plant">Plant reality</a></li><li><a href="#check">Common mistakes and quick check</a></li><li><a href="#next">Next</a></li></ol><a class="top" href="#reader" data-astro-cid-ivjjushy="">↑ Back to top</a></nav></div></main><footer class="foot" data-astro-cid-hkbrpulz=""><div class="wrap" data-astro-cid-hkbrpulz=""><p data-astro-cid-hkbrpulz="">ChemEverse is an educational resource from Chmltech Academy (Chmltech Ltd.), Vancouver. Calculations are simplified for teaching and screening: they are not stamped engineering design. Check codes, standards and vendor data before using any number on a real project.</p><p data-astro-cid-hkbrpulz="">ICV V8.3.1 · Synthetic images and teaching data. Progress stays in this browser.</p></div></footer><dialog id="zoom"><button class="ghost" onclick="this.closest('dialog').close()">Close</button><div></div></dialog><script src="../icv/assets/catalog.js"></script><script src="../icv/assets/models.js"></script><script src="../icv/assets/app.js"></script><script src="../assets/site-search.js" data-course="icv"></script></body></html>
