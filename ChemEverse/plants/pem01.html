@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>PEM-01 · Commercial hydrogen electrolysis | ChemEverse</title>
+<link rel="stylesheet" href="pem/ui.css">
+</head><body>
+<header><a class="brand" href="../tracks/virtual-plant-tour.html#pem01"><small>ChemEverse</small>Virtual Plant Tour</a>
+<h1>PEM-01 <span>/</span> <b>Commercial hydrogen</b><small>PEM electrolysis · 4 × 5 MW · V1.0 R14</small></h1>
+<button id="experiments">Experiments</button><a class="book" href="../downloads/pem01/PEM01.xlsx" download>Workbook</a><button id="fullscreen" aria-label="Full screen">⛶</button></header>
+<nav aria-label="Plant views" id="nav"></nav>
+<section id="kpis" aria-label="Current interval"></section>
+<main>
+<div id="main">
+<div id="toolbar">
+<button type="button" class="lightButton" aria-controls="lightPanel" aria-expanded="false" aria-label="Lighting · Studio"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2M19.8 4.2l-2.2 2.2M6.4 17.6l-2.2 2.2"/></svg><span>Studio</span></button>
+<select id="area" aria-label="Plant area"></select><select id="pick" aria-label="Find equipment"></select>
+<button data-go="fit">Fit</button><button data-go="detail" aria-label="Stack close-up" title="See the PEM stacks in the full plant">Stack<span class="long-stack"> close-up</span><span class="short-stack">s</span></button><button data-go="top">Top</button><button data-go="front">Front</button><button data-go="side" title="View from the side">Side</button>
+<button id="tags">Tags</button><button id="pipes">Piping</button><button id="flow">Flow</button><button id="inspect">Inspect</button>
+</div>
+<div id="view"><canvas id="scene" aria-label="Interactive 3D plant. Drag to orbit, shift-drag to pan and scroll to zoom. Use arrow keys to orbit." tabindex="0"></canvas><canvas id="dots"></canvas><div id="labels"></div><div id="note"></div>
+<div class="zoom"><button id="enlarge" aria-pressed="false" aria-label="Expand 3D view" title="Expand 3D view" hidden><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path d="M3 3l18 18M3 21L21 3"/></svg></button><button data-go="plus" aria-label="Zoom in">+</button><button data-go="minus" aria-label="Zoom out">−</button><button data-go="all" aria-label="Entire plant" title="Entire plant">⌂</button></div>
+<button type="button" class="lightButton" aria-controls="lightPanel" aria-expanded="false" aria-label="Lighting · Studio"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2M19.8 4.2l-2.2 2.2M6.4 17.6l-2.2 2.2"/></svg><span>Studio</span></button>
+<div id="legend"></div><div id="cue">Drag to orbit · Scroll to zoom · Shift-drag to pan</div></div>
+</div>
+<section id="page" hidden></section><aside id="side" hidden></aside>
+</main>
+<footer><button id="run">Run</button><button id="rewind" aria-label="Rewind week" title="Rewind week">↺</button><select id="speed" aria-label="Playback rate"><option value="1">15 min/s</option><option selected value="4">1 h/s</option><option value="16">4 h/s</option></select><input type="range" id="time" min="0" max="672" step="1" value="0" aria-label="Weekly interval"><output id="clock"></output><span id="state"></span><button id="reset">Reset case</button></footer>
+<section id="lightPanel" aria-label="Lighting controls" hidden>
+ <div class="lightHead"><strong>Lighting &amp; renderer</strong><button id="lightClose" type="button" aria-label="Close lighting controls">×</button></div>
+ <div class="engineBox">
+  <label for="engine">Renderer<select id="engine"><option value="auto">Automatic</option><option value="webgl">WebGL 2</option><option value="software">Software 3D</option></select></label>
+  <div><output aria-live="polite" id="engineStatus"></output> <button type="button" id="retryGL" hidden>Retry WebGL</button></div>
+ </div>
+ <div class="lightChoices" role="group" aria-label="Lighting presets">
+  <button type="button" data-light="studio">Studio</button><button type="button" data-light="balanced">Balanced</button>
+  <button type="button" data-light="daylight">Daylight</button><button type="button" data-light="inspection">Inspection</button>
+ </div>
+ <div id="lightHint"></div>
+ <label for="exposure">Exposure <output id="lightLevel" for="exposure"></output></label>
+ <input id="exposure" type="range" min="-1" max="1" step="0.1" value="0">
+ <div class="lightHead"><label><input id="cast" type="checkbox"> Shadows</label><button id="lightReset" type="button">Reset lighting</button></div>
+</section>
+<noscript>Enable JavaScript to use the plant and experiments.</noscript>
+<script src="pem/three.js"></script><script src="pem/raster.js"></script><script src="pem/scene.js"></script><script src="pem/model.js"></script><script src="pem/gpu.js"></script><script src="pem/view.js"></script><script src="pem/app.js"></script>
+</body></html>
