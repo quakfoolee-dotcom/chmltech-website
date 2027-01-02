@@ -38,7 +38,7 @@
           const sources = ['search-index.json', labs, 'assets/ads8/search.json',
             'assets/ihd531/search.json', 'assets/cap15/search.json', 'assets/tph8/search.json',
             'eqp/search.json', 'gai/search.json', 'tea/search.json'];
-          docs = (await Promise.all(sources.map(load))).flat();
+          docs = [...new Map((await Promise.all(sources.map(load))).flat().map((d) => [d.url, d])).values()];
         }
         if (term !== q.value.trim().toLowerCase()) return;
         const hits = docs.map((d) => {

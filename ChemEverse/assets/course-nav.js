@@ -32,12 +32,12 @@
         if (!term) { list.innerHTML = ''; return; }
         const words = term.split(/\s+/).filter(Boolean);
         const labs = 'assets/lab34-search.json';
-        const summary = (await Promise.all(['search-summary.json', labs].map(load))).flat();
+        const summary = (await Promise.all(['search-summary.json', labs].map(load))).flat().filter((d, i, all) => all.findIndex(x => x.url === d.url) === i);
         let docs = summary;
         if (full || !docs.some(d => words.every(w => d.title.toLowerCase().includes(w)))) {
           const sources = ['search-index.json', labs, 'assets/ads8/search.json',
             'assets/ihd531/search.json', 'assets/cap15/search.json', 'assets/tph8/search.json'];
-          docs = (await Promise.all(sources.map(load))).flat();
+          docs = (await Promise.all(sources.map(load))).flat().filter((d, i, all) => all.findIndex(x => x.url === d.url) === i);
         }
         if (term !== q.value.trim().toLowerCase()) return;
         const hits = docs.map((d) => {
