@@ -4,7 +4,7 @@ from math import sqrt, exp, floor, log
 a = 1  # Target issue (code), range 0 to 2
 b = 2  # Delivery issue (code), range 0 to 2
 c = 1  # Basis confirmed (flag), range 0 to 1
-d = 0  # Quality evidence complete (flag), range 0 to 1
+d = 0  # Quality check passed (flag), range 0 to 1
 if type(a) not in (int, float) or not 0 <= a <= 2:
     raise ValueError('Check a type and range')
 position = (a - (0)) / 1

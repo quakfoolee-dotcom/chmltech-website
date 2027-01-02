@@ -6,7 +6,7 @@ window.EQPMODELS={"eqp01": input=>{const v={...input};v.Q=(v.F/v.r);v.L=(v.b*v.Q
 "eqp06": input=>{const v={...input};v.t=(v.w-v.a);v.R=(v.D/v.t);v.N=((v.P*v.D)/2);v.S=(v.N/v.t);v.A=((v.P*v.D)/(4*v.t));return v},
 "eqp07": input=>{const v={...input};v.S=((v.p*1200)/(2*10));v.H=(v.S/2);v.C=(130-(30*v.L));v.B=(v.C*v.J);v.U=(v.P/v.B);return v},
 "eqp08": input=>{const v={...input};v.F=Math.sqrt(((v.H**2)+(v.V**2)));v.A=(v.x*v.V);v.B=((-v.y)*v.H);v.M=((v.C+v.A)+v.B);return v},
-"eqp09": input=>{const v={...input};v.C=(v.b/(v.b+v.j));v.B=(v.P+(v.C*v.F));v.R=(v.B-v.F);v.S=(v.P/(1-v.C));v.M=(v.R-v.T);return v},
+"eqp09": input=>{const v={...input};v.C=(v.b/(v.b+v.j));v.B=Math.max((v.P+(v.C*v.F)),v.F);v.R=(v.B-v.F);v.S=(v.P/(1-v.C));v.M=(v.R-v.T);return v},
 "eqp10": input=>{const v={...input};v.D=((v.m*9.81)/1000);v.W=(((v.V*v.r)*9.81)/1000);v.X=(v.L*v.u);v.M=(((v.D*v.L)/2)+(v.W*v.X));v.B=(v.M/v.L);v.A=((v.D+v.W)-v.B);return v},
 "eqp11": input=>{const v={...input};v.D=(v.d/1000000);v.U=(v.m/1000);v.v=(((v.r*9.81)*(v.D**2))/(18*v.U));v.R=(((880*v.v)*v.D)/v.U);v.T=(v.h/v.v);v.Z=(v.t/v.T);return v},
 "eqp12": input=>{const v={...input};v.L=((v.n-1)*v.s);v.H=(v.L+v.a);v.K=((v.p+v.u)+v.a);v.C=(v.b-v.w);v.Z=(v.H-v.K);return v},

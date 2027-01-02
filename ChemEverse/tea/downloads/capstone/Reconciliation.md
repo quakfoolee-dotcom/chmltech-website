@@ -21,7 +21,7 @@ For the initial toll case, year one ships 45 tonnes but pays for 60. Revenue is 
 
 The owned case receives 40% debt at inception. Initial equity is 4,800 \$k and the year-end equity column deducts service. Project NPV uses full initial cost and excludes loan proceeds and service. Worst signed coverage compares available cash to service during years 1–5 only. A price covering the return target still leaves the first payment exposed.
 
-A defensible initial vote is to negotiate a conditional toll agreement, subject to qualification and a 411.37 \$k funding plan. The delayed offer needs at least \$54.19/kg at the gate or a fee concession before it clears the dated hurdle. Defer commitments. The 820 \$k trial result assumes build or stop after a signal. To carry it into this comparison, rebuild both signal branches using conditional route values and current delay. Do not count the same delay twice. If no credible experiment changes the vote, preserve the option to stop.
+A defensible initial vote is to negotiate a conditional toll agreement, subject to qualification, a 411.37 \$k funding plan and proof that the contractor’s plant is protected for this powder. The register holds no hazard study, test or permit, so no vote can release construction money yet. The delayed offer needs at least \$54.19/kg at the gate or a fee concession before it clears the dated hurdle. Defer commitments. The 820 \$k trial result assumes build or stop after a signal. To carry it into this comparison, rebuild both signal branches using conditional route values and current delay. Do not count the same delay twice. If no credible experiment changes the vote, preserve the option to stop.
 
 ## Model conventions
 

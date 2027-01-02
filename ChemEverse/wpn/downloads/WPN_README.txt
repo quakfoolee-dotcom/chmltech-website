@@ -10,7 +10,7 @@ Study time is approximately 50 hours, including eight hours for WPN20.
 13–16   Brine management and ZLD
 17–20   Optimization and plant design
 
-The lessons and workbook use simulated plant data. Before applying a result at your plant, check the measurements, equipment limits and discharge requirements.
+The lessons and workbook use simulated plant data. Before applying a result at your plant, check the measurements, equipment limits and discharge requirements. Never copy a teaching limit as a design, alarm, trip or relief setting. Always check with a qualified process safety engineer.
 Python 3.9+ runs the worked calculations with the standard library. Extract first, then run a script, e.g. python WPN04_1.py. Compare your output to WPN04_1_output.txt.
 Each worksheet WPNnn_1, _2 or _3 corresponds to Case A, B or C. The blue cells are editable. Numeric percentages use a 0–100 scale. Fractions are dimensionless. Stay within the indicated study limits. Use the TSV grids in a blank Excel sheet from A1 if preferred. Do not paste a grid over the formatted workbook.
 

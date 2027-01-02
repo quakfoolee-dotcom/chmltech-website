@@ -93,7 +93,7 @@ function boundary(z){
  return Infinity
 }
 const warnings={
- 9:'Pale segments start where contact ends. Values beyond separation only extend the algebra.',
+ 9:'Pale segments start where contact ends. Past separation the contact force is zero and the margin stays at minus the target.',
  11:'Pale segments show where Re reaches 0.1 or higher. Check the drag law before using those estimates.',
  15:'Pale segments show where available suction head reaches zero or less. The single-phase estimate no longer applies.'
 }
@@ -157,7 +157,7 @@ switch(d._n){
  case 7:if(a.U<1-1e-10)note('The pressure difference falls below the adjusted chart value of '+value('B')+' kPa. The teaching chart cannot establish a pressure rating.');else if(a.U>=1-1e-10)note('Demand reaches or exceeds the adjusted teaching chart. Refer for stability review.');break
  case 8:note('The vertical force contributes '+value('A')+' kN·m and the horizontal force contributes '+value('B')+' kN·m. Add the flange couple with its sign.');break
  case 9:
-  if(a.R<=1e-10)note('Contact lost. The linear contact model ends at separation. Treat the displayed contact force and clamp margin as extrapolations.')
+  if(a.R<=1e-10)note('Contact lost. The joint can leak. The bolt now carries the whole separating load and the contact force is zero. The model cannot say how far the joint opens.')
   else if(below(a.M))note('Contact remains, but the retained clamp is below target.')
   else if(equal(a.M))note('At the clamp target with no reserve.')
   else note('The residual clamp exceeds the target. Bolt strength requires a separate check.')
@@ -168,7 +168,7 @@ switch(d._n){
   note((equal(a.Z)?'Both options need the same height.':a.Z>0?'The packed option needs less height.':'The trays need less height.')+' '+(below(a.C)?'The module exceeds the opening by '+reported(-a.C)+' mm.':equal(a.C)?'The module has no spare clearance.':'The opening exceeds the module width by '+value('C')+' mm.'))
   break
  case 13:note('Full withdrawal margin '+fmt(a.C,calc.find(c=>c.key==="C"))+' m. '+(a.C<=1e-10?'No spare axial clearance.':'Check handling and lift space separately.'));break
- case 14:note('The shaft transmits '+value('T')+' N·m of torque. At constant power, halving the speed doubles the torque. The side force adds bending stress.');break
+ case 14:note('The shaft transmits '+value('T')+' N·m of torque. At constant power, halving the speed doubles the torque. '+(v.F===0?'There is no side force, so the bending stress is zero.':'The side force adds bending stress.'));break
  case 15:
   if(a.A<=1e-10)note('Nonpositive available suction head. The single-phase pump estimate is outside its working assumptions.')
   else if(below(a.M))note('Available suction head is below the supplier requirement.')
@@ -521,7 +521,7 @@ function study(n,q,b,v,alt,fast){
   pin(.2,.22,.13+level*h,'Usable oil left',fmt(max(0,end-t)*q.F)+' kg')
   pin(r+.61,0,.12+h*low,'Time to lower limit',L.C+' h')
   let gap=(end-q.t)*60
-  msg=(t>=end?'The credited draw has ended. ':'The pump still has usable oil. ')+fmt(abs(gap))+' min '+(gap>=0?'beyond':'short of')+' the four-hour target. '+(n===4?'The drawing splits unused volume equally above and below the working band.':'The blue ring marks the original minimum. Compare the suction nozzle with that ring.')
+  msg=(t>=end?'The credited draw has ended. ':'The pump still has usable oil. ')+fmt(abs(gap))+' min '+(gap>=0?'beyond':'short of')+' the four-hour target. '+(n===4?'The drawing splits unused volume equally above and below the working band.':'The blue ring marks the original minimum. The model draws the suction nozzle at the minimum level of each case. A real nozzle stays where it is, below the minimum level, so that the pump does not draw in air.')
   break}
  case 5:{
   let t=q.U,deep=q.p*v,top=t*.29,edge=top-deep*.29
@@ -699,7 +699,7 @@ function study(n,q,b,v,alt,fast){
   for(let x of [1.26,1.26+free*.248])box(x,.91,.68,.034,.072,1.15,x===1.26?ink:rust)
   reading=fmt(t)+' K';pin(end,0,2,alt?'Free movement':'Restrained movement',fmt(alt?free:dx)+' mm')
   pin(5,0,1.65,'Support load',fmt(alt?0:q.F*v/1000)+' kN')
-  msg='The cold end starts at the dark mark. The orange mark shows free growth of '+fmt(free)+' mm. '+(alt?'Removing the restraint releases the load.':'The restraint absorbs '+fmt(free-dx)+' mm of the free movement.')+' Travel is enlarged for visibility.'
+  msg='The cold end starts at the dark mark. The orange mark shows free growth of '+fmt(free)+' mm. '+(alt?'Removing the restraint releases the load.':'The pipe takes up the other '+fmt(free-dx)+' mm as elastic shortening.')+' Travel is enlarged for visibility.'
   break}
  case 18:{
   const k=v*2.5,U=k*q.S,low=q.T-U,s=1.55,top=.27+q.T*s-10.75

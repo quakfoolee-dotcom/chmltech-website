@@ -12,6 +12,7 @@ Choose one action. Specify the amount to release now, accountable owner, latest 
 | NPV at vote, \$k | | | | |
 | Worst cumulative funding, \$k | | | | |
 | Limiting constraint | | | | |
+| Safety evidence and permits still missing | | | | |
 | Condition that changes the vote | | | | |
 
 ## Page 2 · what could invalidate the decision?
